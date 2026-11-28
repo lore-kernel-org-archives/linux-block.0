@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795898141;
-	b=l52d2ukN/ea+vDcGqObZppEGpOkL82c7El1+ujEDOnURtJSHAhme1CopkailisDbtcJn
-	 Hjcfubx4puan0/0el8Qvfg8SX2yeu1mi0XczH82Iz7nCAZIkWyHQopV7tF7jG1m011XJr
-	 AoH6frYvhDpAiPuzRYuKDGJb/p2FxRLP6yBOlmUvJNcGJv8/Ftl0kGFsi1xaftO82lEZo
-	 YCn2XXh0s/BWsak1XIh4N5JNBQiDBv19PVRZr04A3jP+ajbNFI9JyDOuVHTl0cBmJqp/K
-	 rxL0nOj41rZ19LJnQkU+afstz81Tuvp8kUVoLhm3HHKvRLnZEKgkluq3/+/3VRCyqoQ==
+	t=1795908404;
+	b=GYSfRvOn3bXqIM8L9x+TTs9/FthbqKVcKU2/3vioNvIbStRNGhKC4weUzeSZb4RJgTN7
+	 dZlZt8Xk0MYGZnDYK+OuSSpzVNzluGX+UTHpusEYrMVDxkWuJNwpMdBEhH0QxRjLxNxEu
+	 /kqFNAkjNe8mCs4EguJRRezWWw8fMkeWG63cTBDPafZD/pzOD84Qw+REktcUyoc8mt+Zg
+	 7IDqqdrHgiPirVSz5dbqVsvNZAn2qa9XveTpGhDtqIKH+we9y9t8A4X3YrLDztysyUsal
+	 IJ6mxdSFe0pUkS+1rc5mYym6GdP4v2ifsx1omxaF/9xf0TJ3a93J0n039DMH7lLaUOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795898141;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:MIME-Version:Date:From:
-	 To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
-	b=H9RIkbQT2SBsC+b4MRaYgcHZ25uXNo7qUxSggtY9BWt8g2xDEds4Bdso8s3T8SofbRR2
-	 qVSL3CQZkJwzOZkJ4rp9D1cyVMpzvN3ZI7X5UwEzkksC9mF0R7sEsaM1hvLQ3IaHYXApQ
-	 27tqUNrfmrJSi1hBptt3E1XMLGTB3m5hJlmqzJAWvLESN2+XFbRQN0ud0HzsMzt/LdqhR
-	 YRHTduAapB+iqrZo1ET/ACczLPXZNbRF+Vc8V71fRUH9FvtR1txJ/TcyQB4stlq1nMgk/
-	 2xZVapl60Djnvf/VQ0yn7agMdCIDY4HV6xY/iplRv7ej6Q5CqbH85akm0+w84VGf+iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795908404;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1pGH1qZ2UbCJos3EJh+VHwOXSgg4avSkvYfzLXV/OrQ=;
+	b=h9XR6mDdBD0N043WUy0OVC8PXoWty7xfU2LZ1TV65EMP5/06Lf91fMYwXQGTI/rBtWHJ
+	 4B/8XKU8XaONAI1jTVOK2GLEmlBZ7y55qZaifBtvWvoCXuVB7HO8iDn22OvDNSmmfoVi7
+	 BhGav8i15Ei+ltzOunSNuLUnh/sUiK+cW7nqnYG7m468BopOZolbum6O/+jro3tAoA4z7
+	 5mFTllnIkL7eivDPuiUev+HmH4vPciXUOP4h7zyIFLHTHJJQN6NFmSQKdDgztvHsMSqQa
+	 VRn+ZwiYsNro6hcx9d9nFzVZRzag5X/E0XiLTCRMDOm6HUz1B7V18fC9F9eOAzuae1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=a7Bnsn4A;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8BB606A321
-	for <linux-block@vger.kernel.org>; Sat, 28 Nov 2026 20:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A8BB606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFB0606A31C
+	for <linux-block@vger.kernel.org>; Sat, 28 Nov 2026 23:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFB0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id EE0F524010A
-	for <linux-block@vger.kernel.org>; Sat, 28 Nov 2026 21:35:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1795898131;
-	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
-	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=a6ISksRXxvR4fCepOkifuyL7qkAEfnYaoD1BUwrYxsVa+lyq0Ie0svSMrusoRBKN5
-	 uZm/k8JblNLcKO+cBQp+mGXtXVpsmhULa5lAgDQRURzXOvUnF9wV+1cNHG39GCB5bs
-	 atxKNERAVeGMS2+hBYOfsfTzFGYfdqPCsMCDOjaI6NpXP+BbVw5dB/B85sLT2jzr1+
-	 Hgn89FO4BUuZiXgtDtGJSkzNzxK/CBTxt5oKzsc2hNbym+2gfIFVk39puWIgeQ/kqF
-	 l4IS3slsIoRGXX/T44BJe5jTnOwxOIKdCI0rJhdbE7YieWt0Uxc2yCRi/XmECDQbd9
-	 ceMtLE+cZvoHA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jcMVT0FZhz9rxD;
-	Sat, 28 Nov 2026 21:35:29 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=a7Bnsn4A
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385d8a00598so15150351eec.1
+        for <linux-block@vger.kernel.org>; Sat, 28 Nov 2026 15:26:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1795908401; x=1796513201; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1pGH1qZ2UbCJos3EJh+VHwOXSgg4avSkvYfzLXV/OrQ=;
+        b=a7Bnsn4AqpQAd3gRuvdOq421JxpL1QNUUKejmheIHbFJ+KW2OxViwKxAKxkhnlcscm
+         Xxwv+Kw+VUTFJhMHJoiki2yQjCzwwcH9WD7xgbgU2/bpcBfPicqR80ToKiLQIRc8BhVH
+         Ha4nS5lUF5LIVhzwsKuS891OWpXCcFY24XRidgd8taGRahikFUmy6umRUpin0Tpqmqcu
+         GdvvkVarFfI4CQHJGiucgXVCwgCDgx9cKijN6fVK7vq7M4J55mbaY2F7ZG7lOxTJNobR
+         fE2C+2q+pQLhVtm+EFmpGAaxqBYQIaILXroF02BBL/pQBJfGnReGD5NmvDKfGRga0bl7
+         DfnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795908401; x=1796513201;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1pGH1qZ2UbCJos3EJh+VHwOXSgg4avSkvYfzLXV/OrQ=;
+        b=zprZ61y+BsLbEmjlodYXaJaa+8JoWUso9n+tpA0fOOrlKCMfM4lgF8vWE/GCeyJ9di
+         UxMFV+zrzabl4dv3vJ8yzjSTZg71fgGumkH1Bs7LoYTG+O+YV3auAzjNBbeLQ8zBOHUO
+         /RLi25HJg5fnjVlJN5LmC68sq2g7NOZHkdD4MFp/OJm41gagd4uq3BjbWEBU8UMUgdQn
+         9GX/4Uw169UGn45ugZfroQRaBVE96fKB1I6Np8vilGJcstWy8nNcpJVdRtZAU6ghD4mR
+         LO8JUe31eoVqhohMoIV8DMRfDLh+nd8Lofj9E2M6hzdT9EKrPWf2jZf6XfG+F/+B6/9q
+         SP/Q==
+X-Gm-Message-State: APuU4Z8LP0MIbn4FSoUdPXHXd/KGXx4vSD2U+ZDu8VfRLrpfb0EGopac
+	nDbUdOT6QjcoPlSeBQ4hTsXXfOT1I4hcb7WP0vQml4CNZR/UfZMaDz6PxTh7dq8VKSd//poO825
+	jcFRt854=
+X-Gm-Gg: AZFdTZcy6JJKqMdyOK7NzjayjysCv0qk+Qa0Q21UptCALAPsZgZRPcPi8Ap77qNVToB
+	Ea2Vk8rNzbpJKi4zR+bkRreeriueJdaaX88GIfUUEg4KlfGtOxxymNJen7RoAEH2Hqh2BI2kHcb
+	scAp5iI3uz6+HTBDC+x5UuokXSnhRCCC+Znz4ClGloBkFJqGjr0cKp1k/+YQG0pMl8KetUo/dCK
+	Cd2Uyi5jB6leuYDKcw2lgmlbJ8gKWxNoJvVOQXufTDVSgVuFRbFFqzVBdH1hoxlBZz04lkRklqk
+	k1EsHrdhSxmS8PzpckHCUuzL2LVBhC3AhDC+fBBORYu9W/BmR+m2TjrjOiCJ8yZH11Ad+nkLw+e
+	fyID8VwRoQurN2FjzrgyKE5bNIX66jsw+RxXRILQPpsSD2v1u/s82yyexZCLBUZHAtghgFGSmA3
+	gOMuUnkdtZy/ze0KaRe5NFei124DpvTxuFq/0MEGTmJ7AJIcAETnW0TECswvVA0BQR9+AgTQAux
+	QJlY3MbVEoVtEP7iu/3aWWFd6TMSgQiUlxERNLu58s8exdGyqjCoe/VPCk6RwsxO16L6+/FMZCx
+	VYMzODe3baBJ+z3lw2ZmXiOTOp1668Jw7TY2kfDbuTqYB+E50w8AKTwxpyJqa4Tb6jqWxL9zKYN
+	/WzeCKN5sw0wncf1lM199uSBAMHRkqwr1FlLtUSWmthD6nTgc
+X-Received: by 2002:a05:7300:7316:b0:386:c5d3:7300 with SMTP id 5a478bee46e88-386c5d37603mr20493834eec.12.1795908401469;
+        Sat, 28 Nov 2026 15:26:41 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm101051131eec.5.2026.11.28.15.26.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 15:26:40 -0800 (PST)
+Message-ID: <5a6a58ee-f07e-40ae-8601-0f4aa9a6f4fe@kernel.dk>
+Date: Sat, 28 Nov 2026 16:26:40 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,88 +91,69 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 28 Nov 2026 20:35:31 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: 70sp <70sp@protonmail.com>
-Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche
- <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe
- <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis
- <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe
- <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will
- Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
- "block: Increase =?UTF-8?Q?BLK=5FDEF=5FMAX=5FSECTORS=5FCAP=22=20=28=36=2E?=
- =?UTF-8?Q?=31=37-rc=31=29?=
-In-Reply-To: <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
- <awSs5Cw3hFkf4O4T@ryzen>
- <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
- <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
- <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
- <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
- <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
- <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
- <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com>
- <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com>
- <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
-Message-ID: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
+From: Jens Axboe <axboe@kernel.dk>
+Subject: [GIT PULL] block fixes for 7.4-rc5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Am 27.11.2026 14:57 schrieb 70sp:
-> Hi all,
->=20
-> I have taken a look at the patches and the entire problem much more in
-> depth, and there probably isn't a significantly better variant to do
-> this.
->=20
-> In the state before the regression, the kernel was assigning smaller
-> page sizes for some cases, so it wasn't ideal as I thought. I also
-> haven't found a better place for the quirk to belong as there are
-> already exemptions for specific platforms in the code (I thought there
-> weren't). This one is probably fine.
->=20
-> I am sorry to Bart and Laurence who had to handle this. I thought my
-> patch was bad, so I thought the same about Barts, but it looks like
-> it's the correct way to approach it.
->=20
-> I was told to repost my patch formally by Lu Baolu (
-> https://lore.kernel.org/regressions/d931a389-c143-4a6a-931c-bc7025bcefb9@=
-linux.intel.com/
-> ), probably because it fixes at least my case.
-Hi =C5=A0imon,
+Hi Linus,
 
-thanks for the update. I highly appreciate your high standards.
+Here are the block fixes for this week. Just a fix fixes this time
+around, which is nice. This pull request contains:
 
-I see that your patch sets intel_iommu_superpage=3D0 similarly to the=20
-sp_off command line parameter on Haswell desktop&mobile, whose=20
-datasheets (volume 1) all say: "IGD Intel VT-d engine does not support=20
-superpage and BIOS should disable superpage in default Intel VT-d engine=20
-when iGFX is enabled." I just wonder whether one can use superpages in=20
-the default VT-d engine when the iGFX is disabled. If this was the case,=20
-an additional check whether the iGFX is enabled similarly to Bart's=20
-patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of=20
-volume 2 of the datasheets) would be great.
+- Fix discard splitting for non-power-of-two granularities, as dm-thin
+  otherwise never saw a complete block and left the mapping allocated.
 
-> I think we should wait for confirmation from Tobias and if it's
-> positive, we can send out the final patch closing both cases.
- From what I can tell, the patch is highly likely to fix the issue,=20
-because it automatically sets intel_iommu_superpage=3D0 similarly to the=20
-sp_off command line parameter that I tested, which resolved the problem.=20
-I am afraid I have only limited access to the system at the moment, and=20
-other than my question above, I don't want to delay the process, because=20
-the patch works correctly on your Haswell system as far as I have=20
-understood, and because setting intel_iommu_superpage=3D0 with your patch=
-=20
-is the same for all Haswell systems.
+- Reject a zero-length BLKSECDISCARD range, which otherwise invalidated
+  the entire page cache of the device.
 
-Best regards,
-Tobias Laas
+- Bounce user PI buffers for writes when the integrity profile remaps
+  reference tags, as the remap otherwise wrote to pages the caller only
+  mapped for reading.
 
-> Thank you for listening to me.
->=20
-> Best regards,
-> =C5=A0imon Posp=C3=ADchal
+- ublk selftests build fix
+
+Please pull!
+
+
+The following changes since commit 5a29cfaf51105039d156dd8a61d2783e8b653667:
+
+  Documentation: block: document error injection delay feature (2026-11-18 09:06:32 -0700)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/block-7.4-20261127
+
+for you to fetch changes up to 348d25516523c3edfec477d56abde2b2491dbf9d:
+
+  block: bounce user PI when writes may remap reference tags (2026-11-27 20:15:27 -0700)
+
+----------------------------------------------------------------
+block-7.4-20261127
+
+----------------------------------------------------------------
+Hungyu Lin (1):
+      block: fix discard alignment for non-power-of-two granularities
+
+Sasha Levin (1):
+      selftests/ublk: use the configured kernel UAPI headers
+
+Zakaria Belkadi (1):
+      block: bounce user PI when writes may remap reference tags
+
+Zizhi Wo (1):
+      block: fix BLKSECDISCARD zero-length range causing page cache invalidation
+
+ block/bio-integrity.c                 |  5 +++++
+ block/blk-lib.c                       | 28 +++++++++++++--------------
+ block/ioctl.c                         | 13 +++++--------
+ tools/testing/selftests/ublk/Makefile |  3 ++-
+ 4 files changed, 26 insertions(+), 23 deletions(-)
+
+-- 
+Jens Axboe
+
