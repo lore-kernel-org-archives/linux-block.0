@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909241;
-	b=0ef0FaCs5eM1FAUQ0P6gGik7CPr06YcTLyXWMstvaRhvuiiEScsLgI3Kf4zve/tfLYRx
-	 kTZP9D9b1KGOqMNnQExCZS3GX4I+W3cv7zbqQ9AaM7rtWaUfOHWPW/SkHkdjzS2dsqbAt
-	 SNcFdQOKVaUl38aJQ/0rT9mZb5DUyG1oXliXr5jgYGiHFeGWBiWyk/0uMFd9tmBOX00RK
-	 9smT8eN3HRNDW1ANqkK5iAXTaAmy1KhyI2LLY4OW0j2qtWyYNFb8Zd+W7VqIYlBQtoYqw
-	 /fILKrkOGUsoATVGZk7Cdv+aVv2qHZZJEY9IRJxBpOC0IIqVEMNlvqk8LWd9rcGTlcw==
+	t=1795915957;
+	b=av4Q/7XPSmwnOBGOg77rNhAAyLcZBDPF/BtyfmlAzmtCXU+zQrRNKlwRrvOmVvzMBIEs
+	 aAjpIyiTSt/gbFpT45vjPa53R4NJv+JqKIvNae5dzlJdVPr1HAbgUGtBX/dVmsbZAn8ky
+	 gfIou6aeY7aD3teY+hz9lxYF2eFBsR6c29nyVMjAQ6WztIX4DmU07LuNuKYJ+kQD6zMeP
+	 u2F9x2Op5vp1P5UkhsNr7H8mFwx3NEo0pK0ayW5+QgRWakQOefckp4XQXrnXo/IWjt34S
+	 0FQp/uhw0mEDnXYOO23JvRi0Xdn431PyDLSbSOcPCbfcsvFNEu/+BsPVhPdVBj8CRLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909241;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8PmnhVIuIKY8G0g86sviJVK9YUTagNxD01L8f+dCJ2U=;
-	b=EsIitPSiV9m8YmEfaESaFc1PWixew4Lbn7Mn2uQ/taVTno0ZTzw+v7qRfu8zVhWZds2s
-	 oOaLnxK076+dG3/AR/kLEj0aMcnvtqlYgdzSYgQHguOorrrnt+0n1JxY5/pWemdIdZ8SY
-	 4/AnyT4H2NJtqOvu7txWG+Y3fBspfcLsXkMEOG5wL1rw6LcT14+2brC20GSpTOiie6vLY
-	 3/HDEpPOarmWvXatxFE0QCwLf6RcNAl/QLAaBgXveHtKYyqfemqzoScrTO+yyPjALAuPp
-	 Kj1eEtv6JCsl7zIeTTW2Xf8cyMsY4/EZcBihtTND5NWGwsx7cDy1mvlzD+JYy4CUERg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=iwCD586xscxk653CvE5prp+gY5anzu7ATeat8TuhkKU=;
+	b=pLYntslGpUG1vZ/TBhxT6/Zhretm+MPCHTzoqv/rO4DEJktcYV4QmPDPvjowpT9R3Hw4
+	 Ss/irgmmusiTp0VEWd6UizhPBpPGP/lbFI8o02qR4oKQOQ8J6U7/az7XuejudCMMeQWRY
+	 f3Yx6vKotta8nRVEiUAZxgpkF7wZ0Ek53TzFumxthOB4Se5FUa6gAr3lvKrfacf/nly01
+	 STa5nj5VhuZGIbKuhVMA8V4cTwfHS2djolYopqUJcVm53o9obm5e05S4nB0bPravBKWOJ
+	 oy76RLnahC1KRT/HSxVWGtXF7B2ZEYhmqMEdGyZpK95uvfQpXghdkDPwnetDpcM3ZcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3Lrp9CK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Ki1B8xJs;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E4F606A339;
-	Sat, 28 Nov 2026 23:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CAB606A31C
+	for <linux-block@vger.kernel.org>; Sun, 29 Nov 2026 01:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17CAB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3Lrp9CK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2D91F00893;
-	Sat, 28 Nov 2026 23:40:39 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Ki1B8xJs
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1415868866b.3
+        for <linux-block@vger.kernel.org>; Sat, 28 Nov 2026 17:32:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795909240;
-	bh=8PmnhVIuIKY8G0g86sviJVK9YUTagNxD01L8f+dCJ2U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=i3Lrp9CKALiBSz+qf46ep3ACeZGa+4Mrol5JQKStAvsRUZANY1VmDU+vRu2tl5UpU
-	 1gQUoV0lu2bIzUWx1RprAnRfFdnXvUzJNpLHp/GpvpglY7EYp664QtE973Q04vxSV/
-	 5YuJGyTnMRw6CnezmD7poHjsgsh60WcwemfsIDwg=
-Date: Sat, 28 Nov 2026 15:40:39 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, Rasmus Villemoes
- <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, Gregory
- Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn
- <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, Ying Huang
- <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, Oscar
- Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, Kairui
- Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens
- Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, Mel Gorman
- <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- "Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen
- <axelrasmussen@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, Linus
- Torvalds <torvalds@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Suren
- Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei
- Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, Yury Norov
- <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-Id: <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
-In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=linux-foundation.org; s=google; t=1795915954; x=1796520754; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iwCD586xscxk653CvE5prp+gY5anzu7ATeat8TuhkKU=;
+        b=Ki1B8xJsQQf9Kuiyqc5xPa/eamyFZfDwTPxgfwxly+4nyIVG0QnnW0x7VruOevrFq4
+         usyKU9+Qo5XZfy6vBMfWmxumBV754kR7UUgX1GA/8khbU/caCtH1Zd1rpeuSMdL/j/2w
+         SG7km/5advEEBxtErHfDRDB/WrPb8H55xT5NY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795915954; x=1796520754;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iwCD586xscxk653CvE5prp+gY5anzu7ATeat8TuhkKU=;
+        b=wqpQK65YIkvGNCYSbNv29aU2aSVxEih0hzaLfVSD3rD9XEZsr1QpjJnKsrnOkHjd/8
+         0SxPD2csIKDgGFzQAVAiTxu7bsTJt89f4OAB/LPxkiG+HW5IuLaWCXsZ+GbkjqIKzHQe
+         p2BYVmE7lToBkzXgdthdFDjF80F7MmN3249X1CTFQVpNcqLCp+U8TFZ3war8uxGBLAFV
+         8p6FknxifFwPl0qTkpugN+jLgb0N0B85t3aq3ExRG3Bkf3tOmgBOewSDncxpS/AKDGxm
+         9Xw9CVEgPJHwAfx9+ZkgVUQidvF7fZobB+HFmSPcq6w5MfkCni9owmGnDOogYQjk7y9F
+         sYIA==
+X-Gm-Message-State: APuU4Z8DwklyBODUz0gdzu++GFBMwHJ65vVdFP3H2SdsbOjiZfjqGrQe
+	JU4CyvIMWXLhKaljO9qTKuZQGTQqrliVmcfz/q/ypfi+abgOBNFBvPA6UHe/wBSxlt5t3faC7/K
+	SPBvHZok=
+X-Gm-Gg: AZFdTZdzl5WAPM+6ekSBnNzePxlagElFDkt6K2jqkvhqt3k12ZWVJYLDCU0L4e49jcY
+	n512N427beaMlUDbkJBSyIq2TbBiedCXu2tR/jtxhnnjkz107gMKX3sVEp5U5xG+EG3Iv84/Ttx
+	De15LvKkUyslT1Ay+9fi9EskwjJs5nffvW7aoEYWvIWACBgXidQLAdP0dYPe7rDbtnhIHxHKwFm
+	PpXPI4m1MwTwnUWTtNetJ13u/tLdeNBjPUdKYM4McI+Km52iass32g4dMx3g9f33O3VT2uDgzDk
+	bZzduwqxxJPUFkUiqq5wR6rpM20C5qLQhPtccNH6rtqBCpPMjtN5JZ3nsn1x37F38VBowLB0YXN
+	ERzIwFk8/4xaXv9Y0vcvrxp7DTLAZvFY68Y5kezTCY+DDYYODXn3/UrM6QvDliJP8JvEhW4H9qJ
+	Rj3SboI4ub/zmf/iA2tLaVFQvVHyOXEAsKfIIdomR8ZB4UzLS9/23T7yb4j4QBHORHvpq87Ec96
+	LbR8+7iCmxF6EUziK6LHNDwwedCGoZQLXOdhCbf5pdFupnCgM45IpxUWF6XkD32KsJIrWAWPh5C
+	S705qkqhtWyy6slC/OIYqJ2A3Csh9hqJTsfRuqKIfGLGJa93X1qI+353cUxJDtLNwgj7GV4WY3g
+	wH90=
+X-Received: by 2002:a17:906:6954:b0:c25:504a:1e25 with SMTP id a640c23a62f3a-c513a5ebc65mr1842018966b.13.1795915953841;
+        Sat, 28 Nov 2026 17:32:33 -0800 (PST)
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com. [209.85.208.46])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aeca720sm1006929066b.53.2026.11.28.17.32.33
+        for <linux-block@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 17:32:33 -0800 (PST)
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so7514041a12.1
+        for <linux-block@vger.kernel.org>; Sat, 28 Nov 2026 17:32:33 -0800 (PST)
+X-Received: by 2002:aa7:d849:0:b0:6b6:e6a9:bf45 with SMTP id
+ 4fb4d7f45d1cf-6ba37cc0d05mr14961421a12.5.1795915953294; Sat, 28 Nov 2026
+ 17:32:33 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -75,57 +91,25 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+References: <5a6a58ee-f07e-40ae-8601-0f4aa9a6f4fe@kernel.dk>
+In-Reply-To: <5a6a58ee-f07e-40ae-8601-0f4aa9a6f4fe@kernel.dk>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Sat, 28 Nov 2026 17:32:17 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whexm9p=mMV6-0XrD5jQm3GZYc8Xky+eVxk_ZbvWDJ0cg@mail.gmail.com>
+X-Gm-Features: Aa3M54qjJeoSeKlgptbQgQJ_g4T4X0sf11udsFrYA6auF2ys3RPiS33BLuFhHEA
+Message-ID: <CAHk-=whexm9p=mMV6-0XrD5jQm3GZYc8Xky+eVxk_ZbvWDJ0cg@mail.gmail.com>
+Subject: Re: [GIT PULL] block fixes for 7.4-rc5
+To: Jens Axboe <axboe@kernel.dk>
+Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 27 Nov 2026 18:01:17 -0500 Yury Norov <ynorov@nvidia.com> wrote:
+On Sat, 28 Nov 2026 at 15:26, Jens Axboe <axboe@kernel.dk> wrote:
+>
+>   git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/block-7.4-20261127
 
-> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> nr_node_ids describes the runtime node ID usage.
-> 
-> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> actual number of nodes is typically smaller. All nodemask functions
-> currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> on every traversing operation.
-> 
+-ENOSUCHTAG.
 
-Thanks Yury, this is a worthy effort!
+Forgot to push?
 
-
-First thought: mainline Linux defaults x86_64 MAX_NUMNODES to 64.  But
-99.9% of our users say "well that's crap, let's use X instead".
-
-The below is unreliable and very approximate, but my LLM's scouring
-turned up the following guesstimates:
-
-Who                    MAX_NUMNODES
-RHEL                   1024
-SUSE                   1024
-Oracle                 1024
-Ubuntu                 1024
-Debian                 1024
-Fedora                 1024
-AWS                    ~1024
-Google                 ~64
-Microsoft              ~1024
-Meta                   ~64-1024
-Tencent                ~1024
-
-I suggest that we change mainline's default so what-we're-testing
-better represents what-they're-using.  This somewhat offtopic, but
-wdyt?  Would such a change affect this patchset?
-
-> This series switches the kernel to runtime length of nodemasks, which
-> also saves up to 8K of .text for minimal config, and accelerates basic
-> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
-
-I'm saddened by how many instances of MAX_NUMNODES remain in the tree! 
-I'd love to see that become zero.  But that would involve using
-alloca() or its equivalents.  I think alloc() is neat but I've always
-lost that fight (LT), never really understood why.
-
-Series looks nice, applies cleanly for me.  Sashiko said a thing
-(https://sashiko.dev/#/patchset/20261127230128.111933-1-ynorov@nvidia.com).
-I'll continue to monitor, see what reviewers have to say (please).
-
+             Linus
