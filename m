@@ -1,53 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979438;
-	b=q58UaQRDDbOMRQFIN674kVbwjNc3MebyR03jV0CpR5lq59TyjY6kmszMXFLyNtzzzzwA
-	 PDcgyuHVj9sFACZa7snt5KVLdGw3arpib4ahDQZZPBdsLzZtDpEVOh75xrkvnysGF7zPi
-	 mbRL2v3kCmfUtAVMBdgXRE5JAAgcwAjMQlkArqSwiOptOjSrI1sSoRVvZiJ1flWqah5tP
-	 nzxywRjf2k27ojmn9jxKSXFao+3oUHrXR8O98Q7g7Amdpk7o/OYpj5M8uJXejGxdUr6Ba
-	 qJ2taAaxl6syMG5m3cVZ/yeZgEDT70uF0VoHEyHZuE/hch9Mr4LFqQAjxqRc49MJ9Gw==
+	t=1795988758;
+	b=mPfzoh/bCl6QIeC10+1DcEA7LGqxmrBPh5830D7i06AzyKjZrVrCga8xqQfX7hEtpTpP
+	 2uu5s2kUL2rmG9r2M6P/phVmTDawkzJI5xSHNJkyztYd1LjwwRXq4TIPqwqSYWYdi67hV
+	 RPvY6Xjpcg7/8L+lV+q4ZCEgtyUkiev6GACFFa/fojI+MieUw2YyVkoqDgMIG9ku5+pAC
+	 TBUnZ8lmrDjEtsovpQ8pnkDk0NCr22jrfduu5174pT1Gw2RJgphZ9FlD+zharj8KJc4LR
+	 4dsjf3+bbcr9AxKlIczYv4g+RgJTksoV0GmGrOkZC3W8c+KV6O4mNB/mi7LzMfO4Qtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979438;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=klg+tUhTup52UOVun7jgtIw6hAhw/+mzeUdZoEbq4dQ=;
-	b=kci1niqWJveOi/NQ833APNoZkmge5I4vg/dy+yamjQZRJ3mrXJMbhCET0gXS3sV/lGKX
-	 iFNIj97hFCBZcJs7odm2uMlT4LuwRB6GQSi8xIq9obA54F16ynU2jL9/M7MYdYVPWyDIE
-	 iLKsZ1cN0g3/R2ywKZkjm7Aj80631c+lH7BKfQnoaVssOaYhJhNkC5RRNlv82XLcZ5SEp
-	 sZDZ8kXg0ouzxU8Cy4MWmKUvPjOusOLyy/UDxwH21IrPIvSg6C/KthRKwm9+kIl+ND0pu
-	 5g85EJytCfVC22t2PqsmFTaCjPpM233U9sr5FJG8kT43XD0rg5pbMbo1+qx2YaNaNqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988758;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WydxnKd7YqXil4CKJX7u9NWagiVqq/Z2S3wUwB9Mk+g=;
+	b=WsO5rqs8tGnIC/Oyo4qImKNagxWYihe3po0mmth6brcEdoYmKT0MoUE4UQ6lAFS2hMq8
+	 u6KlkpN1wdb8dVCkxBrEa4E/eSrae+y23qDVFMNRYyvvSL5hiRk2wACs1fyC3y80ZwiAu
+	 wQdwPuqdZiRpi6YG0Asl23ndKZIL1dsIx6awcinGjqe1nBYP/MK9XZkyEhZ/6AgRw4/vX
+	 YMjbw0rRd3lDIIXwKCR0EQyDXWtLUgZRsmfqwjQqiMpmWbtBiyD+NHLC4XScqwI9+SXQx
+	 xUnKyJwb4KlBSSZv9xDdFK0D46iNRTZ65myc/EWG4i0YoT5yldS4NVnuS7Ds8+gQ4Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2Ey9Ur1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovEPlVPR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E085D606A680;
-	Sun, 29 Nov 2026 19:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D11F606A31C;
+	Sun, 29 Nov 2026 21:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2Ey9Ur1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1937B1F00899;
-	Sun, 29 Nov 2026 19:10:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovEPlVPR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E461F00923;
+	Sun, 29 Nov 2026 21:45:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979437;
-	bh=klg+tUhTup52UOVun7jgtIw6hAhw/+mzeUdZoEbq4dQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E2Ey9Ur1Fsot+RAE49TP+YgPaGRfVbCEIxOHDlpwX63xEzd8xppJobWaMntkv7cRo
-	 RxniXcCgX/4msmaamsolzUh4kqGZ12JarfJTnL6nBUa8Rn7ZqD6YRv3/53c5OypC5L
-	 6te/4dfP3EmcgocVKNADBHjBbH9o2MXIQ50r4aw7HPWknHmQiohOjrHYHhH1hG2uSf
-	 +KnbhKBGGG+H7lb/bzvOq3kcLOnYchaSx+AtVIKY+qiBH2zjUZGOq9D0MA6jDmbMmY
-	 teX/uy93xx/iuwbmBN7jwuZIOE3G4OQvGb745fRBny/8jGAW0zzXipYlnUSE98EfHB
-	 cgJj3syulesUw==
-Date: Sun, 29 Nov 2026 09:10:36 -1000
-Message-ID: <e7400e9857d370843a5e9f099ca470fb@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn, ameryhung@gmail.com
-Subject: Re: [RFC PATCH v14 1/4] blk-iocost: add BPF struct_ops cost model support
-In-Reply-To: <20261118131029.797007-2-cui.tao@linux.dev>
-References: <20261118131029.797007-1-cui.tao@linux.dev> <20261118131029.797007-2-cui.tao@linux.dev>
+	s=k20260515; t=1795988757;
+	bh=WydxnKd7YqXil4CKJX7u9NWagiVqq/Z2S3wUwB9Mk+g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ovEPlVPRUlXuxxoSNPyQLRKZ4TqStAmqGFJpIOlZSVH23Q1BMCOOuC2Qtrw4v/OQP
+	 Orj8RuSh4OBeUPnVC1BslEK70gIH05WMaUDhTOP+eU1tHYVu7vk2CEdg/qkie4Y8Fi
+	 kBMbRI4lA4UVYikiiBaL2pluzvrSmz6VwigkKelDLHGxMqNHISYAF9l7Le2VqmHk3Z
+	 upsjEK4C67zarMwWtA6C5TDKih4JN8cBv2eISdzOSfcn+ldWXh+y9veEIgoT39ch+8
+	 ObZw6i4oyoPlV1LpSRJK50gPvJ7asASitknHr/uf4H+kJ5erF1Nm//42wUYYMLQype
+	 uoiiIvqtpDEew==
+Date: Sun, 29 Nov 2026 22:45:54 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Aaron Tomlin <atomlin@atomlin.com>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
+	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
+	eperezma@redhat.com, tom.leiming@gmail.com,
+	ionut.nechita@windriver.com, corbet@lwn.net,
+	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
+	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
+	nick.lange@gmail.com, marco.crivellari@suse.com,
+	rishil1999@outlook.com, linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
+ isolcpus= boot parameter parser
+Message-ID: <awydEtc72pVlMgip@pavilion.home>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <20261129045436.255364-5-atomlin@atomlin.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -57,73 +71,49 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261129045436.255364-5-atomlin@atomlin.com>
 
-Hello, Tao.
+Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a écrit :
+> The "isolcpus=" boot parameter parser in housekeeping_isolcpus_setup()
+> contains an out-of-bounds memory read bug when handling unterminated
+> flags.
+> 
+> When parsing the boot parameter string, the logic expects flags to be
+> comma-separated. If a user passes an unrecognised or legitimate flag
+> at the very end of the string without a trailing comma (e.g.,
+> "isolcpus=unknown"), the strict strncmp() checks will fail.
+> 
+> The execution then falls through to a fallback for loop designed to
+> skip the unknown sub-parameter. This inner loop consumes characters until
+> it encounters either a comma or the NULL terminator ('\0'). When the loop
+> terminates due to hitting the end of the string, the str pointer rests
+> exactly on the NULL terminator.
+> 
+> However, immediately following this inner loop, the code unconditionally
+> executes str++. This advances the pointer past the end of the string
+> and into uninitialised memory. The outer while (isalpha(*str)) loop
+> subsequently evaluates this out-of-bounds memory. If the adjacent byte
+> happens to be alphabetical, the parser will continue reading garbage
+> data, potentially leading to undefined behavior or boot anomalies.
+> 
+> Fix this by adding a bounds check immediately before the pointer
+> increment. This ensures the parsing loop cleanly terminates when
+> reaching the end of the boot parameter string.
+> 
+> Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=" to skip unknown sub-parameters")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 
-On Wed, Nov 18, 2026 at 09:10:26PM +0800, Tao Cui wrote:
-> +	const struct iocost_model_ops	*attached;
-> +	struct bpf_link			*attached_link;
-> +	/* either NULL (linear) or ->attached */
-> +	const struct iocost_model_ops __rcu *bpf_model;
+Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 
-Can you put these inside #ifdef CONFIG_BLK_CGROUP_IOCOST_BPF and go through
-helpers with stubs where they're used outside the struct_ops code, e.g. in
-ioc_cost_model_write()?
-
-> @@ -2657,6 +2723,41 @@ static u64 calc_vtime_cost(struct bio *bio, struct ioc_gq *iocg, bool is_merge)
-...
-> +			cost = model->calc_cost(bio, is_merge ? IOCOST_CALC_MERGE : 0);
-> +			return min(cost, VTIME_PER_SEC);
-
-Maybe calc_vtime_cost() and calc_vtime_cost_builtin() can take IOCOST_CALC_
-flags from the callers instead of the is_merge bool?
-
-Also, what's the justification for capping the cost at VTIME_PER_SEC?
-
-> @@ -3535,11 +3680,12 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
-...
-> -	seq_printf(sf, "%s ctrl=%s model=linear "
-> +	seq_printf(sf, "%s ctrl=%s model=%s "
->  		   "rbps=%llu rseqiops=%llu rrandiops=%llu "
->  		   "wbps=%llu wseqiops=%llu wrandiops=%llu "
->  		   "flushiops=%llu\n",
-
-ctrl and the coefficients describe the linear model and don't mean anything
-while a BPF model is selected. Can you add a name[] member to
-iocost_model_ops and print that instead when the model is bpf? Something
-like:
-
-  252:1 model=bpf name=<name>
-
-> +static void ioc_bpf_unreg(void *kdata, struct bpf_link *link)
-> +{
-...
-> +	/* del_gendisk() is in progress or done. ioc_rqos_exit() detaches. */
-> +	bdev = blkdev_get_no_open(new_decode_dev(ops->dev), false);
-> +	if (!bdev)
-> +		return;
-
-Looking the device up by dev_t again here is what makes iocost hold its own
-reference on the map and handle the window after the bdev is unhashed. I
-wonder whether it'd be simpler to make .unreg the only detach path:
-
-- .reg keeps the device reference it already has and stores the pointer in
-  a private member of iocost_model_ops, like hid_bpf_ops->hdev. .unreg
-  reaches the queue through it and drops the reference.
-
-- ioc_rqos_exit() runs under rq_qos_mutex and can't detach the link
-  directly, but it can queue a work item which calls link->ops->detach()
-  so that the usual .unreg runs. It'd need to hold the link for that,
-  maybe with bpf_link_inc_not_zero().
-
-The link holds the map until .unreg has run, so iocost wouldn't need its
-own reference on it. The device reference would be there only for .unreg
-calls which run after rq_qos_exit(), from the work item or from a link
-close racing the removal. Can you add a comment explaining that?
+But this should be sent seperately as a fix.
 
 Thanks.
 
---
-tejun
+-- 
+Frederic Weisbecker
+SUSE Labs
