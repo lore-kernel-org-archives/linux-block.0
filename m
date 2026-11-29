@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971402;
-	b=2/DhgcA3iemrn3AvMjT7eeMdv/Zi7BA09VZb1elaMeOB6YelPQzWOx7lg6CgIbEPihjJ
-	 NAFqmu32eVrarbDyT+zL/8WoO0GgvJGQ3f9Jm4oV3JPV4opAKy1TBETXxGwNmeU1Kms1R
-	 yhkmSaSwL/PpH14zixCdWaDAE3EhQ8REXj58f3m8fYJ6jhYRgIXk1gW7fsm5pZ+50mfRe
-	 PpuF6KzfRCp7gSmRBumzCB055UX2JQq6MegkffgkGx6eTB39cU8V7hEZBRaEsf+vh+lfF
-	 lb7l0xpvco3UelnXckBlQdYjbExcsQ0K6lWDloBkSvE5rQ60tvYO8eWS5bi5SbWxR3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971402;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
-	b=ni9S2973XNA16GqhENQyxHk25/crWfXtSaIXxHbGypVZn7WGHCa1cX/iqtkHfl4NsDfi
-	 ETsA+xccfPWE/yxUF/fB5k2VJjbxQiO+fLi+GeqrdjLaLs+YXqrOpIupRGqeX3r7iYl7x
-	 /ZK0Yr/YewbeulbWpQpVm50fzmdwEV/edEdf1IATAFOL/WsKudUXAMDqGfz0K3lyE7a1c
-	 k/59tUBoCz9lJTQvXIP4LkZRraGN/T8kPjFwdfiaL8M0j0fp7BlQHvMCR6X2yy3b5Sb8R
-	 kZXK/Wcfr/grwAGmW4aDWeKSJZ2hFK39XnfPuwg1xV1nUNJGeKBKP543Q7/2l/icWoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795975316;
+	b=hnn3WOR0q9oRd5aac2/QjWOHCxEawgU7ypvGZp2wVrSMoTQ2BxK32uSSqZ5TMiIFbvj+
+	 zUDEek2rikGwUTy1ZNOHteqGZbM9m7ymp+PAwkTeXY0pQhM/DrYSh1H4RUFJ2pn+j+yRv
+	 ZUpBOs8TvoX/WIfMQeb7MJli4VyR78/e6XEkFWiCt+SgIxtSnKQsim77uTALd6zikTXvW
+	 M3WNWyl5uul+/ojfph5MPFHaCwpJrVvHrtC9SdG+DQ8crchhmAtWVFiAaZOZw3ZFp74VU
+	 OJhto9R2H7Tra4/4IG7b8Xtc7cvR0QI2YWyZW1UoJz2X8iBjmS8UF299rhBuWeCqkLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975316;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7FMBVRWr1JcluJooK/aCBEvndPXHPSlhQTiBgr+RMfc=;
+	b=SqfGXSQBjtlH9Nxalggq10GZaUelMjqsQSfEJtElFSvK3fwfvuQZCzOnmZ4yRJ8R//jq
+	 OLAEu4RFzF8zgPTpTbWso9h6KpCoSRMAbRR4ALXAyyCa2ZZfoF5Sqzm9AukeE96v12fOL
+	 B7vxuYhdOLORTfZiou3NFs0ufJQHSDQlZ6+FlU9LWs4FWVcAAd7TaXO/cmx8LBl/tzwf3
+	 IutZSTznG769KtUo0WnlfSrf7xZChqOg3YDGiONsycne/CFBceahbHkikxCUHDKW95luI
+	 HWvnnZZjd5epABngzaoPNLS7YRQTgLRDz4c2mSl66mNitexgjWijGpxZ4iCS5vA1fvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwrC+gnD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A11606A31C;
-	Sun, 29 Nov 2026 16:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A11606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F0D606A33A;
+	Sun, 29 Nov 2026 18:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Be1S5wGW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1795971399; x=1796230599;
-	bh=nD5EvpaF1mdH7HV+Lx433zBiVBPy3A4ns4jG5XB2n3U=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Be1S5wGWtwOlRW1I5cJEy7qnduOPCKo/oQ71R4kB9qpU6IdvJpV5x2XrRNMDjslfY
-	 WzwrTUdo+ZZ/uZxLc0TgkyzN8wDl6sJrEqlj0Q/p/khaotTWZVO/DM5wxDnWHm1cvm
-	 3fyUOU/IxhikZhOeHdZSydGQYLcYUDYSh0VL2auDXnvCIPsVsYTxP+SfwKN2k4/AL6
-	 3u2xZpaGZ9ch0JX+BwGcWQUx+k0TT20oof8eeKNd7ibpyTX284nJhHo0NZoV6oNCyz
-	 M+Mq3Xp3cjmjno8HEODGjYHE4xODKHniRSGUbXOX581/QeyyYR0z5o1zqLhMSIM0MW
-	 mJLaxZs+x6PPQ==
-Date: Sun, 29 Nov 2026 16:56:32 +0000
-To: Tobias Laas <tobias.laas@posteo.de>
-From: 70sp <70sp@protonmail.com>
-Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <q2-gzKUAywuOpFe0uOGmqk1m4ShU6YealA4TdH-gm4TU3kdaiWOTiSDo7VeDWL9XQPB7I9LqvA1_1yVUhWNfZTC6I1OrxnNhJ-MhtPgyERY=@protonmail.com>
-In-Reply-To: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <8af3946c0809f007bf0669ec82f701ec@posteo.de>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: 8642df8d1346ddf243d8284041e262de9aa3b2e8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwrC+gnD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795975316;
+	b=UoNfoRoa9Jz6yvs4CTL/f9YWKpOL41tQ6+koWjunp+VtyOuF4VVaKIYWBWh0d5yjMyA6
+	 3utatAKofYxwVWmWRdUk/1XQVmNp43OaH8KqfefarxD5Jdy5RxBPPXxcodHbscfKzAMg4
+	 91PgfDb5rM68fW/ioohWx48rosC2PSys1lKoEuOHaI3l7SY6Rw0kJXelmZ4iislNE1Bua
+	 7i9+IbUN072lp4sCNSpzScSqGRvEF1bm7yVMXkKVz/+aur9GEaIrdxodt/FGDQ7LwtlYS
+	 UNMJ9+rWaD0XeQeG4P46smmkaIwP4TvEvfbZ03JBwb+TWfmqVkFUhCDgPtE2A9lNiTw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795975316;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7FMBVRWr1JcluJooK/aCBEvndPXHPSlhQTiBgr+RMfc=;
+	b=XFZMsgLpi9uLZucAsVRq9QrPc9KiCI/YakKsv1XpCHaH2rHaUi0FkBes7FugpH8yQPXl
+	 eGlx7j81pfuJQR5uRbAyYUZ2TIJwoiDwT3JgVkWgkBt+mnEJhwEUpX7+/U7XlWQH6Jq+V
+	 TO6psmEZ9ZQJnBi3ElVHhjk0x4yUTZh01tFOdGG5IYhJ+VGLIEMFz893cQf7+gQcIXcUU
+	 63KE6AourfVACEcYu/SHdZ35rrdfoCziQ5WzTE3vbj8IgEBlYJbDF/OTqtz7urWx+mVV7
+	 TzMR1L5VJTtLbe/wovwtvKsRAsBfzHd3F6pfp209nffmJLQkOKmaPllSw6l4TIypNvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 806DF1F00896;
+	Sun, 29 Nov 2026 18:01:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795975315;
+	bh=7FMBVRWr1JcluJooK/aCBEvndPXHPSlhQTiBgr+RMfc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UwrC+gnDXqzKPIoHz32k95/bKrh2zs54FnvZ4dpif6Y7tYmm2fbohWjcq4J9RID6F
+	 pjFuHEImS0wgW0LPClLC5+xJgUD92l4KRfzgE0kgsAU75ftR3/6i7aLTY/GDDaEVbJ
+	 vcQnTZcZ0QLDrsaPB8Zn5fy0zwoWG1MZtaiwIc/IJLzaM52s9g/RNWD/xKVRHMoApX
+	 pUdE6wja54gf0oXczuuFgGBTDbQOs63qnaNndiSzFlH5MTOdPV5MSzIO2e74SHDD7X
+	 uUekZ2ZaUvN+bJFNs2LFczP4vq9wMIttwQAFqBfau2XvzIvTDfNJ9eUdZW5o43uABQ
+	 9l0w291qwevmA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 049EF4E541;
+	Sun, 29 Nov 2026 18:01:55 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.1.y 0/3] zram: wait for backing reads before partial I/O
+ uses the page
+Date: Sun, 29 Nov 2026 17:58:39 +0000
+Message-Id: <20261129-zram-sync-61c-v1-0-01e080d45ad1@certik.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -64,67 +84,76 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAM9nDGsC/1WNSw7CMAxEr1J5jUsdqkhwFcQiH5cGQYLigihV7
+ 04CK5bzNPNmAeEcWODQLJD5GSSkWAJtGnCjiWfG4EsG1SlNpPb4zuaGMkeHmhyqbmBvup7croe
+ yuWcewuvrO4JuqZ3h9MPysBd2U3XVojXCaLOJbqxIOPoppStWvv37gHX9ALh4QyOmAAAA
+X-Change-ID: 20261129-zram-sync-61c-20feda041c34
+To: stable@vger.kernel.org
+Cc: hch@lst.de, akpm@linux-foundation.org, senozhatsky@chromium.org, 
+ minchan@kernel.org, ngupta@vflare.org, linux-block@vger.kernel.org, 
+ axboe@kernel.dk, shenxiaogll@gmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795975119; l=2081;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=A+9i1hX0s9Fs7qaRsUF0gZiZ5S6b2s8PRPHRPjuAkFo=;
+ b=hnIxPFG6NJguvTF7tfRCYgZAVmcYRIiCM2inp4MFr1MuH/TaVZNb4ERHxzWImFtI9B9ltHyIe
+ BppRUN8QtC9AVElp7hI9sDLMcgBDflwvZdExMFUwSxft9wzDqtVeGYX
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Hello Tobias,
+This replaces a 6.1 backport of commit 732fd9f0b9c1 ("zram: fix
+use-after-free in zram_bvec_write_partial()"), which failed to apply
+in <2026061535-fraying-pronto-cba0@gregkh>.
 
-> thanks for the update. I highly appreciate your high standards.
+On 6.1 a partial read or write of a written-back slot goes through
+read_from_bdev_sync(), but its worker only submits the read and
+returns. The caller then copies from or frees the temporary page while
+the read is still in flight. Upstream fixed that worker in commit
+4e3c87b9421d ("zram: fix synchronous reads") and commit 1e9460d132cc
+("zram: return errors from read_from_bdev_sync"), which never came to
+6.1. This series backports those two plus commit 1b1a4e4d6797 ("zram:
+read slot block idx under slot lock").
 
-Thank you.
+The one-line upstream fix itself isn't included. It passes a NULL
+parent to pick the sync path, but 6.1 picks it by partial_io, and a NULL
+parent on a written-back slot returns -EOPNOTSUPP there. After patches
+1 and 2 the partial path already waits and returns the read status.
 
-> I see that your patch sets intel_iommu_superpage=3D0 similarly to the
-> sp_off command line parameter on Haswell desktop&mobile, whose
-> datasheets (volume 1) all say: "IGD Intel VT-d engine does not support
-> superpage and BIOS should disable superpage in default Intel VT-d engine
-> when iGFX is enabled." I just wonder whether one can use superpages in
-> the default VT-d engine when the iGFX is disabled. If this was the case,
-> an additional check whether the iGFX is enabled similarly to Bart's
-> patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of
-> volume 2 of the datasheets) would be great.
+Tested on v6.1.193:
+- arm64 with 64K pages (the only config that uses the sync worker),
+  W=1 build of drivers/block/zram/zram_drv.o, base vs patched with the
+  same config, no new warnings.
+- In a QEMU guest, a slot was written back to a backing device, then
+  read and written with partial I/O. Both data checks failed on the
+  base kernel and passed with the series.
+- A full-page writeback smoke boot passed on both kernels.
 
-Superpages should theoretically work as expected when the iGPU is disabled.=
- I haven't tested it though.
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-Bart's patch is more universal than what I sent out in my regression thread=
-, after all, as I already said, I generated that one just to test it. I'd l=
-ike to take a deeper look at possible approaches to this.
+---
+Christoph Hellwig (2):
+      zram: fix synchronous reads
+      zram: return errors from read_from_bdev_sync
 
-> > I think we should wait for confirmation from Tobias and if it's
-> > positive, we can send out the final patch closing both cases.
->  From what I can tell, the patch is highly likely to fix the issue,
-> because it automatically sets intel_iommu_superpage=3D0 similarly to the
-> sp_off command line parameter that I tested, which resolved the problem.
-> I am afraid I have only limited access to the system at the moment, and
-> other than my question above, I don't want to delay the process, because
-> the patch works correctly on your Haswell system as far as I have
-> understood, and because setting intel_iommu_superpage=3D0 with your patch
-> is the same for all Haswell systems.
->=20
-> Best regards,
-> Tobias Laas
+Sergey Senozhatsky (1):
+      zram: read slot block idx under slot lock
 
-Since the "intel_iommu=3Don,sp_off" kernel parameter fixed your issue, I ag=
-ree that it is highly likely that the patch will do the same. The only diff=
-erence in the patch are the checks compared to just using the kernel parame=
-ter. I wanted to double check just in case something unbeknownst to us was =
-going on.
-
-I would really like to work on the final patch, but I sadly cannot do so un=
-til Friday. I am not going to have access to the affected machine or enough=
- time for this until then.
-
-So to conclude, if anybody makes a patch, feel free to send it here and I'l=
-l test it when I can.
-
-It's also possible to use any of the patches that were already sent out her=
-e, but right now I cannot evaluate which one would be the best or how we co=
-uld alter them to make them better.
-
-If Bart or anyone else wants to submit their patch for review, there=
-=E2=80=99s no need to wait for me.
-
-Thanks to everybody.
+ drivers/block/zram/zram_drv.c | 39 ++++++++++++++++++---------------------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
+---
+base-commit: 1ca1436ccc68275d0b43b6a730b3940fcc46b7c2
+change-id: 20261129-zram-sync-61c-20feda041c34
 
 Best regards,
-=C5=A0imon Posp=C3=ADchal
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
