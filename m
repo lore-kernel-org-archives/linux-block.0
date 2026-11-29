@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928180;
-	b=nR3sG5Fhb+hiRnANwmtrdw6u69ghrEvn0z0IieCK7IQZunM6bipOBWmbEXLY57NPf9n+
-	 mfvXibek6LZc0wdSfsYd6Co7FZNWYXYRsmZv/IExiDwJQ+rn9bJq5RPxALrh6CZBU2xhy
-	 31gbi38Q+FvngGrAA+WlN87DaG3N38SSgzGvFaDJK9MeJg0YmbeBbc5vj3ZyExiBQkzj4
-	 Hnso7I6qdG10xn6zlN6hB6PeQBnj91PlB2QaJhGhxHQeAv4zDbUKdtJiPEUrKcvrWKaTS
-	 KD2AYoDytz3vOCk2F4NqWV2boun/Y4hdF00AS6GoFbzcqB5QrAevHcR2RuIY6+a7Pnw==
+	t=1795937246;
+	b=X4YshMpsU8hWfhOfSCe8uJf7Nw2lixxwqna0DyaIsNM/IcNQXE/D8LOk6LBcH5EBgvNp
+	 DSaFWvOMA2ryBtBSXLlmD4g9H9EfYsjzXHjIfPXD5PRto+cHVjCBfqlSR5uBeB6PSLZnR
+	 7apHpRtdh6pjrtzf0HwvGdksb5ttIhTgdqHKqqDypWjtR5dDm/x4LdhZsSEz6w6JoCq4E
+	 y6WeSJHh7fbEmPATIRjgAz0ne2CCx6c4zdzL6WR57X0ajWP9sCjA2HWGRDskBkksMyWXi
+	 2lYS7UqUeHOQ19Xj0UvcQPr5QCwud8hco0d4nkoaHEBlSY7+KFpRpjf8bnCerHOrJYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937246;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=jxFcQX7+Cig034K9k4vVTRNlupkp+xEcXIET7Ltk2Ok=;
-	b=q7BnNpBS3GXEGPLKnoUdSNCCAfJ8quJuHRfN+ZY/TMO4la8lZjofd457rO9xNFOeH3AF
-	 wfqwL7b1/K3/JiXrV+c9ArzhuUDL+OdXOQR2BTdshpByEdxANJwvo9LPIkFPeVWYjfmyZ
-	 /Kp8QFGgVSDq/fJJLcFxAo5nuverHu09QJL5dL+PTeF8pJXqAqdnwJ4gzYzxN9aDp+Y1e
-	 vBuLvjEyRy4QbQPO35zi+ltfNlU/XAKzxfDQZbAkx6wWK3MElQmZtDGh42mJ1MQpVqojR
-	 sZNfnMbMHgnAUh3QFOe2HQUa+xtp32Ou1FhIf0Z7L3dCcQhGc6K/yJzj6REBXTyOZww==
+	bh=jGrq9FvxvG4RjJMbBJ1NEF9D6AryzAohjeeM/79arVA=;
+	b=j5aIZ8EJzD92mcLxepFojxi5dh2k9vhY9h5Z93p0wNSrMg60yVxx2UXSdRrcIoSQNYgD
+	 NOWHryQVxaDaV36fDfAnb1TROduFhDY/VAb+F3WDxlEKbBeaaR62LNPK0Vwdx+Lls/LJz
+	 IVYKnsX8L3wXD/Epasb9qsoEz2bv8dYTDnX0SSRJ7bSfDVpqnX4f+EPRyqGrMqIXWm+Wg
+	 f6l/HQPws18ceyackxo9LYHT5Qi1QMathN61bUTFzveUHeniuMJhBiHAMfC8a8bUd/Fkr
+	 6hj2sl1Ub6zU16fVeBUUrHWX+5YrOCS2ULLzVk95KSXKO1h6NifrAjpmhyjDnTFnvCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=3TZDBAmf;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=ohTbyX6d;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=rP58eNUF;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=TuqZJHtj;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503B3606A33B
-	for <linux-block@vger.kernel.org>; Sun, 29 Nov 2026 04:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 503B3606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CAA606A31C
+	for <linux-block@vger.kernel.org>; Sun, 29 Nov 2026 07:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3CAA606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=3TZDBAmf;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=ohTbyX6d
-DKIM-Signature: a=rsa-sha256; b=3TZDBAmf73CTn+HOkBvh3NS+icTns08VSYyHdG97FJb7YZWkqboraRJpjDcTRfncSjLh+gqsUUE/v4suIHEV0604sts7r6oRwxkTj5QyS0ZX/NatM2CFc1wPPCdGWyAJ3i2NoQoSC/1GgC7QCn5Ttp2MOUk/CZmKmg90ySghGEw9dkLGm4m097QqiJ5tjti60WjkYQYBqJBXq7ekeu8MCIy2DDaowgBf2DbvbLKHJ08DyNP8B0qWWL//qLWtPesbE7haXerL/NkcE64HE9pKEvMTR5VGfcnFKyOEQJ4ulTTpOOwzHJ79P/oipOaX/Bai0Tb8l5mBerpt5Sh5UjswRw==; s=purelymail3; d=atomlin.com; v=1; bh=jxFcQX7+Cig034K9k4vVTRNlupkp+xEcXIET7Ltk2Ok=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=ohTbyX6dMZKqak1TeUCU+jMCzqc3YqjOhyXPJ/ewOV9rO+SBLHhpCrpuh9YkvhD+3uCzNztUaAn0uDrZr21g4DUbyviweLd0ifidYWbUrcrx4baZWtNwhfqMSTWPAGXFFFmQOZT3hy0wGkVIHX+7n+7yImqsiF+AmJtztFdEJtEgd2Hiyggj7k3ugRkXmY1rvfuczoZf9rQ0n3dIS08cB36bct59+hkjaSUKWaP2sKa2xuuQhgyM7khL33dV5T335OMR0ZyLPlBxjg8c5tq6aFCa72STp1YQc/R/lpSpPlLUzfZUkPUCLAYSirDlw0pvconz70EQzE75VhFES7vssA==; s=purelymail3; d=purelymail.com; v=1; bh=jxFcQX7+Cig034K9k4vVTRNlupkp+xEcXIET7Ltk2Ok=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=rP58eNUF;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=TuqZJHtj
+DKIM-Signature: a=rsa-sha256; b=rP58eNUFjfNtQzLvpodcUEO11hJEFRMheoiV8Kb6Q3afe+C33uq2mc1Wzj5YgyEgmhuqhv2A0kPyYVZkyIwfuG+h+DgrCI5CVk6KGxcGxrANnEQZ00cWxYnxELtXSZupYIZ/oED04Eu1ihGgS8BgUmk0FoUsTnv5tRoCOsyEEZMMGOAqyErVeuDNw/47QzkbB0qD9FIXM5cSoHPXz8dHz4ZaMgIx33TcJ389HupOQptNc6DMH0oHrBgaAVKInuMwt7Hmnu4xRhpUFkjeIiQZlKhHwMCodj3Oo48cX2Nv6CtiVHRfEvnCqSYsUGVm8kYNcb8vM7U/YmIj3R/BeLTFYA==; s=purelymail3; d=atomlin.com; v=1; bh=M7BkVUGAqybIHgBhGj5tGcsnXTBD1bvZcdkrGI0X8HU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=TuqZJHtj0WlU0lfKINHtuZ2v0vk+x3YbX24292JJHlXEV98ffF26B+MC7YwHQQjnJ/Xd/CCgtVb0zw1YSkcIIPQ9fpM+2dmM8c1LQeUlWdx+zge8EG61DDr6aCJxnny6auvP56Qa7SC5iHDRY56vLjp465YEcMhnDd0hD5uUV9fZ4c3Wvi4vlOhdO6RyymOsb7gxqGW5em3PZYWYlthOGI0R2/VTXEMOLmwr2WHxprqwPQb1eWzs3M4uaC1b7T+3oKJsJJIpCuzj3EHr2f470J6rzW8qA5RcnUVyIN/kNYCUJBQ0tKgB9wi9Ocah+G+nJwNTWuSuzA0RWQCxCUANTA==; s=purelymail3; d=purelymail.com; v=1; bh=M7BkVUGAqybIHgBhGj5tGcsnXTBD1bvZcdkrGI0X8HU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-block@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -284714038;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 184166521;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 04:54:38 +0000 (UTC)
+          Sun, 29 Nov 2026 07:26:14 +0000 (UTC)
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: axboe@kernel.dk,
 	tglx@kernel.org,
@@ -82,9 +82,9 @@ Cc: atomlin@atomlin.com,
 	linux-fsdevel@vger.kernel.org,
 	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 01/10] scsi: aacraid: use block layer helpers to calculate num of queues
-Date: Sat, 28 Nov 2026 23:54:25 -0500
-Message-ID: <20261129045436.255364-2-atomlin@atomlin.com>
+Subject: [PATCH v17 08/10] genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
+Date: Sun, 29 Nov 2026 02:26:08 -0500
+Message-ID: <20261129072612.257915-3-atomlin@atomlin.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
@@ -101,43 +101,138 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-From: Daniel Wagner <wagi@kernel.org>
+At present, the managed interrupt spreading algorithm distributes vectors
+across all available CPUs within a given node or system. On systems
+employing CPU isolation (e.g. "isolcpus=3Dmanaged_irq"), this behaviour
+defeats the primary purpose of isolation by routing hardware interrupts
+(such as NVMe completion queues) directly to isolated cores.
 
-The calculation of the upper limit for queues does not depend solely on
-the number of online CPUs; for example, the isolcpus kernel
-command-line option must also be considered.
+Update irq_create_affinity_masks() to respect the housekeeping CPU mask.
+By passing the HK_TYPE_MANAGED_IRQ mask directly to the topological
+distribution function (group_mask_cpus_evenly()), we ensure that managed
+interrupts are kept strictly off isolated CPUs.
 
-To account for this, the block layer provides a helper function to
-retrieve the maximum number of queues. Use it to set an appropriate
-upper queue number limit.
+This patch additionally addresses the architectural constraints of
+restricted vector distribution:
 
-This patch brings aacraid in line with the API migration initiated for
-other SCSI drivers in commit 94970cfb5f10 ("scsi: use block layer
-helpers to calculate num of queues").
+    1.  Vector limits and multi-set scaling
 
-Signed-off-by: Daniel Wagner <wagi@kernel.org>
-Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
-Reviewed-by: Hannes Reinecke <hare@suse.de>
+        Updated irq_calc_affinity_vectors() to bound the maximum number
+        of allocated vectors to the weight of the housekeeping mask for
+        single-set drivers. For drivers providing a calc_sets()
+        callback, vector calculations continue to scale with the
+        driver's requested set sizes (maxvec - resv), preventing
+        unnecessary queue contention across distinct functional sets
+        while irq_create_affinity_masks() guarantees that all allocated
+        vectors remain strictly restricted to housekeeping CPUs.
+
+    2.  Multi-set alignment and leak prevention
+
+        When isolation constraints result in fewer available masks than
+        requested vectors for a given set, the remaining vector slots
+        are padded with the housekeeping mask. This replaces the
+        historical irq_default_affinity padding, ensuring excess managed
+        queues do not leak interrupts onto isolated CPUs.
+
+    3.  Minimum vector safety net
+
+        To prevent fatal -ENOSPC device probe aborts on heavily isolated
+        systems (where the housekeeping CPU count might be lower than a
+        device's structural minimum), the final vector calculation is
+        safeguarded to never drop below minvec. Queues will safely share
+        the available housekeeping CPUs instead of failing the probe.
+
+    4.  Zero overhead
+
+        The housekeeping mask is conditionally assigned via a direct
+        pointer, completely avoiding temporary mask allocations (e.g.
+        alloc_cpumask_var) and bitwise operations when CPU isolation is
+        disabled. This guarantees zero performance or memory overhead
+        for standard configurations.
+
+Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
 Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 ---
- drivers/scsi/aacraid/comminit.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ kernel/irq/affinity.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/scsi/aacraid/comminit.c b/drivers/scsi/aacraid/commini=
-t.c
-index 9bd3f5b868bc..ec165b57182d 100644
---- a/drivers/scsi/aacraid/comminit.c
-+++ b/drivers/scsi/aacraid/comminit.c
-@@ -469,8 +469,7 @@ void aac_define_int_mode(struct aac_dev *dev)
+diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
+index 78f2418a8925..a4bbcaafbe36 100644
+--- a/kernel/irq/affinity.c
++++ b/kernel/irq/affinity.c
+@@ -8,6 +8,7 @@
+ #include <linux/slab.h>
+ #include <linux/cpu.h>
+ #include <linux/group_cpus.h>
++#include <linux/sched/isolation.h>
+=20
+ static void default_calc_sets(struct irq_affinity *affd, unsigned int affv=
+ecs)
+ {
+@@ -25,8 +26,10 @@ static void default_calc_sets(struct irq_affinity *affd,=
+ unsigned int affvecs)
+ struct irq_affinity_desc *
+ irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
+ {
+-=09unsigned int affvecs, curvec, usedvecs, i;
++=09unsigned int affvecs, curvec, usedvecs, i, j;
+ =09struct irq_affinity_desc *masks =3D NULL;
++=09const struct cpumask *hk_mask =3D housekeeping_cpumask(HK_TYPE_MANAGED_=
+IRQ);
++=09bool hk_enabled =3D housekeeping_enabled(HK_TYPE_MANAGED_IRQ);
+=20
+ =09/*
+ =09 * Determine the number of vectors which need interrupt affinities
+@@ -70,19 +73,29 @@ irq_create_affinity_masks(unsigned int nvecs, struct ir=
+q_affinity *affd)
+ =09 */
+ =09for (i =3D 0, usedvecs =3D 0; i < affd->nr_sets; i++) {
+ =09=09unsigned int nr_masks, this_vecs =3D affd->set_size[i];
+-=09=09struct cpumask *result =3D group_cpus_evenly(this_vecs, &nr_masks);
++=09=09struct cpumask *result;
++=09=09const struct cpumask *mask;
+=20
++=09=09if (hk_enabled)
++=09=09=09mask =3D hk_mask;
++=09=09else
++=09=09=09mask =3D cpu_possible_mask;
++
++=09=09result =3D group_mask_cpus_evenly(this_vecs, mask,
++=09=09=09=09=09=09&nr_masks);
+ =09=09if (!result) {
+ =09=09=09kfree(masks);
+ =09=09=09return NULL;
+ =09=09}
+-
+-=09=09for (int j =3D 0; j < nr_masks; j++)
++=09=09for (j =3D 0; j < nr_masks; j++)
+ =09=09=09cpumask_copy(&masks[curvec + j].mask, &result[j]);
++=09=09for (j =3D nr_masks; j < this_vecs; j++)
++=09=09=09cpumask_copy(&masks[curvec + j].mask, mask);
++
+ =09=09kfree(result);
+=20
+-=09=09curvec +=3D nr_masks;
+-=09=09usedvecs +=3D nr_masks;
++=09=09curvec +=3D this_vecs;
++=09=09usedvecs +=3D this_vecs;
  =09}
 =20
- =09/* Don't bother allocating more MSI-X vectors than cpus */
--=09msi_count =3D min(dev->max_msix,
--=09=09(unsigned int)num_online_cpus());
-+=09msi_count =3D blk_mq_num_online_queues(dev->max_msix);
+ =09/* Fill out vectors at the end that don't need affinity */
+@@ -117,8 +130,10 @@ unsigned int irq_calc_affinity_vectors(unsigned int mi=
+nvec, unsigned int maxvec,
 =20
- =09dev->max_msix =3D msi_count;
+ =09if (affd->calc_sets)
+ =09=09set_vecs =3D maxvec - resv;
++=09else if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
++=09=09set_vecs =3D cpumask_weight(housekeeping_cpumask(HK_TYPE_MANAGED_IRQ=
+));
+ =09else
+ =09=09set_vecs =3D cpumask_weight(cpu_possible_mask);
 =20
+-=09return resv + min(set_vecs, maxvec - resv);
++=09return max(minvec, resv + min(set_vecs, maxvec - resv));
+ }
 --=20
 2.55.0
 
