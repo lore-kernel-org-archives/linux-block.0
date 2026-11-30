@@ -1,55 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041153;
-	b=jBlaO8qCLyfm+z5LZGX9ixUmGNh3fyyd9cIhHOiQJOpUmWSdmtiiBe2yHDMtXNSQaITm
-	 W5OpADfQXiBUaFsomTPRGRgaAneKomPHvcRLBPykgvavc3DroBRmdpQ6E0R47KsoLtLi9
-	 BJWGy3iE463JJFWRPqUULNpW4THhHxlAUSODJ1pFQaFkQdJaFAzNMVLkMp1tjivwWXzVI
-	 l34Mv6dt+g9RurzHyya8yafUekB5+yZWTvWlUZ5pm75B13qFPufZQlidOsh1RIGXiFxXr
-	 NJc0tLkuchFGu6BZB5HctrkId10qNH5WYfNHtL3eUWGoijgKjnO2U0Y5voTeWae9uZg==
+	t=1796041213;
+	b=E81g0n/LPbVb1V0bVDr+UGZdgxkDvSUz4mlkTqlo7EHZYMcPyIwHeCvHPMJtMgLY5I6y
+	 u10LbP8/EWutiuitzUzeJuUM3kigheApYFVlJ7klBf3qKtpLIE7EMfwiy08xSl68j/HgE
+	 AfO8BhBxLP2yqRJrR5D7EXcnGWamyiN8ejeKf2jRo9j7rpLa8OVneJtwTFo8W3xFwaJic
+	 /GB8+AOxaOjBDXi7gynJg5rK7WraoTV7EP4AncOgyv9i4Q/5F8qvveKf4jnRj/wSQLCp0
+	 bcZXs/tlD/lsLE2cuXhgZWSDsZJBWn5gUqm69qj8VmH7aaL6PwDuBdiU2qB46E8YBpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041153;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=SJbEQNDw8OV8JYuK3zWija7kwwba4pZPcjtsQ+Zl7po=;
-	b=2NN6ywKj16tbrIlB3uQtd8UEBifhNQdSkORmeGKtc7Tw0sVgwpgCaQJ1ZtiB1mSHivqT
-	 QcwgIe/EmdObuqBHP9ox5TRJQe7HGcTfgA+nGqwz6ks8POpTx2LuDvok35yO0FLUVCfvp
-	 lJUyR35VONbmyzl0ve827nnzuu5SuakdSzC97ZbwB96M856lnXXi4rN6ObXKNIehvbI+9
-	 g5BU8t1pI5SEG3ti7yX0sT1BXm7108WFmcgQKLuY8QWdxs0W343rCywUsZizmcVJRv7Y1
-	 9QCKcMGEyuBQdtC6XmQ7+Yb3jF3emoHsyCfOE4/XsK/xchBL2VFZOdudFhAeirRw9ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041213;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ttb93U2rdoPKLTcwUl32mSjuQiM8G+oL6gin97nWw24=;
+	b=cuGbkBI+eZ77rvSSFA+013CoU2Lw88l8baBD+QhXxFnD7K/Zf8F/oLZSe2tXSZ8Xaoxw
+	 tu82P2rYVa1w5EJGiYmC9bgLA0VW/s0WUUVuuUz+cvySJzEBkQ9nFFcHQ7gfTypYKdGrp
+	 0VJ3M6dHb3RkU59jeItjHLGpgcuK/BVN2fLSnOqqHZs9hG/HGpF9P6U3eYNvsnP1R4Q/D
+	 pTGMArBoUHJ4JMa7ioAsoEAy/+JzqRViK4OlJ0OeA78er0THfo6RBjktpvg3eFY8yXqNm
+	 VR5SLoB9SCAb8gDWOJqa6avV1pyMmwGL4/qsIPSCzFywZFWkSfNSyIxtVLMkJ8yJi+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2I43kmD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHq2IrFo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF9D606A327;
-	Mon, 30 Nov 2026 12:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1155606A31C;
+	Mon, 30 Nov 2026 12:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2I43kmD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D25511F00897;
-	Mon, 30 Nov 2026 12:19:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHq2IrFo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F1E1F00A25;
+	Mon, 30 Nov 2026 12:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041153;
-	bh=SJbEQNDw8OV8JYuK3zWija7kwwba4pZPcjtsQ+Zl7po=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=A2I43kmDdja2lPvbAJIZkihENqEd6fb72Zn17HvTfm1LPePc/vUcz3v9lXAzhvEvQ
-	 ny7ncvV87gRZZ0QvCT6nNSutzOyFNupktRsaeXs20zo5z0b7IJKso7bB3tFJeFGAoW
-	 KAnpk92YRCMQA/czqkjXh4nXvc5rzXgySAxl52UBL/Malbt2QQE4A//p+w7vt5dVT7
-	 3VreBvcwpdZl1vOfN6wbwB469XdtY5MSs8V8bLkavgm7tpR3tdnHY2WBvCKxW4XR+3
-	 pEnHvdIb6WVT5j2yVEIMK0wISLeDHD1yTBU5OAcTuWobRqrF4Ar/1eCtHEqonV7yq3
-	 FviwH+Qk4Vp2w==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: peder.bergan@gmail.com, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v2 0/2] block: rnull: Fix hole reads and uncached
- discard coverage
-In-Reply-To: <20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com>
-References: <f_e360qdKgdE7zFpZt3Por-bXWTYnkqqVuWpKBq7tl390jTLK3PxFTEOk4T22t4ISYr53mAHhXu0KJvru7p1Ag==@protonmail.internalid>
- <20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com>
-Date: Mon, 30 Nov 2026 13:19:04 +0100
-Message-ID: <871p82tsuf.fsf@t14s.mail-host-address-is-not-set>
+	s=k20260515; t=1796041213;
+	bh=ttb93U2rdoPKLTcwUl32mSjuQiM8G+oL6gin97nWw24=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dHq2IrFoushrHwSjUlUXj3xMO9SWeeI7S63wrGtH22LtppsUfKcSHTWgE0qFVukC8
+	 r+qkFFp+AMdE8I5dnzd6ol+NKYG8pOt4F3moL184ORdkphnaeRzvue6GTXyaUqyLAB
+	 TVFtePhh8q//j7MgUsflmH8NxUw0Kizujlhq6jPo/5zlpSAGviPrRshpRUF9YbBXm/
+	 mqcfvEH0qOlio587HgtiXzmDYv+83H5s1gohKbxDzPS+JGdn82vWhNdBsN2S35F8U8
+	 0m4ZZxBt0lcHOzKCFZcWUSeIpyQ3KfUFEK7FaJfbB5B6aLHetyelW+VH4hkczQOquD
+	 xV4RaCUj+RQHw==
+Date: Mon, 30 Nov 2026 12:20:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw1lKtNfLdFQpm9b@gremlin>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw1i4o4RrVpUg3L4@gremlin>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,27 +74,57 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw1i4o4RrVpUg3L4@gremlin>
 
-"Peder Bergan via B4 Relay" <devnull+peder.bergan.gmail.com@kernel.org>
-writes:
+On Mon, Nov 30, 2026 at 11:51:02AM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > nr_node_ids describes the runtime node ID usage.
+> >
+> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> > actual number of nodes is typically smaller. All nodemask functions
+> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > on every traversing operation.
+> >
+> > This series switches the kernel to runtime length of nodemasks, which
+> > also saves up to 8K of .text for minimal config, and accelerates basic
+> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
 
-> This RFC is based on Andreas Hindborg's rnull-v7.4-rc2 feature
-> branch at 9c0fceca4feed.
+Also, in general, this cover letter is pretty incomplete.
+
+What is the motivation here? Is it purely cleanup? I mean I don't think
+anybody's hitting perf hot paths because of this? Or did you encounter something
+in a real workload that was impacted somehow?
+
+8K of .text being saved is also surely neither here nor there also? I think if
+it's a cleanup it should say so because 'saves 8K and speeds up operations
+nobody cares about' isn't hugely motivating.
+
+What are the user-visible changes?
+
+Is MAX_NUMNODES retained and used for something else? How do the configs change?
+
+What testing did you do? I do worry about somebody somewhere making assumptions
+about MAX_NR_NODES that this potentially breaks.
+
+Also can hot-onlining CPUs or weird CXL stuff break anything here? Do the locks
+suffice etc.?
+
+Asking claude to dig in it seems like it doesn't touch anything like that, also
+probably worth saying that in the cover letter too.
+
 >
-> A read that starts in an unwritten backing page can return zeroes
-> for data in the next page. Stop the zero fill at the backing-page
-> boundary and look up the next page.
+> Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
+> looking to take anything non-fixy further this cycle ([0]).
 >
-> A configfs device can retain its backing storage across a logical
-> block size change. Track uncached occupancy in 512-byte sectors so
-> partial discards preserve data outside the discarded range and free
-> each page when its last occupied sector is discarded.
+> David, what do you reckon?
+>
+> --
+> Cheers, Lorenzo
+>
+> [0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
 
-Please rate limit your re-submission to at least 24 hours.
-
-Best regards,
-Andreas Hindborg
-
-
-
+--
+Cheers, Lorenzo
