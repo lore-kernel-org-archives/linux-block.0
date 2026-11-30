@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999321;
-	b=cZ1f2dsaUd8rGT9lS0x5z0MH+hokTj3ESnkOoPpBqmokETXGfRx+ZDeY5ZaA9TnyjaVF
-	 EcUD4G1oek7G+7sMIDD9oxHg4oEawRygV2zyHksc3vr+MnJOujDDoSC+ZBpKH1o2QCqJ4
-	 HhNax74LYfE6EvCgtFM7vFh6r070h63EZkx3fusaUTI+vclFMpSvBqp49auNyqCp0eQS2
-	 oaFbFb0v0/c7C47vwr9ULUcuXYsrzSW1KcnPCxOhHUWYDcSisAox/cAB77572DKJ/4MAq
-	 izIkKAxWj5ig93W08dHue5RFy8iSPfce7NJt4k2bOt1mkstMSv9bXsMeQMtKoK+82Ww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uqf2t2/aHFRV/VGLgnqrAyhCX0Cb7dksJWxgY36FPWY=;
-	b=CeJj+HwqnsNRcD9KJsFTuzpPkFYes4AOBuFw46AckeZlcH2X8AX9uMAIGlXGRtvl12+8
-	 AfEzPZTj14Rxv0LwoemMzD9u8RKXJOI+8NpXX/wSqZ0mlDk+U9olX3SRZ3yB/xBxrSflG
-	 e5+65g5/8T91mnL7EmUuoUWtrFbGsSMJqJAmk7OFQS1+pH93pgB0P2/2ApPGGN//keKGW
-	 PI185c+aSqtNyBkbuDx4L1GuvD5zQzR0y0oCFyHmzacIKe6RK5bfmWGcieAJv8TX+0Sal
-	 +zXaDnm3bDZQH/+yyfUPKKohHMVce+SlXsY4eRpF1XQ5XTGqPEh/5lCFocV8WpDr4Tg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=I9fXbDvA;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796001474;
+	b=O9axDZmsJwCZyjQAx9oc61KBOqgi4co0l34cfEDWsChM42/CeETGigwbxj7eSXOByDE4
+	 LRbCYveiGy21PS0rDkN1mK2bMB3nQ2tK3wKyoxhxPKaiGgLpEIGSBd3Bj3mBch5/Z/M6t
+	 HkojGkS3WFiA/PJSpzqbpHUpYBxQsX387QeIPN4tIinxk616a4U60zM0Qsipy+xtAYZu6
+	 46dl23/cIBVxrXr4Cm8+K+Fo1KUNHbvtyM9KSaZSpIyaN+KismkjHtRKeFGyHoqaYStcK
+	 piiauCFU8DQe1RZwFGRgJzcfCy4hjLCaQ8WeX04gr+sErigBxAVbVzZcVv0S3JCPoBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001474;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2PlwKTA2HEJei/tCCRDtPSOe86NWme6h+Pjjot2azxQ=;
+	b=nKcVh70TqxPn0g6mxOWtKUh4aidlmX67XQ+jKKhrO6EC257fm1s9fTwiOO3ouexKhW0i
+	 xW7wxqSald7XuPg9BwXbgR3GBt3vNKhVI+ZkZE0LAVYMLB5p2SK4AJBm1PoaKAswJR8AZ
+	 rSs0SQfq7FwyRDQae4z9mPYBFU8zITlY8OrB57bxh6pgCwZH/4/a8NEcsDO+2Yi0PTbz3
+	 tHmzyA2c/d/r87qo5h2TZhLnYsbp22WCcitoNAPrlWtKHubpuI1KeSyIq+5eR1rRYD3d4
+	 N6we+5yh8kqDYiNWThFagzkfr0hdFHoP/0eGLUiIYWDBDMe/v+YSQa27bUmFCIegUDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX+DmAf2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDD8606A332;
+	Mon, 30 Nov 2026 01:17:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX+DmAf2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796001473;
+	b=qIz+VcgBIFRJ9UVwWrmQBiPUbfGiA9rjZpD9AmjMJ/XT2kglciTxJHi6nGU4wZEFdIdX
+	 LSS7u/Ntdfyp5kkHH5OTm9oRlF9duYw25gmkOqz2e60mGOkmw8Y/BgZNJjt/KsA02RrsR
+	 P7qHXENR7FG2TSZnL2pSBTZW6WnvEcY6CZZFC9lz0p/xBw+n8J1+LaYfmme6trXQomu+O
+	 h2R7CRaG+x/Vt3UC61pdeBuV10fUOCrPKXsVGJW+XBGH36ntyDJJ1ayWdx/97Q2+rSxTb
+	 +suXZa0GOCDybNkLkMco9iFrgBkC8M9FnLN4j31UcVmI6zeUV2tm9kTdqpW1ftv7u5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796001473;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2PlwKTA2HEJei/tCCRDtPSOe86NWme6h+Pjjot2azxQ=;
+	b=ktsbgQU4lY7w7pm4JGm8p1XrKNb1dsehUcl2kTAMugRDIEb6Zl82hpP60NUOZyRYWuqy
+	 +V5fKkGHWdHGX0bRngPzxMaMRkwxPGb1MF7sq8ooVTPtjLxMUzM8sRUtSnGvVqfyZIw+m
+	 g6c4NwT3pVYQK++9gR6czfg9xqma+iV9oO/zmKbStN5yDtEY+gpp+s8zfR/bHs8/iObnT
+	 XWITSCvTW7gxBvVbrdZ+FoaLNkrMJRblTl7CPdXd/UT5EzljA4d0fV0bZIJ83AWVtS8/7
+	 NSab/w1RCHV7+5US2VKtSpTvSp+PHKYcySAFKbp02BXKFI6yQLqDnFDaJ5wpmmJzaiA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28C8606A32E;
-	Mon, 30 Nov 2026 00:42:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28C8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=I9fXbDvA
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jd4wS0Xg6zlfvq8;
-	Mon, 30 Nov 2026 00:42:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:x-mailer:message-id:date
-	:date:subject:subject:from:from:received:received; s=mr01; t=
-	1795999314; x=1798591315; bh=uqf2t2/aHFRV/VGLgnqrAyhCX0Cb7dksJWx
-	gY36FPWY=; b=I9fXbDvA3bcpw0zE4PvgKXg3pp20MDiNLiH63c/g/6mWBtzfExM
-	CcyGMopPQTd5mZfbGiX5ddN1bI3rLI0tbMVAIvbk7b+HSy+KqggmytayPjbbk8EA
-	sKA2L7cVn8hdzNc0W9fMCR0Zr3WrDJjhEtjdJY0WzCbP79rzuIRKV6k1e7MY2s5X
-	ojes3g+n5wRb8ccU8BV7q1jalj2SBySFcAKUDanuzC2Vdvg0riMO5ZV/WBXEuE1W
-	AXJT+sxcz3rwJibyLUzABEXrgfi1YafvePe6fDxoYnKuDyn92HFIFf+PWslXihD5
-	36HGW6CZR92anbJ3bFRyko6pRCv6M6033xg==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id V_KznHfrXRgp; Mon, 30 Nov 2026 00:41:54 +0000 (UTC)
-Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jd4wL0Jx8zlfvpK;
-	Mon, 30 Nov 2026 00:41:53 +0000 (UTC)
-From: Bart Van Assche <bvanassche@acm.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org,
-	Christoph Hellwig <hch@lst.de>,
-	"Martin K . Petersen" <martin.petersen@oracle.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	Hannes Reinecke <hare@suse.de>
-Subject: [PATCH] sbitmap: Clear alloc_hint and ws pointers after freeing
-Date: Sun, 29 Nov 2026 16:41:36 -0800
-Message-ID: <d8da37180d44f60c0d4345683bfa2e3a2cfb8335.1795999192.git.bvanassche@acm.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+	by smtp.kernel.org (Postfix) with ESMTPS id A4B771F00937;
+	Mon, 30 Nov 2026 01:17:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796001473;
+	bh=2PlwKTA2HEJei/tCCRDtPSOe86NWme6h+Pjjot2azxQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=FX+DmAf2pVATw4xey73M8I+qOlg4OJM7ifXTr3RZ2ygRZONLIf6h1jxQdqOIFGvP8
+	 JKymVL9vi/0ql0djWxnjrsqvZprK2geiEy4gVjCGp2w0wr94yPzP4zdDaiNHuxslRb
+	 gcnvIuyJa3DjHZmTdwhlxtTAKjaats/MWt2vATf0mcXYn5qktFU4Q3vl1pLLAsZkyK
+	 3JmHSHxTziIbf4J0hXDyjwRZtXDRRTdI93VHx1MrjUH+8HCXvr0DDqrUuEYi+K9j+O
+	 tIGpntGq6XVkfxbRb0ZLJ8K2psCl7Zi4DX0yCCZJpGwKPfjNvAqyJPDqzgnEi3Da1R
+	 wtPHNbMoJTlPg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 029114E635;
+	Mon, 30 Nov 2026 01:17:36 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Mon, 30 Nov 2026 01:12:54 +0000
+Subject: [PATCH 6.12.y v2] block: Remove queue freezing from several sysfs
+ store callbacks
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -82,96 +83,224 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-blk-612v2-v2-1-135ec32566d4@certik.com>
+X-B4-Tracking: v=1; b=H4sIAJbNDGsC/z2NywrCMBBFf6XM2tTOVAL1V8RFHqONlkQytSil/
+ 26i4PIcLueuIJwDCxybFTIvQUKKBWjXgBtNvLIKvjBQRxqx75Sd7kojLaRcjwN2B28dDVD2j8y
+ X8Pq2TqBbpPYN55+Xp72xm2uoLq0RVjab6MaqhKOfU5pU9fv/AWzbB8tjNqSfAAAA
+X-Change-ID: 20261130-blk-612v2-c319104dbc29
+To: stable@vger.kernel.org
+Cc: Bart Van Assche <bvanassche@acm.org>, Jens Axboe <axboe@kernel.dk>, 
+ Nilay Shroff <nilay@linux.ibm.com>, Christoph Hellwig <hch@lst.de>, 
+ Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796001174; l=6466;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=0uUI/TgG1V6pRUJIgE2zgE4ErkCI47t2Z1aF01VpxCE=;
+ b=8QGi7JXvSmLYPPDoarWlP385l5t97qyEaGFa8WR2oteNJjqDP7e1+uJFfH1IfXbXBEYHaXefU
+ SuIcTm7fso/Dj/B4BKq+zPfRv5SRvuxYvzVQ1yU1xW68xKZvl+fu/U2
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Clear sb->alloc_hint after calling free_percpu() in both
-sbitmap_init_node() and sbitmap_free(), initialize sb->map and
-sb->alloc_hint to NULL up front in sbitmap_init_node(), and clear
-sbq->ws after calling kfree() in sbitmap_queue_free().
+From: Bart Van Assche <bvanassche@acm.org>
 
-In sbitmap_init_node(), when kvzalloc_node() fails to allocate sb->map
-after init_alloc_hint() succeeds, the error path calls
-free_percpu(sb->alloc_hint) without resetting sb->alloc_hint to NULL.
-Similarly, sbitmap_free() clears sb->map but leaves sb->alloc_hint
-pointing to freed per-CPU memory, and sbitmap_queue_free() leaves
-sbq->ws dangling.
+commit 935a20d1bebf6236076785fac3ff81e3931834e9 upstream.
 
-If a caller unconditionally calls sbitmap_free() during error cleanup
-after a failed sbitmap_init_node() -- as scsi_device_dev_release() does
-for sdev->budget_map when scsi_alloc_sdev() cleans up via
-__scsi_remove_device() -- free_percpu() runs a second time on the
-already-freed per-CPU allocation, triggering the WARN_ON_ONCE(1) in
-free_percpu() or corrupting a reallocated per-CPU slot.
+Freezing the request queue from inside sysfs store callbacks may cause a
+deadlock in combination with the dm-multipath driver and the
+queue_if_no_path option. Additionally, freezing the request queue slows
+down system boot on systems where sysfs attributes are set synchronously.
 
-Reset these pointers to NULL after freeing them and initialize both
-sb->map and sb->alloc_hint to NULL before the early depth =3D=3D 0 and
-init_alloc_hint() returns in sbitmap_init_node() so that sbitmap_free()
-and sbitmap_queue_free() remain safe to invoke after failed
-initialization or repeated cleanup.
+Fix this by removing the blk_mq_freeze_queue() / blk_mq_unfreeze_queue()
+calls from the store callbacks that do not strictly need these callbacks.
+Add the __data_racy annotation to request_queue.rq_timeout to suppress
+KCSAN data race reports about the rq_timeout reads.
 
-Reported-by: syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3D01c4f5314d8c18f22177
-Fixes: c548e62bcf6a ("scsi: sbitmap: Move allocation hint into sbitmap")
+This patch may cause a small delay in applying the new settings.
+
+For all the attributes affected by this patch, I/O will complete
+correctly whether the old or the new value of the attribute is used.
+
+This patch affects the following sysfs attributes:
+* io_poll_delay
+* io_timeout
+* nomerges
+* read_ahead_kb
+* rq_affinity
+
+Here is an example of a deadlock triggered by running test srp/002
+if this patch is not applied:
+
+task:multipathd
+Call Trace:
+ <TASK>
+ __schedule+0x8c1/0x1bf0
+ schedule+0xdd/0x270
+ schedule_preempt_disabled+0x1c/0x30
+ __mutex_lock+0xb89/0x1650
+ mutex_lock_nested+0x1f/0x30
+ dm_table_set_restrictions+0x823/0xdf0
+ __bind+0x166/0x590
+ dm_swap_table+0x2a7/0x490
+ do_resume+0x1b1/0x610
+ dev_suspend+0x55/0x1a0
+ ctl_ioctl+0x3a5/0x7e0
+ dm_ctl_ioctl+0x12/0x20
+ __x64_sys_ioctl+0x127/0x1a0
+ x64_sys_call+0xe2b/0x17d0
+ do_syscall_64+0x96/0x3a0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+ </TASK>
+task:(udev-worker)
+Call Trace:
+ <TASK>
+ __schedule+0x8c1/0x1bf0
+ schedule+0xdd/0x270
+ blk_mq_freeze_queue_wait+0xf2/0x140
+ blk_mq_freeze_queue_nomemsave+0x23/0x30
+ queue_ra_store+0x14e/0x290
+ queue_attr_store+0x23e/0x2c0
+ sysfs_kf_write+0xde/0x140
+ kernfs_fop_write_iter+0x3b2/0x630
+ vfs_write+0x4fd/0x1390
+ ksys_write+0xfd/0x230
+ __x64_sys_write+0x76/0xc0
+ x64_sys_call+0x276/0x17d0
+ do_syscall_64+0x96/0x3a0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+ </TASK>
+
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Ming Lei <ming.lei@redhat.com>
+Cc: Nilay Shroff <nilay@linux.ibm.com>
+Cc: Martin Wilck <mwilck@suse.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
 Cc: stable@vger.kernel.org
+Fixes: af2814149883 ("block: freeze the queue in queue_attr_store")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ adapted to 6.12.y: skip the freeze in queue_attr_store() instead ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- include/linux/sbitmap.h |  2 ++
- lib/sbitmap.c           | 15 ++++++---------
- 2 files changed, 8 insertions(+), 9 deletions(-)
+Changes in v2:
+ - Rebased onto the current 6.12 stable queue per Sasha Levin's
+   request: the queue_io_timeout_show() hunk now sits on top of the
+   queued sysfs_emit() conversion and only adds READ_ONCE().
 
-diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
-index cc7ad189caa5..c06c4bd923df 100644
---- a/include/linux/sbitmap.h
-+++ b/include/linux/sbitmap.h
-@@ -185,6 +185,7 @@ static inline unsigned int __map_depth(const struct s=
-bitmap *sb, int index)
- static inline void sbitmap_free(struct sbitmap *sb)
+Tested on 6.12.119 plus the full 6.12 queue and staging series: the
+patch applies cleanly; allmodconfig W=1 builds of blk-sysfs.o and
+blk-settings.o on base and patched, no warnings; the patched kernel
+boots under KVM and passes 24 sysfs checks during NVMe I/O, including
+io_timeout, nomerges, rq_affinity and read_ahead_kb.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ block/blk-settings.c   |  2 +-
+ block/blk-sysfs.c      | 26 ++++++++++++++++++++++++--
+ include/linux/blkdev.h |  2 +-
+ 3 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+index d72a283401c3..1a173d443750 100644
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -21,7 +21,7 @@
+ 
+ void blk_queue_rq_timeout(struct request_queue *q, unsigned int timeout)
  {
- 	free_percpu(sb->alloc_hint);
-+	sb->alloc_hint =3D NULL;
- 	kvfree(sb->map);
- 	sb->map =3D NULL;
+-	q->rq_timeout = timeout;
++	WRITE_ONCE(q->rq_timeout, timeout);
  }
-@@ -409,6 +410,7 @@ int sbitmap_queue_init_node(struct sbitmap_queue *sbq=
-, unsigned int depth,
- static inline void sbitmap_queue_free(struct sbitmap_queue *sbq)
+ EXPORT_SYMBOL_GPL(blk_queue_rq_timeout);
+ 
+diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
+index f21de1898ff1..94c9e94468ef 100644
+--- a/block/blk-sysfs.c
++++ b/block/blk-sysfs.c
+@@ -88,11 +88,22 @@ queue_ra_store(struct gendisk *disk, const char *page, size_t count)
  {
- 	kfree(sbq->ws);
-+	sbq->ws =3D NULL;
- 	sbitmap_free(&sbq->sb);
+ 	unsigned long ra_kb;
+ 	ssize_t ret;
++	struct request_queue *q = disk->queue;
+ 
+ 	ret = queue_var_store(&ra_kb, page, count);
+ 	if (ret < 0)
+ 		return ret;
+-	disk->bdi->ra_pages = ra_kb >> (PAGE_SHIFT - 10);
++	/*
++	 * The ->ra_pages change below is protected by ->limits_lock because it
++	 * is usually calculated from the queue limits by
++	 * queue_limits_commit_update().
++	 *
++	 * bdi->ra_pages reads are not serialized against bdi->ra_pages writes.
++	 * Use WRITE_ONCE() to write bdi->ra_pages once.
++	 */
++	mutex_lock(&q->limits_lock);
++	WRITE_ONCE(disk->bdi->ra_pages, ra_kb >> (PAGE_SHIFT - 10));
++	mutex_unlock(&q->limits_lock);
+ 	return ret;
  }
-=20
-diff --git a/lib/sbitmap.c b/lib/sbitmap.c
-index 4d188d05db15..3ec95c95ae84 100644
---- a/lib/sbitmap.c
-+++ b/lib/sbitmap.c
-@@ -116,22 +116,19 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned =
-int depth, int shift,
- 	sb->depth =3D depth;
- 	sb->map_nr =3D DIV_ROUND_UP(sb->depth, bits_per_word);
- 	sb->round_robin =3D round_robin;
-+	sb->map =3D NULL;
-+	sb->alloc_hint =3D NULL;
-=20
--	if (depth =3D=3D 0) {
--		sb->map =3D NULL;
-+	if (depth =3D=3D 0)
- 		return 0;
--	}
-=20
--	if (alloc_hint) {
--		if (init_alloc_hint(sb, flags))
--			return -ENOMEM;
--	} else {
--		sb->alloc_hint =3D NULL;
--	}
-+	if (alloc_hint && init_alloc_hint(sb, flags))
-+		return -ENOMEM;
-=20
- 	sb->map =3D kvzalloc_node(sb->map_nr * sizeof(*sb->map), flags, node);
- 	if (!sb->map) {
- 		free_percpu(sb->alloc_hint);
-+		sb->alloc_hint =3D NULL;
- 		return -ENOMEM;
+ 
+@@ -342,7 +353,8 @@ static ssize_t queue_poll_store(struct gendisk *disk, const char *page,
+ 
+ static ssize_t queue_io_timeout_show(struct gendisk *disk, char *page)
+ {
+-	return sysfs_emit(page, "%u\n", jiffies_to_msecs(disk->queue->rq_timeout));
++	return sysfs_emit(page, "%u\n",
++			jiffies_to_msecs(READ_ONCE(disk->queue->rq_timeout)));
+ }
+ 
+ static ssize_t queue_io_timeout_store(struct gendisk *disk, const char *page,
+@@ -701,11 +713,21 @@ queue_attr_store(struct kobject *kobj, struct attribute *attr,
  	}
-=20
+ 
+ 	mutex_lock(&q->sysfs_lock);
++	if (entry == &queue_ra_entry || entry == &queue_nomerges_entry ||
++	    entry == &queue_rq_affinity_entry || entry == &queue_poll_entry ||
++	    entry == &queue_poll_delay_entry || entry == &queue_io_timeout_entry) {
++		noio_flag = memalloc_noio_save();
++		res = entry->store(disk, page, length);
++		memalloc_noio_restore(noio_flag);
++		goto unlock;
++	}
++
+ 	blk_mq_freeze_queue(q);
+ 	noio_flag = memalloc_noio_save();
+ 	res = entry->store(disk, page, length);
+ 	memalloc_noio_restore(noio_flag);
+ 	blk_mq_unfreeze_queue(q);
++unlock:
+ 	mutex_unlock(&q->sysfs_lock);
+ 	return res;
+ }
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 33f5b16c0fd9..eb60179e3b36 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -460,7 +460,7 @@ struct request_queue {
+ 	 */
+ 	unsigned long		queue_flags;
+ 
+-	unsigned int		rq_timeout;
++	unsigned int __data_racy rq_timeout;
+ 
+ 	unsigned int		queue_depth;
+ 
+
+---
+base-commit: 11e8de895f1ebb9bd42824b16be17271cbafa0b5
+change-id: 20261130-blk-612v2-c319104dbc29
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
