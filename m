@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034016;
-	b=H5vpYgUCk0cmqrZSQ8Uyh/gWMUW0+KQ8u/ERKnPPp6m4278kS+gpjs3VIgT+ymTBl2j1
-	 94gpxoHGIvHu2Y/MJva3DYnVj43LGEBMEr2H2YuBJuFLuoW2sPtJg7DGye4OghimI9s/d
-	 MHagiAZsA5U7PnPBxz+yn8Qg4hbvgoYh5LMmNEAeb9ccyaZS6czaH1BzYEcWZrGbGj476
-	 A3t3evT1KXPimtYgoLtBgQSOpa2Ixp8L98FxXergc/uskHPVV2nCXM5oRvMY8zrD/deaP
-	 aSagEnrtb8M2/8tnSLFhBLY7O/duTwi8w5yBbxeVy06A/dMVmAgqCxzw1nU1JOV/YyQ==
+	t=1796036236;
+	b=LI/+XoJ7ZlnWs2oj5FEZNjK/lM2QdTlEQYxFCHyqRO0SraUPYd1X1ZwhpCM1a2vysVFd
+	 Ge3KocNqx51keJ5kYHdcdP3/W6eMV2dDyKtxLrZH+HyRTAdBwHAJcw3dO3QCsJCzBu83y
+	 A7x3x0yey+0V+y7w6+dsufGM5IcndWESpBOaDTypIKiTx9OWxnD6S+bVmi0VHrIqlrkDD
+	 v53N4x07/N0xj2vPdBjPh0ebCWjPFVsStBtDcujI6sdHbCjTUrPemxFRNevSyxI9Ss+LJ
+	 npLDBmKxxeZ9Kz7fU669jh58wfQ5aPhSMoXuTsQGSuDvs1KNA3rt8QeLTDRog8o2KcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034016;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AoPps37o/XNI7lEgSfINfd58w62OFVRKhgUQArYfhgM=;
-	b=yGuunq8PL8jR9brsf9gSuMfxzb4dIg2XBHph57hFwk0jorQq5A/wHmM+YQ33qamJCrjp
-	 TG3LR/KZQHaC6SZOPqZv/i8TjjomvgV9tuZ5tlIp1q7/SZJsy7T0gsZPmbaO5EmIjjaAs
-	 /x5z/GnEIJLjzHPNxqN3KKx5Ia/kkcSIATNHyW/zfqKxWe9kdB8KHM3vueJ8W4n3KuPM8
-	 FZgw361ky7Sr4m35GCZG7xtl5rDEd6rANrsecWUsl0RFP9lkgxMTsZ6qJ2O6OeKATjrCF
-	 KJw4url8DZiks1ls8QSn4iMaaq/1ZRDW6MVHls/3ERcUDr55/fJy6F4sd065hW6RPvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036236;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
+	b=qrALrc4XXzGUkh+xP5V0zRNY1OWj0Dc7pvYIj6Cgf1GSapr0SOpblayo8M5MqSzKSAqC
+	 b/nHkoLV80K606VPrOZT/qJ9IyqrfALrT5/LMx/c1whUbpIq8lT4MlZjHcylY38O72Nyq
+	 vqY8eCl8zCdPdF0Jo5FUSJ7SSNKFKd8DkPVwUgnSWHoNdvSV+xVQAL012+vgyyLZ9l7W6
+	 tgghiSz6f9rm5/CpPmgT0xEPURk6IH5ru4McwwXNZBaBHrxf1XRB86kabwj0yb5BmtKKx
+	 L2IiZYkhh6nAeMvvGmMX5VU16W3M0gI8OeicjG6tanFdQhpT3iwN8ijxNVmBSv/4U5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpoD05k5;
-	arc=none smtp.remote-ip=91.218.175.66
-Received: from mta0.migadu.com (out-66.mta0.migadu.com [91.218.175.66])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6463606A33C
-	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 10:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6463606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11257606A32C;
+	Mon, 30 Nov 2026 10:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpoD05k5
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/ceRecYart57/MVFkIT0Liw3OHaj6pTiazo1MqPhIA4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796034014; v=1; x=1796638814;
- b=wpoD05k5b4t+znVT9Ctfh7Q8A3K7o8T1bkSr9Z/xL9ycm9Syu02zQEApnWF8VACGeflPZ+MR
- dMcDf2rHRbv4X7Zx1QMNwVRoFZgQrulBIIColAiWM2UwjTg0ApZry2XE0GE/hZty5+Rj5z2gFzR
- xobIkuUxZyGx5vTWnSEuM1Pg=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6e97d8d445612790;
-	Mon, 30 Nov 2026 10:20:13 +0000
-X-Mizu-Trace-ID: 6e97d8d445612790
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev>
-Date: Mon, 30 Nov 2026 18:20:08 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA8B1F00939;
+	Mon, 30 Nov 2026 10:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036235;
+	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=HLyBmKL7ahk6JRUDptFuhIxphlMBDcIBee/+DqA6wgHNE1BkxG4mKc7DkmjOZCAuM
+	 PeMZlx2uKoHCV/JUAvt2y2kMIT3w4h1i8dHAIXjsB7R27r7kO1RaXnm2iQNeDEwV0u
+	 k7DyarbFM6OVaJQKFLkg5TcAnTJT1ZPekpXEEIyF200wvsXDaWTzXjpfHISjxVuRBT
+	 cuDbPAWVwE+NFcLwsug5nqVSDZUcAYrQ+roALZIeWnU1VjY88rQl0HQhBp2DYrnaG6
+	 4z69wc/EjCdh0s1/50kQT6/ygRoayVZdxuHoRI7BucKwntdUTP7FJWRENG/gXQsJOv
+	 Cw9Lh70URZKAQ==
+Message-ID: <69909d41-2221-41ef-9f49-915cd69f654b@kernel.org>
+Date: Mon, 30 Nov 2026 11:57:07 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,184 +52,116 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
- cui.tao@linux.dev
-Subject: Re: [PATCH v9] loop: defer the queue limits clear to a workqueue
-To: Bart Van Assche <bvanassche@acm.org>
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261126135628.495497-1-cui.tao@linux.dev>
- <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
+Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
+To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
+ <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261126053433.88531-1-namjain@linux.microsoft.com>
+ <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
+ <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
+ <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
+ <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hello, Bart,
-
-在 2026/11/26 23:32, Bart Van Assche 写道:
-> On 11/26/26 5:56 AM, Tao Cui wrote:
->> loop_clear_limits() calls queue_limits_commit_update() directly from
->> the loop workqueue that processes the request.  That does a
->> non-atomic struct assignment to q->limits without freezing the queue,
->> which races with lockless readers of q->limits on other CPUs, such
->> as bio splitting reading max_hw_sectors and the discard path reading
->> max_hw_discard_sectors, letting them observe torn values.  The
->> trigger is a discard or write-zeroes request on a loop device whose
->> backing file does not support the corresponding fallocate operation.
+On 11/30/26 05:44, Naman Jain wrote:
+> 
+> 
+> On 11/29/2026 4:02 PM, David Hildenbrand (Arm) wrote:
+>> On 11/27/26 05:05, Naman Jain wrote:
+>>>
+>>>
+>>>
+>>> IIUC, you want me to change this comment to kernel doc, something like this.
+>>>
+>>> /**
+>>>    * zone_device_pages_compatible() - Check if pages can share a bio
+>>>    * @a: First page
+>>>    * @b: Second page
+>>>    *
+>>>    * Check if two pages from potentially different zone device pgmaps can
+>>>    * coexist as separate bvec entries in the same bio.
+>>>    *
+>>>    * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
+>>>    * mapping state from the first segment and applies it to all subsequent
+>>>    * segments, so P2PDMA pages from different pgmaps must not be mixed in
+>>>    * the same bio.
+>>>    *
+>>>    * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
+>>>    * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>>>    *
+>>>    * Return: %true if the pages can coexist as separate bvec entries in the
+>>>    * same bio, otherwise %false.
+>>>    */
+>>>
+>>> I can do that in next version. Thanks.
 >>
->> The code already has an XXX comment saying this should move to a
->> workqueue.  Do that: schedule a work item on the system workqueue,
->> where it is safe to freeze the queue around the limits update.  The
->> work item takes the queue limits lock before freezing, matching the
->> order used by loop_set_dio() and loop_set_block_size().  The
->> unsupported modes live under a new mutex, lo->clear_limits_lock,
->> guarded by a backing-file check that drops records from a racing
->> unbind or rebind.  The work item is scheduled while holding that
->> lock, so an unbind resets the verdicts under the lock before calling
->> cancel_work_sync() and cannot miss a schedule from a request that is
->> still in flight.  Requests that arrive while the clear is in flight
->> fail quietly, so the console report stays at the first failure.
->> loop_remove() also cancels the work item before the queue becomes
->> unreachable.
+>>
+>> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
+>> quite clear. In memremap.h it's a bit weird.
+>>
+>> If this is all about bios, I'd squeeze that into the filename and make it
+>> clearer for *what* they are compatible.
+>>
 > 
-> This patch is more complicated and harder to verify than it should. Has
-> it been considered to allocate memory dynamically instead of adding new
-> members to struct loop_device, as is done in the untested patch below?
-> 
-v10 will below switches to your suggestion.  It is indeed much simpler: a
-dynamically allocated work item carries a reference to the backing
-file, so unbind and rebind are detected by comparing against that
-pinned file under lo->lo_mutex, and the clear_limits_seen tracking,
-the clear_limits_lock mutex and all three cancel_work_sync() calls
-are gone.
+> zone_device_pages_bio_compatible() is an alternative. Please let me know
+> if this looks good.
 
-I first implemented your sketch as-is.  That removed all of the shared
-state used to track queue-limit updates.  The only shared state left
-is a single reported bit for one separate requirement: loop/011
-expects exactly one console report per binding, which is inherently a
-cross-request property.  Without that bit, concurrent failures against
-the same binding can all report before the first work item updates the
-queue limits.  The first failure per binding is left without
-RQF_QUIET, repeats are marked quiet, and the bit is reset on unbind.
-If the loop device is already unbound, no backing file reference is
-taken and the work item is simply discarded.
+Yeah, something like that is clearer.
 
-I'm planning to send this as v10 unless you see a problem with the
-design.  Tested with PROVE_LOCKING enabled: loop/011, the concurrency
-sweep and the mkfs/unbind stress run clean.
+-- 
+Cheers,
 
-Thanks,
-Tao
-
-> Thanks,
-> 
-> Bart.
-> 
-> 
-> diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-> index d122cb008811..bd9c453a9b8c 100644
-> --- a/drivers/block/loop.c
-> +++ b/drivers/block/loop.c
-> @@ -222,26 +222,76 @@ static void loop_set_size(struct loop_device *lo, loff_t size)
->          kobject_uevent(&disk_to_dev(lo->lo_disk)->kobj, KOBJ_CHANGE);
->  }
-> 
-> -static void loop_clear_limits(struct loop_device *lo, int mode)
-> +/*
-> + * Information passed from lo_fallocate() to loop_clear_limits_workfn().
-> + * @lo_backing_file holds a reference to prevent that the backing file is
-> + * freed and its address is reused by another backing file before
-> + * loop_clear_limits_workfn() has finished.
-> + */
-> +struct loop_clear_limits_work {
-> +    struct work_struct    clear_limits_work;
-> +    struct loop_device    *lo;
-> +    struct file        *lo_backing_file;
-> +    int            mode;
-> +};
-> +
-> +static void loop_clear_limits_workfn(struct work_struct *work)
->  {
-> -    struct queue_limits lim = queue_limits_start_update(lo->lo_queue);
-> +    struct loop_clear_limits_work *w = container_of(work,
-> +                struct loop_clear_limits_work, clear_limits_work);
-> +    struct loop_device *lo = w->lo;
-> +    struct queue_limits lim;
-> +    unsigned int memflags;
-> +    bool changed = false;
-> 
-> -    if (mode & FALLOC_FL_ZERO_RANGE)
-> -        lim.max_write_zeroes_sectors = 0;
-> +    mutex_lock(&lo->lo_mutex);
-> +    /* Skip the update if the loop device has been unbound or rebound. */
-> +    if (lo->lo_state != Lo_bound || lo->lo_backing_file != w->lo_backing_file)
-> +        goto unlock;
-> 
-> -    if (mode & FALLOC_FL_PUNCH_HOLE) {
-> +    lim = queue_limits_start_update(lo->lo_queue);
-> +    if ((w->mode & FALLOC_FL_ZERO_RANGE) && lim.max_write_zeroes_sectors) {
-> +        lim.max_write_zeroes_sectors = 0;
-> +        changed = true;
-> +    }
-> +    if ((w->mode & FALLOC_FL_PUNCH_HOLE) && lim.max_hw_discard_sectors) {
->          lim.max_hw_discard_sectors = 0;
->          lim.discard_granularity = 0;
-> +        changed = true;
->      }
-> -
-> -    /*
-> -     * XXX: this updates the queue limits without freezing the queue, which
-> -     * is against the locking protocol and dangerous.  But we can't just
-> -     * freeze the queue as we're inside the ->queue_rq method here.  So this
-> -     * should move out into a workqueue unless we get the file operations to
-> -     * advertise if they support specific fallocate operations.
-> -     */
-> +    if (!changed) {
-> +        queue_limits_cancel_update(lo->lo_queue);
-> +        goto unlock;
-> +    }
-> +    memflags = blk_mq_freeze_queue(lo->lo_queue);
->      queue_limits_commit_update(lo->lo_queue, &lim);
-> +    blk_mq_unfreeze_queue(lo->lo_queue, memflags);
-> +
-> +unlock:
-> +    mutex_unlock(&lo->lo_mutex);
-> +    fput(w->lo_backing_file);
-> +    kfree(w);
-> +}
-> +
-> +/*
-> + * The queue limits can't be modified from inside lo_fallocate() since that
-> + * would require freezing the queue while a request is being processed. Hence
-> + * defer the queue limits update to a work item. The work item is queued on
-> + * lo->workqueue such that lo_free_disk() waits for it to finish.
-> + */
-> +static void loop_clear_limits(struct loop_device *lo, struct file *file,
-> +                  int mode)
-> +{
-> +    struct loop_clear_limits_work *w;
-> +
-> +    w = kmalloc_obj(*w, GFP_NOIO);
-> +    if (!w)
-> +        return;
-> +    INIT_WORK(&w->clear_limits_work, loop_clear_limits_workfn);
-> +    w->lo = lo;
-> +    w->lo_backing_file = get_file(file);
-> +    w->mode = mode;
-> +    queue_work(lo->workqueue, &w->clear_limits_work);
->  }
-> 
->  static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
-> @@ -268,7 +318,7 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
->       * supported and clear them here if that turns out not to be true.
->       */
->      if (unlikely(ret == -EOPNOTSUPP))
-> -        loop_clear_limits(lo, mode);
-> +        loop_clear_limits(lo, file, mode);
-> 
->      return ret;
->  }
-
+David
