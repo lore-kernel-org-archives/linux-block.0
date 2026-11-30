@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031107;
-	b=VzLQ1hn+h7Gv3qLf3fBZFcJXmpe1mUBPbMjw5EoYYS38WXDI7D4z4iZsSSbOX6YkIt4+
-	 CWrnBXEWDd4MGWNexHxgqVETMXPBJW9v7ANbSBMWX72tVc83CDfPs3b2IJJq9NAt+lU/H
-	 UYpTTVblLe32u/OTJ+3pZzRzf0D8utb/SBvXZlxlmRc9kS2IqynW98DWeWK21Yp1ezqvQ
-	 0GXY5lOARGKPKpk/LE/F8WHBnVuYPmdVKZ169b/96VkGCTdFwv7NtoSFkc5DCqFqqzdSH
-	 O+8LBCutGEOXzgxvNZaMIQJSdnZz0D9OHnv29WgVRagxn70oGWij+fdRp7VMEhP6OEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031107;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QiYZde59//5tSUe27C+8fJan4QZOIupNqm80bqKu0B4=;
-	b=irqa4LVV7+WI5XcEy8VtX9t3LcNDXF06tFn9uf9mV+8JPoZRxUnkWZkRqz7GK0Oqnsv5
-	 WBVGEp67Np/g0vXY4aDhkzrMpO+ELc4mtGU69rP4yuADKe/d2zGWxymDmxK1sPGlZ0vQw
-	 9xGWAjjJJ9tgg0KXKFD4IHe+XwWhsFDVd3z5BTXCe+5zGxx818gNentq+vBSLBgl2Kwiq
-	 5CdpTbBqO84sWU5hNMqzC+w8Fdw6ulexRR1gwQnHTaLTQbTrOMDLt2DcjCEj/fMtO8qRt
-	 Jz8rn3Sd0DiiavRgxDXC/O2FPUSwdc4RgQqW4PN3d3N0xMnsUWfNVyFYdBuLQ8yo56A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goX0JtjF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796031479;
+	b=pI4upicf5N0BweIhzyoLI3w8VoNRWNio2nFDaZfqkGUSEcn3LSqbGGWbILCUgZDtDaBz
+	 kTNV0jHKO262pUyF+6qHzpDyNc/OZpdAUouB1x63ZXETduqKTZFkH8/+/vgrWUgrezgA9
+	 n3BIq/Ngr6yjYufF7zWXzr5H4L6J7zk1LITW7bl2tYynenBiUiSTpS8zb7Ff9ilVT6//X
+	 /JyLo3juOgGKs1OBi4iIDzg4FRYdzCzMja5CI+AGEf0vUZcrps4Whky330qZV/0gUMJyU
+	 w3t1tIFkVQWq/ofY5sh5W6L1uGwvhTR1M6crMTOJSsTEnXvAgTt9hBlfns/lJ/cF5xg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031479;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
+	b=3FPIhrNhzI9TAhSHsoNPS0ZUkpoes844TwGz6CMHa1PO+X1gUtpQD3pjQdqTgvvcOuev
+	 cBptJTmZ5Gj6BRmLcEXz+E8PXVM1Eyw/X/wnCtfAsi/X3PDhKYbXDPv6WJpdlCAKHeUhw
+	 EAcx0CILIJVoz6jN2SfFl2aHw7+s6BBEXU1jSzpTVcpR1M/Hlj7vh26pmY9gzXbHT8VJ+
+	 A7VpElNif+Hk3l05ZzaCuPeD7aZd8zuPAKzMkHQ7/OcGOMJkcxTkRHhyZ7eg8N3z10aS0
+	 8tY3gNigib1jaHaHFXbR+lUzAb6B3Rpc+mcDl/FvrKjlz6+pl/Nh4CwVQUlcWXwUFSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jM/cm+jb";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F09606A6A7;
-	Mon, 30 Nov 2026 09:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67D8606A31C;
+	Mon, 30 Nov 2026 09:37:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goX0JtjF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796031107;
-	b=Y8Bmjw36SbfWkLR8kh9O8kzrOwR8vhRCRFM66QeF7ECquR1A0iDs2ikT50zZXBfVfzWP
-	 Ac0DL6yWZ3Z3DaiKq2N7HAoSayLnMajUzA0gZv5Hd5Thm0F7lnVu+zxviJZReBB/2xrKb
-	 C6jChP2Toe4k0gyfJqZjQ9/wKXAVPzCwnfEG4hv+0tI0SoNQCH2WbAbsEvePCLph5Qqlh
-	 WA6KtWxo8JyjnbVwVcYKkcmiedpWEKOrIVXFuo/4K+vCZiw9EBx4A5qFxTDSMh8h1v5TV
-	 Gyu7sg3Qr8BVdCCiq67HhNMvw/4/2LhIzWaGOC6kdNsyaJPS/J3zA3J1dVEHBxbsm5A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796031107;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QiYZde59//5tSUe27C+8fJan4QZOIupNqm80bqKu0B4=;
-	b=nJOwwgcm+QDbNpjo5u2m38GQmEqm9HD80+jcoYjGuI49pkxIwzxMW78u343ka5FIy4MY
-	 k+XKBUuSp5IW9AecJ/P80gJlxBQdolouVONWqbTYAuvOyTGLoXdpcZoNpyDhjaIuQGRsL
-	 tlg8cz1Ocml7YMJonCXlaZr+50rszt+XCgmJWHuHTtCPMtHa+EhrZTt/YsSPdoFP+GYrN
-	 mJ7zhboWIQuBCuXQDn8AMpRYROy2hr5U/a5KKs16aW/G44yLINiG8yTku0o+NZQqEAuqI
-	 PIXdQ4oosm6JnKQsAVTWF3BUGwbqWS0VC4Rp0LfD5JIHfJfbnew2KBnDkwRntMBbT9w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3072E1F000C1;
-	Mon, 30 Nov 2026 09:31:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM/cm+jb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB2D1F00897;
+	Mon, 30 Nov 2026 09:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031107;
-	bh=QiYZde59//5tSUe27C+8fJan4QZOIupNqm80bqKu0B4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=goX0JtjFnAvUlztNSLqgaZVW/yMPaZPnkzNTYScjEajK+ocmJd9CS9c2mwE7q8O8g
-	 lPAlhz/zg3W11LhPGGPx+G4R7O+6WgXs/0tQEggbUi28C/wZiMxYEq5y8FXu4hGBHB
-	 BztNQafTMTa+CqVH/iBBDHkbrGnEiMfyGXHaow127yVOut9WrR1EMHoUBJjt934yaC
-	 4sF6c7/Y2U75o8OVkYrjyIxEsXY4ChAUmwGGm/ZrNEmcDrg07GS8P39UqAPVbk0kTm
-	 HPtUcym1WohK6nLDfmEo/2XZb1/pVaWnogIh05PsDQULi1OBPKfPOpO5CfHkoPyHl3
-	 87d24WPb8RsgQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B68FC4E78B;
-	Mon, 30 Nov 2026 09:31:36 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Subject: [PATCH RFC 0/2] block: rnull: Fix hole reads and discard coverage
-Date: Mon, 30 Nov 2026 10:31:32 +0100
-Message-Id: <20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com>
+	s=k20260515; t=1796031478;
+	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jM/cm+jb3wB14gEe0PR8mv1/7lwYYZWZZ54sDP4vEYm9GgbNlfQr4HZovULsPM8Tj
+	 FAjizJ+bgdjm/xFbYC/jS9E19N1uK5vtbrRyqivMVd09IXS0zS418M33UdJmo+OqMm
+	 WNxJS2uKrM/+3bFiDGKAl0CicrprrqVn7kUzIAMXi4cLImBkGHHZmfdMRWrAarUu4i
+	 KuJAEzaPaWNjyWjbNGHrHCf6pky537J330ZJ145s969bEMDr/DMXFrXSeKq+tx/du2
+	 0JhtSK4H47+jrZp08rNmtePp4MaolL1GxuCUs7uA7QrGm798l1Fqsod5gcjE2DGfpC
+	 oQ8ehBjm4JDHw==
+Date: Mon, 30 Nov 2026 10:37:55 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Aaron Tomlin <atomlin@atomlin.com>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
+	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
+	eperezma@redhat.com, tom.leiming@gmail.com,
+	ionut.nechita@windriver.com, corbet@lwn.net,
+	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
+	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
+	nick.lange@gmail.com, marco.crivellari@suse.com,
+	rishil1999@outlook.com, linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
+Message-ID: <aw1D87cdKwLJ3TMR@localhost.localdomain>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <awykFNkhWy57QU3Y@pavilion.home>
+ <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,69 +71,107 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHRCDWsC/yWNwQ6CQAxEf8X0bBUQIXo18QO8Gg/dpcgqLKQFo
- iH8u4sc32TmzQTK4ljhvJlAeHTqWh8g3m7AVuSfjK4IDEmUZHF8iLB0HxQ/1DU23LTyRUP2zQX
- aVoRt71kVKS9OxzJLyeQMwdQJh9n/5Q636wUea6iDeYXN4l9qhpTRCHlbLVHDPWlHlvfr35jvU
- hSbwDz/AC2H6223AAAA
-X-Change-ID: 20261130-fix-rnull-memory-backed-correctness-a7d95f64ab7e
-To: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796031096; l=1685;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=0wp5IwMQ/j+fsbxxhkueqaxwbkC5wsRw4eEVXcfn+YA=;
- b=HPnBwkIye5/kiWaIerDyMmJE72x2k/oW/NV92xUVFPie+C8Us6M2EMW4b94y1B2JPNKVqxC75
- xj3q7J2wbi1ATWOMPJm0yEKfyFKk+wkS1VdjRKtMMAXIH4Nr/1hBW8W
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
 
-This RFC is based on Andreas Hindborg's rnull-v7.4-rc2 feature
-branch at 9c0fceca4feed. It targets the memory-backed driver
-under development in that branch.
+Le Sun, Nov 29, 2026 at 09:52:16PM -0500, Aaron Tomlin a écrit :
+> On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
+> > Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a écrit :
+> > > Hi Thomas, Jens, Sebastian, Frederic,
+> > > 
+> > > This is version 17 of the series enabling multiqueue devices and managed
+> > > interrupts to adhere to CPU isolation constraints. The series has been
+> > > rebased on v7.4-rc1-3893-g946d9ed1aa02.
+> > > 
+> > > Background and Problem
+> > > ======================
+> > > 
+> > > Modern multiqueue storage controllers (e.g. NVMe devices) typically
+> > > allocate one hardware queue and interrupt vector per possible CPU. When
+> > > CPU isolation is requested via "isolcpus=managed_irq", vector spreading in
+> > > irq_create_affinity_masks() still distributes vectors across all possible
+> > > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
+> > > However, that filtering only works when a vector's affinity mask contains
+> > > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
+> > > isolated CPUs receive dedicated vectors whose masks contain no housekeeping
+> > > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
+> > > completion interrupts for I/O submitted on isolated CPUs targeted directly
+> > > at those isolated cores.
+> > > 
+> > > Proposed solution and architecture
+> > > ==================================
+> > > 
+> > > Rather than introducing a separate "isolcpus=" sub-parameter as explored in
+> > > earlier iterations, this series fixes "isolcpus=managed_irq"
+> > > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
+> > > generic IRQ affinity allocator, block layer, and virtio-fs:
+> > > 
+> > >         1.  Bounded topological CPU grouping
+> > > 
+> > >             lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
+> > >             counterpart to group_cpus_evenly() that confines NUMA and CPU
+> > >             locality grouping strictly to a caller-supplied cpumask while
+> > >             preserving two-stage (present-first, non-present second)
+> > >             spreading for CPU hotplug safety.
+> > > 
+> > >         2.  Managed and reserved IRQ affinity confinement
+> > > 
+> > >             The genirq/affinity subsystem queries
+> > >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
+> > >             it to group_mask_cpus_evenly(), restricting managed interrupt
+> > >             vector calculation and distribution exclusively to housekeeping
+> > >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
+> > >             configuration queues) are also confined to housekeeping CPUs by
+> > >             default via irq_set_reserved_mask(), while remaining unmanaged
+> > >             so user space can adjust their affinity after probe.
+> > > 
+> > >         3.  Block layer and virtio-fs queue mapping
+> > > 
+> > >             Both blk-mq and virtio-fs bound their queue counts to the
+> > >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
+> > >             CPUs to hardware/request queues first. Any remaining possible
+> > >             CPUs (including isolated CPUs) are then distributed evenly
+> > >             across the active housekeeping-backed queues, allowing tasks on
+> > >             isolated CPUs to submit I/O while completion interrupts fire
+> > >             exclusively on housekeeping cores.
+> > > 
+> > >         4.  CPU hotplug protection
+> > > 
+> > >             To prevent I/O stalls, the block layer rejects hotplug requests
+> > >             that attempt to offline the last online housekeeping CPU
+> > >             serving a hardware context (hctx) while any isolated CPU mapped
+> > >             to that hctx remains online (with system suspend and
+> > >             hibernation exempted via cpuhp_tasks_frozen).
+> > > 
+> > > Please let me know your thoughts.
+> > 
+> > I don't get all the details but I like the idea. Also I like that
+> > this is enhancing managed_irq instead of introducing yet another flag.
+> > 
+> > Acked-by: Frederic Weisbecker <frederic@kernel.org>
+> > 
+> > Thanks!
+> 
+> Hi Frederic,
+> 
+> Thank you.
+> 
+> Please note that the next iteration will include a few localised
+> corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
+> caught by Sashiko AI review, with no changes to the overall
+> isolcpus=managed_irq design.
 
-A read that starts in an unwritten backing page can return zeroes
-for data in the next page. Stop the zero fill at the backing-page
-boundary and look up the next page.
+Ok, feel free to keep my ack then.
 
-A configfs device can retain its backing storage across a logical
-block size change. Track uncached occupancy in 512-byte sectors so
-partial discards preserve data outside the discarded range and free
-each page when its last occupied sector is discarded. Correct the
-sector stride in the cached discard path as well.
+Thanks, and sorry to react so late on that patchset...
 
-The x86-64 QEMU/KVM checks covered reads across backing-page
-boundaries, partial discards across adjacent pages, and reclamation
-after discards. The checks included changes between 512-byte and
-4 KiB logical blocks in both directions and a cached discard with
-an unchanged block size.
+> 
+> Kind regards,
+> -- 
+> Aaron Tomlin
 
----
-OpenAI Codex assisted with coding and testing.
-
----
-Peder Bergan (2):
-      block: rnull: stop zero-filling at the backing page boundary
-      block: rnull: track uncached discard coverage by sector
-
- drivers/block/rnull/disk_storage.rs      | 36 +++++++++++++++++++++--------
- drivers/block/rnull/disk_storage/page.rs | 16 +++++++++++++
- drivers/block/rnull/rnull.rs             | 39 ++++++++++++++++++--------------
- drivers/block/rnull/util.rs              |  7 ------
- 4 files changed, 64 insertions(+), 34 deletions(-)
----
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
-change-id: 20261130-fix-rnull-memory-backed-correctness-a7d95f64ab7e
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
-
+-- 
+Frederic Weisbecker
+SUSE Labs
