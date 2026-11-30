@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006191;
-	b=ml/2V4sx6rQMOvAGl4xir25wzc/QTMpD3gudYKE2ByaG/1+8hdYpyx1LgpgQFMWzZQtt
-	 WTI8BrXLJ3YEFVZG0C/GqjqFG8VRLzemre51ACZYSQgE+e47DUymyjNUzrUNrb8bB2N4B
-	 CvpX44ij5p7Yf5gsRViAhkbAdKo0Fyi3DP6JRbyvU9/coTwmlDJ8iN+QZ0Ubtw1AwTIXD
-	 ZgQ8CSataJweXUDngstILkltprTRE/7zzR2HtnMl2jI1kkQ98C42QWqsq8zGq4DIxpPmN
-	 cXkK2ElYqn3Eck/5Y5oeQsTiOclG/RbRFyh+nlrSlpqqGMukmKkM1AmRLgMyucHwkiQ==
+	t=1796006277;
+	b=eBQ0fpPp2gXZPL5XN4Z1ZEJClVFSzDgjz1JOD/LFHYncI+oUz3/ZJ3IbRDpnStn/v8vK
+	 YXtizB4ROzOmCQr3Qe/St56DPOKMnuBzjp90JIwrgIlS+IDDp7MYpK000akULS8whLidj
+	 nmXlZCCa8hgzAzaEUMjZ4P3RJDWRll3s1np0TZ3jR7aUulALHix0BNuoTHqKzBkupMy0B
+	 FPprnrADelvT/gnlSCwDNIj8IyRENff6e1IjN/jf6RmKF6j2C3Jo5aXMkdNANXQky1eHq
+	 UBTPqlgAJ4uDY4CrQxt4qsShRsCgcIAu8gd18a+uEyYl/IQ6B0zn+24FB47ICZGK+bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006191;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
-	b=S6bK2THBr66aqKB67NxSiqGn6fmiJrEPpChTrQhRlPPom2f/jW95i9oTtK4sgHvHKbK8
-	 RKwLiuLg3Hv58MjXJneRoqRMHppUXsZBhjJJ9qRI383UTu0RRw9gD5UyMuuPnsfcFmTWA
-	 g9+u7oAYNHd90rT3iV9Ah85RpeRhU4CQHlWmEEU/Is9L2uq5Egpss7HC5FCJqCIaC6qOW
-	 3WGhUuIHBH57P1aOXsIDmvX5kKk/SCy6zAv9o8uk/1uih2y/59uDINvIci/JydQoDkjcE
-	 jIw3RxjxxTtEgs98acv14lE+95AeRc2MHIGIPrauWSNyAlRAtkGouZbiwKfk0ifqQ/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006277;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
+	bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=;
+	b=3zVLdKuMfZ68lFWZ22QG3wLqYFX8gBZd4jJ89kLs/y5KR37BqKl2ruzRi2sBLUY00Mob
+	 +iv2EaG1M9TEqjsD0eYZN3fDarsTZea6vtyB1IePx+/UEaFVfAeXp5KOv0xNWt8eYJwlI
+	 VHOj3m9z7eHLa7iH/IR45vfljtoY0xPKn0ngIH5fuI9nLGi8Ri8/1lfNoB/gIRRJbRlZp
+	 TrK1k7LcJic9luTbTXZptZceAPyyiai9fe/Bo4BBFDe3O2jG+5PIrJVZ704qC3B0fY1bt
+	 h8gX/OuP1BgNYL8bDAEwU6LNeI063ZTMd38WGpXw+uw44p5Fxh2Or6eQvU2Uu9fiNPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4BF606A31D
-	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 02:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A4BF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8520e83f715so9658932a34.2
-        for <linux-block@vger.kernel.org>; Sun, 29 Nov 2026 18:36:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796006190; x=1796610990;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
-        b=fQubdyQ3ddT4t65kzadauaddR/62LN+d6MnbatUO/z3PEQEGREW6AtHZL/KTTF9DFA
-         o/yniUpbzf5TlwRegubjGeBio/7SNFAeABXokHWxqXOJHWCoQjSYEhSqD6JTSIRD4i8m
-         Pxup3yY1dlMOUBwhyg6a91mseXn+E0W6YU3oeSV0OhYN2x5J6xaKfpC8IDWtLzyvNnp5
-         cB4RgSRk4nK014wBfCQtmKXGH7nIB6a7etuQlhnSJs8rAk2mc3O8HXslcRLqVciVY1FQ
-         iAKWq3dNisBNJiftpa+bxF/S7KRfnuYHkjE3y7AKL6mrMS9NzvtYyKnhE62yrcLvx3UH
-         pCJA==
-X-Forwarded-Encrypted: i=1; AL+hErGRuyHqgwdlbJ4KEYraA+kgOUDsULue9MIcJjeuiIzgdd1yJCBjOEinI0Js6HkQVNCk08ri1UxN9WMDGw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ybu4XwkT0J0MurPtdqRtj4LkHiK9GIKUIrOodik2VNMfIthOs
-	50eQ6rDq8yF1fbF4PM/x9aNt9LmLvRLvBq53+HVU6aOSs/yKTkfuL01/jibLPdL9B040GfImXjR
-	hUkz3mrtuAzN8Gh01igwGMmn5OEuIou2fdxnt3DYOIbXp5HDbZYKzKJSQ5yE=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C8D606A31C
+	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 02:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C8D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet
+DKIM-Signature: a=rsa-sha256; b=TfXST9QckeCsOU8ctoNANfCEqzUwT/FfysYQoy2MOTcSMkvpeVBcbzJLs2tYI47sq+15YhsoP0cvbXSXaUGDEvWmzHZJMPak5ICTfqxxO1Es32vJcDo3czF75I0mpVgSTwznw8PNIVHJKkzoXo7b2lybZYTakMqy8EUg4Ysihj6v84ZIAbtSxMEBj2uQFJmE8wgX2YB2N7Qg85g1imIYPXa/G0VHuW+ZTG0z5R6CvxQDeWTd5XocvhwTaVF1ii0yjFzNsp5AT3qwYjOBxBHe/hiBnC3JkBqK0u/5kvGf3Sp3fcA4w/cg3Eg1B9nruo3WZrtT32nI8+EaL9f3nXmDpg==; s=purelymail3; d=atomlin.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=2JYxSietKdhB+vqV7RDG1DXLtAhti3p0FKNCCmDUZcRQBGwLfl0IZGfHICmdK6ZU6xkp/z4MeD04mPU5mXBldAEm8OmQ7PlXVhpPKhmeTVebaEZxowwwmX28fiSgDJfFokSEYZaSG+erXkoF6fDQpItqfmPEY+eAcpNDO45pu8KQrSbMzYJY2vUZo31yrREGim6YQvgo5DiyfhAoIAHjzwCVcrraU9IGKrI1k/txb4dMA6TDLgE+TJn0FLzf8+8VTa7ADz7OhQFm2jy2wYN7VUHptRjGazbcPq/T1FxJKEYosHXZks7z/h9Zbk51f2yfADUW4362zbk1yIKtuhX7rw==; s=purelymail3; d=purelymail.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-block@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -390926910;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 02:36:55 +0000 (UTC)
+Date: Sun, 29 Nov 2026 21:36:55 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Frederic Weisbecker <frederic@kernel.org>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, bigeasy@linutronix.de, gmaglione@redhat.com, 
+	vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, 
+	eperezma@redhat.com, tom.leiming@gmail.com, ionut.nechita@windriver.com, 
+	corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
+	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
+	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
+	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
+ isolcpus= boot parameter parser
+Message-ID: <qqefy7igvkojp7dep5c24g6p4y3oeu5m5essjghdtzbysmlkxe@tfbwuelgvbev>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <20261129045436.255364-5-atomlin@atomlin.com>
+ <awydEtc72pVlMgip@pavilion.home>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,108 +73,61 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:e8c:b0:4f3:e98f:fa27 with SMTP id
- 5614622812f47-57a09c1107cmr35050189b6e.16.1796006190520; Sun, 29 Nov 2026
- 18:36:30 -0800 (PST)
-Date: Sun, 29 Nov 2026 18:36:30 -0800
-In-Reply-To: <69e2ca14.a00a0220.1bd0ca.0031.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0ce12e.8ccee5ca.1045fd.02b2.GAE@google.com>
-Subject: Re: [syzbot] [block?] general protection fault in lo_rw_aio
-From: syzbot <syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, axboe@kernel.dk, bigeasy@linutronix.de, 
-	brauner@kernel.org, bvanassche@acm.org, clrkwllms@kernel.org, 
-	cui.tao@linux.dev, eadavis@qq.com, hch@lst.de, hdanton@sina.com, 
-	jfs-discussion@lists.sourceforge.net, linux-block@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, penguin-kernel@i-love.sakura.ne.jp, 
-	rostedt@goodmis.org, shaggy@kernel.org, stable@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com, tom.leiming@gmail.com, 
-	viro@zeniv.linux.org.uk, zenghongling@kylinos.cn
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <awydEtc72pVlMgip@pavilion.home>
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-syzbot has found a reproducer for the following issue on:
+On Sun, Nov 29, 2026 at 10:45:54PM +0100, Frederic Weisbecker wrote:
+> Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a =C3=A9crit :
+> > The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup(=
+)
+> > contains an out-of-bounds memory read bug when handling unterminated
+> > flags.
+> >=20
+> > When parsing the boot parameter string, the logic expects flags to be
+> > comma-separated. If a user passes an unrecognised or legitimate flag
+> > at the very end of the string without a trailing comma (e.g.,
+> > "isolcpus=3Dunknown"), the strict strncmp() checks will fail.
+> >=20
+> > The execution then falls through to a fallback for loop designed to
+> > skip the unknown sub-parameter. This inner loop consumes characters unt=
+il
+> > it encounters either a comma or the NULL terminator ('\0'). When the lo=
+op
+> > terminates due to hitting the end of the string, the str pointer rests
+> > exactly on the NULL terminator.
+> >=20
+> > However, immediately following this inner loop, the code unconditionall=
+y
+> > executes str++. This advances the pointer past the end of the string
+> > and into uninitialised memory. The outer while (isalpha(*str)) loop
+> > subsequently evaluates this out-of-bounds memory. If the adjacent byte
+> > happens to be alphabetical, the parser will continue reading garbage
+> > data, potentially leading to undefined behavior or boot anomalies.
+> >=20
+> > Fix this by adding a bounds check immediately before the pointer
+> > increment. This ensures the parsing loop cleanly terminates when
+> > reaching the end of the boot parameter string.
+> >=20
+> > Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unk=
+nown sub-parameters")
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+> > Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+>=20
+> Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
+>=20
+> But this should be sent seperately as a fix.
 
-HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=106e707e580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
-dashboard link: https://syzkaller.appspot.com/bug?extid=cd8a9a308e879a4e2c28
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11ac28e9580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16da0611580000
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/f49a65f385d3/mount_0.gz
-  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=17ae707e580000)
+Hi Frederic,
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com
+Thank you for the review.
 
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000014: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
-CPU: 0 UID: 0 PID: 1169 Comm: kworker/u8:10 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Workqueue: loop0 loop_workfn
-RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
-RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
-RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
-Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
-RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
-RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
-RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
-RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
-R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
-FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00005555593cba28 CR3: 000000003d258000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- do_req_filebacked drivers/block/loop.c:430 [inline]
- loop_handle_cmd drivers/block/loop.c:1847 [inline]
- loop_process_work+0x638/0x11d0 drivers/block/loop.c:1882
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
-RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
-RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
-Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
-RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
-RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
-RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
-RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
-R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
-FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fd50ca72708 CR3: 0000000039050000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	e8 6f 4c ff fb       	call   0xfbff4c74
-   5:	85 db                	test   %ebx,%ebx
-   7:	0f 84 d8 00 00 00    	je     0xe5
-   d:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
-  12:	48 8d 98 a0 00 00 00 	lea    0xa0(%rax),%rbx
-  19:	48 89 d8             	mov    %rbx,%rax
-  1c:	48 c1 e8 03          	shr    $0x3,%rax
-  20:	48 b9 00 00 00 00 00 	movabs $0xdffffc0000000000,%rcx
-  27:	fc ff df
-* 2a:	80 3c 08 00          	cmpb   $0x0,(%rax,%rcx,1) <-- trapping instruction
-  2e:	74 12                	je     0x42
-  30:	48 89 df             	mov    %rbx,%rdi
-  33:	e8 4c 47 73 fc       	call   0xfc734784
-  38:	48                   	rex.W
-  39:	b9 00 00 00 00       	mov    $0x0,%ecx
-  3e:	00 fc                	add    %bh,%ah
+I will drop this patch from the series and post it separately.
+
+Kind regards,
+--=20
+Aaron Tomlin
