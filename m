@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045471;
-	b=AtfI0c0uO6+Wj6o5JLgDdBztRf+VGx2WFwt0iBnvXNdmBmmw32lAtKtkPYBUiaRR8WbM
-	 psFf2wb/8MyE2rtrxWW3+qMzk+BXLBR1s+IyQGJxfWg6PaDMWcY07c93muULbeadUTI/Q
-	 EPN5ArPHHCUggNRPmFbmak0klLetlIpDVSIYB8Mi3lPp5TH6lcBKOCysIMuvcs5YFTrmG
-	 D5EYqU5OWmOgPGUdLaj4h8hi0xz1jTmFIkF59cDWQIviuL3dcYsAHv1EJ3msjasYeaUO9
-	 BqnS1azu9D8cqBvr13f0BSn2yL2nz8amh9+MbYeC9ek4dl4lZopLR1h4kLEwjD8HYEQ==
+	t=1796045649;
+	b=F0NGUr8sl+SegTgTW5uMJsOohAcyxZO8YB2S/fZMHczdDgjYentlKL15sR/kCcmxItPq
+	 f3ZqE539Mv6iU3sY89JWPoFtQtngJrUQ/dySNGbfWcBedSm7dsqoKilKjX3++HrvxVC9A
+	 KnztAwwiSf0+c8wlU4dCmCZ27ZiiH7R8fW6vrjZkiO07L1PNPktYwSKRlchMW4litHSzL
+	 /cJKMLKn040CSeuTku6GDl8KYCHsgI/imyrJD8hdKUGKjAJEyt+4JbhoQ3Q0z2Oa0GfBl
+	 ONtJTeGSLhOK3O0ylF2ludjuNhD1UH4WblR8g7xdXMY085F/AvC2+4+Jx4j08YaBB0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045471;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=x5KlUHNP87IvPuQ/KAgAmacWJ2R55Q2FfKn6tsjD0Kg=;
-	b=lG9W8/8It+tLjuO7SU/KXTSG5rl7ixBFUYTstJfWaeKZ2W+ppfwh0pUCO7Cnl4qWi+cZ
-	 ahpFPwPcJrNo2hs5REQD3rLJyqMkR8r88aN6eh81m+Cs4ENotDdCyAgIVcFn2baKUlb24
-	 I3+wp1GHZixgIkazGotuuuhm6plEq7tuiJSJIBhcojPjtO9WPp382qKuV910glX8HE1YO
-	 4RNrVc8DpRi8IZKIVwbKUV4TDH5+Adl99cpwoySZh2miCfi3s+hfwC/DzojBgcx5DAIPW
-	 DDZ3StqMblrBzz3rtvXJy3YU4lLEYCT5V6MkX27VzyLV0a2K7FWGPvYMtbFPSjdl1eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045649;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WPBRKgz6fO4PB1pzROzuivXx/KoYUhwg71YfIXWvdhM=;
+	b=U1tOoG4Xa3leLXOqMZGggGS1qexbuIlbl+oeQSH5I6WRuzw3k7sPMXiuk7bzH8izpXf1
+	 eWnlIuqEtMWtxgKMYOAP+M0oaMN7Gm5Bws7+YKDUCiovo1ab83rrtALa9Nov6nHnodZYr
+	 8jcfNSKHcn3YBm0wcKvN7aNd5zjXjeujMZoE5nBCYwNmhTReuO4omD0/4jE7OFAYyxx62
+	 Vtg63fM2Pw2bIJ7LYWqok17FYa9P3FPsaTgFjD0aQusCG2ZV9Twb60B0oMmRqbS+EZ1L7
+	 bEVxPdLVU5tIC5LBd3nnS2b7zB9a83gyFB6QYhvjD0/qYO06mWyo/h2WW+9IqB8j6OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq46vWSj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUOFzrEP;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A9A606A320;
-	Mon, 30 Nov 2026 13:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647F4606A320
+	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 13:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647F4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq46vWSj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ECD01F000C1;
-	Mon, 30 Nov 2026 13:31:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045471;
-	bh=x5KlUHNP87IvPuQ/KAgAmacWJ2R55Q2FfKn6tsjD0Kg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cq46vWSjMm80elXPyFpcP7Q4ydodVxj9CetBTx5PEK31//CdymKBFGwF7L2HaXods
-	 IqkJUWHvzhkbyELQjjCWRtJhJ7W/zXrq7N6U24Tj+zf7NJucDyF9Ur/PYqkiqc8ICm
-	 xSH8aPFKstEaepCKyrUktJ5+fZU9uQCpudMeVsoD6urowGv/f5jc50X7Cq6l/q/32l
-	 LaEex/fwhwkV4NkRRWhAFje5CPbMSIMf6JfxsjEqCViT5OekyPtCTBcLqT+GvpBm5r
-	 tfAK2QI5aafYHM2o5L6SpXfahmlP1xNbbxYqzSEpKxm2Lglf3xck9cgrEFNuy4wurj
-	 e59MvfTwG/itA==
-Message-ID: <45c9fbdb-0eb4-46c9-8004-bdd2f8d5cb96@kernel.org>
-Date: Mon, 30 Nov 2026 14:31:04 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUOFzrEP
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a06e79e152so4996605b3a.0
+        for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 05:34:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796045649; x=1796650449; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WPBRKgz6fO4PB1pzROzuivXx/KoYUhwg71YfIXWvdhM=;
+        b=gUOFzrEPDneMX9SsW82XhfmNJ74Rl+b7qkAXGaiIMncf6NiM0oCMEXRMaz5c5QPOKY
+         K4YRcPKaEi734Oww+QSFexpbUzoKA60+bwOYL+m+QI4d95FTjgOM29rfBqUu88GoEq4I
+         7YJBOY4RdbFM0lzz8Gw3dbGRneFBylcmV6u+aZSD++4kPXPF1wmHr9mZxhOzUjV6Gzl9
+         q4l8jdpBt95TNrHM8fpe1JOwcgGrbpRxfkxzKLBydRhpKlTqaMTHqvnZtkse208KTG3q
+         U+MO+Zy3/caMVqsmg3+jnPYW42sGLgJRHcJRsKunTz0hjADt944tWy1RA0Zl9vx3k82r
+         ud1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045649; x=1796650449;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WPBRKgz6fO4PB1pzROzuivXx/KoYUhwg71YfIXWvdhM=;
+        b=pZJ9ihjsXxtgmsB3qFzoKIwfG5QpBn2a4uPg8+j4AoAkNjLQAfK2A3DEwz7ypYMHEt
+         w7ttUbWN9ro7gQ9k1hH9GB3v8EC8+vs0Q+DIhgMBeQr9La5cHlUD0eORvobCtVbS92cb
+         5nOx6BMvscizGVFS1yB8MyneqVXzKtAVb6oLMeGz0Q5AHdTUcvbncikX25B+devSPtVb
+         AY2Nd/bq2PNIT3gEiyEdr5KSZOAzGtGs0tarJNQA+COomsMNH4kJepajjwiV29oi+B+U
+         mm6QimCdXZN0Eb+vsATkNOlW+DCrfCjj8d9Q5n1RCL360gnnFs8RNTMnrXw1r+A7Dh7Z
+         QgkA==
+X-Forwarded-Encrypted: i=1; AL+hErGeyD0ErEc9LIsdxQbJbJNVkpKdrJedILvn34gv1crqoEUJlDaG4pXL89werVrRWHj11739LnUF+lPAAw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cwD/1B9dlG+36b8INfo7BlxD3rNEVtvruapc4fcBOvjZw1S8G
+	ys17CNcjufeFF01gocvQVhVfLMFzovuY0FcdTIgLospldBKDjgdy1pyW6Qt57Q==
+X-Gm-Gg: AZFdTZc1xJUPI8HDnymRa+jDzL5v69Z9HzNwGRG8RRNon+WZwYrKKOk7LEM7RW5cZ5b
+	Lnv6B5WKRtlTIovutSe2s6+m5Ql3GQIlTh3m1WweRqA7XdBi90FR96faKSLVcKig/RPH85jmjmI
+	79YbYTSx5zw2NDLKhmaxgW5OfpYhi23bLPa8dbR4TTJKg2dPGrLFawyZ8gcJcuSyxStiR2P2FI6
+	VuVd0FJk5n/wwjZOPihwT422DKB4jLuLU22mtrwBLgT9E6f+mSA04BZMc4sBez5S/Mdd5koKgl9
+	GYQBXkc1tWhd/YChtn0uyYaufYLNFIzPN8OjK/d2RBjBeLn7pvCBWClDJa2ZPolhJk7IhmDW7G0
+	9vqRjbrdxBaD87KlUInmPjRoq83k114pmDuoP9MLvk1ZHVdS79ntCgBCgR1P4+hDeOIQZ47TZHj
+	nlaqVeqXlBLNPR3hpPc5F2r7v/DkW643hWH/vEEf6HtNsqrrFOYci8/sY9zC0BQvVxtd2SkNo2A
+	O3pzpgeEp629XZr2C0gyXeYhkS22Aa9A6n95h120480t+JsT1fi/29y12TKHhx9JNkS4NFB5evh
+	AMmB3Xh9583k3tRbM8lzrByh2x6jE2i4y3uBwadP9KA1VkYU8huo9F8/xWvXbJOMz2okvLgSejK
+	pnl+1V9rnfcF+O10jDV3U3YGnLn8BytLAhxzlIrwvE25EzgWN10JCG5lw
+X-Received: by 2002:a05:6a00:4513:b0:898:efb4:ec4 with SMTP id d2e1a72fcca58-8c87d51890amr28637581b3a.55.1796045648705;
+        Mon, 30 Nov 2026 05:34:08 -0800 (PST)
+Received: from bass-virtual-machine.. ([23.154.84.154])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1cfa0sm17568584b3a.48.2026.11.30.05.34.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:34:08 -0800 (PST)
+From: Gui-Dong Han <hanguidong02@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	Jia-Ju Bai <baijiaju1990@gmail.com>,
+	Gui-Dong Han <hanguidong02@gmail.com>
+Subject: [PATCH] blk-cgroup: publish delay before enabling throttling
+Date: Mon, 30 Nov 2026 21:34:03 +0800
+Message-Id: <20261130133403.3789095-1-hanguidong02@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,90 +99,78 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: Christoph Hellwig <hch@lst.de>
-Cc: Naman Jain <namjain@linux.microsoft.com>, Jens Axboe <axboe@kernel.dk>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Oscar Salvador
- <osalvador@suse.de>, Logan Gunthorpe <logang@deltatee.com>,
- Leon Romanovsky <leon@kernel.org>, Keith Busch <kbusch@kernel.org>,
- linux-block@vger.kernel.org, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <20261130131657.GC29203@lst.de>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130131657.GC29203@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 14:16, Christoph Hellwig wrote:
-> On Thu, Nov 26, 2026 at 02:12:29PM +0100, David Hildenbrand (Arm) wrote:
->> Can you convert this to proper kernel doc while at it?
->>
->> Also this should all be working on folios instead of pages. But that will need a
->> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
-> 
-> I don't think the magic fake pages for ZONE_DEVICE mappings are folios
-> by any reasonable interpretation.   
+blkcg_set_delay() sets blkg->use_delay to -1 before storing
+blkg->delay_nsec, so another CPU can see throttling enabled with a zero
+or stale delay:
 
-We discussed that in the past (and I even raised it in some shared LSF/MM
-session), and I've been told that ZONE_DEVICE will always be folio based.
+  // Initially: use_delay == 0, delay_nsec == 0
 
-> In the long run the bio_vec needs
-> to store physical addresses instead, but that's a lot of work, and
-> so far no one has volunteered to actually do this.
+  CPU 0                               CPU 1
+  -----                               -----
+  // blkcg_set_delay()                // blkcg_maybe_throttle_blkg()
+  atomic_try_cmpxchg(&blkg->use_delay,
+                     &old, -1);
+                                      use_delay =
+                                        atomic_read(&blkg->use_delay);
+                                        // sees -1
+                                      this_delay =
+                                        atomic64_read(&blkg->delay_nsec);
+                                        // sees 0, skips throttling
+  atomic64_set(&blkg->delay_nsec,
+               delay);
 
-Ack.
+Store delay_nsec before enabling use_delay, and pair
+atomic_try_cmpxchg() with atomic_read_acquire(&blkg->use_delay) in
+blkcg_maybe_throttle_blkg() so the delay_nsec load is ordered after the
+use_delay check.
 
+Fixes: 54c52e10dc9b ("blk-iocost: switch to fixed non-auto-decaying use_delay")
+Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
+---
+Found by auditing atomic operations used for synchronization.
+A similar fix can be found in 6df8e84aa6b5.
+---
+ block/blk-cgroup.c | 3 ++-
+ block/blk-cgroup.h | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
+index 5b7a32293dc6..cf0a85a821d7 100644
+--- a/block/blk-cgroup.c
++++ b/block/blk-cgroup.c
+@@ -1944,7 +1944,8 @@ static void blkcg_maybe_throttle_blkg(struct blkcg_gq *blkg, bool use_memdelay)
+ 	int tok;
+ 
+ 	while (blkg->parent) {
+-		int use_delay = atomic_read(&blkg->use_delay);
++		/* Pairs with atomic_try_cmpxchg() in blkcg_set_delay(). */
++		int use_delay = atomic_read_acquire(&blkg->use_delay);
+ 
+ 		if (use_delay) {
+ 			u64 this_delay;
+diff --git a/block/blk-cgroup.h b/block/blk-cgroup.h
+index 1fd60cb4157c..a0b092cdd2fd 100644
+--- a/block/blk-cgroup.h
++++ b/block/blk-cgroup.h
+@@ -437,11 +437,11 @@ static inline void blkcg_set_delay(struct blkcg_gq *blkg, u64 delay)
+ {
+ 	int old = atomic_read(&blkg->use_delay);
+ 
++	atomic64_set(&blkg->delay_nsec, delay);
++
+ 	/* We only want 1 person setting the congestion count for this blkg. */
+ 	if (!old && atomic_try_cmpxchg(&blkg->use_delay, &old, -1))
+ 		blkcg_inc_congestion_count(blkg->blkcg);
+-
+-	atomic64_set(&blkg->delay_nsec, delay);
+ }
+ 
+ /**
+
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
 -- 
-Cheers,
+2.34.1
 
-David
+
