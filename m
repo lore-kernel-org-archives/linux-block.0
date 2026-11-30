@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045268;
-	b=ywUiAX/XhPcQN6JkBuLQjI32tBzjxEwxByHiAM4cn3Xyx5LK0n1U2Dpk6YTU9dUya2XV
-	 1/fnblo9hXA3asDu3lfMvAis7ldSAUfngridxEDW+gdooEfsF4mOLmRsUx7fzj5ZHWOSg
-	 nZb2jhB66R6zdLfiXcbImthXfGb2dX7BGRkcv40SULg3hkonlJbsCkTjNUz/PK2QFmMSQ
-	 IHfdrIorjE2ehoUQBEDl04349LBbTycMp5j+BdW/OHYCxhKgIljhKrnEw0Yby95LlgOO8
-	 bYG0X9hExdEkkRYGY4fOFxsUlWiXsD+xxTScfGPjQmFY1nytxzarQDq3nZuKXEfVyAQ==
+	t=1796045471;
+	b=AtfI0c0uO6+Wj6o5JLgDdBztRf+VGx2WFwt0iBnvXNdmBmmw32lAtKtkPYBUiaRR8WbM
+	 psFf2wb/8MyE2rtrxWW3+qMzk+BXLBR1s+IyQGJxfWg6PaDMWcY07c93muULbeadUTI/Q
+	 EPN5ArPHHCUggNRPmFbmak0klLetlIpDVSIYB8Mi3lPp5TH6lcBKOCysIMuvcs5YFTrmG
+	 D5EYqU5OWmOgPGUdLaj4h8hi0xz1jTmFIkF59cDWQIviuL3dcYsAHv1EJ3msjasYeaUO9
+	 BqnS1azu9D8cqBvr13f0BSn2yL2nz8amh9+MbYeC9ek4dl4lZopLR1h4kLEwjD8HYEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045471;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vOMyoBk0+Zy4c1b33BL55sKyRUX1R+NcvbpYsBi39Fk=;
-	b=Ul+/Ju2BHAjeNwvOSVHhC97UpCkfPP2rp21sXmheTnz+SqpRcTWtOJnlprimuEm89bJY
-	 mKqn2HDfUooUM+UBODi4/QjmEwcnIRIpSPwUI3tjtndPn6aLd8BYOVc25CC1PVfohaU59
-	 Ubrl3onbdXzBCAeXs5DijZ9U5qP9J2czsxXnWiQ87EzWzl0ncwJAwqpdBg5xM8H0Q77cd
-	 0Y9Z0sPPhFUDPbL4HNkI1Z3j4XXFD1JclHdj/ZXhGkocb8QVbOZVpZTXjlVtdlxSF/Q5S
-	 lOW2uECmGdXuOi5QaB40r3DuoTvhV9FPg/8+nvM7NG/qwhsngADROtacgXk8g6XugCQ==
+	bh=x5KlUHNP87IvPuQ/KAgAmacWJ2R55Q2FfKn6tsjD0Kg=;
+	b=lG9W8/8It+tLjuO7SU/KXTSG5rl7ixBFUYTstJfWaeKZ2W+ppfwh0pUCO7Cnl4qWi+cZ
+	 ahpFPwPcJrNo2hs5REQD3rLJyqMkR8r88aN6eh81m+Cs4ENotDdCyAgIVcFn2baKUlb24
+	 I3+wp1GHZixgIkazGotuuuhm6plEq7tuiJSJIBhcojPjtO9WPp382qKuV910glX8HE1YO
+	 4RNrVc8DpRi8IZKIVwbKUV4TDH5+Adl99cpwoySZh2miCfi3s+hfwC/DzojBgcx5DAIPW
+	 DDZ3StqMblrBzz3rtvXJy3YU4lLEYCT5V6MkX27VzyLV0a2K7FWGPvYMtbFPSjdl1eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyqd9s6m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq46vWSj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07924606A33B;
-	Mon, 30 Nov 2026 13:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A9A606A320;
+	Mon, 30 Nov 2026 13:31:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyqd9s6m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0A711F00927;
-	Mon, 30 Nov 2026 13:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq46vWSj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ECD01F000C1;
+	Mon, 30 Nov 2026 13:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045267;
-	bh=vOMyoBk0+Zy4c1b33BL55sKyRUX1R+NcvbpYsBi39Fk=;
+	s=k20260515; t=1796045471;
+	bh=x5KlUHNP87IvPuQ/KAgAmacWJ2R55Q2FfKn6tsjD0Kg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Vyqd9s6mYdFqT5AXAKL9WRKl0fCX15d49vfnEekcorWOfZP09cBOokrr6MPz4Bb9f
-	 1Av2Dbk0aNwn8gmOFQ+d5/shzMCHyzaFdrUTz5MNkQuOVjtpOf3KOqbzfHsCOamHxg
-	 ye4wxpIklT0+J2+3WPhHfUQbQjtedCAOVUuojZxvv7zGTg5Xxyv9gDX7ZjX6Uv+rhy
-	 uYTWc+uNjQr5f1tQOYRfnyIF2abenLw8n1+F2nuwv3AWOzxFKtUD3/UtBwR66zQXpw
-	 Xo/O09ZQuBe8BkSIwV2aFwwwg9B8Cd1PiWi5XhCj2qlVtO/Vc5fUER/lvh9ol07Wko
-	 DaKHeOCaxuwMA==
-Message-ID: <279a9a88-91ba-41d7-8ac7-d5efec3561a0@kernel.org>
-Date: Mon, 30 Nov 2026 14:27:40 +0100
+	b=cq46vWSjMm80elXPyFpcP7Q4ydodVxj9CetBTx5PEK31//CdymKBFGwF7L2HaXods
+	 IqkJUWHvzhkbyELQjjCWRtJhJ7W/zXrq7N6U24Tj+zf7NJucDyF9Ur/PYqkiqc8ICm
+	 xSH8aPFKstEaepCKyrUktJ5+fZU9uQCpudMeVsoD6urowGv/f5jc50X7Cq6l/q/32l
+	 LaEex/fwhwkV4NkRRWhAFje5CPbMSIMf6JfxsjEqCViT5OekyPtCTBcLqT+GvpBm5r
+	 tfAK2QI5aafYHM2o5L6SpXfahmlP1xNbbxYqzSEpKxm2Lglf3xck9cgrEFNuy4wurj
+	 e59MvfTwG/itA==
+Message-ID: <45c9fbdb-0eb4-46c9-8004-bdd2f8d5cb96@kernel.org>
+Date: Mon, 30 Nov 2026 14:31:04 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -64,9 +64,7 @@ Cc: Naman Jain <namjain@linux.microsoft.com>, Jens Axboe <axboe@kernel.dk>,
  stable@vger.kernel.org
 References: <20261126053433.88531-1-namjain@linux.microsoft.com>
  <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
- <20261130131814.GD29203@lst.de>
+ <20261130131657.GC29203@lst.de>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -113,24 +111,28 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130131814.GD29203@lst.de>
+In-Reply-To: <20261130131657.GC29203@lst.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 14:18, Christoph Hellwig wrote:
-> On Sun, Nov 29, 2026 at 11:32:20AM +0100, David Hildenbrand (Arm) wrote:
->> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
->> quite clear. In memremap.h it's a bit weird.
+On 11/30/26 14:16, Christoph Hellwig wrote:
+> On Thu, Nov 26, 2026 at 02:12:29PM +0100, David Hildenbrand (Arm) wrote:
+>> Can you convert this to proper kernel doc while at it?
 >>
->> If this is all about bios, I'd squeeze that into the filename and make it
->> clearer for *what* they are compatible.
+>> Also this should all be working on folios instead of pages. But that will need a
+>> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
 > 
-> This is not about bios at all.  And despite the extremely misleading
-> subject it also has nothing to do with direct I/O at all.  Fundamentally
-> is is about dma mapping, as each incompatible pgmap or pgmap vs non-pgmap
-> pages can't be mapped in the same IOMMU transaction.
+> I don't think the magic fake pages for ZONE_DEVICE mappings are folios
+> by any reasonable interpretation.   
 
-Okay, then let's capture that in the comment and ideally the the function name.
+We discussed that in the past (and I even raised it in some shared LSF/MM
+session), and I've been told that ZONE_DEVICE will always be folio based.
+
+> In the long run the bio_vec needs
+> to store physical addresses instead, but that's a lot of work, and
+> so far no one has volunteered to actually do this.
+
+Ack.
 
 -- 
 Cheers,
