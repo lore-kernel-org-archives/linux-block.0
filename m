@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014326;
-	b=1Ggezkayq1Qggrr4o70Mx4erP+QzIo2MVVEgn12JQrswPdMNIn9LbFjVYiz4p1+dTmIi
-	 t3OjUAfrvYzRxfw80dJhgGsQ+Mztq8ezRjAJUlxh1JETGdi3myY+g2MP4ydpFFzK5BKWo
-	 +TOcBL3wN8W26kPs9Gitgcmcr9YuDWh1bkUYRSYy86a9rnmQ9YczsNKgLtDkxQA+h5DOm
-	 w3Nb+KKKyKxeEWCGpzQs97IzjnW2jqX/i2Cdf5nlVc1WqEmqykpQl6Yo3GjRbDq6SIZvr
-	 0OcNK8j700pfztuhhYAA/TRD/ow5U7+oRjjd6KCAM0ikthFVtHECv9ZdqdX1x9ZFokQ==
+	t=1796014463;
+	b=lULmirbptwEnEpmtSaMcojzeuSaK5xf2izBO0uEz0V5KRByIhn2fYHe5Sr/4z7oGhN64
+	 sKszo7861Xw+g8SMX9T252jYLJmV0bx1DMpYRbzGIj+Wt/3jllNrWp4yNcXq1v3Q4fA4B
+	 eHpU2ZewC2w2ZgPcN0eyiqbXzZUSGpnmHTdfrZot9kwXM9CPpblpROhb7OP5c6CTmJKIX
+	 r2/uff4ZzS98cf5NwLXTTYL5RIrQfzDM0b4f3uscODLr10gj3fkC4VRDhmG04mwuYXDW3
+	 d3YaGbOgHeOvj/UaSHmecmN7Ysnnd+uZ0gVODKQjRI1BYKHSv/7KwHmaRJEBXN7K7nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014326;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=oakPGSB1A5cApp5uKw4Iox3Wk+ctuiqw5lv1afF3b+I=;
-	b=fvKqaoItBQvJdGKPkVGGnEuOjuvWPBU+CksicgsFx+1La8FA4F4RGrtQ1ehw+/vZfwen
-	 vDlCtO38yfiHR2v6QyGq8fUDlGqucCiUYWDiMkU4s9FSRV1DntBvx1F6zqi94ju/1lthF
-	 4Xso1pDsDon8BkhR8ZhNVc/c8cMSO5gSvb1ifbXetuG6slb5fjKPOwZfQDlRhOJ1BErRt
-	 scZ4zuxGj+hoMS1bMw+E6BK2zNA1vGiengEL/1Vaz8mxw+z/d8/enmRUhi3gppv/uKwy5
-	 MEUaFi0hOTkEDGUcXhObVZLbOQTNPSrdzcOTyMdKXvkBDWpxiaHBWb3ADvndgEpPvvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014463;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0SYXHKtI8woGBZOOCcdAveGX6UMDZVbXsqTmZDSYLD4=;
+	b=xpHXWlc79d4VOYN2N7HKIK/PaHUwxMyWJHvBXhcpYZsXRbu6WWM+cko+t4A0NQXz7rxk
+	 AOfyMxL5o0JyorhHFuxHTzlM7O6+glVZatATfTDUWjtjpZLUhJaL0LWsyqbNg8Rdlxx0H
+	 4jhCHYAg+eGWrGaGIHWm2JelN3P1sOCxnzhbWda4rtwBeQw2LxHyJtISep8WIpYdOxGDz
+	 uiR0a7vVxKoOH7JjxkQj2UxLP/Ejvz8tjejuSUN7gVlxyxFbKvq+HilWiF73PmOQefqYX
+	 Zv5/Oy07NkOxo7bofnnfV/gBzKrd53ghoLLTchIKLoIWml7DDdR3mLC90I7ZUk1+rGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgA8SKnm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Tu4dq3tR;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6895D606A331;
-	Mon, 30 Nov 2026 04:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF17606A330
+	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 04:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BF17606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgA8SKnm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A26F1F00899;
-	Mon, 30 Nov 2026 04:52:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796014326;
-	bh=oakPGSB1A5cApp5uKw4Iox3Wk+ctuiqw5lv1afF3b+I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cgA8SKnmBAUlh2rAkGLwrjQgWpvwJcxiGnDE3s6xel8nORkgVVUTZeVMaRugpgsrB
-	 DF+ykZZfoXsZSnX3z8q2OcrKdcHJj9hdLCwG0bv1afx/jfRpjz4HCueEY7xmzAmIul
-	 qheBx3jdjkXzeLZQspzp0bF9s5yMQNGCIYzv7CQg3hyLjhlEZU51jLgAXKhSKby40Q
-	 5s1q6UkIWW74Rhpz5Z/lMxGzWYF0+weuHE+QB9yVpHsZ0jOUUPSLlrqEl9mdeJCXLb
-	 TdKW5z416IWZJPPQNkjs91LnBVkX1yxNtA3By49hWYu7ik80hG+e6ru4zOciED5mhD
-	 bLAgRJsWLvbTQ==
-Message-ID: <fc82b9a0-7a06-4a39-acaf-9a92b4c289c0@kernel.org>
-Date: Mon, 30 Nov 2026 13:52:04 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Tu4dq3tR
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so440465a91.0
+        for <linux-block@vger.kernel.org>; Sun, 29 Nov 2026 20:54:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796014462; x=1796619262; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0SYXHKtI8woGBZOOCcdAveGX6UMDZVbXsqTmZDSYLD4=;
+        b=Tu4dq3tRoEdhp2GeyHeXG7WvN7AkJv88PP9e8ZMEyG6upinysQBGsH9TH95HEPqcxL
+         outcibRtbXD37ymMmwPvUbHRnWrIAzArPseqP3bCZiP5dmxUZrEmycRu7esugosuxpGq
+         GqAd/B/zTb8AAsE/QNWaUU3u8XfQKAHiDvils=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796014462; x=1796619262;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0SYXHKtI8woGBZOOCcdAveGX6UMDZVbXsqTmZDSYLD4=;
+        b=2L/cKGfS8EhGxHI6CNd7hzYUu0fe/d0SqxtIs116H/hBfd3YQE2NhYmiebcvxdiwvx
+         ZPC2AL7dplxWPZkHb4iex0FRlEoydK1t1q0rSHCVOqKB2JvqHJtrSZFbPiXC/yqXUbNv
+         0vgiJ2vhqFiErvRV8kibvX3ujr+0AHNAeEfmUsnBFBn/AIpgx1JAg8R8bGikV3bCbNEd
+         7zE3iI+B5B6FI41yiM/0+3cily/QtfpRKBtjElt2NaVXSVL8elJZSOS8Uuq/GtgzC6Dt
+         BZYdUiolUt1umbktJsRsJ4hGGkfZ8Py+fHRGK8NPaSphiWT/otyFFVQlsU/WIRFAea1a
+         yG0g==
+X-Forwarded-Encrypted: i=1; AL+hErGU3kZEb5iol3s+PACYOSSFtYnp9UhMT9qTScfMmh1LwCGGqriBqae3/9BkHXiu6nDPKE40S2t5ifU4ug==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+d3CVAF8019DT55+64uEjTQ8aVfQHEvnXy71KUlrAr565MP2ul
+	pynMKvxj//bdB58cPSOMT38h++gA8z7MU8NJEUyKHIlB4FkEDcqvRA8csnH11Kx7zQ==
+X-Gm-Gg: AZFdTZdws7HZFSz9l+DUe0spCRv48sbNpec4MU4RBj3yMtGa/YHK586pvyDCW37tM3k
+	e99+leeEeI70k2ZI4HgQn2uumsDBe8+8Ulvzp8i1CukG63n+3gJT+Pu74xVgjg8GKyKhgMea1Ed
+	KHINaznhx9LmyjEia3zP8AHSqrmkufx85ggTM0y9VWYxohcnBhNjUsRlebxDdRS0+V4z8We5bsE
+	ip/UwBDXhN2KY6ohmSA/qeRX/kzlGzWV6T3JpTNLgLPAWkxN3eM7PjWsFhRd9eIWtELmLMTICkZ
+	1dLaHPPmiABFS2TnH8IjuFgHnMvN+mOlJ9WMR8vEM8dHRoeEomhHVQjdxxH9YRfSOXzhRjj0cgi
+	l+67aUcGTbMfWWd95c+T5nwgTsELLkU5cFSa7Nrh0BbpSsztGbIFmQbxXflbwTan9z7DVyTdWJd
+	DMK5RdlowOarmoicxdZQerAMfJHdP5EaKKQhH+sVu6WQ05nIL5x0daGTOx5lK5QhoRy/EQvrGa+
+	talGXazFZBQE9hVH5yLgr3LswB2GyxFS3ql1UTINke61Wsra5VqV9W0rONmPTpsVv/gmtMo8l3j
+	a3y8KnYjprS3n7nfQV6cZ+ajQu1Oo2YyvghbX0akLvIUFRm6OGomjF4pH/610TTFvIbJ+RXe6cK
+	AqCWBeeMVfpbwodf2uvi0TB1zE58XmL27NT//h6Q=
+X-Received: by 2002:a17:90b:2f0e:b0:3b4:fd89:5f97 with SMTP id 98e67ed59e1d1-3b4fd8969ffmr15992795a91.33.1796014462473;
+        Sun, 29 Nov 2026 20:54:22 -0800 (PST)
+Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e1cb:bd66:877f:94c4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53558632a91.7.2026.11.29.20.54.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:54:22 -0800 (PST)
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+	Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: [PATCH 0/2] zram: fix pCPU stream access vs CPU-hotplug races
+Date: Mon, 30 Nov 2026 13:43:37 +0900
+Message-ID: <20261130045410.68479-1-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,67 +98,23 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] null_blk: reject device size overflow
-To: Yingjie Wang <x-professor@outlook.com>, "axboe@kernel.dk"
- <axboe@kernel.dk>
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261127125738.1654012-1-x-professor@outlook.com>
- <20261127125738.1654012-3-x-professor@outlook.com>
-From: Damien Le Moal <dlemoal@kernel.org>
-Content-Language: en-US
-Organization: Western Digital Research
-In-Reply-To: <20261127125738.1654012-3-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/27/26 21:58, Yingjie Wang wrote:
-> The configfs size attribute accepts an unsigned long value in MiB without
-> checking whether it can be converted to bytes. Both null_add_dev() and
-> mb_to_sects() multiply that value by SZ_1M before converting it to
-> sectors, so on 64-bit systems a size of 2^44 MiB wraps the byte count to
-> zero.
-> 
-> For a zoned device with the default zone size, this also produces zero
-> zones. The zero-length zone allocation returns ZERO_SIZE_PTR, and the
-> conventional-zone adjustment underflows zone_nr_conv to UINT_MAX. The
-> subsequent zone initialization then accesses invalid memory:
-> 
->   null_blk: changed the number of conventional zones to 4294967295
->   BUG: kernel NULL pointer dereference, address: 0000000000000030
->   #PF: supervisor write access in kernel mode
->   RIP: 0010:lockdep_init_map_type+0x1b/0x230
->   Call Trace:
->    __raw_spin_lock_init+0x3a/0x110
->    null_init_zoned_dev+0x5a2/0x1270 [null_blk]
->    null_add_dev+0x15f5/0x1e70 [null_blk]
->    nullb_device_power_store+0x29d/0x350 [null_blk]
->    configfs_write_iter+0x306/0x500
->    vfs_write+0x6a4/0x1030
->    ksys_write+0x12a/0x250
-> 
-> Non-zoned devices can instead be registered with a wrapped capacity.
-> 
-> In null_validate_conf(), convert the size to sectors with
-> check_mul_overflow() and reject it if the conversion overflows or the
-> result exceeds BLK_DEV_MAX_SECTORS. This happens before any device
-> resources are allocated or zones are initialized. Only checking for the
-> wrap would not be enough: set_capacity() truncates capacities above
-> BLK_DEV_MAX_SECTORS, so null_blk would register a disk smaller than the
-> configured size. This check runs for both configfs power-on and module
-> initialization.
-> 
-> This bug was found by a fuzzer.
-> 
-> Fixes: cedcafad8277 ("nullb: add interface to power on disk")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+Suren Baghdasaryan ran an internal model on zram and found a couple
+of pre-existing issues with per-CPU stream access in zram.  Both
+are very low risk, related to preemption and CPU-hotplug races,
+and have existed since v6.15.  Because zcomp has been redesigned
+since v6.15 (split into separate R/W streams), these patches do
+not apply to stable trees as-is, thus stable+noautosel tag.
 
-Looks OK to me.
+Sergey Senozhatsky (2):
+  zram: avoid rollback UAF in zcomp_cpu_up_prepare()
+  zram: publish streams under lock in zcomp_cpu_up_prepare()
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+ drivers/block/zram/zcomp.c | 109 ++++++++++++++++++++++++++-----------
+ drivers/block/zram/zcomp.h |   4 +-
+ 2 files changed, 80 insertions(+), 33 deletions(-)
 
 -- 
-Damien Le Moal
-Western Digital Research
+2.56.1.839.g22a8290db9-goog
+
