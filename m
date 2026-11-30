@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029471;
-	b=T+F1Sw8/8Yz/Zr0WmYmfeS+fxFK4abRn0VYsAO2iYeNW8bTsuUjpy6TeXEqOSrP+RuiN
-	 Gf0IYH8wJVscmKy/AgI9vqCpjLDPtg98eVSh3nlKyVsUeHoBfLHlb/y4wGx32MGYQeNA9
-	 8bovJuqcw3Pfr9JOP2PmRNiWzWe8Pq+q+oMrNvXfuas4Qa0jgJVJWRuYdRiVJh57NpRXO
-	 Zts/63Z9I4re3A+6HAyBsAbECLusJ2/7s+S3jbTzCEkv6mAlO6KfUJ1EbZXSzRE8FWKUO
-	 8q0uViA0rIetO6uZttn/35jVb7NjKngwhIHkoGq21AY3kAVxgEpcBmWWcEiWqymNbuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029471;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=bUuEaVccbWs+QsV2RiB31fy6+PhblXI5JusO8ffLMDA=;
-	b=HaDGfOcQ0Lti4ERIlj/65xnPxH+YvkIsUFrFnkeS5moZFG3/rhVXkRZ8GCEO+GwQSPqo
-	 SV83JhO4joLJwvoBoTc73W51Nnehfh8tKm+pfy8dO2RJaM82WCFYMhN7U8JuepiR96plN
-	 JZh7uSWZ5hAhZoFNtIsTdxEHGeoM28l8mMzvPhin2sjad0aPK78N3wTDLg/jVZkQOmR3d
-	 eH6Tfsp41jaDHZGbfYnG4tW8dMuD02vVFZGTUVkuJdu9T2x2KAX70laKmpLXY9MGXyCX6
-	 zoFCJCNWqLzRJOHLrcZKMInnXRr9kpg0eAbDEB6iy678/gwrFTyswCs6iEsOI8IxVZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+aStKjX;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796031101;
+	b=X0eQsctabXHuS4LcfJHR7LS4/wBuNwVYMXnrK9VrbQh+pzsHKLVLZf8UtmBU2H18APKl
+	 WE430kw3iSHmtx6XXjetGTJSfvCAk7BVHWqqj/ZXP8G+G/505m9juW93oKmlq85Oy/PwP
+	 YTt4J+X4IPBJrZjYk6edE9yb47nwr+QXASzezEGijqqkCG1ZSekG7D3O/9K9gZAtmXi4U
+	 ep5Ml44cHRNdJSn7FI+BNCNbaYgzqiLxUrZni+g3ScDC30UC868jPfxF1FdbyuywJapKT
+	 K+ehMt0c87T1yxUWb+44e+bulXEtJV2y6H0GhOtKj2PS31BiJjOkm6Fyc6ksovQpcyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031101;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
+	b=lq1KK6+p0ynGxVMN3T7o+R0JPdLMEwzIa+fu6VMKkneV9I+4nmTUgWZNzV94rVm387EV
+	 oIu9nmuhQwhB/8EKDk1VshHYKFry1+nbs3pK27hDrQrhpGjaAppYQuetpOGVQVIOjKwVy
+	 rhvqWnzLNtCjtOHkxDld+1TnPeOW9kEhu1/7UUq4cpbZcK2KWQbifrgJLeexyr7uRS+FS
+	 I6ttBzr4QEowgnSlG3fuPv7YagxBhIXer0CBFyqII7li0P9SRRdpJ+QW/tkhn8Fu7UY9P
+	 HmPg++PZd2JGmtkQaV4kqzhkfG2DAVr62tjde+m8MK/fZdUWm1UEWY8/5NeLDcjUaxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsqOqJqO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BC0606A335;
+	Mon, 30 Nov 2026 09:31:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsqOqJqO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796031101;
+	b=LtfyQueeaT4aGWLZkGVBujk90XnR6Dn7SezucVguLPf6vhQSo6OSO0uslP187yiUZqXF
+	 uMlHop8edBC1rIW6llQq3/ZJRSz8MBANjseUlSc6vcYPJ3UBAAol7C2KA/cTF56+aV/o5
+	 Unt40/ufL10P9IQoRoTE4m19KmmbZJZGlpZQRGmZFDpjjKEDl2brqXU7W6qBdhemsSbnA
+	 5JjsRKGjq08u0vONhLo5flNJxfe5T3VRBjFLzTUaos0rP1VL1l4vt7aY+sYDCPOyV3ML0
+	 Gu2onMXaNv4UuE8Vw8kCvJQpZtCj7T9BS86h9GaSHLN6d5gbULEksqUPsknIH/zA74A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796031101;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
+	b=hDHrr6IxkD9Vx8l2wOaWQlqIJYyx9DLrQhh36QbgPzndsQ86hCQh/Io7/ChsWy2Ea6mv
+	 itIBGQ7wG0sVPadhRB/G6vDtYQM1eygCixMivs2IJ7FDbxfBCpPGIagwgoZ6wgFw3jE6/
+	 fX9Uk7i1FU1c+YsrK6n6+BfjIyZccWSQspbvulK23UNXs4F3q9QTch8qHEKkqlNAnZy96
+	 uyDBR+MC9bHyGkGeQu++sGhGeDObVHelWs5WyfikgvR4Pz9CoOy+DUkChYMwBCInPlsc8
+	 PwSFz8UtQPWUN7f/nZdIP444jDnWDgYm99hAHGFd8vf+Kcl4wW2k1c3TB1jUES3vZsA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD32606A333;
-	Mon, 30 Nov 2026 09:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD32606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+aStKjX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=bUuEaVccbWs+QsV2RiB31fy6+PhblXI5JusO8ffLMDA=; b=I+aStKjXGKzlAqqNRbUFlmXxzr
-	N8n9IKti7u1jTmfh5wJLTaIajXK7mDTfFwJNpv7v+xw/8gBVjJ9sVUAH+UwmxCt5ceibJ+EniXJ72
-	qhzeA6iWvHO/tPQxJswlIXUtanc1L8EOHIjxhfZi1oJTLKy9J1RvjrvAB+bGWze+8O40XXQFJMHU6
-	DYZP9yHzyAS59QgOeFxWzrlFfn+P9t8hwshMGpFhkRU1FFZX/ep3Q8jwE32ucugxqHFJhjH5XaRSR
-	NHiHBD5Wxd+R1TycATfGfgNr/tmf04/hyyiRSTrvFdJuSRoBKEsRnINnQpuJ9YSBS3HShkfgn5Kqq
-	+b6FSApw==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxJE-00000003tNy-2xFU;
-	Mon, 30 Nov 2026 09:04:28 +0000
-Date: Mon, 30 Nov 2026 01:04:28 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Christoph Hellwig <hch@infradead.org>, Keith Busch <kbusch@kernel.org>,
-	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Kanchan Joshi <joshi.k@samsung.com>,
-	Anuj Gupta <anuj20.g@samsung.com>, florence.schadle@ssi.gouv.fr,
-	frederic.tronel@centralesupelec.fr, louis.rilling@irisa.fr,
-	stable@vger.kernel.org
-Subject: Re: [PATCH RESEND] block: pin user PI pages for writing when ref
- tags are remapped
-Message-ID: <aw08HAIGjqHT5Qbp@infradead.org>
-References: <awBnB-55HQ54C1x6@infradead.org>
- <20261120162257.498238-1-zakaria.belkadi@inria.fr>
- <awB8OODx0fCFGc5G@kbusch-mbp>
- <awB_xd60To4UawrJ@infradead.org>
- <yq18q2mnb36.fsf@mail.kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9398E1F00899;
+	Mon, 30 Nov 2026 09:31:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796031101;
+	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HsqOqJqOKYabhI7IVgQOQzaU/yH3FWo4SS+qqhm5JiCzrMzKlO+ZFMiPAz60H1dwA
+	 JfIfJPu8WaeEjA93+AYN9ebg8PNptN/jLB8hhKVfrdOfvp11Yq+vTcZ5C+CpaIY835
+	 Cdf/Z0d0zw2TgYQBzkEwt+fuH/klNmpcKn4LDQYqokD8lYqkTs1rR5ofdq7UqXlsgU
+	 brnyw7j28ZKEBbW8y/JQ4m195xNX8vVZLoRcOAFfIXu0g9LqDDGMu9p8kJ28hu75lv
+	 hmWjU2KamgTEMbp0acLmBgWKExCWrSGHd3GqXZjw+E7uN+zFRr1pYWT6en8oAHQdyQ
+	 knRUtRzBt01Eg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D9D924E773;
+	Mon, 30 Nov 2026 09:31:36 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 10:31:33 +0100
+Subject: [PATCH RFC 1/2] block: rnull: stop zero-filling at the backing
+ page boundary
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -74,29 +83,85 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq18q2mnb36.fsf@mail.kernel.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-fix-rnull-memory-backed-correctness-v1-1-ff16977610c0@gmail.com>
+References: <20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com>
+In-Reply-To: <20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796031096; l=2529;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=KRAlJYUX9NClhycgT/B75DPxqAC+Nkf+JHn37pCQwq4=;
+ b=JxZyuwD2DJja3fKiNiGaGiyDFVyMKXkrB5tf0O+NOVDtk8r+8Fw3op+IZL2vkz73sQML+f1r1
+ yRGD0sQXIkGD/UO6WpMW7nWbBFXLdGKJx3NOEbCHIZ0dI/N/sVYJaVQ
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 20, 2026 at 10:14:21PM -0500, Martin K. Petersen wrote:
-> 
-> Christoph,
-> 
-> > We could fine tune based on if we need remapping due to partitions, if
-> > we limited remapping to partitions, but I think Martin last time
-> > voiced an opinion that remapping could also be used to pass in
-> > arbitrary tags (which always felt a bit odd to me).
-> 
-> The application has no way of knowing what the first ref tag should be
-> except in cases where it is writing directly to a single block device.
+From: Peder Bergan <peder.bergan@gmail.com>
 
-Which is the only user interface that we have ever supported.
+A sector-aligned read can start in an unwritten backing page and
+continue into a resident page within the same bio segment. Filling
+the segment page with zeroes can overwrite the part of the read
+that should have come from the resident page.
 
-> Once the storage configuration involves multiple devices, or when
-> writing to a file, the concept of the user-visible ref tag being
-> LBA-based goes out the window. All the application knows is that it is
-> writing to block N of a given file.
+Limit zero-filling to the current backing page, then look up the
+next page. Advance the storage position by the sectors copied.
 
-The it is the file systems job to map it properly.
+Fixes: 15484843cc92 ("block: rnull: add memory backing")
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+ drivers/block/rnull/rnull.rs | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 9f99fe46826a1..0ce1c27b53db6 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -705,21 +705,20 @@ fn read<'a, 'b, 'c>(
+         let access = self.storage.access(tree_guard, None);
+ 
+         while !segment.at_end() {
+-            let page = access.get_read_page(sector);
+-
+-            match page {
+-                Some(page) => {
+-                    // CAST: Page offset always fits in 32 bits.
+-                    let page_offset = ((sector & u64::from(block::PAGE_SECTOR_MASK))
+-                        << block::SECTOR_SHIFT) as usize;
+-
+-                    // CAST: Casting from `usize` to `u64` never overflows.
+-                    sector += segment.write(&page.page().as_slice()[page_offset..]) as u64
+-                        >> block::SECTOR_SHIFT;
++            // CAST: Page offset always fits in 32 bits.
++            let page_offset =
++                ((sector & u64::from(block::PAGE_SECTOR_MASK)) << SECTOR_SHIFT) as usize;
++            let page_remaining = PAGE_SIZE - page_offset;
++            let copied = match access.get_read_page(sector) {
++                Some(page) => segment.write(&page.page().as_slice()[page_offset..]),
++                None if segment.len() as usize > page_remaining => {
++                    static ZEROES: [u8; PAGE_SIZE] = [0; PAGE_SIZE];
++                    segment.write(&ZEROES[..page_remaining])
+                 }
+-                // CAST: Casting from `usize` to `u64` never overflows.
+-                None => sector += bytes_to_sectors(segment.zero_page() as u64),
+-            }
++                None => segment.zero_page(),
++            };
++            // CAST: A segment copy is no larger than a page.
++            sector += (copied as u64) >> SECTOR_SHIFT;
+         }
+ 
+         Ok(())
+
+-- 
+2.56.1
+
 
