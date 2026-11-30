@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033702;
-	b=J+LWJtCOEP+DxEe2EAVC2/8tTaRoRJ52Qdz73IswW7OaIBeDhX3t4CqI+SepMWm3eUl/
-	 6z9UEsiPu/poAeq0ZRfqSEb0911Kybdv4j5RXj0lLosYQSbVVi1XDNHODnGlcKidAKI2a
-	 owDPH9x+IiU5RqeN1t0AHF7m17P4prMOAREM+GCzZGKfY5E9R0I9xGyile9c9ud5oigNB
-	 B0J6tjWPesGI3D8zzu1d9YRWhP55oHQUwZRbYbs+eXElPOKLHJQ5bdyJRAKXtijMxBxD2
-	 V8cmZT6BmyjhX/W7V4w8FA88xN1aScaJzbfFM8hKqfelpDmLePAIQR4bWZ/K/1q413w==
+	t=1796034016;
+	b=H5vpYgUCk0cmqrZSQ8Uyh/gWMUW0+KQ8u/ERKnPPp6m4278kS+gpjs3VIgT+ymTBl2j1
+	 94gpxoHGIvHu2Y/MJva3DYnVj43LGEBMEr2H2YuBJuFLuoW2sPtJg7DGye4OghimI9s/d
+	 MHagiAZsA5U7PnPBxz+yn8Qg4hbvgoYh5LMmNEAeb9ccyaZS6czaH1BzYEcWZrGbGj476
+	 A3t3evT1KXPimtYgoLtBgQSOpa2Ixp8L98FxXergc/uskHPVV2nCXM5oRvMY8zrD/deaP
+	 aSagEnrtb8M2/8tnSLFhBLY7O/duTwi8w5yBbxeVy06A/dMVmAgqCxzw1nU1JOV/YyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034016;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=m1hPDoVfOgk6A0kTR1UDbxiEdNexoAUfiznW0Lk4J/A=;
-	b=BQk6e9/Zt74bP3kaqIFmT1vYKMrOXi558qPTGKF1O+8XMBv7oFW666LnlvyhJnQq41mN
-	 jJksf61tFDYhMsKDhoPf4u/i/PJOCXrMvIF5qFkVYfEFQWkv9Sz/ZkLgE+V7jfn6Hy2Qr
-	 KsTihhDKXuy/xHc4GvA1EFTuWrHjjzWQmpj2R4gG7NsUoRDeO4oSg8NInvGmSWzZd5Iqp
-	 DDpr9fd5vC/mWgYOJcjrO+XVgPmxBit9y08UO1HstbmEtyzW5CGipnBKbVRWRpS+tI3zN
-	 w5BQrv0ly/V+gBnmHOfCDm2dMUJF6I4H6knHgde/bvII/G7GSmSRiu6vWUFpiTOiODQ==
+	bh=AoPps37o/XNI7lEgSfINfd58w62OFVRKhgUQArYfhgM=;
+	b=yGuunq8PL8jR9brsf9gSuMfxzb4dIg2XBHph57hFwk0jorQq5A/wHmM+YQ33qamJCrjp
+	 TG3LR/KZQHaC6SZOPqZv/i8TjjomvgV9tuZ5tlIp1q7/SZJsy7T0gsZPmbaO5EmIjjaAs
+	 /x5z/GnEIJLjzHPNxqN3KKx5Ia/kkcSIATNHyW/zfqKxWe9kdB8KHM3vueJ8W4n3KuPM8
+	 FZgw361ky7Sr4m35GCZG7xtl5rDEd6rANrsecWUsl0RFP9lkgxMTsZ6qJ2O6OeKATjrCF
+	 KJw4url8DZiks1ls8QSn4iMaaq/1ZRDW6MVHls/3ERcUDr55/fJy6F4sd065hW6RPvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RHTM1eMd;
-	arc=none smtp.remote-ip=95.215.58.41
-Received: from mta1.migadu.com (out-41.mta1.migadu.com [95.215.58.41])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpoD05k5;
+	arc=none smtp.remote-ip=91.218.175.66
+Received: from mta0.migadu.com (out-66.mta0.migadu.com [91.218.175.66])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCF9606A329
-	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 10:15:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBCF9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6463606A33C
+	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 10:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6463606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RHTM1eMd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpoD05k5
 X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mdPk67+4B7Ko390QW98fYNYmOBbWIm1qyfD2nZ8wODc=;
+DKIM-Signature: a=rsa-sha256; bh=/ceRecYart57/MVFkIT0Liw3OHaj6pTiazo1MqPhIA4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796033699; v=1; x=1796638499;
- b=RHTM1eMd7DAesugZD+c/LQunM8xQ8zjwSNPAKrMJgFlWmjmngAvRItawI0JQBeGzLT0fKcyL
- enlAkP0tPaohx8KKq/TCa8do594xrEuoC5sld3+V8jAjvG3msZrHBIEpGudlki9aMNjMdoMvY0R
- i2CfDLDl4Fq9CrgJArGuhZzY=
+ t=1796034014; v=1; x=1796638814;
+ b=wpoD05k5b4t+znVT9Ctfh7Q8A3K7o8T1bkSr9Z/xL9ycm9Syu02zQEApnWF8VACGeflPZ+MR
+ dMcDf2rHRbv4X7Zx1QMNwVRoFZgQrulBIIColAiWM2UwjTg0ApZry2XE0GE/hZty5+Rj5z2gFzR
+ xobIkuUxZyGx5vTWnSEuM1Pg=
 X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a032312720cf9849;
-	Mon, 30 Nov 2026 10:14:59 +0000
-X-Mizu-Trace-ID: a032312720cf9849
+Received: by smtp.migadu.com with ESMTPS id 6e97d8d445612790;
+	Mon, 30 Nov 2026 10:20:13 +0000
+X-Mizu-Trace-ID: 6e97d8d445612790
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <88713b2f-180a-4ed0-9626-53f1ae4af9f5@linux.dev>
-Date: Mon, 30 Nov 2026 18:14:53 +0800
+Message-ID: <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev>
+Date: Mon, 30 Nov 2026 18:20:08 +0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,131 +59,184 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, josef@toxicopanda.com, axboe@kernel.dk,
- ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com,
- daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn,
- ameryhung@gmail.com
-Subject: Re: [RFC PATCH v14 1/4] blk-iocost: add BPF struct_ops cost model
- support
-To: Tejun Heo <tj@kernel.org>
-References: <20261118131029.797007-1-cui.tao@linux.dev>
- <20261118131029.797007-2-cui.tao@linux.dev>
- <e7400e9857d370843a5e9f099ca470fb@kernel.org>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
+ cui.tao@linux.dev
+Subject: Re: [PATCH v9] loop: defer the queue limits clear to a workqueue
+To: Bart Van Assche <bvanassche@acm.org>
+References: <20261126054223.176824-1-cui.tao@linux.dev>
+ <20261126135628.495497-1-cui.tao@linux.dev>
+ <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
 From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <e7400e9857d370843a5e9f099ca470fb@kernel.org>
+In-Reply-To: <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, Tejun,
+Hello, Bart,
 
-在 2026/11/30 03:10, Tejun Heo 写道:
-> Hello, Tao.
+在 2026/11/26 23:32, Bart Van Assche 写道:
+> On 11/26/26 5:56 AM, Tao Cui wrote:
+>> loop_clear_limits() calls queue_limits_commit_update() directly from
+>> the loop workqueue that processes the request.  That does a
+>> non-atomic struct assignment to q->limits without freezing the queue,
+>> which races with lockless readers of q->limits on other CPUs, such
+>> as bio splitting reading max_hw_sectors and the discard path reading
+>> max_hw_discard_sectors, letting them observe torn values.  The
+>> trigger is a discard or write-zeroes request on a loop device whose
+>> backing file does not support the corresponding fallocate operation.
+>>
+>> The code already has an XXX comment saying this should move to a
+>> workqueue.  Do that: schedule a work item on the system workqueue,
+>> where it is safe to freeze the queue around the limits update.  The
+>> work item takes the queue limits lock before freezing, matching the
+>> order used by loop_set_dio() and loop_set_block_size().  The
+>> unsupported modes live under a new mutex, lo->clear_limits_lock,
+>> guarded by a backing-file check that drops records from a racing
+>> unbind or rebind.  The work item is scheduled while holding that
+>> lock, so an unbind resets the verdicts under the lock before calling
+>> cancel_work_sync() and cannot miss a schedule from a request that is
+>> still in flight.  Requests that arrive while the clear is in flight
+>> fail quietly, so the console report stays at the first failure.
+>> loop_remove() also cancels the work item before the queue becomes
+>> unreachable.
 > 
-> On Wed, Nov 18, 2026 at 09:10:26PM +0800, Tao Cui wrote:
->> +	const struct iocost_model_ops	*attached;
->> +	struct bpf_link			*attached_link;
->> +	/* either NULL (linear) or ->attached */
->> +	const struct iocost_model_ops __rcu *bpf_model;
+> This patch is more complicated and harder to verify than it should. Has
+> it been considered to allocate memory dynamically instead of adding new
+> members to struct loop_device, as is done in the untested patch below?
 > 
-> Can you put these inside #ifdef CONFIG_BLK_CGROUP_IOCOST_BPF and go through
-> helpers with stubs where they're used outside the struct_ops code, e.g. in
-> ioc_cost_model_write()?
-> 
-Makes sense. I'll put the three fields under the ifdef and use helpers
-for accesses outside the struct_ops code, with ioc_bpf_attached()
-returning NULL and ioc_bpf_model_set() being a no-op when BPF support
-is disabled.
+v10 will below switches to your suggestion.  It is indeed much simpler: a
+dynamically allocated work item carries a reference to the backing
+file, so unbind and rebind are detected by comparing against that
+pinned file under lo->lo_mutex, and the clear_limits_seen tracking,
+the clear_limits_lock mutex and all three cancel_work_sync() calls
+are gone.
 
->> @@ -2657,6 +2723,41 @@ static u64 calc_vtime_cost(struct bio *bio, struct ioc_gq *iocg, bool is_merge)
-> ...
->> +			cost = model->calc_cost(bio, is_merge ? IOCOST_CALC_MERGE : 0);
->> +			return min(cost, VTIME_PER_SEC);
-> 
-> Maybe calc_vtime_cost() and calc_vtime_cost_builtin() can take IOCOST_CALC_
-> flags from the callers instead of the is_merge bool?
-> 
-Agreed. I'll have both helpers take IOCOST_CALC_* flags directly, with
-callers passing either 0 or IOCOST_CALC_MERGE. This keeps the builtin
-behavior unchanged and aligns the helper interface with the BPF
-callback.
-> Also, what's the justification for capping the cost at VTIME_PER_SEC?
-> 
-The intent was to protect the downstream accounting arithmetic from
-unexpectedly large costs returned by a BPF model. For example,
-abs_cost_to_cost() multiplies the absolute cost by WEIGHT_ONE, which
-can overflow with an arbitrary u64 return value.
+I first implemented your sketch as-is.  That removed all of the shared
+state used to track queue-limit updates.  The only shared state left
+is a single reported bit for one separate requirement: loop/011
+expects exactly one console report per binding, which is inherently a
+cross-request property.  Without that bit, concurrent failures against
+the same binding can all report before the first work item updates the
+queue limits.  The first failure per binding is left without
+RQF_QUIET, repeats are marked quiet, and the bit is reset on unbind.
+If the loop device is already unbound, no backing file reference is
+taken and the work item is simply discarded.
 
-However, VTIME_PER_SEC was chosen as a conservative per-bio bound
-rather than one derived from the accounting arithmetic. I'll revisit
-the bound and check what limit is actually needed.
-
->> @@ -3535,11 +3680,12 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
-> ...
->> -	seq_printf(sf, "%s ctrl=%s model=linear "
->> +	seq_printf(sf, "%s ctrl=%s model=%s "
->>  		   "rbps=%llu rseqiops=%llu rrandiops=%llu "
->>  		   "wbps=%llu wseqiops=%llu wrandiops=%llu "
->>  		   "flushiops=%llu\n",
-> 
-> ctrl and the coefficients describe the linear model and don't mean anything
-> while a BPF model is selected. Can you add a name[] member to
-> iocost_model_ops and print that instead when the model is bpf? Something
-> like:
-> 
->   252:1 model=bpf name=<name>
-> 
-Yes. I'll add a name member to iocost_model_ops, validate it
-during initialization, and print only
-
-  252:1 model=bpf name=<name>
-
-when a BPF model is selected. The existing output format will remain
-unchanged for the linear model.
->> +static void ioc_bpf_unreg(void *kdata, struct bpf_link *link)
->> +{
-> ...
->> +	/* del_gendisk() is in progress or done. ioc_rqos_exit() detaches. */
->> +	bdev = blkdev_get_no_open(new_decode_dev(ops->dev), false);
->> +	if (!bdev)
->> +		return;
-> 
-> Looking the device up by dev_t again here is what makes iocost hold its own
-> reference on the map and handle the window after the bdev is unhashed. I
-> wonder whether it'd be simpler to make .unreg the only detach path:
-> 
-> - .reg keeps the device reference it already has and stores the pointer in
->   a private member of iocost_model_ops, like hid_bpf_ops->hdev. .unreg
->   reaches the queue through it and drops the reference.
-> 
-> - ioc_rqos_exit() runs under rq_qos_mutex and can't detach the link
->   directly, but it can queue a work item which calls link->ops->detach()
->   so that the usual .unreg runs. It'd need to hold the link for that,
->   maybe with bpf_link_inc_not_zero().
-> 
-> The link holds the map until .unreg has run, so iocost wouldn't need its
-> own reference on it. The device reference would be there only for .unreg
-> calls which run after rq_qos_exit(), from the work item or from a link
-> close racing the removal. Can you add a comment explaining that?
-> 
-I implemented the workqueue-based approach locally, and it passed the
-same validation as the current implementation.
-
-This avoids the dev_t lookup in .unreg() and allows the link to hold
-the map reference until .unreg() runs, removing the need for iocost to
-hold an additional map reference.
-
-I'll adopt this approach in the next revision and add a comment
-explaining why the bdev reference is retained until .unreg(), including
-the case where it runs after ioc_rqos_exit().
+I'm planning to send this as v10 unless you see a problem with the
+design.  Tested with PROVE_LOCKING enabled: loop/011, the concurrency
+sweep and the mkfs/unbind stress run clean.
 
 Thanks,
 Tao
 
-
-> Thanks.
+> Thanks,
 > 
-> --
-> tejun
+> Bart.
+> 
+> 
+> diff --git a/drivers/block/loop.c b/drivers/block/loop.c
+> index d122cb008811..bd9c453a9b8c 100644
+> --- a/drivers/block/loop.c
+> +++ b/drivers/block/loop.c
+> @@ -222,26 +222,76 @@ static void loop_set_size(struct loop_device *lo, loff_t size)
+>          kobject_uevent(&disk_to_dev(lo->lo_disk)->kobj, KOBJ_CHANGE);
+>  }
+> 
+> -static void loop_clear_limits(struct loop_device *lo, int mode)
+> +/*
+> + * Information passed from lo_fallocate() to loop_clear_limits_workfn().
+> + * @lo_backing_file holds a reference to prevent that the backing file is
+> + * freed and its address is reused by another backing file before
+> + * loop_clear_limits_workfn() has finished.
+> + */
+> +struct loop_clear_limits_work {
+> +    struct work_struct    clear_limits_work;
+> +    struct loop_device    *lo;
+> +    struct file        *lo_backing_file;
+> +    int            mode;
+> +};
+> +
+> +static void loop_clear_limits_workfn(struct work_struct *work)
+>  {
+> -    struct queue_limits lim = queue_limits_start_update(lo->lo_queue);
+> +    struct loop_clear_limits_work *w = container_of(work,
+> +                struct loop_clear_limits_work, clear_limits_work);
+> +    struct loop_device *lo = w->lo;
+> +    struct queue_limits lim;
+> +    unsigned int memflags;
+> +    bool changed = false;
+> 
+> -    if (mode & FALLOC_FL_ZERO_RANGE)
+> -        lim.max_write_zeroes_sectors = 0;
+> +    mutex_lock(&lo->lo_mutex);
+> +    /* Skip the update if the loop device has been unbound or rebound. */
+> +    if (lo->lo_state != Lo_bound || lo->lo_backing_file != w->lo_backing_file)
+> +        goto unlock;
+> 
+> -    if (mode & FALLOC_FL_PUNCH_HOLE) {
+> +    lim = queue_limits_start_update(lo->lo_queue);
+> +    if ((w->mode & FALLOC_FL_ZERO_RANGE) && lim.max_write_zeroes_sectors) {
+> +        lim.max_write_zeroes_sectors = 0;
+> +        changed = true;
+> +    }
+> +    if ((w->mode & FALLOC_FL_PUNCH_HOLE) && lim.max_hw_discard_sectors) {
+>          lim.max_hw_discard_sectors = 0;
+>          lim.discard_granularity = 0;
+> +        changed = true;
+>      }
+> -
+> -    /*
+> -     * XXX: this updates the queue limits without freezing the queue, which
+> -     * is against the locking protocol and dangerous.  But we can't just
+> -     * freeze the queue as we're inside the ->queue_rq method here.  So this
+> -     * should move out into a workqueue unless we get the file operations to
+> -     * advertise if they support specific fallocate operations.
+> -     */
+> +    if (!changed) {
+> +        queue_limits_cancel_update(lo->lo_queue);
+> +        goto unlock;
+> +    }
+> +    memflags = blk_mq_freeze_queue(lo->lo_queue);
+>      queue_limits_commit_update(lo->lo_queue, &lim);
+> +    blk_mq_unfreeze_queue(lo->lo_queue, memflags);
+> +
+> +unlock:
+> +    mutex_unlock(&lo->lo_mutex);
+> +    fput(w->lo_backing_file);
+> +    kfree(w);
+> +}
+> +
+> +/*
+> + * The queue limits can't be modified from inside lo_fallocate() since that
+> + * would require freezing the queue while a request is being processed. Hence
+> + * defer the queue limits update to a work item. The work item is queued on
+> + * lo->workqueue such that lo_free_disk() waits for it to finish.
+> + */
+> +static void loop_clear_limits(struct loop_device *lo, struct file *file,
+> +                  int mode)
+> +{
+> +    struct loop_clear_limits_work *w;
+> +
+> +    w = kmalloc_obj(*w, GFP_NOIO);
+> +    if (!w)
+> +        return;
+> +    INIT_WORK(&w->clear_limits_work, loop_clear_limits_workfn);
+> +    w->lo = lo;
+> +    w->lo_backing_file = get_file(file);
+> +    w->mode = mode;
+> +    queue_work(lo->workqueue, &w->clear_limits_work);
+>  }
+> 
+>  static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
+> @@ -268,7 +318,7 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
+>       * supported and clear them here if that turns out not to be true.
+>       */
+>      if (unlikely(ret == -EOPNOTSUPP))
+> -        loop_clear_limits(lo, mode);
+> +        loop_clear_limits(lo, file, mode);
+> 
+>      return ret;
+>  }
 
