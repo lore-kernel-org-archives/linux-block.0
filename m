@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796067862;
-	b=OCLw17f46zJ4VO2au0XNdJaU1jWz9hKOcZ7Bd2Mi8nCh3luf+RGEsAHG2fL5vlraC8MF
-	 MYmGyJ3cK/+g8CaN7o/6CU0w+yZLUr4iBsDIBxZHHpCmClV8paPrKCq6Ib/dD+1W3+Wr2
-	 o191BOlhSzmGplk8B37aZplo3eat05p3RH7ctj0ZPPi3cc5pmCL74MtKJTDo4CBTKYZRb
-	 W2P64Kkq8Id4lS75L63HSBgDUKFKBvBWBwbPw4CRR8l35hy4Bq1VP5utFNED1kUCmbV5e
-	 XAEp/aTG+xb0WhzdJKkAaIskR+B2A79CmLL7oXukMjyzPWS0bdZ18DJ+ynr8MduIS4Q==
+	t=1796068780;
+	b=HwxtBKhP5ay5lvzNYEf/9jF/vdOiTgjeG5SezY6mJlS5vz8E1/ZUwAOwMMNjSdwIIZ0N
+	 O+EK0Ph1sIlROg9eQrYFrU1JmPHOp0vLcGwxfHSGaOdQ60UDduaiq2iSmiGINbQ7ZMtwk
+	 EQtRrD4d5MrRWiy2DuhxlSjMI2YPnDoq2RBtces94hOhoBKU08oZoaXtwLP+Y1MBuYB9s
+	 RlPNnp2yY0dEb9/WOfWCDOlZkKU1qpwMxDIVOlWEg2FRzYn1rBlCUvKqakJxDvAacTw/n
+	 kPXb+bolIErZRS5ZwHCSr/LHYum6QGYHlcm/yOLaZF6HZPOeduRvOZ4crddguj13ElQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068780;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-	b=qLOLxe9qFC2bIMUwcfsUe5onf3COiY6nXFSHh6NLo/0mHEiLf84WceI1GCTk+l5BjLVD
-	 3s+hGVHtQP3QHTt6u9OMV5hD4tg11KRjlf1fUU5cYW8rReD6oooXgLlDUFcKdF5MVkydP
-	 2/vb2a9MfLxYy9TAv49pvtQ9oEsBJK+UJI5JY/lQO5mvvdS/SAWNG4WeXV35QtMbciLDi
-	 QyTs8iipscCRylDBk/gn+Ds9i6nv0KH0p9fJj66nCiP0eRkccs/ay2zNWIn5ttbU45qG/
-	 j8Cvqfu3kwgKJgzsj2VaFjDRaJ9bna9A+hzFbOdbQcjEkC0GzUpQl/lCBq2lvCnjM8A==
+	bh=ZgxkKbQuksRW4bq+HxqSTRsIVL8MfpbX/4nEAm1eXCw=;
+	b=v0o88iWcp9qW4GvMlgSx5IOqFZRo2rbbGZYP4j7+wM5OzuyrL+b7FZ5KIUfOdNQK2ZiJ
+	 68aVRCYTbrbGwQdpoOJ7jTCPhDIof27UNJoTKXt9F9YxG5kCQ9RvDXUeER3LN3KcwhJvz
+	 ujdBprpcu6oFzrlUlJpHLwI5n+njraPM2oj5enQ8B20HSFfE7FbKOCYXVk1RwxOAIMWua
+	 pJ6Ct1G84cxc5rhBcQE4gnkcaQcagseWYsk3rzfjE5hMotf6WG2TD3if8/adtni69igc7
+	 EdYfczRQ9Igbk4BrV80PvBFpNQQx++mZB/vIBG7TfUal6SJIuejudlNiCgX4rfH6xxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=koU4ndb4;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ik3yhCgV;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6F1606A32E
-	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 19:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F6F1606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA02606A32A
+	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 19:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA02606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=koU4ndb4
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92123971d1bso81386756d6.1
-        for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 11:44:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ik3yhCgV
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55d30c054dfso106248191cf.0
+        for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 11:59:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796067861; x=1796672661; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796068779; x=1796673579; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-        b=koU4ndb4k+B8k88hd9HhWnGJYV60APqA7+gZIFPfVbTmjnrxB9RPqcPizKeLYD/vtq
-         QiuGajt48M2TGr6ExdcZtKrS6kipWoAfY10GsYhlhcKw08bLaqEaVT0wljhJmivcJlvs
-         vuKJE37tmOxwWp99n4Ikv7zMieBHIuppNRmi6VW32OkV3EikCPd2t9IaTBZ87Dnpm+v8
-         h3kxc4nsmF9j2Yaf/MklA/BdgK6kETnN71eBWFNqefqdzvDUedk+ybmDzDPMBPA7pjUY
-         2FHpnwPcsiWaPn/5fhyk0LFEMxNFb1RHsHkO3AEk971jr9E0//1hxC+MnIgL07W8L4GV
-         NhFg==
+        bh=ZgxkKbQuksRW4bq+HxqSTRsIVL8MfpbX/4nEAm1eXCw=;
+        b=ik3yhCgVA3t9bY9VAfKag0UjqWRi72YHk/qB+SfuWNHSEO/DOU4yv/hCjYGMH65Xkg
+         H7vp3cmcpxA0MO36D1ZS36gjAmSx3VOX9+QQGjVqrv09z+gb0Yvinp2wYICmveJVC95d
+         tNeQfVefu6Tz0jqI52Xk55oahsUDPbVrqNRR4k1nN/Harf5i5gmLyd7gCNuIuatR72v7
+         fCYrctzcXVfLDRnW9Zc1nmCbxOP7zuLCSZlcuWXEIDuakoTPjA6ZM+xtGTwQj5eOagCg
+         MqmACyFhVzilgoGAmx5G1+e6/hz3Gn76cBXqVBcH32mMZTSo1Eyrsz6122mUdRJGmuV/
+         HwZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067861; x=1796672661;
+        d=1e100.net; s=20260707; t=1796068779; x=1796673579;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-        b=KEUPyoogzli9AtRtulrXt4TYF2exjW0vsx7vReDBe4mbeb29xK4egPmFInAE+C80j6
-         LpgHVG55GVe/cGio7YvtpgpkoR0Cr3Y6EzdSR3y6KXzwd8TSHRYVj/n2TiDt9UVBse2O
-         kntzL+z9xZHa3zFxIOi34tzH+TvtX1Xg4qK3FED6yFXqSuk/kYdPfmg5JPijOO+NjREV
-         X2QN9grYr4oFC+4vhVD/vijP+Lun5tpfOvSyXRZLgJE3ZGl+wAC/Y+QKaCMGAccTqNdG
-         vfhCZCkxuk61gE1GRIWf1PWwGO/q68IzO8kYSyQ8Z2nuhexa1e+RA+Q6ORvDs6qkDxeM
-         OQGw==
-X-Forwarded-Encrypted: i=1; AL+hErGgnUYVoDc0v2sU9imGtOUuwDN5DR17uM0fQASUe+WaqqbFN8CIiquf3dylGgYohGIRxvqyjbn2E0ZxeQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tzGWSBZMwAL/bz8GDUBb46wpfCbDG29xuo+3WoYiqHHVHYThJ
-	tElhNJLiaycA8OKrSXcHkwv22iFtVdAp9GncFlPyTrP3rsvzNY5Y4udvvdJyCpyUr5I=
-X-Gm-Gg: AZFdTZco04rweFjk1QRBzFjv8lDqk1Mmj05kQhR1wxvhbX75UWivSHj1ODrhVUO1+I4
-	hxoAwrDBSrBJ1xsYUhXKX6AprCiDHgx7yT9yn+mNYaPEzlmGjwHaoFXbElGs7VEQqmdldnQhrKF
-	ed/bft79B5TeQ628S++aVJV0UFIzcBiddSXp28zkRbW7qxqIFFSf8qaiXAEbViemBytPmuUvvnf
-	/SpcgJzrT27qM6lG2ETdGRoDgNgUyL1i4gfX1U7BK7Twb2872pu+mw8n3lS56xT03hFvnWXocpM
-	A9FgnweNMzCGqXvJpawkL9qkN5cKdTrrFWWWB+uUbVRzvxoR4zdUwVeF8OQUfgeDYdAzIyCUtAK
-	lXyEmyOacrKX/cEHbaSi8zaetChkycXM/n3pedIpWmaMvHVQMuJHyl085FnPFtACBFmXJ3My+P6
-	jPjb/CsUrbhSfn+Hf9/B2AUGclASBGJO41WEdYf/dhP0uRSzVqpo1ClAitrWj8WZ+tg2yiaXmm7
-	XhQ9q4qD0k8xOUunNiy09ybytoIeJRaMWkiloskJjZ6HUmwH8g4/KSUp6SvWl5Sk3VVoGPZyTSa
-	uOMJNmNF7r9YDiIXdepZi5CuGo18djms467j/DsyYikhbgi5B5uP8FJzreozVXJdRAtYrL6ZX9S
-	ac1ZGU9phOB/UMutEj6Cny+73Ynha
-X-Received: by 2002:a05:6214:5904:b0:921:a41c:8c5c with SMTP id 6a1803df08f44-921a41ca2eamr146460876d6.38.1796067861223;
-        Mon, 30 Nov 2026 11:44:21 -0800 (PST)
+        bh=ZgxkKbQuksRW4bq+HxqSTRsIVL8MfpbX/4nEAm1eXCw=;
+        b=p4M93HpF6rTTfwD27cnUHEYRaJyd+D4FkHzeRa3L5Eqw7+SHhaWR0Pt4yxjisSX4D8
+         mgKNb5W6UaZDjxGCQQD6BTkn0PuZ5CvIHwpeaDyDKi07bXw309l2zcVR9J1XJw9FRnoz
+         5PyaNx88Gp/1Ytll4wzceiIfopxh30JWIDtiRHrlJfYjF2rKYI+dGlPf7CwfGc/JjVbk
+         sy0+AQGSroXX/VYC1SehaNZNF0oUpObFdaE7uKgY2VP/HTwufYwqlQ/VbPVrvKw3PD+U
+         F61dtso+7xOt6fNCZCcILut9TwfNMpUn9jeXovKuILQlfhgodxpYQFbkr9tzxFSGetzs
+         iQWg==
+X-Forwarded-Encrypted: i=1; AL+hErG59UBk8c/3OdAdbJ3F1/cWaKEZ7IG3ppKWB5cS1UQLjWNt4//jjFT6r9ntR8qjFs4QvKpU6EketxkdQA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Gl6atcQXVIYLSJsFeeQky4pizts8Yt+7H5wPXK/bw+SdkMOC5
+	tjORdidG01ATJbwLqu2IrTTlIY3X6bg4/o1KcSPLwMO///dniye/yv4tXUuqbxuAkPI=
+X-Gm-Gg: AZFdTZdfAYVEwH9t+wnPt1FuI0Wvwjf2O8Jq5/fzvC9yTRHne2oTZRN7MMxr78u5LFP
+	pupc0vf9DRbLQ1tKcIeIQNsYwYs9CTPgPR+fKxdrc9vnOuxDn3E7gl9KKX5Xwdlrkwd9YEWaxnr
+	d4KavKhf4/wNmYY83vwJgAD0j4rpaYLMKQkaIfYesuJO6dL+TsBJTOzy7iBy1m4XpCcgTYcuN7m
+	ZDBpMrLP01RdwGF7QlDVIOJSvJLW8TrGNms+cr11/5y169HHw5Dno9Iiys/3LMqutaXtgeNXxb2
+	rnl4JXBSYweQW5/RgaKlVFAumJ6HGFFgqSwLwScklcTCMEInOJVyZSKpZkkSMXlM60549lD7oAM
+	1kUjqrz/S3ALHS4G5H81FHiTxXWetvM4EQJR03UMT+/rJKWxFj74d+zhO4WhbK4S/aHrErEKQmj
+	oQg3297uB9QskzluYYxoGrfa+DN5HBT+OmplGh6IAvmhlL60Uy/yfpztKUUcxxa313cEgDgHO6Z
+	eeOpayJ/lX87hafTdCvwuQnDPWU0q6ITjb0axmUS3dIyiBB0LEboQjDmRQiLnnliDj+zvD/4dfM
+	kjmXwWhWjNGyCXDg0cPlD+flWnu6VV0mJhJmnjavMqNWWIGTwsWAWtsAw/Uv4foZl4fwbKCCvzo
+	9jppSEtI=
+X-Received: by 2002:a05:620a:a982:10b0:949:c532:c427 with SMTP id af79cd13be357-949c532c487mr4233863085a.10.1796068778834;
+        Mon, 30 Nov 2026 11:59:38 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b50besm300319356d6.9.2026.11.30.11.44.19
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3a646fsm2655922785a.22.2026.11.30.11.59.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:44:20 -0800 (PST)
+        Mon, 30 Nov 2026 11:59:38 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,8 +91,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
- beyond nr_node_ids
+Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size
+ bounds
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: Yury Norov <ynorov@nvidia.com>
 Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
@@ -121,35 +121,52 @@ Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
  Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <20261127230128.111933-4-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-12-ynorov@nvidia.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-4-ynorov@nvidia.com>
-Date: Mon, 30 Nov 2026 14:44:17 -0500
-Message-Id: <179606785774.412063.4544398580306436192.b4-reply@b4>
+ <20261127230128.111933-12-ynorov@nvidia.com>
+Date: Mon, 30 Nov 2026 14:59:37 -0500
+Message-Id: <179606877701.412063.14508847057119050581.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-27 18:01 -0500, Yury Norov wrote:
-> The runtime nodemask conversion limits source iteration and weight
-> calculations in do_migrate_pages() to the runtime node range. Reject
-> userspace source masks containing node IDs at or above nr_node_ids
-> instead of silently ignoring those bits during migration selection.
->
+> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> nr_node_ids describes the runtime node ID usage.
+> 
+> Modern distros like Ubuntu default MAX_NUMNODES to 1024, while the
+> actual number of nodes is typically smaller. All nodemask operations
+> currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> on every traversing operation.
+> 
+> Simple switch to the runtime nr_node_ids might hurt users configuring
+> their MAX_NUMNODES to reasonable small values because the runtime value
+> breaks compile-time optimizations in the underlying bitmap API.
+> 
+> Thus, switch to using small_nodemask_bits, large_nodemask_bits, or
+> the precise nr_node_ids, as appropriate.
+> 
+> Bloat-o-meter reports 1-8KB decrease of .text, depending on NR_CPUS
+> and MAX_NUMNODES. With nr_node_ids == 2 and MAX_NUMNODES == 1024, basic
+> operations like nodes_copy() are ~4x faster
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
 
-So previously a migrate_pages() call with:
-   nr_node_ids = 2
-   possible_nodes = {0,1}
-   source_nodes = {0,65}
-   dest_nodes = {1}
+This breaks cpuset.mems :
 
-Would have successfully migrated memory from node0 to node1, and
-this change now returns -EINVAL.
+2 node host - {0,1}
 
-> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
-> -EINVAL if any source bit lies outside the runtime range. Keep the
-> existing destination permission checks and the do_migrate_pages() API.
+echo 0-3:1/4 > cpuset.mems 
+before: succeeds - result: {0}
+now: ERANGE
 
-Can we just strip those nodes from 'old' instead?  That would keep
-userspace behavior the same.
+echo 0-1:1/_ > cpuset.mems
+before: succeeds - result: {0}
+now: {0,1}
+
+i think nodelist_parse probably still needs to use MAX_NUMNODES or the
+cpuset code needs a change as well.
+
+But this also has me concerned there are other non-obvious, silent
+changes this patch produces.
 
 -- 
 ~Gregory
