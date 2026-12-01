@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796155488;
-	b=ho4aiprvzcWhNKuB+jFSEbbCzdrm/ACxYmZITuuPlXPEw3AYXkVjR5+vANKIGr54EDy7
-	 9mzVOOfg1vINw7ygw8mxc/WAbK3H+iRx+POTfYKJ6nBjLjfKPkP7ksgP7rNAq1t52CotI
-	 zNmqFgm6AzjqcRy6ScXIlum28jdLKTcMvn1GQ5J3Hy8gjint+AX5SoU3wxHYT6XWM7ado
-	 3LSkAN4lsYTPn/RXEukMDNCQZXydU7Klp27RvMB8xrWKYatyRF8h0/fd8G44NqWfpPGgT
-	 uALVQ+C7fcRy7iXIgA4mAGhxDf5Iv+hFPQHGRDS/3bYxPT4dWiooqwfTQlv7PVff5Tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YwANZPsr/CocnJClQNr3hE63XhkgPil32nMBLQp2xvQ=;
-	b=isbjK8IbjtQ7aSW9QCuu/mU8/dQlddvXGGdysaCzAPH7/d5LpcGTt/P3uyoLAV1BdG3f
-	 om9A93CTaq8NzSKr+gGzhj0wXa7/tQxOy/ABf2TpRDk5LLrIqILumrB/uMTCXfoe38f5A
-	 SRzwrRUxT1X4fqUU6mDCkDnO8RXu0tbb8sMEWSvrvD0MMqXlyCeEMhfUcnFhRUaBu4iv6
-	 i3mZKQS5V9BwLc9NnRlHcRp8S5k8AolU4hpzchs0I4orIPstNoL1jJjvXvPc6R7jtcxEH
-	 GPkM3sfOT8+O4qXBb4fZD+Pdoown61SeLTrO1JsGSuM56spHWxtaXRy/RnYHoXeJfvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=e9vHdgMh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.43
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796155693;
+	b=FDOQAuX3htlm8vkqkecsXBxhfD83WuvJL0JjpKEMG1qXxX2nF/Gooelsnmo2PP/DWvAX
+	 qd0zuqWmFNgOlavTbQd9jM4LjlscStwHn+8kaLLKEGA4/GV8gLMkBI6Pcs5vuX9nsM7/d
+	 NjBRqfKzkmXh3cx4k0Sv2QUrxrVK+uu2vCJT2asi+Zg6+ZEAFJtoe8g5AmPph8IVA5Ts6
+	 jEV2LONDPWin1WW4CZmKETXX28YYHnWRGTE6Oc/kq1OE0alxxj9Av2RKox38kcHpevCOS
+	 71t14tplgI0hfJdJij4gjBGQ6nv3s86pgq/4UIwuiiIfYVX853NiIndExVnWXAzbnYg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155693;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RJ0N0AdypkWhtBymC5zhhQSejoIgMquIilLPxWdsP4s=;
+	b=AmVGcCr7qtSox3Yz+lDdBVPBn4A7vveE6WZZl/EShQ5p39fGfOGafwaxIz77mDBJwJm4
+	 r5XUNVPGVn+OrDmtPKvlCM3hHpYMo+/o68mQzPAAY6O8JMK+YkdJns5IVJIXvwRgHzbFB
+	 H23UCISTSrh2kjq8MSO3zGQVoAfLLT+YExvsj22WU9o7fzoGSaEIWL4LX+pz2OD9z4lUe
+	 jTyq8OMf5XV4tPujrpmQLRPi6XgGVRTBixJvrx5PwzwXFbQcfIKQw9bs4zu+jGto4Fcv2
+	 iQ3OtHkf4sd5d/MPYbgwHZQgbpLs+bAlhHcXJWjSzVBG/S9LAWDx9OkzzfARCB11oJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=F2VjKZEG;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=e5sWbRNQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C6B606A320
-	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 20:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C6B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB24606A327
+	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 20:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB24606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=e9vHdgMh
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-4b51fa0610cso642974fac.3
-        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 12:04:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796155487; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YXmUxXJbLz/QcBu++SeqA9M2qJlASZiuMHwzwIyzgOX48W8OZSmNS1Ggr5oD0cMSbU
-         f/KPT4Lv+sIz7CGYTmZhKw93BdzVWEVBbntq+G7hcBXjCq5Dahcb/Kp4VMz6ykD9Q0to
-         tD8KZpCAKsG9Z+IlwbhwK6gWxW71CiBCCef9ck7df2TdmHrlBn3xIbUYJeXRM5BMgvqd
-         WLMjbiqTmmDjw0BNWGXb/s+Ll50KOEKQCnBwOUYZ18BdoeRvkwSPhJ66mw7wMRa2jEYc
-         atLxIlAkqzAkeLdKDYzgc9avSiH36FSgQazuNq3qSCoovacpfsiY4tkRwC8ZjDa8lDkg
-         BQFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YwANZPsr/CocnJClQNr3hE63XhkgPil32nMBLQp2xvQ=;
-        fh=k7tE/XY8RdIR/gIqXhmsItqX8VvJfIlrFoMOA0uEQtk=;
-        b=NRkcTWAQTlZtiq9gfuyUjkcvdQKQPO7FhsFN54NNBRLQ6FuCqXVn78eGYJZ7Oi8/kS
-         CNa/24DvOuAJa0+Yl8NRp+yDKeTWRHnFMNapJd701wsMT0YKyEm4/zUsvGQwSu2Nw4+T
-         m7gnNSyv135diG9B6jEAJ5XX4q9Z/9DPJT1AG748YNVu1vK3daJ53Yv9GvCVNxoECDmT
-         Nde+ieyILgR6VlW+8zqPNacqgri5/r+Q4KIFcSawDoDmEgHwXzZcPtHS3AEHGoollX/l
-         /UcagrP3KFkoFv2ZacFLHa6IaLUSiNnw+3mvBNnGhkHeMZgudwJwlK2yd6Hz1Dd6+yfU
-         wrnQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796155487; x=1796760287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YwANZPsr/CocnJClQNr3hE63XhkgPil32nMBLQp2xvQ=;
-        b=e9vHdgMhONok8nUlsDWsZsXfoYMYzw6/6DAkbNj24wPHpN4Uh0BzKZTKRwoQ6As7Vm
-         /RcHmJ3mYN3M7MOn77XhOe6w5imet1FJOzfemZFFxlZNZ9b9G8br6zYJair5m3sCmCgS
-         ujZSjAb/HDnjhfZRga0m1L/JJJp9opyQBDvIaYQMvvuOhHjZ4R8kBkdar1kErE8ftwf5
-         H129L8IqpXTyiRHmPKF0NFVGT1YirYXkDpyQC1bmGRJv20GMdXrp9O3IjZilBguoyqQB
-         0o/Itp70BEsbGkk8SRo3dlvySIrw8HAwQDdBxTL9cwNnurRYUOLPuTEG02kOz58+MvdR
-         IN6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155487; x=1796760287;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YwANZPsr/CocnJClQNr3hE63XhkgPil32nMBLQp2xvQ=;
-        b=U5vX1s9q28sjlB8zYQvv0zliliOmIr3xqkkbbQsOxhpmUL4OznRemP5yz5Y/mqJS5W
-         zgF/Gr9xDdJteqpNqUyUkBm654yigSeemTng7YMTn5RsWj62MNc4gIv/DWTfKEvB0Z7M
-         wmzef3ccedBSIE5L8MSvz3oepetwXPSiJSdFkLlAQYRo4ikoSfGNpHYnEUYZ5gsBQe7n
-         0q1SPgmWMLlEIQSto3HNhpyYacs6pW6jx/OQBzrdCFTQOua4hM1CDaT3ruRVCTL47hyr
-         NGQNOMLDgGC6uD4/gf1vSyQ7YwxRh1oWSwboQ850CqGoJ8zjVCKiom+/CWMXMsbHAEW2
-         bWHg==
-X-Forwarded-Encrypted: i=1; AL+hErGaPcuZY+UOSOhNNW8t7MrvXj77RyEom485/nIG5eXWwIA3TNQIj7NoK6iNfd2I88pL5Ob6Lvu4lIjMiA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z88OWgr61HBXpFhslAXfefj9QdslATwZr93hPO34znWZLXOeZo+
-	WSI8pfstq2/yjCTyC0XjobLsLNVDeEW7eeWnENc6LuPTiVTZUkKOjBQ+fjjG1MnJWUnBvdNp34R
-	okJrupdiSMx55gR7v+D8NOH0Mi2IzGLne46XPkwG4Jg==
-X-Gm-Gg: AZFdTZfaP0vtqEPV8mkFufQQHmhfh4Y6qQgmpDIA5ugFVMEHZ3WpUN9yPdn0TN+erCB
-	gjNY9u8+yd7Se9jfwl/Pw8BU8Uyry564PlN+gwqIQW+HHZb6zkrEo/LURktmGLGqap5oSAI0Zf7
-	CEh5JDX9TSXH33Y9hyRcP/u54/nVvliOulh7dtqm63u5USGpnAgvzlIyyf82wJajs871jZVS0zt
-	ijeGFN2Yk/s/xHKiqw5UNVjWKAPwNyPE/C+4R94Z69GEmnxjKcSrKYON1yhm+MvM5T1NSoD0cfp
-	06wRugVmU/yl/fkyGtcb1M0BJLFM7RG4PD79ySozJH1y5indPSizc6dw37e5K7Qng35tVInzWN8
-	JaCFRoDnwkLc06w1l3XnJYjJPmoo4MNFwy8K6
-X-Received: by 2002:a05:6808:1301:b0:55b:f88d:baa5 with SMTP id
- 5614622812f47-57a0bc9a63fmr63806433b6e.6.1796155487041; Tue, 01 Dec 2026
- 12:04:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=F2VjKZEG;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=e5sWbRNQ
+DKIM-Signature: a=rsa-sha256; b=F2VjKZEGmLKjo9jssTunTlcYTjj781LM8u8xPHQxopyy9d7IE57CWSFZj2/oYCR9ZTcsxRXjxfwyMLZIwjHl+4ZKOciKLoX5Ankjy9cwaIEPg5KnYNh6aw6u5ZikjxnwiQZktu2FV8+sHCgFnKSf+/bTqCayTwKqMY6roC+PxNmc+FYBYvZBVlWXrTRKHr8LcjHS1JI75BgR+oTbIuoEkP4phuBKaZ/V9jQMfwiXfmNn0GutxMv5xufp+cJqRHc2Ct3MyoHg9gzN+c0sV2+0i53YjZU7HFRZwMCzOIONMsywzjHNE9ZetkZWVXyJaw7NroDRZ/WBfSpe02/hxiEKlA==; s=purelymail3; d=atomlin.com; v=1; bh=v/6haMUhna4J7MV831NvKIRvXaUJ/LtoaX201AQwlAg=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=e5sWbRNQ/eIcp1gbzitWBdg9OpKyhGM3P4vXEyv5VFTLHzQW6YU1RFYS6GqWJ5Wcj38uQjLbR+dOavd+ZoXuRzM7lmAB8iqLIQy+pj88tT/Dii/bDDPjG3YDXWLXb5L4Hiw7c5ZPgVCBfusWLXfJoUsJW6QCIDk3UDgAYtk5CD3wc6B/82ZCSpC7C3gOrTDl/KKXTy8mZfoCN39uIMLfsLtpfYe/q5yRx3S7EAG49Qv3QfKg3IFdiXAfeGOH+KQTjyFeKTEbJu5u/xjPXHS5Kv/Bcl4kLCHiqWGKNkV3hvOWG4BhdU2GgnAAcxqXPG6TOY68SfVJlwdwsxI26VfW6w==; s=purelymail3; d=purelymail.com; v=1; bh=v/6haMUhna4J7MV831NvKIRvXaUJ/LtoaX201AQwlAg=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-block@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1922464207;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 01 Dec 2026 20:07:35 +0000 (UTC)
+Date: Tue, 1 Dec 2026 15:07:34 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Ionut Nechita <ionut.nechita@windriver.com>
+Cc: James.Bottomley@hansenpartnership.com, aacraid@microsemi.com, 
+	akpm@linux-foundation.org, axboe@kernel.dk, bigeasy@linutronix.de, chjohnst@gmail.com, 
+	corbet@lwn.net, dwagner@suse.de, eperezma@redhat.com, frederic@kernel.org, 
+	fuse-devel@lists.linux.dev, gmaglione@redhat.com, linux-block@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-scsi@vger.kernel.org, marco.crivellari@suse.com, miklos@szeredi.hu, mingo@redhat.com, 
+	mkp@kernel.org, mproche@gmail.com, neelx@suse.com, nick.lange@gmail.com, 
+	peterz@infradead.org, radu@rendec.net, rishil1999@outlook.com, sean@ashe.io, 
+	stefanha@redhat.com, steve@abita.co, tglx@kernel.org, tom.leiming@gmail.com, 
+	vgoyal@redhat.com, vincent.guittot@linaro.org, virtualization@lists.linux.dev
+Subject: Re: [PATCH v18 0/9] blk: honor isolcpus configuration
+Message-ID: <h6e76rdcy467vhznqyo6z7k7j4uvcuxgt7yvsdzrw6i3m4coo6@hojeulq4c7uy>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
+ <20261201132056.41555-1-ionut.nechita@windriver.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,88 +69,70 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201095153.1012606-1-tom.leiming@gmail.com> <20261201095153.1012606-5-tom.leiming@gmail.com>
-In-Reply-To: <20261201095153.1012606-5-tom.leiming@gmail.com>
-From: Caleb Sander Mateos <csander@purestorage.com>
-Date: Tue, 1 Dec 2026 12:04:34 -0800
-X-Gm-Features: Aa3M54rT8npocII-nxcanqRg0eSbNKuKEFD5cE2-wC6urtQB3GK_TokNlq_lkFY
-Message-ID: <CADUfDZowWKF-Gw90UpX-NnE+t-5mzpVjcgdzDoxERAu_u46-4g@mail.gmail.com>
-Subject: Re: [PATCH v2 4/5] ublk: fail a short zone append
-To: Ming Lei <tom.leiming@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org, 
-	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201132056.41555-1-ionut.nechita@windriver.com>
 
-On Tue, Dec 1, 2026 at 1:52=E2=80=AFAM Ming Lei <tom.leiming@gmail.com> wro=
-te:
->
-> A zone append that the server completes short is ended in full, so the
-> caller is told that the whole bio was written while its tail never was.
-> Requeueing the rest, as is done for a short write, doesn't work either:
-> the rest is sent as a new zone append and written again at the moved
-> write pointer, and blk_update_request() then fails the bio anyway.
->
-> Fail a short zone append with BLK_STS_IOERR.
->
-> Fixes: 29802d7ca33b ("ublk: enable zoned storage support")
-> Signed-off-by: Ming Lei <tom.leiming@gmail.com>
-> ---
->  drivers/block/ublk_drv.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-> index 5cffd8c4e0a3..3afca4f1114f 100644
-> --- a/drivers/block/ublk_drv.c
-> +++ b/drivers/block/ublk_drv.c
-> @@ -1597,11 +1597,18 @@ static inline void __ublk_complete_rq(struct requ=
-est *req, struct ublk_io *io,
->          * FLUSH, DISCARD, WRITE_ZEROES and zone management requests usua=
-lly
->          * don't return a byte count, so end them directly. So is report =
-zones
->          * (DRV_IN): its reply can be shorter than the buffer, and a requ=
-eued
-> -        * rest would rerun the report. So is zone append: a requeued res=
-t would
-> -        * be appended again at a moved write pointer.
-> +        * rest would rerun the report.
-> +        *
-> +        * A zone append can't be completed in part: a requeued rest woul=
-d be
-> +        * appended again at a moved write pointer. Fail a short one, as
-> +        * blk_update_request() does for a partial zone append.
->          */
-> -       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_WRITE=
-)
-> +       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_WRITE=
-) {
-> +               if (req_op(req) =3D=3D REQ_OP_ZONE_APPEND &&
-> +                   (unsigned int)io->res < blk_rq_bytes(req))
-> +                       res =3D BLK_STS_IOERR;
+On Tue, Dec 01, 2026 at 03:20:56PM +0200, Ionut Nechita wrote:
+> Hi Aaron,
+> 
+> Tested v18 on top of 946d9ed1aa02 in QEMU/KVM (4 vCPUs in 2 sockets,
+> NVMe + virtio-blk, isolcpus=managed_irq,2-3), every patch built and
+> booted, plus the full series with lockdep:
 
-I'm not sure this check is necessary, looks like blk_update_request()
-already checks this:
+Hi Ionut,
 
-if (bio_bytes =3D=3D bio->bi_iter.bi_size) {
-        req->bio =3D bio->bi_next;
-} else if (bio_is_zone_append(bio) && error =3D=3D BLK_STS_OK) {
-        /*
-         * Partial zone append completions cannot be supported
-         * as the BIO fragments may end up not being written
-         * sequentially.
-         */
-        bio->bi_status =3D BLK_STS_IOERR;
-}
+Thank you for the thorough testing.
 
-Best,
-Caleb
+> - With the whole series no queue interrupt lands on an isolated CPU,
+>   and with 9/9 neither does an admin / config vector (before 9/9
+>   nvme0q0 and virtio0-config were still effective on CPU 2).
+> - The new hotplug rules in 5/9 behave as described: offlining CPU 1
+>   while isolated CPU 2 (same hctx) is online is refused; after
+>   offlining 2 first it works; onlining 2 while its hctx has no online
+>   housekeeping CPU is refused and rolled back; after onlining 1 it
+>   works. No lockdep splat in these paths.
+> - Reads from isolated CPU 2 (3 x 20000 O_DIRECT per disk): p50 24 us
+>   (NVMe) / 20 us (virtio-blk); CPU 2 gets ~1 IPI per read and no
+>   device interrupt.
+> 
+> The IRQD_AFFINITY_SET hunk you added to 9/9 looks right to me; it
+> makes the platform IRQ path behave like alloc_descs(). I could not
+> test that path here (QEMU x86, PCI/MSI-X only).
+> 
+> Two things I noticed while testing:
+> 
+> 1. Bisectability: with 4/9 applied but not 7/9, nr_hw_queues follows
+>    the housekeeping CPUs while the managed vectors are still spread
+>    over all CPUs, so each device ends up with a single active hctx and
+>    nvme0q2 / virtio0-req.1 fire on isolated CPUs for 4/9..6/9. With
+>    7/9 moved before 4/9 (1-3, 7, 4-6, 8, 9; it applies cleanly) every
+>    step from there on has no queue interrupt on an isolated CPU.
+> 
+> 2. NUMA locality: with 8 CPUs in 2 nodes and isolcpus=managed_irq,5-7,
+>    CPUs 6 and 7 (node 1) are mapped to the queues of CPUs 1 and 3
+>    (node 0) although CPU 4's queue is on their node.
 
->                 goto exit;
-> +       }
->
->         /*
->          * Nothing to copy for WRITE, user copy, zero copy, auto buffer
-> --
-> 2.56.1
->
+Good catch, this could be improved. Spreading unassigned isolated CPUs
+globally across active_hctx not only causes unnecessary cross-NUMA traffic
+when a node has local housekeeping CPUs, it can also cause
+blk_mq_hw_queue_to_node() to misattribute an hctx's NUMA node if a
+lower-numbered isolated CPU from another node is mapped to it.
+
+Preferring local-node active queues first via cpu_to_node() and falling
+back to global active_hctx only when a NUMA node has no online housekeeping
+CPUs is strictly better.
+
+I think it is best to address this now. I will update the unassigned-CPU
+mapping in both blk-mq and virtio-fs to take NUMA locality into account.
+
+
+> For the series except 6/9 (virtio-fs not exercised here):
+> 
+> Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
+
+Thanks again!
+
+Kind regards,
+-- 
+Aaron Tomlin
