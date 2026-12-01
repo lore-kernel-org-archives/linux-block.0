@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107626;
-	b=15GXwdYyCrl61+i6m/myuW8N18vWN6p3HPUn4dPxdcmqsqj1FFYwr1opoXjfCZoYuqdo
-	 EjWV0+yysMedmPnK0nJnnaiveHJMBBjo+fhJKBDekjJSvnowl5goy2XhMDmHRw5+Wu8hF
-	 h9nraRVf9K5xIt/gbPhIWsJOCzTV4SuulFZhfb4XFsuFPHN3ILv+btEL7exHoAUO2R/yP
-	 4m824w5AUf+imdYRDzzJtEMz0MQB14ob5P+aYFsXrChDerYnJKceaYc1kQhFpuzLEzCD9
-	 3k8msN7rFNWvUYD7Qk8FmdbYIztaQu7m9GaydLDmMR9/cwn/TorgH4kHMTroi/VTSWA==
+	t=1796107629;
+	b=cYLtCJfclFbL5ynVc2cAny5VC78mJLSkdPaso34Pn+3xmP8OuisUCDHRcsrpAN0G/FsT
+	 xTavTk1BwxDXd6E4t83n5TL+t43/zjCqi8unqn9cjBdbQpyCcIITpw0BQTDTW9H7mQi1V
+	 8oEQWFEci59U+S4R5mxT7+RbM2LtiE9A5Qz+zBVP1zcCmBOc8u6soorN27hp8ZNBsaKSa
+	 OBJp0ogqZ5wpONlRXDTUjRhdSJFun03Oo/qq5E+cbIhK2sf9ihjrV+0lDNTSPJdsCxhkV
+	 gwHp1kwJzFGarelxCog2vIKb3p3zTJQnDfACINpzAWODfbmT29XtuP63tCqPn1gjPDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107629;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=UlJ+8XVFAwlztIpLcrpu1L3/6OLf+hOyd5CcerVph9A=;
-	b=kiVOfeP7vZrxff74EJkElu3j4Cj0AUWGJfZ8uNZXtf0ny7skV9ReKWfIz6BJt1fOrj/B
-	 ke86BIWptgEFUPU0R7o6M+y2Ky1eVku4kxdMTCL6Uv3MlK0Lc5O68qmecxRlgmKP8L8Rj
-	 9I62trDAZec/lLqN3t0Ub0ZUidjRvJKiqLgGUwPzT9uWSv2yTMl7XiG04O6AAobF/nkn3
-	 MYDF8BMGIOfyswg7pqNm2pmHxupXukRCD381U5ZH9JdmwRAm8RTaooinUOzlU2ZGjAbIo
-	 cj94VqcpsDA1/LpSc+kNLZcL37gxZQ6gt86vX17gkFdahCW5jreWlL9E4sqZ6dq/JCA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ifL/A3LXXi9Ddu0sl3SuAylnVjZi+0X11rPbIvJ+iQI=;
+	b=ru2Ak+klQdgJoqJkQz6GKULezfLr6kxUoRF9hoRRwE+zXqoC+g32rqtfnR4b1vHQ99d6
+	 UOjx/ITL/B401KGbPtVZzbcHEKWKtLkNxU+Z8/QOfXyReC3OaVC3EvYlems7ue0c8FmJm
+	 l4ExHBs3O0o6kcI4cXMvrkSs1uYKt1NXiOFgL+qO2sIgjI/HNe0MDT9J34Du/fEEg2uyg
+	 DXyuSCywEYynI3WGV8Ws346DkXPEPf7DuirCfhP7pke4yZudeFcIf+jnzccaRvx4vFjJw
+	 qzoed7UJj8eJinIZvBdLb4S/jQ3Vv1p0/7WgxdUfb88t4l9TAc1ZXnqS0YGPpuYiu7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9507A606A320;
-	Tue,  1 Dec 2026 06:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9507A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89668606A333;
+	Tue,  1 Dec 2026 06:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89668606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
 Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrz460p7zVcB5;
-	Tue,  1 Dec 2026 14:46:56 +0800 (CST)
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzF61HSzVhfS;
+	Tue,  1 Dec 2026 14:47:05 +0800 (CST)
 Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrz34w4HzVcB5;
-	Tue,  1 Dec 2026 14:46:55 +0800 (CST)
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzC58x9zVcB9;
+	Tue,  1 Dec 2026 14:47:03 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 84289327E0C6;
-	Tue,  1 Dec 2026 14:45:33 +0800 (CST)
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 8B68B327E0C6;
+	Tue,  1 Dec 2026 14:45:41 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 1 Dec 2026 14:46:48 +0800
+ 15.2.1544.36; Tue, 1 Dec 2026 14:46:56 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -51,10 +52,12 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v5 00/10] vfs: add for_each_inode()
-Date: Tue, 1 Dec 2026 14:46:29 +0800
-Message-ID: <20261201064639.811114-1-huangsj@hygon.cn>
+Subject: [PATCH v5 01/10] jffs2: rename the local for_each_inode() macro
+Date: Tue, 1 Dec 2026 14:46:30 +0800
+Message-ID: <20261201064639.811114-2-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201064639.811114-1-huangsj@hygon.cn>
+References: <20261201064639.811114-1-huangsj@hygon.cn>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -69,110 +72,108 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Two macros replace the open-coded sb->s_inodes walks in the VFS.  The
-details stay inside the macro while the loop itself is written by the
-caller, so ending the walk early needs nothing special:
+A generic for_each_inode() will be added to fs.h which will
+collide with it.
 
-        for_each_inode(inode, sb) {
-                /* inode is referenced and unlocked here */
-        }
+Rename the jffs2 one firstly, so that the generic macro can
+be introduced without touching this file again.
 
-        for_each_inode(inode, sb, cond) {
-                /* cond was true for this inode */
-        }
+No functional change.
 
-        for_each_inode_locked(inode, sb) {
-                /* the list lock is held here */
-        }
+Signed-off-by: Huang Shijie <huangsj@hygon.cn>
+---
+ fs/jffs2/build.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-The first two forms take a reference on each inode and drop
-sb->s_inode_list_lock before the body runs.  @cond is expanded at the
-call site, so it can use the caller's own variables, and it sees the
-candidate in @inode.  It is evaluated with both sb->s_inode_list_lock
-and inode->i_lock held, and before the reference is paid for, so it may
-look at state that is only valid while the inode is locked.
-
-The iterator is a cleanup class, so it goes out of scope as soon as the
-loop ends, including through break and return.
-
-for_each_inode_locked() serves the walks that must not take a reference.
-It keeps sb->s_inode_list_lock held for the whole walk, so the body has
-an existence guarantee only, runs in atomic context, and has to do its
-own inode state checks.
-
-Two walks are intentionally left as they are.  evict_inodes() only takes
-inodes whose reference count has already reached zero, pins each one by
-setting I_FREEING, and runs dispose_list() with the list lock dropped.
-landlock's hook_sb_delete() needs its own ihold()/iput_not_last()
-protocol.
-
-  Patch 1 renames the jffs2 local for_each_inode() macro out of the way.
-  Patch 2 adds for_each_inode().
-  Patch 3 adds for_each_inode_locked().
-  Patch 4-6 convert the callers which cannot use referenced inodes
-          (nr_blockdev_pages(), dquot removal and the
-          generic_shutdown_super() poisoning loop).
-  Patch 7-10 convert the remaining callers (sync_bdevs,
-          drop_pagecache_sb, add_dquot_ref and gfs2_evict_inodes()).
-
-
-BTW:
-  This series is based on v7.4-rc4, and applies on top of the last commit
-  of that base, which is the small patch this series depends on:
-
-      v7.4-rc4-588-gaf7b783302f2
-      commit af7b783302f2 ("fs/drop_caches: skip filesystems without page cache writeback")
-
-  That patch was posted as:
-      https://lore.kernel.org/all/20260923070116.3226846-1-huangsj@hygon.cn/
-
-v4-->v5:
-   -the interface is redone as macros that expand to a for loop, as
-    Andreas asked for.  The caller-owned cursor of v4, along with
-    sb_inode_iter_next(), is gone.
-
-   -there are no flags.  The walks that need something other than a
-    referenced inode get their own macro instead of a flag.
-
-   -there is no error channel: a caller that wants to stop simply breaks
-    out of the loop.
-
-   -the precondition is passed as the third argument of for_each_inode()
-    and expanded in place, so it can use the caller's local variables
-    without a context argument.
-
-   -evict_inodes() and landlock's hook_sb_delete() are left at their
-    baseline, as agreed.
-
-   -the jffs2 local macro is renamed in a separate patch, so that the
-    generic macro can be introduced without touching that file again.
-
-   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
-   v3: https://lore.kernel.org/all/20261120031305.3561045-1-huangsj@hygon.cn/
-   v2: https://lore.kernel.org/all/20261113115702.586594-1-huangsj@hygon.cn/
-   v1: https://lore.kernel.org/all/20261015093854.2082600-1-huangsj@hygon.cn/
-
-Huang Shijie (10):
-  jffs2: rename the local for_each_inode() macro
-  vfs: add for_each_inode()
-  vfs: add for_each_inode_locked()
-  block: convert nr_blockdev_pages() to for_each_inode_locked()
-  fs/quota: convert remove_dquot_ref() to for_each_inode_locked()
-  fs: convert generic_shutdown_super() poison loop
-  block: convert sync_bdevs() to for_each_inode()
-  fs/drop_caches: convert drop_pagecache_sb() to for_each_inode()
-  fs/quota: convert add_dquot_ref() to for_each_inode()
-  gfs2: convert gfs2_evict_inodes() to for_each_inode()
-
- block/bdev.c         |  43 ++------------
- fs/drop_caches.c     |  31 +++--------
- fs/gfs2/ops_fstype.c |  26 ++-------
- fs/jffs2/build.c     |  12 ++--
- fs/quota/dquot.c     |  42 ++------------
- fs/super.c           |   4 +-
- include/linux/fs.h   | 130 +++++++++++++++++++++++++++++++++++++++++++
- 7 files changed, 162 insertions(+), 126 deletions(-)
-
+diff --git a/fs/jffs2/build.c b/fs/jffs2/build.c
+index 6ae9d6fefb86..0b21c79b0353 100644
+--- a/fs/jffs2/build.c
++++ b/fs/jffs2/build.c
+@@ -40,13 +40,13 @@ next_inode(int *i, struct jffs2_inode_cache *ic, struct jffs2_sb_info *c)
+ 	if (ic->next)
+ 		return ic->next;
+ 	(*i)++;
+ 	return first_inode_chain(i, c);
+ }
+ 
+-#define for_each_inode(i, c, ic)			\
++#define for_each_jffs2_inode(i, c, ic)			\
+ 	for (i = 0, ic = first_inode_chain(&i, (c));	\
+ 	     ic;					\
+ 	     ic = next_inode(&i, ic, (c)))
+ 
+ 
+ static void jffs2_build_inode_pass1(struct jffs2_sb_info *c,
+@@ -117,13 +117,13 @@ static int jffs2_build_filesystem(struct jffs2_sb_info *c)
+ 	dbg_fsbuild("scanned flash completely\n");
+ 	jffs2_dbg_dump_block_lists_nolock(c);
+ 
+ 	dbg_fsbuild("pass 1 starting\n");
+ 	c->flags |= JFFS2_SB_FLAG_BUILDING;
+ 	/* Now scan the directory tree, increasing nlink according to every dirent found. */
+-	for_each_inode(i, c, ic) {
++	for_each_jffs2_inode(i, c, ic) {
+ 		if (ic->scan_dents) {
+ 			jffs2_build_inode_pass1(c, ic, &dir_hardlinks);
+ 			cond_resched();
+ 		}
+ 	}
+ 
+@@ -133,13 +133,13 @@ static int jffs2_build_filesystem(struct jffs2_sb_info *c)
+ 	   they were directories, then decrement the nlink of their
+ 	   children too, and repeat the scan. As that's going to be
+ 	   a fairly uncommon occurrence, it's not so evil to do it this
+ 	   way. Recursion bad. */
+ 	dbg_fsbuild("pass 2 starting\n");
+ 
+-	for_each_inode(i, c, ic) {
++	for_each_jffs2_inode(i, c, ic) {
+ 		if (ic->pino_nlink)
+ 			continue;
+ 
+ 		jffs2_build_remove_unlinked_inode(c, ic, &dead_fds);
+ 		cond_resched();
+ 	}
+@@ -164,21 +164,21 @@ static int jffs2_build_filesystem(struct jffs2_sb_info *c)
+ 		 * they are gone now because some of the links were from
+ 		 * dead directories which still had some old dirents lying
+ 		 * around and not yet garbage-collected, but which have
+ 		 * been discarded above. So clear the pino_nlink field
+ 		 * in each directory, so that the final scan below can
+ 		 * print appropriate warnings. */
+-		for_each_inode(i, c, ic) {
++		for_each_jffs2_inode(i, c, ic) {
+ 			if (ic->flags & INO_FLAGS_IS_DIR)
+ 				ic->pino_nlink = 0;
+ 		}
+ 	}
+ 	dbg_fsbuild("freeing temporary data structures\n");
+ 
+ 	/* Finally, we can scan again and free the dirent structs */
+-	for_each_inode(i, c, ic) {
++	for_each_jffs2_inode(i, c, ic) {
+ 		while(ic->scan_dents) {
+ 			fd = ic->scan_dents;
+ 			ic->scan_dents = fd->next;
+ 			/* We do use the pino_nlink field to count nlink of
+ 			 * directories during fs build, so set it to the
+ 			 * parent ino# now. Now that there's hopefully only
+@@ -223,13 +223,13 @@ static int jffs2_build_filesystem(struct jffs2_sb_info *c)
+ 	jffs2_rotate_lists(c);
+ 
+ 	ret = 0;
+ 
+ exit:
+ 	if (ret) {
+-		for_each_inode(i, c, ic) {
++		for_each_jffs2_inode(i, c, ic) {
+ 			while(ic->scan_dents) {
+ 				fd = ic->scan_dents;
+ 				ic->scan_dents = fd->next;
+ 				jffs2_free_full_dirent(fd);
+ 			}
+ 		}
 -- 
 2.34.1
+
 
