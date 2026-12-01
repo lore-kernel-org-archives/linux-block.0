@@ -1,74 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147831;
-	b=23kLHL7rb+9uzCdXmsTdEubFYDUT1Y74TLdCvnYUx4vGh3lYJ2vE/5hoehaLlUL2q6BG
-	 WJhKE4xXj+/clD52hqp1UHvJyd+x8t3AJpjk8X5qItSZQ64QykvL3ligPTuzQvos+Qvb9
-	 ddd/eNU2GkcZ/+BtZGje/fBy+HGwD41SJMVJxwMnC4KgONlVmcqJrBZ5KEjjjqkyMyotp
-	 3TJHyLQ4nk/T8HsmqZDV4BKpV4FYa8C6EY8s5XqYhmmB/6/UXdpmGkyjOv2/2wUzE0txT
-	 9IXbKPz7rArcFwsOUDVvuc1Vzgki0Y0oLUVitDwpb7IoKosrrX8bddDpoKnxXbZenOA==
+	t=1796147837;
+	b=gtO1vha4F25rhSyY4xf8yLh0UK334hxdZLuqrgFpd6RnSbAPnWPjpcpktWNwSXl/ZriH
+	 A0tdCeXMnNUqlOuU6OgbBcsqJKGzWTr/R5JQYqWayRNF6EBodpNzCkPKifxXtH9gXQKeg
+	 SflWJDxYi68va28B3nIm0FR/fpcxFUnlbkDxYEDNLpyV3Wd7/4MGtsde6+PG80kRdYLso
+	 InorgNlGxTRwaD58EfbhmctZI3hFJyL3qQ+td60s/1uNYV6k/kTI30rHzx+g+Hws8qASs
+	 NC1TXILSGVro95GWq9A+e70jPE/6aLG8THtTOiAp2cMFTzesCNoLmNHG079ihdLosoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=scx50yY/aPTCSt/SyK6Ei1q7UJ+PtJtdqiebEACAcvU=;
-	b=wjDsdxl7tcSmzft+QpewtzC8oF1sJp+PGLw+hJW9a7PHJsOf1BIagGCROKh93UZ3oSnx
-	 67H6fWuow8QNiFR2xleC6tAnCKq6JQDsLyeIenCxyy24dUAZEwyOFb4fUzRIg/R3mCDG7
-	 aAn/Na5VVLEs/P6W6cWR1rZmX7cvJrxlx7nba3A+R2VelsikdyPEuRhS5qkN6iXgyfZVK
-	 YPZJp4dH1m2uTYj0xDqwj2Yeeu0VB6TbjhnLBe8kLTEBTHb404NpBnDw0Uy7wxMZgCgMx
-	 aeRf6lbqH0ZF0XNd7LeS8kTi5fMCK8GPBBeh6Ec6ENiDGTXVG7nCobEiYMULqTR0G8g==
+	bh=ql4nUD2HjzDhzdQTWrOopk0fOcN2bJuVR0snvvBTqxU=;
+	b=jDZyl4A4yrLbiezEkek3JJbvQzUSr51bYdaj+pFlK9Wc0BS3pI/ZHg9i2mRD6tIFvZGj
+	 GiphMlVEQw+VbYAJ81QfHZSz8NxELAn8sokdEVf8QxFCKzOVYhfP6nCUtAFOUd+e7iA40
+	 zIR88Cz5HcIkTUAqBLnkG876hmEFh+DkP597uGpncjlGTh5EFAZR8guzNg6YUCdZCuTIa
+	 OQFB38CGvcpId7j04ZIUVXC2xWARMwgGnLaQ/kqVt65ddLDACacFBHx7+LWM97cYQ436F
+	 Jo1HsMLqd/9FsOhqjQOZ4ZPBsLyVSaJKnUAkMhoMBBEbquq0Y+mGMN6PGC1mDU3uaxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=HHUnz+dC;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Mz2i1oHi;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE7B606A32C
-	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 17:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CE7B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20BF606A31A
+	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 17:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C20BF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=HHUnz+dC
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Mz2i1oHi
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jf7rQ4skDzlfvqR;
-	Tue,  1 Dec 2026 17:57:10 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jf7rX3xpxzlfvqM;
+	Tue,  1 Dec 2026 17:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796147823; x=1798739824; bh=scx50
-	yY/aPTCSt/SyK6Ei1q7UJ+PtJtdqiebEACAcvU=; b=HHUnz+dC/h9rvfGWzzwE9
-	vdbBCvn+oU9t01KuJdVlh4hJ7XAXCaKsvpw65AeV+Ba69N92gCXA2Yv9wnAju7XR
-	1CthvSgFbuk5aC9dFOOLjvHI1NJNP9WL05auaIBx4RvzaGEcK4DUSlkxYo+nk1qh
-	Ly4ZU01f9sAVeKgLR4fWngc30UTPr66Z37WvQVRzwgYYU0mzxVY0hYJEqi72n9Bi
-	to3KPk0uFOy+fDRzspaqxLHEd7z3gt8dFWRf1Tu3SzWDcDJ7qLUGSqd5R8xIcd6J
-	eFz7ijZuFX1zmoKIpmlXBVRA7zZtlAONKd8n3Sm/hBP5s1DmD1eY+h0gU/I06Gw1
-	g==
+	:received:received; s=mr01; t=1796147833; x=1798739834; bh=ql4nU
+	D2HjzDhzdQTWrOopk0fOcN2bJuVR0snvvBTqxU=; b=Mz2i1oHi3QcOi+CBQiNDB
+	A8MsCalbxXE0c+prwxkHJ9WiqSCw2WPUsNN0Sofdi/LZBkf3WoxnXyRN6kQzhabb
+	UVuAOfLWGneD1vDlaXPWx3oMuJwXVtwhwD2u7bXervoch7Q3A7tGZyKCLICZyCT9
+	GUP9z0C5eO7mZ/hyZoqD3eaPgy6czXm5hWqNOgy3Og9iq3Wvtu20/7C8EfA5JdP5
+	zhUoeHNMO8QGCDkveG/Is0/QGdqdgGMQG4mdHM9Knxf0ei7Xbr15fbxC/98bLfyt
+	RFy37aXMBHA1i9AcD12F9rMRYcrkWdJryvCY0RbFKTeiU8/n3wYVmGlzpmSIX+5U
+	A==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 3zZy-T5BiLfo; Tue,  1 Dec 2026 17:57:03 +0000 (UTC)
+ id sMi2qgD-kbaA; Tue,  1 Dec 2026 17:57:13 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jf7rG6qxszlfvqM;
-	Tue,  1 Dec 2026 17:57:02 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jf7rT0QR5zlfvqS;
+	Tue,  1 Dec 2026 17:57:13 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
 	Bart Van Assche <bvanassche@acm.org>,
 	Josef Bacik <josef@toxicpanda.com>,
-	Dave Chinner <dchinner@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>
-Subject: [PATCH v2 2/3] mtip32xx: don't mark the disk dead in the irq handler
-Date: Tue,  1 Dec 2026 09:56:10 -0800
-Message-ID: <f03d964003d2cc6f445c983fc238968c727599ef.1796147092.git.bvanassche@acm.org>
+	Hannes Reinecke <hare@suse.de>
+Subject: [PATCH v2 3/3] mtip32xx: abort commands in flight on surprise removal
+Date: Tue,  1 Dec 2026 09:56:11 -0800
+Message-ID: <e52f91ad8baa88ebe97fb01430645fc1a76cdf85.1796147092.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796147092.git.bvanassche@acm.org>
 References: <cover.1796147092.git.bvanassche@acm.org>
@@ -83,244 +81,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-mtip_check_surprise_removal() calls blk_mark_disk_dead() from the
-interrupt handler, which acquires bd_holder_lock and calls into the
-holder, which may sleep.
+mtip_pci_remove() relies on blk_mark_disk_dead(), which only stops new
+IO. del_gendisk() waits for the requests the driver still owns, and
+nothing completes them for a removed device: the service thread exits as
+soon as it sees MTIP_DDF_REMOVE_PENDING_BIT. The removal hangs.
 
-Only record the removal in mtip_check_surprise_removal(): replace the
-unsynchronized bool dd->sr with MTIP_DDF_DEAD_BIT so new commands fail
-immediately, and wake the service thread with MTIP_PF_SR_BIT. In
-mtip_exec_internal_command(), reset int_cmd->status before calling
-blk_execute_rq() and treat a non-zero return value as a failure too, sinc=
-e
-rejecting a reserved command with BLK_STS_IOERR leaves int_cmd->status
-untouched.
+Keep the service thread running until kthread_stop() after del_gendisk()
+so it handles a removal seen while the disk is being deleted. Add
+dd->sr_mutex and hold it across mtip_handle_surprise_removal() to
+serialize the service thread against mtip_pci_remove(). In
+mtip_pci_remove(), abort the commands in flight via
+mtip_handle_surprise_removal() if MTIP_DDF_DEAD_BIT is already set, and
+otherwise acquire and release dd->sr_mutex before calling del_gendisk()
+to wait for any in-flight mtip_handle_surprise_removal() call that starte=
+d
+before MTIP_DDF_REMOVE_PENDING_BIT was set. Drop MTIP_PF_REBUILD_BIT once
+removal is pending or mtip_ftl_rebuild_poll() returns <=3D 0 instead of
+looping on it.
 
-In mtip_handle_surprise_removal(), quiesce the queue, wait for the
-interrupt handler with synchronize_irq(), flush isr_workq, abort commands
-in flight through blk_mq_complete_request(), unquiesce the queue, and onl=
-y
-then mark the disk dead. Doing this in that order matters because
-blk_mark_disk_dead() acquires s_umount of a mounted filesystem, whose
-holder may be waiting for those commands. Clear the tag bit in
-port->cmds_to_issue before testing blk_mq_request_completed() in
-mtip_abort_cmd() so no stale bit remains for an already completed request=
-.
-If MTIP_DDF_REMOVE_PENDING_BIT is set, wait for in-progress
-mtip_queue_rq() calls with synchronize_rcu() instead of quiescing and
-unquiescing the queue, and skip blk_mark_disk_dead() because
-mtip_pci_remove() is already tearing down the disk.
-
-Fixes: f55e017c6420 ("block: add a mark_dead holder operation")
+Fixes: e8b58ef09e84 ("mtip32xx: fix device removal")
 Reported-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/block/mtip32xx/mtip32xx.c | 65 +++++++++++++++++++++++++------
- drivers/block/mtip32xx/mtip32xx.h |  9 +++--
- 2 files changed, 60 insertions(+), 14 deletions(-)
+ drivers/block/mtip32xx/mtip32xx.c | 26 ++++++++++++++++++++------
+ drivers/block/mtip32xx/mtip32xx.h |  1 +
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/block/mtip32xx/mtip32xx.c b/drivers/block/mtip32xx/m=
 tip32xx.c
-index aa44b13d506b..24cef62136f1 100644
+index 24cef62136f1..2b8a60e35d56 100644
 --- a/drivers/block/mtip32xx/mtip32xx.c
 +++ b/drivers/block/mtip32xx/mtip32xx.c
-@@ -134,15 +134,17 @@ static bool mtip_check_surprise_removal(struct driv=
-er_data *dd)
+@@ -2459,7 +2459,10 @@ static bool mtip_queue_cmd(struct request *req, vo=
+id *data)
+=20
+ static void mtip_handle_surprise_removal(struct driver_data *dd)
  {
- 	u16 vendor_id =3D 0;
+-	bool removing =3D test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
++	bool removing;
++
++	guard(mutex)(&dd->sr_mutex);
++	removing =3D test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
 =20
--	if (dd->sr)
-+	if (test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag))
- 		return true;
+ 	if (dd->queue) {
+ 		if (!removing)
+@@ -2515,10 +2518,6 @@ static int mtip_service_thread(void *data)
+ 			test_bit(MTIP_PF_SVC_THD_STOP_BIT, &port->flags))
+ 			goto st_out;
 =20
-        /* Read the vendorID from the configuration space */
- 	pci_read_config_word(dd->pdev, 0x00, &vendor_id);
- 	if (vendor_id =3D=3D 0xFFFF) {
--		dd->sr =3D true;
--		if (dd->disk)
--			blk_mark_disk_dead(dd->disk);
-+		set_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag);
-+		if (dd->port) {
-+			set_bit(MTIP_PF_SR_BIT, &dd->port->flags);
-+			wake_up_interruptible(&dd->port->svc_wait);
-+		}
- 		return true; /* device removed */
- 	}
-=20
-@@ -998,14 +1000,13 @@ static int mtip_exec_internal_command(struct mtip_=
-port *port,
- 	/* Copy the command to the command table */
- 	int_cmd =3D blk_mq_rq_to_pdu(rq);
- 	int_cmd->icmd =3D &icmd;
-+	int_cmd->status =3D BLK_STS_OK;
- 	memcpy(int_cmd->command, fis, fis_len*4);
-=20
- 	rq->timeout =3D timeout;
-=20
- 	/* insert request and run queue */
--	blk_execute_rq(rq, true);
+-		if (unlikely(test_bit(MTIP_DDF_REMOVE_PENDING_BIT,
+-				&dd->dd_flag)))
+-			goto st_out;
 -
--	if (int_cmd->status) {
-+	if (blk_execute_rq(rq, true) || int_cmd->status) {
- 		dev_err(&dd->pdev->dev, "Internal command [%02X] failed %d\n",
- 				fis->command, int_cmd->status);
- 		rv =3D -EIO;
-@@ -2439,8 +2440,11 @@ static bool mtip_abort_cmd(struct request *req, vo=
-id *data)
- 	dbg_printk(MTIP_DRV_NAME " Aborting request, tag =3D %d\n", req->tag);
-=20
- 	clear_bit(req->tag, dd->port->cmds_to_issue);
-+	if (blk_mq_request_completed(req))
-+		return true;
-+
- 	cmd->status =3D BLK_STS_IOERR;
--	mtip_softirq_done_fn(req);
-+	blk_mq_complete_request(req);
- 	return true;
- }
-=20
-@@ -2453,6 +2457,31 @@ static bool mtip_queue_cmd(struct request *req, vo=
-id *data)
- 	return true;
- }
-=20
-+static void mtip_handle_surprise_removal(struct driver_data *dd)
-+{
-+	bool removing =3D test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
-+
-+	if (dd->queue) {
-+		if (!removing)
-+			blk_mq_quiesce_queue(dd->queue);
-+		else
-+			synchronize_rcu();
-+
-+		synchronize_irq(dd->pdev->irq);
-+		if (dd->isr_workq)
-+			flush_workqueue(dd->isr_workq);
-+
-+		blk_mq_tagset_busy_iter(&dd->tags, mtip_abort_cmd, dd);
-+
-+		if (!removing)
-+			blk_mq_unquiesce_queue(dd->queue);
-+	}
-+	if (!removing &&
-+	    test_bit(MTIP_DDF_INIT_DONE_BIT, &dd->dd_flag) &&
-+	    !test_and_set_bit(MTIP_DDF_DISK_DEAD_BIT, &dd->dd_flag))
-+		blk_mark_disk_dead(dd->disk);
-+}
-+
- /*
-  * service thread to issue queued commands
-  *
-@@ -2492,6 +2521,15 @@ static int mtip_service_thread(void *data)
-=20
  		set_bit(MTIP_PF_SVC_THD_ACTIVE_BIT, &port->flags);
 =20
-+		if (test_and_clear_bit(MTIP_PF_SR_BIT, &port->flags)) {
-+			mtip_handle_surprise_removal(dd);
-+			clear_bit(MTIP_PF_EH_ACTIVE_BIT, &port->flags);
-+			clear_bit(MTIP_PF_TO_ACTIVE_BIT, &port->flags);
-+			clear_bit(MTIP_PF_ISSUE_CMDS_BIT, &port->flags);
-+			clear_bit(MTIP_PF_REBUILD_BIT, &port->flags);
-+			continue;
-+		}
-+
- restart_eh:
- 		/* Demux bits: start with error handling */
- 		if (test_bit(MTIP_PF_EH_ACTIVE_BIT, &port->flags)) {
-@@ -2848,7 +2886,7 @@ static int mtip_standby_drive(struct driver_data *d=
-d)
- {
- 	int rv =3D 0;
+ 		if (test_and_clear_bit(MTIP_PF_SR_BIT, &port->flags)) {
+@@ -2599,7 +2598,9 @@ static int mtip_service_thread(void *data)
+ 		}
 =20
--	if (dd->sr || !dd->port)
-+	if (test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag) || !dd->port)
- 		return -ENODEV;
- 	/*
- 	 * Send standby immediate (E0h) to the drive so that it
-@@ -2875,7 +2913,7 @@ static int mtip_standby_drive(struct driver_data *d=
-d)
-  */
- static int mtip_hw_exit(struct driver_data *dd)
- {
--	if (!dd->sr) {
-+	if (!test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag)) {
- 		/* de-initialize the port. */
- 		mtip_deinit_port(dd->port);
-=20
-@@ -3241,6 +3279,8 @@ static inline bool is_stopped(struct driver_data *d=
-d, struct request *rq)
- 		return true;
- 	if (test_bit(MTIP_DDF_REBUILD_FAILED_BIT, &dd->dd_flag))
- 		return true;
-+	if (test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag))
-+		return true;
-=20
- 	return false;
- }
-@@ -3279,6 +3319,9 @@ static blk_status_t mtip_issue_reserved_cmd(struct =
-blk_mq_hw_ctx *hctx,
- 		dd->port->command_list + sizeof(struct mtip_cmd_hdr) * rq->tag;
- 	struct mtip_cmd_sg *command_sg;
-=20
-+	if (test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag))
-+		return BLK_STS_IOERR;
-+
- 	if (mtip_commands_active(dd->port))
- 		return BLK_STS_DEV_RESOURCE;
-=20
-@@ -3905,7 +3948,7 @@ static void mtip_pci_remove(struct pci_dev *pdev)
- 		kthread_stop(dd->mtip_svc_handler);
+ 		if (test_bit(MTIP_PF_REBUILD_BIT, &port->flags)) {
+-			if (mtip_ftl_rebuild_poll(dd) =3D=3D 0)
++			if (test_bit(MTIP_DDF_REMOVE_PENDING_BIT,
++				     &dd->dd_flag) ||
++			    mtip_ftl_rebuild_poll(dd) <=3D 0)
+ 				clear_bit(MTIP_PF_REBUILD_BIT, &port->flags);
+ 		}
  	}
+@@ -3769,6 +3770,7 @@ static int mtip_pci_probe(struct pci_dev *pdev,
+ 	if (!dd)
+ 		return -ENOMEM;
+ 	mutex_init(&dd->ioctl_mutex);
++	mutex_init(&dd->sr_mutex);
 =20
--	if (!dd->sr) {
-+	if (!test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag)) {
- 		/*
- 		 * Explicitly wait here for IOs to quiesce,
- 		 * as mtip_standby_drive usually won't wait for IOs.
+ 	/* Attach the private data to this PCI device.  */
+ 	pci_set_drvdata(pdev, dd);
+@@ -3937,6 +3939,18 @@ static void mtip_pci_remove(struct pci_dev *pdev)
+ 	set_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
+ 	mutex_lock(&dd->ioctl_mutex);
+=20
++	/*
++	 * Wait for any in-flight mtip_handle_surprise_removal() to complete
++	 * before del_gendisk() tears down the queue, and abort any remaining
++	 * requests if surprise removal was already detected.
++	 */
++	if (test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag)) {
++		mtip_handle_surprise_removal(dd);
++	} else {
++		mutex_lock(&dd->sr_mutex);
++		mutex_unlock(&dd->sr_mutex);
++	}
++
+ 	if (test_bit(MTIP_DDF_INIT_DONE_BIT, &dd->dd_flag))
+ 		del_gendisk(dd->disk);
+=20
 diff --git a/drivers/block/mtip32xx/mtip32xx.h b/drivers/block/mtip32xx/m=
 tip32xx.h
-index 0963c07b5845..5bc86363a4c7 100644
+index 5bc86363a4c7..6e8ea053d0b2 100644
 --- a/drivers/block/mtip32xx/mtip32xx.h
 +++ b/drivers/block/mtip32xx/mtip32xx.h
-@@ -134,11 +134,13 @@ enum {
- 	MTIP_PF_ISSUE_CMDS_BIT      =3D 5,
- 	MTIP_PF_REBUILD_BIT         =3D 6,
- 	MTIP_PF_SVC_THD_STOP_BIT    =3D 8,
-+	MTIP_PF_SR_BIT              =3D 11, /* surprise removal seen */
+@@ -439,6 +439,7 @@ struct driver_data {
 =20
- 	MTIP_PF_SVC_THD_WORK	=3D ((1 << MTIP_PF_EH_ACTIVE_BIT) |
- 				  (1 << MTIP_PF_ISSUE_CMDS_BIT) |
- 				  (1 << MTIP_PF_REBUILD_BIT) |
- 				  (1 << MTIP_PF_SVC_THD_STOP_BIT) |
-+				  (1 << MTIP_PF_SR_BIT) |
- 				  (1 << MTIP_PF_TO_ACTIVE_BIT)),
+ 	struct blk_mq_tag_set tags; /* blk_mq tags */
+ 	struct mutex ioctl_mutex;
++	struct mutex sr_mutex;
 =20
- 	/* below are bit numbers in 'dd_flag' defined in driver_data */
-@@ -150,12 +152,15 @@ enum {
- 	MTIP_DDF_RESUME_BIT         =3D 6,
- 	MTIP_DDF_INIT_DONE_BIT      =3D 7,
- 	MTIP_DDF_REBUILD_FAILED_BIT =3D 8,
-+	MTIP_DDF_DEAD_BIT           =3D 9,
-+	MTIP_DDF_DISK_DEAD_BIT      =3D 10,
+ 	struct mtip_port *port; /* Pointer to the port data structure. */
 =20
- 	MTIP_DDF_STOP_IO      =3D ((1 << MTIP_DDF_REMOVE_PENDING_BIT) |
- 				(1 << MTIP_DDF_SEC_LOCK_BIT) |
- 				(1 << MTIP_DDF_OVER_TEMP_BIT) |
- 				(1 << MTIP_DDF_WRITE_PROTECT_BIT) |
--				(1 << MTIP_DDF_REBUILD_FAILED_BIT)),
-+				(1 << MTIP_DDF_REBUILD_FAILED_BIT) |
-+				(1 << MTIP_DDF_DEAD_BIT)),
-=20
- };
-=20
-@@ -449,8 +454,6 @@ struct driver_data {
-=20
- 	struct dentry *dfs_node;
-=20
--	bool sr;
--
- 	int numa_node; /* NUMA support */
-=20
- 	char workq_name[32];
