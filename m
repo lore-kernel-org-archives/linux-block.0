@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119353;
-	b=ALSlzGBItyPvE9PVoB2Reqx7aL5pE058DoT5BQaJRuI2bDrUS/q261UXoZPWrMVP1fsZ
-	 tssLD8OaBEG4QNlvxo6O245R9YNo5a73rlkmYtYmLdsX2ISignwWeF2A7uLZquMpLzoO0
-	 GDrEtNbc2qbS92mRemyc+KcsBxi6Zf7UPeqq/kNQFy/0/+Rc4Dpte0mzCfuVbmBT8zhDJ
-	 Mnwd6w7LNJgwHCIKK7szl3Wz/VvtISM/WGCt3wfeu1Y+s7CVshRQ4AHmbazLdDlECWgLM
-	 hFt1uK4sXkJqmKZq/6Nb/RTHvGv9R3+lsHOXxENxMYiKddT7X1YzfQ9NJ3SN1BbRO/w==
+	t=1796119372;
+	b=oXQR/29vod7jzgjESCHiQcf019krwQ/oSQSGDhh0J8NXOHVXmn1NiAyJOG4ObZn4/Pgm
+	 kcWTw1KPSWBisP0r8NsEBYBGn1H7Sgop7VSA10HQnkJZ1yFzMqvi+MM9mIepbYtSSLyxe
+	 3o+dx2iW6wYwsf2AMbYBm7lRrP/0nZAHO8xmJA7/2e7jht6hLs9OKtrLqG+NZU3SpT/j+
+	 8CTE90RcOUHUkIuANhToyYlaTu7rBiVUJd7J2Sm1OajKpfvTpuCSoJ8ZSVi7NDTjST35d
+	 Inu1BpSIS7fT8TSvhYfBY/1zQyWHmCx563HI9TcHBPU65KRAbIVR6BaEA6YxjUm1XGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119372;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
-	b=c6BVCImaH5wjcLDWa50Hfq8stiWuSFvraBqsuw6tosc88uwA0shlNWqPCUJiDHvEVe4Y
-	 BVnyUUULpSFNatiHLCJ8q3doGjIqI3Ql2IpQ0fNdL4Yo2t1NJle17pz7KKtc1X+GSv8to
-	 cOpJOwEZeZu/lmzR9NONX0Zm0t6hnRXE0ECU0hvbV5xUFJjBudBbzLnJKRz3/JhzbmYgE
-	 zuP2QdgxWzaZKgNwep4SXm86KIgkVyifAaQapo7eUa2PKWpkS8YCFSD6aEHvT6T+8UZ1o
-	 ADzokO6SFn6pBvIuq6AtR/RuF2msGhTG5zc6xhDu4N6IdCCPS6U2Le492mjJlgnXSHg==
+	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
+	b=YX1GRItdDU6Ol60gRtg4NmK4fXn00seqh5020WIy9Wssm9HdYfBQyYsBqdvgjECPITz0
+	 MGHIzhrF4pzYc23y9I5LbuYcuaXwRJlU3gs4j6wZmHl0DFOFIIr7Jo0o1XzuKa70aWgjm
+	 wd5tnEHWIUKrEPOuW0uQB9tNsT7HjOqyQAHvE8PkiEvNdWpDTx0ncJ71v21Y1gn2+qcCF
+	 bE75/xkeAI3EdsLdGEd8lLIp4jBM6CJwEGWDOIuFZT/RWAIwJK/0zH0/UaErk+5D2x7/L
+	 B2tbn8l8FhVEDeGAJiSY4OcurVJKwh+H6ukrjTM1UqAIdZ0gXBtOo1gxbM4FAgoDW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6nabmL7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1682A606A31A;
-	Tue,  1 Dec 2026 10:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07B8606A320;
+	Tue,  1 Dec 2026 10:02:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6nabmL7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7731F00897;
-	Tue,  1 Dec 2026 10:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E331F00925;
+	Tue,  1 Dec 2026 10:02:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119352;
-	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
+	s=k20260515; t=1796119372;
+	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V6nabmL7JgeFZCg1QGwwzxWnLCUTqzlDOo0G9I1XGvbg8+mSdfo10/Ec6xDniYuMJ
-	 QemSYVigh77e3IswPwvC4mvqYndek8OkRrSW5+iQOlmKdP4QUKcgR9SyOy0dQo2RNs
-	 72fblEe2rtrzXsmEGdT729nEDLc/Q1RyGn7jV2RGJQv2lRw4yEjSe7RSg+oQsjCE2C
-	 x5pcbX/iu6yTsqVS+HgTefPWbI39nlr96W4ncMBk0yiZKxZSY3f5qIz5lSB4WzDAbe
-	 XAFm0G0AWjFMSbvIANbkZLJgHQtzzFfXnugg0G5ezEDhesjo6nNwDcrQXQ1AGL0d1g
-	 N7W111TdO4hIQ==
-Message-ID: <92092ca6-887a-4274-8db4-3debecca8525@kernel.org>
-Date: Tue, 1 Dec 2026 11:02:18 +0100
+	b=JEWmImdCV55l0luirnvKMs1X1pduVViPmAHCN0ug0eSnjF/XJvUkVFcl3stjfh/fQ
+	 lsyeU4eT+jGk1sePDZmGPGqXqiViWOylC9UFSNNse9RJxyL45Phak2ozP70Xrifo5P
+	 NAG+8RLpQpdpLtfLVvLvPiq2dYwrYcO9w3KktfpS66UlY5DjzpPSga5rmZd9V2EcmK
+	 +A7Sr7Y8dQEqk1Xf5a4q+loVyn5UKeWdEo+KA0miViS7ETQW9QK5b+AGtRWvK+l5XZ
+	 +54R+HjznU4PJlvWO5yZLnmZn4h9OQ4JMN1rRPlKHn+S8uMQVlRISne6HlMTg/THZh
+	 pZy80XS6BHfVg==
+Message-ID: <0721e004-da07-4553-9a15-ba6cffed34eb@kernel.org>
+Date: Tue, 1 Dec 2026 11:02:36 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,14 +52,13 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/11] nodemask: pass nodemask length to node search
- functions
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
+Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
+ beyond nr_node_ids
+To: "Gregory Price (Meta)" <gourry@gourry.net>, Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
  Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -69,8 +68,8 @@ To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ "Liam R. Howlett" <liam@infradead.org>,
  Axel Rasmussen <axelrasmussen@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
@@ -82,7 +81,8 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-3-ynorov@nvidia.com>
+ <20261127230128.111933-4-ynorov@nvidia.com>
+ <179606785774.412063.4544398580306436192.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,23 +129,35 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-3-ynorov@nvidia.com>
+In-Reply-To: <179606785774.412063.4544398580306436192.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/28/26 00:01, Yury Norov wrote:
-> Contrary to other underscored nodemask functions, search API doesn't
-> take the length of nodemask. This series switches the kernel to runtime
-> nr_node_ids, and where the MAX_NUMNODES is required, the caller would
-> need to pass it explicitly.
+On 11/30/26 20:44, Gregory Price (Meta) wrote:
+> On 2026-11-27 18:01 -0500, Yury Norov wrote:
+>> The runtime nodemask conversion limits source iteration and weight
+>> calculations in do_migrate_pages() to the runtime node range. Reject
+>> userspace source masks containing node IDs at or above nr_node_ids
+>> instead of silently ignoring those bits during migration selection.
+>>
 > 
-> Add the length argument to __first_node(), __next_node() and
-> __next_node_in().
+> So previously a migrate_pages() call with:
+>    nr_node_ids = 2
+>    possible_nodes = {0,1}
+>    source_nodes = {0,65}
+>    dest_nodes = {1}
 > 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
+> Would have successfully migrated memory from node0 to node1, and
+> this change now returns -EINVAL.
+> 
+>> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
+>> -EINVAL if any source bit lies outside the runtime range. Keep the
+>> existing destination permission checks and the do_migrate_pages() API.
+> 
+> Can we just strip those nodes from 'old' instead?  That would keep
+> userspace behavior the same.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+I'd prefer that as well.
 
 -- 
 Cheers,
