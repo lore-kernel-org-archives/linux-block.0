@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147837;
-	b=gtO1vha4F25rhSyY4xf8yLh0UK334hxdZLuqrgFpd6RnSbAPnWPjpcpktWNwSXl/ZriH
-	 A0tdCeXMnNUqlOuU6OgbBcsqJKGzWTr/R5JQYqWayRNF6EBodpNzCkPKifxXtH9gXQKeg
-	 SflWJDxYi68va28B3nIm0FR/fpcxFUnlbkDxYEDNLpyV3Wd7/4MGtsde6+PG80kRdYLso
-	 InorgNlGxTRwaD58EfbhmctZI3hFJyL3qQ+td60s/1uNYV6k/kTI30rHzx+g+Hws8qASs
-	 NC1TXILSGVro95GWq9A+e70jPE/6aLG8THtTOiAp2cMFTzesCNoLmNHG079ihdLosoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=ql4nUD2HjzDhzdQTWrOopk0fOcN2bJuVR0snvvBTqxU=;
-	b=jDZyl4A4yrLbiezEkek3JJbvQzUSr51bYdaj+pFlK9Wc0BS3pI/ZHg9i2mRD6tIFvZGj
-	 GiphMlVEQw+VbYAJ81QfHZSz8NxELAn8sokdEVf8QxFCKzOVYhfP6nCUtAFOUd+e7iA40
-	 zIR88Cz5HcIkTUAqBLnkG876hmEFh+DkP597uGpncjlGTh5EFAZR8guzNg6YUCdZCuTIa
-	 OQFB38CGvcpId7j04ZIUVXC2xWARMwgGnLaQ/kqVt65ddLDACacFBHx7+LWM97cYQ436F
-	 Jo1HsMLqd/9FsOhqjQOZ4ZPBsLyVSaJKnUAkMhoMBBEbquq0Y+mGMN6PGC1mDU3uaxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Mz2i1oHi;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.114
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796148521;
+	b=06KOXURNOvQMWbUW6ZvKLl9OFtixBFpykgwc6kVGNAa1If6+WnIDGyLlVQD6a+ouEyS2
+	 kKScr5BfJMj0BfnXg1hBNSi/RPRLmSIFsQeb8zieAwVheOMpflUK1DrywNdXd0r2/uvJt
+	 VuuPKgKjR9ppvjw8Z6y7GYj7wQPYUG/NnIIBebNh/YvVA0vKoWsFTbg5TsE7TqtJAfXvt
+	 fOEjhjsikVvt9OwFwh30kvNNRFDBOL/hk4knguK0GeWHhF4+JY1mCRD1Hs7YoJjA41pbU
+	 si1FTcs1RbL6rXmtJeStftEojzXaozpjR/3e2jQpAXsodxLzrksI7hJGL/rn5Nt8zyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148521;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UV94zaEF3eqjRVZg3vFEr1jnZc+o2G2TXEQAexzk2oU=;
+	b=wgkIgC2NcdVpNmLkh/7M5/OOukHIxFb3K2wuiFGS55FQqVdeDFSN6c4/uGc6Ubd606sH
+	 HONVFASZaZXTQk5VdAQvyV6wl7Ar335XKmNKUds6/32KSFoEkIysp3KdlYXP4TKxzNWVa
+	 gQi1arePfjaMS4lDQXOjNqNKqkVtl0coO66U2Ja+pPy46eRtlYdWIYw/7xLTMrGXcb4/r
+	 UIDNW/IbrqZkeRv9Bie+iJEv8eChsjj9MzZ5nL1mE66TmWHqDVg4dj6q6FgulA26RLqBB
+	 wZ0MZvLQ6suq1JH1HOWMpkiMF43KrQxLnsNnFMeKjcLVSNCjF4wWXVevyQWGtwJrnzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=vmb-tech.com;
+	spf=pass smtp.mailfrom=vmb-tech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.114
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021114.outbound.protection.outlook.com [52.101.100.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20BF606A31A
-	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 17:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C20BF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Mz2i1oHi
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jf7rX3xpxzlfvqM;
-	Tue,  1 Dec 2026 17:57:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:references:in-reply-to
-	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796147833; x=1798739834; bh=ql4nU
-	D2HjzDhzdQTWrOopk0fOcN2bJuVR0snvvBTqxU=; b=Mz2i1oHi3QcOi+CBQiNDB
-	A8MsCalbxXE0c+prwxkHJ9WiqSCw2WPUsNN0Sofdi/LZBkf3WoxnXyRN6kQzhabb
-	UVuAOfLWGneD1vDlaXPWx3oMuJwXVtwhwD2u7bXervoch7Q3A7tGZyKCLICZyCT9
-	GUP9z0C5eO7mZ/hyZoqD3eaPgy6czXm5hWqNOgy3Og9iq3Wvtu20/7C8EfA5JdP5
-	zhUoeHNMO8QGCDkveG/Is0/QGdqdgGMQG4mdHM9Knxf0ei7Xbr15fbxC/98bLfyt
-	RFy37aXMBHA1i9AcD12F9rMRYcrkWdJryvCY0RbFKTeiU8/n3wYVmGlzpmSIX+5U
-	A==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id sMi2qgD-kbaA; Tue,  1 Dec 2026 17:57:13 +0000 (UTC)
-Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jf7rT0QR5zlfvqS;
-	Tue,  1 Dec 2026 17:57:13 +0000 (UTC)
-From: Bart Van Assche <bvanassche@acm.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org,
-	Bart Van Assche <bvanassche@acm.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Hannes Reinecke <hare@suse.de>
-Subject: [PATCH v2 3/3] mtip32xx: abort commands in flight on surprise removal
-Date: Tue,  1 Dec 2026 09:56:11 -0800
-Message-ID: <e52f91ad8baa88ebe97fb01430645fc1a76cdf85.1796147092.git.bvanassche@acm.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796147092.git.bvanassche@acm.org>
-References: <cover.1796147092.git.bvanassche@acm.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB765606A31A;
+	Tue,  1 Dec 2026 18:08:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB765606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vmb-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vmb-tech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ce+G5r8F175V2zGEZn0QQcSdyv00+Xmz8+JcdCphhF/VqkyjhgMudbtNG+4AEVZ1yKf9enRUwrtiUB20Xkpe8QL/WfIql6wnaSv1rJ1C7PEVjX4Y7Ru6+5RzOIqjNzoVtlxIlNhcqawzU4CNCcdcjspREoUmHOTRvijzyNmJiUuqlVU2N/7Z4CMW3SAGd/IFclXI54DMRIlK7Uy2vDahLLwuH5IqWCtbbHCdw7xU8GmS1kiy9epJjXw9IMaJJoNArdc8BurXWVuNbP3g2dolgFJp8GN9LA38q33SPrgYzgUCQqOG8kjmJxFOPUg3rlMo3Zcymj2FrVgoB6TCk5KrxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=UV94zaEF3eqjRVZg3vFEr1jnZc+o2G2TXEQAexzk2oU=;
+ b=AshBp+1E3UtueidSxbjr2vVrOLuDwpnmclFaMTQ3FQTA1wuFCwLteo0PgoXSt5on+oQpeaD7Q+du8IMohZk8EsRPvgjD+Lomf1KQYC5VF/EJSlfJ4Tnm+ijMRu1/wkFoa7eWb0dyIVK0rRqfLNb1lPRGwNQGxrUeIYEkvDJeek3j/G8Tw2N6rh+/9b5Qtim/9ffUU4GFuonz9XuAF/QqAC1Vn/7N+javFhEf4GCzK9sQ0/HNMwHQoRpYieCq+TmeyPf2gq/NIEYJdvqvzfe0k8RmZsMSSC/LAE0eFq11vsVBwvd0H+pnimL5svnE/JtKfBC9C6eLkNC1HmSx+ntzHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vmb-tech.com; dmarc=pass action=none header.from=vmb-tech.com;
+ dkim=pass header.d=vmb-tech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vmb-tech.com;
+Received: from LOBP123MB8521.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:490::15)
+ by LODP123MB950928.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:4ef::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 18:08:32 +0000
+Received: from LOBP123MB8521.GBRP123.PROD.OUTLOOK.COM
+ ([fe80::da2d:8a3f:ff90:b208]) by LOBP123MB8521.GBRP123.PROD.OUTLOOK.COM
+ ([fe80::da2d:8a3f:ff90:b208%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 18:08:32 +0000
+Date: Tue, 1 Dec 2026 18:08:30 +0000
+From: Ville Baillie <ville@vmb-tech.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@infradead.org>, 
+	"axboe@kernel.dk" <axboe@kernel.dk>, "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>, 
+	"bvanassche@acm.org" <bvanassche@acm.org>, Christian Brauner <christian@brauner.io>, 
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH v2] loop: retry short writes
+Message-ID: <35pi5fkvewef5pyku6x4gdwnwhldjasy7kcljoz5d3354d7527@gojg5zsyh7jx>
+References: <20261129111351.2240027-1-ville@vmb-tech.com>
+ <aw01dLsDzqvY8wkp@infradead.org>
+ <icpqxm3hk2jp5n56epejnpzerjmnecaqobkurbfsor54b4r63s@vxpak6td5tnc>
+ <20261201-kolossal-riskant-gezupft-5d44e4377faf@brauner>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-kolossal-riskant-gezupft-5d44e4377faf@brauner>
+X-ClientProxiedBy: LO4P265CA0247.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:350::6) To LOBP123MB8521.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:490::15)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -79,112 +91,72 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LOBP123MB8521:EE_|LODP123MB950928:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6e8e05aa-91a4-4d80-b8de-08df4fd61c23
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|4143699003|56012099006|10067099003|261021135927099003|261026140227099003|261028144727099003|261022105027099003|261022115727099003|261022075727099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	AkuH0q+SKVTl4CueVgOyfFnkYyMIMNupmqRBNHhL4rpnQZ1DERPtopgigrjVow0o52hrR+W3DKBffd17WIJoGkRLe/YibzuG2yk7CmXRD1iaPmbUx6nTkZFJxiKO3sVkSKs/Hb2vpAN8XgrwK6btJToWRocN/vXwt1koV3fEJQ5huhWzVRoyMRapsPuoJZEw3D/Q/A1ZFbXmDlK211hK69t0AwBYj0d2QbCDGwDZuWlwNpb/jttNhcr6tA1GXRc1KbkkMRTqPHBJspm90AGNres5IvJ8bi2EMA+2sKnD8tY7W/GMJYpz0nNSCOV7Qxul/9hwQce+9vFXgtN9eNCcDXtSlzQc/NIw/WStWTGIahpfAYi+Ou4UnVfZD0xGULPow4jREg3JLYp8IkG3+w71k9VKnqcnm5V18pRLE1MZo0ENU+SZIZT7zgTd1jxuTjikiPDcA8YOvygymZBopeEqpHgAucemonc/fWNgI7DRgCd5Yju7nuhhU9SoqpkWsmOz8UmfgPqPOpfR0o9yz2d1howTvl8H7tqGivyFsk1qWhcZVeivsq+Qcyw/aLBPnS+G97wbIwA0Tt6WYl361H2GFX5mOeOmaFAmhvRg5ASHOalrU+9Jr4mTsfJXmLSwwulf9JNfZA0GOD/o99s3CUvsQcM6vt0CWVVR4ys5C1+PyWg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LOBP123MB8521.GBRP123.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(4143699003)(56012099006)(10067099003)(261021135927099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022115727099003)(261022075727099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?8aacLCJIQA7wyl5sjadyEkn04SKSQ1lMc9hh9ncRhG6tbIOoiPpaqZk7PxTO?=
+ =?us-ascii?Q?Q9Ghj5pTnnKYwBb1xgoIentJKZReUxzE1nqPlg6X7/w6XgLKKC3KklYOHAlH?=
+ =?us-ascii?Q?ST2oVMNpkSWGUU4cDXU2LZEyAdc/gz+bwpmpMjDvM5bcOruURCLHOgmMsE0C?=
+ =?us-ascii?Q?BfI4qXNYRWr4G+X+zXEPHqegOUDnizrwWzoh99fV7UyehgsXCzOCUPiNj+CY?=
+ =?us-ascii?Q?TQ4o3mQs3TRZ47qVC08/B/bdBEmpX7sXGYVas59enEvv9czP/10ZWEosKKww?=
+ =?us-ascii?Q?Ug5VMeLcaAaTDpnJ7X8xwGq9WuCZA4DyfuLWeEmjzepMN+Fgc33E3NJP2Fym?=
+ =?us-ascii?Q?cLP38rZkuf70vpv81UmWPxEZIao8wvVAM8O21JzN51Ciz7IS206uywuU1/Fw?=
+ =?us-ascii?Q?E/RbwxQUJw04yQ99KZzQ3eATV1wwHroVX5Hri9J06Bdouw8G7vC1PA7C+m1A?=
+ =?us-ascii?Q?nmpI7NNBWeGo+wuFo0mW0m+PrOyAOT2DazcLYQC0ig49U3wKG3nGdvvGUM3+?=
+ =?us-ascii?Q?1WiBraXu6H1h18jbMwHKi+nxPZP3MqYHUJcQ3nxYjpCaZ6vtbEfhQyVvRQUM?=
+ =?us-ascii?Q?l7zn5fivNcJzuFlypkaB5u9n9tpATAsnRfJCoP7OJvfl1/x9KspvNlmDDo5Y?=
+ =?us-ascii?Q?tj/bZtk1pjqAexVJOhbp1bQsHpN1LtNrEDcZaGtmADKLWJhjUuo5L2rfr5OZ?=
+ =?us-ascii?Q?nFA+Tby8klowk9RSLP7uJe5Ld7EIBTZBLbckfidkgWa0CmmUuymTacFGaoKd?=
+ =?us-ascii?Q?7SvhmuiW6OoF/+VQJDkyrjemT8f6zZlT/SV5uvxp2PhTEuwFhjXnUnfzTna9?=
+ =?us-ascii?Q?lB4qKZmADnrjWMWOeW5rhNNku2lrhfq52GUTKoniaNJA36leo2I49DncShRs?=
+ =?us-ascii?Q?MxjiNG0j2/36F6ZQInRf2adIu1cMpRh+wNGAdzC3qv4uQiinarhThQW7DJK2?=
+ =?us-ascii?Q?fEXkobpi8n4BuSLA7r5orhGcrDcgBSoTfN5jkvpRp9Y44+MtHJXhxEHBfQvK?=
+ =?us-ascii?Q?vpKIiTtoervby69vRRlyqVX0MLMXoKNAF86xD4ZyKVKO7yUcAoQVYfXvVWpZ?=
+ =?us-ascii?Q?TFrQMsD5PUm0JBlquNWNEJw5bv+rrxn41zGXq6+//pGD8hNBAIElfmEvt+Sd?=
+ =?us-ascii?Q?yHq07yfgKsThhld0FCJKC5N6JrwQ85zio8As9fClQFox6oicbWzn72W5gBDS?=
+ =?us-ascii?Q?P7XTodcGjmx6xO/Pizi4g+Zkvlk5UAFhKb2BBGGOU/xG7DebqUP1FxYpjh2c?=
+ =?us-ascii?Q?gNxkQmOXE6Uk8vCRLhSlDkKbcz3lJNkcGMUNoNBijDnnRydge8ml7hpxQtgc?=
+ =?us-ascii?Q?3/Uz2cw5O+N3Dn2LUjPrEjIeWfNQ8a9Ng/c6yUifvgwq3OXG1Bcxs5CrPC/p?=
+ =?us-ascii?Q?D+sRNceLPzuNka0TX8foZNTZETNJclwjDhddJ3ooCy0HNT3eNQqQnbvs3NCP?=
+ =?us-ascii?Q?ZWuc8o2b5VpSsx72cY9SXhS6Tq+21m4im5rBx+x5qFlL31n/hnvw0ASyzsgc?=
+ =?us-ascii?Q?a0Q/zvTTxvMwZv3nIOPJ6O+LSzSEE4BlHtc1BJMwuely/XI2gvl6/gkmq+Ww?=
+ =?us-ascii?Q?h67LVPY9LsB+lE6hlTIa3+5qkH/Nd29ZXRazxII/roi34DOTZQgoMDb1PRgB?=
+ =?us-ascii?Q?dCJ41MJDy5pQMjkhLXDAzeiCWI5+hBFyQ8rxMO5TqI03umZy3flpMRh0eynO?=
+ =?us-ascii?Q?56D7BrtmdxmA3dYhqxsCbgal4d/ZZPCmH17+v5jw9efrXDRnBoG2iTdxgoCz?=
+ =?us-ascii?Q?++5Gj2r5Rw=3D=3D?=
+X-OriginatorOrg: vmb-tech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e8e05aa-91a4-4d80-b8de-08df4fd61c23
+X-MS-Exchange-CrossTenant-AuthSource: LOBP123MB8521.GBRP123.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 18:08:32.4550
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e8919be-361e-4fdd-b7d0-79a9f2e3ed0d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YBMF5oL33YOauz4TabgXia1pcIAIW9okmHxAxFuA/cF7X3C4+1t1VC84sjbjdCVPpWgV8wCusaBOMCe9ZQPoAQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LODP123MB950928
 
-mtip_pci_remove() relies on blk_mark_disk_dead(), which only stops new
-IO. del_gendisk() waits for the requests the driver still owns, and
-nothing completes them for a removed device: the service thread exits as
-soon as it sees MTIP_DDF_REMOVE_PENDING_BIT. The removal hangs.
+On Tue, Dec 01, 2026 at 11:16:05AM +0100, Christian Brauner wrote:
+> We're not going to add in exemptions for specific sysfs files to be used
+> as backing storage if we can at all avoid it. This is insanity and
+> inherently insecure and there's no way to tell generically that it is
+> safe so we would have to allow-list specific sysfs files. This is
+> madness. Let's just add something dedicated and see Christoph's later
+> question.
+> 
+> sysfs as full of black magic and I'm really not interested in drowning
+> in LLM security issues just because this is a nice shortcut. The
+> existence of this whole bug class is a travesty.
 
-Keep the service thread running until kthread_stop() after del_gendisk()
-so it handles a removal seen while the disk is being deleted. Add
-dd->sr_mutex and hold it across mtip_handle_surprise_removal() to
-serialize the service thread against mtip_pci_remove(). In
-mtip_pci_remove(), abort the commands in flight via
-mtip_handle_surprise_removal() if MTIP_DDF_DEAD_BIT is already set, and
-otherwise acquire and release dd->sr_mutex before calling del_gendisk()
-to wait for any in-flight mtip_handle_surprise_removal() call that starte=
-d
-before MTIP_DDF_REMOVE_PENDING_BIT was set. Drop MTIP_PF_REBUILD_BIT once
-removal is pending or mtip_ftl_rebuild_poll() returns <=3D 0 instead of
-looping on it.
-
-Fixes: e8b58ef09e84 ("mtip32xx: fix device removal")
-Reported-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
----
- drivers/block/mtip32xx/mtip32xx.c | 26 ++++++++++++++++++++------
- drivers/block/mtip32xx/mtip32xx.h |  1 +
- 2 files changed, 21 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/block/mtip32xx/mtip32xx.c b/drivers/block/mtip32xx/m=
-tip32xx.c
-index 24cef62136f1..2b8a60e35d56 100644
---- a/drivers/block/mtip32xx/mtip32xx.c
-+++ b/drivers/block/mtip32xx/mtip32xx.c
-@@ -2459,7 +2459,10 @@ static bool mtip_queue_cmd(struct request *req, vo=
-id *data)
-=20
- static void mtip_handle_surprise_removal(struct driver_data *dd)
- {
--	bool removing =3D test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
-+	bool removing;
-+
-+	guard(mutex)(&dd->sr_mutex);
-+	removing =3D test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
-=20
- 	if (dd->queue) {
- 		if (!removing)
-@@ -2515,10 +2518,6 @@ static int mtip_service_thread(void *data)
- 			test_bit(MTIP_PF_SVC_THD_STOP_BIT, &port->flags))
- 			goto st_out;
-=20
--		if (unlikely(test_bit(MTIP_DDF_REMOVE_PENDING_BIT,
--				&dd->dd_flag)))
--			goto st_out;
--
- 		set_bit(MTIP_PF_SVC_THD_ACTIVE_BIT, &port->flags);
-=20
- 		if (test_and_clear_bit(MTIP_PF_SR_BIT, &port->flags)) {
-@@ -2599,7 +2598,9 @@ static int mtip_service_thread(void *data)
- 		}
-=20
- 		if (test_bit(MTIP_PF_REBUILD_BIT, &port->flags)) {
--			if (mtip_ftl_rebuild_poll(dd) =3D=3D 0)
-+			if (test_bit(MTIP_DDF_REMOVE_PENDING_BIT,
-+				     &dd->dd_flag) ||
-+			    mtip_ftl_rebuild_poll(dd) <=3D 0)
- 				clear_bit(MTIP_PF_REBUILD_BIT, &port->flags);
- 		}
- 	}
-@@ -3769,6 +3770,7 @@ static int mtip_pci_probe(struct pci_dev *pdev,
- 	if (!dd)
- 		return -ENOMEM;
- 	mutex_init(&dd->ioctl_mutex);
-+	mutex_init(&dd->sr_mutex);
-=20
- 	/* Attach the private data to this PCI device.  */
- 	pci_set_drvdata(pdev, dd);
-@@ -3937,6 +3939,18 @@ static void mtip_pci_remove(struct pci_dev *pdev)
- 	set_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
- 	mutex_lock(&dd->ioctl_mutex);
-=20
-+	/*
-+	 * Wait for any in-flight mtip_handle_surprise_removal() to complete
-+	 * before del_gendisk() tears down the queue, and abort any remaining
-+	 * requests if surprise removal was already detected.
-+	 */
-+	if (test_bit(MTIP_DDF_DEAD_BIT, &dd->dd_flag)) {
-+		mtip_handle_surprise_removal(dd);
-+	} else {
-+		mutex_lock(&dd->sr_mutex);
-+		mutex_unlock(&dd->sr_mutex);
-+	}
-+
- 	if (test_bit(MTIP_DDF_INIT_DONE_BIT, &dd->dd_flag))
- 		del_gendisk(dd->disk);
-=20
-diff --git a/drivers/block/mtip32xx/mtip32xx.h b/drivers/block/mtip32xx/m=
-tip32xx.h
-index 5bc86363a4c7..6e8ea053d0b2 100644
---- a/drivers/block/mtip32xx/mtip32xx.h
-+++ b/drivers/block/mtip32xx/mtip32xx.h
-@@ -439,6 +439,7 @@ struct driver_data {
-=20
- 	struct blk_mq_tag_set tags; /* blk_mq tags */
- 	struct mutex ioctl_mutex;
-+	struct mutex sr_mutex;
-=20
- 	struct mtip_port *port; /* Pointer to the port data structure. */
-=20
+I understand, and that's fine, if I can reproduce with a FUSE backed
+file store then I'll raise a v3 patch referencing that and not sysfs.
