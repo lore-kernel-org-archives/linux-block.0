@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119372;
-	b=oXQR/29vod7jzgjESCHiQcf019krwQ/oSQSGDhh0J8NXOHVXmn1NiAyJOG4ObZn4/Pgm
-	 kcWTw1KPSWBisP0r8NsEBYBGn1H7Sgop7VSA10HQnkJZ1yFzMqvi+MM9mIepbYtSSLyxe
-	 3o+dx2iW6wYwsf2AMbYBm7lRrP/0nZAHO8xmJA7/2e7jht6hLs9OKtrLqG+NZU3SpT/j+
-	 8CTE90RcOUHUkIuANhToyYlaTu7rBiVUJd7J2Sm1OajKpfvTpuCSoJ8ZSVi7NDTjST35d
-	 Inu1BpSIS7fT8TSvhYfBY/1zQyWHmCx563HI9TcHBPU65KRAbIVR6BaEA6YxjUm1XGQ==
+	t=1796119857;
+	b=bANVW3dklYzTN1+D60jdwp+biVUPHCsuDPfAHv18CmC+wIyKvHsn/PePoNKhuW6nQC0z
+	 6+iazls6NrOsrPVRoaN/bl9Qqjmu+ZLX+3T/fBZVT4+y+Z1meEyiUR62EOYua2Ys7WKrA
+	 1DQwmxuDgn6rEVKJ/rFXQqL98mj2+MrPI0CpiXQOaPDjmSvFdcj0gIfgE6m9XnKIWcpzs
+	 j2hzSGyK7ud1BYwB8HoHZvuKpY6ohGCc+ft+gNJbvqwzdsaIJR2b6Uj8v12BU8Z5kVwj7
+	 4fsiJsc5fOSgQWWh5Baqt3jtjQuhiumLTyLh/+pTVmWHlj1LUe+eMg9vBnJRvFL73vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119857;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
-	b=YX1GRItdDU6Ol60gRtg4NmK4fXn00seqh5020WIy9Wssm9HdYfBQyYsBqdvgjECPITz0
-	 MGHIzhrF4pzYc23y9I5LbuYcuaXwRJlU3gs4j6wZmHl0DFOFIIr7Jo0o1XzuKa70aWgjm
-	 wd5tnEHWIUKrEPOuW0uQB9tNsT7HjOqyQAHvE8PkiEvNdWpDTx0ncJ71v21Y1gn2+qcCF
-	 bE75/xkeAI3EdsLdGEd8lLIp4jBM6CJwEGWDOIuFZT/RWAIwJK/0zH0/UaErk+5D2x7/L
-	 B2tbn8l8FhVEDeGAJiSY4OcurVJKwh+H6ukrjTM1UqAIdZ0gXBtOo1gxbM4FAgoDW5Q==
+	bh=420CdKhmannIBanun9h9hg+9fHFKU+I6ykM6erswvoI=;
+	b=MMRBbZ8gBv9POFwGVeSmhGdll7jjrNO8SXZVqq1OI33deuulIqxUjTXZGn8FW14qfSBP
+	 M3IAMQqZ96owt2ZNDNK1T0Mh2z3S9LMAPMq+3d78p4UzJxUKLUChc1BqqAw5VUAObjRAZ
+	 ihvNEGT+4kJCdO2+R77bGQlFEIUfcMBNBwk4AQl7UdCoZBKtwq/NN2GE33+vmZJ8QcgjN
+	 9seCyTraX9/l6C6fjFv0hoiZDlWGdOCUKHcc+Yxmguj5K2E4Jp/R6VODcmNjg9CwSRmzs
+	 Il8OFUyTTf2cCD0sb5k6PUt8UD9yRNetOX/SPca28Lkqf2UCs31GeMlNHlZTF8vg+iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mq+6/6Of";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07B8606A320;
-	Tue,  1 Dec 2026 10:02:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF3606A31A;
+	Tue,  1 Dec 2026 10:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E331F00925;
-	Tue,  1 Dec 2026 10:02:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mq+6/6Of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20A2F1F00899;
+	Tue,  1 Dec 2026 10:10:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119372;
-	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
+	s=k20260515; t=1796119857;
+	bh=420CdKhmannIBanun9h9hg+9fHFKU+I6ykM6erswvoI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JEWmImdCV55l0luirnvKMs1X1pduVViPmAHCN0ug0eSnjF/XJvUkVFcl3stjfh/fQ
-	 lsyeU4eT+jGk1sePDZmGPGqXqiViWOylC9UFSNNse9RJxyL45Phak2ozP70Xrifo5P
-	 NAG+8RLpQpdpLtfLVvLvPiq2dYwrYcO9w3KktfpS66UlY5DjzpPSga5rmZd9V2EcmK
-	 +A7Sr7Y8dQEqk1Xf5a4q+loVyn5UKeWdEo+KA0miViS7ETQW9QK5b+AGtRWvK+l5XZ
-	 +54R+HjznU4PJlvWO5yZLnmZn4h9OQ4JMN1rRPlKHn+S8uMQVlRISne6HlMTg/THZh
-	 pZy80XS6BHfVg==
-Message-ID: <0721e004-da07-4553-9a15-ba6cffed34eb@kernel.org>
-Date: Tue, 1 Dec 2026 11:02:36 +0100
+	b=Mq+6/6OfxBR+cdGIznZp0OhUbySuwnkzp8z3GcApfCwRocv+DTptN24SZBUKjFyGQ
+	 eBv2DEmgQ/Nsy0rhIArXsZUUM40MoeXwUgqckI4mswbyH/fLz9TjbO+humd1p5ygCQ
+	 sOABCfICaHtSGYQ2xLjf18yoFrCIK5k2i0zHGJKaV6O3dhRBzFCoY4nUW13c3EhQtM
+	 KMRS4QBzbBL5aVnMUDr+EWo6wtI1HH9cU/KxLW8nFL9uw8NJmjPPXGmLBf+fjZWVbe
+	 WF5zdy+yUE9tqyyCvFR2kp21cfwk8Fn350ekCM+yVhc8CD+cYAgYvv2Af8HZwaA5Dz
+	 X2jTIrfqhK+Rw==
+Message-ID: <9492e5f2-13d2-4392-8d28-8bcf4fd4a411@kernel.org>
+Date: Tue, 1 Dec 2026 11:10:42 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,13 +52,14 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
- beyond nr_node_ids
-To: "Gregory Price (Meta)" <gourry@gourry.net>, Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+Subject: Re: [PATCH 04/11] mm/mempolicy: preserve full-width userspace
+ nodemasks
+To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
  Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
  Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -68,8 +69,8 @@ Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
  Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- "Liam R. Howlett" <liam@infradead.org>,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>,
  Axel Rasmussen <axelrasmussen@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
@@ -81,8 +82,7 @@ Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-4-ynorov@nvidia.com>
- <179606785774.412063.4544398580306436192.b4-reply@b4>
+ <20261127230128.111933-5-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,35 +129,62 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179606785774.412063.4544398580306436192.b4-reply@b4>
+In-Reply-To: <20261127230128.111933-5-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 20:44, Gregory Price (Meta) wrote:
-> On 2026-11-27 18:01 -0500, Yury Norov wrote:
->> The runtime nodemask conversion limits source iteration and weight
->> calculations in do_migrate_pages() to the runtime node range. Reject
->> userspace source masks containing node IDs at or above nr_node_ids
->> instead of silently ignoring those bits during migration selection.
->>
+On 11/28/26 00:01, Yury Norov wrote:
+> This series switches nodemask API to runtime nr_node_ids.
 > 
-> So previously a migrate_pages() call with:
->    nr_node_ids = 2
->    possible_nodes = {0,1}
->    source_nodes = {0,65}
->    dest_nodes = {1}
+> Userspace mempolicy masks can contain static node IDs or relative
+> indices above nr_node_ids. They must retain their full MAX_NUMNODES
+> width when the nodemask helpers switch to runtime bounds.
 > 
-> Would have successfully migrated memory from node0 to node1, and
-> this change now returns -EINVAL.
+> For example, with MAX_NUMNODES=1024, nr_node_ids=2 and allowed
+> memory nodes {0,1},
 > 
->> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
->> -EINVAL if any source bit lies outside the runtime range. Keep the
->> existing destination permission checks and the do_migrate_pages() API.
+>        set_mempolicy(MPOL_BIND | MPOL_F_RELATIVE_NODES, ...)
 > 
-> Can we just strip those nodes from 'old' instead?  That would keep
-> userspace behavior the same.
+> can specify a mask containing only bit 3. This is a relative
+> index: folding it modulo the two allowed nodes maps it to node 1.
+> 
+> A runtime-bounded emptiness check would reject this valid mask,
+> and a runtime-bounded fold would discard its only set bit.
+> 
+> Use underscored nodemask API with an explicit MAX_NUMNODES bound where
+> needed.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>  mm/mempolicy.c | 29 +++++++++++++++++++----------
+>  1 file changed, 19 insertions(+), 10 deletions(-)
+> 
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 67e258c62527..ed8b20b27753 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -396,7 +396,10 @@ static void mpol_relative_nodemask(nodemask_t *ret, const nodemask_t *orig,
+>  				   const nodemask_t *rel)
+>  {
+>  	nodemask_t tmp;
+> -	nodes_fold(tmp, *orig, nodes_weight(*rel));
+> +
+> +	/* Relative indices can exceed the runtime node ID limit. */
+> +	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
 
-I'd prefer that as well.
+This is a bit shaky. It means that we can silently introduce new issues by using
+the "obvious" helper.
+
+
+Maybe we should just have a set of helpers for these cases
+
+	__nodes_fold(&tmp, orig, nodes_weight(*rel), MAX_NUMNODES);
+	__nodes_empty(nodes, MAX_NUMNODES
+	__nodes_clear(nodes, MAX_NUMNODES)
+	...
+
+that embed in their name what they should be used for (I assume, whenever we are
+interacting with user-space)?
 
 -- 
 Cheers,
