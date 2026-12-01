@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119127;
-	b=NKEIsVPqKO53KFKUy2E6eG2KsFJpzSARqsJu6fPRmQ3T6mUYHLJt739XYABO+q+nLdkF
-	 lo09EjWi9SiMh3CikABMTqoNSZFLV6vdwygAmNxEAeeH+CQLTZ2vVShCx+Dm6vFHMoP1N
-	 oFi2ODhSUIZprOPGwiuw0aDDNJy3X8E675iGUeFtO3+2t/GjhMCbuuJwLj69tXXCxTtPL
-	 fJPLqHQLn8H/aWwzz1YcRKe5frV80Bna/x9VjJkU/dHsNq0DngZ04wzW0ACJnZU2FLF+Q
-	 g+IhRBySemHaqNpTvSxFTGyU/IldO7NkFmoyo2kr2IwVb/JV+Hsn6E/AbhhyZ/grB+g==
+	t=1796119141;
+	b=kgqThCkDhNWfJYtSA7WElABcqRx8ACET9H1//DPkDh6blxZVeNjCiTGHhW55EXgBP6n3
+	 3Vn/Fge+KtjXrU42Tmya1JYCVcyZ63jgwa5QBTmtzYytgOa4HNoQzLft0/NHLHVJAizp5
+	 ik4ZjVl+fSQwyahogvjb6cBuO499R+6rHnivptPU6gDj/UwgJ3Gpc0EnRXlYdz0A+mjO9
+	 VsmVHAJ+pWLpHiN6N0Qzn+EgOCLCErOwc+Z6PyVD584O++fF308OC7sUbvEYUbRtafBHU
+	 tkcG0EZf9LrUWvM8A2r8iD1q3D1I6zNedmJKGkMVuOs2Sxg4Y0z8cq8EE8jLk51Np/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119141;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
 	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
-	b=iVtFQVuo6Qle8PBaMb5Q/peaIlul2hTddfFDIuGNnfZ6P2nOCZpssWQ16Z/TfKFjRYZW
-	 LbhtdGoFWC8i4+Ow1X9VGtAo2hz6BDBX/Cn5hiIe90Q3AQNMqVpbrUHvCtqxk8/kWyQws
-	 xqNVkwuP0z8FBuUyelLJYHysrAz4US4TCryjboS/vq7JOHN1f3Ubh4beFRxfvjzo5c/xJ
-	 z9/fnbMLzU3dn/j0bEpkH+koVa5X2e3GDKMRSGJ2iJu4llG5HKNtlC7xrhqEvFEx6hJIj
-	 Nwv2zvGcwZ4z6jwd+Tk2qn0azc4DxHgdXKY90/O5uKhzar6+QTv3yTVw2RXIo2inl2w==
+	b=pMDv2C3ttcv3WQdkOK3mzxiaS/2BeF91QoMBQlonMwiYriQwzAd9m3aiMGRX/M3t0rdP
+	 19xzVkA8H2GX9fq9VSw08Ijnzgb7X4Blj3/bHkvotd0bymz800CcSWnK81b/F56L25bkO
+	 q3jTzEMYIPeT7ywbGgDeGDexWN3LvEJg7Dr/bUjoqmSosysXRTSF5UO7Fm7UZd2mLfy7f
+	 FdHJYorrydGpY8IRjj1ISD9Og26ZEPz6NZWbmY2h/MiDLCKXyIHtMft/A1yhzt3566CpO
+	 oQlG0018P9t0/o0urCJhuhMXUFHi4heImPO973/bm6yRNCbr3m/B7F0y+oFY+bccDoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Smkw01bX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D23606A31A;
-	Tue,  1 Dec 2026 09:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49522606A31A;
+	Tue,  1 Dec 2026 09:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Smkw01bX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A088D1F00898;
-	Tue,  1 Dec 2026 09:58:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3DD1F00919;
+	Tue,  1 Dec 2026 09:58:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119127;
+	s=k20260515; t=1796119140;
 	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Smkw01bXhYePlhHbdJl1sWxTLdVxt9hfqhnRW7YI9pRgEvrODEXFk8ds3gZJZRAf0
-	 UMctkjKisTyt2N8qgxKjeqc3d1GcvZI2NAqKpdNXqlLnhi2xIwY4dKlN1yhoG8mE2z
-	 FlL78pW9xGegpBQtexKZHz0UfJokRU3uCP8kbIdft3IK73U4zTlV4jkuwArxJ05YmD
-	 D5aMUSlKEOyzz9w30ZRyLMd69M7sc/9G2qpUK85m3FQj8mCLIyg2Y4fBMBjZaA3Lg4
-	 +0dNfDcFaRc/+YVjPWEmAf37HgEvpZ3mkvG/UWSVS6vh3tLjNIZm2l4ck/fA67MvfU
-	 jXLiPZQLC5ltw==
-Message-ID: <cc018f1d-bc61-4b25-84a0-7b2d2386135f@kernel.org>
-Date: Tue, 1 Dec 2026 10:58:20 +0100
+	b=B7pR65jU2cILI+GRvj7qrkNaDlmFBe3wvyYzY+Q8/sHaIGUyNmBP4z+oIBT8yXbbv
+	 5Q+F9TYDsW16Hp1ZOOTUu81a6R0vRg0kZCpPbwVXOAmoYGssJtVlPGJJ33soJPwcbp
+	 94rWz2KyWl2UoHh22WTqpL88jLbdFzsST17o9BdMJrL/oMwp4CBBFNeToPrfV/rNH8
+	 5/Qq8jHANFh7PXNpin96fJgo4C3NSzlErGtXvLgbYAbRwXC5EjswWmDNNVsl4rMmX6
+	 pY5FY5T+4VT0P0je+qs2/zolacoKhiGKc3Zvycsd0hu0wyOATcofHRAgZIlUAicjgE
+	 lNiWMb1neVutA==
+Message-ID: <c40cfeb4-5891-49fd-b6c6-6de43bbd3fa9@kernel.org>
+Date: Tue, 1 Dec 2026 10:58:31 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,7 +52,7 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/11] ACPI: NUMA: switch acpi_map_pxm_to_node to runtime
+Subject: Re: [PATCH 08/11] mtip32xx: switch next_online_node() to runtime
  nodemask length
 To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
@@ -82,7 +82,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-8-ynorov@nvidia.com>
+ <20261127230128.111933-9-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,7 +129,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-8-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-9-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
