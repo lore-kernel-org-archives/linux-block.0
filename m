@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119114;
-	b=iTDrWdtMxXh8ENIUoNhzcfohDyWpwO4KaNMHciTGXDf3dywowgjgewNoADIrSc/MNtLJ
-	 TjTI2Fdc1S/jiiqA7L3pA8P7R+9e9Rvp69SUu3qyUlArQAKJ+gL2bmhz7rXHwmZPmRx7Z
-	 KATN/YZ7cfvstippyjV1y9YcaFX2fPxiBr/9ADUgru/R1J34N1GNp0MS7J452Mqi4lNX3
-	 XPWfjdCb3qu7/eIT9G+l/R3V1I0AssNWFqnQDmh4kaLrqCWbZKjlJffr2VpLPV4iBoemf
-	 P5LX+WHIrAqXkEIOrA4tJbUfiQ11FtRTPJrbVoiVZoM8X9TYC9cWVd8UypUPp3hH3Og==
+	t=1796119127;
+	b=NKEIsVPqKO53KFKUy2E6eG2KsFJpzSARqsJu6fPRmQ3T6mUYHLJt739XYABO+q+nLdkF
+	 lo09EjWi9SiMh3CikABMTqoNSZFLV6vdwygAmNxEAeeH+CQLTZ2vVShCx+Dm6vFHMoP1N
+	 oFi2ODhSUIZprOPGwiuw0aDDNJy3X8E675iGUeFtO3+2t/GjhMCbuuJwLj69tXXCxTtPL
+	 fJPLqHQLn8H/aWwzz1YcRKe5frV80Bna/x9VjJkU/dHsNq0DngZ04wzW0ACJnZU2FLF+Q
+	 g+IhRBySemHaqNpTvSxFTGyU/IldO7NkFmoyo2kr2IwVb/JV+Hsn6E/AbhhyZ/grB+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119127;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ql50RBrJYfUADfL403lvRqWXqaF4aTq4yhP4ovo9lVc=;
-	b=aUfIwz29QySA5hOxYp5wdv/jel2eP02D+nzdkfDhrvOssP1QyCQoZ5RMPnVKFPFd2v7W
-	 gnTXMqlFs6k7wDSNlkhccs/4fpvjP4Nk5MTIzjg2sc1+N+eDv+TL5jp/CDtxLcUJjIhSv
-	 JhBWPj+b2ijcrAEnP51/Hm2iGaIb8CSdzY1eNoXuzS/taHeRNe+MZe3U+USGU+zWmCwjk
-	 TaOOCxAfdBGrOHXxJ+Ucfo25dv5ZJnKqa4BsDJ8Byt9QbcpuJ0ARMhUMEjxL5TRKAb/3b
-	 prjsajIEXfhYvhfzkyrL/xxsIRay+pSc/OYF8KH+OPaZRki2N+7i+3f76QMAa+q8jnA==
+	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
+	b=iVtFQVuo6Qle8PBaMb5Q/peaIlul2hTddfFDIuGNnfZ6P2nOCZpssWQ16Z/TfKFjRYZW
+	 LbhtdGoFWC8i4+Ow1X9VGtAo2hz6BDBX/Cn5hiIe90Q3AQNMqVpbrUHvCtqxk8/kWyQws
+	 xqNVkwuP0z8FBuUyelLJYHysrAz4US4TCryjboS/vq7JOHN1f3Ubh4beFRxfvjzo5c/xJ
+	 z9/fnbMLzU3dn/j0bEpkH+koVa5X2e3GDKMRSGJ2iJu4llG5HKNtlC7xrhqEvFEx6hJIj
+	 Nwv2zvGcwZ4z6jwd+Tk2qn0azc4DxHgdXKY90/O5uKhzar6+QTv3yTVw2RXIo2inl2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es1lMjsx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Smkw01bX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63213606A33A;
-	Tue,  1 Dec 2026 09:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D23606A31A;
+	Tue,  1 Dec 2026 09:58:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es1lMjsx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE441F008A0;
-	Tue,  1 Dec 2026 09:58:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Smkw01bX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A088D1F00898;
+	Tue,  1 Dec 2026 09:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119113;
-	bh=ql50RBrJYfUADfL403lvRqWXqaF4aTq4yhP4ovo9lVc=;
+	s=k20260515; t=1796119127;
+	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Es1lMjsxjXYnBcZyDXgmoG8+gRQ3Eq8d8MUoX9ZonnkwMEh9JXVC6FE11s54/fY4/
-	 9sf/ILGaWPi8N2gHIEeEKw6tKIc9elZgI5SGqgaaR9nSBEJCNrUwabZcROpe+Wz4UF
-	 MIh6UPMFVtAI+VvPr5NhUyzMYKXykoI8uK4Bhkwa1Xp7+MgA2Nmc89ycUQ5rcGkRab
-	 HqgrRI1RFz7hIdnFspv1+xusT+qQ8GpLFBquOw0H7kGZ4mgCPOat6MaLPA3Rqu0ZLL
-	 HWT6SLGWfmonBwyFVYU54QMruvrIcKE7LjClXrKnqPqLAfaXbm16Fp3WaLQErc+NUc
-	 oVn1AFxQgGhoQ==
-Message-ID: <d6d77008-f87e-49d8-958d-5993005319a9@kernel.org>
-Date: Tue, 1 Dec 2026 10:58:08 +0100
+	b=Smkw01bXhYePlhHbdJl1sWxTLdVxt9hfqhnRW7YI9pRgEvrODEXFk8ds3gZJZRAf0
+	 UMctkjKisTyt2N8qgxKjeqc3d1GcvZI2NAqKpdNXqlLnhi2xIwY4dKlN1yhoG8mE2z
+	 FlL78pW9xGegpBQtexKZHz0UfJokRU3uCP8kbIdft3IK73U4zTlV4jkuwArxJ05YmD
+	 D5aMUSlKEOyzz9w30ZRyLMd69M7sc/9G2qpUK85m3FQj8mCLIyg2Y4fBMBjZaA3Lg4
+	 +0dNfDcFaRc/+YVjPWEmAf37HgEvpZ3mkvG/UWSVS6vh3tLjNIZm2l4ck/fA67MvfU
+	 jXLiPZQLC5ltw==
+Message-ID: <cc018f1d-bc61-4b25-84a0-7b2d2386135f@kernel.org>
+Date: Tue, 1 Dec 2026 10:58:20 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/11] MIPS: IP27: switch nmi_dump to runtime nodemask
- length
+Subject: Re: [PATCH 07/11] ACPI: NUMA: switch acpi_map_pxm_to_node to runtime
+ nodemask length
 To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
  Rasmus Villemoes <linux@rasmusvillemoes.dk>,
@@ -82,7 +82,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-7-ynorov@nvidia.com>
+ <20261127230128.111933-8-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,7 +129,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-7-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-8-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -138,6 +138,7 @@ On 11/28/26 00:01, Yury Norov wrote:
 > update the boundary checking condition.
 > 
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
 
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
