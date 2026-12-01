@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100612;
-	b=ZLCT7sjgVj+Yo9fUWvXquyVFqKMXpFqbVVVCQsU0KunOdcZopUeEh94yCwHyfEN6ob69
-	 KCWXbwOQUtR3JEKiGOG1KE+0EIPhRyz6IQAh8iVs9iIV50nbjgWeRNcxaZpq6vm21X7+/
-	 zY5WhFSnItF752ku/8D5uO3FU6bbxyd4/O3+qUCGH0XAUQozXZIufsYOjHyfq/KqP/0Gd
-	 /nhPFNwKg784Y5OKcdJ1DzfwST3htApvH6o64eIM/8rxx7Y1MEbwjAcHk+oS5Mdfpv7Zs
-	 r10pmUz1NTEbaEFmXFXJ+Er1OSdBzHpUSPUrvsdAKE57AkLGPV7sps+1EzHi2+01qTA==
+	t=1796106520;
+	b=RQFevwVL0mtmG1GUAmrM2l+U1H1s4ncowkze5QRIhFAjgflwUA+oOoZnXIeS1GHk5opP
+	 mqhYiUyfYngOhVpRoFNz10TIgjaJOVRN2SxRICOvhzbt9uMm0yR38JxBjR7nLOqsCBmEX
+	 Qg1kFf2u7d3pQ+gxlxWYhBZ3kcsSBS+JicI6sf0J9NsPfq2HC6UKDUwd9j6CNRnKoghVF
+	 IVHPBisjBziVAKswTmcJvswkBOcqAQ0bdFcQxDSJfYt7fJlcR2HWnShQFfUL4MoDmBrV9
+	 L9QqFo/YjchyUTtcKNmANipwYzU1gEyZHK9LReKUMrPrrhBA1GybwS8acu6G77Kg61A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100612;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106520;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=SYxW4dHrNkJqnmDL1hbr5mxfcfuFNr+PTeqC6BvF4aM=;
-	b=F/qYjxzMVivUv5KvPKDqxmNum0csrQ9AZvPvJtxlPehJSUwveItxqA9vp3uNUQSgnBwN
-	 v8G9Jse+q+amny+4meTFmPMsS6r3RRb0VYYKpTCOIgYVquuSIg3aI57cSmNHi1PNOQRCB
-	 trODir5ZRVJcl0kCmdV3WrYL+QKalHOCDyGsa5JX9K21LOGZImjdiU+crtmuTSv4ZLo6R
-	 adQDQgxyMV63ZLJlkcUyw4jnbDAE6MeaQCC3bR1JFWknTUmeKm5qKmwIdsyasgPOObbBh
-	 xK7mlZdhjCEBS/q3Qn8jc5qb/BULnaiXg1DKgiH2Y+AyLCWfijI/z4yE42JUOau/2Lg==
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GJfOLVO+DgOhNKwxNYFq9pDw3nUOSJmj2E+GMndQa4A=;
+	b=pQLx9mnEwr6uiCEr2sAAwT/HtyjC+AEK/mCa4hFM43+BbYkrZ6JtsJAADSUh6hpiAGNV
+	 R8gaCuPXeWI31zf/oKdrPSLIDdFvaOzXkPtj63NHcnSfB4dKSIp7aCIGQHrYqqtgENo3q
+	 0KfJiDZ5d7jMvPj1aRc1QiJvC7v+pzHbbvlN1lWMQZNhsXQq50rTjfFk902KpownswN6I
+	 d+1DmFUxaHGzQLQXbKksHJCAkzz9mYpAYnx2JKXGbfkPaqv8j9otRTHsJKGpGRIUETc/x
+	 KR5ksvBMTM/418EbR/xq3/v69U+S/pwvUvdu+WX+OwTZFqU/xjlYBnTx4BMWljrJxOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LKvsIchD;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1170606A31A;
-	Tue,  1 Dec 2026 04:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1170606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8zXuZ9w;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A084F606A320;
+	Tue,  1 Dec 2026 06:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A084F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LKvsIchD
-Received: from [192.168.1.70] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id F08FC20B7166;
-	Mon, 30 Nov 2026 20:49:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F08FC20B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796100603;
-	bh=SYxW4dHrNkJqnmDL1hbr5mxfcfuFNr+PTeqC6BvF4aM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LKvsIchD96562D5+jeZqDgw5g2KlBuXV4NHpzI8LJuCUOqDJKInctBtcKIedimK8M
-	 TvbqUHO/2zoUnmUJdPvNeJN2JixJwnm8LXgX8AiNUSpbCVIhDg0gW2A6t75u6hfikX
-	 rpQQWPG1z37vtdz3Zv71G2TbZ3gKAFk+Hd2Z+DaQ=
-Message-ID: <3c137b2f-6111-44b1-b664-0044b6310d4a@linux.microsoft.com>
-Date: Tue, 1 Dec 2026 10:20:03 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8zXuZ9w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796106520; x=1827642520;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=GJfOLVO+DgOhNKwxNYFq9pDw3nUOSJmj2E+GMndQa4A=;
+  b=c8zXuZ9wnhpoLI5i/19lW3KzRj5v4jL1XOEGUucgAN/UxZZ4emvZ6YL4
+   htiyMtbnirFd6YS6gGwsnXv2v184pNhAo6vCWNe04e+e8Yn54TXqEicep
+   vLxtvL8lT2N0fxzIhN4mpBkXUx9qe/pPnhWVclPCxfeidRiZNLfIUVclm
+   DTh+096QeLEoc50rvMXPFAQeUefymZPI+II3uDUkCp0A2hv9Svx6EGE0u
+   p+w8S1T1z1nbQJtslSdaegGw6Re2LbLwPmGQSeDf+J/F+r5md7/aQD+az
+   F0DhxzC5ffsZgDZ06EfXGZGDFYaYV10UdDoFInbRV8ZhK9DPuCYi9Mhfg
+   A==;
+X-CSE-ConnectionGUID: aa3pYAOQQgaBQngNRIjeTw==
+X-CSE-MsgGUID: 8uMzcpf2QT+SLEMDqPK74g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5034318"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5034318"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:28:39 -0800
+X-CSE-ConnectionGUID: obRTGsrFSAqw2LJq6HNtDA==
+X-CSE-MsgGUID: FsN0UU9ZQr2Ii456QCNv1g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="14796039"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:28:35 -0800
+Message-ID: <7e6c65cd-e6d9-4095-b828-baff9da73200@linux.intel.com>
+Date: Tue, 1 Dec 2026 14:28:33 +0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -54,57 +73,38 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christoph Hellwig <hch@lst.de>
-Cc: Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Oscar Salvador
- <osalvador@suse.de>, Logan Gunthorpe <logang@deltatee.com>,
- Leon Romanovsky <leon@kernel.org>, Keith Busch <kbusch@kernel.org>,
- linux-block@vger.kernel.org, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
- <20261130131814.GD29203@lst.de>
- <279a9a88-91ba-41d7-8ac7-d5efec3561a0@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+To: Laurence Oberman <loberman@redhat.com>,
+ Tobias Laas <tobias.laas@posteo.de>,
+ Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Niklas Cassel <cassel@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ David Woodhouse <dwmw2@infradead.org>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <awSs5Cw3hFkf4O4T@ryzen>
+ <7eb28c6334a655eb5bfbf3035cf1f1ff1041bb3e.camel@redhat.com>
+ <ea064dc05dbf146814f1495adad4d39e@posteo.de>
+ <8bb1bdab536b9f727b00e6b6d2246f44d5ff8567.camel@redhat.com>
 Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <279a9a88-91ba-41d7-8ac7-d5efec3561a0@kernel.org>
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <8bb1bdab536b9f727b00e6b6d2246f44d5ff8567.camel@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+On 11/25/26 20:45, Laurence Oberman wrote:
+> Lu, is there a known Haswell erratum here? If so, a platform quirk
+> that disables superpages (or restores the common-denominator rule)
 
+No, I haven't seen any erratum on this. A quirk for the affected
+platforms seems to be a right approach.
 
-On 11/30/2026 6:57 PM, David Hildenbrand (Arm) wrote:
-> On 11/30/26 14:18, Christoph Hellwig wrote:
->> On Sun, Nov 29, 2026 at 11:32:20AM +0100, David Hildenbrand (Arm) wrote:
->>> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
->>> quite clear. In memremap.h it's a bit weird.
->>>
->>> If this is all about bios, I'd squeeze that into the filename and make it
->>> clearer for *what* they are compatible.
->>
->> This is not about bios at all.  And despite the extremely misleading
->> subject it also has nothing to do with direct I/O at all.  Fundamentally
->> is is about dma mapping, as each incompatible pgmap or pgmap vs non-pgmap
->> pages can't be mapped in the same IOMMU transaction.
-> 
-> Okay, then let's capture that in the comment and ideally the the function name.
-> 
+> when the igfx DRHD lacks superpage support seems like the right fix,
+> along the lines of the earlier Geminilake igfx superpage quirk,
+> rather than limiting max_sectors in libata.
 
-Thanks. I'll rename the helper to zone_device_pages_dma_compatible() and
-update the kernel-doc to explain which pages can be DMA-mapped
-together and why.
-
-I'll use the subject:
-
-     iov_iter: Allow DMA-compatible device pages in bvec extraction
-
-I'll also update the commit message accordingly, keeping direct I/O as
-the example of the failure.
-
-Regards,
-Naman
+Thanks,
+baolu
