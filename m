@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079912;
-	b=4JgYjvMqtFVhV7sSLtRI3m8BRsOXZ+mbS4L6PtZ9so/mzY09mzDk7RAex4ZCbpEBKtLb
-	 sVIlxIPZWg379YQ0mcyuhbJrCla9Ji5zuh8iJeooqefmDT519yUg9+a4L0L9xPHqwMbJ2
-	 mbfq+i95gBuwGuvPBq6eBojBDadb29RTpk2uAurklh94Zy1qo43/ezrNMIMiH+7YbFCge
-	 MXlsPESXvm2FqyQvhDiATA17LhhQuoRxkf2Y+wosRz121/UAJJVMU9/f2SCYRdlx+ugGi
-	 UIDzmaM9U9S2P+NVWCdbVyd1L7D28NaELEyGxGX4fX81IUNbPAxWDTrejKsvpSyDPBg==
+	t=1796090969;
+	b=b9TU72WzACmAwwYAcnpL25rJJDuQrmk8GTQFg0/CAZ+NM0KAd0Hmms1Pg1P9SL2gsqtK
+	 xPnSMInstlDIkZKjjhxGOF/mkAlFtwYX5u+t0MOyTt9zYsBH4ra+xfGupSzalryFCn+tv
+	 kTAi/BDOW7ZqV2SsG+WfPm03aChVwsY2J0VwjZNEW0A2kptxrT0HM4SqaUKswzWLrYL+M
+	 s9iTlxDPH3f5HSIzpEgdANxkTf1MeCcpbM2BNhAtKs0zPo5yn+k/3ytgGYi+5mY82SwEg
+	 tKEAFwt2FMlzKpOVMOX35K5CQNBMtbAGBOibh4ugrAKU4haWTPAChS8VpLLB1NdCZhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079912;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=BG2GnYZnfc6+M80EpRrsLCneoX1zIIavm7gj1W6ofrQ=;
-	b=ku2EBflkRIc34xemd2Xq/4Rvksm2U+tN75vU0a6lg6MVwCeelKmMxjNxRtRqjEUF7Cyy
-	 p6eBOgxg5Pg22VK7FBplNIyOx1+XYY0f2sJF0i5maaQ2Rpc3iN75vIfWtobUTW45uS8LA
-	 7g2sjbx7tCd0M+amFnJU8s5pMW8YmP1BTrTLqtU3vjNKmQbOMRNpEHYrdlC5gWaeVr+aV
-	 zrBZrgQ/z2MC0tncL/c/3WGGWSw+04D02vduWFEJcJONcci5ViYb1SLBaOfS0oHtJN911
-	 LF10/FK1EypuUh/VusFxDs+faY4EfLNKAAaeNsq266BGk21KBfd3pEvuln0GdWrcdgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090969;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=2MC91TrlFuFxWlGjZSXvg7InCFYfMAeLf97IUa+u95o=;
+	b=RrmW7LFm+4YwXxI+r7rSmogl0K/xVWS3UYZUYuZkUm6DtmVsPr/f1E0q83kZJzzzQLk/
+	 Lc3Su5DCMQnn1csqcMqy5v+CQivkyMaGfdjM3rMfwsoxj2PU6LTnHYCqsXSj48wuNK/of
+	 Mo9n8P4rjbOwljMUfkq7AypTtG/Tu6orJGnwOILPJ0j7tPJyS7zLZequuAlelNVS2OPqG
+	 iKCxr0V15rJWlWCwysylM1Oj67xM+DgKwS+sFIHgCFTmxpZeucmJN5i1WN9F+XUDXiEk0
+	 4Am9NUbEoLxr//pvZnX/38YgBS7FCj/M7aPkWkQsU34LKN7nD2K6nvpL84hH9AZjvqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b="H/ac1HsC";
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b="eQd/ZwU0";
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UzFn/ne1";
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E7B606A33D
-	for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 23:05:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E7B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50FB606A31A
+	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 02:09:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=H/ac1HsC;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=eQd/ZwU0
-DKIM-Signature: a=rsa-sha256; b=H/ac1HsC+OVqadsatbGQTMg8fxOfaF+R4dfKZDghg2fDvuv1b1/dblHG8HJfLmKw9Ka4kPs4+0+tyqz1Cc/NVYwC9Wk8Fz8kBKsQOgjBQxPbKMoJGqwk4eFQzA+0JKg5Ih8Oht1aDKOVZ/DzfZm6LbVUUvVd1n9qiLVTNvEcJMJi4C+4wjNS1MU9FbV5SS7ZtZN5usTrbhrOBhuCfH6FPIOjKm7qE2RU8cizPGDAc3Z5Lmo9586/clOLVM7g8lciaTrj9ngz5CjFfS9mC9WXkKB2p8iF6KNJ3aNEXECQ1ZgIA1EJFwm/fJvF2GYwAhZR6Oxt+kdKDxnzaZm45oXp+w==; s=purelymail3; d=atomlin.com; v=1; bh=ZpRZ1pNxD+PJm9+5A1rscWLY9l1BondQsNcSVyZZtRo=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=eQd/ZwU0qRZOn+0/z2/xWRFpvhFRHPrIZdFNujqSXLi7Re8bO8j/YYOMWx69hx9aMh+WbwsBgU8BhKJ4KSSTZTu6wSsh8M/yR97qUiQ55fBzm2Tx7vnMwPAZO1b1P3SVJC9JH6UsBllArEWE5n1zK/OV2bqABOpuOJVK4c06Rj7gnjUy54dCKtvADAHdTlH0bwOokM3/vWP/LVUkRWru6S5IwYlnTgNL3ADZs0NOqmDtOTvbCmCPOwQY6CpK5y9rof22yrFTeaItkDHaWCra9CAdza9Xd+0AdZq1tDwuVT/I6NQgKM5x1fxI+IUtu/LauU8Dj56ss4U/xM7o56IeTw==; s=purelymail3; d=purelymail.com; v=1; bh=ZpRZ1pNxD+PJm9+5A1rscWLY9l1BondQsNcSVyZZtRo=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-block@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 309984621;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 23:03:44 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v18 7/9] genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
-Date: Mon, 30 Nov 2026 18:03:38 -0500
-Message-ID: <20261130230343.377682-2-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
-References: <20261130212830.373057-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UzFn/ne1
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71ae5389c00so7099069eaf.2
+        for <linux-block@vger.kernel.org>; Mon, 30 Nov 2026 18:09:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796090968; x=1796695768; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2MC91TrlFuFxWlGjZSXvg7InCFYfMAeLf97IUa+u95o=;
+        b=UzFn/ne1btKjtqtp6mCdsr+jjB8ca53lIC5NOOPHyBjse+AvR/OuBiFaA+5Hmbt5px
+         zodEHfz3wLrjwpG6i7xLK0Uwxwib4z+whN5XjmHxS3fE4Ppuf3udv13k2WVny0KetnE2
+         fyuSwhYHm6a/WxCrS3+mFhX+N1Xu5s7/Oitq8DcuIzQMuWM+ZTOTl544EslQdjZxvQVy
+         zPCDibdnhwr4ANAQLwfAmQoc+wqRACkJEOiMCXjlT2EKaFXrSeOPiY8gWwEYTIHfhw4X
+         UZMBNlqqGq8BXMyTNc+RB4+dLa+Je6/UeHLyLDHAM5dI/P87Djn4aRv1+2D/L4yNA9BM
+         RCQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796090968; x=1796695768;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2MC91TrlFuFxWlGjZSXvg7InCFYfMAeLf97IUa+u95o=;
+        b=QIbmA4AULlH0svBymZDJXfHKtjuG53EcN5ZGVpRxTdh8WEMdlOtOOUcd1UovvmojCP
+         yZE+Vk7N9+ibor7TpaaNHBzHAq8CVIuoZ/mD08k8DxYlWWLKegrmWH34+SpgRg+mRjas
+         hoUxiABm4sbDHfoS2nt649R++gR59FcqY2v8UTIhCeuQ+vqxdA1hhr+48arcNejqywnr
+         ZNmRFFD4jwOVNtRf7IOD8a0KEN1uUVtvmsjpLJQ11RbvJVUv8Ovpds1m/UeRvJ6mEwOj
+         K0H/xMNAFlZSvl4fgeG2tdjJE2FQhDJ45je6BoAA7jc0RdeBww3MVD1SVd2vxLxo27FL
+         rJAg==
+X-Forwarded-Encrypted: i=1; AL+hErFKYuPTqnr2sIJqGo/QPoqHrmtdBLsFXg6+gVurTmrEfMVMsurrF6r69LaP5/OWFJK7sLV78yCuAL3QBA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/uwJDd+p55RyvsnpMlWpxQJJmgd1+IkG1aO34JH1Ku0jDBsxkd
+	WudzxobhSS5TB8/AmFOWKMPSHhFErju0wn4c3t2MU4zG+JwIz54e8j7Y
+X-Gm-Gg: AZFdTZdKhq6NaC7E28itGY7T/GaPbhvee5Eh9d3txKgkYMvmhRXBBh/dDCLitTuU8QT
+	5pSxPU0biCOJ4RvFp+eAFtB4ukowxI/pfYKkACynpU3P7/+2thT/ZW0RdzB6AEhf1ODOEsiZZxE
+	b74gGnYh/a5Ez33JO9kPrnpzY5fFT549GZJ1B+OM6FEWqr4fc+uYNUB21J/b4vZMzRw1WQDvqKk
+	BWKKeZx7bTJo8e2N7U3VOlF330BBHjrxSRUwA/M4V5bjTiLQuD2/3gEjFuzQ+q9SqrnmGK/N+Zh
+	Jb4Y6oHoaz0VKUVs9MrwxJdOxn5v6Htqe3ScHa0JNiChJE6RJzX/ni+O7eOX9E0c6LibBBEFTuj
+	PVdRQmaZAnJZtofPmndPy8dSLX+62MuZ0g+VlRaxDocdHWT6CY8koUdfiQK7wtxO6rV2MYvyKSn
+	f8vTj4CyX4SwYKP+58oBK9z2na+qeP9fWtquPd1QnlQNM8aFVAN7IxgvAJYjqhOJBQbv60OWtZo
+	g+Qqdp6ZS1Z5wOCW+/zPgJ08UfJnPiHEIEnBKYo58yWqw7EF4MLio31ACO4z+a9hsP/r85SW2sk
+	Mq/wTCqHtG6xFKedDjMD5t7GXBYlhJKVl7TzKbKq9AlzfwxwDOrsLUzkEx7Ns8Ko41g5aAqPPiE
+	KC73Fa4doUsDHzEOdmtzBlCrxudnwhvsRSg==
+X-Received: by 2002:a05:6820:f034:b0:71b:3fec:38a6 with SMTP id 006d021491bc7-71b3fec4b36mr28496716eaf.12.1796090967736;
+        Mon, 30 Nov 2026 18:09:27 -0800 (PST)
+Received: from fedora-laptop ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61659cb8sm32363768fac.17.2026.11.30.18.09.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 18:09:27 -0800 (PST)
+Date: Mon, 30 Nov 2026 20:09:21 -0600
+From: Ming Lei <tom.leiming@gmail.com>
+To: Caleb Sander Mateos <csander@purestorage.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/5] ublk: fail READ/WRITE if the result from the server
+ is invalid
+Message-ID: <aw4sUdNVBKwz5sWT@fedora-laptop>
+References: <20261130023937.606428-1-tom.leiming@gmail.com>
+ <20261130023937.606428-2-tom.leiming@gmail.com>
+ <CADUfDZqB2rAQFXH1FgLbUpW7g=h80ZVYaeoyv_EDQn95rrVYoA@mail.gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -97,145 +102,73 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CADUfDZqB2rAQFXH1FgLbUpW7g=h80ZVYaeoyv_EDQn95rrVYoA@mail.gmail.com>
 
-At present, the managed interrupt spreading algorithm distributes vectors
-across all available CPUs within a given node or system. On systems
-employing CPU isolation (e.g. "isolcpus=3Dmanaged_irq"), this behaviour
-defeats the primary purpose of isolation by routing hardware interrupts
-(such as NVMe completion queues) directly to isolated cores.
+On Mon, Nov 30, 2026 at 10:00:42AM -0800, Caleb Sander Mateos wrote:
+> On Sun, Nov 29, 2026 at 6:39 PM Ming Lei <tom.leiming@gmail.com> wrote:
+> >
+> > __ublk_complete_rq() passes io->res from the server straight to
+> > blk_update_request(). If it isn't a multiple of the logical block size,
+> > the data moves by io->res bytes but the start sector by io->res >> 9,
+> > so the requeued rest is read or written at the wrong place.
+> >
+> > Fail a READ or WRITE with -EIO if io->res isn't a multiple of the
+> > logical block size or is larger than the request, as is already done
+> > for a READ that returns 0. Fail a WRITE that returns 0 too, so that it
+> > can't be requeued forever once a short WRITE is completed by io->res
+> > again.
+> >
+> > The byte count of a READ's data that is copied only in part from the
+> > server's buffer has the same problem. Fail the READ if that count isn't
+> > a multiple of the logical block size.
+> >
+> > Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+> > ---
+> >  drivers/block/ublk_drv.c | 16 +++++++++++++---
+> >  1 file changed, 13 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+> > index 0699f22714fd..db1b049b7ac0 100644
+> > --- a/drivers/block/ublk_drv.c
+> > +++ b/drivers/block/ublk_drv.c
+> > @@ -1577,8 +1577,16 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+> >         blk_status_t res = BLK_STS_OK;
+> >         bool requeue;
+> >
+> > -       /* failed read IO if nothing is read */
+> > -       if (!io->res && req_op(req) == REQ_OP_READ)
+> > +       /*
+> > +        * The result of READ and WRITE is the number of bytes done. A short
+> > +        * one has to be whole logical blocks, so that a requeued rest starts
+> > +        * at the right sector. Fail anything else: more than the request, not
+> > +        * aligned, or nothing done.
+> > +        */
+> > +       if ((req_op(req) == REQ_OP_READ || req_op(req) == REQ_OP_WRITE) &&
+> 
+> Are these the only I/O types that need to be checked? Looks like
+> partial ZONE_APPEND operations are failed in blk_update_request(), but
 
-Update irq_create_affinity_masks() to respect the housekeeping CPU mask.
-By passing the HK_TYPE_MANAGED_IRQ mask directly to the topological
-distribution function (group_mask_cpus_evenly()), we ensure that managed
-interrupts are kept strictly off isolated CPUs.
+Patch 4 fails res < blk_rq_bytes(req) for ZONE_APPEND.
 
-This patch additionally addresses the architectural constraints of
-restricted vector distribution:
+> do we still need to validate that io->res <= blk_rq_bytes(req)? How
+> about for DISCARD, WRITE_ZEROES, and DRV_IN (for the zone report)? And
+> what about requests without data (FLUSH, zone management, etc.)?
 
-    1.  Vector limits and multi-set scaling
+Yes, for correctness. Only READ and WRITE pass io->res to blk_update_request(). Every
+other op goes to exit: and ublk_end_request(req, res), where only the sign of io->res
+matters, so an oversized or unaligned value can't misplace anything.
 
-        Updated irq_calc_affinity_vectors() to bound the maximum number
-        of allocated vectors to the weight of the housekeeping mask for
-        single-set drivers. For drivers providing a calc_sets()
-        callback, vector calculations continue to scale with the
-        driver's requested set sizes (maxvec - resv), preventing
-        unnecessary queue contention across distinct functional sets
-        while irq_create_affinity_masks() guarantees that all allocated
-        vectors remain strictly restricted to housekeeping CPUs.
+> 
+> > +           io->res >= 0 && unlikely(io->res != blk_rq_bytes(req)) &&
+> 
+> Move the unlikely() branch first?
 
-    2.  Multi-set alignment and leak prevention
+Agree, will do.
 
-        When isolation constraints result in fewer available masks than
-        requested vectors for a given set, the remaining vector slots
-        wrap across the generated housekeeping masks. This preserves the
-        per-set vector offset alignment while keeping each excess vector
-        scoped to a single housekeeping group rather than falling back
-        to irq_default_affinity or overwriting all housekeeping queue
-        mappings with the full mask.
-
-    3.  Minimum vector safety net
-
-        To prevent fatal -ENOSPC device probe aborts on heavily isolated
-        systems (where the housekeeping CPU count might be lower than a
-        device's structural minimum), the final vector calculation is
-        safeguarded to never drop below minvec. Queues will safely share
-        the available housekeeping CPUs instead of failing the probe.
-
-    4.  Zero overhead
-
-        The housekeeping mask is conditionally assigned via a direct
-        pointer, completely avoiding temporary mask allocations (e.g.
-        alloc_cpumask_var) and bitwise operations when CPU isolation is
-        disabled. This guarantees zero performance or memory overhead
-        for standard configurations.
-
-Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
-Acked-by: Frederic Weisbecker <frederic@kernel.org>
-Acked-by: Marco Crivellari <marco.crivellari@suse.com>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
----
- kernel/irq/affinity.c | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
-
-diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
-index 78f2418a8925..27d86b837f9d 100644
---- a/kernel/irq/affinity.c
-+++ b/kernel/irq/affinity.c
-@@ -8,6 +8,7 @@
- #include <linux/slab.h>
- #include <linux/cpu.h>
- #include <linux/group_cpus.h>
-+#include <linux/sched/isolation.h>
-=20
- static void default_calc_sets(struct irq_affinity *affd, unsigned int affv=
-ecs)
- {
-@@ -25,8 +26,10 @@ static void default_calc_sets(struct irq_affinity *affd,=
- unsigned int affvecs)
- struct irq_affinity_desc *
- irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
- {
--=09unsigned int affvecs, curvec, usedvecs, i;
-+=09unsigned int affvecs, curvec, usedvecs, i, j;
- =09struct irq_affinity_desc *masks =3D NULL;
-+=09const struct cpumask *hk_mask =3D housekeeping_cpumask(HK_TYPE_MANAGED_=
-IRQ);
-+=09bool hk_enabled =3D housekeeping_enabled(HK_TYPE_MANAGED_IRQ);
-=20
- =09/*
- =09 * Determine the number of vectors which need interrupt affinities
-@@ -70,19 +73,28 @@ irq_create_affinity_masks(unsigned int nvecs, struct ir=
-q_affinity *affd)
- =09 */
- =09for (i =3D 0, usedvecs =3D 0; i < affd->nr_sets; i++) {
- =09=09unsigned int nr_masks, this_vecs =3D affd->set_size[i];
--=09=09struct cpumask *result =3D group_cpus_evenly(this_vecs, &nr_masks);
-+=09=09struct cpumask *result;
-+=09=09const struct cpumask *mask;
-=20
-+=09=09if (hk_enabled)
-+=09=09=09mask =3D hk_mask;
-+=09=09else
-+=09=09=09mask =3D cpu_possible_mask;
-+
-+=09=09result =3D group_mask_cpus_evenly(this_vecs, mask,
-+=09=09=09=09=09=09&nr_masks);
- =09=09if (!result) {
- =09=09=09kfree(masks);
- =09=09=09return NULL;
- =09=09}
-+=09=09for (j =3D 0; j < this_vecs; j++)
-+=09=09=09cpumask_copy(&masks[curvec + j].mask,
-+=09=09=09=09     &result[j % nr_masks]);
-=20
--=09=09for (int j =3D 0; j < nr_masks; j++)
--=09=09=09cpumask_copy(&masks[curvec + j].mask, &result[j]);
- =09=09kfree(result);
-=20
--=09=09curvec +=3D nr_masks;
--=09=09usedvecs +=3D nr_masks;
-+=09=09curvec +=3D this_vecs;
-+=09=09usedvecs +=3D this_vecs;
- =09}
-=20
- =09/* Fill out vectors at the end that don't need affinity */
-@@ -117,8 +129,10 @@ unsigned int irq_calc_affinity_vectors(unsigned int mi=
-nvec, unsigned int maxvec,
-=20
- =09if (affd->calc_sets)
- =09=09set_vecs =3D maxvec - resv;
-+=09else if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09set_vecs =3D cpumask_weight(housekeeping_cpumask(HK_TYPE_MANAGED_IRQ=
-));
- =09else
- =09=09set_vecs =3D cpumask_weight(cpu_possible_mask);
-=20
--=09return resv + min(set_vecs, maxvec - resv);
-+=09return max(minvec, resv + min(set_vecs, maxvec - resv));
- }
---=20
-2.55.0
-
+Thanks,
+Ming
