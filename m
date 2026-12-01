@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119141;
-	b=kgqThCkDhNWfJYtSA7WElABcqRx8ACET9H1//DPkDh6blxZVeNjCiTGHhW55EXgBP6n3
-	 3Vn/Fge+KtjXrU42Tmya1JYCVcyZ63jgwa5QBTmtzYytgOa4HNoQzLft0/NHLHVJAizp5
-	 ik4ZjVl+fSQwyahogvjb6cBuO499R+6rHnivptPU6gDj/UwgJ3Gpc0EnRXlYdz0A+mjO9
-	 VsmVHAJ+pWLpHiN6N0Qzn+EgOCLCErOwc+Z6PyVD584O++fF308OC7sUbvEYUbRtafBHU
-	 tkcG0EZf9LrUWvM8A2r8iD1q3D1I6zNedmJKGkMVuOs2Sxg4Y0z8cq8EE8jLk51Np/A==
+	t=1796119324;
+	b=cqqiyeHxZ82t7oM/bHN7JjzdB/PoQ17GnyzJ04GhApmV5PTvigkEIhKpsp+5jS10tqXL
+	 edCiOIQbDx5nvuGVdOOZ5oqk1tzlripob6Zqzt0apP0FR/2Q/4ZzJAoBQcjwsqFOEU8da
+	 ENKExZViSuoC+DWcjvH0S3xZGQWE/fcQk2uoGayImWj9RA/Wl20pTwnrLPkKzk1l+Zyys
+	 v/SslnDDnIIY52jHBXH+l+4Nn26k4QovlH0AOF/cSbqRpWFwEopvDBcjqGP9poepDW1P3
+	 6ypJrF8pqZeL4YTVeXPXa+Y7fDjNKcZPDJXqtIFNLHih/do4scRbYhiNfczOg2Eu+SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119324;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
-	b=pMDv2C3ttcv3WQdkOK3mzxiaS/2BeF91QoMBQlonMwiYriQwzAd9m3aiMGRX/M3t0rdP
-	 19xzVkA8H2GX9fq9VSw08Ijnzgb7X4Blj3/bHkvotd0bymz800CcSWnK81b/F56L25bkO
-	 q3jTzEMYIPeT7ywbGgDeGDexWN3LvEJg7Dr/bUjoqmSosysXRTSF5UO7Fm7UZd2mLfy7f
-	 FdHJYorrydGpY8IRjj1ISD9Og26ZEPz6NZWbmY2h/MiDLCKXyIHtMft/A1yhzt3566CpO
-	 oQlG0018P9t0/o0urCJhuhMXUFHi4heImPO973/bm6yRNCbr3m/B7F0y+oFY+bccDoQ==
+	bh=qYdec9qnCqMrcX/M1L9mk5WBpdmXFidvpubAwM2UwM8=;
+	b=vr+zbhp9elMtMwel6xlwb/lRfgI5lWmVDtXImCwmKlAz/f//8tN1lW7NiDesv7sv+oYS
+	 YjH50xIk4dS30i2sb4R2MLJldK65plVnU1uPlIHYFMMAEOyX6Deu4qbiMyzr6xXeRCN0f
+	 brC4RXU/eJFjTYuJPUoL9B3VGg59/l8+3TClHtmXiW0ePFVVrlLsk1Tv4YhU51s0Wa9z2
+	 h3O0FMm2diW9O8EIrDHT6nirBHJun8LgrLh8iD2uXonWdEo3KwG3WqQun+fpaY1x6qOlM
+	 rX2Iozjw4t7eJwYf4w+GB2KRb+kZpHvVOP9iEsnZaKiXLCgjKGZQP550+ICKRWuMcbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtZyWuwi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49522606A31A;
-	Tue,  1 Dec 2026 09:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3582606A31A;
+	Tue,  1 Dec 2026 10:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3DD1F00919;
-	Tue,  1 Dec 2026 09:58:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtZyWuwi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D621F00897;
+	Tue,  1 Dec 2026 10:01:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119140;
-	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
+	s=k20260515; t=1796119323;
+	bh=qYdec9qnCqMrcX/M1L9mk5WBpdmXFidvpubAwM2UwM8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=B7pR65jU2cILI+GRvj7qrkNaDlmFBe3wvyYzY+Q8/sHaIGUyNmBP4z+oIBT8yXbbv
-	 5Q+F9TYDsW16Hp1ZOOTUu81a6R0vRg0kZCpPbwVXOAmoYGssJtVlPGJJ33soJPwcbp
-	 94rWz2KyWl2UoHh22WTqpL88jLbdFzsST17o9BdMJrL/oMwp4CBBFNeToPrfV/rNH8
-	 5/Qq8jHANFh7PXNpin96fJgo4C3NSzlErGtXvLgbYAbRwXC5EjswWmDNNVsl4rMmX6
-	 pY5FY5T+4VT0P0je+qs2/zolacoKhiGKc3Zvycsd0hu0wyOATcofHRAgZIlUAicjgE
-	 lNiWMb1neVutA==
-Message-ID: <c40cfeb4-5891-49fd-b6c6-6de43bbd3fa9@kernel.org>
-Date: Tue, 1 Dec 2026 10:58:31 +0100
+	b=HtZyWuwiegGyxBxbQxvHnjt786HdTUqYehNS7n6srvB+RRil3Zrzbzum6RhaoS6ri
+	 /wqGmpRqZ0tF/7eduxaoeKuNbX8A1N2uamxhByaIaiWSimL5R9ufU1cansTwuj/DSD
+	 niGJ8kfEb+VQeG4ltONWK3accLWNzI7fsRMhO1RLDO6lhzNrX1c27BHZCPyz95UNx0
+	 Tp5+dBD0o/gm+/Rhsl66IkWX6iT20ewuFLog5AV9JYscUcZbM4ZJYxQELh4bB43SXg
+	 pl35PiZi7Am2EBvP2FZvXxg+GOfQMHXpS0RX4PucI2p2g/ACpq3ozUlGxJ3kneHcX6
+	 nhVDizFCURnfA==
+Message-ID: <1049d541-c5d2-4338-870e-2a2933771f56@kernel.org>
+Date: Tue, 1 Dec 2026 11:01:48 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/11] mtip32xx: switch next_online_node() to runtime
- nodemask length
+Subject: Re: [PATCH 01/11] nodemask: add 'small' and 'large' compile-time
+ sizes
 To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
  Rasmus Villemoes <linux@rasmusvillemoes.dk>,
@@ -82,7 +82,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-9-ynorov@nvidia.com>
+ <20261127230128.111933-2-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,18 +129,53 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-9-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-2-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/28/26 00:01, Yury Norov wrote:
-> In preparation for switching nodemask API to runtime nr_node_ids,
-> update the boundary checking condition.
+> Introduce 'small' and 'large' compile-time sizes for nodemask operations,
+> similarly to how it works for cpumasks. Small_nodemask_bits is used by
+> single nodemask operations and searches, and large_nodemask_bits is used
+> by clearing and copying. The nr_node_ids is used where the exact runtime
+> length is needed.
 > 
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
+>  include/linux/nodemask.h | 16 ++++++++++++++++
+>  1 file changed, 16 insertions(+)
+> 
+> diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+> index 607373bd83ee..37fd5ac957c0 100644
+> --- a/include/linux/nodemask.h
+> +++ b/include/linux/nodemask.h
+> @@ -103,6 +103,22 @@ extern unsigned int nr_online_nodes;
+>  #define nr_online_nodes		1U
+>  #endif
+>  
+> +/*
+> + * Compile-time bounds for optimized nodemask operations. See comments
+> + * for small_cpumask_bits and large_cpumask_bits in linux/cpumask.h for
+> + * detailed description.
+> + */
+> +#if MAX_NUMNODES <= BITS_PER_LONG
+> +#define small_nodemask_bits ((unsigned int)MAX_NUMNODES)
+> +#define large_nodemask_bits ((unsigned int)MAX_NUMNODES)
+> +#elif MAX_NUMNODES <= 4 * BITS_PER_LONG
+> +#define small_nodemask_bits nr_node_ids
+> +#define large_nodemask_bits ((unsigned int)MAX_NUMNODES)
+> +#else
+> +#define small_nodemask_bits nr_node_ids
+> +#define large_nodemask_bits nr_node_ids
+> +#endif
 
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Yeah, it's exactly the same thing.
+
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+
+I guess one could turn this into some fancy marcro where one only passes the
+name (nodemask vs. cpumask), the static max (MAX_NUMNODES vs. NR_CPUS) and the
+variable for the actual number (nr_node_ids vs. nr_cpu_ids) to have a shared logic.
 
 -- 
 Cheers,
