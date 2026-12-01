@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119324;
-	b=cqqiyeHxZ82t7oM/bHN7JjzdB/PoQ17GnyzJ04GhApmV5PTvigkEIhKpsp+5jS10tqXL
-	 edCiOIQbDx5nvuGVdOOZ5oqk1tzlripob6Zqzt0apP0FR/2Q/4ZzJAoBQcjwsqFOEU8da
-	 ENKExZViSuoC+DWcjvH0S3xZGQWE/fcQk2uoGayImWj9RA/Wl20pTwnrLPkKzk1l+Zyys
-	 v/SslnDDnIIY52jHBXH+l+4Nn26k4QovlH0AOF/cSbqRpWFwEopvDBcjqGP9poepDW1P3
-	 6ypJrF8pqZeL4YTVeXPXa+Y7fDjNKcZPDJXqtIFNLHih/do4scRbYhiNfczOg2Eu+SQ==
+	t=1796119353;
+	b=ALSlzGBItyPvE9PVoB2Reqx7aL5pE058DoT5BQaJRuI2bDrUS/q261UXoZPWrMVP1fsZ
+	 tssLD8OaBEG4QNlvxo6O245R9YNo5a73rlkmYtYmLdsX2ISignwWeF2A7uLZquMpLzoO0
+	 GDrEtNbc2qbS92mRemyc+KcsBxi6Zf7UPeqq/kNQFy/0/+Rc4Dpte0mzCfuVbmBT8zhDJ
+	 Mnwd6w7LNJgwHCIKK7szl3Wz/VvtISM/WGCt3wfeu1Y+s7CVshRQ4AHmbazLdDlECWgLM
+	 hFt1uK4sXkJqmKZq/6Nb/RTHvGv9R3+lsHOXxENxMYiKddT7X1YzfQ9NJ3SN1BbRO/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119353;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qYdec9qnCqMrcX/M1L9mk5WBpdmXFidvpubAwM2UwM8=;
-	b=vr+zbhp9elMtMwel6xlwb/lRfgI5lWmVDtXImCwmKlAz/f//8tN1lW7NiDesv7sv+oYS
-	 YjH50xIk4dS30i2sb4R2MLJldK65plVnU1uPlIHYFMMAEOyX6Deu4qbiMyzr6xXeRCN0f
-	 brC4RXU/eJFjTYuJPUoL9B3VGg59/l8+3TClHtmXiW0ePFVVrlLsk1Tv4YhU51s0Wa9z2
-	 h3O0FMm2diW9O8EIrDHT6nirBHJun8LgrLh8iD2uXonWdEo3KwG3WqQun+fpaY1x6qOlM
-	 rX2Iozjw4t7eJwYf4w+GB2KRb+kZpHvVOP9iEsnZaKiXLCgjKGZQP550+ICKRWuMcbQ==
+	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
+	b=c6BVCImaH5wjcLDWa50Hfq8stiWuSFvraBqsuw6tosc88uwA0shlNWqPCUJiDHvEVe4Y
+	 BVnyUUULpSFNatiHLCJ8q3doGjIqI3Ql2IpQ0fNdL4Yo2t1NJle17pz7KKtc1X+GSv8to
+	 cOpJOwEZeZu/lmzR9NONX0Zm0t6hnRXE0ECU0hvbV5xUFJjBudBbzLnJKRz3/JhzbmYgE
+	 zuP2QdgxWzaZKgNwep4SXm86KIgkVyifAaQapo7eUa2PKWpkS8YCFSD6aEHvT6T+8UZ1o
+	 ADzokO6SFn6pBvIuq6AtR/RuF2msGhTG5zc6xhDu4N6IdCCPS6U2Le492mjJlgnXSHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtZyWuwi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6nabmL7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3582606A31A;
-	Tue,  1 Dec 2026 10:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1682A606A31A;
+	Tue,  1 Dec 2026 10:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtZyWuwi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D621F00897;
-	Tue,  1 Dec 2026 10:01:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6nabmL7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7731F00897;
+	Tue,  1 Dec 2026 10:02:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119323;
-	bh=qYdec9qnCqMrcX/M1L9mk5WBpdmXFidvpubAwM2UwM8=;
+	s=k20260515; t=1796119352;
+	bh=CETyXl2VR3R+sAox/mQnArKOMCeXLX/kUriGkhdMkdI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HtZyWuwiegGyxBxbQxvHnjt786HdTUqYehNS7n6srvB+RRil3Zrzbzum6RhaoS6ri
-	 /wqGmpRqZ0tF/7eduxaoeKuNbX8A1N2uamxhByaIaiWSimL5R9ufU1cansTwuj/DSD
-	 niGJ8kfEb+VQeG4ltONWK3accLWNzI7fsRMhO1RLDO6lhzNrX1c27BHZCPyz95UNx0
-	 Tp5+dBD0o/gm+/Rhsl66IkWX6iT20ewuFLog5AV9JYscUcZbM4ZJYxQELh4bB43SXg
-	 pl35PiZi7Am2EBvP2FZvXxg+GOfQMHXpS0RX4PucI2p2g/ACpq3ozUlGxJ3kneHcX6
-	 nhVDizFCURnfA==
-Message-ID: <1049d541-c5d2-4338-870e-2a2933771f56@kernel.org>
-Date: Tue, 1 Dec 2026 11:01:48 +0100
+	b=V6nabmL7JgeFZCg1QGwwzxWnLCUTqzlDOo0G9I1XGvbg8+mSdfo10/Ec6xDniYuMJ
+	 QemSYVigh77e3IswPwvC4mvqYndek8OkRrSW5+iQOlmKdP4QUKcgR9SyOy0dQo2RNs
+	 72fblEe2rtrzXsmEGdT729nEDLc/Q1RyGn7jV2RGJQv2lRw4yEjSe7RSg+oQsjCE2C
+	 x5pcbX/iu6yTsqVS+HgTefPWbI39nlr96W4ncMBk0yiZKxZSY3f5qIz5lSB4WzDAbe
+	 XAFm0G0AWjFMSbvIANbkZLJgHQtzzFfXnugg0G5ezEDhesjo6nNwDcrQXQ1AGL0d1g
+	 N7W111TdO4hIQ==
+Message-ID: <92092ca6-887a-4274-8db4-3debecca8525@kernel.org>
+Date: Tue, 1 Dec 2026 11:02:18 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/11] nodemask: add 'small' and 'large' compile-time
- sizes
+Subject: Re: [PATCH 02/11] nodemask: pass nodemask length to node search
+ functions
 To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
  Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
  Rasmus Villemoes <linux@rasmusvillemoes.dk>,
@@ -82,7 +82,7 @@ Cc: "Liam R. Howlett" <liam@infradead.org>,
  Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Yury Norov <yury.norov@gmail.com>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-2-ynorov@nvidia.com>
+ <20261127230128.111933-3-ynorov@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,53 +129,23 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261127230128.111933-2-ynorov@nvidia.com>
+In-Reply-To: <20261127230128.111933-3-ynorov@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/28/26 00:01, Yury Norov wrote:
-> Introduce 'small' and 'large' compile-time sizes for nodemask operations,
-> similarly to how it works for cpumasks. Small_nodemask_bits is used by
-> single nodemask operations and searches, and large_nodemask_bits is used
-> by clearing and copying. The nr_node_ids is used where the exact runtime
-> length is needed.
+> Contrary to other underscored nodemask functions, search API doesn't
+> take the length of nodemask. This series switches the kernel to runtime
+> nr_node_ids, and where the MAX_NUMNODES is required, the caller would
+> need to pass it explicitly.
+> 
+> Add the length argument to __first_node(), __next_node() and
+> __next_node_in().
 > 
 > Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > ---
->  include/linux/nodemask.h | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
-> 
-> diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-> index 607373bd83ee..37fd5ac957c0 100644
-> --- a/include/linux/nodemask.h
-> +++ b/include/linux/nodemask.h
-> @@ -103,6 +103,22 @@ extern unsigned int nr_online_nodes;
->  #define nr_online_nodes		1U
->  #endif
->  
-> +/*
-> + * Compile-time bounds for optimized nodemask operations. See comments
-> + * for small_cpumask_bits and large_cpumask_bits in linux/cpumask.h for
-> + * detailed description.
-> + */
-> +#if MAX_NUMNODES <= BITS_PER_LONG
-> +#define small_nodemask_bits ((unsigned int)MAX_NUMNODES)
-> +#define large_nodemask_bits ((unsigned int)MAX_NUMNODES)
-> +#elif MAX_NUMNODES <= 4 * BITS_PER_LONG
-> +#define small_nodemask_bits nr_node_ids
-> +#define large_nodemask_bits ((unsigned int)MAX_NUMNODES)
-> +#else
-> +#define small_nodemask_bits nr_node_ids
-> +#define large_nodemask_bits nr_node_ids
-> +#endif
-
-Yeah, it's exactly the same thing.
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-
-I guess one could turn this into some fancy marcro where one only passes the
-name (nodemask vs. cpumask), the static max (MAX_NUMNODES vs. NR_CPUS) and the
-variable for the actual number (nr_node_ids vs. nr_cpu_ids) to have a shared logic.
 
 -- 
 Cheers,
