@@ -1,81 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116037;
-	b=GDvvbXEZJ3AD4gHe4bcomREgNK0+C0qGb74d7aKp2075qaFO2MZtQOy8IQSmhCpDJfNr
-	 xK2jWAP0Vn1ZX4UB65AzQF4ON5EnXorQWqWL0TJT43/QN9wZUVQxAW/58C1/UxprzX3Ut
-	 dl28RyF08ilWMceG3wNjIHzMRihhoM7gv+1nK1aNIlWyva7FkVFy4DsclErYR3TklQdet
-	 Q2j1FsvawR5dq8fl8SeAzHgJWbfStAFR6oN77714IZSDXOUfry9CePnJ8+3xCd0y/EOkz
-	 gt5UVpP4a+lL1UYxGcDa8tviSOVdZldOu4I1pKVh4vo1YfqE21QiMr2T6BpBInfxmJQ==
+	t=1796116043;
+	b=djah47FEK38PS17TOFcrIWdYA1e5tV047y8AhVkg5MBwvhhNeae4t1ti7ZG7o5CxeIUh
+	 ci3uacHFCGk6L5buW6koz+ZqqO1UHjOGdN1MwBRtRwOrUeJ1wwl62mIJxXfY1djlT/7KW
+	 nnxcOWGMGnMlFgg2bYule6YhUfOLcp/MiINqFsi4YW3qGYmqQl0W68FedGwdOSKVuWMaM
+	 YydHD98UfxoN94bU4vP99dnAk+dJ89n7APVaWgss49sRvuDynYOR8TB8RY9pWVlPC7j8j
+	 QuRZc5kjQpUaItNOOvyth37bZMBWO/YUS0EW4N+QBn6iRJqo86qkUpAmZThqp3j6iVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116043;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xpJzo9Srw1AhttOYJQQxNCdXMRJ8Sc6F58JxbCaeHts=;
-	b=O7aDqrhij39/4MULVVFrB8J57F8SvXB2utIdD0ufLJpDvEAW1DN0uyRv+3RQMoczu7yp
-	 HIXRtOKK0u+kF/wLnnarOJ+/Rk5w1Zk0JrOZLXCn2vjId8gKeOv4d4ytjV8IAoGTkryLL
-	 8gJpPMXStOcN6erh4Glc/bQP4ei8gBS4Xxj/XK66uQh0qHNje6lQW/CtK8j+tYSoSMbp5
-	 vb8u9Vs25N8H3V/ogKg5k1e+VzigF0vZPYfMpEdC8KH8lhxbXXf0pBii9A74/KSBLDPVR
-	 xG7+hCQ6KIq4CTesLqoueV4yQTzx9oCX5xcPew3LcbCjoXyw33HfsFD+LyPhgZacyUA==
+	bh=b6B0l+5us5YIRxFHxHYnQ9QbSdRo/lWm9M2hEyB8kTs=;
+	b=n2RK0TLIRB5Oa3yyuMAc9+QPYkMuG7z9W7qfW/TYpNRIxRmUBMV4nZ7sp+GCf0L7V0QG
+	 WGbGtlqHTLN4cI1jG52EgxsPL5bYRszd1tlfYvLm57rXS/8klDlnU/Lq8eEl8lDK6h7BV
+	 qnRv9FWkWgDzqckFsjXIXnxwZ7aUXjlI6SwqTMS86mMdXtbJU2OGWxMKv8tOYmBj/fdFo
+	 wg0YsNCSdejAWUfvT6k46LGByDxM1WrffIeXaNGfWSWGD7+D/EMqJQjpyRDqZnJs4qOHQ
+	 m8gPpWyyohHKK3Kwkr5oOR4AAQkwKnCL0uiwSvO84VR6FWOtmLPQcoHNHdCbXYQ8HvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=fH7xZean;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Lrp6K5g5;
 	arc=none smtp.remote-ip=209.85.216.49
 Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0A7606A335
-	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 09:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D0A7606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813C8606A6A8
+	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 09:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813C8606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=fH7xZean
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1306331a91.0
-        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 01:07:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Lrp6K5g5
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso1488024a91.0
+        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 01:07:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796116036; x=1796720836; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796116042; x=1796720842; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xpJzo9Srw1AhttOYJQQxNCdXMRJ8Sc6F58JxbCaeHts=;
-        b=fH7xZeanfk+yptz0IhWktt7Jy6qADN+ngRT9+uORx8j6SQl72IbkftJun0okobcVXy
-         QKg3p5ISlZAJjtf7O1ad/Zl4vCe5oPCPDukfkAjgeCDLcrYgw0/k/4dy/W9pntnKyqZ4
-         RM+f1jVreLkGBH7bXMlQWaFs285Qp1K6ijTvY=
+        bh=b6B0l+5us5YIRxFHxHYnQ9QbSdRo/lWm9M2hEyB8kTs=;
+        b=Lrp6K5g55Q+AKqbgCwcsVO3eOygEZh7rDtz48UhULIOqohppxihSWF1OKlXO1FTDMf
+         Z81dyDfXEo5JqWVyV7ac2CRgarJoKXK+kL8zq08gp7kQrVvI/boAdOQOkECd6hRlf5ZE
+         Be1KuvsBTV+zKHO53hg7wuvugCxRTHn/eh6G4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116036; x=1796720836;
+        d=1e100.net; s=20260707; t=1796116042; x=1796720842;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xpJzo9Srw1AhttOYJQQxNCdXMRJ8Sc6F58JxbCaeHts=;
-        b=XPnHNKDQgKqHEe/a80XyZnIUTT/qKUpjMs/sBDC13Oiq85iRomV8HN1ZOmJOrexYN3
-         0TANv7E2XXeWrtsBpHqBtNgtX7FhKphNV5JE+78djDLbqfgX4US06+n0rwtojgXyT21q
-         CctEkxbsDG/EqeONByR0/PnhfQDXzUa1rSuGby5psL88yO3iupSEjNfl1hO5AiztfeDm
-         GFlt0solQwgx3ffIBrHh3UAtuDbizQKL53W1KtzRj/TRXZ4N5dYSbsmTKeLYzKHlVq3F
-         Sg/vjKs4/sLK/L5CLOM6nmPHCLhOidJ4bENYHuFRnnY7lhuPWaEYxmOespF/vW93hJ41
-         IBJg==
-X-Forwarded-Encrypted: i=1; AL+hErGgr8ekNfeUOyYk1TLZRpRajpeYy3aHEZeVq+SASXiGqJKV0UNxwdkS1rqvagf5uuOUdL0q+YP/+R9NoA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZtPPpeqyJ07qmgeyArYb1665sD+SB5YEnpWWkCGRh2ECid/r5
-	4cUAJeNubg29DZcqRk4FzDYOQuakOzZizcPR628wmnFGGWKkv45Wqqe5i9HV8p0/Sg==
-X-Gm-Gg: AZFdTZf2h3VWeI7GzuqOSN4GN1PNY2M3cSNl2cB5jZhzlJFSEDBJB8Y/X+0npYndZhF
-	IUUPAuUtnPVKBlD4e3cvSjUyjBbkMU8qidcogZeUI92tPHVGQ6z1+6PmN+f0oDwOskF9vzNwA/0
-	balt6fCIIhxFA/GWkTHRxcfJjxECf5+eUz7dht6fYiy5AJ3oc+lkOb+HmDDIqjpCqrpVG5Eh4Xx
-	l7lb/aEDHUaeTWXwrx7vxGPxnhFb+kNOS9BjD4FRI6o1vTcVAzZXoGWnJ/ydsI+gaw2dfRaZuzn
-	kum6J2xQwQEY5y27AOB7C+dRX9e63G61VdWkRw97pFz1gEdmQnaLce1XfcqzZFnDhpR8/jin4uL
-	NS1D3ghFLKoZh4yUNvBgckWGtODibMKDtpc+OtZ2V/uM9OZ/YJ6NH32h6h597sAZ2YabjKaI86B
-	NOQbe10oxAkPFCMEVqwjKKg6ftju2KBLHzf212gnwbHS4OsG4zfvkr3SuCNmXqPItsCLgw/p/sk
-	/LbDafOPF2CLKYhlFxmJwxIcBiJ2M6MCpgovcliFsF663kf9/6uMZ82Dds3Yrk6C1OVAKMeRk2z
-	Jq58dSCj3ceKtEA9CYiy9rbGTx3+zeGFqGc1Z0dTpatvsrsdueWfOL+kKexHmh7CaKHPMl1IPsF
-	XCvaMe2T3BAmBobqvOg==
-X-Received: by 2002:a17:90b:288e:b0:3aa:f875:3385 with SMTP id 98e67ed59e1d1-3b41c907e21mr35693646a91.26.1796116035829;
-        Tue, 01 Dec 2026 01:07:15 -0800 (PST)
+        bh=b6B0l+5us5YIRxFHxHYnQ9QbSdRo/lWm9M2hEyB8kTs=;
+        b=V3YGFdt9QWozMU9EnHFpGuKfi0UNONQDotwyPMVUHo6qR7Dt5EiYYcA99HspPo5NYm
+         Ib/eEIqwo+YMu71xWEOd6R40DQk/dAEm7CMikgCb0EvIZrn/Rm2h3kl6/HEIr0IlQc57
+         5K7r/WaNPPerNKxqbVlvyG4npJZgQGVPJVXxa3N55rPwG90SoCus1EM9RIAKce2NWbNj
+         TRMSkK4jYeNpS9/8TWsEfJgw+AKJQRxl+swWLp1pC1kp6c6rPl2symUufNuB/LNh2pGu
+         ifpJSgpzmkJ840YiU9mrZJNrWvWOKSe7UpIOV+lSDLfy6z40pgA7gESW/I1xbvH+w3Bq
+         nc7Q==
+X-Forwarded-Encrypted: i=1; AL+hErGvwRvuBKeyFiWmLgvY73qzXz33Qji/G2FT+SMJ/Uc8mRfFKv614TfpDbNqfk7bfXzJhvUWficZ/Z9cdA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8ad/kd8Qc27vgvZADm8Q/VTnAQXE6qgy8VfWXYCjfgxQ849oN
+	9BCo6Ob0NSgHHuWx+ep7aMRDwMcn0eTeN381RRvNwYkdxT7X4gGUnmBODUMUcLRsIA==
+X-Gm-Gg: AZFdTZcYU4rjSLcIOGtxwVwlG6/KXkSStEFukMRQ9xl68SIjcOVtdyYQ97wLG5lJKx2
+	vfbRcvZdB1eCrij9RrrZRAN6IUjRgzQD3alBJjrABxsIDrMVZN4NyvNVZzELG1BpHm2X7UhY/wB
+	LOupcl0XGZEoKba4Zsf/lGdqGxerQJ1qYwJH0cql1IrQL+bkoIWJQLL69KhPRP6mJ2EZCDvwFWc
+	aUKWM/kMoKLmRPZ6XRuZ6umVuhn2t9NC06BqrrQgzhxBT33tnfbmItaIS36Hz049hYAx8aiHcSw
+	wQVBWUDx7tSrroeRjpv2LYGpGGKzbu/6Fxf1g34OU09x17dz5W3aHmmAHbLeVEL0W/UJftsToPs
+	ZtQU9zvUm8KotJxl4/XL9etPYv9paMM4LIU6Poowt9X9T51ckqlvT5BWU9QCFhJDa+iky+SjI/s
+	4S1xhCNqt2n+9mI3HuoGTPC17NhYFVKC0td/x6XcdW+y/lH6cZ545gTC2dVPS6nIMUprEKMcDfC
+	LdfhFASr+0VDrRb+E6mv/negtk1H00xoo1x6/jLtazsGulz7fNOlEGepialVwWF2uHbCHcP92PR
+	/cbvR9AFOfdQYqF0T9vK+46TYX14bLYFnVDfdmjHPVGAadimPioqJOadpsvPTiZ9nbz9aQgQmJW
+	B/xEEX5ZzqehBi772+w==
+X-Received: by 2002:a17:90b:5289:b0:3ac:c005:cf07 with SMTP id 98e67ed59e1d1-3b41c92c416mr37330861a91.42.1796116041559;
+        Tue, 01 Dec 2026 01:07:21 -0800 (PST)
 Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:b627:1570:b7a8:70e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm58688302a91.3.2026.12.01.01.07.13
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm58688302a91.3.2026.12.01.01.07.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:07:15 -0800 (PST)
+        Tue, 01 Dec 2026 01:07:21 -0800 (PST)
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>,
@@ -84,9 +84,9 @@ Cc: Minchan Kim <minchan@kernel.org>,
 	linux-block@vger.kernel.org,
 	linux-mm@kvack.org,
 	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [PATCH 1/7] zram: allocate comp only if it is supported
-Date: Tue,  1 Dec 2026 18:06:34 +0900
-Message-ID: <20261201090703.1040645-2-senozhatsky@chromium.org>
+Subject: [PATCH 4/7] zram: remove out label in recompress_store()
+Date: Tue,  1 Dec 2026 18:06:37 +0900
+Message-ID: <20261201090703.1040645-5-senozhatsky@chromium.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261201090703.1040645-1-senozhatsky@chromium.org>
 References: <20261201090703.1040645-1-senozhatsky@chromium.org>
@@ -101,49 +101,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently comp allocation happens before zram checks if
-requested algorithm is even supported.  Defer comp
-allocation.
+The only two jumps to the out label in recompress_store() are the
+alloc_page() and init_pp_ctl() failure paths.  Return directly on those
+two paths instead and simplify the function return path.
 
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 ---
- drivers/block/zram/zcomp.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/block/zram/zram_drv.c | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/block/zram/zcomp.c b/drivers/block/zram/zcomp.c
-index d05f3cbe6d9d..adf6d368ae6c 100644
---- a/drivers/block/zram/zcomp.c
-+++ b/drivers/block/zram/zcomp.c
-@@ -506,6 +506,7 @@ void zcomp_destroy(struct zcomp *comp)
- struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
- 			   bool recomp)
- {
-+	const struct zcomp_ops *ops;
- 	struct zcomp *comp;
- 	int error;
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 76778089b376..9b9c21e6aebd 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -2594,11 +2594,11 @@ static ssize_t recompress_store(struct device *dev,
+ 	char *args, *param, *val, *algo = NULL;
+ 	u64 num_recomp_pages = ULLONG_MAX;
+ 	char *kbuf __free(kfree) = NULL;
+-	struct zram_pp_ctl *ctl = NULL;
++	struct zram_pp_ctl *ctl;
+ 	s32 prio = ZRAM_SECONDARY_COMP;
+ 	u32 mode = 0, threshold = 0;
+ 	struct zram_pp_slot *pps;
+-	struct page *page = NULL;
++	struct page *page;
+ 	bool prio_param = false;
+ 	ssize_t ret;
  
-@@ -517,16 +518,15 @@ struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
- 	 */
- 	BUILD_BUG_ON(ARRAY_SIZE(backends) <= 1);
+@@ -2689,15 +2689,13 @@ static ssize_t recompress_store(struct device *dev,
+ 		return -EINVAL;
  
-+	ops = lookup_backend_ops(alg);
-+	if (!ops)
-+		return ERR_PTR(-EINVAL);
-+
- 	comp = kzalloc_obj(struct zcomp);
- 	if (!comp)
- 		return ERR_PTR(-ENOMEM);
- 
--	comp->ops = lookup_backend_ops(alg);
--	if (!comp->ops) {
--		kfree(comp);
--		return ERR_PTR(-EINVAL);
+ 	page = alloc_page(GFP_KERNEL);
+-	if (!page) {
+-		ret = -ENOMEM;
+-		goto out;
 -	}
--
-+	comp->ops = ops;
- 	error = zcomp_init(comp, params, recomp);
- 	if (error) {
- 		kfree(comp);
++	if (!page)
++		return -ENOMEM;
+ 
+ 	ctl = init_pp_ctl();
+ 	if (!ctl) {
+-		ret = -ENOMEM;
+-		goto out;
++		__free_page(page);
++		return -ENOMEM;
+ 	}
+ 
+ 	scan_slots_for_recompress(zram, mode, prio, ctl);
+@@ -2727,9 +2725,7 @@ static ssize_t recompress_store(struct device *dev,
+ 		cond_resched();
+ 	}
+ 
+-out:
+-	if (page)
+-		__free_page(page);
++	__free_page(page);
+ 	release_pp_ctl(zram, ctl);
+ 	return ret;
+ }
 -- 
 2.56.1.839.g22a8290db9-goog
 
