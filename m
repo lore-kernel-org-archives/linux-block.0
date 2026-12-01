@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134911;
-	b=vnF6pOGozVQ61l2sttDt/p6FMi0qWAjFrQwXpRLraXzgaJiMT4ykZrgnyYnVibRzeFj2
-	 1LuI7C0wwF+ff/qX+rFiLDHp4j8UtJzQ1PNwFLfUR4uqsD1nFDprJXKbILmbLf3i0HOzJ
-	 xAwWl9+jgDPFAESmhzqgI6bNMHmf8/YL+jjaJ/IrosRplFc7cdrGobRqqQ08X6ayRoF21
-	 yojZVPmHJ50QEiZE77qCaIKV7ip5xQPAFsqDCaBzPDdiEbXFOwovLTdP28I7dwReRpndt
-	 UPHRHwxyaLp0Jh9alUki45q+ccewkelxEaQcFJ5RCXGHytq5wjas8ahUWeg8WubPDFg==
+	t=1796136706;
+	b=SwVtcJhGtxitL2/oV7yrXjorNzlVueXf5SYbKTXjWzjChfn8xcgyd1vXPUMpoO0V0f24
+	 rglFPCqYbNA0uxSqz1zlKGs7jTveVCBIGo0A9KlE77EDhGkI3I1/DWUb/RRuJhH3JFbYJ
+	 FBfEXZlEc9yNA7cQHdbc90RsJaD7s2PrHi+d9FDJKoREjweaymPiMsMF3PLRaW3AYLDNI
+	 NQzGpRoyrShDVbwRjc2IQfWTURFYXWJvi/vQcQ6M6iQ0X1MB6vFln7aVXJj8FrWgLWXnQ
+	 x9LyqFU9i5+H9Pa5xJC0BDuhWb3mOkHs+4eMXgDWMUPmM+JKgkfh1JJ1IoTsHgC/qaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134911;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=GCc5FXfhdLXwLrcdbRszmILm8px8fnSeCdmfPUebZze1THbSFe5Szy7Puc4PWr9I9+wn
-	 lAgQ3YW8FtMWo4Kb5Xmgto0ZxUnMz+gO3mCi44RSw8wKUz5t3iRrgGzZ/ImQcSDLdVK1R
-	 M+Qbyd3rbsyEEyC6YZMzJ86dTfXxv+kOrYpWAPhLq1aG/hHW5MgqOgWV8556TuRqMLcpd
-	 5MqHf2Ute/0Ony9VzNR2TQE0/sI2xMvbQ3BP173Faj2v8OmsLcWGwxE4Jkzlw1AOdu/VQ
-	 s0IL9dMiwPwn5rqo3AsvYRfvUK3m8ZpqujllOC67JLdrrOtyYIB1ctlOfWnSRSzwByw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136706;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
+	b=e9R2ESRZhTTKb3RciYqgkCYxO9d8zAgQ3CtF94lJ64IMZhIlUPvHNGN3pij6OJWnTKYE
+	 VaE1Soqrpq83+Aa+pCGHgjD2VCrOO2QU2LrreQQ/VcOjgZ3kkuzEYZ/IHkfmIXcpYYPMN
+	 qaFIaQNAMh29wHJviFCzdm5gc4MLSPqCOOfTVWxEAhD0lScj+UDojqWGhcXgHdtUrlAD5
+	 DoNHZFFa0oqe8vcB5ihoSupgqBDPQSqyYJN2Y0NdawPldbzrblliuksSOOcD6aqbFQVPS
+	 xecCDRLvzDQLMLTa2kgQ6tJavzyGCnb8OPMg+ZbHfPLDwumjqYt23jiibijMZpMb4fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uyE4xU7m;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F48606A320;
-	Tue,  1 Dec 2026 14:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F48606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BBB606A327
+	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 14:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BBB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cZeKa597;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=La5OGaJm
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 854042228D;
-	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
-	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
-	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796134909;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
-	TejYR1tCRuymKsCw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796134909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=cZeKa597oJT8SBK4Q9FVzOiksVul23pYkOP/2zH2H7Jd2TrXMF5gxYRGr0uOxZLDyLsJVY
-	O/hK3wVwKgQFdGNp875EDyZa74hxQd4oHMDYTbOly/FVdcZDEdi7girVYGcQK4SX+741gn
-	VfbjEy1TwCyMcn6n2IvitxFklS+pdjc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796134909;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BKUcJS4A0xtghTRD9ykNqZSov/JmywiZBKImLMyGR20=;
-	b=La5OGaJm32vN60GrtwgIHPXHbB8g5DOxvHXx83rtmi5+yz9rKK5OQvTHzVkLASJQdvm7aY
-	TejYR1tCRuymKsCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5A516134E9;
-	Tue,  1 Dec 2026 14:21:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yB/iDf3XDmtRRwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 14:21:49 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id D212351533; Tue, 01 Dec 2026 15:21:44 +0100 (CET)
-Date: Tue, 1 Dec 2026 15:21:44 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
-	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
-	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
-	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org, Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
-Message-ID: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
-References: <20261123085601.21199-1-jack@suse.cz>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uyE4xU7m
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-93a40a9a01aso1460519185a.0
+        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 06:51:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796136705; x=1796741505; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
+        b=uyE4xU7mwXiJLbunxmPCsd0L7fWd5hSUbi3dabnGGTo+sZFKBw0NDD/u5GsXG6ZjFa
+         b9Cp4iA6TEj0o2ThsJRJY97EZrG+RJG6Z9zTbLrMo8p5xJppGpBBAvO3tqFgzyDOVgcn
+         9AuEJ+eT51L1lBTcFQV/+wCMls+Aqfi/N0dpNYGyjEbye0doygthK4e6rsTnkl53qngD
+         U41pMg2jR9WsF8k3lL6LPRsD39lEU+SY9Qubo3oCG0CTL9oA1ry3EmMuu1DedO9Rm4yH
+         oqomjnBGuxfLuHyvvABZKEGClz8ljf8rGMdnud5T1045v80klQ2wGz3VhriMEdCmNJ/Z
+         J5ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136705; x=1796741505;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
+        b=PNbRiNnHLm9AOU6sGQ/FD5VmkJBh6PJ2Mce/MiHJD2XRewCQ5lNlgkxUEYBjl4S7im
+         CWJf227e/FQVP86bC/Biid6Pjyy3eauG3AyiAy0xd4F0dQ8IrRvC0plkztdmNAPL0FxJ
+         i3PuG4hRZPW56Gryk67f2aMtei9hqDWRnuVAr8ieV9N2i4+PYDksSvNQZJ6tVyHGgt3d
+         59wdWYXE1q7IS7u7aUbKfHh0idVOpeirrE2/L7KsvuuZdlGxjfThuBwJtODAP7wL2iZQ
+         +gfyjHldMJkMSdVR7iRnaqY17Iy2fH4bpV9Ylu6FB6vIcliSL5vAQ4LB8lkymigqJJrq
+         zG0w==
+X-Forwarded-Encrypted: i=1; AL+hErEJpAbhW25uc0MzdyTSrJuSF0F2dN6zcikJTqb8/1hx/AJVCAXjBc0BLjfsIY/ChQIhXJ/P2JBIrTlI6A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/p+8m48AmCXJ/vPJ61NZwEjUmf0wv7RumxS906zkUh7CaUiS05
+	2u+dZKjHOz1h3+FkmWy8qL4NEbIV44K6lR0Fi+EHmTGYomEa7n+kbFbc+GOueM2nAeo=
+X-Gm-Gg: AZFdTZfHJTGcwBDWpV/tNtFAAB+foLN9MpUxotwDKQ2CdnawNh5q67Oc4n7eYTIMkzu
+	hj4XzXRD0ZXxaOkQIVroTvXkSuC9v0TQ1o+VP6cqy+8MCK9C2/wrXZxqcTReSiT34QPsqtDhAjx
+	6gV3yWEO0HW15yJ4SBud4kTwihRmog684/9Y6ErUvu+fHzo0gGOCmdM3a7s4IbXcDwiu3UDtsnm
+	zDBLbjWmeBQwdCo+RNFAI5TH3dY0uuDzghe3aESSrSU/G9KIFM0cIFDRTR2AksWV7OxFyYed5+4
+	LlJJypZhLyC6R52zQ/2s2xbWNtYApQ5zmC07iRl66F3YjJy5b11cn0RCkiH3F/UfojkCpYnsqtg
+	hNXskRmdTQU+z9VqWo/wnvp6NQKMX/mqp77MgHtMHK5eVIzikQ0saiuyarrqZOrqZSArjTG/73k
+	AMP+zRl5BjkQiFEJ2pkEmR33lPtg7iqLUiexV0yxgWrIiarkfqHoUMlV0fgq6W7WqkQdeggm8aI
+	g2QPwlsAk3m1FfNS7Qw3wA31+qtqiyShhae3oVMFDJIAQIJXAjGPOq9GQfoTGiJ+/558q/CasJ8
+	VGbAoj5yaA99qnBVtpBFG7ISpM8Ym9Kt71suS1H0Irc+q6RgtErFTOrwq5RfzYAxR6rVJnfc9Gw
+	ymwSMZf4=
+X-Received: by 2002:ac8:5a4d:0:b0:535:1cee:dc42 with SMTP id d75a77b69052e-55d769c8d4dmr653988191cf.7.1796136704787;
+        Tue, 01 Dec 2026 06:51:44 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e040a5cd4sm17869141cf.10.2026.12.01.06.51.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:51:44 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -116,68 +89,86 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123085601.21199-1-jack@suse.cz>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[24];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -12.80
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yury Norov <yury.norov@gmail.com>
+In-Reply-To: <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
+ <awuVms9ASXmn3Get@yury>
+ <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
+Date: Tue, 01 Dec 2026 09:51:34 -0500
+Message-Id: <179613669459.412063.2372288091171323325.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi Christian!
+On 2026-11-28 20:20 -0800, Andrew Morton wrote:
+> On Sat, 28 Nov 2026 22:01:46 -0500 Yury Norov <ynorov@nvidia.com> wrote:
+> 
+> > I would suggest another experiment. Let's on the system boot print a
+> > message like:
+> > 
+> >     The kernel is configured to support for up to 1024 NUMA nodes, while
+> >     the actual number of nodes on this system is 2. This leaves 99.8% of
+> >     the allocated resources unused. Please consider reconfiguring.
+> > 
+> > We can show it, say, at 90% rate or higher, and wait until this will start
+> > showing up in the people's boot logs. :)
+> 
+> I love it - you're a troll after my own heart.
+> 
+> I guess we could try it as a standalone thing with lots of convincing
+> justifications.  Are you able to estimate the cost of these wasted
+> resources?
+> 
+> otoh, I'm sure our downstream have considered all this and have good
+> reasons for these configurations so we should find out what those
+> reasons are before adding shouty things to dmesg,
+>
 
-Can you please pick up this series? Only drop patch 13/13 because that does
-more harm than good but otherwise this looks ready to go... Thanks!
+the cpu bitmask has implications for whether the masks live on or
+off the stack, so minimizing it is nice but it seems most everyone
+bit that bullet a long time ago.
 
-								Honza
+We (Meta) recently ran into this because we *hadn't* converted to
+using 8192 until more recently.  I think everyone just shipped 8192
+to avoid "I bought a random box with +1 cpu and linux exploded".
 
-On Mon 23-11-26 10:00:35, Jan Kara wrote:
-> Hello,
-> 
-> this series is a result of my audit of I_DIRTY_* state handling fixes. Over the
-> years some pointless code or code with smaller or larger bugs has accumulated
-> in filesystems around handling of inode dirty state. In particular testing
-> for I_DIRTY_PAGES is very subtle (and racy without holding i_lock), some places
-> forget that I_DIRTY_TIME also means inode has dirty metadata etc. So this
-> patch set removes direct checks of dirtiness state from filesystems and either
-> change them to directly testing PAGECACHE_TAG_DIRTY or to a helper function
-> which performs appropriate dirtiness check reliably. I think this has gathered
-> enough feedback to enter VFS tree now.
-> 
-> Changes since v2:
-> * Added Reviewed-by tags
-> * Improved commit messages
-> 
-> Changes since v1:
-> * Fixed orangefs checking of inode dirtiness
-> * Added Reviewed-by & Acked-by tags
-> * Added Fixes tags
-> * Made gfs2_fsync() conversion more bug-to-bug compatible
-> 
-> 
-> 								Honza
-> Previous versions:
-> Link: http://lore.kernel.org/r/20261113083336.15152-1-jack@suse.cz # v1
-> Link: http://lore.kernel.org/r/20261116171044.6938-1-jack@suse.cz # v2
+The nodemask is a bit less of an issue because it's already limited
+to 1024, but you'll find the use of SCRATCH increasing as more node
+work gets done - which is probably an indication of a bad pattern.
+
+That said, I found two issues that sashiko didn't and it wasn't
+all that hard to see them.  I suspect there are other silent changes
+that this makes which aren't obvious.
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+~Gregory
+
