@@ -1,63 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117161;
-	b=KNZpW8FqGmfgEud6sMX1P0scwyPIoubbPQrDeflHjB1irq83Ylk6YNSb5fYIzk+OGBLx
-	 MeGwCd7LvgDDkK4FRB3s0mXVDjeW2IBl5z6GvxckUKQ5ZFuyv1iLThM9rcYCiZmWuLjta
-	 PUR0zdAIUYDV/iqDHcMYrBHRFrulLRslQKR6No07pIayqLS1OP8nYLPG44gS43Cv/hXcy
-	 V5e18l84sXIrD7t8S/VGG8sGiICS8rBwrxviNMWfxKgHvoQOrzHrjjDjpqUefyWkMHcxI
-	 JZpAwJNqM8qLjLxWIi7iUIySawrhvg8OX5k/zsfeQg6P3zMi6nnB37DI4TgBXy8o7pQ==
+	t=1796118724;
+	b=ntmTMBLLRZ7mpXqZHv+9qhdq0thJFfYAxHuVFOzgCU4B5Ko1J7DVBeNA2DVYodNN/lMq
+	 wtQI9k6g+QMcjeZazQT5pzTkHxqCiKUkGa3uzti0jcn76pFsu0Mp5pLixkokUc9YkQj4T
+	 fryaRpF3PLYMJIoI1C5vYISp4ZXytTAjlLTZRyNy0XrQhybWNBwsXN9BPDNLUOzrZRZzG
+	 Cww2k50doHOjVmAvklwid3MkIoobRs+E3BzFaKMm9NBKX7LTjzajOVKnCiZM0PAzUYsy7
+	 IC/1Z9tc2Tm+eUf/u8dGf30oSWPlOiF3il6sRpEBbnaZMqPn28wpIKkuTeJem/FLPzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117161;
-	h=DMARC-Filter:Received:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=Fi1YxxT386PsNQ/YDK+Ig9PS1rDR2myNVykpN8XCgl4=;
-	b=QnYH+OcVatHHotq97w+/MRlC7AKQiQT6YaIU3VuvFeR394lEcfZDWYAIthBgno0Nab79
-	 hREuaac1Sl+XkUwOAwAXvJwwM33iCm6/xIxzAMIXxrfgHLvHCe61uY5+8WOjAn955IqJx
-	 y0Oza/vyP9IVFYo77Xwaiqa+2uqzw1tJ+3pQLEXJQfqzcWmEG+94D/1Kxk6B00p4XcALy
-	 u93R7Td46JefcE11Yn6V6LHlcNO01D2nE006/C/Z2LXVb91fOWx6cokdSBzQX1HHk9e4F
-	 2Hf9IhP7rAbib1xEP6AZezt0kIaDEZBX5EfNtDoxpHXtsy6c/z9TfVDi6dG/38QIaIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118724;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MBXhEukZyGRd+tLkkXS5U9jSAcd/AoP5cm2Rsmmvzrg=;
+	b=W9EP/QIEQ9y/p62NBjuL8gdB/0Mtfr1Fn0fapr8M4wcuULmsgPIF+D39vaZJQJf3UAgZ
+	 DW5Bnr6hq9wpvIQYonMjAKg4KeNSFps8Iq1WtAl/8GTn47rddvtRhISdbUpFOWjtsMq8g
+	 FD4Xs7b+ZejWnGIJrvdql4ye58nH1xMpgq1lk/ygjq9tBZHbLGm9pTf1dK2Z5lM3VHZb1
+	 mV4XuxwyEFxkurqcBuBiGFgbvaVXdhXTVCcLFJ5P/4RF816H6djpHhwSBG5Y5/vYiV1aj
+	 qgiz+EbUh3UC1uvigj4TTS9vti3IeMaga8xyxRQAl1Ve69b71voBy5SnqgzwFxq6LNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1848606A33F;
-	Tue,  1 Dec 2026 09:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1848606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdwVP5cDfzVcBZ;
-	Tue,  1 Dec 2026 17:25:49 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdwVM26XzzVhfS;
-	Tue,  1 Dec 2026 17:25:47 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 0F945DC01;
-	Tue,  1 Dec 2026 17:25:42 +0800 (CST)
-Received: from hsj-2U-Workstation (172.19.24.226) by cncheex04.Hygon.cn
- (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 1 Dec
- 2026 17:25:42 +0800
-Date: Tue, 1 Dec 2026 17:25:40 +0800
-From: Huang Shijie <huangsj@hygon.cn>
-To: Christoph Hellwig <hch@infradead.org>
-CC: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
-	<agruenba@redhat.com>, <axboe@kernel.dk>, <gnoack@google.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<legion@kernel.org>, <aleksa@amutable.com>, <libaokun@linux.alibaba.com>,
-	<ebiggers@kernel.org>, <djwong@kernel.org>, <sandeen@redhat.com>,
-	<zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>, <yingzhiwei@hygon.cn>,
-	<wujianyong@hygon.cn>, <shijie8@gmail.com>, <wangfengyu@hygon.cn>,
-	<linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-block@vger.kernel.org>, <gfs2@lists.linux.dev>
-Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
-Message-ID: <aw6SlPikZMznuJ6O@hsj-2U-Workstation>
-References: <20261201064639.811114-1-huangsj@hygon.cn>
- <20261201064639.811114-3-huangsj@hygon.cn>
- <aw6GYtXXhsLm3Eox@infradead.org>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dZBFQD4I;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2939606A33C
+	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 09:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2939606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dZBFQD4I
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8633b750a12so5200272a34.2
+        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 01:52:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796118721; x=1796723521; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MBXhEukZyGRd+tLkkXS5U9jSAcd/AoP5cm2Rsmmvzrg=;
+        b=dZBFQD4IRA9ueY8wPluoRGEsCUZsIdUSoi9A46f9KzjFdOWs3fNN8oYsLesB3fNjvv
+         08A6NZmY8cn7ljwn8G2buoXnTMlNLDY/XDw/UiNAMTNPegzmCAezj/ptQbPDNO0buTi6
+         wIv2IXaeUfP0BmiplF02admlnLKzatbrvZN0gP2jh/PGs9pa5X+nGm0TnZVvwmlMm5z+
+         3mio0RcasDwCFwuJ3+KAft9WsnYrMaUMnbSl9UcVl8RcQNheLaUuAi7C1O6n9AVDIUqY
+         HEV2QchBHFpvWFx8I4vfoNj7qj4JiyP4Ey/Fx19Olur9ID8PXHQkF04cl+E1qeTnkabo
+         NdOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796118721; x=1796723521;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MBXhEukZyGRd+tLkkXS5U9jSAcd/AoP5cm2Rsmmvzrg=;
+        b=tXrbkHeShpnfAVHO+zRCn6CeqhyO+mBZdWt/gYIbv8Toy9NsEPpESs2C/catjseZwD
+         EoghCyxEMmWs3yg4retJWqFVg9owBFjeEnbtnuVYncfv+RsrmhulqoWM/2I7QFR2Zbbf
+         jwp7UYmvF/LknLF882cS4BWhFuhmj/5VBBjbOeECEAyVCBxCpD6Z+/ohMjQokYwki32n
+         DV1TtXJ9Q/xT+Ml4JAMya5l32kc2r3TcVokGb7xsL0VED6oAxJGZgbGOF2tjFsnxgwLd
+         BXEfCtu5riaJyN5faNrNRyzGec09t+WOD/huN0gQJOSHTQndr5jUdhAqog0tWxC/p6Tn
+         242Q==
+X-Forwarded-Encrypted: i=1; AL+hErG0jVRF2rAw10GGtMeDemar8r7uQyF6RQsbWcBc6sPzZ6RY73BrhNbmJJzSOzrAke5ecMBf15pB3TAz5Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jRi4rNZA55sxA+dxyexmZIT/Rr7MfvRxI7dhg4AVehSghbBdu
+	6ZaaRGHMHZhObR3dSDK8Uf/t4rVzMrsFSdyUMyj77iDLUKvheHbBGRc8
+X-Gm-Gg: AZFdTZcjmXNuWTUC0M05Fn3cMGQyd8f0Z9mw9hUEjvglVSnPpIuc2rjObFhlTVPv2Yf
+	OD7TOopZpowxnCZyiEJzVzS2T1MWC/p9V4sGIApFnsjTzDxykDLcI7jFb+xGhfnbkMotvfJrDUj
+	8KBEsVo8gHYwEuAWNBmHVLIvem42tpPpMlSINn74prpNZI0yMc1HYPMmXt5zOzcymna4GWKRHbq
+	1se5W+dqDpi21zWs2WL0L6GoeyB2ZMeOGrIA071oc3uX9ahP2Hrt/YuN1+8w2lwnXeUNqGCzrhh
+	pW3+6I9fetTwxZ3H2ma+Wn1gxvuBQFVU2aJCk+evjFOFQpI6reoV2eBdMLwga5YLscOsYCPB2bx
+	53T7h8dIY1PumzcfyjtYnRLs8B6/D04klDzO6bPwL0uLLGqcFF0K4f4BlSGpF876Hzti+/Vk3t3
+	dpiQorQVE81Iqx0MwrK7PNsZ5mPsN4ynrvMjFIgIAbu2s3Qgn90Fne2dJC5mLCxNRnjMtHn1lWT
+	7yNzLlopsN0owESCui61m52DWg9e6YGZYTrJYqG819y/cHj+j9YriZ9Jq40TvjVG69UUJwYj6St
+	Td4z2k1zRYMuPvkwrU2IwUZgyzuwNJdsobFn0Y6Bxt4VpjmaLHVXSeHIfgmtQF24T4L88yo22hz
+	PwxpzIusC3zSBp1ksRzjscEHVfTU0zB/jbGTYs5+C6YmLcJji3nLDlqPgo07qiALW6BBmPHY1b/
+	Kozpw=
+X-Received: by 2002:a05:6820:1c81:b0:719:1ad8:a34a with SMTP id 006d021491bc7-71b39554e4emr29492873eaf.67.1796118721565;
+        Tue, 01 Dec 2026 01:52:01 -0800 (PST)
+Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380b6f82sm22698287eaf.10.2026.12.01.01.51.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:52:01 -0800 (PST)
+From: Ming Lei <tom.leiming@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v2 0/5] ublk: fix completion of short READ/WRITE
+Date: Tue,  1 Dec 2026 03:51:46 -0600
+Message-ID: <20261201095153.1012606-1-tom.leiming@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -67,45 +99,52 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw6GYtXXhsLm3Eox@infradead.org>
-X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
- (172.23.18.114)
 
-在 Tue, Dec 01, 2026 at 12:33:38AM -0800，Christoph Hellwig 写道：
-> On Tue, Dec 01, 2026 at 02:46:31PM +0800, Huang Shijie wrote:
-> > Walking sb->s_inodes requires taking s_inode_list_lock, grabbing a
-> > reference on the next inode, dropping the lock and then working on the
-> > inode.  That sequence is open coded in several places, each with its own
-> > subtleties around the inode state checks and the reference count.
-> > 
-> > Add a caller-owned cursor wrapped in a cleanup class, so that the
-> > iterator goes out of scope as soon as the loop ends:
-> > 
-> > 	for_each_inode(inode, sb) {
-> > 		/* inode is referenced and unlocked here */
-> > 	}
-> 
-> I know you've gotten contrary feedback, but all this CLASS and macro
-It seems I did the work in the wrong direction..
+Hi Jens,
 
-> magic is a complete nightmare.  Compared to a simple interface like
-> writeback_iter() this adds tons of gluecode that makes the code really
-The v4 code is like the writeback_iter():
-   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
+Since commit a8a79eba22dc ("ublk: lift checks out of
+ublk_{,un}map_io()"), a short result from the ublk server is ignored for
+WRITE, and for READ on user copy, zero copy, auto buffer registration
+and shmem zero copy devices: the request is completed in full.
 
-Could you please comment on the V4 code?
+Patch 1 fixes the kublk stripe target to commit the full length.
 
-Thanks
-Huang Shijie
+Patch 2 fails READ/WRITE with an invalid result, so that partial
+completion is safe.
+
+Patch 3 completes a short READ/WRITE by io->res again and requeues the
+rest.
+
+Patch 4 fails a short zone append.
+
+Patch 5 adds a selftest covering short write and short read.
+
+V2:
+	- move the stripe selftest fix to the front (Caleb Sander Mateos)
+	- check the unlikely short result first in patch 2 (Caleb Sander
+	  Mateos)
+	- add Reviewed-by
+
+Thanks,
+Ming
+
+Ming Lei (5):
+  selftests: ublk: complete a striped request with its full length
+  ublk: fail READ/WRITE if the result from the server is invalid
+  ublk: don't complete a short request in full
+  ublk: fail a short zone append
+  selftests: ublk: test that a short request isn't completed in full
+
+ drivers/block/ublk_drv.c                     |  43 ++-
+ tools/testing/selftests/ublk/Makefile        |   1 +
+ tools/testing/selftests/ublk/stripe.c        |   5 +-
+ tools/testing/selftests/ublk/test_loop_09.sh | 294 +++++++++++++++++++
+ 4 files changed, 334 insertions(+), 9 deletions(-)
+ create mode 100755 tools/testing/selftests/ublk/test_loop_09.sh
 
 
-> hard to understand, even more so when in backtraces after a crash.
-> 
-> All for the tiny "benefit" of allowing a break or goto out of the loop,
-> which isn't even needed in the usual patterns.
-> 
-> 
+base-commit: 5f22fb20497f4983094131f00a734362300d22d2
+-- 
+2.56.1
 
