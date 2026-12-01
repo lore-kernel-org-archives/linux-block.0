@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107658;
-	b=gPz4VC9Nd3bivQLhlruku/mbMeEaR6ij/wrFtjk6VOivPvrIPEJRux5rNEAWTT0ErHOM
-	 mJ+XGrC/NDjb0n0fUPtWdwv3CdTAa8yBhK5/qS6rXKg5AQlj1L7GVmlFqBW5JLzeGVsqh
-	 SjA1lois6WMQkcaWiTZ0qF6AMzBQ2KajV/HOE+20dF9qIhjXG18MOCy1pD1WHdd3J1JmB
-	 7bsIj3SgvOCxcNzUvcxTCdxOpnhFVo/xJMhzsObgTHwm6w+aE38RKvl5w/dx6dUj5rTV0
-	 gO04qAsx8v/TeMQBKs7g1DXFcgDzoaAe8mR4IQsXCeUx/aJg16xDzx0AinJHXJGVaoQ==
+	t=1796107666;
+	b=BbLSCKqsqIuXHWOEjYNq9PddPXhjAbQGumDjNoz8XD4P+tfEyYxZ0x0CeWPprz0R3hTS
+	 t3xqoML5NnOro5V0h1DeZ01Vh3LFWM7MILT1zrseH54R0/kVFjBcLKz2iqp0kXSx5so6l
+	 IM6eelQrduD3X2UGJ9FX2ucjZDc6cdivb8RD6ECrYbBgl/Y7Ga2Xyd3jEW3um+NLsO1X9
+	 qSFD6lTIsXc7QE6QuHbKo1YPLV69N0ihN+oGontoCGPslWe+LfmMVpmRwB79yERVjtrkj
+	 de3vnaoKvUop/v73tr2T5crOjylFnbTSkUPH5X9doUTl1HJeivHxXba84FNOexMSDYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107666;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=aLq1plA5gYVtzAJ/AxSS/f16C6A3+Vx0j04JqmaPtug=;
-	b=vBsOlRcdL96yxa9YI59Zz+ufHy60TbW4LagCTu/Q6KroPBbq6dNz1VvAz18GYnYk5uo3
-	 +7lc3fTPeFOO9Krst7AwaSb9rG2+0cIkXN6agNUqTvZ/LixR5eaSf8qaN87b3CUD8eMCU
-	 YOOR+VZJXP8VFdsoESQZvGMPmk8wcmmt1TKnolnmlum/sdmuyqqX64ZOHKAgN/cUWtG4C
-	 OqgXc0CvoUxoTxQ9O/ewLSmI1ty087fgWSVmEGhTaSNIQVBfjbycVzU8Umw0Re8p+CQ8e
-	 Y/6QJe8LDzajiROFmCaf2HB3fhp1M3Sd/GF5l78b1Xnf7IKpm9LItmkvm0ph2ZLm9nQ==
+	bh=Cen7rEN6YP2XV2AaEZbbAQ20La56LilGyueJWvblsdk=;
+	b=HTX84SX/wufHZ/GUXa5aZ7B4owSkptxXhTPZUD6X8U7vO7r/nJeUTXJJlzTSK1+Ln11f
+	 bnnggP5sTOM4Jl6uCIrX8U1MZ3yotlYEPFOFr5KmRPt5Ew4gPwDBFeuMYrz6LyZ5GSoHq
+	 hF1uRlZMbns4zOp/BYGotxJjRwZhRmba2OGK6DLP4BWR0FtuWUO814Azjk/yE07gGthm/
+	 I0HwszEI0RpRc61I+2mcQidnZS4ih18ROjcGgX5bmbqrSp6mO3jKRPKvnr7IQUR3MWVck
+	 Vbt7saQVZI+Ms5OmRmris1yypENsH/eY96wS8Uf1xFzUT/GJct5N+xAHAItf+nSiNnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hygon.cn;
 	spf=pass smtp.mailfrom=hygon.cn;
 	arc=none smtp.remote-ip=101.204.27.37
 Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED418606A32F;
-	Tue,  1 Dec 2026 06:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED418606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8BEB606A31A;
+	Tue,  1 Dec 2026 06:47:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BEB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzm6231zVcB9;
-	Tue,  1 Dec 2026 14:47:32 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzk1tr3zVcBD;
-	Tue,  1 Dec 2026 14:47:30 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzx62DRzVhfS;
+	Tue,  1 Dec 2026 14:47:41 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzv2D70zVcB5;
+	Tue,  1 Dec 2026 14:47:39 +0800 (CST)
 Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 291FC11815;
-	Tue,  1 Dec 2026 14:47:26 +0800 (CST)
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 28C60327E0C6;
+	Tue,  1 Dec 2026 14:46:17 +0800 (CST)
 Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
  cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 1 Dec 2026 14:47:21 +0800
+ 15.2.1544.36; Tue, 1 Dec 2026 14:47:31 +0800
 From: Huang Shijie <huangsj@hygon.cn>
 To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
 	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
@@ -52,9 +52,9 @@ CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
 	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
 	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v5 04/10] block: convert nr_blockdev_pages() to for_each_inode_locked()
-Date: Tue, 1 Dec 2026 14:46:33 +0800
-Message-ID: <20261201064639.811114-5-huangsj@hygon.cn>
+Subject: [PATCH v5 05/10] fs/quota: convert remove_dquot_ref() to for_each_inode_locked()
+Date: Tue, 1 Dec 2026 14:46:34 +0800
+Message-ID: <20261201064639.811114-6-huangsj@hygon.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201064639.811114-1-huangsj@hygon.cn>
 References: <20261201064639.811114-1-huangsj@hygon.cn>
@@ -72,38 +72,49 @@ Content-Type: text/plain
 X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
  (172.23.18.114)
 
-Convert nr_blockdev_pages() to for_each_inode_locked().
+Convert remove_dquot_ref() to for_each_inode_locked().
 
 No functional change.
 
 Signed-off-by: Huang Shijie <huangsj@hygon.cn>
 ---
- block/bdev.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ fs/quota/dquot.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/block/bdev.c b/block/bdev.c
-index f20f91b3176e..ebc54a3e48a6 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -560,17 +560,14 @@ void bdev_drop(struct block_device *bdev)
- 
- long nr_blockdev_pages(void)
+diff --git a/fs/quota/dquot.c b/fs/quota/dquot.c
+index a3d503591871..af32ce73cdd0 100644
+--- a/fs/quota/dquot.c
++++ b/fs/quota/dquot.c
+@@ -1121,14 +1121,13 @@ static void remove_dquot_ref(struct super_block *sb, int type)
  {
  	struct inode *inode;
- 	long ret = 0;
+ #ifdef CONFIG_QUOTA_DEBUG
+ 	int reserved = 0;
+ #endif
  
--	spin_lock(&blockdev_superblock->s_inode_list_lock);
--	list_for_each_entry(inode, &blockdev_superblock->s_inodes, i_sb_list)
-+	for_each_inode_locked(inode, blockdev_superblock)
- 		ret += inode->i_mapping->nrpages;
--	spin_unlock(&blockdev_superblock->s_inode_list_lock);
--
- 	return ret;
- }
- 
- /**
-  * bd_may_claim - test whether a block device can be claimed
-  * @bdev: block device of interest
+-	spin_lock(&sb->s_inode_list_lock);
+-	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
++	for_each_inode_locked(inode, sb) {
+ 		/*
+ 		 *  We have to scan also I_NEW inodes because they can already
+ 		 *  have quota pointer initialized. Luckily, we need to touch
+ 		 *  only quota pointers and these have separate locking
+ 		 *  (dq_data_lock).
+ 		 */
+@@ -1146,13 +1145,12 @@ static void remove_dquot_ref(struct super_block *sb, int type)
+ 			rcu_assign_pointer(dquots[type], NULL);
+ 			if (dquot)
+ 				dqput(dquot);
+ 		}
+ 		spin_unlock(&dq_data_lock);
+ 	}
+-	spin_unlock(&sb->s_inode_list_lock);
+ #ifdef CONFIG_QUOTA_DEBUG
+ 	if (reserved) {
+ 		printk(KERN_WARNING "VFS (%s): Writes happened after quota"
+ 			" was disabled thus quota information is probably "
+ 			"inconsistent. Please run quotacheck(8).\n", sb->s_id);
+ 	}
 -- 
 2.34.1
 
