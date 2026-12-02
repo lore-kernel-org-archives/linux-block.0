@@ -1,69 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234842;
-	b=TeJDQ5DlP7mt5APrrVJgzQWSPgLwd08kiHqJuDNLBpDcAPE7ozm717uuTgSni8SSQheF
-	 b16IML7+pbwNUA+2FSQmowFvUG8v6e3Ed+IQDcAgre4vRyUoDjCiGaFN4zo6dnS7K+zdo
-	 6mq+i7S045KFNm7WZDCdt1qSeLG7NZqt9R+onB+/+s7/6EpPO2+ZpYbs6d6wgCPhr0XGa
-	 7w8gqrAWpu75HRP62x8mfVNuGQ5Y4V78yKigpsF/GQVDevD5gh+e7N39gh3NfB5fDn9w/
-	 xyjHWcRLzMLrroqgdxIl4uCi+YZjshfzrDKur0LNe5tz9ZHns57l/v+hhrndYn5eqhw==
+	t=1796234858;
+	b=lZ0t26saq9M0+KTEAx5HZgKwrd/zOozLyfFPhV9VTWxrUkHoSk38ICg4vm2jvEbMTEni
+	 TYegot7rJ8F6IK+PHVIOKKd2RTbdrMMNK0pzyclquA13Nw6uO27G91TkUNnocUeOidamQ
+	 boKHkjAHbjZ57JjWLjdOpqk+bjtFmgl4vb5W3HiPipo9EfZuntXuMB9HJYHac5Ct5YvAB
+	 7fZNBatqacIyL7vQfBQkkzqgrp45QnSyJkPnXTnN5xAB/7lzCDpToCZm85sqlP+L2JB09
+	 J812nnUssfTXRdzfZmPfBSNSwZJ3ipj1AJjrmWeXJivnvm2P/iWM6FaJrTsi7y+nlrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234842;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
-	b=XSANqg9Z0yJZJIEls9P2KxKyhVNrhoMlHgBzZRfWVYY5dzpzQURTiYr9nKTPhUYas1C3
-	 mmbMa/MoFcvNLp1qNgB3VOgIW6dkbvKnBHHh0ivztm10LH60A0visnIyKt1WufhyhnRgw
-	 +S08zFLW4vhA3eD9GKloU1XTmddkH5ZxkRRo+tcMsgK8+h3Oq/H3MbIeZ2dT5jIqXSQe9
-	 Y9gRB8thRBxfH9gPcPtcxxS3DMGcm7RtDi8wLr0X3pOJYRcuKbr0nTbauyoRjr5Zn6Ufi
-	 sURgfegaKquuBY0UrFyn245Yzqi1cHWDrNFVLlYFbfxZRSyW2RGF2q30NzAKx5WMizA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234858;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=s6JdsReaKDLp7Z3PQFFAjhDDwEcmmu0H7ORkpWtC8z8=;
+	b=y5S0kOgY+a533qYmwIg9FFnk+gW8zKXmRSYkO77zscYD/BQK+kA1yW0S44bqHylkPN80
+	 5YyqsEleAUx3xThh9OEb9RTbjcq5O6yXGKLfxMkr+8Ic7tv3lJGpXx9nm9mpB/HwDAxCB
+	 JOWezdFYhKi70lweXKAja9MT3grOFZJdnkp/jAE+QESYwSiHdx7Zz6uHrI9HM3/O7VQs+
+	 CnVj3H2XCNgMzrqDgDlkPbuNXBHyt9ZUK8loPNbKdNChhOEzDh8ZLhqhgUMmt4PxBYFA5
+	 2ZPnqtUufuRmhGFps+34jEuvFgn/QBAAejdSl1nSmHtFDMJHP/x1qMfUeVZcckT7LbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="R/7s2sle";
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=W5i5mLks;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=iWCBr7Ei;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAB1606A68C;
-	Wed,  2 Dec 2026 18:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAB1606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183E3606A68F
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 18:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183E3606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R/7s2sle
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796234841; x=1827770841;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
-  b=R/7s2sle7VR2/sgSOtnZxSK/GiuLmi230Yl59TQnQeQ5eQIWSr9EWJy4
-   BKy6yqZq/qitD0oKZ3ru7MJrLBihrMJbseclw7JlEVre5pLUwx0gP1TxP
-   xMmSEH9eCO5i5PQd65vdF/6f/NzCCxlYljO2wTUyxNRi7vDOd/Uhyomkp
-   mI8Z9ySCtZ3Dh+VD4mPLVEhlWwsrdvkOSVv86G65qVbjbjz3kZ91bgw0a
-   ys8EmIE3BXZhxykP9PLpmb6S20wAgylnTnkZjUjrsEI+ZLTZvAzhVrWjL
-   XK09f10D0P+lcaqep2rwld7jn1XMQYJQGoOccDeOAY1k3mE+HLeV34Ou+
-   Q==;
-X-CSE-ConnectionGUID: QE0emKUxSkizTQWf69pJUQ==
-X-CSE-MsgGUID: LZ2JZregTJi3Q5cyRP0ZDA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5084794"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5084794"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:19 -0800
-X-CSE-ConnectionGUID: 5zjY3jUxSP+tlFqp02t/1A==
-X-CSE-MsgGUID: 4byRZC1GSP2noiDT0gxxAQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13561923"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:15 -0800
-Message-ID: <e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
-Date: Wed, 2 Dec 2026 10:07:13 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=W5i5mLks;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=iWCBr7Ei
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796234854; x=1796839654;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:content-type:mime-version:references:in-reply-to:
+	 message-id:date:subject:cc:to:from:from;
+	bh=s6JdsReaKDLp7Z3PQFFAjhDDwEcmmu0H7ORkpWtC8z8=;
+	b=W5i5mLksR/8fQcqyEUFgo4Nqv8UQ0nejrkhI787Xrvv2kTfTgqygpwX98Z6lHdGSFRYhrc/v0oTfH
+	 hWZtAscGrhQQEKydqmnXceio49NGF9k8FTmeycYzXOGvg52U/yTgJlO2gqvuo0v5kv/kwdKVENlyeH
+	 oO2mI0Uu5OdipSpKjLMja+RdFrrWo6GOOwet4T+0t4UtCZKMrBDgh8ssUGz0b4MvC2aAJUmLbpnd+Y
+	 Hky8/K29ASejSieuBeXNnbSQOprLfd6iv5KnNL9jhy1BYBFEn1TklCT8lwmvkADf4vApTtPvMonjan
+	 wp4OabCNNDo4JreghBQrZZ2e0/TbPEA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796234854; x=1796839654;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:content-type:mime-version:references:in-reply-to:
+	 message-id:date:subject:cc:to:from:from;
+	bh=s6JdsReaKDLp7Z3PQFFAjhDDwEcmmu0H7ORkpWtC8z8=;
+	b=iWCBr7Eiif/k48BUO8l3JNmQVRliWD13p2cmOQ7L8hwICXc3LBZ+aN8itzRMRf4FW3CLkAoMJ1saI
+	 V20vM3iAA==
+X-HalOne-ID: 3e000450-ee7b-11f1-b0a1-2383db88516b
+Received: from localhost.localdomain (c-5eea5fec-74736162.cust.telenor.se [94.234.95.236])
+	by mailrelay1.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
+	id 3e000450-ee7b-11f1-b0a1-2383db88516b;
+	Wed, 02 Dec 2026 18:07:33 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Yury Norov <yury.norov@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	Burak Emir <burak.emir@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 1/2] rnull: support 64K pages
+Date: Wed,  2 Dec 2026 19:05:30 +0100
+Message-Id: <20261202180530.825141-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <axAy76kn7CqAU8vQ@yury>
+References: <axAy76kn7CqAU8vQ@yury>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -73,115 +92,44 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: David Laight <david.laight.linux@gmail.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini
- <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
- <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
- <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
- <20261202174146.2a41aabb@pumpkin>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261202174146.2a41aabb@pumpkin>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 09:41, David Laight wrote:
-> On Wed, 2 Dec 2026 07:24:13 -0800 Dave Hansen <dave.hansen@intel.com> wrote:
->> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
->>> Also about the masked user access path, the principle of that path is to
->>> be branch-less, the whole purpose was the remove the test/branch from
->>> access_ok(). With your new check it is not anymore branch-less  
->> Branches themselves are OK.
-> Sort of - unless they get mispredicted.
+<snip>
+> > A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
+> > storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
+> > structure that is allocated anyway, with a maximum length known at
+> > compile time, then needs a second allocation and a pointer to follow,
+> > or `unsafe` code that wraps an array with `Bitmap::from_raw()`.
+> > 
+> > Add `BitmapArray<WORDS>`, an owned bitmap of up to `WORDS` words of
+> > bits stored inline, which never allocates and dereferences to `Bitmap`
+> > like `BitmapVec`.
 
-My point is that misprediction alone not the problem. You have to pair
-misprediction with an attacker-influenced access. You can put all the
-branches in the world in to a path, as long as the attacker's actual
-access is neutered.
+> BitmapArray is a tautology. Bitmap is already an "array of bits". So
+> unless you're talking about 2d bitmaps, the name is wrong
 
-Look at _inline_copy_from_user(). It's full of branches. But, it's safe
-because all of the paths to raw_copy_from_user() (the potentially
-exploitable access) have mitigations.
+Well, this is a theological thing in some sense. One may argue that a
+bitmap is a _vector_ of bits, so BitmapVec is also a tautology. I would
+prefer we didn't go into that rabbit hole.
 
-All of the paths that lead to "goto fail" are safe because they skip
-raw_copy_from_user().
+> > +/// ```
+> > +/// use kernel::bitmap::BitmapArray;
+> > +///
+> > +/// let mut b = BitmapArray::<2>::new(100)?;
+> > 
+> This is simply wrong. On my 32-bit box this wouldn't work, for sure.
+> Check how DECLARE_BITMAP() works in C. It doesn't take the number of
+> words. The same holds for every other bitmap function. That's on
+> purpose, because one of the main goals of the API is to decouple the
+> data structure from machine specifics.
 
-The can_do_masked_user_access() path is safe because it masks the
-address (mitigation #1). The else{} side of that check is also safe. It
-has one path leading to "goto fail" which doesn't do
-raw_copy_from_user(). The other path has a speculation barrier in it,
-which makes *that* path safe from bad speculation too (mitigation #2).
+This is a good point indeed, we'll rework this patch to be rid of
+machine specifics. With that said, this patch came as a preparation for
+the fix to rnull, and as far as I know, rnull doesn't even build for
+32-bit ARM.
+
+(We may want to fix that, right @Andreas?)
+
+Med vänliga hälsningar/Best regards,
+Vitaly
