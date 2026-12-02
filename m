@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796250921;
-	b=JCcrYRM3CIUYudv+22hU6VtUwfAXYNk5nZkKn6EQF4T6xx4S8uk71cYQG5VxCirV9mS7
-	 EZJrRNg/gHuXdMuhiNVwy9e9jlaUm1f5Scph+X4wISklblYzI58UF8x8/oYXyUNgMVSGh
-	 RJvY3K/47u5fYn+OCOpXaJV2odpdth+ouY83sK88AAUKNml0sZT+Nwb0yxA8TqCovYrAH
-	 Naie6yBrAxrCJA0Qp1qCJ2Zoj5eyXzlBnBMuU3PHIZPPBh/XgIqR4QjqpKpb9SlnsIRPS
-	 utdtUlus5WAfT03ylSstRpxtBdXzRUsgP2Zc5OOLKTdCVTAsdn9t2cEJ1ruEoZX4E5A==
+	t=1796251000;
+	b=f31GIwVj2AsYCXCcZ5fly9cAPXXYntpnA3PhbwY8kttUCerDdEWMucS+eYYDfLFDqSTy
+	 MVuKjM8fFHTQW9J9FobEqdvOb9wyOACKxGvzQyUJ+ayY8dIBYuK6QFebEWpO07MMZiG78
+	 LdsKpnRHQteYdbmdAe0zVpPmTVpWxUcZxIz8Xbcm3z4r3Gim1qpKIeeGdiTMU/MImF7mZ
+	 l2FtDCtD5UC3+rbm5zr15coPV/eO7xV+qztYbVDc3tzhvtDs9dJ+o8cn7XkR+f9shqa9G
+	 gNHfDNHN/PhBnzSS+fECUve1iItyywaIdbSRGWLT8Vxcq90i6l+3Eiw/jMwu9PAs92g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250921;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=0UoX+1B77ivfwAyjUvwur1XLiS3rzQ8dO79SqMb1aUs=;
-	b=0VZEuCx41OEPOupHdRaJuuihg7Xvi5uKqSFnB03B9cNx1BVtvHEhp3LiASwCpkCgmS/E
-	 vfPsxpHtqlXCGj1heC+PnjzpX+bs27ByaRpGMIfEY103ZS5VHIHle2eblK9P+eYdpq5Ql
-	 /3GxCORdxXDZvFSKCSImQNie6NKWzL+20/0NyAWQzEwooLJDIMFyfV2hpcJngXOMsVK5A
-	 kZEMSw+ZtaI8p+bwxXujbBYoPeaAIuLaWpYt3kE8RoU7W5pyCbreDypsxvFClVQOL369i
-	 q+PYK8e7Ze7Ph1zwxh6UHK4SS0E5Md/bSMJCtjMHYBHzzycbpCI2htkAiuUUvq0Cj9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251000;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=vUsk/8dVgcqOizwkTDEmRZK4jdCPD+QZMF6uxbqZMC8=;
+	b=oKy7/xiPOG/K+3y9mztcUUl7GtQYmyuX5FoBvTv3tqaLuwXICCFOkW+MvirMQoka062y
+	 gEdIdbX2DGphQ2Y2byHngp7lGTwtIhvGLqO3eQqLxu4vSzCQFspw1LEpyMOMEoxm3lRAZ
+	 e+79rX/MA7xsXzITOP8tuZmnzNRBnsJU0bVwOKyqV6BhXCAK8Wz7DTGvUXjmaVHbrfdxS
+	 492ay9td2hSKI6koQruzdOcCPQ7XDcApt6ANcuYfJZYTQu2c34NnVjmUztFxFennprSW4
+	 /5WJa589HVaolkg/4Vumjq4dZWi3UGTEJw3nLkaLHcsOjMD4oSJxuLsZA+I6rOCt9nw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kOvU8EVT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB02606A322;
-	Wed,  2 Dec 2026 22:35:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kOvU8EVT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796250920;
-	b=iDMEVBQb4SghZBMqZ4bUAS6WJHkk4sbW2Q2AtbPaUbXEw9vrIXl4MNXrdoDBHkhI9TU6
-	 9SlZzCoNhmJ9qD6tdSnG1nGC6HkmBq5aClu7wJRNRdRI0mR2qQan5oCeb2TmkXhW4zdKD
-	 6ceAe9cZSxSWvVGs9DS+MHAY78LwM4m9fvzZsIFvdoiiZ7BYEZ4oJNQFfOqIgTV+7Jn8W
-	 Dy0zWIQdFCuhIAM4yika9SxkHGY80ssoBHjHxCvYPQ1eQB45nsSBj7maeL+hJZrVU8yCv
-	 boSoNVD35GGND1k1GFSBH8OYOUCYmNLhnwpSXU7gyeli9MVHz8VJMeD0N8toOHIum/A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796250920;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0UoX+1B77ivfwAyjUvwur1XLiS3rzQ8dO79SqMb1aUs=;
-	b=fP1/s1qut6dciXSfICBauCvAFV1YZyEL1JWrVsCKFcfJiadJHW5lserHGpklxpbDCgaB
-	 CvqGgHL/GrG24LxcRG4LT63IaN+9u0seYal6b5PVaa2nSNvDIPzzlpIGT4laNIxbmaStZ
-	 Aiub8AkTTs1uSbrRdJftKUAR6+KaMFvDz6fStjl9ENcptMQSf5+Ezm8xGWbFeDD3F8aUA
-	 EvwR/9BiaZORRnC5FE8x2fWymjlsKVmdX4LPQ7Hij3LRZe5ZZsFGpQaX2KsRFcw41da9u
-	 ZJWfnaBnIhsaSIdf0axUjktOB6CFOV0IlUGBgHbP8bBtDI6A9QoxU1aLrrACXUGNmJg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=jqLi6cGC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E6CE11F0089A;
-	Wed,  2 Dec 2026 22:35:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796250920;
-	bh=0UoX+1B77ivfwAyjUvwur1XLiS3rzQ8dO79SqMb1aUs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kOvU8EVTJm12uCfDZLMaHZB3RTHH+7dJX/k+oCLvGJYkwPiVT3/2+8n+rd5XCltOK
-	 IuMZu6ItOKJCzitt6adCa/RNnctbuqhXELlrDSu7/0MOV6dJECNEhz9iJAoDVHrRip
-	 y6NAU9goWWX9VqrsUpDBd6oM6A+nvtokhq+FktLZn/0XiLNsN0D+L+dcmkmhlyRPR9
-	 zVHuvR/I+zs/Xi25pADe0MF8bkdtz6H9t4KVA6k9oCSgem3RHU008woXthkaexkTgN
-	 7tMBB5vS5u7ayo/NS7v7ElRU0q1fOd45X2wlvDQxooYOTuxoWJa0QO4lPSTK4gz4hT
-	 K+iZj5sgUI8Qg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B0154F6B7;
-	Wed,  2 Dec 2026 22:35:11 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Wed, 02 Dec 2026 22:32:57 +0000
-Subject: [PATCH 6.12.y v3] block: Remove queue freezing from several sysfs
- store callbacks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CBB606A32C
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 22:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CBB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=jqLi6cGC
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67da69e7c31so15582653d50.3
+        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 14:36:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796250999; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iDXhx8YXZvWGZ//O1fioNDSpzK4tEHMS6Ey8KmH1QfK8qBqClHOGByIUyLAFLYDs9e
+         NroxACO0mbkj79vkgJ5ivJQI4H1KnkbmgA+348ZTuOg/rOPn41QAylitC+qooyQyKFKU
+         phxEYyShZ0PnxLUG+rddxqt1KiWasAn7A+CVqSJrvtOncN2ZPX6DSi0R8TCTTSuAdvr1
+         GQdk19UsV02cyKUINry3JzeouyMCsdg812gOSaWgiLXDKpu1XkNOFiEk5N7G3/kKo2G5
+         vNqLW8vLjawhJajdAInePYoe/zgNLM9obAjzre0wlHzks1BrSsFaXu/eP3civnuyXpr+
+         PnoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=vUsk/8dVgcqOizwkTDEmRZK4jdCPD+QZMF6uxbqZMC8=;
+        fh=20BskcVDZIHrMTKqsRGIoCQqGQoZzn9FfDd/HyWoL4Q=;
+        b=kRYVSHVX5kEY8yG2fRmCz1zTcFjNz2h17gQv4HX2ZuBhoB+6gM64D5EK6vIrE1oZKT
+         FBjtJ+Y0c0E0BuExI8axADTI7gfgvS7lVEedM3jETbgqZg8UdulK2R61H8nZLFgN1snA
+         J0HNDENtKrvO84r8V4Uu6PuAGe79HkJlMzePTrhXKWNFcoYkoS7GQ1wWMrmMdOfmhPks
+         L49h4x017YZFd02vGUBiyclVOPr2sA8Fi1yVluZ7If8swduJo+dqgffFvoyN1yc8epu4
+         YhDRlrSScFWj/2Jq7rffrlHwbzAWH8fQdFoI1eRK0tHIUDAfPdtokng4WB33UeLS5z1+
+         lcqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1796250999; x=1796855799; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vUsk/8dVgcqOizwkTDEmRZK4jdCPD+QZMF6uxbqZMC8=;
+        b=jqLi6cGCwpG73LR9OfhN4OoBP+fjIkQ0l7utSUe5Z8vSihycgWNo7+pdhkgKM6lWkK
+         aML/7YMoRy5saYclwvjWZTm9lR2cYbKAITE0CLW+rSik3RQkzqsXKs4M1cgbOjHM1INE
+         N3AGYEAnX+3EiEVby15+D/6pMZS4k3thsJ9Ik=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796250999; x=1796855799;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vUsk/8dVgcqOizwkTDEmRZK4jdCPD+QZMF6uxbqZMC8=;
+        b=QsPi9mrb5OSfDzD/UEn6fpxlhgnl7CMMTkdJqT74zhWCUNpJM5dYZB7zcG1MvkHnLv
+         jOG0J6/eyENvwSPstvbmierVLEUY09yh/n/5WN6HdDMZp6TktwZ3qTGPShdAKHLWRczc
+         hYqMEoBk0vidm1ka3k5MhIymTXe0UG2sgJbTgwhucD4MvzBjg7xBNxMiSqrCndL+I2/y
+         2/LL+cWjT8NkQYYXsDc+WWOHZlSu5wLkTJ5dqnNzjd4SvyrnD9nuMdPIEuSXimhAi8Y8
+         91EbP0fIE4YbuwybXjAiqfx3WfFSf4V0ybHt95EgQD/JHWMw9A0TKoi/vxnjw5BBcOju
+         0zYw==
+X-Forwarded-Encrypted: i=1; AL+hErGh3YkLsr5C0LzFItSpBToknosq0RGQACMSxySAHdxvON56o/YRh8NR6B5qXLxhHvAEQUD47G5H4yKKyg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pviA0jBW1N8vsCSoqd6dUAdzXFdMurZGe5dIukYIWHjsXBWJs
+	yEElrnRTG1QTAy/Grnsf6shWAQD8RWLGBCO0NikJr4ufmxLLDnKuD7P5JjhvwdhtBoQGy6GqfSI
+	qSrntfyqxqJHOu9cAztjvsSc5kyUngmJO9dZgcoa/yg==
+X-Gm-Gg: AZFdTZdbjiFKnD2Z4lKxBGV+DhqgsvkUevel292N9KwAL6K9KgM8VU0x4HbPqzWNGU+
+	jzUkDiwP+QS+7/vC8ylGOfkpupNut1d4x4sAD8PBQB/PfnxFvU3A/XcY0aHyVwo9ph45vPhtDt2
+	L6j94+tuidH/cxmJO8AWIYgN09jpOCQO7XeywqOGsx9rJn5JbeRT1wcqfpbqowuZGcwnm+HMxFL
+	SaPwNKYs3m1wxmdm8pAYa9itiQ6WFfBaVJXW2181IMxlbMA8Id9zfY0+OSSfPsciB2PoKp1ulTr
+	R4hKJfRscJ0kPUMHSrZIFu0QDlJg66pMDc+g4Kpa+HNV1BOHWbre8hWA7NPPmC5S84Oig+5CseD
+	2qXSYJAJo1iReO4Y+x8MTPUEWfBh8fJ7+sBL2zr4NsQjkEQSVSqdM4N1mo2VrYOm8uT2RS0j+C1
+	9PMO1MZlhh4n2ZmMRkqaW4cGovb77pJRWjvS2JbzGCz0Um/zcEYYwXRMseHf7uF3L+rXxB2qnUz
+	M9vupbeuSoCeXKjCSaa9kKNd/+Lk7XUENVH
+X-Received: by 2002:a05:690e:128c:b0:67e:8104:676c with SMTP id
+ 956f58d0204a3-67e81046993mr8986678d50.85.1796250999293; Wed, 02 Dec 2026
+ 14:36:39 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 2 Dec 2026 16:36:37 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 2 Dec 2026 17:36:20 -0500
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,225 +106,33 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-blk-612v3-v3-1-ac10f766d1b5@certik.com>
-X-B4-Tracking: v=1; b=H4sIAJicEGsC/z2NzQrCMBCEX6Xs2a0mlWB9FfGQn42NlqRka1FK3
- 91Ewcsw8zHMrMCUAzGcmxUyLYFDiiV0uwbsoOONMLiSQR6kEkXQjA8sbunwJNVRON/7Xjso/Sm
- TD6/v1gVUK2T7huuP89Pcyc51qDaNZkKTdbRDRUzRzSmNWPn+fwDb9gFSfuoynwAAAA==
-X-Change-ID: 20261202-blk-612v3-82641df9f9ad
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Wed, 2 Dec 2026 17:36:16 -0500
+In-Reply-To: <2026-12-01-1-daily-reply-0018@kernel.org>
+References: <20261130-blk-612v2-v2-1-135ec32566d4@certik.com> <2026-12-01-1-daily-reply-0018@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Wed, 2 Dec 2026 16:36:37 -0600
+X-Gm-Features: Aa3M54rigaftvfwgxoAQICTKHLdx630IhPf0PPFgdEtyKIk1H-zWS0pi_Kra0uU
+Message-ID: <CAFaZ9epC_aJLzY+fUhe8na1DCrOju0-4v6hbWy_mwKnMWOWHrg@mail.gmail.com>
+Subject: Re: [PATCH 6.12.y v2] block: Remove queue freezing from several sysfs
+ store callbacks
 To: stable@vger.kernel.org
-Cc: Bart Van Assche <bvanassche@acm.org>, Jens Axboe <axboe@kernel.dk>, 
- Nilay Shroff <nilay@linux.ibm.com>, Christoph Hellwig <hch@lst.de>, 
- Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796250776; l=6788;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=XTph++v1VZ3U4boAEEHrhJ9b2KAR+25YD16aJ6YlzKA=;
- b=my3ZHHyP+SrnYCC2CAnWZd/nnZ05LM8Zo6usj+SlXCkmPaJ0S+uKC6oxtv5bYtfAzVlLFsBQF
- vX658s6LVhIDMhcP9+zj4o8xFsjC6uHbkfDVZkiW2/74wS/8LY+/UtR
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Cc: Sasha Levin <sashal@kernel.org>, Bart Van Assche <bvanassche@acm.org>, Jens Axboe <axboe@kernel.dk>, 
+	Nilay Shroff <nilay@linux.ibm.com>, Christoph Hellwig <hch@lst.de>, Ming Lei <ming.lei@redhat.com>, 
+	linux-block@vger.kernel.org, 
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Bart Van Assche <bvanassche@acm.org>
+On Wed, Dec 02, 2026 at 01:48 PM, Sasha Levin wrote:
+> queue_ra_store() on 6.12 took no limits_lock before, so could you send a v3
+> that drops the lock (keep the WRITE_ONCE()) and names the two folded commits in
+> the backport note, 5e40f4452dc9 ("block: protect read_ahead_kb using
+> q->limits_lock") and d23977fee1ee ("block: remove q->sysfs_lock for attributes
+> which don't need it")?
 
-commit 935a20d1bebf6236076785fac3ff81e3931834e9 upstream.
+Good catch. v3 drops the lock, keeps the WRITE_ONCE() and names both
+commits in the backport note:
+https://lore.kernel.org/r/20261202-blk-612v3-v3-1-ac10f766d1b5@certik.com
 
-Freezing the request queue from inside sysfs store callbacks may cause a
-deadlock in combination with the dm-multipath driver and the
-queue_if_no_path option. Additionally, freezing the request queue slows
-down system boot on systems where sysfs attributes are set synchronously.
-
-Fix this by removing the blk_mq_freeze_queue() / blk_mq_unfreeze_queue()
-calls from the store callbacks that do not strictly need these callbacks.
-Add the __data_racy annotation to request_queue.rq_timeout to suppress
-KCSAN data race reports about the rq_timeout reads.
-
-This patch may cause a small delay in applying the new settings.
-
-For all the attributes affected by this patch, I/O will complete
-correctly whether the old or the new value of the attribute is used.
-
-This patch affects the following sysfs attributes:
-* io_poll_delay
-* io_timeout
-* nomerges
-* read_ahead_kb
-* rq_affinity
-
-Here is an example of a deadlock triggered by running test srp/002
-if this patch is not applied:
-
-task:multipathd
-Call Trace:
- <TASK>
- __schedule+0x8c1/0x1bf0
- schedule+0xdd/0x270
- schedule_preempt_disabled+0x1c/0x30
- __mutex_lock+0xb89/0x1650
- mutex_lock_nested+0x1f/0x30
- dm_table_set_restrictions+0x823/0xdf0
- __bind+0x166/0x590
- dm_swap_table+0x2a7/0x490
- do_resume+0x1b1/0x610
- dev_suspend+0x55/0x1a0
- ctl_ioctl+0x3a5/0x7e0
- dm_ctl_ioctl+0x12/0x20
- __x64_sys_ioctl+0x127/0x1a0
- x64_sys_call+0xe2b/0x17d0
- do_syscall_64+0x96/0x3a0
- entry_SYSCALL_64_after_hwframe+0x4b/0x53
- </TASK>
-task:(udev-worker)
-Call Trace:
- <TASK>
- __schedule+0x8c1/0x1bf0
- schedule+0xdd/0x270
- blk_mq_freeze_queue_wait+0xf2/0x140
- blk_mq_freeze_queue_nomemsave+0x23/0x30
- queue_ra_store+0x14e/0x290
- queue_attr_store+0x23e/0x2c0
- sysfs_kf_write+0xde/0x140
- kernfs_fop_write_iter+0x3b2/0x630
- vfs_write+0x4fd/0x1390
- ksys_write+0xfd/0x230
- __x64_sys_write+0x76/0xc0
- x64_sys_call+0x276/0x17d0
- do_syscall_64+0x96/0x3a0
- entry_SYSCALL_64_after_hwframe+0x4b/0x53
- </TASK>
-
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Ming Lei <ming.lei@redhat.com>
-Cc: Nilay Shroff <nilay@linux.ibm.com>
-Cc: Martin Wilck <mwilck@suse.com>
-Cc: Benjamin Marzinski <bmarzins@redhat.com>
-Cc: stable@vger.kernel.org
-Fixes: af2814149883 ("block: freeze the queue in queue_attr_store")
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ adapted: skip store freeze, omit 5e40f4452dc9 lock, fold d23977fee1ee ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v3:
- - Drop q->limits_lock from queue_ra_store() per Sasha Levin's review.
-   6.12 has no sysfs_lock -> limits_lock order. The stable backport
-   of mainline commit c99f66e4084a is 1645cd7fd42c.
-   Omit the lock inherited from 5e40f4452dc9 ("block: protect
-   read_ahead_kb using q->limits_lock") and retain the timeout accesses
-   from d23977fee1ee ("block: remove q->sysfs_lock for attributes which
-   don't need it").
-
-Changes in v2:
- - Rebased onto the current 6.12 stable queue per Sasha Levin's
-   request: the queue_io_timeout_show() hunk now sits on top of the
-   queued sysfs_emit() conversion and only adds READ_ONCE().
-
-Tested on the mirrored 6.12.119 tip with the 807 released 6.12.120
-patches and all 527 patches in the December 2 6.12 queue. The patch
-applies with git am --no-3way. The base and patched allmodconfig W=1
-builds of blk-sysfs.o and blk-settings.o reported zero diagnostics.
-The patched kernel booted under KVM with lockdep enabled and passed
-24 sysfs checks during NVMe I/O, including io_timeout, nomerges,
-rq_affinity and read_ahead_kb. SCSI disk removal and rediscovery
-passed during read_ahead_kb writes with no lockdep reports.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- block/blk-settings.c   |  2 +-
- block/blk-sysfs.c      | 19 +++++++++++++++++--
- include/linux/blkdev.h |  2 +-
- 3 files changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/block/blk-settings.c b/block/blk-settings.c
-index d72a283401c3..1a173d443750 100644
---- a/block/blk-settings.c
-+++ b/block/blk-settings.c
-@@ -21,7 +21,7 @@
- 
- void blk_queue_rq_timeout(struct request_queue *q, unsigned int timeout)
- {
--	q->rq_timeout = timeout;
-+	WRITE_ONCE(q->rq_timeout, timeout);
- }
- EXPORT_SYMBOL_GPL(blk_queue_rq_timeout);
- 
-diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
-index f21de1898ff1..55eff38c19c0 100644
---- a/block/blk-sysfs.c
-+++ b/block/blk-sysfs.c
-@@ -92,7 +92,11 @@ queue_ra_store(struct gendisk *disk, const char *page, size_t count)
- 	ret = queue_var_store(&ra_kb, page, count);
- 	if (ret < 0)
- 		return ret;
--	disk->bdi->ra_pages = ra_kb >> (PAGE_SHIFT - 10);
-+	/*
-+	 * bdi->ra_pages reads are not serialized against bdi->ra_pages writes.
-+	 * Use WRITE_ONCE() to write bdi->ra_pages once.
-+	 */
-+	WRITE_ONCE(disk->bdi->ra_pages, ra_kb >> (PAGE_SHIFT - 10));
- 	return ret;
- }
- 
-@@ -342,7 +346,8 @@ static ssize_t queue_poll_store(struct gendisk *disk, const char *page,
- 
- static ssize_t queue_io_timeout_show(struct gendisk *disk, char *page)
- {
--	return sysfs_emit(page, "%u\n", jiffies_to_msecs(disk->queue->rq_timeout));
-+	return sysfs_emit(page, "%u\n",
-+			jiffies_to_msecs(READ_ONCE(disk->queue->rq_timeout)));
- }
- 
- static ssize_t queue_io_timeout_store(struct gendisk *disk, const char *page,
-@@ -701,11 +706,21 @@ queue_attr_store(struct kobject *kobj, struct attribute *attr,
- 	}
- 
- 	mutex_lock(&q->sysfs_lock);
-+	if (entry == &queue_ra_entry || entry == &queue_nomerges_entry ||
-+	    entry == &queue_rq_affinity_entry || entry == &queue_poll_entry ||
-+	    entry == &queue_poll_delay_entry || entry == &queue_io_timeout_entry) {
-+		noio_flag = memalloc_noio_save();
-+		res = entry->store(disk, page, length);
-+		memalloc_noio_restore(noio_flag);
-+		goto unlock;
-+	}
-+
- 	blk_mq_freeze_queue(q);
- 	noio_flag = memalloc_noio_save();
- 	res = entry->store(disk, page, length);
- 	memalloc_noio_restore(noio_flag);
- 	blk_mq_unfreeze_queue(q);
-+unlock:
- 	mutex_unlock(&q->sysfs_lock);
- 	return res;
- }
-diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 33f5b16c0fd9..eb60179e3b36 100644
---- a/include/linux/blkdev.h
-+++ b/include/linux/blkdev.h
-@@ -460,7 +460,7 @@ struct request_queue {
- 	 */
- 	unsigned long		queue_flags;
- 
--	unsigned int		rq_timeout;
-+	unsigned int __data_racy rq_timeout;
- 
- 	unsigned int		queue_depth;
- 
-
----
-base-commit: 11e8de895f1ebb9bd42824b16be17271cbafa0b5
-change-id: 20261202-blk-612v3-82641df9f9ad
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+Thanks,
+Dickson
