@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223758;
-	b=109qq1Qoffgv3XbTimz5tc2X6VGcVSlgmTQ0c42TuqRbuonLekjR9ABOgIkin6s55XaC
-	 mFsCc4nb4h4cOCS4YfSh79kFvn88ROxcCIWJEB7UA2/fKB9nE4Na1XyGe5x1//28qF6on
-	 5i9OSEQBHgkA6ub7xcOQl90064ULDhsBWSxDlCu+RuARkEBzUlqIRwF5xiUZgdVUeNVYF
-	 g1zAjSmB0fNbq0VIkvZSIgnGtUCMuZG2/eAPWRNPKr1sNG975KBfYXxipXl8VT+qvW0sz
-	 k7SjKmDyiP8QoNP3rElTf88rn+UJSUttz/Kze1NgYYX7ll89MAF6/jFMQtAcKrReEJQ==
+	t=1796223909;
+	b=JqfbUVAoaHBrp7RguKqpckA2fz1XGE9V+WLjSS6yuIcFR6GLrdbovf1qAlWlFlW4WD6j
+	 Mnp22C/E5TxLajTcWlG/lQsAFhcgooXr47Ed7xqFiCytBGk1bUbJItn7pkaVbwSsyEIpx
+	 qYqkLMuorRNud0Z0wdeepEvy5AGOG7LLlz1Peqk9/8sxcLb4ce4peUmGXe3rknnMPHD7A
+	 BN45KOHD509VUFYCOOi7BtBEmFJzqAuwXX8V6qUF24gNRIR+cA75bIQrAhyJ1bjGFiGyj
+	 ZOXD+SjsIGN4C9Zj55/BNnoyVstbEB1Lfc9wzge6JB6aLlKuhXARJ0XZBGZTJkSWtNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qDZNhQqTLiJF1VwiSCbsu2KRCKCLE0ZjS6V1S4mZcHQ=;
-	b=x4ty++svkIjBjEYF+m9brcMyyFhOKNdvOAqAb++lK2RO+XOgDijEHk6rHMGL95tGk4N8
-	 E+wH+SCZUAq/JwqCYTd1MIvZuJgrA2y752XOTKOI2tbRkEuoeHMm32NkAeGm3SEzbCE8q
-	 Nz5hQZ83AigiP9Yw6jVsqF/jwrjMbq84rOzbYShw8EWXHzi2bVg9k2XRpisYBZUeag379
-	 FgVGbtnHW5lVdPdaIpXk+VVDIpIkG6ohZNPKIiaosj5IkLbxSf8uCCRYcno+BUtyw7PC+
-	 MI3wbD1fCMLhUPnJOm8yE69pN76m1cYRYSX8yFCgXPh4GeVVHZbPjOZQg3f3/JYCLlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223909;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
+	b=wLpSs+xqHw5xs/Y2M+/007gC9vl2imUbTzQ/lQOSBGp2KoYi2kI6MPZCx1pZG986R15I
+	 seiCsvpBh4tKJOUBhR9zRpYw54CU6bJ1cL/PhXTPgvifU0QHWIVBdp864QqCFmmrBxS0q
+	 5qP6NK/RZ6D8lIrMmCJiEK+Xrt52zWaj+OPNKTanWId2kV3aY/VZnINCQMB+YTEgofZAq
+	 5XtK/K4BcYNBYZtDAeJk8FaiqXm0TfV+0L+ZvpawvSaVWyzk04Z4by5x9RPA0TdUN6kw4
+	 NuE0dtyHlmv7ui56tLL+5NKu2fPbsqz+daGvMI9Dls8SmZLsP3YJPIZaJ1bv8NpQmLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Zsp2fb6B;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD91606A32A;
-	Wed,  2 Dec 2026 15:02:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD91606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA12606A322;
+	Wed,  2 Dec 2026 15:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Zsp2fb6B
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jfgwY5PZVz1XMYJf;
-	Wed,  2 Dec 2026 15:02:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796223755; x=1798815756; bh=qDZNhQqTLiJF1VwiSCbsu2KR
-	CKCLE0ZjS6V1S4mZcHQ=; b=Zsp2fb6BAaXwHTw1ttNVrJxysPrGGOV7BnApYJlq
-	QBTPDCDvxIxrehBjeDHh6H/nUe921LHXDHLP0k2FJ+6obKwfOmG2chHqZF5dSBTF
-	02+wkn7mYgpU6VVWBWnqCd6VptfjtAbnjO4PfeEd+JKCbD2E7Blnns5PWxUZf08o
-	rcReHD+0O3EJvan1Ywe3xgRbCQPoSsQXF6tuQigQdhI+hoUuSWRdsgEf5PJUj9Hc
-	Vhb9bEx2CTVbU0LtGgCsdsb1mgAF6Q6aelZlaZLgHc1UjV8ksqXRKfmGtuvosx7T
-	Fn4Rkz5YkEfpelN0e+RyUyyySTiMUiiM9qwhaGtW2doWmQ==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id WLYECsZUtrQa; Wed,  2 Dec 2026 15:02:35 +0000 (UTC)
-Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jfgwV5nzhz1XMYJg;
-	Wed,  2 Dec 2026 15:02:34 +0000 (UTC)
-Message-ID: <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
-Date: Wed, 2 Dec 2026 07:02:33 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3500E1F00893;
+	Wed,  2 Dec 2026 15:04:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223908;
+	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ONb3FUWH1jNxbULVFXZZD0cPgZkB3i5SuLU4tuJbXOyZcyGtTCoZxH7B3oMko7XN3
+	 qVbnU0GaRJCRZh9JPXaB9meD1FskBdu83q5U1pqdw6wCqOMVEo9lrBOW9ieXNXO5Me
+	 L50d2useofWwNM86rgRBj7jRlLkJMgLDZZI98gTCCXMPsHIfyP8iB/einvP189GH2o
+	 jtPthSWxZ3ehqd+kgh2un8Yg8syyakoEQedxofMv5nXULF0scZ1ZtcCne3yHstdEU+
+	 f4Ijph3l981X+zKFqK8tHVX7s2n72xWHAtI9mdnEsES5a0BjQCxvNi7cRqDHQqcK6B
+	 C9CH8qfeFPP+g==
+Message-ID: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+Date: Wed, 2 Dec 2026 16:04:50 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -71,56 +52,126 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
-To: Thanh Nguyen <thanhnguyentuan2007@gmail.com>, Jens Axboe
- <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org,
- linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
-References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 8:15 PM, Thanh Nguyen wrote:
-> diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
-> index cc7ad189c..620480e33 100644
-> --- a/include/linux/sbitmap.h
-> +++ b/include/linux/sbitmap.h
-> @@ -185,6 +185,7 @@ static inline unsigned int __map_depth(const struct sbitmap *sb, int index)
->   static inline void sbitmap_free(struct sbitmap *sb)
->   {
->   	free_percpu(sb->alloc_hint);
-> +	sb->alloc_hint = NULL;
->   	kvfree(sb->map);
->   	sb->map = NULL;
->   }
-> diff --git a/lib/sbitmap.c b/lib/sbitmap.c
-> index 4d188d05d..59879e27d 100644
-> --- a/lib/sbitmap.c
-> +++ b/lib/sbitmap.c
-> @@ -119,6 +119,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
->   
->   	if (depth == 0) {
->   		sb->map = NULL;
-> +		sb->alloc_hint = NULL;
->   		return 0;
->   	}
->   
-> @@ -132,6 +133,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
->   	sb->map = kvzalloc_node(sb->map_nr * sizeof(*sb->map), flags, node);
->   	if (!sb->map) {
->   		free_percpu(sb->alloc_hint);
-> +		sb->alloc_hint = NULL;
->   		return -ENOMEM;
->   	}
->   
+Hi James,
 
-This patch looks more complete to me:
-https://lore.kernel.org/linux-block/d8da37180d44f60c0d4345683bfa2e3a2cfb8335.1795999192.git.bvanassche@acm.org/
+Le 02/12/2026 à 03:39, James Houghton a écrit :
+> Hi everyone,
+> 
+> This series comes out of a set of bugs that were found in KVM where the
+> kernel can sometimes write to a random process's user memory[1]. Sean's
+> KVM fixes for those have since been merged, e.g. commit 2520694e6048
+> ("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+> They are still required with this series, as they also handle the case
+> where the VM is destroyed from another process, which this series can't
+> detect.
+> 
+> We hit one of the KVM bugs in production, and it was challenging to
+> debug. This series makes such bugs, where the kernel is doing uaccess
+> without an mm, much more obvious.
+> 
+> The beginning of this series includes fixes for similar bugs found
+> through static analysis with Claude Opus 5.5.
+> 
+> The main change in v2 is where the new check lives. Following Arnd's
+> suggestion[2], it is now in access_ok() itself, plus the masked user
+> access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
+> accessors, instead of in each generic copy helper. This covers more
+> (e.g. get_user(), put_user() and clear_user() on most architectures),
+> and makes most new user access code get the check automatically. See
+> "Changes in v2" below for the full list.
 
-Thanks,
+I'm a bit concerned with this change. It impacts hot pathes. All has 
+been done to get access_ok() as light as possible over the years, and 
+nowadays we are on the way of removing __get_user() with the argument 
+that access_ok() is so light that there is almost no difference between 
+get_user() and __get_user(). It looks like your series goes in the 
+opposite direction.
 
-Bart.
+Also about the masked user access path, the principle of that path is to 
+be branch-less, the whole purpose was the remove the test/branch from 
+access_ok(). With your new check it is not anymore branch-less
+
+For a very simple function like:
+
+long mytest(long *ptr);
+long mytest(long *ptr)
+{
+	long val;
+
+	if (get_user(val, ptr))
+		return 0;
+
+	return val;
+}
+
+Without your patch it is:
+
+00000000000030b0 <mytest>:
+     30b0:	39 20 ff ff 	li      r9,-1
+     30b4:	79 29 04 80 	clrldi  r9,r9,18
+     30b8:	7c 23 48 40 	cmpld   r3,r9
+     30bc:	41 c1 00 14 	bgt-    30d0 <mytest+0x20>
+     30c0:	e8 63 00 00 	ld      r3,0(r3)
+     30c4:	4e 80 00 20 	blr
+
+     30d0:	38 60 00 00 	li      r3,0
+     30d4:	4e 80 00 20 	blr
+
+With your patch it adds two memory reads to read paca->__current->mm:
+
+00000000000030e0 <mytest>:
+     30e0:	e9 2d 06 58 	ld      r9,1624(r13)
+     30e4:	e9 29 04 b0 	ld      r9,1200(r9)
+     30e8:	2c 29 00 00 	cmpdi   r9,0
+     30ec:	41 c2 00 24 	beq-    3110 <mytest+0x30>
+
+     30f0:	39 20 ff ff 	li      r9,-1
+     30f4:	79 29 04 80 	clrldi  r9,r9,18
+     30f8:	7c 23 48 40 	cmpld   r3,r9
+     30fc:	41 c1 00 18 	bgt-    3114 <mytest+0x34>
+     3100:	e8 63 00 00 	ld      r3,0(r3)
+     3104:	4e 80 00 20 	blr
+
+     3110:	0f e0 00 00 	twui    r0,0
+
+     3114:	38 60 00 00 	li      r3,0
+     3118:	4e 80 00 20 	blr
+
+
