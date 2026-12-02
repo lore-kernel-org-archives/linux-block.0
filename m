@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231018;
-	b=2YP/hxcslu1wsSKioyRizwwuMlywyto+vEL6Y4W6HNs66r8l0bJ6CSsaqky0ASH2BNg6
-	 fksnY9ziBvYKS8OKPTM7YqVhtbFpmDeIaKQv15BOheDc+p5VelHqUSli171zurdicoRZk
-	 J5amiVK2/neB+CTZ2WBvv7Hf1smT0y2mOkdQeIgZmoV/e9sGqmj/EDrX6ldq9yDxQAmQ7
-	 vsdym2PnL9sjfs7VNR42zR9peORKb7zSd/fiwgoC/eTYmcus99nRdZh/DaQa5SJV6Kj98
-	 kujtBm9UUolp9RKsK2rjkIegk8GZYyg3DBqq9tEt76Gz0G2blHjjWm2gyc+nLNxv41A==
+	t=1796232279;
+	b=CBo/7jYN0d5E4tCzpHwLWQ4Wj/CMV6BqkcvWHaEyyIpAOB6L8SyPevRJotCYCDaXh7Z2
+	 3qn7Qf510hu6GjkFsM62ccrG4fxxFo7EnzsWo3XWacgr7XknDIYFmfT3BbSEI3X3//e9P
+	 I6maAU+mr/+9WQ/QXM7g/Y3V2J56xzNtxnqpvsGu6F11VEgSk4/jxqEhrASGiCIahSgxB
+	 GjMmHk6trUXyb7farjFfkNSMvSMoVN9PkvUgzXf5I/3Qg+W7O19UsZmg1N0l83nx1h0df
+	 xkLL8EMU0dhmBvAeNyh8fyD6CMLmEzIVCzQGKQP1l1Me4Y3m1J7nL0uYEOhqBRExNyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231018;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=M295/1dwdRFI2Gu2RuSYRZHiRNbG81XMCqPIdMnWPE8=;
-	b=beTuPYaT0v3DyP6+BXKtDvT4dXmnag80EdGC2oh1k0uWhtMmiej7DQXyXpo75/Wa4gyu
-	 hFDWlGXlm/hYT6AcL/qr5c19QdBPLqrUMoz0Ob7pm8mgdeJBF5h0GG6b1/vSQEWlRcseI
-	 +0yCJ1OJydvVUmMlMXY3cAKu+3jjV+qvuo4Q8xaUXNK2VQ5xLv/3Ge3+CfjSWS9x33IAv
-	 djkURhHRfnnh5mpslhIdHwOh3ksM1wbrk3EFoWIbK+/LzdXh8KsGL3L5eICfTXdGF2n8U
-	 kdpRgMnKocsa8WoVnvjBU+Zj03C/fcZt86UJcSfPQRp2N7NlsZUSmfHhu3Oxar6780g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232279;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=raU2f7Qxu9wnN/w9iLmHiHWoQMo+Xxvkfkzx+1pYcao=;
+	b=js6X/F63eDvLlSfgu1ZXZXrNJ0NjGlWb+1kEgWiOrxvOyjxVDWCwTXigZoNXpybZE3cx
+	 +AoVzAW/tVIM4x1Pst8QWgyVzRlCfLhUujbaX/aaUGUmZnBmLJAOuyXn28D4A+1yDHX2M
+	 qoti6T2gGefExoSxfZcSMTsM0H+PBojp3jclU9vgxnoY2BgzsD5wfqeeXmoeyG8HtRSlD
+	 dZ6Og9WqLmRtd5HJ5COWvVJxQp8T3uNdvw8+wzT9Ms9rM5ncaDv9dUMzwp6Wmq83FNRbZ
+	 uzAENJ451TvwTUlFp4kob0N5G8ghvlirGS1UQ8EdMJMEWMZdVm+KWrK27TNlE6m3dGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LB00RbXx;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=temperror header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=yWzskG8i;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=1Vt8YY8K;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABFF606A31A
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 17:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AABFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9563606A331
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 17:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9563606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LB00RbXx
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38692f62b22so3378411eec.0
-        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 09:03:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796231016; x=1796835816; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M295/1dwdRFI2Gu2RuSYRZHiRNbG81XMCqPIdMnWPE8=;
-        b=LB00RbXxwUESG8E1RHuhSdJsMoyk2Q/EutZD7jhuAbRw4wWJVFlQRgMp5X3ROzfslZ
-         gWT1hyzjjolL1Zoo+dDjzKk1Wnag846sDN8MerQpS5d6zaD18PLvXU4bUOa3PEZoGhkU
-         EM1J5B+el1MA5xIufuPwR/23vuiT1y8T8jLFTeCsPvi/SrNkjEJ3kvxEGZgHwBxCtKkP
-         Yngyp8BQF3brFnfgweEqWUHvZRBHWWidgk19hrbo2SFhxknQlLiez4dpF3cYeOC1rOC/
-         78OwaDNiE/nZ5sIwMGidcSE/V3Z2qFYtL1F9kEgjiMYzakRyNtYxRRsgE69r8xv6kf89
-         4HOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796231016; x=1796835816;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M295/1dwdRFI2Gu2RuSYRZHiRNbG81XMCqPIdMnWPE8=;
-        b=TAcvlTpdNLL7A435Q1tHxpjP5k2Lk+JEbqvq8qXzjL6HIupnPPDOGGr0Sly3awNLf9
-         gP1M8hl6kuMJmve+nBckYVCQohlCJV8EIgrze5DVnCgluWK9AzCXYLNw8bdofcFI5ap0
-         qhtYrzWT0o3cRfkiJQfujwmwdCPyMa8EPYYPmvppJ35uWu69Du51/13PmTYqOqXiFrys
-         6MexhlQbbsP1PgEs9qk+xMBwnzzI1nGWsgXr+QVskorMZTXpjMNpR2yPX+7hOi93GOFs
-         saDTDI+DG4gWB5eRTbw0SBniA+qYjCARtVDlDUC/e8KhvB8uqCGksE9dwdn1afDRA3SM
-         Hj8w==
-X-Gm-Message-State: APuU4Z9+kZERx4M2plW/l8c3JwgV5lM9xj3FWyRx7uVRAYMPw1L+/Q2k
-	YIP9m3yoUrU1bWhneZVsA/Mdc0yzZTrvSsn0mFGPFNtPKsIglWPxJA15QPjOHWiCGfA=
-X-Gm-Gg: AZFdTZd4j1lJ1sMeGqNSgwQMSjYUzz/oXOabBbqPIsLPsBSTx7mQmM50B0/u2xE8wd1
-	S9sdzBeIsi7lJ/X13Nrsz2eV9Lq9/CjBoZA6iJpCpA7NFy2ne4lHWDggCTkCOpz2ihSYb+yMo+z
-	v5py6NJbvhcF8bbP7/sV0U5ULYp9OgdGfljGV7Vk7dS+KtvpJaRevPb0Ofe5ZEX3JeCVW01AqIJ
-	Fp0T5LVlx2gKRO8FEX4Gt8BWpZh+j6GVZMSmKw0uuRgwZO5Bq8Yd727Fw2iCKN+JwU+dAgunTEh
-	T8hFkinkMw5B8rx/gHHD29AHGFrxx9BhkiA5CSjGveZNI9VYWdgohnl3zJFijyX8MWoYwMzNvmY
-	F0//8gMvlubrmdUiVCyD0LVlEnHvGr0s+eb1u0aMSt7xfWpgWmdBrRJi+qZFBazUXfuF233VB1j
-	Rc/jofljHrImsYN8UYH3Wi3MdxEyjR40NBVqxWyoc/jYojv1hgopuh7JTdAxCbbfOr7PvlqTmAW
-	PDPcNzXa2KkGQ02ZT2OvtymplE1FTK9/mJ8KN5mCA0y3bPKSM84IwUR7hn1we0lOa04x3Ptfb+J
-	l8h6U83/4NO4IBz4Nqz7oP+tLNTj50FR1f9JWQqcfYoe7MshTVZwrZlccCQXvPddgA81Ez3wy1D
-	8uwHwQLJzyIIWGJV6VDCwOQcjq6DvG5pETv4zTJqbM6OQfsKQ
-X-Received: by 2002:a05:7301:4606:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-3856f54aecbmr41278312eec.27.1796231015653;
-        Wed, 02 Dec 2026 09:03:35 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm33488833eec.22.2026.12.02.09.03.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:03:35 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: linux-block@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
- syzbot+01c4f5314d8c18f22177@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- "Martin K. Petersen" <mkp@kernel.org>, Ming Lei <ming.lei@redhat.com>, 
- Hannes Reinecke <hare@suse.de>, "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <d8da37180d44f60c0d4345683bfa2e3a2cfb8335.1795999192.git.bvanassche@acm.org>
-References: <d8da37180d44f60c0d4345683bfa2e3a2cfb8335.1795999192.git.bvanassche@acm.org>
-Subject: Re: [PATCH] sbitmap: Clear alloc_hint and ws pointers after
- freeing
-Message-Id: <179623101459.89333.8272521147064381902.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:03:34 -0700
+	dkim=temperror header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=yWzskG8i;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=1Vt8YY8K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796232270; x=1796837070;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:content-type:mime-version:references:in-reply-to:
+	 message-id:date:subject:cc:to:from:from;
+	bh=raU2f7Qxu9wnN/w9iLmHiHWoQMo+Xxvkfkzx+1pYcao=;
+	b=yWzskG8iul6ZmwyGYlzJbfgo9ztShhJHenF3ijRvRV+P96/CZ/foGQ3tXjNe4t51s3Qp0iYlIVxX0
+	 uBDQPvhsOhVOS4SqCH+u5R7e4fxvE+yCUSF0Sa2PS9B14WzmBw0e0LxHwnrmW99psKsyF+uizsohin
+	 B94uc0NQ5eJHhg02XSD9wvd9/ROPZPcRn9AR7cHtWgWbkPWUXuhJdOp5X1QfT0MiS/X2ZgBEBtBzIL
+	 p6iqTKCN4NImA5Qkk8CBLZzNlTt5FDd8Chn6Zfb725LxQ/GWV1YS2hHINgRx0YI1qlz4EeKTELMnJI
+	 dMcef5Xzq0R7r8nMOdCmx8+j2yvX4sw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796232270; x=1796837070;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:content-type:mime-version:references:in-reply-to:
+	 message-id:date:subject:cc:to:from:from;
+	bh=raU2f7Qxu9wnN/w9iLmHiHWoQMo+Xxvkfkzx+1pYcao=;
+	b=1Vt8YY8KcjE0aYqKFn2jT2RuMH7iX2x9BbUt/RQMxUqL+mJVNQtuSagzmTAZLgDWQBzCwGSUh4vQT
+	 bYuNNvmDg==
+X-HalOne-ID: 362da506-ee75-11f1-abf0-2383db88516b
+Received: from localhost.localdomain (unknown [2a02:1406:24d:bb7c:2e57:60c3:5c08:1e37])
+	by mailrelay1.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
+	id 362da506-ee75-11f1-abf0-2383db88516b;
+	Wed, 02 Dec 2026 17:24:28 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Yury Norov <yury.norov@gmail.com>
+Cc: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Burak Emir <burak.emir@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 0/2] rnull: support 64K pages
+Date: Wed,  2 Dec 2026 18:24:16 +0100
+Message-Id: <20261202172416.528430-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <axAnotdYZ0ZevLEc@yury>
+References: <axAnotdYZ0ZevLEc@yury>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,34 +92,23 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+> > rnull does not build with 64K pages: NullBlockPage keeps the status of
+> > a page's sectors in a single u64, and a static assertion limits pages
+> > to 64 sectors, while a 64K page has 128. This also affects other
+> > architectures with pages larger than 32K.
+> > 
+> > Patch 1 adds BitmapArray, a kernel::bitmap type that stores up to a
+> > compile-time number of words of bits inline, never allocates and
+> > dereferences to Bitmap like BitmapVec. Patch 2 uses it for the status,
+> > sized for the sectors of a page, so that a backing page still needs no
+> > extra allocation. This also resolves the TODO to use the Rust bitmap.
+>
+> I'm #3 in the To list, but I didn't receive the 2nd patch. How that?..
 
-On Sun, 29 Nov 2026 16:41:36 -0800, Bart Van Assche wrote:
-> Clear sb->alloc_hint after calling free_percpu() in both
-> sbitmap_init_node() and sbitmap_free(), initialize sb->map and
-> sb->alloc_hint to NULL up front in sbitmap_init_node(), and clear
-> sbq->ws after calling kfree() in sbitmap_queue_free().
-> 
-> In sbitmap_init_node(), when kvzalloc_node() fails to allocate sb->map
-> after init_alloc_hint() succeeds, the error path calls
-> free_percpu(sb->alloc_hint) without resetting sb->alloc_hint to NULL.
-> Similarly, sbitmap_free() clears sb->map but leaves sb->alloc_hint
-> pointing to freed per-CPU memory, and sbitmap_queue_free() leaves
-> sbq->ws dangling.
-> 
-> [...]
+Beats me. Both patches and the cover were sent with one command. ;)
 
-Applied, thanks!
-
-[1/1] sbitmap: Clear alloc_hint and ws pointers after freeing
-      commit: ddca9a36858827c444debd532a911d722355ff52
-
-Best regards,
--- 
-Jens Axboe
-
-
-
+Med vänliga hälsningar/Best regards,
+Vitaly
