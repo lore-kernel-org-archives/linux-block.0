@@ -1,104 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796237987;
-	b=X0Bz8WWZ4vvTKXtyNhbRg2mB9f2JGIFn1S6bArkgQCZ/Txz3vBH3tj6lsuiDUbvOahGy
-	 DNG7TZmt8/lDX9uhLkoJlLDxb+abM+qSaaOM6JE1hykRg2c+IkFSI7i8WDw6NH5AmLH5q
-	 7sylCwUmIAh/A3SYBw5I6o6wmZJPUKvd08iQ0k/oiiQ7nfNJhVswNqMjtFYUchzs4PxxV
-	 jebHrgMq7wLG6wW6cSPriZvTNIAYEDUjitSrtTqekBlFrEghSKi4v7qdm4otZCF8p1j8o
-	 GN6oujiW0TDux7pBAw4hNHuQMYhMT4j30tiUFw5brwynhrIOVnHqRbE5xVknOksdEeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237987;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ooOENSg9CsPC2k8DaLjqoOXGTX3LWdbKxic6iTh/Og8=;
-	b=ABGNeD9+4wkx3fVqypYQEfdco/Nr+92Lw6l+Bs7UCVIon1tnZhrQKJfV5+WCI8oXJZod
-	 Oe0PPq2fL/riccS2xmufWEo2tQG0zM3NjFemma9kOoiXqzuAUZFTD/LumCDGIr/oMC5hB
-	 VqZCb9djDlgT3Nww4LrLXiM92JlyZvOYwqpgPoEW6v1obc1j94K0AUdLTPLOYq0bbUZLX
-	 pbd+Gm9SFSkZu/swsD0cDELBtEMRXOAx1gfDZb15sAdxjERHYtXSx2xuTt07EWV+GRvc8
-	 igMWcL/oLRP+agfCdBkQ3x+vlBCRbLGE1Xqf18xeN3C4aNhVMowzcHdz6r2eJ4nMDXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DZDTfnSQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.38
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010038.outbound.protection.outlook.com [52.101.46.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796238030;
+	b=D6f1Ndpo5wYqf6gLbB9BXZ8rdiqUw9B9Koy2UnINQssTq12bAczzOOPRvanTMsKQb0Cx
+	 37FuHB+tQT2mxFBx2Adgc81ccjd1OXsQ9nywWORWfrD00Vw9uSp+vTocLYdfq+oRu5W8x
+	 a1TpE8k42trgLaILo5UO7zTP/Uvei+7U4K1KMcdSUi3bv/ZKSq42JImFpWf88JQk3NG27
+	 Lh7+qhacorv/C7azG7TRwCHI3jE552Qks6qLrXSJa4lOdoJwyFRdiWIHNx5FZYHCIs/bU
+	 Ruqx/6dwfhV89rXx0TejYlUvNKA1bPzXRmlrN5E/uFBByBidUa23TqFpddUWUKtynJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238030;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UoQdeQvFK/CQKA1FerFY8qfpk6Dol2UHcLr9pp66/0U=;
+	b=igX+CXg1JKB/UnbOj3Gj12AETg1ewzGRhH1rvAdILNHMnZW4B45c8rthjrNlk1GlBijW
+	 UGEwqsS9duNkbGIelFRf1OXgyKlPHs9LQMqmtZXXXDJHqdOS1bVvhrR4ALYA5rrzcivXg
+	 /e7K1YGZazuQlPnikuFPigUqkUE5lYY5sPg3Uo06PpMjh6jLKF/0g6wbAwA0AdjWh3q5P
+	 ysCAdDJ+PM7C53q6BtI/BQhTsR6sTjTB8kd6YkIF/IB+mk32ihGwU58yfdUoOlKNnMwzO
+	 opyxd7h86i0zvYa4CiWYRd5+KvEje3m1wMr3xV+WOZzGvmTnKr+GeQaafNasyU71EdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P756KL4Q;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E36606A32C;
-	Wed,  2 Dec 2026 18:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E36606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E897606A337
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 19:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E897606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DZDTfnSQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DEUIECf9nDZ98tt7kybxWoYDIcJuUYUQ/k5VNTIg3CBcJeqKmOEBfIgVTsWYcnblm7F9NVzDND4LRi/bUuY1ZoVQ2aqP+KqwUf3zN+GJGqHdix2GW77uQUrtzeRVZ7HwhxXb7KOgVVFDf1DdBx2l/V5XqODk+QEypFTf1zOkMiCgPjxvSkshql2HvqJVHsEqp6GtDlD6pt+ePuO4CvqG5VZHUa8iUhAqbSmMOVTHh1068snKW5Cs3eB+6/LFgk3ID4AnKDO11DFc1ZI1A4LDFR3eOAt4ZFTFX0sdcOIp8PtUPoCWm2GpH6Wek/DderlQCCNAVVussaH8t/MH1o1iew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ooOENSg9CsPC2k8DaLjqoOXGTX3LWdbKxic6iTh/Og8=;
- b=UDM9mYitiu89iQwBrldfu+7CGyx9fAC+2G3AW474VaQKoiu+V7bJ3ekZCVgvxEs57J4GLMGVgNvd20XbIhRGwgFUXFMMN58ghXLAE/+WgesX5bCa6hBvzywMn3EDeJ5lI67AqUYR587WI9M91wYW3TNjY8MH+6+YIDd3eIyQ8t7Fgr1aU7s41teOGSxqBQcZwRBGFVnQM0iVyHeloVWvjVvGT5e3DhTSgOUAR/nk2bXx/6tfFoOGLmxhzFx79XaTgZbYjoEwqp8p6hpV6IXTJj9biQnwgs5GiKXfQmufLr0A6IESOoq5fsj1xTYXVX8JiFD951cE6xCnOlNWaYV2VA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ooOENSg9CsPC2k8DaLjqoOXGTX3LWdbKxic6iTh/Og8=;
- b=DZDTfnSQ4wT0R3/RjtfRx7bJemYwFOEVN3vN0YRfNnfbbcrzkYkA90geFExnE76GpkT1CjmW+t2oMMWkqwOBv949QaQuMOE95FQL7SU1J+v0vJUtlexoFMznV3UeW2CywjiZsF12bZG9iSkiJQL4aaLwdTFJmhoFjoPlG3deDzGqnpuVg2tSzM1XfdIqx6qOpk/PtrPQJG3H5f5WTumX/thbj+7b3GKn9LKQQDxmWO01jG2eRwujqTVMueuTsiu7sEvXYfUJcg7qqpN0fZ4h8b0Jeu1d1HWXLv+QRxWYRKcbEVfLUt1ETCylsqxD10twyp/s++hY6hdXjpIRPFe4PA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by CH1PPFF9270C127.namprd12.prod.outlook.com (2603:10b6:61f:fc00::62b) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.10; Wed, 2 Dec
- 2026 18:59:39 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 18:59:36 +0000
-Date: Wed, 2 Dec 2026 13:59:34 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Vitaly Wool <vitaly.wool@konsulko.se>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>,
-	Yury Norov <yury.norov@gmail.com>, Jens Axboe <axboe@kernel.dk>,
-	Burak Emir <burak.emir@gmail.com>, Boqun Feng <boqun@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH 1/2] rnull: support 64K pages
-Message-ID: <axBqlhDjiOaWK2wH@yury>
-References: <axAy76kn7CqAU8vQ@yury>
- <20261202180530.825141-1-vitaly.wool@konsulko.se>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202180530.825141-1-vitaly.wool@konsulko.se>
-X-ClientProxiedBy: BN9PR03CA0161.namprd03.prod.outlook.com
- (2603:10b6:408:f4::16) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P756KL4Q
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso128289845e9.3
+        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 11:00:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796238029; x=1796842829; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UoQdeQvFK/CQKA1FerFY8qfpk6Dol2UHcLr9pp66/0U=;
+        b=P756KL4QzrGsaoJDy0J58bn7gO6lalom3lcWG3P2AVbxgd067au+HhD073Iw/1pB/Y
+         wMceU1z7BPlzn5UWivUojioy9KnkI5i9qH2qouDriFKsapAyQC6ay12RxC4q8OiJbtTk
+         5OJRYDbhkK2RlNbrNOcH96K7CtR9I5n0Nv8VYiwXNjDm42axAOW9F+z4Ov9LFFDGnfHr
+         kQfHyM0IjWHEVHwC4gAGN18ZMZ3zM2H+GvC9HgGJSfbqkIc9AxqpCdkqrqR7jQDQ6MsC
+         i3Y/CvY3vxg5u9ta92uxDWTIzqYxky92OIJA+gLYRWMgFtMao5ea3JDqZ3xsANr4GTmP
+         wbNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238029; x=1796842829;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UoQdeQvFK/CQKA1FerFY8qfpk6Dol2UHcLr9pp66/0U=;
+        b=W6owzMUUJ2Nb4NzNjOfLHay8T2MZzYSzA7UlFLqIlHGOz2GIJDBZ2LuSsfp+aujeJg
+         ID+w5Y9J9t2MRbZeTstI/kAVy7OcTkefK62LGK5LgrF6/ELMcH55mnWpDLYYcuv7vQam
+         BZWXjygDOET7BdsFBQCU5PnvR/7+GXmNzSzjSDFQO2JRKjT06uLk6x1PuhiDCl6RBqtz
+         UdbNN0xitjI9KJGgdvk53j5qkwRlW62R2duXhLvZGVPAaydx2B0veVmj0lVWhuUn1sgz
+         VMj9OZc7LnIzpJO3xEO0IZRi+/1gmLsd701pJRRB+zkc3mFWMYEqG69lk0N0ixvVvmVe
+         nbwg==
+X-Forwarded-Encrypted: i=1; AL+hErH+8Uh5oyAjU5qc2p+nd/QzZWY510+1EHWe23hSxJ+Ow0rmPqEIVAmskYgWY0CV+bTxhxHCzt4o/5B1nQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SoGSO3d6740xc6fljN1e2CifCvr4+uQ5KHDAcBB9P53s1phZ1
+	R42Dw+oxz7Ns/aqbpOF6aWqr0GdzuaGVLimAZlYETWlZloqs4n+Y6M0l
+X-Gm-Gg: AZFdTZf2FWo314ObrvkRtXp5IuMmvmV1ltpnlqBNN/uBu3g9iQALn4xzzW+wXMJ/TS+
+	SEzCvkYGeH2Lp2rMd56nnsos8HHEoIPLfqn1zvGqRol0Aznq1efInvka96YPEyorhtqoJOYqM1b
+	Jf0EkRfcC/fz2eWzakGlhGXZBunMsZir8wNG7W6mimWsVJqQ5eqKEuO2wg2pkk5E4NtAtlRt4QX
+	Aty/A/baxh2AYYf4yejZyNABbeUUjMmf/nHsRfA5Vebp+wAxLF/iCyfC7FruNzuOGYi2E+4p4ot
+	KlYhcexk5WWSppZlrts1hLLyceLIoBqd2cPOpCgTyjqar54L/z8LCMGbvQ2Azi5zQIhU/JN44EA
+	MMNvdIda5DiioUMt7uMHIK8CPdzT/QcQA7SkOaso/rDVmDkjY/rXIF5vcqYYXsXxP0eddnRZHWO
+	Tp/Sc6M2z0y2DuaC0SdaA3CkN6TiwkZcW06VcR3m8zB4s1mxjRGCfncjrg6Z8xa8h5tElrH1Sfn
+	Dbctkf5uY/y9C4Srow7dwwKYKKMuNS1EZzbtyv7eArzie+p9wzxPkvmmHIKudyeJlcuo1DTrW6K
+	u5eMaPBFjfdmjrao2Kv2ExjAywHFmYdfBgxwsX1mWwczgOCckjBqDPqMJJ5ngr4A
+X-Received: by 2002:a05:600c:46c4:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bb888106damr844364535e9.20.1796238028776;
+        Wed, 02 Dec 2026 11:00:28 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc9f80c59sm85003845e9.1.2026.12.02.11.00.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:00:28 -0800 (PST)
+Date: Wed, 2 Dec 2026 19:00:26 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, James Houghton
+ <jthoughton@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe
+ <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
+ Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
+ Nguyen <dinguyen@kernel.org>, Simon Schuster
+ <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
+ Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+Message-ID: <20261202190026.2b1de6dc@pumpkin>
+In-Reply-To: <e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+	<b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+	<20261202174146.2a41aabb@pumpkin>
+	<e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -108,79 +129,52 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|CH1PPFF9270C127:EE_
-X-MS-Office365-Filtering-Correlation-Id: 871f212a-90a8-4ebb-100a-08df50a668fa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|10070799003|7416014|376014|1800799024|366016|56012099006|10067099003|4143699003|11063799006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	9S299WlIgZYz4jTEz39C3cvIiRQBY8XIWBgX0BYAPXGLEo2aTyXdZgJHqOc76ZsgEUB4gqJBGVjGwaAIJVXROYTWkv6RPfKraLI/RwfkMns6m/232lW/GqmeATJcCgy9B4WQ4LpJAD/TcRcqjntLHgNzjJx1vsVU98UQ3B3O3mXhFhGHzg4aCOJTGGaQIcbCiXSRpt+bRQUHIPsKBxIyV1W+o4XEPsGQ/fPZb+ugXxihm/dzIyDnxS1ywoKiIkjxDm3a1Sz90kyAB+8ZXTX2s0lzWjgQHj0rYZCt3Md/KXiPIquQsjgJwdC2AZpBuvgSzSLg414r6X7Vuhkbd74nAi5nHU9H5qYZgvAeOmB35R03A4e3wpgd87r+cBenan6mY/p+hYhnu/G6zvwKjy2Jet4Sjq4YexIn9WaxSiQyZ83HwmDahNPqK1ZkzfPRC3vF/LjUeIlb6dFKgW+Fqkpx+omMhW9YRG1LfrA77cOT2o2BM4Z61w1w9N/N/i8Gl9sWtym8805ZZX8iiUmuuoz8urKMBMuaLcV1+TETcnow0WGQLiTxpjTC27JEFysTOm/XV0xTnRwoaOh7PLuCPI39aUHshIvRuU365kVqGWgK5ZmdJAPfwPVCQEmwL7Ms42br+/+X33t9794Q9Ruix0X/iN2WPfe7MMsvfbJtroOe33I=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(7416014)(376014)(1800799024)(366016)(56012099006)(10067099003)(4143699003)(11063799006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?zPu4JKrJ1kadIqyGLZnA/gjAzjKBzzBFEWpju7zLVfa8DYYw2zgVsJGVWNeP?=
- =?us-ascii?Q?yyaMpuNIVIjObIa/lI9kgW+7iIUF0SYRhUYIToRuTqxe/AzgHhEv45hynjyS?=
- =?us-ascii?Q?IYQFiCuE8kmsH1v5fxAny5Ow/DtTn3er4F3IUf5eoqGnOIKFoTH6BS4MjzhV?=
- =?us-ascii?Q?YNdbQEGTP9fYkRifTIByVuVIhmVzwm+vTgw38Drw/kPAmat1RLhv2TzQqlYb?=
- =?us-ascii?Q?vaaVIpXJRPKWN0vAOvN2Yo7v5nkBASyZst5CuPDyjfO6U6V/uxMPnGMlqWK+?=
- =?us-ascii?Q?SEmdq+/1cPZZa08YCMUddiM+0xFmWN/Z/C07KX02Bmzt/HE2P1TAQ880ojhF?=
- =?us-ascii?Q?jwT0RTiu00/C3DF61Sp05UPlEkFhX9bP76W5RiRSG4CcEL6cT/PNMphycY2s?=
- =?us-ascii?Q?yMJl20pvmQWKphiBotFpmETyasXihR8j+QQ+daLJZJKkxkidYDXb0Q+gfnwo?=
- =?us-ascii?Q?PdW+diV6GOCHKJJs8mg23AxXP3G1yy+9rRXJF6qwXvsiKFH83Zp9jUPxpLwA?=
- =?us-ascii?Q?9pkO7aGZEM4sbWcgGgG8Tcbot/rdmc5DmYGyzXTkebrDZQHsNSDDzusjtoc/?=
- =?us-ascii?Q?f0/tzaRqpCj52gKvrVk/aYNuSjIdocPSk5nvpBjtXV4n675RGf6qJmEUSm+K?=
- =?us-ascii?Q?c8qxUQSKEyLXEhYSKvH80HGmKQ7ie6gxOxfcv8dx8I5LxkmYWQ1kEkgWQmNH?=
- =?us-ascii?Q?6q4mLSAqeo+NScQ+M7m+DwSZl9EbEQXbCKCcmkWUO04hFc57FxhSrzeyXkom?=
- =?us-ascii?Q?11OsdMukxHnAmNb/YgaoofLiJVGWhgV/Ht6zEiss2qsTmwNbkWRA9w3TRUKD?=
- =?us-ascii?Q?BJzmO26X3Twu7LSt6c6RBh98Az+XFpdAxwrJVJz+YRMMdHxZbOEZ2yajAUXC?=
- =?us-ascii?Q?Gf8MSKkpXW2EYLeh5p5GCLz7J1OCBGsWT26w0jnsb+14HUUJ7F3yLL7AfhNa?=
- =?us-ascii?Q?GXJ9cEWFCQ2neBApdSbMB4eDZiTh8drYbSemgowpMWuLQ2SbOHD5/MwxWJS3?=
- =?us-ascii?Q?HCxaob0P1wZHU1fyfcq5fc4wiJ7dFbU/pq03tteT04CllqXAAOA7bLFRQeJt?=
- =?us-ascii?Q?nuL/qygPuTQT+CthDg8uch9st89CLtBd6AoFHyhM3E3GuJS9TL/YI5wG7hsv?=
- =?us-ascii?Q?1oJkq3h/Kk6iApR++yY324FkDUrCAf3sue1W0I06tMycjpzi3xD81hkVYPeK?=
- =?us-ascii?Q?tAHo2pxvYDkTKiEd7hKiw7PiWH0qvF/YrWorHcgPw9t+NN5bm9mscGHYOTOp?=
- =?us-ascii?Q?1Gw8cOrORqIsktSIVHxOW3nJoFSAR6/7cMq2Sd2xepc6YrwSv4isAHBqk4iW?=
- =?us-ascii?Q?0ZeNpYlgEJoM/AUz6orn6sLKkUQNXm+yeCEMv1aw08oIzSqMDeHuFwro5nju?=
- =?us-ascii?Q?tfFCUb6Ypo2g5HlW6sCpMvb6JyoaweXYsksGFhjMRogYznb4u8nqYlau7n9a?=
- =?us-ascii?Q?1Lvn9ufNuAsIrjkWos1oBkbfYEhXamVzQt+8X7aS7R+RCqlENLZZoj5BXh1B?=
- =?us-ascii?Q?rSoXw9LNdJjFEW9paiX9KfcaRbAUuzzba0vdkjKj78R7OwUapxs9v9bPVwZ2?=
- =?us-ascii?Q?zCpthWecDxXqf3jJlcT+7YF0X/hRCWAlacsEMMyOTtbL8G8MvuFKX451yL3k?=
- =?us-ascii?Q?MkZBtKYI+yNQVopcCgffFhtwze0KQlQpIgGCufMyXn/dFux+0KOBy6ZkHsn0?=
- =?us-ascii?Q?Pe9kcP16YjNrMJ1vMzBti/2s3GYOrRFQpm1a+pLuRdwjqd6EaTtl6T1iQDWZ?=
- =?us-ascii?Q?cABDMZX0XprRCjbZ/PJUAsz+sx7JTolD3zPKoetUcv8I6TB0Z6r2?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 871f212a-90a8-4ebb-100a-08df50a668fa
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:59:36.7299
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UsLDvxuF0CSvJmVzkU1Gf8FGfi6sC/vIBPhr0btwLct0nRrdTL35Z+tz5VUNZXJ/KMgi8TeqaVFoQJyqeYPyoQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFF9270C127
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 07:05:30PM +0100, Vitaly Wool wrote:
-> <snip>
-> > > A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
-> > > storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
-> > > structure that is allocated anyway, with a maximum length known at
-> > > compile time, then needs a second allocation and a pointer to follow,
-> > > or `unsafe` code that wraps an array with `Bitmap::from_raw()`.
-> > > 
-> > > Add `BitmapArray<WORDS>`, an owned bitmap of up to `WORDS` words of
-> > > bits stored inline, which never allocates and dereferences to `Bitmap`
-> > > like `BitmapVec`.
-> 
-> > BitmapArray is a tautology. Bitmap is already an "array of bits". So
-> > unless you're talking about 2d bitmaps, the name is wrong
-> 
-> Well, this is a theological thing in some sense. One may argue that a
-> bitmap is a _vector_ of bits, so BitmapVec is also a tautology. I would
-> prefer we didn't go into that rabbit hole.
+On Wed, 2 Dec 2026 10:07:13 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-That's true. I overlooked that when BitmapVec was proposed. The
-proper name for it is BitVec. Feel free to submit a patch.
+> On 12/2/26 09:41, David Laight wrote:
+> > On Wed, 2 Dec 2026 07:24:13 -0800 Dave Hansen <dave.hansen@intel.com> wrote:  
+> >> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:  
+> >>> Also about the masked user access path, the principle of that path is to
+> >>> be branch-less, the whole purpose was the remove the test/branch from
+> >>> access_ok(). With your new check it is not anymore branch-less    
+> >> Branches themselves are OK.  
+> > Sort of - unless they get mispredicted.  
+> 
+> My point is that misprediction alone not the problem. You have to pair
+> misprediction with an attacker-influenced access. You can put all the
+> branches in the world in to a path, as long as the attacker's actual
+> access is neutered.
+
+I was talking about execution cost not speculative execution issues.
+
+> Look at _inline_copy_from_user(). It's full of branches. But, it's safe
+> because all of the paths to raw_copy_from_user() (the potentially
+> exploitable access) have mitigations.
+
+I can only see one (x86-64) - and that should really be optimisable away.
+I think the code is basically:
+	addr = addr > KERNEL_BASE ? KERNEL_BASE : addr; /* cmov */
+	stac()
+	asm "rep movsb"	/* Aborts with rcx != 0 on a fatal fault */
+	clac()
+	if (len)
+		/* failed */
+In the non-fault case 'len' is %rcx from the 'rep movsb' and zero
+but the compiler can't optimise it away.
+	
+David
+
+> 
+> All of the paths that lead to "goto fail" are safe because they skip
+> raw_copy_from_user().
+> 
+> The can_do_masked_user_access() path is safe because it masks the
+> address (mitigation #1). The else{} side of that check is also safe. It
+> has one path leading to "goto fail" which doesn't do
+> raw_copy_from_user(). The other path has a speculation barrier in it,
+> which makes *that* path safe from bad speculation too (mitigation #2).
+
