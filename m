@@ -1,54 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.26
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160865;
-	b=qiX0NJ8lMEuJMAqpVSc9rye8JDnXaEmGW4e9LuFlWI1DOxhZ8abfrPvlikz/qeEcOEUp
-	 k+TkEdwWAXVEqrInqUkEQRqUN/Sai+8R8UCIdk8sC/yUK7Y+6QaQ9IBsWLeT9/y4XnF9p
-	 vru1xs1ZLgVFxy5PXz39R22zjZayzX0Nv0RonTtXq2AEwnUOdlwBRa1yR53fy2SgeBj6w
-	 gXhBiUw3rGu/CqABzpnsGvXLMgo7iNAkXPaXPC2tBa3BF52t7+RJKPp8p45y0Ckf1bcHA
-	 EgF7xbSA6/IODXSmcYLdwtUaNp2AFjLnZ9YCg58di2hKVFUY+n6aZj4NQLtExQhwGlw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160865;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=S6UyIG/qtmmz+gS5dhwP4NDtUXqfLbuTahCTWX1UCZU=;
-	b=h3ecKjLR5SVtq301zJVXR8FkAhb0Rf4YSAHzOLnCXVOqzwgtPIktlsaY8ZINhilqi+D2
-	 Y9XFe9rB6IZ/xY63o71X/ABzdvH/GTli4T7Zcww24ChR9OVxxWHuPhcsUmhYdHPTnRIXm
-	 OO/cYiuTWSa9y3QwY1cTwSAqzGEI/SXJblGZgJkMQy9YhFjwwwTaVGK3ovT0c45+9Qt+v
-	 ftr9c/hGXE88j1k7tXkXzH5L70Vfi7rtYcVoWEbnLdwC4blTMQD8Eqlj6NcFbniV0BO4u
-	 0iitsispG/gRT4DKEt+FEAncgfvfoQsTccmvJ7jX5lOf5k4UtHGy0owThPfev7EEk4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uPwgPhYC;
-	arc=none smtp.remote-ip=91.218.175.26
-Received: from mta0.migadu.com (out-26.mta0.migadu.com [91.218.175.26])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.71
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796169708;
+	b=DFR+93nKjRj7LdNLPvThxFPW8ZshMmXdxsKDCYGTdodbPdhp8qEektEtBR44woxJJiiW
+	 yzLRtw78LkDIuT+jT/UfFnd6QIeaT/c0vzeIb6BiYIy83zYe/V2z2swcXka7T6qE2bwmF
+	 xBpOOsu5ex4BpLF/9sE4l7c9QgK0goDqMYWiTqwqxieEwwplTpUtwnH8oSAYbn2nJYMqR
+	 jWuChrpBk/s1tDNd3fMXkImcjfSmN882uwCMDUEMxy8C0UGEj9nENKUWeDm8jjVU5vh/2
+	 I+KKZ3vU8npiN0AXXGwLjYpxFYYkf1a9rz4VBhULVx61iJvZoVIrxP/OQK9zP+qKFxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169708;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DWXADvGW7cBL/1SyD4lXaTccD3zm+nLwOwvLmoky0gc=;
+	b=Vdstz54BDQR+RIzrbYgqBox8QSY0UEGECp0cjMfbmryyRE/6Qz6xF4d3hrRVRGU587hw
+	 fJrTF0z5Sh9ne2+jXPaEY6HcvipuccrLYQb++8ETAZRKMTZHkeLJPoFKSfAlXM6xmXPbo
+	 6PkakwxlW17Fl5SMP008eh774+2orsAb2cFMXOHdWx+jUUBSkZRwIjDCQlEXtzKd3Foes
+	 h/T64UjefW+6CD6C9VG4C66WoVtaS3t2tW+cpwke6dOj0eJe3SlVSihwWpxE9GXrxmbO9
+	 cN/5Nj0jj2BmEP9Djycsgusk3I7VqJ2elLvdZsTasxGibY8fqsKQKNMYjog/aFOlmAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="dY/REmn3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.71
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010071.outbound.protection.outlook.com [40.93.198.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B586606A322
-	for <linux-block@vger.kernel.org>; Tue,  1 Dec 2026 21:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B586606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01A4606A31A;
+	Wed,  2 Dec 2026 00:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uPwgPhYC
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PpCRkYPkJOS3HSfvXiAsPk53ceuUnwsLwZBUcsVtWBM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796160861; v=1; x=1796765661;
- b=uPwgPhYCkdWqUWoQUo0x0V7waSdIXl4XS8pAiVq2ekhBv3qDCMXm4Zpa8mH4ISVhzerrnL0V
- PgGnkFdT36tFjWIogSO1PFAc+zBV8rPCl/jKZPICsHw93nRmtW7BqQB+O0rVk07K24eQMcd5xGx
- FkpWvVQey0WTo2RunkUbxaM4=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bde0ddbfb4fa300c;
-	Tue, 01 Dec 2026 21:34:21 +0000
-X-Mizu-Trace-ID: bde0ddbfb4fa300c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f2effaaa-0cfa-43a8-a5ce-015ba36ca80b@linux.dev>
-Date: Tue, 1 Dec 2026 22:34:16 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dY/REmn3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GyWANMA7IPSoDiCQIHe6B5Qyfq3rL+EMLGbscdZhAUBE2pifJcD4BwOykXD3rvEqyHWpo2erBavvhoqwDj1+FR0cfUB5MDFbKu5mIsCxGVR+KhosuZr5ZZln+TE9tQKjNOoxVYWuk7IcgJgkR2xwlWOSYUgboqLGnK7cUD7Ao904WJStH5rwFI2IgBHv4O1PRoKZA/8KbIld90P+VpLnck013NaH55N/T4U3qnk/OBozjxHBNuKwu390mG8RF7tdmTKS6qw5aCJM2Rk2APDvzzn2OyAk6h3u1EBwpV3Yt61DsKRdUzx4oYDB/kKhOBsPxPrGg0z0k4QQ3VtiwpaNgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DWXADvGW7cBL/1SyD4lXaTccD3zm+nLwOwvLmoky0gc=;
+ b=va9qgkqiW9q2DYSLZ49qgRFAV9VST9vwkXqDBCDVObuZkKvaZNLQFaNQvauPODZDnbSjlIZlYZVtemOi7ku5nRFcP+iR2O3hZNrbKuvTNzYKZBMDNiisMSSbMJRBBU3YIatBIgXyTLHd0XUBluO+mIp0V3aLCf39aeRRfGp+DnWqW98bZW37PpdWEUqDsOkHcBfkqo2oOv3gEwgA3q3HfojrXq3kyJ01E9qPPmbJqFS8Qk/QOJyeFthzDof63smVQBzR5lAcagHYKem882QWVabXypaPULQvSxH3jGATfSwUcdMsPxrbRCyes5+ZGT7GV3CGrA6Prxc5r6oalsquMA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DWXADvGW7cBL/1SyD4lXaTccD3zm+nLwOwvLmoky0gc=;
+ b=dY/REmn3v94/XpR1/8OdcO9rNeknC6fmtHy0gZ4x+oP0CYhEFsr4n0xnPbyzQm8CV48/ndQVtggZqlTpBD8p+fgIE0xSKFyD3k0eDJlFzrhbw2rn1j0Qha82Yf0ozAR3GF4Bb73f2mfsIFoR5cDoLrOm0QolET0C/R1t9SsyU+EXfuATkpAui/dZ+L6ETAG2uM2I3CjF/WlVQsPgH0elZj7AazS+a+sGoKERyG54hb29hYSFNymgR6sMt+O1Wyi5fkoPgry2YYyn8T9ukIMPiNgN9maxSgLFMB0bwnoFEEDLCf+JQQQMTs/Vkk/6I6yi2qrAJhhtgkk8R/7sBPmIMg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by PH7PR12MB8778.namprd12.prod.outlook.com (2603:10b6:510:26b::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 00:01:37 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 00:01:36 +0000
+Date: Tue, 1 Dec 2026 19:01:32 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size bounds
+Message-ID: <aw9f3BAkEtF3-4TF@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-12-ynorov@nvidia.com>
+ <179606877701.412063.14508847057119050581.b4-reply@b4>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179606877701.412063.14508847057119050581.b4-reply@b4>
+X-ClientProxiedBy: SJ0PR03CA0146.namprd03.prod.outlook.com
+ (2603:10b6:a03:33c::31) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,69 +124,132 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [v4 0/3] block: delay support for error injection
-To: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Keith Busch <kbusch@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-References: <20261111215838.103356-1-haris.iqbal@linux.dev>
- <179501806989.17649.3138860274842922761.b4-ty@b4>
- <20261120164416.GA32719@lst.de>
- <edb8249a-7bc3-430e-bbb7-243e1881a0b8@linux.dev>
- <1cf30693-44c6-4761-9900-e36259082e4e@kernel.dk>
- <20261126083421.GA7403@lst.de>
- <970946a8-855e-4d65-97d9-71c7cb2ceb20@kernel.dk>
- <20261130080659.GA8222@lst.de>
-Content-Language: en-US
-From: Haris Iqbal <haris.iqbal@linux.dev>
-In-Reply-To: <20261130080659.GA8222@lst.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|PH7PR12MB8778:EE_
+X-MS-Office365-Filtering-Correlation-Id: 142b0190-2001-4f13-0fd0-08df50076e70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|366016|7416014|10070799003|1800799024|56012099006|10067099003|11063799006|5023799004|261021123027099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261022075727099003|261102130727099003|261102123227099003|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	xwnu+JIcdPIV/Uvh4SoN/W2OSFFhSepknLMP91d9mFs+almnjL7a31yP7GSns0X4yFbZKBaFTaZOSafpxHaCpsbZ+SZBSNcWDZAVa5BLT2WRQPUM9o9NHG1+nbG4QX1b/LU8e0ZM42zryzatX0iXoFhBwnUup2zwIMdGDShRiYu0rI3uC7ZGbedC7IRIeoRt2rmrSEsFRWM8UaKyId3B78uZU9VQIhKO9e/uR4mc/eufLiHJOCURr24vQLp/duIDHf/6da+KUd6Zxr9g8H94B5S0kLkro6PuRmuHIu7SM4HypSx1D9VQO2a8Nyu2o6ruuiLKZT9j3p1NObfRP6ifFBUbGxjJmOI99Sf1ydabcJPS8lIt96bl5Vxn5OVqdwrHeScvk0rdlPaDKaTwqsNWwCRs7fqBOGvqhfTWE1dUuvie1kkNdce8ILJzUbxoOGqlUAgGuD3yURA8PvAqJKCiVP9vdrEKdQz9KeHU7RIjUN3DAQ18hfjfo+5hJ5uHgZ9q0S1rbtQmOMtiZ0AmVqMncq81SOW23NpVSz2JlALT+HFhQ8nAQu52zDMGhhFRKcm/Vx+yvRWEbfD//HLVprABLHz+vV3PjtkVJTLVJs6Bt+zrAtmLW7yxEbPzs8Zpaf5BryxezqQfQAHgCdyvkV7kgGjlRHVaBM77BewIv4iSEXw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(7416014)(10070799003)(1800799024)(56012099006)(10067099003)(11063799006)(5023799004)(261021123027099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261102130727099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?DxWG2o0gZgP1T7OcLVAbnx4wLZjeszFjkUgnjDnHUer26muqVCMwRrqYqj74?=
+ =?us-ascii?Q?vAxe3rL9lYDb+5d7SRHcDroRsfSAXHSruL2tgGA6k0YIVJqUIY58NWIF0wHT?=
+ =?us-ascii?Q?n3pafCDgbKVRXFAJPG0SkL7m07OMqjZ1sj4wl5csdBoCksvQG6Qym98Us0Jt?=
+ =?us-ascii?Q?8kf6BKpDynuE7DTjRWb9ciXGm8pF6NPQKtwBwJyEKyL8YULMLBYjU3InM33x?=
+ =?us-ascii?Q?CSMkURO2mJ43kn/sh+ZAEOmp9DHbVOadRATRP5mUkP02EOq7zykOLI+sqh3F?=
+ =?us-ascii?Q?+23z0uoH+KDSwJfuRKiMVFAgkZZ0Kh91sQjNsu25K6d7XbV3abnbYJ6mZFV/?=
+ =?us-ascii?Q?o2/P9aH3nBzoiCeHUqD/IsNOT8hjMagBTDDtgN8SaGcHeXxyeDdKlhzP5z4l?=
+ =?us-ascii?Q?++S5c6AFcqVmxNH7AB66NZ6sRWztNFUKuQQWK8JT29fup2Et7VKiIpl5UZVO?=
+ =?us-ascii?Q?/0gkjnm0UyrsBqIWvFxv2jprocZmJLm+eTIFe/djxKRsamNKwj+OzAkZ+83Z?=
+ =?us-ascii?Q?qFd8EL878jW7HbeSoyyHHGFEmvzrrj6fXIoy1Do8DywAGTyQcQ69bf+RTtMu?=
+ =?us-ascii?Q?/tiJ/XJwI6JY9ue3xyEHMCLJCOD/2XYweY9toSi2ol/epEnvoeL2S8Q3ngCS?=
+ =?us-ascii?Q?3iHGiRKoqvltLuT2oQT9gYMo0jJEod0RmtXMVzscOhUrSNmG/8PwrDeeBSyG?=
+ =?us-ascii?Q?K6o3Im/nEt+jViNcT+5a9NuyokHq0sOo9zQ2RyZwJTvOVmYBadSkphq+9uNk?=
+ =?us-ascii?Q?AoE6f4dJLQboLGGJ94BjHonHl2zbUalefM7AikBjWUgpz7HR439/tZdU+kTR?=
+ =?us-ascii?Q?0gcvtIDqc/CB0QUPUMvOMZAANFtj0Ut8H4yvkkUlq9n9BRqM9qvyws94UVE+?=
+ =?us-ascii?Q?7TLiqeo+hdKMeBfvkhY3FrPuZn3sr88gq3kp7Dkmv171Os0+4DritRnhiL09?=
+ =?us-ascii?Q?FXgoGJwi4XNVUHIicN5hvrykcahBTdwbh5QHZML4XqhM9FefaS7YSN+yUHww?=
+ =?us-ascii?Q?8brp0ggECWRV1Ei7agiWN6OuCFIwd97APywpJU86Vvi03sv1gzcuLkiNc2B3?=
+ =?us-ascii?Q?xiqvJuGznEXKMAoBlDur3kq1RBvhb5HekS3X55dxKpkaiDJLROLwiAEIJbPn?=
+ =?us-ascii?Q?rCHXVZzk5JSE6VD9MhBY8uEgsRsEQCThQtb/VEeN+THSMG5gSJlXCwE8KeEA?=
+ =?us-ascii?Q?4a++7o5tEVr/aLCbgUL1nXrjmkSz/Tvrwtkvba4j210o7yyGpw+zO7fKYIrW?=
+ =?us-ascii?Q?Fy7IP+HFeaZsiMC7JAQVLwcxgRPeNgjPT8w2x8UQfz0+Hhuxt6PybMROj2rd?=
+ =?us-ascii?Q?q/0fOrTruAFsap5rp2yMo7SaMtJ23YLHGYalSfSYhLN24pqwHnzWPHg2zJW8?=
+ =?us-ascii?Q?79DI3GmqBAbJZB+mP7lHHZjw1VEM8ePoNyykV3KlKcbpBVju7Hjb6hS6mCTV?=
+ =?us-ascii?Q?qFgMFR5t1bsYlnFfwRVOY4s3BqMnAgeXZktK1Pp45VDLupaypiYbKfv5Dj9+?=
+ =?us-ascii?Q?bifw4kA8oxsh0IrQ4mnxIiZfa5CA+rDwGM9Wj0XEvzeuwqqz/15zSM+Dsdlo?=
+ =?us-ascii?Q?aMkpextgLf0+q+JvvhGWBW7B4xpfpql4cyQdmv8ZLczvMJsM+k+RsHHKh7h6?=
+ =?us-ascii?Q?9g3uv52aKye2i7/frmUmvf1/vudg5lcl1VXK1/q4vIPa8R5yp0gZsjcpQm9f?=
+ =?us-ascii?Q?wO8aNe7i0eIku6YL6cXamXmboOPeeIt4tQ2gUQ7w9/Xs0IzSNQF/LG1//ieV?=
+ =?us-ascii?Q?lDPpJkNr1Q/wj200B8vL8MA2qmdYuV1/t2TacqEqkkmGVT9UGIn9?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 142b0190-2001-4f13-0fd0-08df50076e70
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:01:35.9904
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Vp67WxWzDpggVU4BEGF5WSnEN/tGmaTtAqYwjqBDOVzAqfhl06un2uCG0mj1LCbANuwGmHRgA4UOt2hL3LOzSg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8778
 
-
-
-On 11/30/26 09:06, Christoph Hellwig wrote:
-> On Thu, Nov 26, 2026 at 08:29:46AM -0700, Jens Axboe wrote:
->> Gah, yes that is certainly a mistake, in my mind I had it staged for 7.5
->> of course. But looks like that ship sailed, as it's now in Linus's tree
->> as well as part of updates from last week. How broken is this right now,
->> in terms of what fix(es) we need? We can always just disable it. For
->> 7.5, we can just pull in the block-7.4 branch and resolve the conflicts
->> that way, fairly straight forward and usual approach.
+On Mon, Nov 30, 2026 at 02:59:37PM -0500, Gregory Price (Meta) wrote:
+> On 2026-11-27 18:01 -0500, Yury Norov wrote:
+> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > nr_node_ids describes the runtime node ID usage.
+> > 
+> > Modern distros like Ubuntu default MAX_NUMNODES to 1024, while the
+> > actual number of nodes is typically smaller. All nodemask operations
+> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > on every traversing operation.
+> > 
+> > Simple switch to the runtime nr_node_ids might hurt users configuring
+> > their MAX_NUMNODES to reasonable small values because the runtime value
+> > breaks compile-time optimizations in the underlying bitmap API.
+> > 
+> > Thus, switch to using small_nodemask_bits, large_nodemask_bits, or
+> > the precise nr_node_ids, as appropriate.
+> > 
+> > Bloat-o-meter reports 1-8KB decrease of .text, depending on NR_CPUS
+> > and MAX_NUMNODES. With nr_node_ids == 2 and MAX_NUMNODES == 1024, basic
+> > operations like nodes_copy() are ~4x faster
+> > 
+> > Signed-off-by: Yury Norov <ynorov@nvidia.com>
 > 
-> The sashiko report is here:
+> This breaks cpuset.mems :
 > 
-> https://sashiko.dev/#/patchset/20261111215838.103356-1-haris.iqbal%40linux.dev
+> 2 node host - {0,1}
 > 
-> The main issue is bios outliving the gendisks.  Which feels like it
-> could be hit relatively easily, and might even happen for typical
-> test case uses.  Of course none of this matters if you don't use
-> the new feature, but I think sending a revert to Linus and then
-> reapplying it in 7.5 is probably the best.
+> echo 0-3:1/4 > cpuset.mems 
+> before: succeeds - result: {0}
+> now: ERANGE
 
+Here user explicitly refers non-existing nodes 2 and 3. So, as for the
+patch #3, it's unclear, do we erroneously accept the invalid input? 
 
-I was looking into the report and the scenarios, and I think part of 
-this is real, but I'm not sure the rest can happen.
+Any example with explicit boundaries is vulnerable. The above 0-3:1/4
+would work fine for 2-node machine with MAX_NUMNODES == 1024. But if I
+will recompile my kernel with MAX_NUMNODES == 2, it will return ERANGE.
+It already happens on master, and nobody complains. 
 
-The delayed bio is resubmitted through submit_bio_noacct_nocheck(), 
-which skips bio_check_eod(). If the disk is removed while the bio waits, 
-I think the bio can still reach the driver on sd/sr, because their queue 
-is unfrozen again after del_gendisk(). So this part makes sense and I 
-think failing the bio in the work when GD_DEAD should fix it.
+> echo 0-1:1/_ > cpuset.mems
+> before: succeeds - result: {0}
+> now: {0,1}
 
-I don't think the use-after-free through nvme multipath can happen. Path
-disks are hidden, so their bdev is never added and disk_live() is false,
-and error_inject_add() returns -ENODEV for a disk that isn't live. I 
-tried it with nvme-loop: writing a rule to the path disk's 
-eror_injection file fails with ENODEV. If that's right, a bio is never 
-delayed on a path disk, only on the head disk.
+Did you mean 0-1:1/N? 
 
-So I'm thinking of adding just the GD_DEAD check. One thing I'd like an 
-opinion on: a delayed bio holds no q_usage_counter, so del_gendisk() 
-doesn't wait for it, and only the issuer's open keeps the disk 
-allocated. Is that fine to rely on, or should the delayed bio take its 
-own reference on the bdev (and the driver module) for the duration of 
-the delay?
+I'm one of those who invented that N notation, and I'm pretty
+confident that "2 nodes and 0-1:1/N" simply means all node".
 
+> i think nodelist_parse probably still needs to use MAX_NUMNODES or the
+> cpuset code needs a change as well.
 
+The current state of things is simply inconsistent. Cpumasks use the
+runtime nr_cpu_ids, which totally make sense to me, but nodemasks use
+some random number from distro config, absolutely non-relevant to your
+particular machine. It's not even exported to user, but we rely on it
+to check for requests correctness
+
+> But this also has me concerned there are other non-obvious, silent
+> changes this patch produces.
+
+I asked AI to find an example of using N in the group part of nodelist
+description, and it found nothing deployed. I asked to check all distros
+and major apps that would immediately observe this switch to runtime
+nr_node_ids, and it found nothing again.
+
+Are you aware of any specific example? If not, I think we're safe to
+switch to nr_node_ids for good.
+
+Thanks,
+Yury
+
+PS: Please check c4f392a35c4f39ebb2c ("nodemask: reduce bitmap width
+to nr_node_ids in __nodemask_pr_numnodes()"). It changed the ABI, and
+didn't break anything so far.
