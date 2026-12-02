@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796230463;
-	b=BOmSeGljTLG1/26XLAH9knQuWs/sFqPCraRrfiwMX2ynpylpZmpBzc0bHkOMBRLi1OR3
-	 6WUrleA0qexkm2zjc8JVYo/Pu4ehR9L6m4bLHIHBdhE4pc2sdajbuKoTza5JL5RjKioD2
-	 SGHZYivAdmM9a0M7PUhODMRKgHGXatwFAKS1aRPtzFJZ8dN9oQO+wTziNq7+srgd5xHnE
-	 AJcVf+VqSjRopTE1/0ATF1uYnsLkuZ7ITqFziLHUKZaDZjIy2uLs17FSfLCWm+cayITpw
-	 zTcl4dMS9GBSr8ILd4PxPQ9w68pWbebna3l/tsZRZn7KS+fH4oO9KJISr+AnwSWqEmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cBx3pVpWcr75/akZcf/siPAgYHBkVy1Ko/PPaFGxKsw=;
-	b=tzaghU7GGWrLLjKP9RkTPbihri032DjXozKsH95w8ONW38tZTu4u5A2BnguZVB+ZCLxz
-	 dpqJb3MMBYQzJBCF19oWpFPNPP3cgWw7dzdRvWTUtBIWlXJugWu8yOR+NmUBRT7Nfp4BD
-	 Mj/fCA0dnyHGoMm1XQdoYSjLk0K3fPGfUdhfxTu0l1IUJxrU7+bK9tXr7c0PIdftoM6Dn
-	 kRPqi0/4NckTFOHcZWcL0NnjiLLWw1vFOwOnnK6EjKZktzHeLz3xWQwH2fhKTA+alp3DQ
-	 lnlteW+9toeHC71MEA6Rxj44WHT1L92hkWPipBF2HcPZywqM1+ufAZNDiTCFG4pqWOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fh9PnY1a;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796230745;
+	b=mIQFSF7T0NJmb3xDazszEqJq1LarOb4GwRZkyiURi1Pe+NU2yJGAPwcsudydm1xopN/X
+	 VdujO6v68Fb4DoCiAiJtJ+OjlM9qIzCtnJWk5pJiI8f0xH6kN1EhgydfCalxQ3lMBNK0P
+	 oFkJ57tufmc8Txex1KGy8nmSw5MGuroQ2wjb5H01T3sBrz6xh/NrMmU6ARclOKpLksM5q
+	 U1b3Qm1j2rUUt7QxMh09V1OODg6hn9g6YugGbP5aRlWu5JQa08hIpfrT+J2a7MrFOT3j2
+	 hLM3lx/mmoTdX1kWcwRv5TC2rz8iN9+M1kJ8mw47L+CRWMItYhHQck+TqUOnOFb86RA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230745;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=q1+gcYIN0S1Vev9X0jfPMLREghTTTKx5+cxkSCsGzrA=;
+	b=P0BmhSVb59Y1GceADrdPN9I+eFPyO6wM1FqhB1Ot2K0d4ZJPvW1hnUQUGcPS/zIjALfJ
+	 /CIUPR+4LFTYRGjZ4RyDRDe8kIWZ7kO7pomgNlZfSqthz1f8NYTDw6DRInCfnnGkPbHT0
+	 WD+/uIzPW2oPmT1UJjamY4FpsLVH2R+uQ1AVNiLhAtTDnLSjeXNPHqc0Y8UZcvqq3HN9v
+	 gJ4D97bp8/lLVAy8hjfxc5mnRY3Iwz77f3Xsh6YCGDKdOMKGvwglkDTLjr+x320EQyjEx
+	 Fo7k8OKhxXg1SGDbasfsjd71ZgTUSaUAzTmNYYIQ5k0XVAIvAxKswRROTxJNctfZLEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=CG0u4y2t;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A40606A331
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 16:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A40606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F9A606A327;
+	Wed,  2 Dec 2026 16:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63F9A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fh9PnY1a
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so2125359466b.2
-        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 08:54:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796230461; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A9baBd8yEq7Gdmn9YtJypa/ZyB92GMGsL0kSo/2AzeSH5JvXdYM0L3d3aG5M83BNN4
-         iCxXzr3e/T3UFSvihW2fAxADC4X6yMf0mfY2L476ZZxti8vTTb0QPraYIY/GzxJBV8Px
-         dC7utPmqxKpaOiJ9LVmzcUivEX/2anlSaepRGS3q++C61h50LpMFzeZkqS9WzK01IKzd
-         ByckO+/3rBxBKd6qj8vWlvcKN3peAhyVU8mO74ryUVI9IgP1J081gywm6yywdyS7Qm3f
-         oJwUHPNM+ZTfvQfvCOPVHKSJTwmR3PlXkjtxEtIN/M6mCHDmgNdmX8OiqUuVQq2XKtXr
-         vsEA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cBx3pVpWcr75/akZcf/siPAgYHBkVy1Ko/PPaFGxKsw=;
-        fh=znYl/GkWEKXdc8Z2egMEWp3RwMJeOwWmNruq5bfuiTQ=;
-        b=ZR9Nl/7LRGWDGTxMBOH44F2Hhx1DYHq8Xo+bQjFI//IZCbEdv8lv4/1oyUH4J2uXWi
-         ygyxHwyJENShh5c+KPT9kNnI1/iWD3v6B/wtr70dMqmMWApF3PFaAmIBs6mBpcTdIlAH
-         4LFOIvx/H+EAEZvjdVly4Sb+YVXECalDXGnCdmXgWymA7VgTDWbUha+9ToeEKuDwa9lP
-         2g50qED7XHPSL34G1U83bCJRREaEdWR8MEixGE/0R8lEZ30ORmJa7D4HewBsRX7tV078
-         1qpkab8xsZI1mYx8gDQNqg5m+AQpgieijVPGpRNm3/aFHuycFzNV6ROTA2gJRC4zXoeG
-         QNyg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796230461; x=1796835261; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cBx3pVpWcr75/akZcf/siPAgYHBkVy1Ko/PPaFGxKsw=;
-        b=Fh9PnY1agGqTe7MCnQ2gLpY2lsXyBlmDbX8iZ5xiWhzD2YxpHQ+Gr1TWCjI18zUgcL
-         ZiqhGqJn3U80lDl4S/3oz+3b1BvN3CoXGUlxYBG3qqSyhCC2l2biI5TuGCel5Dkcg+v2
-         q6NKzFT9CzU3T7ytD64nKJh1HBY5d9tieb7Chn7uZDkItO2DByc5gDnrW5KkoQtVPTj4
-         sc1kpk/0Hurn16cGjebmp1PpbIYuqZaYK2vJ7Lbedaaqk6ye8ToOAn2jlpRmuTigyQIE
-         5UZcp5HXmmVNhmacMBHOE41BpEZCsLETFBexx28FmOgFmA45+jw7SU7RuTHO2T+TL1vx
-         cllA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230461; x=1796835261;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cBx3pVpWcr75/akZcf/siPAgYHBkVy1Ko/PPaFGxKsw=;
-        b=wt6Qc+RZ8ENj/sHjwvRptJvo7GBlNU8EIwhm0bTLY/4pCqqqKbbSXjsJZwC9ncUzNf
-         8eBOTLDvbdbeEavun//pK/GFCLp1s/xd01mfXOiLBuSWFi4Ay3T0dCTAeVbzbZqN1dtG
-         CXIVhWsVxotx6wxqVDHF42V12RQK2p/SW6onBHfJ2ZDVUjPAiqqZ+EHshrZ9ZGqi6VDl
-         k1hDkcWUjySuZBhbIOk+tIPLgknyD+XsCbdNulRQlMYy2hhN1Ep6zXvZwSUKLfQia2tK
-         LYKRb0NDYikmbgbrnHnfBRq67BjasOlIXbBiF6TXPMWWNYbzC0r0B73TyuXg5Mnsg+Jo
-         BqPQ==
-X-Forwarded-Encrypted: i=1; AL+hErESXwHCRyOvWpSGaXsfPiU5j4kPH9OWjq7dDwkpTYNhCGWnDjKPl3S+A2Hj/qj3pmsfH2978diTllV3zg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5PbeuIK8brohvjtB0zOH848WcAz9MeGxvG/dz7ejLjrCtArvt
-	QuQE0vV2sVjsZPdFfjAW6XNJ2EXI6FZYobU1TiDss4LrYuIZi5tr+Dqx1I9Sp8W5g0gydOuqoFy
-	XZPn3Ov/j8pL+FzUTxCt9FwmRxeRlkWiDKMgtd5wT
-X-Gm-Gg: AZFdTZezm0z8T0gcb4txpRe0tgpN8dolKaove+o3E9nQWJnTYZBHi4Bqvwci7ceU1PT
-	luEc/QIcrj43v3dcEj8NTR7ODP+BD6N0EsJR9DYu+d0CiSEkl2etnpkhB37IY733neCqDidIFZx
-	oRNodC8BwKzHhC4GHJqTgEpk5ursAJwFl7Vcva+IQsVYG4fmt4Iwb7aRKo5c2xPodnq/fib87iz
-	M+udIXqs0aim92oKfnyJYj6pKXRjZJ2fLCJaEdN68PkCZDIMLL3ZCjdiQRgFqWy9KXyYSdrepxk
-	1PHulroSpmOMRpLonZ6Jk5/89pzZbrwSyPpTDPUgimK1SHLaGtWU3WF9E91zhc2xGHdFZfrPgae
-	qKqr72dTGridrCOpX0Aeyqk3liNu3Ql8yfE/gitwG1BJgdjRTZOXBrcOSuHwnVGjn4I0WescviL
-	+/o6zvxlXTfJ2ifxd0JINQeHc8rYqymyOo/YMkQeiB0hw7KE8XyBkIusr55KciaV6AvAd7BfBkm
-	SKhcz5U
-X-Received: by 2002:a17:907:1c9d:b0:c37:8c7c:a840 with SMTP id
- a640c23a62f3a-c513a80fcb0mr3314090266b.18.1796230460752; Wed, 02 Dec 2026
- 08:54:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=CG0u4y2t
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfkVw6DVGzlfvpw;
+	Wed,  2 Dec 2026 16:59:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796230743; x=1798822744; bh=q1+gcYIN0S1Vev9X0jfPMLRE
+	ghTTTKx5+cxkSCsGzrA=; b=CG0u4y2trQXG2eMzw5fuuj4xHXtOa6jw7fa504WT
+	X3wm4sbcwil3u8EXs4HqGaIcjDtAFiwr99HoNmb8q0zlkC4pxCUBZieiRgURyzq/
+	Vw0RzQ1abe6ntZ1Uj22SHqczP3gkI98c7Zpg0Mc6m1K18gsgdkO9CtO2lLD20MnH
+	8y5b331plazYzg+N868ShHClQG7Utmyo14tw0zr05IbeRCZ4SD4I9E3nPkjElOuB
+	fFfuC9yel/yzRAqbEYn6UbzUYKAlY0P2cF7/KqxyYvwmswor2ykErkK/ivoZJOlU
+	1vn12cw+0vkd+a/2UIRrGhfNV1IvRw8pQT3eQU9E5M93Qw==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 69wk-zjNpcQR; Wed,  2 Dec 2026 16:59:03 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:2bbf:c70c:d5cd:e54f] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfkVt63CSzlfvpq;
+	Wed,  2 Dec 2026 16:59:02 +0000 (UTC)
+Message-ID: <daf9e8bd-14ff-431b-8938-16f51a433cba@acm.org>
+Date: Wed, 2 Dec 2026 08:59:00 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -106,74 +70,30 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-12-jthoughton@google.com> <20261202123552.32c99eef@pumpkin>
-In-Reply-To: <20261202123552.32c99eef@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 11:53:43 -0500
-X-Gm-Features: Aa3M54oaSUdvU3ORwDXYhZM02sfNqOfdf7zkNs5FPIhx_h14qA-r7HN_U7R9g0g
-Message-ID: <CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
-Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user accesses
- without an mm
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
+To: thanhnguyentuan2007@gmail.com
+Cc: Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+ Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
+References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
+ <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
+ <CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 7:36=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed,  2 Dec 2026 02:39:18 +0000
-> James Houghton <jthoughton@google.com> wrote:
->
-> > With masked user access (x86-64 and powerpc), mask_user_address() and
-> > masked_user_*_access_begin() take the place of access_ok(), so the
-> > NULL current->mm check that the previous patch added to access_ok()
-> > doesn't cover these paths.
->
-> Ugg...
-> This adds a conditional branch to hot code paths that are pretty much
-> carefully arranged to not contain one.
->
-> The WARN_ON_ONCE() also add inline bloat (more so on some architectures
-> than others).
-> (The same is true for the previous patch.)
->
-> Adding tests to the unusual call paths is one thing, but not to the
-> normal paths which always run in the context of a system call for a
-> normal user process.
+On 12/2/26 7:18 AM, thanhnguyentuan2007@gmail.com wrote:
+> Thanks for pointing this out. Your patch is indeed more complete =E2=80=
+=94 I
+> missed the dangling sbq->ws in sbitmap_queue_free() and the
+> init_alloc_hint() failure path. I hadn't seen your patch before
+> sending mine.
+Does this count as a Reviewed-by?
 
-Thanks David, yeah I think I'll put the checks back into the copying
-routines and leave them out of access_ok() and the masking routines.
-Christophe and Dave had similar concerns[1].
+Thanks,
 
-The WARN_ON_ONCE() bloat is real but doesn't seem that high; I
-measured it[2]. Let me know if those results concern you.
-
-Thanks for the feedback!
-
-[1] https://lore.kernel.org/kvm/b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.=
-com/
-[2] https://lore.kernel.org/kvm/CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBiD4=
--AcysFkw@mail.gmail.com/
+Bart.
