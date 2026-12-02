@@ -1,68 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192628;
-	b=eko3p1DMagE6zMcLfqkS81rGG9y4uq6hY/2fEsnPN4gqn7v4ZnR1W4b092gObaE2Vlgn
-	 GMoXKs4m+hL1pxucG2otqGZhwWBmYtwtHTAb0WJgFx8yw31Za33azbACB0/G/M9re9XhZ
-	 xSosmcH9j3HfQxNE3+QcleJ7DTpBquYGgaZgM4i0RqteLmGrcpPsbG8+gK95rNaqoEqne
-	 l6WHn03c9NMw90C48H2C8TNmXRrmnIkMrZNG6sukdOcjdpyv3mjQmYdNEvqm4TK+zwJWs
-	 ZRwDbuc+h/Apu2fXVL88u1r4tL8Mjgn7VJry7abIqpBGL/OSbYgyaLWIHwR/lYnEmKA==
+	t=1796192709;
+	b=1XcafkIImVtZhugFinkk5fPbXW7VgVPWNS0KLuL8njP0+1i/HuIp+mVTMLAwa0iloqhG
+	 gUDzerusE6T01eGGVp+MPxzrfeUtgfNUnFn7xR4KZ/VEYrOUB8CiUlgM4wFWOsL3dwBVl
+	 Ugsi4j7AdWbo3pwrg+i33bGeLEVNOtns7sUKRXAcwEgoXr9L4ZQxIQDQwe+5Svzs8kDaU
+	 yQQI62Zivi6DGSJFALYhTE8g4E3rbX6/QXpV62DjQ0oAPYW/1Q4QbNwXf7n8A1XwXVw+n
+	 9pfMtbIzSs47pdtLU6rxeyTe/8c+MLVyvDiG6HFQOcsDGCXfZ35/hhjDko7LG6Nxjxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192709;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-SRS-Rewrite;
-	bh=VxYYlsT9akAuYD8kMybskZ9WjALHQ4RlmhutlncMhE4=;
-	b=2iBXdJHpqNyHWCOsf2/i0KtmIzPjWUh2QzGBQnae22+LwkHpgogRj9RSat20YRrJhOKL
-	 e1O1SPVZ7lGDHqOhetF4+pnW8xe+GaqVusRVQY4HRg7nu37uPfOIyO7XUXarYMR23KdHm
-	 RCWmkcvhZ87Ppf1cmc0nP2BXYXR3HaPk96s31gQohIJDhLNW+5ce7GwuwGLaL05pN1NqI
-	 uP8kkPSfi3IixUes2vbxt3GpH2wyXKcvpFCIuWQeqWCr6OwfEj8YxrG6oiiKBw7OJ9I7F
-	 CsHSPfDnrV1y/QdV4jIb2+Na6qWaCSCw7QT/6+WufSRQxbp3kQaLYAuHEDaqcl/WlWA==
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=3fQ2F9leUUzYysWnU24zqcleKq9IySmfVlIXInJigseb5CCI0WvDr2xRjls457AFCneX
+	 wOc8wt63iHnAdqKIrIlaoiYAoHYZkF/0tuHfBEnq8awD/1B0rP+5B2Fd0dzywThNPa+ta
+	 v2opUI/8W4XKAE8bN9rKnKYLvuzgQ8jiPIi3RTZglN8dv/3wGLp1xsFQ9oi7UxiDsMrNh
+	 2Nw5bpMAN4t62PSD2r3b5eFleYYlu0Aq6SXMGpPuE9zO9+5tvRAjGPHvUg92IVpoMzdSj
+	 OUcvREhZCBqTzR/fdMFT3f1LMn8ZF16zn9ohnhESeRfnacF8VScn+TgJ4drAEeVm8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PVVmc8lm;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K8RH2wMJ;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97830606A31A;
-	Wed,  2 Dec 2026 06:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97830606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70AA2606A31A
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 06:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70AA2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PVVmc8lm
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K8RH2wMJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=VxYYlsT9akAuYD8kMybskZ9WjALHQ4RlmhutlncMhE4=; b=PVVmc8lmFIYyu0Ec0/7ee2TAJa
-	ffwppHhjQ9pOjb5Y45FIuWo22UjHA/zbe5Xyu9zN//YG+JykpNzqDBnpgspHY6+5MYJBKYziULDBI
-	9K00HZ2RApUMwhVOEjNjrhsXxBXcr9B+f8qh3KBJYP2ljjhZd2Qv3MwW6eCswtM+8dxLkkZ6XgTQR
-	lHg0XzPhZZoyEnSdc1VpGUo17leCujRss+n7ELhdLV/ftNUNaXj22W/Z7f9tx41Lw4SlbMOyAij6z
-	Z2Z7HK5tdvnDSLa+FJe2Ui2W23vTXdBL8WzGzqdyDO3q5CznUATQwXj+ArtPvfYAMrIBhaBDp/Ec/
-	NuLOVN5w==;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=K8RH2wMJnF+MWSLGA0yK5P2P/o
+	c075AuI4MgGVf+5ctgjxEnYGjaD29+ENTCho4kgeJNsDXrj1zbmsBxU3/7T6m4oA7GF2p+dJIaKJz
+	4HRXDSpjHbo8aCVpQvEiEoA3q8cpFJ9KrO8gwIUyfFqIg+wGKzxM4hEintb0vLlJF2uoegqq9tPH/
+	Xryt67aWN8PkNZrHLIv+BfdAQe3yVAOh8Pczf6ERBc1OlvwwfrXlBebB5ef81wsCRVfAfxrxdLkLZ
+	GXgXfR31ZC7fWxuvLHKZW90udaLZBxUlw+pgS6K8B09ZcCDDdQL2T+CG+raIG944muqbejtMBxcyn
+	jFt026NQ==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdko-0000000ANjt-1gVX;
-	Wed, 02 Dec 2026 06:23:46 +0000
-Date: Tue, 1 Dec 2026 22:23:46 -0800
-From: Christoph Hellwig <hch@infradead.org>
+	id 1xYdm7-0000000ANqf-2YN7;
+	Wed, 02 Dec 2026 06:25:07 +0000
+Date: Tue, 1 Dec 2026 22:25:07 -0800
+From: "hch@infradead.org" <hch@infradead.org>
 To: Ville Baillie <ville@vmb-tech.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@infradead.org>,
-	"axboe@kernel.dk" <axboe@kernel.dk>,
+Cc: "axboe@kernel.dk" <axboe@kernel.dk>,
 	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
 	"bvanassche@acm.org" <bvanassche@acm.org>,
-	Christian Brauner <christian@brauner.io>,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH v2] loop: retry short writes
-Message-ID: <aw-5ciFtfaY_2LoX@infradead.org>
-References: <20261129111351.2240027-1-ville@vmb-tech.com>
- <aw01dLsDzqvY8wkp@infradead.org>
- <icpqxm3hk2jp5n56epejnpzerjmnecaqobkurbfsor54b4r63s@vxpak6td5tnc>
- <20261201-kolossal-riskant-gezupft-5d44e4377faf@brauner>
- <35pi5fkvewef5pyku6x4gdwnwhldjasy7kcljoz5d3354d7527@gojg5zsyh7jx>
+	"hch@infradead.org" <hch@infradead.org>,
+	"christian@brauner.io" <christian@brauner.io>
+Subject: Re: [PATCH v3] loop: retry short writes
+Message-ID: <aw-5w7_YrMabMxb9@infradead.org>
+References: <20261201204920.2835539-1-ville@vmb-tech.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -74,25 +68,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <35pi5fkvewef5pyku6x4gdwnwhldjasy7kcljoz5d3354d7527@gojg5zsyh7jx>
+In-Reply-To: <20261201204920.2835539-1-ville@vmb-tech.com>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 01, 2026 at 06:08:30PM +0000, Ville Baillie wrote:
-> On Tue, Dec 01, 2026 at 11:16:05AM +0100, Christian Brauner wrote:
-> > We're not going to add in exemptions for specific sysfs files to be used
-> > as backing storage if we can at all avoid it. This is insanity and
-> > inherently insecure and there's no way to tell generically that it is
-> > safe so we would have to allow-list specific sysfs files. This is
-> > madness. Let's just add something dedicated and see Christoph's later
-> > question.
-> > 
-> > sysfs as full of black magic and I'm really not interested in drowning
-> > in LLM security issues just because this is a nice shortcut. The
-> > existence of this whole bug class is a travesty.
-> 
-> I understand, and that's fine, if I can reproduce with a FUSE backed
-> file store then I'll raise a v3 patch referencing that and not sysfs.
+Looks good:
 
-Not too worried about the reference.  But as of now your use case will
-stop working, so we should look into an alternative way to provide
-support for it.  Especially as it sounds a bit arcane.
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+
