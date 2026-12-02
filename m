@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237724;
-	b=T3/KU5zCnmQwgoqVJGHxlBqzdlVlo7ubd3nucqoRWi4yopAOPhJFLsfSZ43mb+YzciZa
-	 Oz339kSv8zoVz6+Ryc8hR6JpuYAN7JmIT1c5JIysjACVB4+8Bt/ARer5XbNC0AQRqy/sH
-	 HNuCQO7H5RH3F3Tv138LCOjEsxY81pNbaWapccngXaxDp1Z78zx//SQNxyO0kt2BIMldh
-	 vmEtFM+MrWJbpyAiCHYBejgDD7HUrcqPOLcokBsHGhus7A9NowK8rBXqcaUCYW0lMrMCX
-	 QolvnN0Z8FchF7mweH6i2tu9WREg179bfEnrnZU55Y6vgw1P37jy8sT4TUfpwxAbXkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237724;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=W/rl/PoNeDk+p0dN7jVjV8ngK4D6qQ2DRr5Ic2tayzs=;
-	b=qP/faz9I0kQEpHTyMRTtgUrxLkvdP1hVQTXtNEFJcKQqr002NnkqswE+X6VJkFC9e+zY
-	 i+9jevEPcpsGAjAUQuIjIwxKKbgIcb68xg8tsIkaDd2aJQMiTYiF/hkQK5TSPdwveNR06
-	 pXLWnNB0i9S06ALSquEPXqaESIC96qPJF7FhKs40tHuJ/9Gf9XmAJ0YOXsqXDrxJeq8tt
-	 5j37YHvNjm3uMRpxZLcCTd3eOwpa6l/7MZIZ50lbd5WJ6/eMkv1aQwYn8142B4Se85aUa
-	 /yprBRnbSLKFuE1FUEx8p3v9JwrGEf31UwrZz/EVqL9EVd9rpmVmvyDTXgcxR/qFz1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=GvgkoEjR;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=HX2R+dEf;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796237987;
+	b=X0Bz8WWZ4vvTKXtyNhbRg2mB9f2JGIFn1S6bArkgQCZ/Txz3vBH3tj6lsuiDUbvOahGy
+	 DNG7TZmt8/lDX9uhLkoJlLDxb+abM+qSaaOM6JE1hykRg2c+IkFSI7i8WDw6NH5AmLH5q
+	 7sylCwUmIAh/A3SYBw5I6o6wmZJPUKvd08iQ0k/oiiQ7nfNJhVswNqMjtFYUchzs4PxxV
+	 jebHrgMq7wLG6wW6cSPriZvTNIAYEDUjitSrtTqekBlFrEghSKi4v7qdm4otZCF8p1j8o
+	 GN6oujiW0TDux7pBAw4hNHuQMYhMT4j30tiUFw5brwynhrIOVnHqRbE5xVknOksdEeg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237987;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ooOENSg9CsPC2k8DaLjqoOXGTX3LWdbKxic6iTh/Og8=;
+	b=ABGNeD9+4wkx3fVqypYQEfdco/Nr+92Lw6l+Bs7UCVIon1tnZhrQKJfV5+WCI8oXJZod
+	 Oe0PPq2fL/riccS2xmufWEo2tQG0zM3NjFemma9kOoiXqzuAUZFTD/LumCDGIr/oMC5hB
+	 VqZCb9djDlgT3Nww4LrLXiM92JlyZvOYwqpgPoEW6v1obc1j94K0AUdLTPLOYq0bbUZLX
+	 pbd+Gm9SFSkZu/swsD0cDELBtEMRXOAx1gfDZb15sAdxjERHYtXSx2xuTt07EWV+GRvc8
+	 igMWcL/oLRP+agfCdBkQ3x+vlBCRbLGE1Xqf18xeN3C4aNhVMowzcHdz6r2eJ4nMDXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DZDTfnSQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.38
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010038.outbound.protection.outlook.com [52.101.46.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE7C606A32F
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 18:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE7C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E36606A32C;
+	Wed,  2 Dec 2026 18:59:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E36606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=GvgkoEjR;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=HX2R+dEf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796237720; x=1796842520;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=W/rl/PoNeDk+p0dN7jVjV8ngK4D6qQ2DRr5Ic2tayzs=;
-	b=GvgkoEjR+sT7pGEjrVn3XXZj/SFEBalD+k+TzB97wC182xyCr4K04HxFqBkpL/vFhvJFC7H7rQug7
-	 e97v6GmtsmQFGdCBmcZRkVa2pDcXsx+WUMJL4lHVT97hwc5OqHFn2LFlSpMC65/xOSDeA30kQhlfhT
-	 R5SA+NeXPakgbv41LlxYJJ1A+EGZrJHrsf56bjVuHLk2PADQahfYxymVX5WnLPE08nwBuIvlR28T8y
-	 8+8WZjK+ubJXScKIoX/+ge8lgbo2S3yhHOv85PsNzeNocDFr6jeGMQOK6YiYTD+u5zP3mRlLpEsDdH
-	 V2YfjooN06iM2LW7hFG0VsGWRLsiIDg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796237720; x=1796842520;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=W/rl/PoNeDk+p0dN7jVjV8ngK4D6qQ2DRr5Ic2tayzs=;
-	b=HX2R+dEf2iGBbrtLG5q29ou/ElPwJZIPHXhHE64gaVU4WJ5nVvwJ7o+WtdJSF3LNXZYTrrDWkO5Nq
-	 V/W7YvRCA==
-X-HalOne-ID: e759ee1d-ee81-11f1-89ad-fd361d09a561
-Received: from vitaly-vul-HP-EliteBook.. (c-5eea5fec-74736162.cust.telenor.se [94.234.95.236])
-	by mailrelay1.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id e759ee1d-ee81-11f1-89ad-fd361d09a561;
-	Wed, 02 Dec 2026 18:55:19 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Yury Norov <yury.norov@gmail.com>
-Cc: Burak Emir <burak.emir@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DZDTfnSQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DEUIECf9nDZ98tt7kybxWoYDIcJuUYUQ/k5VNTIg3CBcJeqKmOEBfIgVTsWYcnblm7F9NVzDND4LRi/bUuY1ZoVQ2aqP+KqwUf3zN+GJGqHdix2GW77uQUrtzeRVZ7HwhxXb7KOgVVFDf1DdBx2l/V5XqODk+QEypFTf1zOkMiCgPjxvSkshql2HvqJVHsEqp6GtDlD6pt+ePuO4CvqG5VZHUa8iUhAqbSmMOVTHh1068snKW5Cs3eB+6/LFgk3ID4AnKDO11DFc1ZI1A4LDFR3eOAt4ZFTFX0sdcOIp8PtUPoCWm2GpH6Wek/DderlQCCNAVVussaH8t/MH1o1iew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ooOENSg9CsPC2k8DaLjqoOXGTX3LWdbKxic6iTh/Og8=;
+ b=UDM9mYitiu89iQwBrldfu+7CGyx9fAC+2G3AW474VaQKoiu+V7bJ3ekZCVgvxEs57J4GLMGVgNvd20XbIhRGwgFUXFMMN58ghXLAE/+WgesX5bCa6hBvzywMn3EDeJ5lI67AqUYR587WI9M91wYW3TNjY8MH+6+YIDd3eIyQ8t7Fgr1aU7s41teOGSxqBQcZwRBGFVnQM0iVyHeloVWvjVvGT5e3DhTSgOUAR/nk2bXx/6tfFoOGLmxhzFx79XaTgZbYjoEwqp8p6hpV6IXTJj9biQnwgs5GiKXfQmufLr0A6IESOoq5fsj1xTYXVX8JiFD951cE6xCnOlNWaYV2VA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ooOENSg9CsPC2k8DaLjqoOXGTX3LWdbKxic6iTh/Og8=;
+ b=DZDTfnSQ4wT0R3/RjtfRx7bJemYwFOEVN3vN0YRfNnfbbcrzkYkA90geFExnE76GpkT1CjmW+t2oMMWkqwOBv949QaQuMOE95FQL7SU1J+v0vJUtlexoFMznV3UeW2CywjiZsF12bZG9iSkiJQL4aaLwdTFJmhoFjoPlG3deDzGqnpuVg2tSzM1XfdIqx6qOpk/PtrPQJG3H5f5WTumX/thbj+7b3GKn9LKQQDxmWO01jG2eRwujqTVMueuTsiu7sEvXYfUJcg7qqpN0fZ4h8b0Jeu1d1HWXLv+QRxWYRKcbEVfLUt1ETCylsqxD10twyp/s++hY6hdXjpIRPFe4PA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by CH1PPFF9270C127.namprd12.prod.outlook.com (2603:10b6:61f:fc00::62b) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.10; Wed, 2 Dec
+ 2026 18:59:39 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 18:59:36 +0000
+Date: Wed, 2 Dec 2026 13:59:34 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Vitaly Wool <vitaly.wool@konsulko.se>
+Cc: Andreas Hindborg <a.hindborg@kernel.org>,
+	Yury Norov <yury.norov@gmail.com>, Jens Axboe <axboe@kernel.dk>,
+	Burak Emir <burak.emir@gmail.com>, Boqun Feng <boqun@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
 	Danilo Krummrich <dakr@kernel.org>,
 	Daniel Almeida <daniel.almeida@collabora.com>,
 	Tamir Duberstein <tamird@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH 2/2] rnull: size the sector status bitmap for any page size
-Date: Wed,  2 Dec 2026 19:55:06 +0100
-Message-ID: <20261202185506.168119-1-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.43.0
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 1/2] rnull: support 64K pages
+Message-ID: <axBqlhDjiOaWK2wH@yury>
+References: <axAy76kn7CqAU8vQ@yury>
+ <20261202180530.825141-1-vitaly.wool@konsulko.se>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202180530.825141-1-vitaly.wool@konsulko.se>
+X-ClientProxiedBy: BN9PR03CA0161.namprd03.prod.outlook.com
+ (2603:10b6:408:f4::16) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,121 +108,79 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|CH1PPFF9270C127:EE_
+X-MS-Office365-Filtering-Correlation-Id: 871f212a-90a8-4ebb-100a-08df50a668fa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|7416014|376014|1800799024|366016|56012099006|10067099003|4143699003|11063799006|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	9S299WlIgZYz4jTEz39C3cvIiRQBY8XIWBgX0BYAPXGLEo2aTyXdZgJHqOc76ZsgEUB4gqJBGVjGwaAIJVXROYTWkv6RPfKraLI/RwfkMns6m/232lW/GqmeATJcCgy9B4WQ4LpJAD/TcRcqjntLHgNzjJx1vsVU98UQ3B3O3mXhFhGHzg4aCOJTGGaQIcbCiXSRpt+bRQUHIPsKBxIyV1W+o4XEPsGQ/fPZb+ugXxihm/dzIyDnxS1ywoKiIkjxDm3a1Sz90kyAB+8ZXTX2s0lzWjgQHj0rYZCt3Md/KXiPIquQsjgJwdC2AZpBuvgSzSLg414r6X7Vuhkbd74nAi5nHU9H5qYZgvAeOmB35R03A4e3wpgd87r+cBenan6mY/p+hYhnu/G6zvwKjy2Jet4Sjq4YexIn9WaxSiQyZ83HwmDahNPqK1ZkzfPRC3vF/LjUeIlb6dFKgW+Fqkpx+omMhW9YRG1LfrA77cOT2o2BM4Z61w1w9N/N/i8Gl9sWtym8805ZZX8iiUmuuoz8urKMBMuaLcV1+TETcnow0WGQLiTxpjTC27JEFysTOm/XV0xTnRwoaOh7PLuCPI39aUHshIvRuU365kVqGWgK5ZmdJAPfwPVCQEmwL7Ms42br+/+X33t9794Q9Ruix0X/iN2WPfe7MMsvfbJtroOe33I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(7416014)(376014)(1800799024)(366016)(56012099006)(10067099003)(4143699003)(11063799006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?zPu4JKrJ1kadIqyGLZnA/gjAzjKBzzBFEWpju7zLVfa8DYYw2zgVsJGVWNeP?=
+ =?us-ascii?Q?yyaMpuNIVIjObIa/lI9kgW+7iIUF0SYRhUYIToRuTqxe/AzgHhEv45hynjyS?=
+ =?us-ascii?Q?IYQFiCuE8kmsH1v5fxAny5Ow/DtTn3er4F3IUf5eoqGnOIKFoTH6BS4MjzhV?=
+ =?us-ascii?Q?YNdbQEGTP9fYkRifTIByVuVIhmVzwm+vTgw38Drw/kPAmat1RLhv2TzQqlYb?=
+ =?us-ascii?Q?vaaVIpXJRPKWN0vAOvN2Yo7v5nkBASyZst5CuPDyjfO6U6V/uxMPnGMlqWK+?=
+ =?us-ascii?Q?SEmdq+/1cPZZa08YCMUddiM+0xFmWN/Z/C07KX02Bmzt/HE2P1TAQ880ojhF?=
+ =?us-ascii?Q?jwT0RTiu00/C3DF61Sp05UPlEkFhX9bP76W5RiRSG4CcEL6cT/PNMphycY2s?=
+ =?us-ascii?Q?yMJl20pvmQWKphiBotFpmETyasXihR8j+QQ+daLJZJKkxkidYDXb0Q+gfnwo?=
+ =?us-ascii?Q?PdW+diV6GOCHKJJs8mg23AxXP3G1yy+9rRXJF6qwXvsiKFH83Zp9jUPxpLwA?=
+ =?us-ascii?Q?9pkO7aGZEM4sbWcgGgG8Tcbot/rdmc5DmYGyzXTkebrDZQHsNSDDzusjtoc/?=
+ =?us-ascii?Q?f0/tzaRqpCj52gKvrVk/aYNuSjIdocPSk5nvpBjtXV4n675RGf6qJmEUSm+K?=
+ =?us-ascii?Q?c8qxUQSKEyLXEhYSKvH80HGmKQ7ie6gxOxfcv8dx8I5LxkmYWQ1kEkgWQmNH?=
+ =?us-ascii?Q?6q4mLSAqeo+NScQ+M7m+DwSZl9EbEQXbCKCcmkWUO04hFc57FxhSrzeyXkom?=
+ =?us-ascii?Q?11OsdMukxHnAmNb/YgaoofLiJVGWhgV/Ht6zEiss2qsTmwNbkWRA9w3TRUKD?=
+ =?us-ascii?Q?BJzmO26X3Twu7LSt6c6RBh98Az+XFpdAxwrJVJz+YRMMdHxZbOEZ2yajAUXC?=
+ =?us-ascii?Q?Gf8MSKkpXW2EYLeh5p5GCLz7J1OCBGsWT26w0jnsb+14HUUJ7F3yLL7AfhNa?=
+ =?us-ascii?Q?GXJ9cEWFCQ2neBApdSbMB4eDZiTh8drYbSemgowpMWuLQ2SbOHD5/MwxWJS3?=
+ =?us-ascii?Q?HCxaob0P1wZHU1fyfcq5fc4wiJ7dFbU/pq03tteT04CllqXAAOA7bLFRQeJt?=
+ =?us-ascii?Q?nuL/qygPuTQT+CthDg8uch9st89CLtBd6AoFHyhM3E3GuJS9TL/YI5wG7hsv?=
+ =?us-ascii?Q?1oJkq3h/Kk6iApR++yY324FkDUrCAf3sue1W0I06tMycjpzi3xD81hkVYPeK?=
+ =?us-ascii?Q?tAHo2pxvYDkTKiEd7hKiw7PiWH0qvF/YrWorHcgPw9t+NN5bm9mscGHYOTOp?=
+ =?us-ascii?Q?1Gw8cOrORqIsktSIVHxOW3nJoFSAR6/7cMq2Sd2xepc6YrwSv4isAHBqk4iW?=
+ =?us-ascii?Q?0ZeNpYlgEJoM/AUz6orn6sLKkUQNXm+yeCEMv1aw08oIzSqMDeHuFwro5nju?=
+ =?us-ascii?Q?tfFCUb6Ypo2g5HlW6sCpMvb6JyoaweXYsksGFhjMRogYznb4u8nqYlau7n9a?=
+ =?us-ascii?Q?1Lvn9ufNuAsIrjkWos1oBkbfYEhXamVzQt+8X7aS7R+RCqlENLZZoj5BXh1B?=
+ =?us-ascii?Q?rSoXw9LNdJjFEW9paiX9KfcaRbAUuzzba0vdkjKj78R7OwUapxs9v9bPVwZ2?=
+ =?us-ascii?Q?zCpthWecDxXqf3jJlcT+7YF0X/hRCWAlacsEMMyOTtbL8G8MvuFKX451yL3k?=
+ =?us-ascii?Q?MkZBtKYI+yNQVopcCgffFhtwze0KQlQpIgGCufMyXn/dFux+0KOBy6ZkHsn0?=
+ =?us-ascii?Q?Pe9kcP16YjNrMJ1vMzBti/2s3GYOrRFQpm1a+pLuRdwjqd6EaTtl6T1iQDWZ?=
+ =?us-ascii?Q?cABDMZX0XprRCjbZ/PJUAsz+sx7JTolD3zPKoetUcv8I6TB0Z6r2?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 871f212a-90a8-4ebb-100a-08df50a668fa
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:59:36.7299
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UsLDvxuF0CSvJmVzkU1Gf8FGfi6sC/vIBPhr0btwLct0nRrdTL35Z+tz5VUNZXJ/KMgi8TeqaVFoQJyqeYPyoQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFF9270C127
 
-`NullBlockPage` tracks the sectors of a page in a single `u64`, and a
-static assertion limits pages to 64 sectors. With 64K pages, a page has
-128 sectors, so rnull does not build on arm64 with
-CONFIG_ARM64_64K_PAGES, or on other architectures with pages larger
-than 32K.
+On Wed, Dec 02, 2026 at 07:05:30PM +0100, Vitaly Wool wrote:
+> <snip>
+> > > A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
+> > > storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
+> > > structure that is allocated anyway, with a maximum length known at
+> > > compile time, then needs a second allocation and a pointer to follow,
+> > > or `unsafe` code that wraps an array with `Bitmap::from_raw()`.
+> > > 
+> > > Add `BitmapArray<WORDS>`, an owned bitmap of up to `WORDS` words of
+> > > bits stored inline, which never allocates and dereferences to `Bitmap`
+> > > like `BitmapVec`.
+> 
+> > BitmapArray is a tautology. Bitmap is already an "array of bits". So
+> > unless you're talking about 2d bitmaps, the name is wrong
+> 
+> Well, this is a theological thing in some sense. One may argue that a
+> bitmap is a _vector_ of bits, so BitmapVec is also a tautology. I would
+> prefer we didn't go into that rabbit hole.
 
-Store the status in a `BitmapArray` sized for the sectors of a page,
-which resolves the TODO to use the Rust bitmap. Its storage is inline
-in the page, so this adds no allocation, where a `BitmapVec` would need
-one for every backing page once a page has more than `usize::BITS`
-sectors.
-
-Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
----
- drivers/block/rnull/disk_storage/page.rs | 44 +++++++++++++-----------
- 1 file changed, 24 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/block/rnull/disk_storage/page.rs b/drivers/block/rnull/disk_storage/page.rs
-index 1b21b44dd2a3..3a62cec7d72f 100644
---- a/drivers/block/rnull/disk_storage/page.rs
-+++ b/drivers/block/rnull/disk_storage/page.rs
-@@ -5,6 +5,7 @@
-         NoIo,
-         ScopeKind, //
-     },
-+    bitmap::BitmapArray,
-     block::{
-         PAGE_SECTOR_MASK,
-         SECTOR_SHIFT, //
-@@ -15,16 +16,19 @@
-         PAGE_SIZE, //
-     },
-     prelude::*,
--    types::Owned,
--    uapi::PAGE_SECTORS, //
-+    types::Owned, //
- };
- 
--// TODO: Use rust bitmap
--static_assert!((PAGE_SIZE >> SECTOR_SHIFT) <= 64);
-+/// The number of sectors in a page.
-+const SECTORS: usize = PAGE_SIZE >> SECTOR_SHIFT;
-+
-+/// The number of words in the sector status bitmap of a page.
-+const STATUS_WORDS: usize = SECTORS.div_ceil(usize::BITS as usize);
- 
- pub(crate) struct NullBlockPage {
-     page: Owned<Page<Exclusive>>,
--    status: u64,
-+    /// Bitmap of `SECTORS` bits, set for the first sector of every block that holds data.
-+    status: BitmapArray<STATUS_WORDS>,
-     block_size: u32,
- }
- 
-@@ -34,7 +38,7 @@ pub(crate) fn new(block_size: u32) -> Result<KBox<Self>> {
-             Ok(KBox::new(
-                 Self {
-                     page: Page::alloc_exclusive(GFP_KERNEL)?,
--                    status: 0,
-+                    status: BitmapArray::new(SECTORS)?,
-                     block_size,
-                 },
-                 GFP_KERNEL,
-@@ -42,35 +46,35 @@ pub(crate) fn new(block_size: u32) -> Result<KBox<Self>> {
-         })
-     }
- 
-+    /// Returns the index of `sector` within its page.
-+    fn index(sector: u64) -> usize {
-+        // CAST: The index is less than `SECTORS`, which fits in `usize`.
-+        (sector & u64::from(PAGE_SECTOR_MASK)) as usize
-+    }
-+
-     pub(crate) fn set_occupied(&mut self, sector: u64) {
--        let idx = sector & u64::from(PAGE_SECTOR_MASK);
--        self.status |= 1 << idx;
-+        self.status.set_bit(Self::index(sector));
-     }
- 
-     pub(crate) fn set_free(&mut self, sector: u64) {
--        let idx = sector & u64::from(PAGE_SECTOR_MASK);
--        self.status &= !(1 << idx);
-+        self.status.clear_bit(Self::index(sector));
-     }
- 
-     pub(crate) fn is_empty(&self) -> bool {
--        self.status == 0
-+        self.status.next_bit(0).is_none()
-     }
- 
-     pub(crate) fn reset(&mut self) {
--        self.status = 0;
-+        self.status.clear_all();
-     }
- 
-     pub(crate) fn is_full(&self) -> bool {
-         let blocks_per_page = PAGE_SIZE >> self.block_size.trailing_zeros();
--        let shift = PAGE_SECTORS as usize / blocks_per_page;
--
--        for i in 0..blocks_per_page {
--            if self.status & (1 << (i * shift)) == 0 {
--                return false;
--            }
--        }
-+        let shift = SECTORS / blocks_per_page;
- 
--        true
-+        (0..SECTORS)
-+            .step_by(shift)
-+            .all(|idx| self.status.next_bit(idx) == Some(idx))
-     }
- 
-     pub(crate) fn page_mut(&mut self) -> &mut Owned<Page<Exclusive>> {
--- 
-2.39.5
-
+That's true. I overlooked that when BitmapVec was proposed. The
+proper name for it is BitVec. Feel free to submit a patch.
