@@ -1,108 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796233308;
-	b=eZSmGxo2tC7hCTqLv+OSFT6p6Ug2Etii3h+KwhFzkChWOIt+1A7jDH96l9FSuCoWqwZ/
-	 k8vMtJOXzZJW66xJu3IBTyJgGv6aF0rjQjwHEauBtYNeHKOdLz2Kv6ZE78SVKL46QBi4b
-	 nmJTtrvTjV6cpRRqlg0BXZF/GJhTm4v66oMJ7hBeTvKZIV5iOCYzReTFPfJvCLLE42ku8
-	 cfZzfJbz9l6MZeyF1FYz9PIbbpbqOdzlc44+thafwnsC9+77cTmyN9hC7UamvOykqQLgF
-	 oGACvFkWqv1OmbbyKZ0C/OxsTmc3+PV34+APQmEOfXPPzHT0j9axSVxUx7ttn2HVlhg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233308;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796233310;
+	b=L5BQfZuu0cD2gUIBuC1jnqzf3AtxjIi4YD2RMScBZnhlwLh4Eq7VNzCLjj21oFLgQnj1
+	 8tap3tKJCnNVeE7CIDh9u3BoxARRX+fnXwrDIrVFSx9Gr9ZBuMyp5bys3w0dX4GM3/N7O
+	 FBRrPxIKJ9au7GWHlysiIQMVG6ap6gXgfRFRaanSxoQWUoARgaLG2M66NpVcE8TSgFL/b
+	 qjqSfs0M2kX3bUAuYjD9Ht7vDAUhJG8NeAQX2rtl4HeQivo7leOocK3rkv1F+dBNY7gce
+	 YtcQg98bEo71aFi2qUJPUr+UdasHUt1nTlwZgtJ8V6W8f/2vpgXuLWNn7gTm00uczpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uAdkx6VhZLwLvSOnD+zmMnHcLFe1hKC8qbziXsvIhP8=;
-	b=kO/303koeXFQ+pdgSv9GYeuOyizdv9lxa+eKRJ9gcpC0J4Ayjhdm/2m1eblJYqrCaE+J
-	 2JSHv9pN6PmhChaBR8oH+4h+7eRJeTSx6N3Z8YYReZohtE9LYMOOamCqTNrYhX3TRnrpv
-	 2kZGg6tqHqDWcdItxvhttrCzezbTuCjVt0+U3j1Mr52Ask1TzQZH2YXy3W2AiNiomY1Da
-	 Vg4LCBBNI0jAeDmWgjFNPvjfzqx5Czoijk17TOXpJgW5ruHVc0r7dEgUEWfjWuppPvh1F
-	 /PzKDuLnbsJn9kAiTkwBhqP2ArPN+9XysFPVU5nJTbyIcJfIPI+ysl8eNOtTlxuSPfg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pM28KMoe8Q0tPhUdyP4mXyIlBNFtRGaB+TycHkrIdF4=;
+	b=jF8CoUouY565+qGC6AxHr5puk340Rd8TLMvtcaCWCrddRww4SwoZMkTiU7y9sjVKrXeV
+	 Wxgjll/aWEHmtePHtzVbXoIrniuyQhinEhCDr0dOYwI28AgTHiUaEU2ImNtoYorFt8mzW
+	 MHwvoDkKUqFd+fzEVwVYXTCJSJvGPBdFyfHwxIzW/cDHpVz6B7SFos1s5qpGD8Qj7CF8M
+	 XxWGwPar1MVsjuJn6Dg/+Fr7bHZ9L0KG9ECW9Ma1SfRfYEjly53R/m0TPog18kdUV/9JS
+	 LaCWIFCMkzf8e7eO6UgHQ3ZxAtzcl7TTlyP/4uer2PsP+FRUfksh+uhapI3dbkiVIBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XuVa3aM0;
-	arc=fail smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pouGG28L;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD61606A33E
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 17:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AD61606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD386606A695
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 17:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD386606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XuVa3aM0
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-53644b28706so184809141cf.3
-        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 09:41:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796233307; cv=none;
-        d=google.com; s=arc-20260327;
-        b=juE78E5bABr6R96o7GYhrqgT6Iif4TXPkercR640QLTY5AsmOXI6/ufzRBHZd9cv0g
-         1XNWcC9yQY93s+kjS+kgwn0q5d4EmFHeOg1xMMbWi5Z71Ek4zUQwj7E82KhnDYWU8tR4
-         spiOUY6Qgtfvh8KgDhjFQY5mz1QzGNdXciOfL5Pgbn45rGxz9ZxH90rcdGh0MBRQvMMH
-         /PlfZpq6Hy8V753UJoB2d+iarMMKkw3uf7Wzf70rJEdJxkFJf1iNn7U9fsvO2FW6XZ5X
-         Xc3wdleFcUp5LrRUK7sxJwIX+jQ1/i+QrlmULvrNSw6vVRRi9EudPBnDr1kZ2VPQtsjr
-         yuFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=uAdkx6VhZLwLvSOnD+zmMnHcLFe1hKC8qbziXsvIhP8=;
-        fh=VagLeOw0fX55EQyVudjoRWbmqqKGMsppZjWt13fZty4=;
-        b=r8RZHd4+Z7mnXOH01P+rk+UxVf3b2dHc/xCpsMU2LfWSuD7jyXz8E/A7Q4fptakfhv
-         AQSsDy1veaXvfqRiZEWc94VJslVQDu2aEThVC6yTVG00O4DOO7kJKJnCLuUpy7TfxzzR
-         B6jzqZzrQDX1nDSi8JLKzypS+Fl9h94TCYqe3dcn6/+r1rqNr3XDM9HWDnjC0AaAtNuT
-         bQ+xXwZqmYbnindE9EYytFjk7yqxjNykGBFQe9SKp+ZAb7UfpIgfA2Rksl5uPey6/fJ+
-         fY2vgPKph0CTsUrJ9obaFOOKsUFMLAhAWFtPW9dplKdSTD4Uq033wd+9vKdOta0J4fxD
-         u1bQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pouGG28L
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso8659034f8f.2
+        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 09:41:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233307; x=1796838107; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796233308; x=1796838108; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=uAdkx6VhZLwLvSOnD+zmMnHcLFe1hKC8qbziXsvIhP8=;
-        b=XuVa3aM02VsA+SxDH8/K03AfRIrMJYZuZIpO3q1A0ZTdn92zWpEg6RsNCJOpZEKq9Z
-         sYR9Q5ALe3Nn5JT3MY5aNOx08YK6ME/8n3BQs2QQ95UFlCbdbH8jTvxE39g58zRvrKjP
-         VbIFZvTNrro40kdJQDktz/z4EjXacPARHa88OGvwkjm42edNt4o0YZczUUBF9GZDzawo
-         syEcgeByXEEkUTHCpg171/t2Eow2E6JPI0kYzPz8a/ikX27xqnsXanSK+eR/nyu8d3XS
-         bTCXQvbEY/taHxxqpBdhbZKeT7p6ic89ucnE9bCTNjcoxlAr7QHajkvCLRExqoIXM7gk
-         GGDA==
+        bh=pM28KMoe8Q0tPhUdyP4mXyIlBNFtRGaB+TycHkrIdF4=;
+        b=pouGG28L4llvZhZpZFwbwAnKCVGvhAS9ealHSHVtZlXhbZONQ8cEZuxEqnQvBCP/8D
+         /c04xjiho7d8XiUBsXmq0cYwPinr7IXjdDY7shazKRsFi2eaFpY2ggKmfE6HGbPWWsTR
+         m0TMBeRg2Vo167MsW+7f37srM0ur1P+A65exiXVyyA0RUD2ONqZJuSc17f+58idfP4dm
+         diXDcMgemMlPafTwGBsDwmI0F/6q5Qxs5F0ddvGAGc9773AThP3lL7ptyAbl4tgOMa8D
+         TIpxOPF1Vx5UwDffoKLQOaZnu5UIuyv/jD4WZ6ijwdc39bEKSeX6skplvrmqZM+Hx1Nj
+         eQUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233307; x=1796838107;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796233308; x=1796838108;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uAdkx6VhZLwLvSOnD+zmMnHcLFe1hKC8qbziXsvIhP8=;
-        b=eHxSP9QwirUcnFaf3oQWANz46fnN0mJx5vREW470hlu1wsNJ1gIBmF/uhW5QosS9H9
-         xe/NkkkFVWTRv8lRNfGnwVypjI2g9nlciQEVR4w7jV4UI62BUwkO2IcVQkbaWjf71Jg1
-         koZ7zhNyl+ilMUSB2iMzSI6US1vl2tBMORR9fGpHgxoa+KkKeO/WBPsAFOwREK55n7LS
-         nj5AJu/ycjmnWYYOMZ9VMp2qAzt6DWSQQ12yLF49rY78Mk5F4mhJl8+dzoe4NMe4v1N/
-         3e1kOBZ7feHk49o1TzLm9PIFUuZt9BaRYJ7vM9HciAcLVQOcUkNVP52j44Pt8rN8OC6r
-         5w6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFEo+l90gH0skJ188wFKnxQa7DH4E1OJ6gfFl6YMZlkKBUYWjsoRKXMCVGS6aj6ewLRCq+I/4eYkvujPA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uOlFrnHYZg9WgxRJHwJOdCJ2UOIc+wVl9rzwxtnSFrpjfhpCy
-	15H68G0v0l+g03wU1lV5tftphXuC5EwBAl0yR3fZ1eRHc0owFUjCov1GMtnhMh4OYwqdKx/RLYz
-	v/1zx3iQFYbi5HLLPbI8s+y8pLF49bjU=
-X-Gm-Gg: AZFdTZd5768+xF/JpK+ybi9iPGbT2QRFTWz3LbeNrPv/gmaBxF2Y/BX1zv1H1VWx2hX
-	n4B/FcFDbNkb0JfEYTCEGX2ZN1fqIZlD+JaB2wRZ2XcfQ/98dF413iV/bIZIDTU2a4whgWFPpep
-	mFuIOHDLfK8TyBJkJuydu9NmYV5WctRYlA62FaHxw3074wOaSQK2O2mwzqq0fx/xVPO95irvOVo
-	EQ3cztoHWwImByS0Uf4uCVsN+DkvjgP9wqFezM2PjPZdiBLHTae+RGWOZvTY0Vyn/tVJxZf7d0c
-	+dHzwL3UXrob6xL83KmPXVYtf7Gfoq4mz/Uj/5EERFoM3lc5+loBfKbQ4e3QsgDlwebLPaRlj7b
-	Wa1R6jsf7j4BVwuksKVwr7/d4QdieU7lisZUgOqoTPrcbinKfgvSagC83ZQ36yYbD94hHvHRp3Q
-	NdXedQ
-X-Received: by 2002:a05:620a:19a2:b0:93f:5f83:2ca3 with SMTP id
- af79cd13be357-949bab4704emr7052779885a.54.1796233307351; Wed, 02 Dec 2026
- 09:41:47 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 09:41:46 -0800
-From: thanhnguyentuan2007@gmail.com
-In-Reply-To: <daf9e8bd-14ff-431b-8938-16f51a433cba@acm.org>
-References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
- <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org> <CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
- <daf9e8bd-14ff-431b-8938-16f51a433cba@acm.org>
+        bh=pM28KMoe8Q0tPhUdyP4mXyIlBNFtRGaB+TycHkrIdF4=;
+        b=lbCTFKEEqssSdWwCPojDGl1T18NUku6JkJGH7A8PiJ8SDiM35boNw+uEol7MYMKB8L
+         9UO8Ty8v0zNm7xZ1fRrnmrpRauEjz82FiZs+2S5jf8RAEq1DT5WpNF3/JT5WfCyFxGbR
+         ofRG+Rk+aMxvrlpuzGsRKw4KP1Fpws6S/wivTLVS3jMCMgUuUqGCA0+5g19VWms5T81C
+         NA2zWDCIhGsORRCue1Md9yQcwgi55ANRmCz7cAO/krz3hOkSXiG+GHJAViflqBPQZnlf
+         BHKLluV5ANF6sEX63wwYX+AhiG9wblIk05tCR0bxf8VbpPeMHN9wQEBsH5iyC7JOfsMr
+         OliQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIrjpCjXn94/+zF+aULEgu+iNulRdoPObpUszUAC5MUWo4zuj25VXsKOsB3zlcQE4VlStosgNKlTIWmA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9x3iRTXCGbo01+MyH2YUGD4fWH6b6bpK76GTMPr5pOXuC9zBbg
+	GAK5YZkBaeQg20cfwGimP5li4PDpJ4iDMskbhP5y1D7CKGE2CvRt2Zes
+X-Gm-Gg: AZFdTZezH2a0jtIlBRBNwytS9SIBry32zVxrTGWH3mzegJXREJb0jSExENGlUonnkPu
+	OiHiBXuMYzbFrC9XOWEuHgFEHF0A2X9hLxZGikd4eqBl0+bNXdAl1HGQjJNnWALKe6SeMNqD/oA
+	POvRuNw+9bz8MOXccUEeCDahhM3d7LelK+Jjj9xU/7KgtS7FUHODsh/kqk+PvfUK5Pv3a+0i9pB
+	kRoosUqS3qzNNhDAmlfIUPVvyI5ObjFikaQr1Mlrg0uswQyfmqj7mIHH/0kj9oSO6iOhy8F3x/I
+	bBUG5q3y62GzRyvFP5zBQ4JjiJrMP8214hhW1lvi9udFnVqseyLIue0cI3/bfwNg+j37wl/7UuM
+	ChykVggFvKrGr6ns8RpPQmV1/SSE9E6sYtwKIdM5NN6T8+7KLL5ZwliMfzbJsmFjZHHD74EySyi
+	+p+gN1xgNMnAYC0WF+qjegYOMAPaSVdIuRiBmVV8VhY3on5JX1ea+IXFVBohowQQvZ1vgOjW5Jt
+	+vx0i2r9GycRfkMsZTIBqab0T8aqLdfLvN3q5BJK7Q5nXTwypKlA/n+eQOYETBCAdJhNqza64FW
+	x9NW/Ei0Eb2mVIAx0cQmcKuaIgX3clht2Oh5vZlemFE0fyJotZPohmNykYJcsyy2
+X-Received: by 2002:a5d:64ef:0:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4b3e60516a7mr66762343f8f.55.1796233308128;
+        Wed, 02 Dec 2026 09:41:48 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm54842436f8f.54.2026.12.02.09.41.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:41:47 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:41:46 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, James Houghton
+ <jthoughton@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe
+ <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
+ Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
+ Nguyen <dinguyen@kernel.org>, Simon Schuster
+ <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
+ Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+ linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+Message-ID: <20261202174146.2a41aabb@pumpkin>
+In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+	<b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -112,35 +127,45 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 2 Dec 2026 09:41:46 -0800
-X-Gm-Features: Aa3M54r3BNVOJWTzP2UFQBlD8JFXD8rQ_yFUSj65eZTI11dHxB3tCcVndJFvuI0
-Message-ID: <CADjmwVWfQ6wYqY02JiS46yOUknVC7Mgu6F=6g=YYETxn+7ZrgA@mail.gmail.com>
-Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Yes, please feel free to add my Reviewed-by.
+On Wed, 2 Dec 2026 07:24:13 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-Reviewed-by: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
+> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+> > Also about the masked user access path, the principle of that path is to
+> > be branch-less, the whole purpose was the remove the test/branch from
+> > access_ok(). With your new check it is not anymore branch-less  
+> 
+> Branches themselves are OK.
 
-Thanks,
-Thanh
+Sort of - unless they get mispredicted.
+They then cost ~40 cycles on my zen-5, and I suspect that is typical.
+Even without the spectre v1 issues the 'masked' variants are so much better.
 
-On Wed, 2 Dec 2026 08:59:00 -0800, Bart Van Assche <bvanassche@acm.org> wro=
-te:
-> On 12/2/26 7:18 AM, thanhnguyentuan2007@gmail.com wrote:
-> > Thanks for pointing this out. Your patch is indeed more complete =E2=80=
-=94 I
-> > missed the dangling sbq->ws in sbitmap_queue_free() and the
-> > init_alloc_hint() failure path. I hadn't seen your patch before
-> > sending mine.
-> Does this count as a Reviewed-by?
->
-> Thanks,
->
-> Bart.
+Oh, and then there is the cost of reading current->mm to consider.
+That might be a cache-line miss.
+
+> The problem branches are around access
+> checks because they potentially allow transient execution paths to skip
+> the checking.
+> 
+> In this case, the new check forces a return before any accesses happen
+> or any bounds checks are done. If the new check was incorrectly
+> speculated, we'd just have transient execution doing what the
+> *architectural* path is allowed to do today.
+> 
+> I _think_ that's OK, at least from a spectre v1 perspective. But it
+> could definitely use some more eyeballs on it.
+
+I think you'd need a user-controllable address that passes the access_ok()
+check but then reads from somewhere the user isn't allowed to access.
+Unlikely to be possible.
+
+David
+ 
+> 
+> I do agree with you about the code size concerns.
+> 
+
