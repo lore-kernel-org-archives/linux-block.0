@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201399;
-	b=vXBnCNSFm5fmSM45+sRoc31UH4i4XEgkfOS34svvR2V/+WuDdPHErWgwXprBYNmYILkq
-	 voh9WWj4/ZZSyOehuOtrkbWZA6bFUzQGekdkR84lz/xkfi82VMNBOxpyLz7Nkh82Zqb7d
-	 MNwWh0PsDES6fsT4xKckoGCkVuS9SNVUYETzlIj7UH9b3QBVQz6wZvySBJVDrydq/OTV1
-	 xo3vjK6W6HLn7dSg8w/A/AdsKOaFhDOQjf1Nlx9Tjh2NiG4MfwMGOqdpH/j6uLLu0KGb/
-	 oQ5vCBO9sTbbUrLXi1vAeVG4sJ5REcglixd++o166hKDxGWOR7c7KZciVJMgqmo5SpA==
+	t=1796202720;
+	b=UGJxidrqG0h0uVoSdhyXZcj0duJ4Q/gMiomvaU7M6kRQR8GS+BBiZLgPY/H6Yd776zb3
+	 SdbP9BvfqpoGQw9zlzi1LtmQs+5IuLV2I+5ctNMuTqRXU+jk/ZXk1wo1PRHRh02t00L/j
+	 e4BIxTKjfG20GlbwWaUQRvMtpHKInWNz+U5TfdxBCdgY9PyE2ZzQDLIdrTKb+VV+3TnbT
+	 ugv8mm30+nQbITIdrbKYb23dQMrOYI3fxmkUDgFaXah7M4Iyct/Dye9KK1kHGHA5aD2ez
+	 Eotx60rSqbRTfBOQjVylJkJ6g6CtjUO4YXxz7q1q6gs1SSIlZJzKGiOhO2xWj7wOLRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
-	b=IUE/evuomZ9CxvFeAjv1/BC+mfO0Gjbr+Qog2fvlhd+p+oo1xuvB8RBG0yAA8knrZ6Us
-	 8hNKIT4Q06AYbkqBBrwF81nLmtj34c5s7/uEWYRXADtE9avWblFjKLsRhBEJzZHl2bfls
-	 /aV8jA06QnEPpYQc6RL42WxQh8lHQhGwAetdz4INbUcaTyA2ukUmemsjQWlRwhFiNqfuT
-	 a2W6gtL2rc2RsoWFt8gQ/KBayKd3gn7g/unhKlOdqTqCGIyMOz9+mjAjAYvMppBbfytVY
-	 +HiRHGkcdLKTPaqwaScSRjOtMPlUbjD3W/e7CldgUsCtscVOtERvhYNZz4WUJWlNf3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202720;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=1D2ESOHzlpJGDXUDsKaAj9nPgMT9qXckwXe6uJA4EIU=;
+	b=23Fkg0xIZI2MtTUhWXqC2j5f/mj5X+jKNWTDWyzaeT/5zMI6oNdkEU45PDAzplBOLxhR
+	 JFW7d7GPc5ruzSSTQaQktEn1LsJw6hJzB5Ev0H3QBq2rk0ZpCt+T2LoSszWLe88JGEyeP
+	 8FZ6zO4hqriVWILH/lWdM20cGMQ+Pn8cdgZ1n0SJ00BnatCM6WcUU4RsO0HKEXG15LyFH
+	 h0MbOMdJ2yFLCAM3ZOUVWkAlDJEKE0FaYYot3O1gJp9rTF3OWciKAmZgNoEW8EOrozbwm
+	 57FgIpeCnSfNi29s83aP+jRU6SPbstu3nj2wtuYR0r+G9bbX/1ov1bdUAgx/GnyML9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvrTKRfS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FA0606A682;
-	Wed,  2 Dec 2026 08:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6A4606A338;
+	Wed,  2 Dec 2026 09:12:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjURNkRB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478871F00893;
-	Wed,  2 Dec 2026 08:49:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvrTKRfS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26D91F000C1;
+	Wed,  2 Dec 2026 09:11:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201398;
-	bh=BpLWiXdOSkjVKRGmNYXm5we+2KCglmGRWP3Cc3nYEi4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UjURNkRBL3TmATX6HSEy2pg9OSXPPdUKtu7jRlPz6nZgO2z3MIcmRSzQUEqQ6/RNF
-	 BqDGJZCUt13NvOa6naTkkSnjiTYsMCcPx2qsz/ZStx5dlExvEPw5Bjz78wg1A8Ti9p
-	 wT4/Hq849WvzGPiNG3lnLft731dBv30Ev7IeRVXy3zyciznv2FTQiTqWTy6IxZOrRT
-	 iIlWrw1WK597P+VmhGnO3ZkDGVvo/EXvTDHBaJoK6+MzJbWny8wMYKMW27LaydSxYI
-	 gCR8rDaHeQ9FVH6fPnMkGe7a2pWnAIkgOiSTX+jygR9tCyyJTT0nFl8czVo+oA+kPq
-	 ySfKD3uISXt0Q==
-Date: Wed, 2 Dec 2026 09:49:50 +0100
+	s=k20260515; t=1796202720;
+	bh=1D2ESOHzlpJGDXUDsKaAj9nPgMT9qXckwXe6uJA4EIU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=mvrTKRfS5h5UonQmj1rXdFXreYjfsLU/l0Jyk2vXQlT/Jh74deJ0ovdbbS7N2w4Kh
+	 1F9ZIJMpjRRpZJXGfQFJLoaOWoHfRqMq0zleeEqcA8utyiZmZe3WxTxosphgLRnq/b
+	 z9uCZcSD4yLA2fWwOJPImVT1dYVTviIsNm5KQD9hcts/rqmZy+RqPLamt7CsLgKzn1
+	 TAuQSwWAPpaby0dVchz0CXPEuAekXhzbyZMLAyxbhj/1ZPsxRs39NuZdySnwvPqdDh
+	 T0tk1zyGAYdR0dqfoQbjrl6+/uyQC6Nnajgp1bNsKx1lJoU7iLqfKxrJj/2XSXPGtN
+	 N6z63rO2jpw9w==
 From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, 
-	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, Mike Marshall <hubcap@omnibond.com>, 
-	Martin Brandenburg <martin@omnibond.com>, devel@lists.orangefs.org, Dave Kleikamp <shaggy@kernel.org>, 
-	jfs-discussion@lists.sourceforge.net, Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	linux-afs@lists.infradead.org, Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
-	linux-block@vger.kernel.org, Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
-	linux-nfs@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
-	Jaegeuk Kim <jaegeuk@kernel.org>, linux-fscrypt@vger.kernel.org
-Subject: Re: [PATCH v3 0/13] fs: Various I_DIRTY_* state handling fixes
-Message-ID: <20261202-hinab-zeitbegrenzung-magie-9f013deca023@brauner>
-References: <20261123085601.21199-1-jack@suse.cz>
- <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+To: linux-fsdevel@vger.kernel.org, patches@lists.linux.dev, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
+ linux-block@vger.kernel.org, netfs@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ linux-doc@vger.kernel.org
+In-Reply-To: <20261130214518.505775-1-rdunlap@infradead.org>
+References: <20261130214518.505775-1-rdunlap@infradead.org>
+Subject: Re: [PATCH] iov_iter: fix bvecq documentation warnings
+Message-Id: <20261202-kneipen-hierdurch-satzung-b767badd7532@brauner>
+Date: Wed, 02 Dec 2026 10:11:55 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -64,12 +61,39 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <dm257r2kyljya5gvan334iievzvfdh5pk7zjjr7r6lv5yqh7ip@tt6ti5afh7tp>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-On Tue, Dec 01, 2026 at 03:21:44PM +0100, Jan Kara wrote:
-> Can you please pick up this series? Only drop patch 13/13 because that does
-> more harm than good but otherwise this looks ready to go... Thanks!
+On Mon, 30 Nov 2026 13:45:18 -0800, Randy Dunlap wrote:
+> Use "@flags" to refer to the flags parameters. Avoid "*flags" since that
+> causes warnings.
+> 
+> Clarify the Return: results for success or failure.
+> 
+> Fixes these warnings:
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:65: WARNING: Inline emphasis start-string without end-string. [docutils]
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:138: WARNING: Inline emphasis start-string without end-string. [docutils]
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:143: WARNING: Inline emphasis start-string without end-string. [docutils]
+> Documentation/core-api/bvecq:259: fs/netfs/bvecq.c:195: WARNING: Inline emphasis start-string without end-string. [docutils]
+> 
+> [...]
 
-Done.
+Applied to the vfs-7.5.netfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.netfs branch should appear in linux-next soon.
+
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.netfs
+
+[1/1] iov_iter: fix bvecq documentation warnings
+      https://git.kernel.org/vfs/vfs/c/1dba15fc01ef
+
