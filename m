@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238597;
-	b=UdG+orEWJ3GdulgRFP3Wnu7aCFwMy3FUUcTG3frGhAIS4MbOolZ3brg4AwI3tDdKORG7
-	 uhxS8M2XJXQB9/ak1XzNkzy2enWuVNFrXj+laSlUsm8a8iPbbvOoKQ4Byz0nqRtQXCUt7
-	 h8WIS5yJgTi4qDXVs0eb/dEgIWWap/r+g3p4UMTlSrUzNoa3mzp3wQaJWVcD/oEOf/2XB
-	 /yNLihoDf2CK5pCVZlqiGrCiLTt6W/7vl/BopOu+AotnF5sCfk6gYJQbr4xJYEnJfgajU
-	 6+34PNfyHg8cfede5k9MtqPxkrizyRIOpOE1Y+YxAggMdhcdQtcqDq5qwfoVHHtKABg==
+	t=1796239779;
+	b=QrsbPgjEd26co3bZ9a6ScnOGbuwjGaws0gOxj8q3kyUs9nLq7+W2QQyYVVRY8OiSoV1X
+	 rON0IUqL53ZGHflVtl6OsphOcdAUCNfk6MQFUA634zye4V5fOJHQdrEB7fdLBPMxKepXa
+	 xhsoNLBSPqQ074YAiguLfBzhQOKuecF5FlhaayrTtbFkGYzCoaRiBvK7B8HCxFRFK30RI
+	 sa7BVusfj5jfLq9rI3emlLp3LSjayU3RLTBYV5idPKYDxBKItx2aZ9y09VWSFwl8oIgMr
+	 MbA/fxou4VDPXgu8AL1w15pksac/wY5OoOcxNnZjLGsh3zEXixn+vJGP4bhPwzUQ9ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238597;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xIH7JEm1pnlYAxlposxxqZqq5qPpezuytaiAUtjwipk=;
-	b=w4cLA2lqPEu0wUlkAB9zD3VMWJ9MM/MxnUghM3FcnpTsf0zNz9VcG3KnKGXzJEDdWpmX
-	 yhbtfnxV0oN6lEHxec5XMiEZlQyEEsEvcKWqoXUkaDNitjtV7Y0Y5bWfDE8Oev9+gfmxI
-	 Q+UB7TzlP0RhpkQIRmghXJHjKFbhIf39EoC7VFzyfw2L6QDsnl37yrT0g+HrmCHvbIoKB
-	 nB1EIoIgvOCRObSml4HpGcVhUC1lccCzZ+aQg9990bqSyzDX5juP+j2WgWVR2yf4oJR5+
-	 FNSfBl+jtMWOvmtSV5pYu+DxdEmMOe9ssWr7wNFIXLMhlbOB7NoRD4AOHMcJptK+xTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239779;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=z1PPAp6fOFNgiOK8i8c+iVXzNyQ4aTJEQTaWGwnp2EA=;
+	b=xS47/2tbMvTsxALXT+qCSBr2yN1iUqicg/CymjgYj0FutioriYGnXQVh/0hST8ACC2S2
+	 sgBptGTPGmsZyUkQWLpXjxlj/7GeIvmM8ABofXyu6M7XNUIpjjMB6r4HXKZ/9IV+zUePW
+	 9d4WpYyeGrucat4LJNJcoRDzz69AFm40bOgZSRAIPxQMq9EoK3Q8xPh8flxiRAI15X8v4
+	 lW+Ta7nn1lyLPgQMTdjGq00Z7GtAmEjcAusE/5W29QmTWjtiFDvJuYhImSnXhQI4QIQeR
+	 BRqN+6jjP2TjBKI75Wj9zx7TCdq/pbMFvl6XFz1OdfaUuMleKPzS7VlJOwaaiqLsHwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXtR+HdL;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KQ3D7YuF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BE4606A322;
-	Wed,  2 Dec 2026 19:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF902606A322;
+	Wed,  2 Dec 2026 19:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXtR+HdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9491F000C1;
-	Wed,  2 Dec 2026 19:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238597;
-	bh=xIH7JEm1pnlYAxlposxxqZqq5qPpezuytaiAUtjwipk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lXtR+HdLmG3aMU6/TtYn9eMbvTXLeXRbJxKBQD7NsLt8ntxD26rx3EYS/lijSHs71
-	 iMmRRnFtDMQAIOcgew96P62aq/oTeugTW4sqLh16FtShNGIlsmbVo8q9diebzc5uwv
-	 iRyO8FLZyOqfDHj1SXZG+H+1KCIT07eLPxkLIvif2L7tj8E9Hp7FZZunEGzy+iHYfQ
-	 aTnqEjoPHdc2tHXaUr+i+RwXmqgbmUBfyErHKCX/tKLCkpBdkf1WkxYzi0aKOP6WMV
-	 hbVU4Auqfbf+Ko+7Ew6OqsdU3wgZBoIG2p5nLz+TLL1Y2jBIsjD8KRwLZkV43oHAIR
-	 upDYnQ5eQle9Q==
-Date: Wed, 2 Dec 2026 19:09:54 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] blk-crypto: clear REQ_POLLED on software-encrypted
- write bios
-Message-ID: <20261202190954.GD338490@google.com>
-References: <20261202080930.1338801-1-changfengnan@bytedance.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KQ3D7YuF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212291F000C1;
+	Wed,  2 Dec 2026 19:29:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796239779;
+	bh=z1PPAp6fOFNgiOK8i8c+iVXzNyQ4aTJEQTaWGwnp2EA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KQ3D7YuF5NbTSJT4NPQh9C+5B2tkPcpX7GBt+cjVw0qxjouLYvKwu/zaKQms4U5VC
+	 UR143RZPuBeYrmstKQHkZFZiCYoN6Aae7OGWU58t2sqUu67EghfLGtqfZ5GqpsqMYQ
+	 vdrzadSqrBV3xfxn/c/JiTg0csnIrJ08AOXQ0eeE=
+Date: Wed, 2 Dec 2026 11:29:38 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: thanhnguyentuan2007@gmail.com
+Cc: Bart Van Assche <bvanassche@acm.org>, Jens Axboe <axboe@kernel.dk>, Ming
+ Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org,
+ syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com, Wang Yibo
+ <szwyb123@gmail.com>
+Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
+Message-Id: <20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org>
+In-Reply-To: <CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
+References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
+	<46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
+	<CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -56,52 +61,24 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202080930.1338801-1-changfengnan@bytedance.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 08:09:30AM +0000, Fengnan Chang wrote:
-> blk-crypto-fallback encrypts a write into new bios and completes the
-> source bio from their endio callback. The submitter only polls the
-> source bio, which is never queued to hardware and never gets a cookie.
-> If the encrypted bios inherit REQ_POLLED and land on a poll queue,
-> nothing polls them, and the write stalls until the request times out.
-> 
-> Let the encrypted bios use interrupt completion. Reads are not
-> affected: the source bio itself is submitted and decrypted after it
-> completes.
-> 
-> Reproduced with io_uring IOPOLL O_DIRECT writes to an fscrypt-encrypted
-> ext4 file (mounted with -o inlinecrypt) on a null_blk device with poll
-> queues: every write failed with -ETIMEDOUT after the request timeout.
-> With this change the writes complete and read back correctly.
-> 
-> Fixes: 3e08773c3841 ("block: switch polling to be bio based")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-> ---
->  block/blk-crypto-fallback.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/block/blk-crypto-fallback.c b/block/blk-crypto-fallback.c
-> index 12e0b487e23ab..be6aee3d1e9d0 100644
-> --- a/block/blk-crypto-fallback.c
-> +++ b/block/blk-crypto-fallback.c
-> @@ -177,8 +177,10 @@ static struct bio *blk_crypto_alloc_enc_bio(struct bio *bio_src,
->  	struct page **pages;
->  	struct bio *bio;
->  
-> -	bio = bio_alloc_bioset(bio_src->bi_bdev, nr_segs, bio_src->bi_opf,
-> -			GFP_NOIO, &enc_bio_set);
-> +	/* The submitter can only poll the source bio. */
-> +	bio = bio_alloc_bioset(bio_src->bi_bdev, nr_segs,
-> +			       bio_src->bi_opf & ~REQ_POLLED, GFP_NOIO,
-> +			       &enc_bio_set);
->  	if (bio_flagged(bio_src, BIO_REMAPPED))
->  		bio_set_flag(bio, BIO_REMAPPED);
->  	bio->bi_private		= bio_src;
+On Wed, 2 Dec 2026 10:18:54 -0500 thanhnguyentuan2007@gmail.com wrote:
 
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+> Thanks for pointing this out. Your patch is indeed more complete — I
+> missed the dangling sbq->ws in sbitmap_queue_free() and the
+> init_alloc_hint() failure path. I hadn't seen your patch before
+> sending mine.
+> 
+> I'll drop my patch.
 
-- Eric
+fyi, I'm sitting on Wang's "lib/sbitmap: add KUnit test suite",
+https://patch.msgid.link/20261016073253.520971-1-szwyb123@gmail.com
+
+so as people are working on sbitmap, please consider updating that test
+at an appropriate time.
+
+Actually I'll send "lib/sbitmap: add KUnit test suite" to Jens right
+now.
