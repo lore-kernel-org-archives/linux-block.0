@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181429;
-	b=TFdp3eHt6JDk3F1k3z4tk3lms0F6/iSjsI2YHXYOWfMFMbI1Rj7Bq+0nkwEaWgsGX8Fi
-	 wD9qfAmVK0cK66HJ8CoEjEi2CZyI44QhcVs5Puq+9eTCWNzfP5/4IkrRjgxu4BsVMSQeN
-	 JMcAd0sccjwrgKzUXLueHnVf7kiJypR32PRVHHrkExJx5qiOnERdOx461Hf5f35svCvu4
-	 ovnPeOOZFL05IW73nCd9RXSFsaHEpIxToKOtO7BARK3zx8VWxWDtWvmFBiHgG4jnx38XK
-	 cFM13wCw8OmRGFqsMEYk+7y07VFMByqrVLyoM1EasMOmK5foYGyq4WiFot5SPMSDtKg==
+	t=1796181432;
+	b=ZyvgStTTJv38I55aMNJVuiVGWeZR4BI3LiMp/iPkPHbYqqGGtSHweB4AhV7wi5skvr1m
+	 yChgWajQozBMVloVuzMSaVsJ17MQbuPAVE3S9ayC6SBZW7yVeDfJ5sxaaUKGz3QN0Ypck
+	 JpA5OscK8OXFIlwFvkT+Ai+OmyPRDm4T6CaHbTldI7pyc/bPnlejE/dby44alrPNZjUwz
+	 FAzyRXJ6oK+mamGXoK1FjSrcCOUec894gkqOGiHYlQxCWe2A2A/qdqM9rTFMxkiXyeXq2
+	 a2GktW2jnZWIzutFqaPW5JRmppfYwH6n28AYmboD3nMHiqXg5SPJDHEkt1pLAn/SNXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YwXq6mtpJvotgGpM+/OQ9ExIBMt2W6U07JsWhIyBIkc=;
-	b=E1q4W1+Y8lV+cif0KvrrBllLEgEGV3UFHN8KrSyARcpYkP6WLM2JaHluKaq4alWfn+nw
-	 kDTPJYgmCykA0ipK0ZZDyGRP1IGNVqn7+mdD8B+QPy7ty0wFQD9iv9VqpbxMD+1AZtRxF
-	 w8vRQh9edM3o0zaZAPuWEtPBqy2fn7XU/oc6/QJz5UrOFRFn4Ux8v7X45CaMuXr9DPznm
-	 cmDQ2bGukyyfQNCZxwqqQsVZvPID3s2PPtq7o5NvHHbB9wLocnLzskRYQAf4aQRQGMthL
-	 rXLAJ1zJ+2TbB9ZZ2/hEwmHwckK8bmgUpfY+Kn4stcGG659/ZQ/PTCl/6v5ou7VniBw==
+	bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
+	b=wi55EfcgQRuwErfTXmRjCd5BTh47rGmPJkR+2xxLZqbFTsY+khYj7E3wjws9dCQovVe0
+	 q7YtqU1r5D+duf0qC1A2meKZ9sjw1e3iXsHKRx7d3DQVLwVZlX+2OY8+MKFZJmXzhakbu
+	 DXmh7wLWc0s74w34Hv/mrs0KEB3KOQuj4LXGBWbcVmc7xu1khfs3jiRuhfsaXyh9+Lr/6
+	 +W8DPSWXg66IKyFt0BHwYTi+xotysmQJ0neDkVAV6xpvpGeNlUexqD3zEdvvfle/nMAFK
+	 1OxWvMm7SGP8j7Kz+TE6kdNc8dzuhEOSjgLw8+M5QZ0Tx9xbPzi8v0xFKP3jLAAJ7wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuK5nlne;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVpHNreN;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF8B606A334
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 03:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF8B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04203606A6A7
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 03:17:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04203606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuK5nlne
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so9577016f8f.0
-        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 19:17:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVpHNreN
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5545441f8f.2
+        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 19:17:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181428; x=1796786228; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181430; x=1796786230; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YwXq6mtpJvotgGpM+/OQ9ExIBMt2W6U07JsWhIyBIkc=;
-        b=HuK5nlneByxB2l9f5xzhgqVzv0cEBPqNLzfqWzZYiGXxcm9uoLIZG3oreUeaTd+rcF
-         fFp5zr00EpMgNlEYzfaIYxjRuXw64vqDdBhP60mX8bZAJcOeNMfLfsEq5QDrbEeLLkFD
-         FYUOu2kZnBj+HS6/hKcIuU7uCKlQiSYTtkTx3cNyrh9Z5m8UD4+zd8P/rw23h4KWQH8t
-         7ZPPvaalyEV7ninsRye6YQd9D56Q5bF951Tviq/jzSzqLRj/qdEiTsdM74PsqkOS2H67
-         ABQ3lN750YSWpgiRS4M7KPXtK3YzHZBrp6Va5UA7lVUJj06VnBddpCsJRAD51l3vf21n
-         I3vA==
+        bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
+        b=QVpHNreNERjdKcsmUi1SjBA5gHZA9QjTQW46K3k7jPs+S5fpB270TmS50HzyrfNnd9
+         18gTuJq0Q2aaLCpi+Z+AuoVxEbLLbG2VCwF5VCaR3nkS4Sjw8d3akFhOy2iOuvsLr/MO
+         iEeDcfoxhROYwUtms74Mj7b/Hu4Q3pcJy9Ot/ZHFXH1rbiQGZDCZafX/y+ihnz2qFve8
+         dJ49uT9t4MHjzFs7sXMqMQfIwhMFItnEAIzYXT2xc+e8rySjsgLTqWq9haGonHdbRicu
+         AWjc66Ans1WTGuW7cpXsw8ddZ03dJdc8Z0jeMWVzl8t8WUz/3oaAbkVLn+bx86x25EWL
+         ntxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181428; x=1796786228;
+        d=1e100.net; s=20260707; t=1796181430; x=1796786230;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YwXq6mtpJvotgGpM+/OQ9ExIBMt2W6U07JsWhIyBIkc=;
-        b=SVXdT6ZUW6fU9AG79+XzpRgW8RV9+VeIiCqrQLhabSlCLKxfqvmxeVOZjRFRMssa8m
-         uWv8j7PRGn4nNJto0X8UchJ4GubcGHiSK1GrCZbqw324bLYiOTZRgm3ys2j8+9JxMLto
-         L1LeQskQnI+fTwnx/xGRGPbeibzBMYgkPsMUH7NOaBfDY4vCkDP/E1lz51CQE4tcKWlf
-         r5JPHyv6P0Mdggdcez3RLU76Ay7R1pUm0RemqunYNCblYUkB0z5bSbzEeUo+bhKT7OZ/
-         EVJ1AZcNauBzRBO1VyYrBAGOupjkdIM0Kuq7/GSOM8HKSgGBbTTNQf9aqKwVw4p5G0hb
-         ux5g==
-X-Forwarded-Encrypted: i=1; AL+hErFoelLfTQbdCE8IuO1/DehkfSNSRQ8A4eZ0b9jmfSecKu/FwrikqeRVEG9s7K61ayKj3BDHYJAn5NJdng==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XDDA4r+6X8JcDk5x9xVLJ8CmJRlZjJ5aOuZZAMH+qSCSNgtnz
-	lk55QPqm2zRSAsjErOQZJJSgQYj6aBJrqZnQ0lPtYNKou3c3fetPjpWt
-X-Gm-Gg: AZFdTZcD0wPWQB6MRyuBUDr2ivOqwG5oonmEOOJL4j/ggIdU06Vu7nVPdpaKuINYPGE
-	41IjMk4Wg9K9wzYji+UMbvdOOR7KfBN0XU3aGLY2nD9QTAN5pctThj7mQ1kzMBwXST92O3w10FE
-	VzYanSvxBxN5t8wSrope0g1EOENSIYJ5+hZ7/igHJAhxpU/XSxkzwabi5Rf5lUKMSNRYBE1naiG
-	yudtbxn/6oVhqCnFAP/JjT/AMmD3bxQx8RKkU4j4KUO9OQdxcUFuIi1KIYD8N1SmL5+sxBFj08x
-	8iTDTrMWt3RQpADP0n+y96p4RiOJjPU7U9tBzwSuKunh52rmlgJBQ9wMPVbLq3tE5HyIrRX0Es5
-	ZSaGz4yrZvKZtWmhhcr+8sNZF/yKyX9IpgUWzPmJhnsBE4tMcxJ0WH9gXUJalMJsJFVC7iEa7lP
-	NnXd43Xv9ExoaIp+Pa4oejR3J2xnwzEIF0ny83odkOmZPZ08yfo+dYJk6/bNxAoslaCJfu/6KaC
-	5RKeehE6cyJZXbJGXzNf+MheG6J7c/iH8b6XmP/6Ni67LaiHgPwtAOG/6s8LHl993zQ41dhnD1a
-	UK/m99hJkKtbxaL2jPxzikY1LdMltChUghzKFImQoXVYyvZjCN0df1Zy70w=
-X-Received: by 2002:a05:6000:298e:20b0:488:7496:15b5 with SMTP id ffacd0b85a97d-4abb4c7ab74mr54036957f8f.47.1796181427624;
-        Tue, 01 Dec 2026 19:17:07 -0800 (PST)
+        bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
+        b=Kc+DcYRlF0wWHiFQkgKZ0kxAvgAla+CprfCTLRARstrSzxCrKiyUL0ZNOriRqwEx48
+         4u8eOi98Ln6WnGGvBl5tm31fqF5LuN03mGmwKCHfiMuPu3hNUAhBRE4SIoSspIHZp5YG
+         kFGkkg9f+kWGO+cJLWpWCQjuGi3tyroC/rGAvA97+tZd6ny4Aof7P++2UKcByGfgFuov
+         KQCTc5xx5MfoGHdxP7gFrf7inKcScrJVM5HXRRwBkZUnTCaPkQT2bd4PQjVVYLmGauYb
+         /HUrYPR8ZZBGMj2BoT1eFZ5AKygmLyfolh1iEgMPsruLrYysYyff+hJcFueqN1LW9Cbn
+         4/HA==
+X-Forwarded-Encrypted: i=1; AL+hErGu2+Nut881otRBfWBXsQdj/U1YYV+IV8YcNvuL5EUYzzNwG+k79UbcTADr0xk0ukS4Z+kKY7Vj9BH36w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qa6QrwskepxPKmGOeYc24ZYp8OCLeiZjGEA9LypbDJuaqu3y1
+	BQOZu5smO0D/Jydv4NnusIS4jMyuwuTRHd+1IxhCeGBSu80lsuAlB8yB
+X-Gm-Gg: AZFdTZf6izB0ZK3xGo8sYGwMHOTVBlJ/Ygsatp1144bH1VMywfAQJpk8Vki7LcPRGZr
+	mrYWzB00PmpbJxlhCaABgHW6akY6F9Mgr8Hom7KE/LIAymFL1G9ihmB4WIvn5vF6DjaZUMtOwW0
+	c8Kdp/Cuojnq3JCULpi6Y/zejU5LGolDaD5aHzOgyb3ULazk/Q2jH4HsEQoSbUsgGj/RaYI/ZZL
+	ktz3OXm172e2wpJUn3w75jz6oxJ1zBaChHBaPn5VrRp8PHo6MGWV8RP+XgVohPLGIo68Oj6xsgB
+	vegowr1Zr7xLXnlyOuLKgTYk1HiJJCxISG14ck8dnbK4dL1QzcADUOEhaliR34AXdNQihU8pmNz
+	TVAt5bKKWFlP08MYMrC2fTs/ebTm0AuyBCben6IMG80NCTzOK6iAtPRWVuSWq9OIdkv0KNDYMsP
+	YDPut7f1RDDEFUcvdrEI/muWryahK8zFSfhCYfhQ38W9MksIJEAUCLkbNEBZgu0uYTjmaff/H3j
+	8l0qpolqiPeoPrQ+AaM9YB3lMOecGiKkVWEn8aoTWd6CA4p0sYIBNvQ9u/gwKJZLMI2hUOJimjL
+	ik6DOz0YQDWFs5+A3CWQz1jJ/XYhpjDqP/sKwg==
+X-Received: by 2002:a05:6000:2902:b0:4ba:e268:831a with SMTP id ffacd0b85a97d-4bae2688342mr49340793f8f.6.1796181430419;
+        Tue, 01 Dec 2026 19:17:10 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:06 -0800 (PST)
+        Tue, 01 Dec 2026 19:17:09 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
 	Jens Axboe <axboe@kernel.dk>,
+	xen-devel@lists.xenproject.org,
 	linux-block@vger.kernel.org
-Subject: [RFC PATCH v2 05/13] zram: Remove PAGE_SIZE use in preprocessor conditionals
-Date: Wed,  2 Dec 2026 03:16:26 +0000
-Message-ID: <20261202031647.1690622-6-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 06/13] xen/blkback: Size indirect_pages for the largest page size
+Date: Wed,  2 Dec 2026 03:16:27 +0000
+Message-ID: <20261202031647.1690622-7-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -104,93 +104,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-With arm64 boot-time page size selection PAGE_SIZE and PAGE_SHIFT are
-not compile-time constants, so they cannot be used in #if or to size
-arrays.
+With arm64 boot-time page size selection PAGE_SIZE is not a
+compile-time constant. MAX_INDIRECT_PAGES depends on the number of
+segments that fit in an indirect frame, which depends on the guest page
+size, so it cannot size the indirect_pages array in struct pending_req.
 
-Turn the "#if PAGE_SIZE != 4096" is_partial_io() and the
-ZRAM_PARTIAL_IO define into ordinary C conditions on PAGE_SIZE, and set
-max_write_zeroes_sectors with a conditional expression instead of
-#if. Size the pp_buckets array with a new NUM_PP_BUCKETS_MAX based on
-PAGE_SIZE_MAX, and base ZRAM_FLAG_SHIFT on PAGE_SHIFT_MAX so that the
-flag bits do not overlap the size bits for any page size.
+Add SEGS_PER_INDIRECT_FRAME_MIN, computed with the largest page size
+(the fewest segments per frame), and MAX_INDIRECT_PAGES_MAX derived from
+it, and use that for the array. Check the maximum against
+BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST in xen_blkif_alloc().
 
-The compiler still folds the conditions when the page size is fixed, so
-there is no functional change for compile-time page sizes.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/block/zram/zram_drv.c | 20 ++++++--------------
- drivers/block/zram/zram_drv.h |  2 +-
- 2 files changed, 7 insertions(+), 15 deletions(-)
+ drivers/block/xen-blkback/common.h | 7 ++++++-
+ drivers/block/xen-blkback/xenbus.c | 2 +-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index ab064c84b092..11a2341a0764 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -209,18 +209,10 @@ static bool zram_can_store_page(struct zram *zram)
- 	return !zram->limit_pages || alloced_pages <= zram->limit_pages;
- }
+diff --git a/drivers/block/xen-blkback/common.h b/drivers/block/xen-blkback/common.h
+index f5890b3f1df9..14c244aa8807 100644
+--- a/drivers/block/xen-blkback/common.h
++++ b/drivers/block/xen-blkback/common.h
+@@ -65,6 +65,11 @@ extern unsigned int xenblk_max_queues;
  
--#if PAGE_SIZE != 4096
- static inline bool is_partial_io(struct bio_vec *bvec)
+ #define MAX_INDIRECT_PAGES \
+ 	((MAX_INDIRECT_SEGMENTS + SEGS_PER_INDIRECT_FRAME - 1)/SEGS_PER_INDIRECT_FRAME)
++#define SEGS_PER_INDIRECT_FRAME_MIN	\
++	(XEN_PAGES_PER_INDIRECT_FRAME / XEN_PFN_PER_PAGE_MAX)
++#define MAX_INDIRECT_PAGES_MAX \
++	((MAX_INDIRECT_SEGMENTS + SEGS_PER_INDIRECT_FRAME_MIN - 1) / \
++	 SEGS_PER_INDIRECT_FRAME_MIN)
+ #define INDIRECT_PAGES(_segs) DIV_ROUND_UP(_segs, XEN_PAGES_PER_INDIRECT_FRAME)
+ 
+ /* Not a real protocol.  Used to generate ring structs which contain
+@@ -353,7 +358,7 @@ struct pending_req {
+ 	struct list_head	free_list;
+ 	struct grant_page	*segments[MAX_INDIRECT_SEGMENTS];
+ 	/* Indirect descriptors */
+-	struct grant_page	*indirect_pages[MAX_INDIRECT_PAGES];
++	struct grant_page	*indirect_pages[MAX_INDIRECT_PAGES_MAX];
+ 	struct seg_buf		seg[MAX_INDIRECT_SEGMENTS];
+ 	struct bio		*biolist[MAX_INDIRECT_SEGMENTS];
+ 	struct gnttab_unmap_grant_ref unmap[MAX_INDIRECT_SEGMENTS];
+diff --git a/drivers/block/xen-blkback/xenbus.c b/drivers/block/xen-blkback/xenbus.c
+index 8d0ff8fcac22..d2d51fe6081d 100644
+--- a/drivers/block/xen-blkback/xenbus.c
++++ b/drivers/block/xen-blkback/xenbus.c
+@@ -174,7 +174,7 @@ static struct xen_blkif *xen_blkif_alloc(domid_t domid)
  {
--	return bvec->bv_len != PAGE_SIZE;
-+	return PAGE_SIZE != 4096 && bvec->bv_len != PAGE_SIZE;
- }
--#define ZRAM_PARTIAL_IO		1
--#else
--static inline bool is_partial_io(struct bio_vec *bvec)
--{
--	return false;
--}
--#endif
+ 	struct xen_blkif *blkif;
  
- #if defined CONFIG_ZRAM_WRITEBACK || defined CONFIG_ZRAM_MULTI_COMP
- struct zram_pp_slot {
-@@ -234,9 +226,10 @@ struct zram_pp_slot {
-  */
- #define PP_BUCKET_SIZE_RANGE	64
- #define NUM_PP_BUCKETS		((PAGE_SIZE / PP_BUCKET_SIZE_RANGE) + 1)
-+#define NUM_PP_BUCKETS_MAX	((PAGE_SIZE_MAX / PP_BUCKET_SIZE_RANGE) + 1)
+-	BUILD_BUG_ON(MAX_INDIRECT_PAGES > BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST);
++	BUILD_BUG_ON(MAX_INDIRECT_PAGES_MAX > BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST);
  
- struct zram_pp_ctl {
--	struct list_head	pp_buckets[NUM_PP_BUCKETS];
-+	struct list_head	pp_buckets[NUM_PP_BUCKETS_MAX];
- };
- 
- static struct zram_pp_ctl *init_pp_ctl(void)
-@@ -1519,7 +1512,7 @@ static int read_from_bdev(struct zram *zram, struct page *page,
- {
- 	atomic64_inc(&zram->stats.bd_reads);
- 	if (!parent) {
--		if (WARN_ON_ONCE(!IS_ENABLED(ZRAM_PARTIAL_IO)))
-+		if (WARN_ON_ONCE(PAGE_SIZE == 4096))
- 			return -EIO;
- 		return read_from_bdev_sync(zram, page, index, blk_idx);
- 	}
-@@ -3078,9 +3071,8 @@ static int zram_add(void)
- 		 * aligned to physical block size.  So we can't ensure that all
- 		 * discarded logical blocks are zeroed.
- 		 */
--#if ZRAM_LOGICAL_BLOCK_SIZE == PAGE_SIZE
--		.max_write_zeroes_sectors	= UINT_MAX,
--#endif
-+		.max_write_zeroes_sectors	=
-+			ZRAM_LOGICAL_BLOCK_SIZE == PAGE_SIZE ? UINT_MAX : 0,
- 		.features			= BLK_FEAT_STABLE_WRITES |
- 						  BLK_FEAT_SYNCHRONOUS,
- 	};
-diff --git a/drivers/block/zram/zram_drv.h b/drivers/block/zram/zram_drv.h
-index 7a55d751417e..b92d81fafd3f 100644
---- a/drivers/block/zram/zram_drv.h
-+++ b/drivers/block/zram/zram_drv.h
-@@ -37,7 +37,7 @@
-  *
-  * We use BUILD_BUG_ON() to make sure that zram pageflags don't overflow.
-  */
--#define ZRAM_FLAG_SHIFT (PAGE_SHIFT + 1)
-+#define ZRAM_FLAG_SHIFT (PAGE_SHIFT_MAX + 1)
- 
- /* Only 2 bits are allowed for comp priority index */
- #define ZRAM_COMP_PRIORITY_MASK	0x3
+ 	blkif = kmem_cache_zalloc(xen_blkif_cachep, GFP_KERNEL);
+ 	if (!blkif)
