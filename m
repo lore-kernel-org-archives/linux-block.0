@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234559;
-	b=N+tO/9x7YLuwo93jgTElJU3HvgPsLMe0gk0m/dfgWIPmxdq/LERVFhfKcHJKTZbLej9p
-	 xrlSK5cQEEl1woOBv9TrYtWbEy5S3c7nAVaK51CkXI4G+UG3QxzWWsJqM/vMwbwMenkUs
-	 RmVr5dRLSUZQeE+YUcsJ5t3w02f7jXUkYUYYM1Ts6T3cZmoW8hXNE55I1eOzRfLRPoGQh
-	 NVWgBWcinvxSUDVF1jeABWMpi6R7VZrmdPz/d8Ta0Zt0hx69QmXzN5sJLI8jDvZhCzDxt
-	 kFGHupzJ8JfWWTHvMtWODTGLerux4ymjaAicx3fzshZcsS6wa/SW1yiTvNdYITe1eLQ==
+	t=1796234842;
+	b=TeJDQ5DlP7mt5APrrVJgzQWSPgLwd08kiHqJuDNLBpDcAPE7ozm717uuTgSni8SSQheF
+	 b16IML7+pbwNUA+2FSQmowFvUG8v6e3Ed+IQDcAgre4vRyUoDjCiGaFN4zo6dnS7K+zdo
+	 6mq+i7S045KFNm7WZDCdt1qSeLG7NZqt9R+onB+/+s7/6EpPO2+ZpYbs6d6wgCPhr0XGa
+	 7w8gqrAWpu75HRP62x8mfVNuGQ5Y4V78yKigpsF/GQVDevD5gh+e7N39gh3NfB5fDn9w/
+	 xyjHWcRLzMLrroqgdxIl4uCi+YZjshfzrDKur0LNe5tz9ZHns57l/v+hhrndYn5eqhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234559;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=4EwWM8uRwRF8w68aKpP+79ZVqFf/8cXUBEdReHNE/B8=;
-	b=Rl2wIisOMoTl9PDx1KGKDUqSY1tqBI95kTI1Rj8wt5zSa7TF8fytxvVSLSjcmH2v5Pk+
-	 xgHJpHmCAhnYfuOREYbb0AEMewQaEmxS7zOhFP5LKaM3fwazaLT9fbbPT57kwMeXad8DY
-	 PKU0Bt2H8e9j1F3uD0m+AR6RmurRSvsnrAzIfuETR8ZytjypQfVI+1F/pmltiw/x9c3a4
-	 va5o/txm4uEV5jYYGJ0r/rto/GHG6cHA2A9aI5lGaomUFARDgEAgy4pg9QlgujcT1g9Cm
-	 ESi3+jPrkKU/SMGVR9tQGDzwOBiVV7naYOTWPwgZoDf0Yb4m13YkUi72l2E+fUkWnow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234842;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
+	b=XSANqg9Z0yJZJIEls9P2KxKyhVNrhoMlHgBzZRfWVYY5dzpzQURTiYr9nKTPhUYas1C3
+	 mmbMa/MoFcvNLp1qNgB3VOgIW6dkbvKnBHHh0ivztm10LH60A0visnIyKt1WufhyhnRgw
+	 +S08zFLW4vhA3eD9GKloU1XTmddkH5ZxkRRo+tcMsgK8+h3Oq/H3MbIeZ2dT5jIqXSQe9
+	 Y9gRB8thRBxfH9gPcPtcxxS3DMGcm7RtDi8wLr0X3pOJYRcuKbr0nTbauyoRjr5Zn6Ufi
+	 sURgfegaKquuBY0UrFyn245Yzqi1cHWDrNFVLlYFbfxZRSyW2RGF2q30NzAKx5WMizA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="R/7s2sle";
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A5A606A322
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 18:02:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83A5A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8626dd59f73so12458785a34.1
-        for <linux-block@vger.kernel.org>; Wed, 02 Dec 2026 10:02:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234557; x=1796839357;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4EwWM8uRwRF8w68aKpP+79ZVqFf/8cXUBEdReHNE/B8=;
-        b=F4JtOcLrHIVdiZzkTQA0rPwUvEmdDkhw0ERhtITmEBQteSTGKrD54AIU3TTqRP/Zz6
-         L1IATzpL1MGe9+f3wnCDLuVDDfIU2PdjcbuSEl89hdvuVEcJHfYDHHCZv9NSS7M2YF71
-         qrdbzvTB3DhGBcekEFubYzB+oJ2XRDtRl6yhxVRg9ac+1EotXP/V/z6oH9EcHaweeq/X
-         4gzYrkF5q7S+p8PS+n8eica1L1iJoVcO4SA8boqRDH+qEDa+TApchYb0rKdwpBqIfRhQ
-         2VGZqIAYb6eMpo4qRI+v8FhPda3wFKr9R1fX/OdiIWanbABSqPaslK9WB5DNibm+Vqbh
-         XSwg==
-X-Forwarded-Encrypted: i=1; AL+hErE0fP+NPCRF5xesvl5hORfYM8jT+yXAwSOR31HDyFCOz3+k/w7k4IPWqph3qXsmA6IeilBRg6PZLMgVQA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8o3v2RYoe95Quu2MkNM8n9ST27/tUG5WoLRArS/gGc6DVc+REP
-	SMLYGJyUwtd7FQUEuagmoy5vyhqL6oUKRfpPtPGo86gCbsM4SHAMU2CR82kdHtLCrMoYTgbEG5o
-	NT0DyfDvLBwVMnsFNueS60w3BX8bxpYlWFjuP8MEnv3ElIADoJMUVdD6FWmc=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAB1606A68C;
+	Wed,  2 Dec 2026 18:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAB1606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R/7s2sle
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796234841; x=1827770841;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=R287TYc8Y6gjKs4BCvi0mC/KkbSowa7HJqI3Whu3Lo4=;
+  b=R/7s2sle7VR2/sgSOtnZxSK/GiuLmi230Yl59TQnQeQ5eQIWSr9EWJy4
+   BKy6yqZq/qitD0oKZ3ru7MJrLBihrMJbseclw7JlEVre5pLUwx0gP1TxP
+   xMmSEH9eCO5i5PQd65vdF/6f/NzCCxlYljO2wTUyxNRi7vDOd/Uhyomkp
+   mI8Z9ySCtZ3Dh+VD4mPLVEhlWwsrdvkOSVv86G65qVbjbjz3kZ91bgw0a
+   ys8EmIE3BXZhxykP9PLpmb6S20wAgylnTnkZjUjrsEI+ZLTZvAzhVrWjL
+   XK09f10D0P+lcaqep2rwld7jn1XMQYJQGoOccDeOAY1k3mE+HLeV34Ou+
+   Q==;
+X-CSE-ConnectionGUID: QE0emKUxSkizTQWf69pJUQ==
+X-CSE-MsgGUID: LZ2JZregTJi3Q5cyRP0ZDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5084794"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5084794"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:19 -0800
+X-CSE-ConnectionGUID: 5zjY3jUxSP+tlFqp02t/1A==
+X-CSE-MsgGUID: 4byRZC1GSP2noiDT0gxxAQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13561923"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:07:15 -0800
+Message-ID: <e4e5bc3c-0988-4164-87b4-039c451c9530@intel.com>
+Date: Wed, 2 Dec 2026 10:07:13 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,248 +73,115 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:50a1:b0:55b:f8cc:aef1 with SMTP id
- 5614622812f47-57a0a930345mr40491090b6e.15.1796234557667; Wed, 02 Dec 2026
- 10:02:37 -0800 (PST)
-Date: Wed, 02 Dec 2026 10:02:37 -0800
-In-Reply-To: <6a4763e3.9dc7bc9d.3d5df4.0007.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b105d3d.8e3793c5.1bab8b.136e.GAE@google.com>
-Subject: Re: [syzbot] [block?] INFO: task hung in read_cache_folio (6)
-From: syzbot <syzbot+9db0864859224b833108@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, blum@kernel.org, dlemoal@kernel.org, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	objecting@objecting.org, rppt@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+ <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+ <20261202174146.2a41aabb@pumpkin>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202174146.2a41aabb@pumpkin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-syzbot has found a reproducer for the following issue on:
+On 12/2/26 09:41, David Laight wrote:
+> On Wed, 2 Dec 2026 07:24:13 -0800 Dave Hansen <dave.hansen@intel.com> wrote:
+>> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+>>> Also about the masked user access path, the principle of that path is to
+>>> be branch-less, the whole purpose was the remove the test/branch from
+>>> access_ok(). With your new check it is not anymore branch-less  
+>> Branches themselves are OK.
+> Sort of - unless they get mispredicted.
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-kernelci
-console output: https://syzkaller.appspot.com/x/log.txt?x=17d61ce9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8a2c451d0965145f
-dashboard link: https://syzkaller.appspot.com/bug?extid=9db0864859224b833108
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=10361ce9580000
+My point is that misprediction alone not the problem. You have to pair
+misprediction with an attacker-influenced access. You can put all the
+branches in the world in to a path, as long as the attacker's actual
+access is neutered.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/e97e17cd8440/disk-9c9253b2.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/442e2353ae11/vmlinux-9c9253b2.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/5a8c4c1dadee/Image-9c9253b2.gz.xz
+Look at _inline_copy_from_user(). It's full of branches. But, it's safe
+because all of the paths to raw_copy_from_user() (the potentially
+exploitable access) have mitigations.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+9db0864859224b833108@syzkaller.appspotmail.com
+All of the paths that lead to "goto fail" are safe because they skip
+raw_copy_from_user().
 
-INFO: task udevd:4760 blocked in I/O wait for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:udevd           state:D stack:0     pid:4760  tgid:4760  ppid:4343   task_flags:0x400140 flags:0x00800011
-Call trace:
- __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x13c/0x20c kernel/sched/core.c:7529
- io_schedule+0x1c/0xe0 kernel/sched/core.c:8201
- folio_wait_bit_common+0x69c/0xb38 mm/filemap.c:1327
- folio_put_wait_locked mm/filemap.c:1508 [inline]
- do_read_cache_folio+0x23c/0x5a8 mm/filemap.c:4171
- read_cache_folio+0x68/0x88 mm/filemap.c:4221
- read_mapping_folio include/linux/pagemap.h:1012 [inline]
- read_part_sector+0xcc/0x708 block/partitions/core.c:724
- adfspart_check_POWERTEC+0x94/0x5b8 block/partitions/acorn.c:451
- check_partition block/partitions/core.c:143 [inline]
- blk_add_partitions block/partitions/core.c:591 [inline]
- bdev_disk_changed+0x6e4/0x117c block/partitions/core.c:695
- blkdev_get_whole+0x15c/0x240 block/bdev.c:793
- bdev_open+0x2b4/0x880 block/bdev.c:1002
- blkdev_open+0x2d4/0x408 block/fops.c:682
- do_dentry_open+0x5bc/0xfb4 fs/open.c:1000
- vfs_open_consume+0x54/0x2ec fs/open.c:1131
- do_open fs/namei.c:4851 [inline]
- path_openat+0x1098/0x1910 fs/namei.c:5016
- do_file_open+0x1c8/0x2e8 fs/namei.c:5045
- do_sys_openat2+0x114/0x1ec fs/open.c:1443
- do_sys_open+0xb0/0xe0 fs/open.c:1449
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __arm64_sys_openat+0xa8/0xc4 fs/open.c:1460
- __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
- invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
- el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
- do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
- el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-INFO: task udevd:4865 blocked in I/O wait for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:udevd           state:D stack:0     pid:4865  tgid:4865  ppid:4343   task_flags:0x400140 flags:0x00800011
-Call trace:
- __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x13c/0x20c kernel/sched/core.c:7529
- io_schedule+0x1c/0xe0 kernel/sched/core.c:8201
- folio_wait_bit_common+0x69c/0xb38 mm/filemap.c:1327
- folio_put_wait_locked mm/filemap.c:1508 [inline]
- do_read_cache_folio+0x23c/0x5a8 mm/filemap.c:4171
- read_cache_folio+0x68/0x88 mm/filemap.c:4221
- read_mapping_folio include/linux/pagemap.h:1012 [inline]
- read_part_sector+0xcc/0x708 block/partitions/core.c:724
- adfspart_check_POWERTEC+0x94/0x5b8 block/partitions/acorn.c:451
- check_partition block/partitions/core.c:143 [inline]
- blk_add_partitions block/partitions/core.c:591 [inline]
- bdev_disk_changed+0x6e4/0x117c block/partitions/core.c:695
- blkdev_get_whole+0x15c/0x240 block/bdev.c:793
- bdev_open+0x2b4/0x880 block/bdev.c:1002
- blkdev_open+0x2d4/0x408 block/fops.c:682
- do_dentry_open+0x5bc/0xfb4 fs/open.c:1000
- vfs_open_consume+0x54/0x2ec fs/open.c:1131
- do_open fs/namei.c:4851 [inline]
- path_openat+0x1098/0x1910 fs/namei.c:5016
- do_file_open+0x1c8/0x2e8 fs/namei.c:5045
- do_sys_openat2+0x114/0x1ec fs/open.c:1443
- do_sys_open+0xb0/0xe0 fs/open.c:1449
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __arm64_sys_openat+0xa8/0xc4 fs/open.c:1460
- __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
- invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
- el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
- do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
- el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-INFO: task udevd:4939 blocked in I/O wait for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:udevd           state:D stack:0     pid:4939  tgid:4939  ppid:4343   task_flags:0x400140 flags:0x00800011
-Call trace:
- __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
- __schedule_loop kernel/sched/core.c:7514 [inline]
- schedule+0x13c/0x20c kernel/sched/core.c:7529
- io_schedule+0x1c/0xe0 kernel/sched/core.c:8201
- folio_wait_bit_common+0x69c/0xb38 mm/filemap.c:1327
- folio_put_wait_locked mm/filemap.c:1508 [inline]
- do_read_cache_folio+0x23c/0x5a8 mm/filemap.c:4171
- read_cache_folio+0x68/0x88 mm/filemap.c:4221
- read_mapping_folio include/linux/pagemap.h:1012 [inline]
- read_part_sector+0xcc/0x708 block/partitions/core.c:724
- adfspart_check_POWERTEC+0x94/0x5b8 block/partitions/acorn.c:451
- check_partition block/partitions/core.c:143 [inline]
- blk_add_partitions block/partitions/core.c:591 [inline]
- bdev_disk_changed+0x6e4/0x117c block/partitions/core.c:695
- blkdev_get_whole+0x15c/0x240 block/bdev.c:793
- bdev_open+0x2b4/0x880 block/bdev.c:1002
- blkdev_open+0x2d4/0x408 block/fops.c:682
- do_dentry_open+0x5bc/0xfb4 fs/open.c:1000
- vfs_open_consume+0x54/0x2ec fs/open.c:1131
- do_open fs/namei.c:4851 [inline]
- path_openat+0x1098/0x1910 fs/namei.c:5016
- do_file_open+0x1c8/0x2e8 fs/namei.c:5045
- do_sys_openat2+0x114/0x1ec fs/open.c:1443
- do_sys_open+0xb0/0xe0 fs/open.c:1449
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __arm64_sys_openat+0xa8/0xc4 fs/open.c:1460
- __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
- invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
- el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
- do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
- el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
-
-Showing all locks held in the system:
-locks held by pool_workqueue_/3: 1, on CPU#1:
- #0: ffff800089aeb1e8 (rcu_state.exp_mutex){+.+.}-{4:4}, at: exp_funnel_lock kernel/rcu/tree_exp.h:311 [inline]
- #0: ffff800089aeb1e8 (rcu_state.exp_mutex){+.+.}-{4:4}, at: synchronize_rcu_expedited+0x340/0x66c kernel/rcu/tree_exp.h:966
-locks held by khungtaskd/32: 1, on CPU#1:
- #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks+0x4c/0x188 kernel/locking/lockdep.c:6871
-locks held by kworker/0:2/875: 3, last CPU#0:
- #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
- #1: ffff800093ea7c20 ((work_completion)(&data->fib_event_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffff800093ea7c20 ((work_completion)(&data->fib_event_work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
- #2: ffff0000cf53a258 (&data->fib_lock){+.+.}-{4:4}, at: nsim_fib_event_work+0x198/0x320 drivers/net/netdevsim/fib.c:1490
-locks held by kworker/u8:6/1191: 3, last CPU#0:
- #0: ffff0000c3ab7948 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff0000c3ab7948 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
- #1: ffff800094877c20 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffff800094877c20 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
- #2: ffff80008ac11be0 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_lock+0x20/0x2c net/core/rtnetlink.c:80
-locks held by klogd/4332: 1, on CPU#0:
- #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: sock_def_readable+0xdc/0x5d0 net/core/sock.c:3737
-locks held by getty/4491: 2, last CPU#0:
- #0: ffff0000d0cb10a0 (&tty->ldisc_sem){++++}-{0:0}, at: ldsem_down_read+0x3c/0x4c drivers/tty/tty_ldsem.c:340
- #1: ffff80009331b2e8 (&ldata->atomic_read_lock){+.+.}-{4:4}, at: n_tty_read+0x350/0xffc drivers/tty/n_tty.c:2211
-locks held by udevd/4760: 1, last CPU#0:
- #0: ffff0000c7eaa350 (&disk->open_mutex){+.+.}-{4:4}, at: bdev_open+0xc4/0x880 block/bdev.c:990
-locks held by kworker/u8:2/4778: 5, last CPU#1:
- #0: ffff0000c004e148 ((wq_completion)netns){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff0000c004e148 ((wq_completion)netns){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
- #1: ffff800099e07c20 (net_cleanup_work){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffff800099e07c20 (net_cleanup_work){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
- #2: ffff80008ac04868 (pernet_ops_rwsem){++++}-{4:4}, at: cleanup_net+0x108/0x6c4 net/core/net_namespace.c:684
- #3: ffff0000d5e79650 (&wg->device_update_lock){+.+.}-{4:4}, at: wg_destruct+0x10c/0x2d8 drivers/net/wireguard/device.c:249
- #4: ffff800089aeb0b8 (rcu_state.barrier_mutex){+.+.}-{4:4}, at: rcu_barrier+0xe0/0x578 kernel/rcu/tree.c:4002
-locks held by udevd/4865: 1, last CPU#0:
- #0: ffff0000c7e22350 (&disk->open_mutex){+.+.}-{4:4}, at: bdev_open+0xc4/0x880 block/bdev.c:990
-locks held by kworker/u8:3/4928: 2, on CPU#0:
- #0: ffff0000cbc6f148 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff0000cbc6f148 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
- #1: ffff800099e77c20 ((work_completion)(&(&bat_priv->tt.work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffff800099e77c20 ((work_completion)(&(&bat_priv->tt.work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
-locks held by udevd/4939: 1, last CPU#1:
- #0: ffff0000c7eae350 (&disk->open_mutex){+.+.}-{4:4}, at: bdev_open+0xc4/0x880 block/bdev.c:990
-locks held by kworker/0:5/5028: 4, last CPU#0:
- #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
- #1: ffff800094727c20 ((work_completion)(&helper->damage_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
- #1: ffff800094727c20 ((work_completion)(&helper->damage_work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
- #2: ffff0000c702e270 (&helper->lock){+.+.}-{4:4}, at: drm_fb_helper_fb_dirty drivers/gpu/drm/clients/drm_fbdev_helper.c:295 [inline]
- #2: ffff0000c702e270 (&helper->lock){+.+.}-{4:4}, at: drm_fb_helper_damage_work+0x120/0xbc0 drivers/gpu/drm/clients/drm_fbdev_helper.c:336
- #3: ffff0000c7240128 (&dev->master_mutex){+.+.}-{4:4}, at: drm_master_internal_acquire+0x24/0x78 drivers/gpu/drm/drm_auth.c:435
-locks held by syz-executor/17798: 8, on CPU#1:
- #0: ffff0000d024e478 (sb_writers#6){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2765 [inline]
- #0: ffff0000d024e478 (sb_writers#6){.+.+}-{0:0}, at: vfs_write+0x248/0xa0c fs/read_write.c:663
- #1: ffff0000ec30ac80 (&of->mutex){+.+.}-{4:4}, at: kernfs_fop_write_iter+0x1b0/0x3b8 fs/kernfs/file.c:336
- #2: ffff0000ca954788 (kn->active#56){.+.+}-{0:0}, at: kernfs_get_active_of fs/kernfs/file.c:73 [inline]
- #2: ffff0000ca954788 (kn->active#56){.+.+}-{0:0}, at: kernfs_fop_write_iter+0x1f0/0x3b8 fs/kernfs/file.c:337
- #3: ffff80008a3ee860 (nsim_bus_dev_list_lock){+.+.}-{4:4}, at: new_device_store+0x138/0x58c drivers/net/netdevsim/bus.c:184
- #4: ffff0000f2480128 (&dev->mutex){....}-{4:4}, at: device_lock include/linux/device.h:1109 [inline]
- #4: ffff0000f2480128 (&dev->mutex){....}-{4:4}, at: __device_attach+0x88/0x378 drivers/base/dd.c:1106
- #5: ffff0000cc610258 (&devlink->lock_key#90){+.+.}-{4:4}, at: devl_lock+0x24/0x34 net/devlink/core.c:314
- #6: ffff80008ac11be0 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_lock+0x20/0x2c net/core/rtnetlink.c:80
- #7: ffff0000ee8427c0 (&sb->s_type->i_mutex_key#3/1){+.+.}-{4:4}, at: inode_lock_nested include/linux/fs.h:1072 [inline]
- #7: ffff0000ee8427c0 (&sb->s_type->i_mutex_key#3/1){+.+.}-{4:4}, at: __start_dirop+0xa0/0xf4 fs/namei.c:2924
-locks held by dhcpcd-run-hook/18205: 4, on CPU#0:
- #0: ffff0000d11b1bc8 (vm_lock){++++}-{0:0}, at: lock_vma_under_rcu+0x1c4/0x498 mm/mmap_lock.c:339
- #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_fault_around mm/memory.c:6101 [inline]
- #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_read_fault mm/memory.c:6135 [inline]
- #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_fault mm/memory.c:6278 [inline]
- #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_pte_missing+0x8b8/0x2970 mm/memory.c:4800
- #2: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #2: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #2: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: filemap_map_pages+0x180/0x1d34 mm/filemap.c:3947
- #3: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #3: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #3: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: __pte_offset_map+0x4c/0x224 mm/pgtable-generic.c:302
-locks held by syz-executor/18211: 2, on CPU#0:
- #0: ffff80008f813118 (&obj_hash[i].lock){-.-.}-{2:2}, at: __might_fault+0xb8/0x114 mm/memory.c:7607
- #1: ffff0000f00b8270 (&lockref->lock){+.+.}-{3:3}, at: fs_reclaim_acquire+0xb0/0x110 mm/page_alloc.c:4405
-
-=============================================
-
+The can_do_masked_user_access() path is safe because it masks the
+address (mitigation #1). The else{} side of that check is also safe. It
+has one path leading to "goto fail" which doesn't do
+raw_copy_from_user(). The other path has a speculation barrier in it,
+which makes *that* path safe from bad speculation too (mitigation #2).
