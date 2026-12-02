@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796169708;
-	b=DFR+93nKjRj7LdNLPvThxFPW8ZshMmXdxsKDCYGTdodbPdhp8qEektEtBR44woxJJiiW
-	 yzLRtw78LkDIuT+jT/UfFnd6QIeaT/c0vzeIb6BiYIy83zYe/V2z2swcXka7T6qE2bwmF
-	 xBpOOsu5ex4BpLF/9sE4l7c9QgK0goDqMYWiTqwqxieEwwplTpUtwnH8oSAYbn2nJYMqR
-	 jWuChrpBk/s1tDNd3fMXkImcjfSmN882uwCMDUEMxy8C0UGEj9nENKUWeDm8jjVU5vh/2
-	 I+KKZ3vU8npiN0AXXGwLjYpxFYYkf1a9rz4VBhULVx61iJvZoVIrxP/OQK9zP+qKFxA==
+	t=1796171728;
+	b=kW1E7q9jYMSTXFWr+j0ZZfU9iXXz50D4oyJ/Nle5G7YfdpDDlaWIhiSGPgAFq9nSRTSS
+	 l/NEH/WMsIkm8Uij0+L4lWwoBFqLLB9v2u+PdxzKn633AQSMWJKjs36B2V8rhOu/7U3Ey
+	 mGDWHXDHwMGl7dKWHr9FeHlOVFSPM/vZlEDJV0CiTnNA+D2IqsXm/K5lRVnYTcfXfBHNz
+	 dKJtRJD+Zqz8YYYn7YmiCenggGKq4k4LD5nYB+Te2XWyhzZ/yJxhiUFIMoRhw0RCKKV1V
+	 IV8e4fFjZpfTd/YsA4mOeszNJQpc5ZxNS/zgU5BYGRBQTf7H9QXfH+q95g96uSGMJFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169708;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171728;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Subject:
+	 Message-ID:References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -24,61 +24,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DWXADvGW7cBL/1SyD4lXaTccD3zm+nLwOwvLmoky0gc=;
-	b=Vdstz54BDQR+RIzrbYgqBox8QSY0UEGECp0cjMfbmryyRE/6Qz6xF4d3hrRVRGU587hw
-	 fJrTF0z5Sh9ne2+jXPaEY6HcvipuccrLYQb++8ETAZRKMTZHkeLJPoFKSfAlXM6xmXPbo
-	 6PkakwxlW17Fl5SMP008eh774+2orsAb2cFMXOHdWx+jUUBSkZRwIjDCQlEXtzKd3Foes
-	 h/T64UjefW+6CD6C9VG4C66WoVtaS3t2tW+cpwke6dOj0eJe3SlVSihwWpxE9GXrxmbO9
-	 cN/5Nj0jj2BmEP9Djycsgusk3I7VqJ2elLvdZsTasxGibY8fqsKQKNMYjog/aFOlmAg==
+	bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+	b=p5/rUA32L0xsP0Y4mG1PYn17Y2uQkl7l+D+MqqhpduqDuIV/Q1qMTtz0acB8C8CTWPpd
+	 Axlxg/UoCz94zEfRSfIchom0lEk83tW6y9a6wvvz1ZY/W9eHk4mwQS+gsCKeETLNDZ7Tx
+	 ZCOxTmOsW0DPESsSjcup+Kd2By07hodVTPxKid5FLsEMzam9RJOpIHOHzou1Z18wG8TNR
+	 f5z2ypayWrO7ErWS2CxnhCRjPlQLtzF8yRLxWoCRSk+Ok7rO4QKEdvpXz83ta2CispEld
+	 eUdDuwvbnat0FhGp9oyxx/8kMtdlfm1k2P2Z8YtBG9YLkDNgzEblIoVvZ+x03nFKwbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="dY/REmn3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.71
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010071.outbound.protection.outlook.com [40.93.198.71])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2CEm0kr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.42
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010042.outbound.protection.outlook.com [52.101.56.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01A4606A31A;
-	Wed,  2 Dec 2026 00:01:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01A4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282C9606A31A;
+	Wed,  2 Dec 2026 00:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282C9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dY/REmn3
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a2CEm0kr
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GyWANMA7IPSoDiCQIHe6B5Qyfq3rL+EMLGbscdZhAUBE2pifJcD4BwOykXD3rvEqyHWpo2erBavvhoqwDj1+FR0cfUB5MDFbKu5mIsCxGVR+KhosuZr5ZZln+TE9tQKjNOoxVYWuk7IcgJgkR2xwlWOSYUgboqLGnK7cUD7Ao904WJStH5rwFI2IgBHv4O1PRoKZA/8KbIld90P+VpLnck013NaH55N/T4U3qnk/OBozjxHBNuKwu390mG8RF7tdmTKS6qw5aCJM2Rk2APDvzzn2OyAk6h3u1EBwpV3Yt61DsKRdUzx4oYDB/kKhOBsPxPrGg0z0k4QQ3VtiwpaNgQ==
+ b=L1YXpA5XJSuiGdHaRiRlhlLGUXOCxA9LRo4XiijEwZ1aFEfeO0FphgnplBjA6UXCDtHmujOSCmCrBkf5vWN1jGkXakfnXEnFVfv1S2oAmZxvGaQvC6hEPTKI6JsoupJLOSjEyXh/1D4vXIci9gxTGBZlmdPQop00wL+0hOrHIdgGpCeFGNd+uU2huPA6LtEo+2jHajM+XDLNRNM4R1vyMvWDFfY5iVr60lzxHJCasJJDwnxGY59xXNhQruj71Gnt2msaULkGocjW+aNGRsI2rzbz39bLNRdkBOewfSlUWvL8nqcVMCH7yKtC/utRx6Q8DHBNknNK/b0OTmfOUfXp5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DWXADvGW7cBL/1SyD4lXaTccD3zm+nLwOwvLmoky0gc=;
- b=va9qgkqiW9q2DYSLZ49qgRFAV9VST9vwkXqDBCDVObuZkKvaZNLQFaNQvauPODZDnbSjlIZlYZVtemOi7ku5nRFcP+iR2O3hZNrbKuvTNzYKZBMDNiisMSSbMJRBBU3YIatBIgXyTLHd0XUBluO+mIp0V3aLCf39aeRRfGp+DnWqW98bZW37PpdWEUqDsOkHcBfkqo2oOv3gEwgA3q3HfojrXq3kyJ01E9qPPmbJqFS8Qk/QOJyeFthzDof63smVQBzR5lAcagHYKem882QWVabXypaPULQvSxH3jGATfSwUcdMsPxrbRCyes5+ZGT7GV3CGrA6Prxc5r6oalsquMA==
+ bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+ b=rARbyIukiif/kEduMpX5eTnyYgASdX8YHYcJGGQF4seex3KEKtmx0eUpcZhCE8iWKC9cZfah3N4xl3wQAC6GpMHcKMZlmqhQxrM31FYtct8N02KbIx3ZZGVIX+lBfyx4qNTZLxJMw/DBDGU0/PHiI1Arn+VjJeNxTwPtXyVcdprgWC510p4wzWdrAoacNpm0jEM+z4ApZsbNtyj7KhEuj4oA0AaYtAG3/DFTuJrS01fA+YvNsqUWGjR7dw2bqUPHiFqAH+kdmMNauEaavz+Y5RO420tzjnSDkJNiEPrDR8MOZR/OTGwlLTDndBsgS7+5cCfUbkJ7u05fnPxzygBC/g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DWXADvGW7cBL/1SyD4lXaTccD3zm+nLwOwvLmoky0gc=;
- b=dY/REmn3v94/XpR1/8OdcO9rNeknC6fmtHy0gZ4x+oP0CYhEFsr4n0xnPbyzQm8CV48/ndQVtggZqlTpBD8p+fgIE0xSKFyD3k0eDJlFzrhbw2rn1j0Qha82Yf0ozAR3GF4Bb73f2mfsIFoR5cDoLrOm0QolET0C/R1t9SsyU+EXfuATkpAui/dZ+L6ETAG2uM2I3CjF/WlVQsPgH0elZj7AazS+a+sGoKERyG54hb29hYSFNymgR6sMt+O1Wyi5fkoPgry2YYyn8T9ukIMPiNgN9maxSgLFMB0bwnoFEEDLCf+JQQQMTs/Vkk/6I6yi2qrAJhhtgkk8R/7sBPmIMg==
+ bh=fPpjlTGDoogtDukzj/zr8wdxv9ta9g6GKkaQyCMHg8c=;
+ b=a2CEm0krGp2XmYPf9iHRKAN7Y3Jjxg4q4P/xybKq0JJ369+qFODVq6x2sXs0uJxqV5lB1AeOIv69q3B6rIewDAJQ5Z9tKJ9Sys+a0CwwK69mSHt1v4rL8hMAqXVouG89l2FozJO4RGwBYjl3EnrR2yDADDfq/Yys+4rwqvhKeViPPJfO6PHUkv3STC/D05tztQEBbb1NlzbzZ4M6ibfivuMqEhpZ8AqN2qud0vZR0KwwmkXDTJTDmKCmdZ9lke29gwhbj1PYNQGxiAQdtIEwT3h9h5YpR63d+SqXhXO6Bi2Gc3S5WwCfcHxWaovsAgGduCoI92963QQWNW35Lovyjw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by PH7PR12MB8778.namprd12.prod.outlook.com (2603:10b6:510:26b::16) with
+ by SJ2PR12MB8718.namprd12.prod.outlook.com (2603:10b6:a03:540::6) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 00:01:37 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 00:35:13 +0000
 Received: from SN6PR12MB2814.namprd12.prod.outlook.com
  ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
  ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 00:01:36 +0000
-Date: Tue, 1 Dec 2026 19:01:32 -0500
+ 00:35:13 +0000
+Date: Tue, 1 Dec 2026 19:35:10 -0500
 From: Yury Norov <ynorov@nvidia.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+To: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Rakie Kim <rakie.kim@sk.com>,
 	Ying Huang <ying.huang@linux.alibaba.com>,
 	Muchun Song <muchun.song@linux.dev>,
 	Oscar Salvador <osalvador@suse.de>,
@@ -104,16 +104,16 @@ Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
 	Suren Baghdasaryan <surenb@google.com>,
 	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
 	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 11/11] nodemask: add cpumask-style operation size bounds
-Message-ID: <aw9f3BAkEtF3-4TF@yury>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw9nvmVZ1ZDTc-lF@yury>
 References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-12-ynorov@nvidia.com>
- <179606877701.412063.14508847057119050581.b4-reply@b4>
+ <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
+ <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179606877701.412063.14508847057119050581.b4-reply@b4>
-X-ClientProxiedBy: SJ0PR03CA0146.namprd03.prod.outlook.com
- (2603:10b6:a03:33c::31) To SN6PR12MB2814.namprd12.prod.outlook.com
+In-Reply-To: <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
+X-ClientProxiedBy: SJ0PR05CA0129.namprd05.prod.outlook.com
+ (2603:10b6:a03:33d::14) To SN6PR12MB2814.namprd12.prod.outlook.com
  (2603:10b6:805:72::33)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
@@ -125,131 +125,108 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|PH7PR12MB8778:EE_
-X-MS-Office365-Filtering-Correlation-Id: 142b0190-2001-4f13-0fd0-08df50076e70
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB8718:EE_
+X-MS-Office365-Filtering-Correlation-Id: ebfda386-059c-43b5-0376-08df500c20b4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|366016|7416014|10070799003|1800799024|56012099006|10067099003|11063799006|5023799004|261021123027099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261022075727099003|261102130727099003|261102123227099003|22082099003|18002099003|4143699003;
+	BCL:0;ARA:13230040|376014|7416014|10070799003|1800799024|23010399003|366016|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|921020|56012099006|10067099003|261022075727099003|261102123227099003|261021121427099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	xwnu+JIcdPIV/Uvh4SoN/W2OSFFhSepknLMP91d9mFs+almnjL7a31yP7GSns0X4yFbZKBaFTaZOSafpxHaCpsbZ+SZBSNcWDZAVa5BLT2WRQPUM9o9NHG1+nbG4QX1b/LU8e0ZM42zryzatX0iXoFhBwnUup2zwIMdGDShRiYu0rI3uC7ZGbedC7IRIeoRt2rmrSEsFRWM8UaKyId3B78uZU9VQIhKO9e/uR4mc/eufLiHJOCURr24vQLp/duIDHf/6da+KUd6Zxr9g8H94B5S0kLkro6PuRmuHIu7SM4HypSx1D9VQO2a8Nyu2o6ruuiLKZT9j3p1NObfRP6ifFBUbGxjJmOI99Sf1ydabcJPS8lIt96bl5Vxn5OVqdwrHeScvk0rdlPaDKaTwqsNWwCRs7fqBOGvqhfTWE1dUuvie1kkNdce8ILJzUbxoOGqlUAgGuD3yURA8PvAqJKCiVP9vdrEKdQz9KeHU7RIjUN3DAQ18hfjfo+5hJ5uHgZ9q0S1rbtQmOMtiZ0AmVqMncq81SOW23NpVSz2JlALT+HFhQ8nAQu52zDMGhhFRKcm/Vx+yvRWEbfD//HLVprABLHz+vV3PjtkVJTLVJs6Bt+zrAtmLW7yxEbPzs8Zpaf5BryxezqQfQAHgCdyvkV7kgGjlRHVaBM77BewIv4iSEXw=
+	GOrJ5rbM6Dy32s0Iri4kKWVx4ORVhsMxyaVxP6rXHbKveAUfkaGXQXSxGw5CzAPE0CwWFJSqCy0F3Ed/C1ZxcbCmueXqT72BorHVweNuLOIJalLGJnTo3oZ7aYdo4UiGnYPLUhkzf0Q9h1I1HI2gVHMr014Iau7ZW2pBzWRmxUvUZPaqtOW95j4QbSHCHS7orI8zH2BLCLshX7q1xsU9rl+i+Iz9mVRp1KPt4tF4LfcZSzaNLgyJRdMrr788J/MRC1HwAorlK2mAF0Z12XXHF2LRsrOw5tie0mF86u3JFaeBh7bpJTW4IGVSXSFGEblYGp6xPDET8naL00FeQ3N0ZaAH2Gib5O0f+Zgjnu6SYC9NVxRT/0kf40EF4LHe9OHUyLbcBGIUl25knjJWhkmgSMw72ubYWJUIJB5GTEomK0IpK09AgT3Gv5V4VsrDFwpgjKJHILNiAi9RgA+z2S7zlXnGHIlWqEK557TjV06C3AOsDtAHz0S2UKo3RmzLVLjzQrlXAVfp90VMR+Bc0p08k6jAPyPGZaxduLUBQ6l3RZ1SVUzmlbUmT8MndzC/9mEbFi1BafuiOfPVpsljmlrj7l8Ngv8AyNi58qyx638+p4qQ9RTFQHBYjO2j7cHQoYbQOMB7cMd2Lf9G27sib0T8yeHbuNCIvOFsWxURf8EHmEwA0ETZVTJcMFQ2k3qiSAZc33j4ROKkNoG9a/zxfpneDQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(7416014)(10070799003)(1800799024)(56012099006)(10067099003)(11063799006)(5023799004)(261021123027099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261102130727099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?DxWG2o0gZgP1T7OcLVAbnx4wLZjeszFjkUgnjDnHUer26muqVCMwRrqYqj74?=
- =?us-ascii?Q?vAxe3rL9lYDb+5d7SRHcDroRsfSAXHSruL2tgGA6k0YIVJqUIY58NWIF0wHT?=
- =?us-ascii?Q?n3pafCDgbKVRXFAJPG0SkL7m07OMqjZ1sj4wl5csdBoCksvQG6Qym98Us0Jt?=
- =?us-ascii?Q?8kf6BKpDynuE7DTjRWb9ciXGm8pF6NPQKtwBwJyEKyL8YULMLBYjU3InM33x?=
- =?us-ascii?Q?CSMkURO2mJ43kn/sh+ZAEOmp9DHbVOadRATRP5mUkP02EOq7zykOLI+sqh3F?=
- =?us-ascii?Q?+23z0uoH+KDSwJfuRKiMVFAgkZZ0Kh91sQjNsu25K6d7XbV3abnbYJ6mZFV/?=
- =?us-ascii?Q?o2/P9aH3nBzoiCeHUqD/IsNOT8hjMagBTDDtgN8SaGcHeXxyeDdKlhzP5z4l?=
- =?us-ascii?Q?++S5c6AFcqVmxNH7AB66NZ6sRWztNFUKuQQWK8JT29fup2Et7VKiIpl5UZVO?=
- =?us-ascii?Q?/0gkjnm0UyrsBqIWvFxv2jprocZmJLm+eTIFe/djxKRsamNKwj+OzAkZ+83Z?=
- =?us-ascii?Q?qFd8EL878jW7HbeSoyyHHGFEmvzrrj6fXIoy1Do8DywAGTyQcQ69bf+RTtMu?=
- =?us-ascii?Q?/tiJ/XJwI6JY9ue3xyEHMCLJCOD/2XYweY9toSi2ol/epEnvoeL2S8Q3ngCS?=
- =?us-ascii?Q?3iHGiRKoqvltLuT2oQT9gYMo0jJEod0RmtXMVzscOhUrSNmG/8PwrDeeBSyG?=
- =?us-ascii?Q?K6o3Im/nEt+jViNcT+5a9NuyokHq0sOo9zQ2RyZwJTvOVmYBadSkphq+9uNk?=
- =?us-ascii?Q?AoE6f4dJLQboLGGJ94BjHonHl2zbUalefM7AikBjWUgpz7HR439/tZdU+kTR?=
- =?us-ascii?Q?0gcvtIDqc/CB0QUPUMvOMZAANFtj0Ut8H4yvkkUlq9n9BRqM9qvyws94UVE+?=
- =?us-ascii?Q?7TLiqeo+hdKMeBfvkhY3FrPuZn3sr88gq3kp7Dkmv171Os0+4DritRnhiL09?=
- =?us-ascii?Q?FXgoGJwi4XNVUHIicN5hvrykcahBTdwbh5QHZML4XqhM9FefaS7YSN+yUHww?=
- =?us-ascii?Q?8brp0ggECWRV1Ei7agiWN6OuCFIwd97APywpJU86Vvi03sv1gzcuLkiNc2B3?=
- =?us-ascii?Q?xiqvJuGznEXKMAoBlDur3kq1RBvhb5HekS3X55dxKpkaiDJLROLwiAEIJbPn?=
- =?us-ascii?Q?rCHXVZzk5JSE6VD9MhBY8uEgsRsEQCThQtb/VEeN+THSMG5gSJlXCwE8KeEA?=
- =?us-ascii?Q?4a++7o5tEVr/aLCbgUL1nXrjmkSz/Tvrwtkvba4j210o7yyGpw+zO7fKYIrW?=
- =?us-ascii?Q?Fy7IP+HFeaZsiMC7JAQVLwcxgRPeNgjPT8w2x8UQfz0+Hhuxt6PybMROj2rd?=
- =?us-ascii?Q?q/0fOrTruAFsap5rp2yMo7SaMtJ23YLHGYalSfSYhLN24pqwHnzWPHg2zJW8?=
- =?us-ascii?Q?79DI3GmqBAbJZB+mP7lHHZjw1VEM8ePoNyykV3KlKcbpBVju7Hjb6hS6mCTV?=
- =?us-ascii?Q?qFgMFR5t1bsYlnFfwRVOY4s3BqMnAgeXZktK1Pp45VDLupaypiYbKfv5Dj9+?=
- =?us-ascii?Q?bifw4kA8oxsh0IrQ4mnxIiZfa5CA+rDwGM9Wj0XEvzeuwqqz/15zSM+Dsdlo?=
- =?us-ascii?Q?aMkpextgLf0+q+JvvhGWBW7B4xpfpql4cyQdmv8ZLczvMJsM+k+RsHHKh7h6?=
- =?us-ascii?Q?9g3uv52aKye2i7/frmUmvf1/vudg5lcl1VXK1/q4vIPa8R5yp0gZsjcpQm9f?=
- =?us-ascii?Q?wO8aNe7i0eIku6YL6cXamXmboOPeeIt4tQ2gUQ7w9/Xs0IzSNQF/LG1//ieV?=
- =?us-ascii?Q?lDPpJkNr1Q/wj200B8vL8MA2qmdYuV1/t2TacqEqkkmGVT9UGIn9?=
+	=?us-ascii?Q?9xVZ7iTvBCWiiHnZYizNY0+YBH89AwTshF+ETusBlGJDUCiWpHD1dvSOQ540?=
+ =?us-ascii?Q?163cbEq3Sso0Gcwan25LPSBgw3fMxCw8wwMvXSqtWxL6P3iG/nJzDUbjqCtr?=
+ =?us-ascii?Q?JzTw2dE5DitGoC6CBirTHz5OKTxog0Nr6EExW72zICRJhIyUvHgj9TcNILFn?=
+ =?us-ascii?Q?tX5DX7hVPsvBaGItzesh/9nzc1qWxIX/s12rIEed/IhClNLLzIlqHCry0zcf?=
+ =?us-ascii?Q?MENUamZRDa72mjVsEt++SMxKjafovQqk2Y5DKnR6wl+JcvVXyCSIqyUWC+wd?=
+ =?us-ascii?Q?CVGy0XuQXP5tPglLI6j21qVZBKjU8bFFToTh6oro8LBYdvvjEwMvScXJEics?=
+ =?us-ascii?Q?9pMd4DLj4Kdc5O9CZWLwR6tfehY779iUGEhu/mqs6rP+zms81CCbSHfuPB/s?=
+ =?us-ascii?Q?wLSsECV50p//EOXkfrmc1QOT+p42MZoqkZTQCezEyqO8kVHrzX4P7DlvAQ88?=
+ =?us-ascii?Q?oVb3Wzqw3KvxMYLULxBsNxDEEEujsfGFAPIKI3upDkYA1WaVkrcE1GK8UZRx?=
+ =?us-ascii?Q?aK6yxH5ngGgCMhYQSfdtHdg5PEcpxjtFJoDbli2Zx/TJuyXvAWcAI/NpUY3O?=
+ =?us-ascii?Q?Nm1vzmVr0RKZL+/zt6JKeFL7q3lOpyon0831mjD5JkkJF4EMqLi7kupIUyjQ?=
+ =?us-ascii?Q?2ulzOB3jLg3kG8CY0C6889hKIpj8rl/5l426+oABngxbdcRpyVsuSrNkZp5O?=
+ =?us-ascii?Q?ll/DLiUv74m1aThgE4DjlOvdHwga2kpVpdtaKqs359IdQv2dqk/cQG2fRddG?=
+ =?us-ascii?Q?CxKwQdKy7mhw8kOvTZlMRnTA6kM1zKrag/Q679TicrpaxOPYPSZLTpY5UkUf?=
+ =?us-ascii?Q?1Tq95BwHQgaRWQMMTUTLALfSYPVkbD1lmnDXkP48U5Zhm7B3epTEXC47Kc3f?=
+ =?us-ascii?Q?fn0k0E9lKOfGPER73w3ybmyjSeloKxI8lwVnF2WG9DNfWilQVmocXlBpetlt?=
+ =?us-ascii?Q?UWT3jEyNIO5u5TTabis9L1tL6ATOctKRklXtN0FlLi+yiIc7GV9catp/xG2Y?=
+ =?us-ascii?Q?Cm06NBibX63GKzDwGPVwH2NSCv9nSqHCsEJ9ZAdQEHqc29F3TDiW8Ko/mNDH?=
+ =?us-ascii?Q?OwXv22HDurJHVSMXlWfPHaCSKaTzOXgLFmQf6AKLMnaz1Qsa1yvngfFUwPUb?=
+ =?us-ascii?Q?qwJJ2wUawI0Nl2tK9n9s8EqBIWhekaCPGNWq+e5oNfeDfpVTU2G0fzP6MUox?=
+ =?us-ascii?Q?uOCxc7/XqrCYRRRxu6yeY1EU4ojqRPN5VZVRoJkp2SauVo7vwfuM8mBAIRm4?=
+ =?us-ascii?Q?3F6O9kUlEaR51E8bOoEAJLB9aUivrsZ1Ry5uVdSaZ+LKBttud1/YDc1Oj3q0?=
+ =?us-ascii?Q?EZhCkJU8arwT0eQjy7zaQF0adMIPauKOHRF/FlydPS5jUcGRbZM17FxDzxBR?=
+ =?us-ascii?Q?xYkMscqK5VvClUVKk4yrNvPE15Ovx/mKozrcB5OBMIcdhdRvPKYVxdQUpmqF?=
+ =?us-ascii?Q?h8IqDVhZqQJepWwLebp1MuVgwvj+ZBy+fkPHdD9n1xuyC8lRRyX+vJSdyCtC?=
+ =?us-ascii?Q?w2x7XYfSYjbG8BCWHwaiiJRjjj07gNDQ6ThIIIjTDaqsvzAKVgo9fzyUoTxk?=
+ =?us-ascii?Q?HJiosjDQwvFphxUSGbOBKtE2yRVS0bRYs5JxSg7ar9kw6AYcG1s1NySgLoFM?=
+ =?us-ascii?Q?ZOcayQZPyBiZniIQPCgwHQb53+9MztUgF4Wzp8jThTDqZtwijI1iW0AW0/Xy?=
+ =?us-ascii?Q?cU0n6VPvDmeh8GJxmy0qD2rEPG4RQoII7kpe3gpiL1UDicv9W4Sl8aQlrVe0?=
+ =?us-ascii?Q?RQbqngv67mUozb7sGjIvEZChV/Sx+dW3o+hcuxEBvs1bq5Uc+ns/?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 142b0190-2001-4f13-0fd0-08df50076e70
+X-MS-Exchange-CrossTenant-Network-Message-Id: ebfda386-059c-43b5-0376-08df500c20b4
 X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:01:35.9904
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:35:13.3008
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Vp67WxWzDpggVU4BEGF5WSnEN/tGmaTtAqYwjqBDOVzAqfhl06un2uCG0mj1LCbANuwGmHRgA4UOt2hL3LOzSg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8778
+X-MS-Exchange-CrossTenant-UserPrincipalName: hhY8gHp5Z//r32PXL+/RKDAeolL5mRRfMyJpYbTnAaA7v7XZqgiB3o3hTA1DJ42cVljRFA4HTiJL4hvkuEjlsg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8718
 
-On Mon, Nov 30, 2026 at 02:59:37PM -0500, Gregory Price (Meta) wrote:
-> On 2026-11-27 18:01 -0500, Yury Norov wrote:
-> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > nr_node_ids describes the runtime node ID usage.
+On Mon, Nov 30, 2026 at 11:18:11AM -0800, Joshua Hahn wrote:
+> On Mon, Nov 30, 2026 at 08:48:24AM -0800, Joshua Hahn wrote:
+> > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> > > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> > > nr_node_ids describes the runtime node ID usage.
+> > > 
+> > > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> > > actual number of nodes is typically smaller. All nodemask functions
+> > > currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> > > on every traversing operation.
+> > > 
+> > > This series switches the kernel to runtime length of nodemasks, which
+> > > also saves up to 8K of .text for minimal config, and accelerates basic
+> > > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
 > > 
-> > Modern distros like Ubuntu default MAX_NUMNODES to 1024, while the
-> > actual number of nodes is typically smaller. All nodemask operations
-> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > on every traversing operation.
+> > Hi Yury,
 > > 
-> > Simple switch to the runtime nr_node_ids might hurt users configuring
-> > their MAX_NUMNODES to reasonable small values because the runtime value
-> > breaks compile-time optimizations in the underlying bitmap API.
+> > Thanks for the series. I think it looks good and a 4x speedup on the
+> > nodemask operations is pretty awesome. I had a question that was a bit
+> > orthogonal to this series, I wanted your opinion on right-sizing
+> > MAX_NUMNODES.
 > > 
-> > Thus, switch to using small_nodemask_bits, large_nodemask_bits, or
-> > the precise nr_node_ids, as appropriate.
+> > Something that's been bugging me is how much memory is wasted by
+> > statically allocating MAX_NUMNODES sized arrays, e.g:
 > > 
-> > Bloat-o-meter reports 1-8KB decrease of .text, depending on NR_CPUS
-> > and MAX_NUMNODES. With nr_node_ids == 2 and MAX_NUMNODES == 1024, basic
-> > operations like nodes_copy() are ~4x faster
+> > - mm/page_alloc.c: node_load[MAX_NUMNODES]
+> > - mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
+> > - mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
+> >                     hugetlb_cma_size_in_node[MAX_NUMNODES]
+> > 		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
+> > ... etc ...
 > > 
-> > Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> > In addition to the script to build the configs to match the local
+> > configs... I was wondering if you've thought about this side of the
+> > problem too. To be honest I'm not sure if there is much we can do, but
+> > I thought I would just bring it up : -)
 > 
-> This breaks cpuset.mems :
+> On reflecting on this over lunch...
 > 
-> 2 node host - {0,1}
-> 
-> echo 0-3:1/4 > cpuset.mems 
-> before: succeeds - result: {0}
-> now: ERANGE
+> I did a quick check and it turns out that the static overhead associated
+> with wastage coming from MAX_NUMNODES >> nr_node_ids isn't really that
+> big. I do believe the real cost comes in the nodemask iterations, which
+> you handle here.
 
-Here user explicitly refers non-existing nodes 2 and 3. So, as for the
-patch #3, it's unclear, do we erroneously accept the invalid input? 
+That's ~8K of compile time and 4M of runtime overhead for me. Compare
+it to your L1/2 i- and d-cache sizes to estimate if it's big enough for
+you.
 
-Any example with explicit boundaries is vulnerable. The above 0-3:1/4
-would work fine for 2-node machine with MAX_NUMNODES == 1024. But if I
-will recompile my kernel with MAX_NUMNODES == 2, it will return ERANGE.
-It already happens on master, and nobody complains. 
+Check my reply to Andrew for more numbers:
 
-> echo 0-1:1/_ > cpuset.mems
-> before: succeeds - result: {0}
-> now: {0,1}
-
-Did you mean 0-1:1/N? 
-
-I'm one of those who invented that N notation, and I'm pretty
-confident that "2 nodes and 0-1:1/N" simply means all node".
-
-> i think nodelist_parse probably still needs to use MAX_NUMNODES or the
-> cpuset code needs a change as well.
-
-The current state of things is simply inconsistent. Cpumasks use the
-runtime nr_cpu_ids, which totally make sense to me, but nodemasks use
-some random number from distro config, absolutely non-relevant to your
-particular machine. It's not even exported to user, but we rely on it
-to check for requests correctness
-
-> But this also has me concerned there are other non-obvious, silent
-> changes this patch produces.
-
-I asked AI to find an example of using N in the group part of nodelist
-description, and it found nothing deployed. I asked to check all distros
-and major apps that would immediately observe this switch to runtime
-nr_node_ids, and it found nothing again.
-
-Are you aware of any specific example? If not, I think we're safe to
-switch to nr_node_ids for good.
-
-Thanks,
-Yury
-
-PS: Please check c4f392a35c4f39ebb2c ("nodemask: reduce bitmap width
-to nr_node_ids in __nodemask_pr_numnodes()"). It changed the ABI, and
-didn't break anything so far.
+https://lore.kernel.org/all/aw8XThqaTZg_yJWR@yury/
