@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232834;
-	b=18iqCDOXiK67ao4oaPi++FYQHsLSF0TA2F+T0MD5WrGTBoN0gAxhjXe91dpkfvBl5nyH
-	 739AHE8OujKdvN1HdOEiOl61DQmc1zwQy33Vr5ZxRJSOm3v6URPDmydA1QXFo79OfXtI8
-	 rB+tRCwpwAI7ZA0skEs7GH91TR3pl/kt4F2PBRaQIaUNjpgxhdgYJ1mg2J2Ivvo7mrFeu
-	 X8Jj1xJkOhQo/RuOlCOhUOiM40uQx0/84md4oQkzRXLNa/aLb5YUoT1gQUe4TxYZ00Lmw
-	 X6rA8Al9vJkjya55cEueeghqVO4Q/0X9bLSswCzN+FqgaIBlWol6MQdZqhLRmL1+dZg==
+	t=1796232830;
+	b=IgGY2on0RJUf0q0YADXaCZS9VQEnsbfOr4+mpKSO1P7ixEZtAjyCUzDaWOgsl4U7fsUY
+	 5eKhF4lQ/PnlAGBLa18rexQGHXEEwT0wZe6LCnpV0cHGBKiaaYA3OIl/GrVKsZT7P0+YP
+	 3IeOeSOrBdm+hxQYGBu+8Gx2gJgJuvzGrvFB6hTbq8lNNxXx4LQo4sjJg1xvgoI3l63im
+	 GCxOc1lKDejMVfcMoTmxDi3VJW1Twf0Te3SFpVpJ6gUwxfkgH5IJesZSqoRY1TUiFaTw1
+	 aoLswP4dMTEFCYVAAXa24Itl9Irrg6rZB20wpLFIa6PXyefpInH6p7uAJGyHnxe25Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232830;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=N3uT4wkHffmiom9fGO39eOFaKf1JC1H4L0GhUkzSStA=;
-	b=sk0tGLv+SH+kjrJszZKJNYZyRtZASmCAiHIdXCttbrin1llhPDAqNHyAJamwRvAEZy5U
-	 NhwMVx1CC/GjzcRykqahrL+MMjVAU8mA9/+Ao8JL+PAnHIyhd0/2VXmoYMC1vfHTRz7iw
-	 41IRR/yjHy8OvOYN04Ooamq46VyGbnKIL5FL+sOMyxaEFnzUQ7CARlASplHKXF0sQ9MaL
-	 ohACoL1S4vSmB48I0Pv8SToSQsQzG2GDTr/I2HoByouM4/ll2eD5am6SI5J6JOLgwORbK
-	 X3ATWZN3IYyvtVGZTO1RVXcmc3f3joT20+WVWCaK3FRyY2n2mrhPYD+oz8B278elyVA==
+	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+	b=ncN7H9kFg1FGHK785Z5A9EPu9SZJ2gM8zqFYz6MO4vV6l3t33yyXUExyxR3Iz8sTAVTs
+	 8fFHMrGhWAGM3Txf0JMTsAmpGYOmJeglifKfPtA/bP2syzcIc7OfD3gmn7bAtUZuWhdAc
+	 IhaGzbdhthuLggAVPx5IsUtiqO5Cd1XhgBWAWJhVgrOBUwfeayyTxj98+eoMbqItAvHWH
+	 JtenVOE6QZn0ZCnBmrVj8v2TgSHsQJT+aquw+aJFJmuvgud9I1cXm9k3HLmZEbhR7QDJh
+	 O2IKvaWNs4WllfwWyzqJSv6z7N4T3BvHfAvUDFrmQgVuCIjmVUnfYMdgZSmREjW0QOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jzLcIgJC;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OZV0CdCF;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65808606A32F;
-	Wed,  2 Dec 2026 17:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65808606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8D3606A33B;
+	Wed,  2 Dec 2026 17:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8D3606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jzLcIgJC
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173351euoutp024449c7706f2b91a2da34722dacdac982~tgD5DhVQ90843908439euoutp02Y;
-	Wed,  2 Dec 2026 17:33:51 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173351euoutp024449c7706f2b91a2da34722dacdac982~tgD5DhVQ90843908439euoutp02Y
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OZV0CdCF
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173347euoutp02afbeb7662d78a078ad8e9d13bef84ae5~tgD1T9_5-0309303093euoutp02V;
+	Wed,  2 Dec 2026 17:33:47 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173347euoutp02afbeb7662d78a078ad8e9d13bef84ae5~tgD1T9_5-0309303093euoutp02V
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232831;
-	bh=N3uT4wkHffmiom9fGO39eOFaKf1JC1H4L0GhUkzSStA=;
+	s=mail20170921; t=1796232827;
+	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=jzLcIgJCU9Q3tj89cwW+QcVnw8nJics+yuHgLQLN7tnLoc0Rej6Jg87/nzvB96tjH
-	 rwGv3pX5/4m+X/bXlKjzN1cflVTOi1wu033Wi6SNWri3awGZAxWJuF/6KtKIFCmddP
-	 /oU4cjC1gL2rbnPyzf+ZsS251edf0togsHXpCWmg=
+	b=OZV0CdCF6q4W5aA5bFExKJJgWmxO2i5BLAEHKmaMhMuTnQ81hlMW/+NQ1h3IOsg0k
+	 tuxQ9IPtSlOE6Ul/y2bmdyNfddeWOa/6blIYyy6Ku+ERQWS+Iq/cJOcQdDMkvzMToX
+	 JUUoaJ3JlLiZPNW6JUimTm77hLgBQlag5YRekmuU=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173350eucas1p2b748891d4947bd4c498b701c4357849b~tgD4p3GJ_2481824818eucas1p2D;
-	Wed,  2 Dec 2026 17:33:50 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b~tgD0wogRL2221322213eucas1p1F;
+	Wed,  2 Dec 2026 17:33:46 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173348eusmtip2c4160bcb2e07188be9e252753ba7d49b~tgD2uxjIt1047710477eusmtip2I;
-	Wed,  2 Dec 2026 17:33:48 +0000 (GMT)
+	20261202173344eusmtip2fcb8496f17d41873bbaa59c01e338f9c~tgDy64RUH1047710477eusmtip2H;
+	Wed,  2 Dec 2026 17:33:44 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:32:47 +0100
-Subject: [PATCH v3 03/18] lib/lz4: add lz4hc_mem_compress()
+Date: Wed, 02 Dec 2026 18:32:45 +0100
+Subject: [PATCH v3 01/18] lib/decompress_unlz4: use LZ4_decompress_safe()
+ before boot
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,7 +67,7 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-3-a53bffa82fbb@samsung.com>
+Message-Id: <20261202-lz4-vendor-upstream-v3-1-a53bffa82fbb@samsung.com>
 In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -97,81 +98,80 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2677;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1908;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=PDzWkBBf/CQntYJF/7UmGMbfELNBowzXmOENrrai9rw=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU+WTPduFjthWjEf8apt79U973KsT7zbvqrORui5
-	+uXWJwR6yhlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQATqdZi+GepGfkn7/jP/K9O
-	Bu7voj7OPPVZx3Z/r5JJcbBl7f72sGmMDIf/yP74l3brm4WgwNFH53491dAM1Q/Z8c9fTSCh4qB
-	xIDsA
+	bh=S2UWHcSgaAX71pb2+4hjD0+sLmUM/o2lpjf0h09YJPM=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJXa2T38WFMV7BB44Ne7Nb5Ntn+mlLz8flai1HlS0
+	q/1S8QFO0pZGMQ4GGTFFFnObow2kvzH8LT8+ONfMHNYmUCGMHBxCsBFvjP84dT5s5JzWQufyaX2
+	WScu/l55fg5HpkEPw7YWd88l8bar9zH8lZzfseEaI/e3TL+eNe/5r4e8y555uX7L3dscL/fe5PM
+	+zQAA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173350eucas1p2b748891d4947bd4c498b701c4357849b
+X-CMS-MailID: 20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173350eucas1p2b748891d4947bd4c498b701c4357849b
+X-RootMTR: 20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202173350eucas1p2b748891d4947bd4c498b701c4357849b
+X-CMS-RootMailID: 20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173350eucas1p2b748891d4947bd4c498b701c4357849b@eucas1p2.samsung.com>
+	<CGME20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b@eucas1p1.samsung.com>
 
-LZ4HC states are LZ4HC_MEM_COMPRESS bytes at every level. That stops
-being true when the vendored compressor comes in later in this series:
-upstream's levels 10 and up use an optimal parser whose ~64K workspace
-follows the state, so a state for those levels is larger.
+The pre-boot decompressor is the only in-tree user of
+LZ4_decompress_fast(), which upstream has deprecated since v1.9. It
+never checks the input against the chunk length in the header.
 
-Add lz4hc_mem_compress(), which gives the size of a state for a
-compression level, so that zram and f2fs can size theirs by it before
-the switch. It returns LZ4HC_MEM_COMPRESS at every level for now.
+Decode with LZ4_decompress_safe() instead, bounded by the chunk length
+and by the output expected of the chunk. Count every chunk against the
+size the image ends with: fail a chunk that decodes to any other size
+or comes after that size is reached, and an image that ends before it.
+
+x86 decompresses in place; the margin arch/x86/boot/header.S reserves,
+(output >> 8) + 128K, is well above the safe decoder's overshoot.
 
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- include/linux/lz4.h | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ lib/decompress_unlz4.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/lz4.h b/include/linux/lz4.h
-index 0df69e2b1ad523c291e3a96ab5595df9239f7252..156f493c4a2ca5eb689d9beaf6d25611dd4e9c83 100644
---- a/include/linux/lz4.h
-+++ b/include/linux/lz4.h
-@@ -156,6 +156,19 @@ typedef union {
- #define LZ4_MEM_COMPRESS	LZ4_STREAMSIZE
- #define LZ4HC_MEM_COMPRESS	LZ4_STREAMHCSIZE
+diff --git a/lib/decompress_unlz4.c b/lib/decompress_unlz4.c
+index 86e9aaec04f6d3b7c49e5ad113a172779884149a..fa8d0615dd290b1a93ceb1f4325f38400e5c9adc 100644
+--- a/lib/decompress_unlz4.c
++++ b/lib/decompress_unlz4.c
+@@ -155,14 +155,16 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+ 			}
+ 		}
+ #ifdef PREBOOT
+-		if (out_len >= uncomp_chunksize) {
++		if (out_len >= uncomp_chunksize)
+ 			dest_len = uncomp_chunksize;
+-			out_len -= dest_len;
+-		} else
++		else
+ 			dest_len = out_len;
++		out_len -= dest_len;
  
-+/**
-+ * lz4hc_mem_compress() - size of an LZ4HC state for a compression level
-+ * @compressionLevel: the level the state is used at
-+ *
-+ * Return: the size to allocate for the @wrkmem of LZ4_compress_HC() and
-+ *	for a stream passed to LZ4_resetStreamHC() at @compressionLevel.
-+ *	It is LZ4HC_MEM_COMPRESS at every level for now.
-+ */
-+static inline size_t lz4hc_mem_compress(int compressionLevel)
-+{
-+	return LZ4HC_MEM_COMPRESS;
-+}
-+
- /*-************************************************************************
-  *	Compression Functions
-  **************************************************************************/
-@@ -314,7 +327,7 @@ int LZ4_decompress_safe_partial(const char *source, char *dest,
-  *	value between 1 and LZ4HC_MAX_CLEVEL will work.
-  *	Values >LZ4HC_MAX_CLEVEL behave the same as 16.
-  * @wrkmem: address of the working memory.
-- *	This requires 'wrkmem' of size LZ4HC_MEM_COMPRESS.
-+ *	This requires 'wrkmem' of size lz4hc_mem_compress(compressionLevel).
-  *
-  * Compress data from 'src' into 'dst', using the more powerful
-  * but slower "HC" algorithm. Compression is guaranteed to succeed if
-@@ -327,7 +340,8 @@ int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
+-		ret = LZ4_decompress_fast(inp, outp, dest_len);
+-		chunksize = ret;
++		ret = LZ4_decompress_safe(inp, outp, chunksize, dest_len);
++		/* A chunk once the image's stated size is reached is corrupt. */
++		if (!dest_len || ret != (int)dest_len)
++			ret = -1;
+ #else
+ 		dest_len = uncomp_chunksize;
  
- /**
-  * LZ4_resetStreamHC() - Init an allocated 'LZ4_streamHC_t' structure
-- * @streamHCPtr: pointer to the 'LZ4_streamHC_t' structure
-+ * @streamHCPtr: pointer to the 'LZ4_streamHC_t' structure, of
-+ *	lz4hc_mem_compress(compressionLevel) bytes
-  * @compressionLevel: Recommended values are between 4 and 9, although any
-  *	value between 1 and LZ4HC_MAX_CLEVEL will work.
-  *	Values >LZ4HC_MAX_CLEVEL behave the same as 16.
+@@ -197,6 +199,12 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+ 
+ exit_3:
+ 	ret = 0;
++#ifdef PREBOOT
++	if (out_len) {
++		error("data shorter than its stated size");
++		ret = -1;
++	}
++#endif
+ exit_2:
+ 	if (!input)
+ 		large_free(inp_start);
 
 -- 
 2.34.1
