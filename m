@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179184;
-	b=Z6n4bqBqpU4ws3bGq/FY5wlwCzzXbk2auI9ZZ7/Hfmch78OXYZ0y8yakIinf322w0J1m
-	 tLYX56Tvic4cue1hLDeRKFQ7SYezQ24II6WLFe4KjoaAqDgKnCcA3HyEpQv/paXUq0PjF
-	 xD+W9SCkucPgsQlnRtSlbsh2AF9mYfhd3xyG5IhhZt+JYupznYXaBAAMPykXGNtM/PPFY
-	 O1gqdKudmERYG07YR0GSbu4cxL/p5cYHMd8DM1/+3sytsSVKbm2hM2xXTVc6dmwKLcexe
-	 VUAiFJvJEWdCCXG1H+X/9GzWo8RfcDWGPduc9Fvot2YGzEuuwDRY+DnbWWECb0628pA==
+	t=1796181411;
+	b=VS0yBOP41WIvUibZVgch6MaDeu9qyjmbgKla/0s3g6eLGTkUWHjjB6I5C9a2yDfOQp4J
+	 3t/6qrw/diJzpULRHS+KCemOu+rhzaJrLof1mjLosFlwXrVuseP0kKUz8tAQSG1Unue7H
+	 YBr5IASfhOSIeeyBvbpxeGGdT0qa78FV7kwL5Kp4mq4gIU/15lBNE/sbZSlODlioRd8nr
+	 KCwa9xm18imuSmxXmsjlQNUWfxn9VImDoDTfqm9WkxFy+uCGsj63LtKGxWxh9GZ5IGrwB
+	 fqEapC0j7uSIxNfLgG4AFXou6NVRmCC2EjMXgAoFmTIzVWsZvpm5uBKNbMidCe1EJww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-	b=YhfJxpLHl+w4xX78M6y/n7+6f7Nn0eJQeQKUX6NKKxq7hxWzKkxwAGoJ0vdPcdMuPo/q
-	 tEFYZMEOIkBgJxOwio3wGZLjXM00SxxvScTSceuwy72ZsrvR4EgEsxpvOpiYK1DBhjGj2
-	 ur01HiZbW6l165gzNObgGoEVqSBEEuJXPJ+xow3Uc+QYTYimGsp81qdC7+HniJVu1NvlM
-	 n89E822ZuYtZS46Vlmb1SXCY4fENXYcT88ZD1yvjXMMqnR8njCSxTWxLfqa9jKlapgfRp
-	 SqlkrcV1GRPfoyLBAkEcW/BLPpAvbZEUpBKipcrlczc6/+VKLm2kz6mhRycm1UCnBOg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+	b=ap2X4Dw6Oujy1d0+gqHAF62B7JSKBMGhbdkShSLCAsyLSMvYptb+kigloOUs4gEuZl0V
+	 AMTmKKNoJYkHehoWwry5uiv9Vh1V7ic9vaEwlyWMYeQerIRuZvHqXbtgELlP5S7lrO3mE
+	 2NGYsaZljrKIw+KAlU7LKOVZM3BUFzy+MdZ9L3Evyp+uwgTxRgYse6pqzJEDoqBF/D0C2
+	 sVWtf0vX8owXnzkFxVTsBpR+VVcYNiZOvm73SF+9CaW6nkP5PjTTOu0TQxxmYoGO62fDq
+	 Pc2orCBfqXzaxWqOy3iV6Ui8lTE7BBgo74sci1h35/tz4uKFT2yYQ/33dTrK73Ij+5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KQkUa8U1;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbqZRlOm;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944B7606E960
-	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 02:39:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 944B7606E960
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2729C606A32E
+	for <linux-block@vger.kernel.org>; Wed,  2 Dec 2026 03:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2729C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KQkUa8U1
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd652c0385bso9335963a12.2
-        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 18:39:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbqZRlOm
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so94050745e9.3
+        for <linux-block@vger.kernel.org>; Tue, 01 Dec 2026 19:16:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179183; x=1796783983; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-        b=KQkUa8U1X91JgG+yTvUGMPbgZDNDrqrEKoJAdiM/qYSNWgT73doycy+RM7OFYXz8fg
-         6Pbd38lXeZOOcwa1Q1Xwa5/ezJ4ISuC6QesUE3lZvmc6WuKojtUvNONevm/Ahs3sqdIe
-         A0YBudE0Iz57+JOEcXdjOr/uHjyX2Q/iYmuUKPzJnlfv2cleS3M2bquXZY4yvQDwlqcA
-         cs7dpTt7bSbcv68hwdLP6/kEUnGxyYLdZP+zutMV+5T4H6nzOqFAUwl9+LU3l4zS54Hv
-         9X7WoR55cxvGx7Vod3Ntuznv9Pol/bjbpePKVt3RJa1RQK1tJzh8MZwi5WXDARhWJgxj
-         jKMA==
+        d=gmail.com; s=20260707; t=1796181410; x=1796786210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+        b=wbqZRlOmGI3Et/7Kde11goBqZoshwgqX+8fTQbLkysREZXL4xsNuVjQxcroAIsWioG
+         UaL1OfZrGCXkNL+w8/jrGBZVmv0HPLED12RitroPe2A31tT1qptBXIu6bwWAG0wtkrQn
+         eSvi74Gc2KVf/0ELZOoQAS0pB0iOd9hw5MtTC43VuGtZ1UrLaL8YPFcM12gI1fp5j92Z
+         sHi1Tx+c5wCPWvYHx8JtlUx/GEMQjubQIbX4t3OHGLrVFEDzgRFFtTSTtkk/vP3V6N52
+         cmzE4ZY3wqviFHheaU0W/GOuo3pN2I3i5eA489rAnSfYvjS8co7XqndaaNM7TV3e4XmP
+         hDeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179183; x=1796783983;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796181410; x=1796786210;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-        b=YEOCy6x7GVTm9kbX297FEIbKbfXOeMatY9newGDWZgyimpx4JaQMCcHk3EaeJoRQZ2
-         bZDc/d0FWL/YYGMeXIPKzl6JO4cAKMii/dKpzv+upKN0P/VezWnH+sd2cTkNdeWOT2yQ
-         Aw72FXFHHrc0erlTiOoFb81eJbV0IHYiyyw7083pjNi7Fp5f6DJmI+MXDcSC9PdizOnr
-         RMTF8j2F6TUnF7L6astAPrslN7d85ZxeEbVLUTtADk3cxgVxPD/bq/lfBiLK5JCTQw+t
-         aQcw9rpiYqe+ez5/7lUz7hIgD8lg0eUYF9W046ekFB3H6vctaPPsdXuQy6hW+4E+UwuU
-         eJHA==
-X-Forwarded-Encrypted: i=1; AL+hErE6hUqSmToJBUnN7zS/t+AA74Qwrt9AaN2DMvI7zHLIL3H0z5GKFdAjOM1WD+7kqUJnp0Di2rFqf5CjFA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qS3kTudsQr6BbKgmNPapMBo4JpS+qyx0Tb1szvZHi6L9JJzpH
-	7HWDBEl5nOgsFvWc3HB4FEsmPhvNcnvThl5sKw+0nsU4WrU1OLmRftlDdIiOcK4ThyygBJ2rCSw
-	ho1GYfVcpfUcESCGqs41PdQ==
-X-Received: from pjbgj2.prod.google.com ([2002:a17:90b:1082:b0:3b4:119b:5835])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1dc2:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b532db0508mr18734575a91.53.1796179182548;
- Tue, 01 Dec 2026 18:39:42 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:19 +0000
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
+        bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+        b=vUoVJqLIq+2ECV71/enmoyAww0AGsVbXdKuo3r0lcR7ti0mWQ/iVfgQuXDJKSxpdib
+         qR4PISA2CllAvJx0CabLBVODukMiaZkBWP3UVH10NgxRTeI/7c7j5IoEQ8Iz7fOMkb0d
+         s9IDUSpIy9BFKXuyz2GIVHx+VdbaTHoS2FRKpTxQwoHcEfgprOTnJ1ZVlr3Wn49Kes/5
+         yPnO88D4lIM3U9oCcRsVfQiPKQ9X11r8xx/JZapvCYa/TQZ3t8ntx53LirXQv491JoJK
+         09rQ5xwWWXYmB5iamt03L6agc8a9C5bHObQZpKrPZYRb/yoiWGpONQbna9m1trgrMo32
+         5CIA==
+X-Forwarded-Encrypted: i=1; AL+hErEq4fsKqFKZEy++DiYYF4OA5kEinj9juUdD+ipuJV2Z6ihJSLOhkTEPxwEPCJYXOM4juTuYIX7793pfPw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z86EOk3AhD7hJnf2R9jvSwaDDmZ+K5EBBmlA8N22Ws8LO2U+8JZ
+	idR9HPX3Un0ASGsj1thyLhLxfZaBpG8RPK154CLvUHwcDcnu1M99eNZ+
+X-Gm-Gg: AZFdTZcrrOSWfemwO0kc72WBhzQBTmAxzN+aITYbwINy+i/O8FkXaI81A34VLdSSTWu
+	HPJOTLHLT+GfhP8QyZhlVzCp3YCLlJyKrWj2BVd0oQPZ7IOZT1YSpUIYp9eOcsMGzuh8MiVBlhD
+	f69Oa0ZqtNYwXZI6LhHujnasBLki5NAcZ0ZwI7PNSYrdmjO4iSjv73bn9kLZQMqFobtGQpOsi3u
+	ul7stvx2Q3drsx1MPZUe5CuxYq1xIIfHmBOtI7c/mUpTyiqVbdAGWPsZVOzIj1X3vOj7bXMCvWW
+	FgOyGwCMVJrUmVtanWb/VworArblZzsetnTDb5dDv0hQRJqFGzxH+dQAW8SsBCEt5VKpWZYaKzf
+	zQ7lonPnRW9MWlfBZ4E7I6pOO5Ui6VqZc2nSLiuWJ9QWg0pXmDD2IlDhXxFJFdcHS/AKNdc5UpM
+	N9U6SvvvtfCChLiZd9db2dqvKCrwncrqNXCLJiND5CpBMiv2maHMiSAXzXT1UZeJSgYQPrSiFzE
+	GtP3k/ZAltifMLyHdgixDT2fxAS2BDmNNf1emtGVzzGLQoH4ufb+e/LQaSlboPzgqTdOBOEx+94
+	RFoMz8njqwFjWrJLvW2F/CKcUUYIUkio8Ub9Ig==
+X-Received: by 2002:a05:600d:8402:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bb88806287mr629318895e9.14.1796181409549;
+        Tue, 01 Dec 2026 19:16:49 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:16:49 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	cgroups@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-block@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-mtd@lists.infradead.org,
+	nvdimm@lists.linux.dev,
+	v9fs@lists.linux.dev,
+	virtualization@lists.linux.dev
+Subject: [RFC PATCH v2 00/13] block/storage: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:16:21 +0000
+Message-ID: <20261202031647.1690622-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -78,145 +104,53 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-13-jthoughton@google.com>
-Subject: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user accesses
- without an mm
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-__copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-access_ok(): they rely on the caller having called it earlier. That
-earlier check may have happened in a different context, e.g. KVM checks
-a guest's memory slots when they are set up, and then accesses them
-through __copy_{from,to}_user() from whichever task happens to run the
-vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-these accesses.
+From: Eric Curtin <eric.curtin@docker.com>
 
-Add uaccess_should_fail(), which combines the NULL current->mm check
-with the existing should_fail_usercopy() fault injection, and use it in
-place of should_fail_usercopy() in __copy_{from,to}_user() and
-__copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-should_fail_usercopy(), so only add the NULL mm check there, rather than
-start injecting failures that some of its callers don't expect, e.g.
-__wp_page_copy_user() warns if the copy fails twice.
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
-arm64's copy_from_user_flushcache() also relies on an earlier
-access_ok(), so add the check to it as well.
+The patches here convert block, MD, NVMe, SCSI, ATA, MTD and MMC code. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
-Ideally, the remaining users of these unchecked accessors would be
-converted to the checked ones, which would make these checks
-unnecessary, but that can be done separately.
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
 
-The callers of copy_from_user_nofault() that may run without an mm
-check for it first (see "uaccess: Document that the user nofault
-helpers need an mm"), and the generic user stack unwinding entry points
-(perf_callchain(), get_perf_callchain() and stack_trace_save_user())
-only unwind the user stack of a user task with an mm, so neither is
-affected by the check in __copy_from_user_inatomic().
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
 
-Signed-off-by: James Houghton <jthoughton@google.com>
----
- arch/arm64/include/asm/uaccess.h |  3 +++
- include/linux/uaccess.h          | 17 ++++++++++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
 
-diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
-index 6ce7d0fe3bf9..be4d34dfe63f 100644
---- a/arch/arm64/include/asm/uaccess.h
-+++ b/arch/arm64/include/asm/uaccess.h
-@@ -484,6 +484,9 @@ extern unsigned long __must_check __copy_user_flushcache(void *to, const void __
- static inline size_t copy_from_user_flushcache(void *dst, const void __user *src, size_t size)
- {
- 	kasan_check_write(dst, size);
-+	/* Like __copy_from_user(), this relies on an earlier access_ok(). */
-+	if (uaccess_without_mm())
-+		return size;
- 	return __copy_user_flushcache(dst, __uaccess_mask_ptr(src), size);
- }
- #endif
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index ff7132cdda65..dc60acd25617 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -11,6 +11,15 @@
- #include <linux/ucopysize.h>
- #include <linux/uaccess_mm.h>
- 
-+/*
-+ * Return true if a user copy must not be attempted, either because the
-+ * current task has no mm, or because a failure is being injected.
-+ */
-+static __always_inline bool uaccess_should_fail(void)
-+{
-+	return uaccess_without_mm() || should_fail_usercopy();
-+}
-+
- #include <asm/uaccess.h>
- 
- /*
-@@ -101,6 +110,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
- {
- 	unsigned long res;
- 
-+	if (uaccess_without_mm())
-+		return n;
- 	instrument_copy_from_user_before(to, from, n);
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
-@@ -115,7 +126,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- 
- 	might_fault();
- 	instrument_copy_from_user_before(to, from, n);
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
-@@ -139,7 +150,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- static __always_inline __must_check unsigned long
- __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
- {
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	instrument_copy_to_user(to, from, n);
- 	check_object_size(from, n, true);
-@@ -150,7 +161,7 @@ static __always_inline __must_check unsigned long
- __copy_to_user(void __user *to, const void *from, unsigned long n)
- {
- 	might_fault();
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	instrument_copy_to_user(to, from, n);
- 	check_object_size(from, n, true);
--- 
-2.56.1.911.g883d8bcb20-goog
+Eric Curtin (8):
+  scsi: core: Add dma_boundary_page for page-size DMA boundaries
+  mtd: mtdswap: Initialise mtdswap_ops with a page size variable
+  mmc: mmc_test: Allocate the scratch buffer with the test buffer
+  md: Remove compile-time PAGE_SIZE use in md, dm and bcache
+  zram: Remove PAGE_SIZE use in preprocessor conditionals
+  xen/blkback: Size indirect_pages for the largest page size
+  null_blk: Size the nullb_page bitmap for PAGE_SIZE_MAX
+  drbd: Use PAGE_SHIFT_MIN in preprocessor checks
+
+Ryan Roberts (5):
+  nvme: Check the DSM range buffer against PAGE_SIZE_MIN
+  dm: Initialise swap_bios from the runtime PAGE_SIZE
+  virtio: Handle boot-time PAGE_SIZE in balloon, blk and 9p transport
+  ata: sata_sil24: Use flexible arrays for the command block SGEs
+  mm: Use PAGE_SIZE_MIN/MAX where a compile-time constant is required
 
