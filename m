@@ -1,74 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263282;
-	b=DATzZEA9mp83XpMuwQa57+aX8JHSm+3AxhoMo0aAfWA9H6rfqyxoYfXMamSI7X9mhVxx
-	 x0f6EBONWustkduraCLL4l627b/+Add8cfoeFb00AWnbqFxZv5U28Tj980fVydLsWw4/a
-	 Q6PMaoD7oTQgUuoiy/y9epZyXZ2fmT+9+pR0P5B1MFsrHW/CCwfR7eV25Ndpu/xwKNlCj
-	 jBliaDmnsJBGRBRa6Py/Xet7iZ6zHUK5jJar0v2CMHF+476N5uye3ghCzWtMi6zEWEdBU
-	 0Mpnl9SZCmQoCLaKx9XSTw/gL7AiYlQhrBCeeAOSNVWpJqQwIxxxPvcukeRxoen7TOg==
+	t=1796263283;
+	b=qNiksWcMSVT8CFCzVZ8kH4X19iB7CCw6xTfGp7fMBmGAYcbATHzAM3CYLkx2S4fmZuZz
+	 1fw43vmFWM4eC845Jzu+4RgR9an02zkxuvA4ezzZq+JzXAyY73vcO2LNby8t5XR37LO5N
+	 ayYZ0lgzHSs/2H7QH6VC8r3ydI4aURF2rF36LcXj6cvg7hmyjSolAI0TE7b1SRIA4Rp+e
+	 gpjBMey+G8E3BaL28BM50UOGHIfSyC7XhNGY2Dxf+jS/egFd8Bu2BBNQcWOY+KzOG6T8D
+	 aDOSGF+x7PRZidAH1uKvP9417eTYqadUSV8IdRbZmtDa1greBG1hHjX/c7xBxmMIdvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263283;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=uTV2/qpBL8iKGoXmToDpHrtxr0ml4kg5YgEq0KSueIU=;
-	b=o6f1GThfUIiWTtcXwZhni4r7x+b/1yOBimEmxpe07wDjfPq0+jUlG6ff6ZR0qXJ6ifp3
-	 EsYYBPoYZC2WY87e/qzi5WfIifgcz18sq45tswsWDjfF1tixIJi5BypFEPgUZZ2o1BL2R
-	 vQ4K20BX6VZK+qqQEd1IMeWZc+ZRrhR6nsphNnzbyPAMGQCaKQ0+SmcAgTc6vebJm9/uQ
-	 V47v4AP5OcuhygrMRy5C9Xj/6Vi35wUK1PmSkixWLvtBH68ok1llX+Cvk+2GUq0hWnUgd
-	 GH9DbiwKuRe22ZNmfG0EldOwBWk3knj+fgj5p+MDsVut0MiW0BWNpFCb6mDkWjKjFzQ==
+	bh=AEX/frsIpVzvzRzh0ln3qRInle0u5+SysUNhKShAVXA=;
+	b=SOshgD/XM5IrhlagWVFdZTaDtTJlgRPKFnr2dACm9UempwrwQh+OPdXENPsghvykIkY0
+	 giJUNyv7l6xOdI6OLh8C4III1P+gkorhgKkbReWAWXPWqUF3LZkwhgNoUwCKRbmptwfUJ
+	 dsfFqXDYSuT8Db1vx8sUd3YqA5+MQZJwxOcSDbNHn1LvN7W9RqgNh3WbiUvKamRcLFEHj
+	 VUfjRGUO+o1N/65qqhalP6KEKp8xQYd5sVLqGik7u8dcO5mdCTSOzaAeIV3TAISTcRPmS
+	 EqeAiis2xK1fkD1ZfVDDjSafWsjw55Ha+MdFLGOWg6MA1qKJZy59bvKWdlW+VDxp9iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LukTYXae;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WP9vNK9m;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737C7606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF149606A32C
 	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737C7606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF149606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LukTYXae
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WP9vNK9m
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXf0mhkzlfpMp;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXf2Hyrzlfl6N;
 	Thu,  3 Dec 2026 02:01:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263277; x=1798855278; bh=uTV2/
-	qpBL8iKGoXmToDpHrtxr0ml4kg5YgEq0KSueIU=; b=LukTYXaeWgP3w6zYofo12
-	sHL+o+mHtMYotP1aR5DFzBH77xSlz3m5dCLd2cOj1TNxC/qOcBaI8mW8D4DQ9YRy
-	VcyjLmRwYPiqwKBItAINtxFkT/ElKA54NQ01FVqZZa4An1aOabUeBqwrXypWI7xV
-	gR2lRXI6Ihn5BFsfZyiUYZ8EnFZHRSKtqE9h7tmowfvVu+NkWnl8gP1glCT2jDAJ
-	PQBDGIWjNP+JyXGcMjdKP3+h3OeRUQhG3HSoPeW7g+DwMFQDzu7Pxbo0aviCaFly
-	S/dtpVRvc0+YNYq9jjf8uOn/dq7aGWTheXidEFsyetkVJGT4L+xBYI5O4AgH4bII
+	:received:received; s=mr01; t=1796263279; x=1798855280; bh=AEX/f
+	rsIpVzvzRzh0ln3qRInle0u5+SysUNhKShAVXA=; b=WP9vNK9mpRGjtazXSBHvK
+	u56Z+zH+8VhusNbiiBrHmYizt/tHucwELWVJNu5Eo5sHl7lAWimhNpy0BHplUx3I
+	8/P9FiWV4+3VR6JcjBD0pWzf51s5bP/EebacoARJn8dNOKMtaWSAgTAcEk84xVPJ
+	HjLlZWlCw9U8y+VacEXJYYT7sNTxJ3UT/qFYlxaFMzQRb0+7cfYlV2CmKIVe7jta
+	0D5u6pAaahTfWcsKrDcHuPZn3sxTCJ/sL0DihtNDd89naYxZIdKvlsZMEqA5MVcX
+	3v843JChohtOPCmhkOVxnbQFVCmRvl+lBsplbfAUrEX0xcsrSGyar3TK0gyRpkyo
 	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id B0NdDr8oPy7H; Thu,  3 Dec 2026 02:01:17 +0000 (UTC)
+ id ESPo9v-ItED0; Thu,  3 Dec 2026 02:01:19 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXY4Y0wzlfl6N;
-	Thu,  3 Dec 2026 02:01:17 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXZ5vwKzlfpMs;
+	Thu,  3 Dec 2026 02:01:18 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
 	Christoph Hellwig <hch@infradead.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Bart Van Assche <bvanassche@acm.org>,
-	Jonathan Derrick <jonathan.derrick@linux.dev>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 42/52] sed-opal: Add __must_hold() annotations for dev->dev_lock
-Date: Wed,  2 Dec 2026 18:00:05 -0800
-Message-ID: <f51bd7f1c6c6b461485f06cb6eae7de092455750.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 44/52] block: Annotate struct disk_events members with __guarded_by()
+Date: Wed,  2 Dec 2026 18:00:07 -0800
+Message-ID: <7f6b8fede9d294cd0ebb436df90b65a361f0f01c.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -83,139 +82,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-The Opal session and suspend-key handling functions must be called with
-dev->dev_lock held. Annotate these functions with
-__must_hold(&dev->dev_lock) such that Clang verifies that all callers
-hold that mutex:
-- execute_step() and execute_steps()
-- opal_discovery0_step()
-- end_opal_session_error()
-- add_suspend_info()
-- setup_opal_dev()
-- __opal_lock_unlock()
-- __opal_set_mbr_done()
-- opal_lock_check_for_saved_key()
-- opal_read_table() and opal_write_table()
+Annotate the block, pending and clearing members of struct disk_events
+with __guarded_by(&lock). The block counter is protected by the
+spinlock rather than by block_mutex since __disk_unblock_events()
+modifies it without holding block_mutex. Move the member comments above
+the members to keep the lines short.
 
-Annotate both the forward declarations and the definitions of
-opal_discovery0_step() and end_opal_session_error().
+Use scoped_guard(spinlock_init) to initialize ev->block, wrap the
+existing lockless read of ev->clearing in disk_clear_events() with
+data_race(READ_ONCE(...)), and wrap passing &ev->clearing to
+disk_check_events() and reading ev->block during teardown with
+context_unsafe(). This lets Clang's context analysis verify that the
+annotated members are only accessed with ev->lock held. No functional
+change.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/sed-opal.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ block/disk-events.c | 34 +++++++++++++++++++++++++---------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/block/sed-opal.c b/block/sed-opal.c
-index 79b290d9458a..1296ad145465 100644
---- a/block/sed-opal.c
-+++ b/block/sed-opal.c
-@@ -224,8 +224,10 @@ static const u8 opalmethod[][OPAL_METHOD_LENGTH] =3D=
- {
- 		{ 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x08, 0x01 },
- };
+diff --git a/block/disk-events.c b/block/disk-events.c
+index ce31d62f6bbc..dc9098a95a10 100644
+--- a/block/disk-events.c
++++ b/block/disk-events.c
+@@ -13,9 +13,12 @@ struct disk_events {
+ 	spinlock_t		lock;
 =20
--static int end_opal_session_error(struct opal_dev *dev);
--static int opal_discovery0_step(struct opal_dev *dev);
-+static int end_opal_session_error(struct opal_dev *dev)
-+	__must_hold(&dev->dev_lock);
-+static int opal_discovery0_step(struct opal_dev *dev)
-+	__must_hold(&dev->dev_lock);
+ 	struct mutex		block_mutex;	/* protects blocking */
+-	int			block;		/* event blocking depth */
+-	unsigned int		pending;	/* events already sent out */
+-	unsigned int		clearing;	/* events being cleared */
++	/* event blocking depth */
++	int			block __guarded_by(&lock);
++	/* events already sent out */
++	unsigned int		pending __guarded_by(&lock);
++	/* events being cleared */
++	unsigned int		clearing __guarded_by(&lock);
 =20
- struct opal_suspend_data {
- 	struct opal_lock_unlock unlk;
-@@ -522,6 +524,7 @@ static void check_geometry(struct opal_dev *dev, cons=
-t void *data)
+ 	long			poll_msecs;	/* interval, -1 for default */
+ 	struct delayed_work	dwork;
+@@ -250,7 +253,8 @@ static unsigned int disk_clear_events(struct gendisk =
+*disk, unsigned int mask)
+ 	 * if ev->clearing is not 0, the disk_flush_events got called in the
+ 	 * middle of this function, so we want to run the workfn without delay.
+ 	 */
+-	__disk_unblock_events(disk, ev->clearing ? true : false);
++	/* Lockless read. */
++	__disk_unblock_events(disk, data_race(READ_ONCE(ev->clearing)));
 =20
- static int execute_step(struct opal_dev *dev,
- 			const struct opal_step *step, size_t stepIndex)
-+	__must_hold(&dev->dev_lock)
- {
- 	int error =3D step->fn(dev, step->data);
+ 	/* then, fetch and clear pending events */
+ 	spin_lock_irq(&ev->lock);
+@@ -310,7 +314,11 @@ static void disk_events_workfn(struct work_struct *w=
+ork)
+ 	struct delayed_work *dwork =3D to_delayed_work(work);
+ 	struct disk_events *ev =3D container_of(dwork, struct disk_events, dwor=
+k);
 =20
-@@ -536,6 +539,7 @@ static int execute_step(struct opal_dev *dev,
-=20
- static int execute_steps(struct opal_dev *dev,
- 			 const struct opal_step *steps, size_t n_steps)
-+	__must_hold(&dev->dev_lock)
- {
- 	size_t state =3D 0;
- 	int error;
-@@ -686,6 +690,7 @@ static int opal_discovery0(struct opal_dev *dev, void=
- *data)
+-	disk_check_events(ev, &ev->clearing);
++	/*
++	 * disk_check_events() reads *clearing_ptr locklessly before calling
++	 * ->check_events() and clears *clearing_ptr under ev->lock.
++	 */
++	disk_check_events(ev, context_unsafe(&ev->clearing));
  }
 =20
- static int opal_discovery0_step(struct opal_dev *dev)
-+	__must_hold(&dev->dev_lock)
- {
- 	const struct opal_step discovery0_step =3D {
- 		opal_discovery0, NULL
-@@ -1238,6 +1243,7 @@ static int start_opal_session_cont(struct opal_dev =
-*dev)
+ /*
+@@ -445,9 +453,9 @@ int disk_alloc_events(struct gendisk *disk)
 =20
- static void add_suspend_info(struct opal_dev *dev,
- 			     struct opal_suspend_data *sus)
-+	__must_hold(&dev->dev_lock)
- {
- 	struct opal_suspend_data *iter;
+ 	INIT_LIST_HEAD(&ev->node);
+ 	ev->disk =3D disk;
+-	spin_lock_init(&ev->lock);
+ 	mutex_init(&ev->block_mutex);
+-	ev->block =3D 1;
++	scoped_guard(spinlock_init, &ev->lock)
++		ev->block =3D 1;
+ 	ev->poll_msecs =3D -1;
+ 	INIT_DELAYED_WORK(&ev->dwork, disk_events_workfn);
 =20
-@@ -2541,6 +2547,7 @@ static int end_opal_session(struct opal_dev *dev, v=
-oid *data)
+@@ -484,7 +492,15 @@ void disk_del_events(struct gendisk *disk)
+=20
+ void disk_release_events(struct gendisk *disk)
+ {
+-	/* the block count should be 1 from disk_del_events() */
+-	WARN_ON_ONCE(disk->ev && disk->ev->block !=3D 1);
++	if (disk->ev) {
++		/*
++		 * The block count should be 1 from disk_del_events() and no
++		 * other context can access disk->ev once it is about to be
++		 * freed.
++		 */
++		int block =3D context_unsafe(disk->ev->block);
++
++		WARN_ON_ONCE(block !=3D 1);
++	}
+ 	kfree(disk->ev);
  }
-=20
- static int end_opal_session_error(struct opal_dev *dev)
-+	__must_hold(&dev->dev_lock)
- {
- 	const struct opal_step error_end_session =3D {
- 		end_opal_session,
-@@ -2550,6 +2557,7 @@ static int end_opal_session_error(struct opal_dev *=
-dev)
- }
-=20
- static inline void setup_opal_dev(struct opal_dev *dev)
-+	__must_hold(&dev->dev_lock)
- {
- 	dev->tsn =3D 0;
- 	dev->hsn =3D 0;
-@@ -2902,6 +2910,7 @@ static int opal_reverttper(struct opal_dev *dev, st=
-ruct opal_key *opal, bool psi
-=20
- static int __opal_lock_unlock(struct opal_dev *dev,
- 			      struct opal_lock_unlock *lk_unlk)
-+	__must_hold(&dev->dev_lock)
- {
- 	const struct opal_step unlock_steps[] =3D {
- 		{ start_auth_opal_session, &lk_unlk->session },
-@@ -2923,6 +2932,7 @@ static int __opal_lock_unlock(struct opal_dev *dev,
- }
-=20
- static int __opal_set_mbr_done(struct opal_dev *dev, struct opal_key *ke=
-y)
-+	__must_hold(&dev->dev_lock)
- {
- 	u8 mbr_done_tf =3D OPAL_TRUE;
- 	const struct opal_step mbrdone_step[] =3D {
-@@ -2936,6 +2946,7 @@ static int __opal_set_mbr_done(struct opal_dev *dev=
-, struct opal_key *key)
-=20
- static void opal_lock_check_for_saved_key(struct opal_dev *dev,
- 			    struct opal_lock_unlock *lk_unlk)
-+	__must_hold(&dev->dev_lock)
- {
- 	struct opal_suspend_data *iter;
-=20
-@@ -3297,6 +3308,7 @@ EXPORT_SYMBOL(opal_unlock_from_suspend);
-=20
- static int opal_read_table(struct opal_dev *dev,
- 			   struct opal_read_write_table *rw_tbl)
-+	__must_hold(&dev->dev_lock)
- {
- 	const struct opal_step read_table_steps[] =3D {
- 		{ start_admin1LSP_opal_session, &rw_tbl->key },
-@@ -3313,6 +3325,7 @@ static int opal_read_table(struct opal_dev *dev,
-=20
- static int opal_write_table(struct opal_dev *dev,
- 			    struct opal_read_write_table *rw_tbl)
-+	__must_hold(&dev->dev_lock)
- {
- 	const struct opal_step write_table_steps[] =3D {
- 		{ start_admin1LSP_opal_session, &rw_tbl->key },
