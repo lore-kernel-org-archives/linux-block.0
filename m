@@ -1,69 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307430;
-	b=tN1A6XgfNu0qV2KV/Bf3vcuCrMgB9eumMjJMTBrmaIHYHHFTgXUNIN327B2IclOeF4Ch
-	 PDt7MP2ST6SQ8By6fhcMEuVLTeoi3moiZiooItjLFKbAeGPMuqZcJGFqPq+TkCnOtC1T7
-	 QLQxwyNYAEbPj3k+iScB51Tl0H1mO6gVfDRRB1iyrllv2qvtIsybj2styLeE/fCYDlxtD
-	 j/jBlcGDKdRyE3XQP5e5I4stg4E1l1MAIkO7v9Ddbvn6mE5a0q6OmrOjhVxhb3vsWtOqb
-	 ns3a2qwEV8s9vkPB80VmegcMYRhmQ4zx6ikCEa5c0KxKBYM/JS9t7dBf3lu2rrUMnig==
+	t=1796307959;
+	b=pFpa5Gam4q38PrSXlheZnAmwxu68yo9L9JKCsCVOEFaoidPr+uw6RPlydCvEQiW5l60C
+	 5Z4z+jwwzgN2w+KceToLjrbmHDNezqobG1/W+aIr6oZjAyOI0mse2II3ZEvr0NCKtuIzn
+	 wzyStBJQuqk/Vw1INniq42nCAVKadEgJGgzgIdgeY+pEb4JfPRRAdljDdLNIBN5MnjHfT
+	 WvXbOVMaTFYBRoklVPH0D8WDY4lhcwxanAgJSWExg+c4+yLs9KUlMGOA+AfWLYziMkQhU
+	 P+khrfivdtk+BeRoT0INF3e8HP2DKbgwmsifdXOCD66P/9c7G9zYc7haXx/9NfqaEKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307430;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=dSH7JB+ygAwEiAR93v/WJGMy2+tMhHOFUYRXn0Lqwbk=;
-	b=tueJGVRzZOttpJOXA0Xf57Ms9lHPNwSBHzYmI/sltfTmkCrLs8ITSA6vv8SSH1RYTdBh
-	 DafDRG3wt1xeQ57VZJFp5Exg/rwjC03G63rQSaS9wM3iiRWjaA90aSUi7BnsgyQMMXVB7
-	 qPk55hIeoNRdmAqqxBS41PrUGkQKcfnalLv2aTqkiJb0TQVz7aN+vTYSxyHK0/c72A1YY
-	 dWb0ntkNUDYKk3yjbeZpIQmBq6YAizzxniFT2YMRT1duNitfKVsnkGYiHCUBeDOagcZVB
-	 nf1gxTOjExSICWRm9S4wMcdPxjU5RwVz/yQ+IajVxKm80j2Jy2WdYEfuM+WB3U2Hvag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307959;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
+	b=kEUF9NAyBqY+Vm2gISGwaXf+kDa7qX4QLKiZ6vBaFPlf7EaouPl8KkobVLAf3OxDNY8h
+	 g7Stt1MMTMatJMln8S1ew0F7/INVXq7+3sEW0flHiZILGdH3PKoW7JXrBvwqDSikLY06b
+	 6y4Fgv0ofIhtICiATnoSCDegs67M/cyCPK9oRfDHYZd0el8C04VTHAFz25b0LAXty1327
+	 TfNy0xE2POM71elAvRjqTp41Yj9nn/y9o6gYf6QggrpEdVl1e7ksVTREdS+iy7qoAF4+2
+	 HmAaMrMQRaILcIyKRlSe41XWzV9IP7plus88p61tZrEhBhie6E/e0RW1NZUwXmO/Hhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=H3JLV9Rs;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D846606A33A;
-	Thu,  3 Dec 2026 14:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D846606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B88606A32C;
+	Thu,  3 Dec 2026 14:25:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B88606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=H3JLV9Rs
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jgGsc35d8z530jG;
-	Thu, 03 Dec 2026 22:17:08 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796307428;
-	bh=hdNvubJ0Kqau1JQd5+ryUgQPFqMcgD4UWqPK+m/Zbys=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=H3JLV9RsylMCwJG27sboRs8gnuU8szhLrAnAOHNEV76kWdgOJJcHreMDNLaEQtKff
-	 QEuJO/xwhzZqzphzqXhLfuj+QX1mloSdLNyFvvNVFgu56bQDSYOFyvplBp6k8QgmCV
-	 b3X9Azbp0E4vUIseWDNPnxBeqTqSBg/m5bMgookSaEuOpfcf0WDPxk1kQiZCwiOG2f
-	 +gNmKSvraBC+U098iaL61Q6yYDKR4s+14du2ZA5otISuEl14J0Ol7TdN2MmTFYWiZ6
-	 zY4HWPoNud7GDWRVVVsTup4ovS77uQcmMrpbkS+y2yQE8vXW6vheqkdeg5ujDWT+Li
-	 HHNSdYJZ78gWA==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6B3EGvuS031461;
-	Thu, 3 Dec 2026 22:16:57 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 3 Dec 2026 22:17:00 +0800 (CST)
-X-Zmail-TransId: 2afc6b1179dcab2-cb636
-X-Mailer: Zmail v1.0
-Message-ID: <20261203221700848CUOGyfFYi73vQomOaI429@zte.com.cn>
-In-Reply-To: <20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn>
-References: 20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn
-Date: Thu, 3 Dec 2026 22:17:00 +0800 (CST)
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=o66O9JSs
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j;
+	Thu,  3 Dec 2026 14:25:56 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261203142556euoutp01841db8d75f2f93d7ec0b5b9cdfdc12e6~txJGZGlUk1212212122euoutp01j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796307956;
+	bh=xpVZ11790A2UXPMOGjW0YfSLVhZmx51Em8TR4XMl9dc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=o66O9JSs8/pvGChhQclnOqP/j0tEZenzrvb0iKRMFHX2yIcRBJFCERXR1cJjt98jd
+	 pw1pNeTgP97e2DuEMULr/WvDlmHHoqkNCKINwQBhAzwBPmGtcyu4PQYrKG9pByeI0/
+	 uF1y8XxRq2wgzNvABvHlX6YwO7dKkGrv7Nd13mog=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa~txJGD4BY12761327613eucas1p2E;
+	Thu,  3 Dec 2026 14:25:55 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203142553eusmtip29d5c347e7eb1409f08b4c9cce401b1f5~txJEIx-Wb3180631806eusmtip2h;
+	Thu,  3 Dec 2026 14:25:53 +0000 (GMT)
+Message-ID: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
+Date: Thu, 3 Dec 2026 15:25:53 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -72,57 +63,90 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDQvNV0gYmxvY2s6IGJsay1zeXNmczogcmVqZWN0IGludmFsaWQgcnFfYWZmaW5pdHkgdmFsdWVz?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B3EGvuS031461
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 22:17:08 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1179E4.000/4jgGsc35d8z530jG
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
+ 9
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axDTLreo7yRoRPrp@google.com>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261203142555eucas1p29fc674201e7bcd1f0d7f3b81e61637aa
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+	<axDTLreo7yRoRPrp@google.com>
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-On SMP, queue_rq_affinity_store() accepts any value: 0, 1 and 2 update
-QUEUE_FLAG_SAME_COMP and QUEUE_FLAG_SAME_FORCE, and every other value
-is silently ignored while the write reports success.  The attribute
-documents only 0, 1 and 2.
 
-Return -EINVAL for other values so that a wrong setting is not silently
-dropped.
+On 12/3/26 03:26, Sergey Senozhatsky wrote:
+> On (26/12/02 18:32), Michal Wilczynski wrote:
+> [..]
+>> +++ b/drivers/block/zram/backend_lz4hc.c
+>> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
+>>  		 */
+>>  		pr_err("invalid compression level %d\n", params->level);
+>>  		return -EINVAL;
+>> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
+>> +		/*
+>> +		 * These levels select LZ4's optimal parser, which on a page
+>> +		 * compresses 2-5 times slower than level 9 for well under
+>> +		 * 1% smaller output.  It suits data compressed once and
+>> +		 * read many times, not swap.
+>> +		 */
+>> +		pr_info("level %d compresses as level %d\n", params->level,
+>> +			LZ4HC_OPT_MIN_CLEVEL - 1);
+>> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
+>>  	}
+> 
+> My preference would be to just return an error.  We should not correct
+> "bad" user input.
+> 
 
-Fixes: e8037d498354 ("block: Fix queue_flag update when rq_affinity goes from 2 to 1")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG guest) with a null_blk
-device created through configfs.
+Levels 10 - 12 aren't bad input today. Zram accepts them and they compress
+within 0.05% of level 9. With the vendored lz4 they select the optimal
+parser, which on 4K pages makes the output at most ~0.25% smaller
+while compressing 2-4x slower.
 
-Writing 3 was accepted without changing the flags:
+The clamp is there to keep existing settings as fast as they are now.
+-EINVAL would instead break them on a kernel update.
 
-  unpatched                            patched
-  write of 3 accepted, reads back 1    write of 3 rejected (-EINVAL)
+If you're fine with that, I'll return -EINVAL in v4.  Or I can drop the
+patch and pass the levels through unchanged.
 
- block/blk-sysfs.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
-index a66e572a489b..22a536c9c77e 100644
---- a/block/blk-sysfs.c
-+++ b/block/blk-sysfs.c
-@@ -507,6 +507,8 @@ queue_rq_affinity_store(struct gendisk *disk, const char *page, size_t count)
- 	} else if (val == 0) {
- 		blk_queue_flag_clear(QUEUE_FLAG_SAME_COMP, q);
- 		blk_queue_flag_clear(QUEUE_FLAG_SAME_FORCE, q);
-+	} else {
-+		return -EINVAL;
- 	}
- #endif
- 	return ret;
+Best regards,
 -- 
-2.34.1
+Michal Wilczynski <m.wilczynski@samsung.com>
