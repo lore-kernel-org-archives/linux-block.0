@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796263262;
-	b=3aWyTMEl8jVkkT3m376stOxEjCHXudWjLQ1x7Ej/o2CzaPEqWoUC2Ih15+ar+vXRqy4U
-	 PDynb89BIjY3rZqeRJSJXiUEbZp7wfB9QSes36NY6fu3DMAQEXaG2a76U+JbkPn6SMcop
-	 +MU2y72QqiQMVTL6xT7MapVgjUlUevuOng/k1v6OAK3+D76eR3XjhX2qzg4vLkpMZ1p2r
-	 MfY1cBVQuK0TQJmCzQbKf9DS9w1yxXGArzM/EcgjsFJD00Dtqm/NaskvTNEve8NXwxCy5
-	 daC43qOqfrrXsenc6LvRpadHnrLXKKACKWhOxkXbfVA4IJIkghRr0dHKt01n70w85IQ==
+	b=Xv8VkHZbzALf8ZZlqcpp5NbUb62gqv8+GhayKgEKzoNOhe5iJPzFC/wInMdOFucKoxXt
+	 fKJ8TxPe6hfi+cLOWT3H0uvcD6/lFIjvSeiPp9K5NN4Yv1OmKMTOOeUK+S9bLL7RzqDG/
+	 Uy8ZIu0TuFk9KJeJXYE4cVRUD/RQBbaJBLRDm2b17E/I67qjZwA9pi/qAc5XNkTofzHY0
+	 gN65BAI0biw+ilfA4wYjoOYPzKxlS65wJSD33bScmckfwDvY4ePqe8uXCXW7918PbnFlR
+	 seH37TuHbtisNyBz6THyl1W3jB0Yz+FCdke+WuY67i/lQCuvvah4YOluBsmKXpZ/lPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796263262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=EjUKu8x4i0liSQU9W1RtYQG0cueadhCTYD8yLMlwd/k=;
-	b=x6F1Hy+HXkHiXEG/5H2mriyI2CkvEllgMFi0+UqdvQuzgquRIYYzITPrrmvtxMBg+GeU
-	 DSUvjeEjPcRZrHh/tV/BrhlebkNIJKkn8W7hdRqF+XMQAnMsTfyfrH7cwBiH6MqfFVZ+J
-	 UPKlOgCoM8rPbqxCkjQNDs1eT54SVRV44/3DVzwNdkIFEhQZW/jIM+QjcS+uRlTROpduN
-	 +N8dsW7noOxbrvk9c1tg/uKRxU4RRKVOIHvzl3cI9I8ZP0+94xl2J9dgzRk3Nq2++O0CW
-	 /gdLj8RKUpII2GiOZIFwNid4oZw5cyXbpyVFecLg3BTiNWxZK1GdgnTWrOaCyqh1wfw==
+	bh=Zgvrbm31zKWqx9gQ51J/rUUfg7jy9TtPPvZPYlsmMsE=;
+	b=mLpMjxOO6QZtUQEmTI2ljQd2hwNGv96xXlqV3wlclZGa/mMFJ+HUhCyd6o76rPC+iRWg
+	 ay5T9ImA26OEFmi+u+ez6dTk9MJJB/s/78/VucXfar+uonS2Hzu8lmAeKwj38cmQNlZDh
+	 aqeahFkKG7GDGiGwQfk5r6CAdBp7M19oVncvGk114G7S0vFkv1thoDcXO7i5a2dawxBwm
+	 XL2KpE78gZc6X27ohzmLrzlhWEQEqWs5ivPITVKAM45zI66CheYHhbGc+iBWKTvNGUaup
+	 URseuVt/iiDY3a0gN2Pf3bULMOWX4qny5XgJL7QfZ520cyNqK2+tPy2r+6cPlxkF7Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=u27rMMiU;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=qDt8kHGW;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F7B606A339
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F7B606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87668606A33F
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87668606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=u27rMMiU
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=qDt8kHGW
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXF24VSzlfvqM;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXF69hBzlfl8g;
 	Thu,  3 Dec 2026 02:01:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263257; x=1798855258; bh=EjUKu
-	8x4i0liSQU9W1RtYQG0cueadhCTYD8yLMlwd/k=; b=u27rMMiUyJzlgKJVNnlOR
-	iuF4jidNNkDsTahjLCgSSt+ONnQWJ5N32NUxQB4gjSIWm6vyphlLoouVvOYYZDz6
-	TJi0Gm4+qbnvn+sEgKnlQLGHqScrb2tfLlhVJLuyT25tAfZWPCUoJKWCBk6Pgv2b
-	6hwu5xumaznW6tL3VhPLpXyUhg+2eOC6foCCy1OP8fhh+QkMI3O4krq0JfHOZLCu
-	d+6JGwZ+kiFfeoJjKoi0pWxxi6xECbxqMvsxmhbUZncwG9DNg8jPicdUmMyXG4bE
-	9m06TZ+iOUE7Tt9CzeG1+vCTZtYCtUxdI66zBMnXOINS9cp1tgSkRlOtFTBj2iAm
-	g==
+	:received:received; s=mr01; t=1796263257; x=1798855258; bh=Zgvrb
+	m31zKWqx9gQ51J/rUUfg7jy9TtPPvZPYlsmMsE=; b=qDt8kHGWIKt7T9R0TjFQj
+	U/2zyR+r2m3XxH99cCGXM5sEroHQYpXjSgrBqi5yYp/5HLpCdBMgBrzf1D+4fwwp
+	NtBrOsLY90GBv3kfMRzULPEjhbJneNyWEM2f8zjU03ErQOwlhQ5CVC0723aekxpR
+	/gHgVS+Q+CgWrH2Xo0blM0oxxkFNbcdjBIbcgYY7tFoS3tBLsfMySLQcwt+pO8i6
+	6pAd6wVp2SbqbIvaciww+pok5RMsgqLbMY+0kSFAbZo/GACM+qGfHq+K/2rIqnIj
+	LYwUocVsMnIqlwrUaY6gtOOsmxQzUAIzpb5XjF0vNjSAQR5r4fnGOaiXUa9NcG8C
+	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id ovbDRcPYgjTM; Thu,  3 Dec 2026 02:00:57 +0000 (UTC)
+ id lNV_U8zhxzHT; Thu,  3 Dec 2026 02:00:57 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyX72jcdzlfvqQ;
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyX76t5szlfvq4;
 	Thu,  3 Dec 2026 02:00:55 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
@@ -65,9 +65,9 @@ Cc: linux-block@vger.kernel.org,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Bart Van Assche <bvanassche@acm.org>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 06/52] mq-deadline: Add __guarded_by() annotations
-Date: Wed,  2 Dec 2026 17:59:29 -0800
-Message-ID: <a7ce6807610eb9a5407847676919c579c86bf079.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 07/52] badblocks: Add lock context annotations for bb->lock
+Date: Wed,  2 Dec 2026 17:59:30 -0800
+Message-ID: <b5425647d61ed6f6623eddad648de33dfb73ee8d.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -82,122 +82,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Annotate the run-time data members of struct deadline_data that are
-protected by deadline_data.lock with __guarded_by() such that Clang's
-context analysis can verify that these members are only accessed with
-the lock held. Skip the tunables since these are read and modified
-without holding the lock. Note that per_prio[].stats.completed is an
-atomic_t intentionally updated without dd->lock in dd_finish_request()
-via rq->elv.priv[0].
+The badblocks helper functions that modify the bad blocks state are
+only called from inside write_seqlock_irq*(&bb->lock) /
+write_sequnlock_irq*(&bb->lock) sections. Annotate these functions with
+__must_hold(&bb->lock):
+- front_merge()
+- front_combine()
+- front_overwrite()
+- insert_at()
+- badblocks_update_acked()
+- try_adjacent_combine()
+- front_clear()
+- front_splitting_clear()
 
-Initialize the protected members inside a spinlock_init guard. Wrap the
-intentional lockless access in dd_has_work() in context_unsafe(). The
-list_empty_careful() check on dd->dispatch does not need
-context_unsafe() because list_empty_careful() is already annotated, and
-deadline_batching_show() / deadline_starved_show() already use
-data_race(). Annotate deadline_##name##_fifo_next() and
-deadline_dispatch_next() with __must_hold() since the seq_file start
-callbacks acquire the lock and the stop callbacks release it.
+The helper functions that only read the bad blocks table are called
+either from inside a write_seqlock_irq*() section or by
+_badblocks_check() from inside a read_seqbegin() / read_seqretry()
+section. Clang's context analysis treats the latter as holding bb->lock
+shared. Hence, annotate these functions with
+__must_hold_shared(&bb->lock):
+- prev_by_hint()
+- prev_badblocks()
+- can_merge_front()
+- can_combine_front()
+- overlap_front()
+- overlap_behind()
+- can_front_overwrite()
+- _badblocks_check()
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/mq-deadline.c | 37 ++++++++++++++++++++++---------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+ block/badblocks.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/block/mq-deadline.c b/block/mq-deadline.c
-index d8deba7ba18d..13e421d7dccf 100644
---- a/block/mq-deadline.c
-+++ b/block/mq-deadline.c
-@@ -63,6 +63,7 @@ struct io_stats_per_prio {
- 	uint32_t inserted;
- 	uint32_t merged;
- 	uint32_t dispatched;
-+	/* Updated atomically without dd->lock in dd_finish_request(). */
- 	atomic_t completed;
- };
+diff --git a/block/badblocks.c b/block/badblocks.c
+index ece64e76fe8f..2528b4481ea8 100644
+--- a/block/badblocks.c
++++ b/block/badblocks.c
+@@ -455,6 +455,7 @@
+  * table.
+  */
+ static int prev_by_hint(struct badblocks *bb, sector_t s, int hint)
++	__must_hold_shared(&bb->lock)
+ {
+ 	int hint_end =3D hint + 2;
+ 	u64 *p =3D bb->page;
+@@ -480,6 +481,7 @@ static int prev_by_hint(struct badblocks *bb, sector_=
+t s, int hint)
+  */
+ static int prev_badblocks(struct badblocks *bb, struct badblocks_context=
+ *bad,
+ 			  int hint)
++	__must_hold_shared(&bb->lock)
+ {
+ 	sector_t s =3D bad->start;
+ 	int ret =3D -1;
+@@ -533,6 +535,7 @@ static int prev_badblocks(struct badblocks *bb, struc=
+t badblocks_context *bad,
+  */
+ static bool can_merge_front(struct badblocks *bb, int prev,
+ 			    struct badblocks_context *bad)
++	__must_hold_shared(&bb->lock)
+ {
+ 	sector_t s =3D bad->start;
+ 	u64 *p =3D bb->page;
+@@ -550,6 +553,7 @@ static bool can_merge_front(struct badblocks *bb, int=
+ prev,
+  * merged from bad->len.
+  */
+ static int front_merge(struct badblocks *bb, int prev, struct badblocks_=
+context *bad)
++	__must_hold(&bb->lock)
+ {
+ 	sector_t sectors =3D bad->len;
+ 	sector_t s =3D bad->start;
+@@ -587,6 +591,7 @@ static int front_merge(struct badblocks *bb, int prev=
+, struct badblocks_context
+  */
+ static bool can_combine_front(struct badblocks *bb, int prev,
+ 			      struct badblocks_context *bad)
++	__must_hold_shared(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
 =20
-@@ -83,13 +84,15 @@ struct deadline_data {
- 	 * run time data
- 	 */
+@@ -607,6 +612,7 @@ static bool can_combine_front(struct badblocks *bb, i=
+nt prev,
+  * it is unnecessary to clear p[perv] after front merge.
+  */
+ static void front_combine(struct badblocks *bb, int prev)
++	__must_hold(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
 =20
--	struct list_head dispatch;
--	struct dd_per_prio per_prio[DD_PRIO_COUNT];
-+	struct list_head dispatch __guarded_by(&lock);
-+	struct dd_per_prio per_prio[DD_PRIO_COUNT] __guarded_by(&lock);
+@@ -625,6 +631,7 @@ static void front_combine(struct badblocks *bb, int p=
+rev)
+  */
+ static bool overlap_front(struct badblocks *bb, int front,
+ 			  struct badblocks_context *bad)
++	__must_hold_shared(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
 =20
- 	/* Data direction of latest dispatched request. */
--	enum dd_data_dir last_dir;
--	unsigned int batching;		/* number of sequential requests made */
--	unsigned int starved;		/* times reads have starved writes */
-+	enum dd_data_dir last_dir __guarded_by(&lock);
-+	/* number of sequential requests made */
-+	unsigned int batching __guarded_by(&lock);
-+	/* times reads have starved writes */
-+	unsigned int starved __guarded_by(&lock);
+@@ -640,6 +647,7 @@ static bool overlap_front(struct badblocks *bb, int f=
+ront,
+  */
+ static bool overlap_behind(struct badblocks *bb, struct badblocks_contex=
+t *bad,
+ 			   int behind)
++	__must_hold_shared(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
 =20
- 	/*
- 	 * settings that change how the i/o scheduler behaves
-@@ -549,23 +552,24 @@ static int dd_init_sched(struct request_queue *q, s=
-truct elevator_queue *eq)
-=20
- 	eq->elevator_data =3D dd;
-=20
--	INIT_LIST_HEAD(&dd->dispatch);
--	for (prio =3D 0; prio <=3D DD_PRIO_MAX; prio++) {
--		struct dd_per_prio *per_prio =3D &dd->per_prio[prio];
-+	scoped_guard(spinlock_init, &dd->lock) {
-+		INIT_LIST_HEAD(&dd->dispatch);
-+		for (prio =3D 0; prio <=3D DD_PRIO_MAX; prio++) {
-+			struct dd_per_prio *per_prio =3D &dd->per_prio[prio];
-=20
--		INIT_LIST_HEAD(&per_prio->fifo_list[DD_READ]);
--		INIT_LIST_HEAD(&per_prio->fifo_list[DD_WRITE]);
--		per_prio->sort_list[DD_READ] =3D RB_ROOT;
--		per_prio->sort_list[DD_WRITE] =3D RB_ROOT;
-+			INIT_LIST_HEAD(&per_prio->fifo_list[DD_READ]);
-+			INIT_LIST_HEAD(&per_prio->fifo_list[DD_WRITE]);
-+			per_prio->sort_list[DD_READ] =3D RB_ROOT;
-+			per_prio->sort_list[DD_WRITE] =3D RB_ROOT;
-+		}
-+		dd->last_dir =3D DD_WRITE;
- 	}
- 	dd->fifo_expire[DD_READ] =3D read_expire;
- 	dd->fifo_expire[DD_WRITE] =3D write_expire;
- 	dd->writes_starved =3D writes_starved;
- 	dd->front_merges =3D 1;
--	dd->last_dir =3D DD_WRITE;
- 	dd->fifo_batch =3D fifo_batch;
- 	dd->prio_aging_expire =3D prio_aging_expire;
--	spin_lock_init(&dd->lock);
-=20
- 	/* We dispatch from request queue wide instead of hw queue */
- 	blk_queue_flag_set(QUEUE_FLAG_SQ_SCHED, q);
-@@ -739,7 +743,8 @@ static bool dd_has_work(struct blk_mq_hw_ctx *hctx)
- 		return true;
-=20
- 	for (prio =3D 0; prio <=3D DD_PRIO_MAX; prio++)
--		if (dd_has_work_for_prio(&dd->per_prio[prio]))
-+		/* dd_has_work_for_prio() performs a lockless check. */
-+		if (dd_has_work_for_prio(context_unsafe(&dd->per_prio[prio])))
- 			return true;
-=20
- 	return false;
-@@ -827,6 +832,7 @@ static void *deadline_##name##_fifo_start(struct seq_=
-file *m,		\
- 									\
- static void *deadline_##name##_fifo_next(struct seq_file *m, void *v,	\
- 					 loff_t *pos)			\
-+	__must_hold(&DD_DATA_FROM_RQ(RQ_FROM_SEQ_FILE(m))->lock)	\
- {									\
- 	struct request_queue *q =3D m->private;				\
- 	struct deadline_data *dd =3D q->elevator->elevator_data;		\
-@@ -954,6 +960,7 @@ static void *deadline_dispatch_start(struct seq_file =
-*m, loff_t *pos)
+@@ -672,6 +680,7 @@ static bool overlap_behind(struct badblocks *bb, stru=
+ct badblocks_context *bad,
+  */
+ static bool can_front_overwrite(struct badblocks *bb, int prev,
+ 				struct badblocks_context *bad, int *extra)
++	__must_hold_shared(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
+ 	int len;
+@@ -715,6 +724,7 @@ static bool can_front_overwrite(struct badblocks *bb,=
+ int prev,
+  */
+ static int front_overwrite(struct badblocks *bb, int prev,
+ 			   struct badblocks_context *bad, int extra)
++	__must_hold(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
+ 	sector_t orig_end =3D BB_END(p[prev]);
+@@ -776,6 +786,7 @@ static int front_overwrite(struct badblocks *bb, int =
+prev,
+  * the location is indexed by 'at'.
+  */
+ static int insert_at(struct badblocks *bb, int at, struct badblocks_cont=
+ext *bad)
++	__must_hold(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
+ 	int len;
+@@ -791,6 +802,7 @@ static int insert_at(struct badblocks *bb, int at, st=
+ruct badblocks_context *bad
  }
 =20
- static void *deadline_dispatch_next(struct seq_file *m, void *v, loff_t =
-*pos)
-+	__must_hold(&DD_DATA_FROM_RQ(RQ_FROM_SEQ_FILE(m))->lock)
+ static void badblocks_update_acked(struct badblocks *bb)
++	__must_hold(&bb->lock)
  {
- 	struct request_queue *q =3D m->private;
- 	struct deadline_data *dd =3D q->elevator->elevator_data;
+ 	bool unacked =3D false;
+ 	u64 *p =3D bb->page;
+@@ -815,6 +827,7 @@ static void badblocks_update_acked(struct badblocks *=
+bb)
+  * overlapped with the bad range (from bad table) indexed by 'behind'.
+  */
+ static bool try_adjacent_combine(struct badblocks *bb, int prev)
++	__must_hold(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
+=20
+@@ -987,6 +1000,7 @@ static bool _badblocks_set(struct badblocks *bb, sec=
+tor_t s, sector_t sectors,
+  */
+ static int front_clear(struct badblocks *bb, int prev,
+ 		       struct badblocks_context *bad, int *deleted)
++	__must_hold(&bb->lock)
+ {
+ 	sector_t sectors =3D bad->len;
+ 	sector_t s =3D bad->start;
+@@ -1030,6 +1044,7 @@ static int front_clear(struct badblocks *bb, int pr=
+ev,
+  */
+ static int front_splitting_clear(struct badblocks *bb, int prev,
+ 				  struct badblocks_context *bad)
++	__must_hold(&bb->lock)
+ {
+ 	u64 *p =3D bb->page;
+ 	u64 end =3D BB_END(p[prev]);
+@@ -1185,6 +1200,7 @@ static bool _badblocks_clear(struct badblocks *bb, =
+sector_t s, sector_t sectors)
+ /* Do the exact work to check bad blocks range from the bad block table =
+*/
+ static int _badblocks_check(struct badblocks *bb, sector_t s, sector_t s=
+ectors,
+ 			    sector_t *first_bad, sector_t *bad_sectors)
++	__must_hold_shared(&bb->lock)
+ {
+ 	int prev =3D -1, hint =3D -1, set =3D 0;
+ 	struct badblocks_context bad;
