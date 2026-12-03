@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292793;
-	b=mXV+d2ziqvOXbLat+Hyk+6GouMbXQoj5aRCKcpuKqRChyHsKD0h88ynxCvRPz6byHGVT
-	 yoowk5f0ol2jKhRxE6CGEiW3E7gnfzsOgzRB0b76vD4IL63vEpgPEj00iX24Nxo9vLXIN
-	 6jLLbeD1f5Vhhljb1zgIQS+yrZR2MND1EDbt5ixzSqPKZcgJ5Nx0akE9OPcE3FJyjvNCN
-	 GJLiNutHGP/dAmDNdBlKwft4q5gy0S6OP/EraNtQQerBljzl1/Z0Lq/1hyjUtTvhvex82
-	 5r6TtocbAH7s6XXxHdY2a0Ge4Hytbolbe97Iqar0dBKvgR84uzmMHNrdWUZk+4vOgQw==
+	t=1796292860;
+	b=XBsk1SyFtztMe1Ufzx2l3WKCwz3YPM9ngHGRJSw3+OnjAdVdyjqDKpdlWYJ/ll/cCMv+
+	 Q8FCkXKJ0XySG8MIV1ZkTr+iPRMHvIF87BHm1NTf+83W0e2vC1iJoeDVn6kOczyHvkSYX
+	 43eWLyq34H7qd185hazhggGudw88Qa9JaMvqndDaTohqI+VBdB5JYVaLYXnj6Bv41dfNh
+	 aStBPLunlhgkxA0jm0U+7zY61uIQjN8AAU7jhTw7wFzZ6RroP/3vFZng+Ndr6Mvn0kZ3F
+	 zx/tJT/ACOU/AchEVGZL110X8DgdAn2CZpjEy/MxNCjxUIyYIem3M1/Y+NMXepsqDXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292793;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+zEl96ZthCLab/3483sX2fIbsyxRRI1Y3nzMkfpNVAY=;
-	b=BynBSAWAvjYWiohhu/szGU9bA8hn/fa8Xvhn2qCN2cyxRTw0J/eJCSVfNVx65omHVpB5
-	 SzJY37vtLhPLDM5iiRLK2FjhxifUwhlu458fiytE7JE0nIkuGDrBUiYDim9NjQxCYxX/N
-	 Pa8b4dvLqMJAep97NKXA9mbKZd81OdFKDfXyjNpxtl5i6F3wsfYKkcpElnrwruHavB8+d
-	 kyhfkYIXnCumtgGxBL7CVvDHJe6G0jrDrZ+TtaPGkDJf4gl12F41NU1YddZNQK7HS5km0
-	 +NiySkqlFoY1DuxmvfWQ+JMjcbXY/KFRZCtAvpXir5tu1wFUNS7Oz197FWtp3bLsfTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1Sc0oKmk/Nk5rgYHLxPHVcPMJ/cBwwLU6CCmahSJvyk=;
+	b=JYA5HIn5SQ78nUDCIT60OhSskQF7SGFlk/1izsckWyBLsR7+dpqIZ88Lc2zNvhMCQtMk
+	 BZclwNS28rlH/BbtWKPD//iM0pbbrKEbPL4WJkwPOx4i2233zzmxBY/LkDFM308LgKfmF
+	 Rh+7ZbZhEDkSvU8qefsfy93atE9CtSxf3J8EpzoDbnSza0Klq6mgiOjIG1HKu6DQMvteY
+	 HFroWJKXg02NFP5F8SugMz/NcepXeTdYg+ul8JOSjhMRTB6GVjLgFNbKH18ucONvB4020
+	 5eb55qFLQ0AYDLrQ26508bUf5nAonMYVzSm8tj5V633nUHu9XiqmUkPvvNHGcxtUThg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzR7f6gS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jRx9MPkw;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C8F606A322;
-	Thu,  3 Dec 2026 10:13:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A7B606A322
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 10:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A7B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzR7f6gS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BB411F00893;
-	Thu,  3 Dec 2026 10:13:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292793;
-	bh=+zEl96ZthCLab/3483sX2fIbsyxRRI1Y3nzMkfpNVAY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NzR7f6gS9H1WR4xivPyDY2o60pAXHIm5kEsz8FySym0uYgMe/Fh2Ear46U5rEzrx3
-	 9w7zWwLp88PrNXSjsqPz09LfmsnBf6RMa7bibA9ijt6GEDs67tEkV9J+vCwck0+bgC
-	 Qrqqx8x07CgufQhXqLAr4Nh/XrjEOlO4C3yEXMPYl5ygvLBlLtoM82aVfdPMAOCHtH
-	 R9t+NOwUvUeHO65Q2GOn/7JMv9aMj7Wd/t/ccq4tkCVzyLnJx4dDV6EpD5ek8oVDVG
-	 +YJ7FNEFSxS92RT/LDaRoB9Us/MwLcJvnaz6bcwO5JB2GxSMKDcaO0YSmfb63+HGiS
-	 5zDrs/xCLVNTw==
-Message-ID: <61ae71d8-4697-429b-a857-6b7d56198f4b@kernel.org>
-Date: Thu, 3 Dec 2026 11:13:04 +0100
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jRx9MPkw
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3282db206d3so2488201eec.0
+        for <linux-block@vger.kernel.org>; Thu, 03 Dec 2026 02:14:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796292858; x=1796897658; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Sc0oKmk/Nk5rgYHLxPHVcPMJ/cBwwLU6CCmahSJvyk=;
+        b=jRx9MPkwWW/wpLQeZJ/1ld9PUfiVKDPSlj1FRaMZI/wFRwBwy4VOhNuSxkrQvBt5et
+         +vmHCm1LJe9bC+rGtdXyj8Z10WTPvOedsLLyWmRMihYAMsEDu0UHpKNgxbGiA9Jg2mwq
+         D+xbFbwJJPCL8xliycat2RpTLg8O593R9uny4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796292858; x=1796897658;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1Sc0oKmk/Nk5rgYHLxPHVcPMJ/cBwwLU6CCmahSJvyk=;
+        b=UHD7nnC7xO6B5S6LiBFHJFOkgO49oNiwWxEJLzKTzvQrirXkBjKRVmTYn3iufOH6WM
+         u/WYb9/2EdMwv6DV6gxF7wF7wjXzlO5mhWThRUSD9KvPBotWdSbfoeEvu97SdIwo39vg
+         GBydSGkXSAMAJJbI95sLYnLCYrctRWRf9Ns+iR9zAWqJ+2PW9J7c18iI9PJkJG0t2BvJ
+         INXUlQ943HsDzUbfPRoTq13rDuCOpFQ7NByFfXhnoVbtXsxMwRO8dOFD5yR95jfImIBW
+         64y7bTpJhPfHfW+ywtvtDytyqQH73SYYeYd6N5sQTtcOc33963KRfWZubcxV9grHafo5
+         LwDw==
+X-Forwarded-Encrypted: i=1; AL+hErHFS876C9BAZXi60+eD6k3hSBprmK0P1qxYReh+V9nixTkJkRrNEgfA7NOL0oqMUtk5qgg2l8fkkkpb1g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jibW2uQuHlw2awWvIz1DMUraWZkx7HJ7KlBoZnMgQGhvLKWTr
+	jHuCO35apnB2HRQrk3b9i4Sb6LE7Su+tnUyDAjkZq9wvJZVTDe7yZH2MzwdW1IVNyQ==
+X-Gm-Gg: AZFdTZdzUAc7Nr2XH+0WYQOffzT2B3bmlMUO1Nf0gVcW6bD8NAdDV8ix9/0HS2Ofork
+	+wAikfAeOIRDc+wqGWD2XwjN8ceUYZbLKc2/L1EInfbDQOefKGwxi8NEM0C97qfTxGzf6K6YlGV
+	MzhLaXph4zdQfr4dpbjjwy4dan7ly6kxugGugDqnD0I6sh6qj4IGjyySNr+W1XvwpotCv1MZhyN
+	8KI+WyQypjUtX5YNhbSzoSy9J1lDrOCTdn6HIdQICvVpIuHHswgYRVeSuTXEIA7RAY9O/g0OlGq
+	m3vCx21bWh4G7yalBduP3g08W1GonL3TzI4MEFCqcNAP3N6qhSUhh3Jo+0zKkiMcPHANkes0Yhx
+	P4FYlKe4iHwTS8c4m7y/Ct+aqUCqYoyF5gDUQd6kxddg5Yd/NpkTrdId7hvOIucJpSKjXw/YX5E
+	KV1ji4XgXApfMHSBhiHHDxrHErWOswMEBma0S2Yne2MsgmyLdIAXEfCQ99gn1AisiZYhSNMnizk
+	PYt17hLnSgbSv9wH8B127VZdsFaWfLHWKUGQUBt6/wpruIepZNIyLo+PVgqdnd3O7qm/uZSWDUg
+	hHvKjCzdy/mcj+OcFWQh92s3Mg/TneWcoPOZ/LcwIH29I7xX4XCyjhUbNWwfl2E8xJNCy6aGgm7
+	/4GrQVVHjaJfnUODvW/rwsSLQgB7CGxyd6s3ovMU=
+X-Received: by 2002:a05:7301:df48:b0:386:a5d0:15d9 with SMTP id 5a478bee46e88-386a5d018c8mr35710685eec.37.1796292858600;
+        Thu, 03 Dec 2026 02:14:18 -0800 (PST)
+Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm142897056eec.21.2026.12.03.02.14.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:14:18 -0800 (PST)
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	Xueyuan Chen <xueyuan.chen@vivo.com>,
+	Nanzhe Zhao <nzzhao@126.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred compaction
+Date: Thu,  3 Dec 2026 19:13:33 +0900
+Message-ID: <20261203101411.3609533-1-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,129 +105,40 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
- extraction
-To: Christoph Hellwig <hch@lst.de>
-Cc: Naman Jain <namjain@linux.microsoft.com>, axboe@kernel.dk,
- akpm@linux-foundation.org, viro@zeniv.linux.org.uk, osalvador@suse.de,
- logang@deltatee.com, leon@kernel.org, kbusch@kernel.org,
- ssengar@linux.microsoft.com, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
- <9755d72b-d081-44a0-9de6-0f9deda1e339@kernel.org>
- <20261203100355.GA6235@lst.de>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261203100355.GA6235@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 11:03, Christoph Hellwig wrote:
-> On Thu, Dec 03, 2026 at 11:02:29AM +0100, David Hildenbrand (Arm) wrote:
->> On 12/3/26 09:43, Naman Jain wrote:
->>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->>> in a single bio") made bio_add_page() reject pages from different
->>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->>> with compatible DMA mapping requirements.
->>>
->>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->>> compatible zone device pages") allows these pages in separate bvecs.
->>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->>> prevents physically contiguous bvecs from different pgmaps from being
->>> merged into one segment.
->>>
->>> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
->>> without checking their DMA compatibility. Direct I/O uses this helper,
->>> so a non-atomic request submitted as a single bio transfers only the
->>> data before the pgmap boundary and returns fewer bytes than requested.
->>>
->>> Fix this by moving zone_device_pages_compatible() from blk.h to
->>> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
->>> zone_device_pages_dma_compatible() to make its purpose clear.
->>>
->>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
->>> ---
->>
->> [...]
->>
->>>  static inline bool folio_is_device_coherent(const struct folio *folio)
->>>  {
->>>  	return folio_is_zone_device(folio) &&
->>> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
->>> index 56c59a2b589d3..32b57f5747782 100644
->>> --- a/lib/iov_iter.c
->>> +++ b/lib/iov_iter.c
->>> @@ -4,6 +4,7 @@
->>>  #include <linux/fault-inject-usercopy.h>
->>>  #include <linux/uio.h>
->>>  #include <linux/pagemap.h>
->>> +#include <linux/memremap.h>
->>>  #include <linux/highmem.h>
->>>  #include <linux/slab.h>
->>>  #include <linux/vmalloc.h>
->>> @@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
->>>  		unsigned int nr_to_add;
->>>  
->>>  		if (*nr_vecs > 0 &&
->>> -		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
->>> +		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
->>>  				pages[i]))
->>
->> Nit: ^ I'd just fit that into a single line to de-uglify.
-> 
-> No, avoid ureadably long lines.  This is excactly as it should be.
+This is a follow-up to Chris's shrinker removal patch [1] and Barry's
+Pixel 6 fragmentation numbers [2].
 
-lib/iov_iter.c, your rules ;)
+Removing the shrinker avoids mid-swap compaction stalls, but without
+any automatic compaction we risk regressing memory footprint on systems
+that do not run a userspace compaction daemon, and on systems that do
+proactive swap-out without hitting memory pressure (no shrinker
+triggers).
+
+Replace shrinker callbacks (now removed) with deferred threshold-based
+compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
+configure or disable it).
+
+Link: https://lore.kernel.org/linux-kernel/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com [1]
+Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [2]
+
+Chris Wiseman (1):
+  mm/zsmalloc: remove shrinker
+
+Sergey Senozhatsky (3):
+  zsmalloc: introduce lockless zs_class_can_compact()
+  zsmalloc: add deferred threshold compaction
+  zram: add compact_threshold sysfs attribute
+
+ Documentation/ABI/testing/sysfs-block-zram  |   9 ++
+ Documentation/admin-guide/blockdev/zram.rst |   2 +
+ drivers/block/zram/zram_drv.c               |  45 +++++++
+ drivers/block/zram/zram_drv.h               |   1 +
+ include/linux/zsmalloc.h                    |   3 +
+ mm/zsmalloc.c                               | 136 ++++++++++++--------
+ 6 files changed, 142 insertions(+), 54 deletions(-)
 
 -- 
-Cheers,
+2.56.1.987.g2ec0ab4260-goog
 
-David
