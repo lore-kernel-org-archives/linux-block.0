@@ -1,66 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316127;
-	b=NOVbwUNCI/xA1n6y0FembJ8UbY71khFgFUzmWJ+7h9eIBinjKzxFiKAb9pvjp89M4xjQ
-	 2dhHqY4FEmraBI5fDBhC6buvC9qtbCsuVgaKvCGLoU1sCK81pr5gYeYO25k8dck/ATNhR
-	 QoKZrh9iXv+SVPtbV4hbLpjWDXJiNEvaektWQtyoZqJHG54pJW5qIg2T6jl+0fAwqIoUN
-	 2rf3lBExWZYlkDLM09XXkLs2chKyGDulUhtPaaQoUc0yt8rJDQBRGT03dvx2p/nd6Wle5
-	 hU3jv6Xj94kvpSE8CA2NNDeOAdbQmKN3NTycjp1Soen0zvC7V+y1caSaEw0IRteGtwg==
+	t=1796316187;
+	b=PkIo0ow4QwbROIRmktW+WV2VuW1DEWksIrAiLoYrVP1h1kPN4Hl6sxdSwQHt0q1hmFzW
+	 WSg87uPi2786iWHS36hs6kBZHTh/CV/hJICkC1ml9XfiKuA5zdXXl5MYAZhLIq1GsMOPm
+	 0fZZ54K3IL8Q9k3mtWdIZO736HxTkE4+ASty4cwi3S7NAOXdq1R8hf61goC+qL1PCAa5s
+	 NGZghMJmM+HEMNVYVT32Nh++cuipDsXuvPX0yeeHpAOiQw7Hxh9sYCGD+vzKjJkJia/Ny
+	 nuXUMkqJjeY3aot0UMpZrHtH58I5NlCUqd6dSPBnpRiCYohTbmxQ24Rg32+tSvEzcfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316127;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316187;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=z5sV4USl7IoNh7QVrJAQIDBFxUFi6O3/4xC+rr59+VU=;
-	b=ePuXe6hR99aA2L7I/c6TjvDsdmK+75Dm2tJxcROFR0rrHuukdVRAti0jhRcI+vpshCqt
-	 64i1kkRqoDMtmqCkfHHp4hGIdoMJGJxYZf/8KW5XlVC/EbC6NTmuj3iq7mjGchwHqMaGp
-	 5zoNpwkVSudRqkucRpmnPNuGesG+qyh2TbC8SwrgVVGObLQP4dybHecZrOnCjfQEYelTD
-	 t+lMT9da1HHzWeQxBgXDPjivz/+j+VU6qgCBmNc9EXM4kVIhhD3GZYoUPoPsV0oPde3Xr
-	 Xka3CUTSm/+71QypCN+sUCXt7G816z9se6krDKKsZzzIjyamDX9xDfU0DbK+1EjcOIA==
+	bh=McJRXqRLApTBC8c22UvMt3uvpVqCulVe8akgf3wAZ+M=;
+	b=MdYymDD3LL+rnmdD+Y0gzsoi441b7Cde0rYlR+hFRuWsBgyraSJV/qPilMIoH+yENov6
+	 xHGFT1R6gj27fN6fU9mfB7x8Q6pFVTqZrgHghMEie4ImMTH7Sn2mOfHXhagEJOwq1w/6f
+	 USpUtOgr1FmPlK1hR98L3YWeeRfNj/pyNxh9hzKzq8dmvg28ZIishOZGslwBFlbScEBEP
+	 OnXOXWG6MZmD5gZ7iahDkb35HQ2HLWUbg+1kfXX8eKKH9oKS9stYBjI3qA+tp9n+mTKTw
+	 pn/720SxGTKBOwyZZrHVKicz/7W6YAOAI240kZYoyg5xxuFGL6ZMKQsHx2gUV+mnefg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Bknf76GE;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egrEVJqn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83637606A322
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 16:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83637606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F6D606A680;
+	Thu,  3 Dec 2026 16:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Bknf76GE
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jgL4v0fjYzlfvq4;
-	Thu,  3 Dec 2026 16:42:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796316124; x=1798908125; bh=z5sV4USl7IoNh7QVrJAQIDBF
-	xUFi6O3/4xC+rr59+VU=; b=Bknf76GE/1pV8bDBtGln+XnN/tcroTmh6qM8jTKP
-	s5Ti0/thmjwLXsTw3sUp9NYb4m7beOF7susfy9rBPRtRcLdgojMMd6o4tsf83SdY
-	s8ATrRlqPm0HgXJlVDDgHku1vq0YCuZCDWB7IkW650+RvrcfvA/e7tax4QYk3LP9
-	9flLl4d4eb+ADG54gF8PjynxoFp8xqh5TfMHvqRWDLAv2IlgoffDJU+r7h3iIVFC
-	vKHPqvmD9KkMxJ5lG4xhtVvCv3+1W0xkidqrkpSwgO358dnQj701ui8L7S7Rl/kv
-	G1K/CxekAJ7o4BmeWuy0vBM9zKADUBp2qUk3bfELtwRPoQ==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id u7r1Qxi9n_Sc; Thu,  3 Dec 2026 16:42:04 +0000 (UTC)
-Received: from [100.77.36.205] (unknown [104.135.183.85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jgL4r3kWVzlfvpH;
-	Thu,  3 Dec 2026 16:42:04 +0000 (UTC)
-Message-ID: <e6b05c8b-bbf5-4f4d-b0ca-ecddec705294@acm.org>
-Date: Thu, 3 Dec 2026 08:42:01 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egrEVJqn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994D81F000C1;
+	Thu,  3 Dec 2026 16:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796316186;
+	bh=McJRXqRLApTBC8c22UvMt3uvpVqCulVe8akgf3wAZ+M=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=egrEVJqn659F9Q7hZeg0w9W10iOXzk3cK1Ukgk7xImlx51vuvT2dpmKNWdpbeU4KL
+	 ruQOFWC3koyaBzquXgAVJbfbfdJ8ACMTBnhxhcLfpCf+zmejpDqNcCfdcRiujB6BiY
+	 tgnb/W9bW6Mn0d0uNd3fUG1+wFaWUJWb87wJ5KNsffLAIA93wXMNnNm1+21A3EjDxA
+	 l4d52tbkYO/z5zIX8MvQZEAjvUa/F/5vc8j9AOpuZvFLAXexIv1+9CL3oal/Omkdyj
+	 OWBnR+tfly3ZR4ZddwybobLAtMlJK0AaKxjX8r/uKwgo++6l39IC8LLE3ZJRFlDbog
+	 n181VzvwMuz1A==
+Date: Thu, 03 Dec 2026 06:43:05 -1000
+Message-ID: <ea1978d9f6f03867c696b2c56f793008@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christian Brauner <brauner@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-block@vger.kernel.org
+Subject: Re: Per-bio cost of BLK_CGROUP=y, measured after 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP")
+In-Reply-To: <20261203130234.3718286-1-changfengnan@bytedance.com>
+References: <20261203130234.3718286-1-changfengnan@bytedance.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -70,23 +57,27 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] block: remove unused blk_mq_free_sched_res_batch()
-To: Nilay Shroff <nilay@linux.ibm.com>, axboe@kernel.dk, mt4022@columbia.edu,
- hch@lst.de, mkhalfella@purestorage.com, kbusch@kernel.org,
- josef@toxicpanda.com, tom.leiming@gmail.com, tz2294@columbia.edu,
- gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org
-References: <20261203152318.654390-5-nilay@linux.ibm.com>
- <20261203152318.654390-7-nilay@linux.ibm.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261203152318.654390-7-nilay@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 7:22 AM, Nilay Shroff wrote:
- > blk_mq_free_sched_res_batch() is not used by any code path.
- > Remove its implementation and declaration.
+Hello, Fengnan.
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+On Thu, Dec 03, 2026 at 01:02:34PM +0000, Fengnan Chang wrote:
+>   - Is this per-bio cost of BLK_CGROUP=y expected and known?
+
+That's not great. blkcg shouldn't add noticeable overhead when it's not in
+active use.
+
+> We have been working on reducing this per-bio overhead without
+> reverting the commit.  Removing most of it takes a series of roughly
+> 8-9 patches across blk-cgroup, percpu-refcount and the block merge
+> path, and it is still being tested.
+
+It'd be really great if each improvement comes with before and after
+benchmarks, so that how much overhead each one removes is clear and can be
+weighed against whatever complications it brings.
+
+Thanks.
+
+--
+tejun
