@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263269;
-	b=YiWja7AzjipC1i8+DjKgZytqpEdK3mhsgHybo+Xyt7xWDVUEsG3tjWR/ivHAAMj0+56l
-	 ylCh815j8gEwQlJvChkDNyx8tEd3XBSQgF6YBbhBy7vnc3WeuVxhOmV3olLtd72CkAziS
-	 siQtzQCUNH+gaUsDMQk4gd9/N0lnslhChc0H+3oojFWpEOLWwxqoNJ+p46R3N/x9HXKTv
-	 TgW/Uz2Pfg4BommLWSSE56IfMYLSVyLGEZNhXrXA6CAJsZ/+DGwcDHuw/6NzOrhfhe6rl
-	 xN5HwlGRstTKCHqHaDck8LfM9ciVqyfH3EccZ9CH9+IDnM5EYQxzaNB6Ds9sJBsGz5A==
+	t=1796263270;
+	b=f9K2pAMk97spBHuvdZV0kmtJwGkqXm/elMCw/tTNS2GaUBv+/ne9mwoPLRwxyElWwrZy
+	 lB7dFUgPPwItc9Ktj8QH6xO/KdHrAMvynHJpi/ZcgXWaB8jAsFYQvv9CMVzmFNI61mcoO
+	 nED0yiHKnPGAGBepfjRspkSIDh9BJ2Ze88pHHN//3a9tnnjb/M2WfRAtM1CVt0hShp9QA
+	 PE6AJ1o5W2L7Fgf2ALp+j/j2i5wZdvtgF0Qc2D9LQ72bcMwsq7cdJbMxfRHl6Ib4J1kcN
+	 +U1w9kv2ESuYwULlslFdPwmtgeanoqDQeO03SKyZ7tC1xuAkLHGKOZ5gVe6C4QWua+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263270;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=LsDX9iLHvipvnD+DchrjBWT3pIhIW6zLVlVmQbnyAQk=;
-	b=BbHAk9E/TlxeLjSGbwCB9VDdbXIHP8A8Flob131IfMTHivwGy08dlfYJ1dVQM9Zfte64
-	 +8pD07+u0ZUQTgZ4YaUbaBS+WRidlFHLP6XfUI61VLkCUDJFGOlhabYuekwnoEQYWPEdV
-	 65Fpkz7D0mF/YuKtQfKR1yYpHktwbui1FYWIxtBDJi5FlUEQo/8VNz4IQsqH5sl10xJgP
-	 yKT3XVEKezGTPLttLlVeJAfm473jJivRv5K2e9p7M5E6KeuTMczqouTgGvvXSULLP2PLN
-	 K/8mYxs1B+yIJSPI+x2vv8/3EhXbhnTTOOMxnxLpMuxlxuAWvqyKJPcWQKKTrvgw7Gw==
+	bh=xQQhj0ZfzcNXh+8KBYqnfg+nHTPqeGosnq65old4j10=;
+	b=iA7JpuQfcZvNKffmpaHDHfdeyIPAeyWsT7fduC6TsYXk6A3Un4hJIOEKFynlSxz4IMwk
+	 Z7DySTVk4zFXIrzIw5SLd+BePRPQbGyKeoejMPrYaRRfAz15pD5NvbKacAZ1kn0hDEqLy
+	 wApgNrIHzjPaCTBNaSb6AU0aHPpe90oRL8VU/JrkV4FtoUxfIp8LhLRquHxUVnT/fay4s
+	 Vv2O8g/t9YceBPWdE6dxitEKSJWcWWbFRMoEIWUggZpKZP/XcSavgzLjkg70JUICM3F6A
+	 4Excwram71jxD0Sr8BaHhTP2pH0pzTFYM8g2omGwz5oG2wtXYgKEvNAODc6JJiS9u0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=zOC7XwFE;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=BZYSIO0R;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4128E606A332
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4128E606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46233606A334
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46233606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=zOC7XwFE
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=BZYSIO0R
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXN54H5zlfvqQ;
-	Thu,  3 Dec 2026 02:01:08 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXP6Lhkzlfl7b;
+	Thu,  3 Dec 2026 02:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263263; x=1798855264; bh=LsDX9
-	iLHvipvnD+DchrjBWT3pIhIW6zLVlVmQbnyAQk=; b=zOC7XwFENkQ6Qh+YkI1uC
-	3HUviZsFi+sfzKyATcWhRb/pJzNte3+SbeTzY9sVfo1kKMOVg1MA17v0KlXZuBlH
-	mJu6/HYhSGshqiVlj6af5rW0sM7CGffTUOjYokgAE/UMWjNelhxhux/9nJwsZW9f
-	jtkxSg9QJFqYsbkpZDEjbwss9RMTQa4xu+pPBekPtZf9sP4m0TkHEjI6ZNm+lYTL
-	k00+NMymBk3F2Jct8l/WmTXEZ8vgjDQyPQEcpP5Yrcsj/5cMW90d5a6YsJpmeLmz
-	xNVTVfQH7wp5TgiIV1Pc9LTTZ07PPd3sV7iyZVliTPn3eDPpoTBzDNH+uiChsFnR
+	:received:received; s=mr01; t=1796263266; x=1798855267; bh=xQQhj
+	0ZfzcNXh+8KBYqnfg+nHTPqeGosnq65old4j10=; b=BZYSIO0R3d+5yCsi6fwXt
+	ud8AlJZbnWn0ncdFIlDuk1eL3M9dWyjEPtKD2RLGE+/LpR4bTqfNg4wD5bZzrEl6
+	wIQUXXOGFeBfaUoy5I0R/enEnX8FJHnNeKuJkR25LXgT55NzbS0YFcKCHnFBQBQI
+	O68UeEqBBPfsY3Em2a8ORYxiF9TrMsDNmRrMehJlnN/u04y6erD/XB2VNaDXINhR
+	csobinbZZxHbl7Zggb025ESFkJCunT/3wwdW+lVpK0EwvS0IGDWlZ9UILwKbyiDg
+	TVy+hG/RkAm12NHurr0W2SU/9dmLmAtw/H6RIs+38EvgzflOm+Kj12OCxUZww6VG
 	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id JDH8w4HBzUu9; Thu,  3 Dec 2026 02:01:03 +0000 (UTC)
+ id TjOuUX2kXn3s; Thu,  3 Dec 2026 02:01:06 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXH0LNlzlfl8j;
-	Thu,  3 Dec 2026 02:01:03 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXL18JjzlfvqD;
+	Thu,  3 Dec 2026 02:01:06 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -67,9 +67,9 @@ Cc: linux-block@vger.kernel.org,
 	Tejun Heo <tj@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 18/52] blk-iocost: Add lock context annotations
-Date: Wed,  2 Dec 2026 17:59:41 -0800
-Message-ID: <5b569b98da5ba0870f371a70264d01f6438625ce.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 23/52] blk-iolatency: Annotate child_latency_info with __guarded_by()
+Date: Wed,  2 Dec 2026 17:59:46 -0800
+Message-ID: <d93554825e6c057895a4806488a51c598a879c37.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -84,176 +84,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Many blk-iocost functions verify with lockdep_assert_held() that their
-callers hold ioc->lock and/or iocg->waitq.lock. Annotate these
-functions and also a few functions without such an assertion but that
-are always called with these locks held with __must_hold() such that
-Clang verifies the locking requirements at compile time:
-- ioc_refresh_margins(), ioc_refresh_period_us(), ioc_refresh_lcoefs(),
-  ioc_refresh_params_disk(), ioc_refresh_params(), ioc_refresh_vrate(),
-  ioc_adjust_base_vrate(), commit_weights(), ioc_forgive_debts() and
-  ioc_check_iocgs() require ioc->lock.
-- propagate_weights() requires iocg->ioc->lock.
-- iocg_kick_delay(), iocg_incur_debt(), iocg_kick_waitq() and
-  iocg_handle_over_budget() require iocg->waitq.lock.
-- iocg_pay_debt() requires both iocg->ioc->lock and iocg->waitq.lock.
+Annotate the last_scale_event, scale_lat, nr_samples and scale_grp
+members of struct child_latency_info with __guarded_by(&lock) such that
+the Clang context analysis can verify that these members are only
+accessed with the child_latency_info lock held. Leave scale_cookie
+unannotated since it is an atomic_t that is accessed without holding
+the lock.
 
-Do not annotate iocg_incur_debt() for iocg->ioc->lock because callers
-hold that lock conditionally or through a different pointer expression;
-the existing lockdep_assert_held(&iocg->ioc->lock) keeps verifying it
-at runtime.
+Mark the two intentional lockless reads in check_scale_change() such
+that the context analysis accepts these. Use context_unsafe(READ_ONCE())
+for scale_lat since all writers of that member use WRITE_ONCE() and
+hence there is no need to disable KCSAN for this read. Use
+data_race(READ_ONCE()) for nr_samples since that member is updated with
+plain assignments. Both reads are hints only and their result is
+allowed to be stale.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/blk-iocost.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ block/blk-iolatency.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/block/blk-iocost.c b/block/blk-iocost.c
-index 0ffe34bd95b7..d4448f335c42 100644
---- a/block/blk-iocost.c
-+++ b/block/blk-iocost.c
-@@ -784,6 +784,7 @@ static inline u32 iocg_hweight_cache_inuse(struct ioc=
-_gq *iocg)
- #include <trace/events/iocost.h>
+diff --git a/block/blk-iolatency.c b/block/blk-iolatency.c
+index 9d1b30e89e76..4c8db4ef925c 100644
+--- a/block/blk-iolatency.c
++++ b/block/blk-iolatency.c
+@@ -109,16 +109,16 @@ struct child_latency_info {
+ 	spinlock_t lock;
 =20
- static void ioc_refresh_margins(struct ioc *ioc)
-+	__must_hold(&ioc->lock)
- {
- 	struct ioc_margins *margins =3D &ioc->margins;
- 	u32 period_us =3D ioc->period_us;
-@@ -796,6 +797,7 @@ static void ioc_refresh_margins(struct ioc *ioc)
+ 	/* Last time we adjusted the scale of everybody. */
+-	u64 last_scale_event;
++	u64 last_scale_event __guarded_by(&lock);
 =20
- /* latency Qos params changed, update period_us and all the dependent pa=
-rams */
- static void ioc_refresh_period_us(struct ioc *ioc)
-+	__must_hold(&ioc->lock)
- {
- 	u32 ppm, lat, multi, period_us;
+ 	/* The latency that we missed. */
+-	u64 scale_lat;
++	u64 scale_lat __guarded_by(&lock);
 =20
-@@ -928,6 +930,7 @@ static void calc_lcoefs(u64 bps, u64 seqiops, u64 ran=
-diops,
- }
+ 	/* Total io's from all of our children for the last summation. */
+-	u64 nr_samples;
++	u64 nr_samples __guarded_by(&lock);
 =20
- static void ioc_refresh_lcoefs(struct ioc *ioc)
-+	__must_hold(&ioc->lock)
- {
- 	u64 *u =3D ioc->params.i_lcoefs;
- 	u64 *c =3D ioc->params.lcoefs;
-@@ -947,6 +950,7 @@ static void ioc_refresh_lcoefs(struct ioc *ioc)
-  */
- static bool ioc_refresh_params_disk(struct ioc *ioc, bool force,
- 				    struct gendisk *disk)
-+	__must_hold(&ioc->lock)
- {
- 	const struct ioc_params *p;
- 	int idx;
-@@ -985,6 +989,7 @@ static bool ioc_refresh_params_disk(struct ioc *ioc, =
-bool force,
- }
+ 	/* The guy who actually changed the latency numbers. */
+-	struct iolatency_grp *scale_grp;
++	struct iolatency_grp *scale_grp __guarded_by(&lock);
 =20
- static bool ioc_refresh_params(struct ioc *ioc, bool force)
-+	__must_hold(&ioc->lock)
- {
- 	return ioc_refresh_params_disk(ioc, force, ioc->rqos.disk);
- }
-@@ -997,6 +1002,7 @@ static bool ioc_refresh_params(struct ioc *ioc, bool=
- force)
-  * matches what got lost.
-  */
- static void ioc_refresh_vrate(struct ioc *ioc, struct ioc_now *now)
-+	__must_hold(&ioc->lock)
- {
- 	s64 pleft =3D ioc->period_at + ioc->period_us - now->now;
- 	s64 vperiod =3D ioc->period_us * ioc->vtime_base_rate;
-@@ -1029,6 +1035,7 @@ static void ioc_refresh_vrate(struct ioc *ioc, stru=
-ct ioc_now *now)
- static void ioc_adjust_base_vrate(struct ioc *ioc, u32 rq_wait_pct,
- 				  int nr_lagging, int nr_shortages,
- 				  int prev_busy_level, u32 *missed_ppm)
-+	__must_hold(&ioc->lock)
- {
- 	u64 vrate =3D ioc->vtime_base_rate;
- 	u64 vrate_min =3D ioc->vrate_min, vrate_max =3D ioc->vrate_max;
-@@ -1188,6 +1195,7 @@ static void __propagate_weights(struct ioc_gq *iocg=
-, u32 active, u32 inuse,
- }
+ 	/* Cookie to tell if we need to scale up or down. */
+ 	atomic_t scale_cookie;
+@@ -412,7 +412,11 @@ static void check_scale_change(struct iolatency_grp =
+*iolat)
 =20
- static void commit_weights(struct ioc *ioc)
-+	__must_hold(&ioc->lock)
- {
- 	lockdep_assert_held(&ioc->lock);
+ 	lat_info =3D &parent->child_lat;
+ 	cur_cookie =3D atomic_read(&lat_info->scale_cookie);
+-	scale_lat =3D READ_ONCE(lat_info->scale_lat);
++	/*
++	 * Lockless read. All writers use WRITE_ONCE(), see also
++	 * iolatency_check_latencies() and iolatency_clear_scaling().
++	 */
++	scale_lat =3D context_unsafe(READ_ONCE(lat_info->scale_lat));
 =20
-@@ -1201,6 +1209,7 @@ static void commit_weights(struct ioc *ioc)
-=20
- static void propagate_weights(struct ioc_gq *iocg, u32 active, u32 inuse=
-,
- 			      bool save, struct ioc_now *now)
-+	__must_hold(&iocg->ioc->lock)
- {
- 	__propagate_weights(iocg, active, inuse, save, now);
- 	commit_weights(iocg->ioc);
-@@ -1402,6 +1411,7 @@ static bool iocg_activate(struct ioc_gq *iocg, stru=
-ct ioc_now *now)
- }
-=20
- static bool iocg_kick_delay(struct ioc_gq *iocg, struct ioc_now *now)
-+	__must_hold(&iocg->waitq.lock)
- {
- 	struct ioc *ioc =3D iocg->ioc;
- 	struct blkcg_gq *blkg =3D iocg_to_blkg(iocg);
-@@ -1468,6 +1478,7 @@ static bool iocg_kick_delay(struct ioc_gq *iocg, st=
-ruct ioc_now *now)
-=20
- static void iocg_incur_debt(struct ioc_gq *iocg, u64 abs_cost,
- 			    struct ioc_now *now)
-+	__must_hold(&iocg->waitq.lock)
- {
- 	struct iocg_pcpu_stat *gcs;
-=20
-@@ -1493,6 +1504,8 @@ static void iocg_incur_debt(struct ioc_gq *iocg, u6=
-4 abs_cost,
-=20
- static void iocg_pay_debt(struct ioc_gq *iocg, u64 abs_vpay,
- 			  struct ioc_now *now)
-+	__must_hold(&iocg->ioc->lock)
-+	__must_hold(&iocg->waitq.lock)
- {
- 	lockdep_assert_held(&iocg->ioc->lock);
- 	lockdep_assert_held(&iocg->waitq.lock);
-@@ -1550,6 +1563,7 @@ static int iocg_wake_fn(struct wait_queue_entry *wq=
-_entry, unsigned mode,
-  */
- static void iocg_kick_waitq(struct ioc_gq *iocg, bool pay_debt,
- 			    struct ioc_now *now)
-+	__must_hold(&iocg->waitq.lock)
- {
- 	struct ioc *ioc =3D iocg->ioc;
- 	struct iocg_wake_ctx ctx =3D { .iocg =3D iocg };
-@@ -2146,6 +2160,7 @@ static void transfer_surpluses(struct list_head *su=
-rpluses, struct ioc_now *now)
-  */
- static void ioc_forgive_debts(struct ioc *ioc, u64 usage_us_sum, int nr_=
-debtors,
- 			      struct ioc_now *now)
-+	__must_hold(&ioc->lock)
- {
- 	struct ioc_gq *iocg;
- 	u64 dur, usage_pct, nr_cycles, nr_cycles_shift;
-@@ -2238,6 +2253,7 @@ static void ioc_forgive_debts(struct ioc *ioc, u64 =
-usage_us_sum, int nr_debtors,
-  * iocgs.
-  */
- static int ioc_check_iocgs(struct ioc *ioc, struct ioc_now *now)
-+	__must_hold(&ioc->lock)
- {
- 	int nr_debtors =3D 0;
- 	struct ioc_gq *iocg, *tiocg;
-@@ -2699,6 +2715,7 @@ iocg_handle_over_budget(struct rq_qos *rqos, struct=
- ioc_gq *iocg,
- 			struct bio *bio, struct ioc_now *now,
- 			struct iocg_wait *wait, bool use_debt, bool ioc_locked,
- 			u64 abs_cost, u64 cost)
-+	__must_hold(&iocg->waitq.lock)
- {
- 	lockdep_assert_held(&iocg->waitq.lock);
-=20
+ 	if (cur_cookie < our_cookie)
+ 		direction =3D -1;
+@@ -438,7 +442,8 @@ static void check_scale_change(struct iolatency_grp *=
+iolat)
+ 		 * or less of the IO's for the last summation just skip this
+ 		 * scale down event.
+ 		 */
+-		samples_thresh =3D lat_info->nr_samples * 5;
++		/* Lockless hint read; stale values are fine. */
++		samples_thresh =3D data_race(READ_ONCE(lat_info->nr_samples)) * 5;
+ 		samples_thresh =3D max(1ULL, div64_u64(samples_thresh, 100));
+ 		if (iolat->nr_samples <=3D samples_thresh)
+ 			return;
