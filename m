@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283823;
-	b=toKRbiS5WTZh6TSOvdTZLQ8tPG8PyiaDha/Qu0wDBexhF5WeQxIoIL+H3u07hhnN/Urk
-	 zcS9cXyQCCKYRidEGOJ8LQ0+kH+w5pAMLb4AWgAira+VTbeOCOrZf4F3qVtN+TppVOht+
-	 USoJZzSvYLyfXlcZXfeafvqpE1PO8pFYfxi5yVGp8lzI4HMuMVK6+YkHG6MOI4V9j2bYQ
-	 YqIldfOb5vSO4wkaAG09Ov1gwFIzO6UNZN5euXsmBHSGxJnG5yhtJ6eYmfsk76rY0d2TF
-	 Odh9o5MHPhXwGYBGunFp0NKKt9ypBwN4DE2VNvcAQmAHsobCIKDgIplefSGDVRRHH5g==
+	t=1796283837;
+	b=aLTCsiLB37bSJuarm92PKerUFIiwwaRYNbph2IkT6y6PAbzjGyK4wXjjYTrP2JPHRpI1
+	 3h/A8OwaJxqY/zs0G3uocDq0ZKrItb7rbuaZrkluzOhEN6T4X+N7gVHJ4aibgRvkC23cq
+	 o9zlWvdQzrfSA8WO6cBp/Kwr6rzLwubWJRj5n6X2YeygV1kT7yipe1m6fgY4MjVX+3uUC
+	 3U5/zpnU01kuv6lWbAXw+6Py7T4N16PxPD+WPvFV9sMb/y1ujL6F2HGshYtQEsJUuGaeZ
+	 9HTF7VA61oTY7o5lhkDno7VF4mOD8YNYJWy9e0uHalmuo47MftHlLw3s9DCu2V3ILnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283823;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=bTTtDjMldKsGGf3XibD1RzDS97d+cx9QcskUasuwcMA=;
-	b=y4qBJN9etYpnBxrFNQSeFlpp6nPAaT4DJwSqNBTyqiPr0Rfd3wUuJPD+l/TdPBKRHvwh
-	 grwFOFuCcIltC7vlAtbKsCMdQ0KrDZc+3fEFSWXUitdeIhsEScTZ7EKpGELmlIM/yI+s6
-	 hYAHBeTkF804nsVcAvyKOX5+qxg/DgCPfW4jayNEwMJ0+bLVzPMA1PR4VEJFHRnQh6xE4
-	 aylVgAhJ+nJ7W82s/TJc82lw4tvEuq/K2llCCqz4FR7OxCb+IsWWlTrsVIt2Xq7sv0rWe
-	 UqXylIF/9T40m7vYVvOtYqgZ2g82hzLBx3jsMB9dQrIIQiQCsq9Vu8Ahkd2T2V8Ptuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283837;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=gpkKIS+LxeWozK3Cpm6zAWwA29Mc+e9uBA22Y+NBvxE=;
+	b=kWidLkTXW1rQvp77QmgaoUIFeBNnk9N8hr6zeYtMF3KOIt25mEtVW2gUncf8dVOisw40
+	 y6AuezvTv9PKN5A3Z6Enm/H+tniBNrwLQPXGC/Xwru4cJfDiN5W9eoEpJpoUnQUsJ2sJH
+	 1Xm9XhCzBy+oaMFIiaiVd0lWIYXWQcDPNR+yebKZMBSjXDGOD9W72GETyTMqvgKRIxo0y
+	 jRtE9LJJ+28XoRakyjlgRpAdb3YHhhpODEP0deDXdNHi2RFP+ubeUgE9ztZQF4oWcf5Z8
+	 nBmT/nhMDRTRCeV6rxD5di32wjrHQk/WgSH9sKw6tWKIOGpygeP0OSb7r8dXb8+ffzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kyjcKW5k;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aIgvF71f;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kyjcKW5k;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aIgvF71f;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWMlHUnH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C96606A322;
-	Thu,  3 Dec 2026 07:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C96606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB29606A32C
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 07:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kyjcKW5k;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aIgvF71f;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kyjcKW5k;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=aIgvF71f
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 0C6B934C69;
-	Thu,  3 Dec 2026 07:43:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796283821; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bTTtDjMldKsGGf3XibD1RzDS97d+cx9QcskUasuwcMA=;
-	b=kyjcKW5kXqugVBPWPau8lP/CFoAHdmsPLVZUVKFKo5F8sSQY0BJwCnKupeef3j5zhrpsN+
-	L0Vvd2/rIpVpplAr2D1Vwd/teXHQ8zu4qPXw0AKtPhUUwA8ToQrcjB3eSRD7pY0nhs1jmm
-	G54nlCh8rs+DmTxTnu4iFH5X6kHkIO0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796283821;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bTTtDjMldKsGGf3XibD1RzDS97d+cx9QcskUasuwcMA=;
-	b=aIgvF71f5OgGlWu5Ua4LQVokc23aavyS+kJ4HP7aNfuP47UUO4n9j1So5MlxDa2euqttY9
-	esct8np1FXvKXuDQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kyjcKW5k;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=aIgvF71f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796283821; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bTTtDjMldKsGGf3XibD1RzDS97d+cx9QcskUasuwcMA=;
-	b=kyjcKW5kXqugVBPWPau8lP/CFoAHdmsPLVZUVKFKo5F8sSQY0BJwCnKupeef3j5zhrpsN+
-	L0Vvd2/rIpVpplAr2D1Vwd/teXHQ8zu4qPXw0AKtPhUUwA8ToQrcjB3eSRD7pY0nhs1jmm
-	G54nlCh8rs+DmTxTnu4iFH5X6kHkIO0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796283821;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bTTtDjMldKsGGf3XibD1RzDS97d+cx9QcskUasuwcMA=;
-	b=aIgvF71f5OgGlWu5Ua4LQVokc23aavyS+kJ4HP7aNfuP47UUO4n9j1So5MlxDa2euqttY9
-	esct8np1FXvKXuDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D47B81352B;
-	Thu,  3 Dec 2026 07:43:39 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 5zbdKKsdEWtgcgAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:43:39 +0000
-Message-ID: <80b463ff-7e31-4b07-aea8-1eac69c58f7f@suse.de>
-Date: Thu, 3 Dec 2026 08:43:39 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWMlHUnH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4491F000C1;
+	Thu,  3 Dec 2026 07:43:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796283837;
+	bh=gpkKIS+LxeWozK3Cpm6zAWwA29Mc+e9uBA22Y+NBvxE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NWMlHUnHXEB8d8MJYplxe3j4bnB+niVyB+IIHQNxiGpXOGk7d3C5E/8kig8Lkclp7
+	 uRU4G6ec1qrhXFO2LmMBXJamVWqF6a2vs8SeBezALMNwP8JjMJn0aT2i4aVgGq4NKv
+	 Ix3WaIX5KJ/F3xSFuOBLTuHsMRzTb1oMZGKbGG0R/YKQys1CZC9DacLKpsN7EOX53l
+	 bd7o7UTSUkSyh6wjQJcZ3923L5qerMYRnjq2IYJTGrqM3ZMtfMjJEpSqKk6wA49qnl
+	 xr5GoJaxruRyIwySH/93eRZdGuZqTpuME3IZ4zK3qRsStFBVkORI6xSf1TUHOpXnQ/
+	 UacxsrV3tJvMw==
+Message-ID: <cab8ed83-3874-4214-8575-1bfd85bccd99@kernel.org>
+Date: Thu, 3 Dec 2026 16:43:55 +0900
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -109,96 +52,53 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v17 07/10] virtio-fs: honour isolcpus=managed_irq in queue
- mapping
-To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
- aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
- mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de,
- gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com,
- miklos@szeredi.hu
-Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
- ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org,
- mingo@redhat.com, peterz@infradead.org, radu@rendec.net,
- akpm@linux-foundation.org, steve@abita.co, sean@ashe.io, chjohnst@gmail.com,
- neelx@suse.com, mproche@gmail.com, nick.lange@gmail.com,
- marco.crivellari@suse.com, rishil1999@outlook.com,
- linux-doc@vger.kernel.org, linux-block@vger.kernel.org,
- linux-scsi@vger.kernel.org, virtualization@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-2-atomlin@atomlin.com>
+Subject: Re: [PATCH 29/52] blk-zoned: Add lock context annotations
+To: Bart Van Assche <bvanassche@acm.org>, Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, Christoph Hellwig <hch@infradead.org>
+References: <cover.1796261587.git.bvanassche@acm.org>
+ <700c5117bd2401b4c60fc1f9293dca58550498e3.1796261587.git.bvanassche@acm.org>
+From: Damien Le Moal <dlemoal@kernel.org>
 Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261129072612.257915-2-atomlin@atomlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[37];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_CC(0.00)[suse.de,redhat.com,gmail.com,windriver.com,lwn.net,linaro.org,infradead.org,rendec.net,linux-foundation.org,abita.co,ashe.io,suse.com,outlook.com,vger.kernel.org,lists.linux.dev];
-	DKIM_TRACE(0.00)[suse.de:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	R_RATELIMIT(0.00)[to_ip_from(RLa69n94r1o5e7q6w56nwf4kxm)];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,atomlin.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 0C6B934C69
+Organization: Western Digital Research
+In-Reply-To: <700c5117bd2401b4c60fc1f9293dca58550498e3.1796261587.git.bvanassche@acm.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 11/29/26 8:26 AM, Aaron Tomlin wrote:
-> Since commit df28040c7f24 ("virtio_fs: store actual queue index in
-> mq_map"), fs->mq_map is zero-initialised to 0 (VQ_HIPRIO, the
-> forget-only virtqueue) while virtio_fs_map_queues() populates entries
-> only for CPUs in get_vq_affinity(). When isolcpus=managed_irq restricts
-> managed interrupt affinity to housekeeping CPUs, isolated CPUs remain at
-> VQ_HIPRIO; requests submitted from them are treated as forget objects by
-> virtio_fs_hiprio_done_work() and freed via kfree() without calling
-> fuse_request_end(), corrupting slab state and hanging the caller.
+On 2026/12/03 10:59, Bart Van Assche wrote:
+> Annotate the zone write plug functions that are called with
+> zwplug->lock held with __must_hold(&zwplug->lock):
+> - disk_zone_wplug_abort()
+> - disk_mark_zone_wplug_dead()
+> - disk_check_zone_wplug_dead()
+> - disk_zone_wplug_update_cond()
+> - disk_zone_wplug_set_wp_offset()
+> - disk_zone_wplug_schedule_work()
+> - disk_zone_wplug_add_bio()
+> - blk_zone_wplug_prepare_bio()
 > 
-> Cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ housekeeping CPU
-> count when enabled (or num_possible_cpus() otherwise), use
-> group_mask_cpus_evenly() in the software fallback path, and spread any
-> unmapped possible CPUs across active request queues so every possible
-> CPU maps to a valid VQ_REQUEST queue.
+> Annotate the zone revalidation functions that are called with
+> disk->zone_revalidate_mutex held with
+> __must_hold(&disk->zone_revalidate_mutex):
+> - disk_revalidate_capacity()
+> - disk_alloc_zone_resources()
+> - disk_init_revalidate_args()
+> - disk_revalidate_zone_resources()
+> - disk_revalidate_zones()
 > 
-> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
-> ---
->   fs/fuse/virtio_fs.c | 98 ++++++++++++++++++++++++++++++++++-----------
->   1 file changed, 75 insertions(+), 23 deletions(-)
-> 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 
-Cheers,
+[...]
 
-Hannes
+> @@ -826,6 +827,7 @@ static void disk_zone_wplug_abort(struct blk_zone_wplug *zwplug)
+>   * unhashed when its last reference is dropped.
+>   */
+>  static void disk_mark_zone_wplug_dead(struct blk_zone_wplug *zwplug)
+> +	__must_hold(&zwplug->lock)
+>  {
+>  	lockdep_assert_held(&zwplug->lock);
+
+Since we already have this assert, what does the __must_hold() do exactly?
+
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Damien Le Moal
+Western Digital Research
