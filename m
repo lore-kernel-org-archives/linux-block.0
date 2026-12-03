@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263279;
-	b=xx1MbvTKt33Ns2n6hAYpT0TZeC0rR8N5bYyFYtQgZskyG1F2Mh8wQAeQcm8zR0tUCA8I
-	 qATwKkcsOaqf7z38akEGPIEqSYseYAvKsisWmPkXcduuCXjUPmakBSEZrdHINFrCxAHAY
-	 YyvU57ngeDBG7+dvrOiw9xGGtdUZarODHKLu6pHB1r684Q5/jAwCjA6ocoLoD9QKZVJrl
-	 S0/9hbhBwKiRiL+CWU0jRG9GJ0/Uu0QEHJ8zwo1z38QG+E4ObHBYKG+ItgHL/Fev+TZwd
-	 LY133OvGy823WlvMkd5b+SxhWANiW51vqNsIYier9sU4784tenIKU4xksk/NkqtNjtQ==
+	t=1796263281;
+	b=Jcpxq1MLFCtiHmy5/akl1Cdm80Puwu3IKr6QA3+g44KZ/YX+w4GsgZFMccyuTJglGcER
+	 P08Oz+Xn5rOAenA4gh7JsTxVIrEE3VR//aZ0aRpSxhLjfNaGQXjBK5iDjvvrRQE48rdVK
+	 cCE+taloj7DHd3HI9a6dFrc4Eu9ZLMe6XUncwmKRr4r7hedkakeVRSoEyrn7NKTuPSSWA
+	 NnoiJlcH9wwK2Lp6adEc1FfDiBRyrt8kt+zx6HbBTAKN+IF50dSyLkaz+oYNX5WB6Noo7
+	 StsW1I3vDhUtw/AY/CRy8IUvE/pTbPaIRGcFfgPsLkn8G1KShyFHRkraog1/ejxzbPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263281;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=3c2gQ7zQaBdIQubRzufiEy7bLdqlW29FwYbqOgkgFhk=;
-	b=YEEd4aPLniXVc7+Rr2z9neH0eAmFtuOSkYgla97NT0Rzov3LGBQ7g35ODsJq/LA/5CWJ
-	 8T0x8Nus1VXLY+WYEgG+OtgT+3zcIEkZSHl/TcPavtJrUsk1RzHPkNnObrBwSsSE3yaD1
-	 Gmv/7nSLXaEc+GA8lZtmszQ9bh709v3YITcxFCErA2PkD9P2K8RLahDPFlHCNZMIO8fI7
-	 T3RC9QPX+JeUbmHuDElA9qOm9dFxywRyPmKwN+0hJVy/pVWgqdFG6aNlvNAgA4bacLP7l
-	 KHkJuyH6QajhMosmBrHlN42bloOV/4GLstBqAKoBaRk+uVRnT8TfmyI3F8nEeuwkKyQ==
+	bh=YipR92gMoFCGfwyiZezVx9ubRHF/3zC7o9bOa65R3ys=;
+	b=PZYmUXLXyOxJVwtqAvdto7qkgw5M9twPkU8lXN0g9ZaG7qKTlmbFO5a9syhcMK5sKyqp
+	 AcMrxEYHoCVWHjfUD/6y1JP0sXQq+jqjQdA+edgDOSk04vtpUXDVJW+hDhqFXe+equCqb
+	 /SzvP30wM/DuVh40wvB9DYgCLZH1EHBxqk1D7ucmovYsldKmeLEybh2RpIzSEgbpmsOmd
+	 AfFikyKVC92Cq6ui/FHWGOLO/YdcLdPVYRios/N+KY+A3geLtxxtkHKDSzBpGMz/Xntr6
+	 uE7CV00YpNGdbLTQO9WVwq8WljbhmH6AezpmJTU45F/dL7e7mGzqEVZiEoJ0CL6liGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SiVBlY+f;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FroLq3eZ;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1CC606A330
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1CC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B95606A333
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B95606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SiVBlY+f
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FroLq3eZ
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXb1vxBzlfl5V;
-	Thu,  3 Dec 2026 02:01:19 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXc1Twwzlfl5Y;
+	Thu,  3 Dec 2026 02:01:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263277; x=1798855278; bh=3c2gQ
-	7zQaBdIQubRzufiEy7bLdqlW29FwYbqOgkgFhk=; b=SiVBlY+fAmOaN+Fe3zaAx
-	HEUAGHk9a2/ak6CRhCQqjegApMRMw3qT5hyiLibSVLaDdpF03g4er6HT7vgW8Ur9
-	wXABZV6j2krN5LzXCR5lOSBZpkNAiq78N+KxbyRuOdiXKKKJlXfl55hKpMF0u08L
-	FBj2U9I8jUsgfWvOGoDod8vv4tS0dIA+zGEmqX2veMVanlwywVrWOt9vHvGm+DoS
-	+UCSm/5IH9aEeerUx6gr4qTKavD684JAoYT36MOw3CyrwlPwISg11q6iBwkv69tt
-	vvZS7k4nGdLRbKQyJke78gKUTSoUiBOqLXfsAXVbwBpN/ZZNQXW2HUVOSN1rl4Sz
-	A==
+	:received:received; s=mr01; t=1796263278; x=1798855279; bh=YipR9
+	2gMoFCGfwyiZezVx9ubRHF/3zC7o9bOa65R3ys=; b=FroLq3eZsjO/bFa/CNLTX
+	si2e5jXKXiaKc7s8HZGIuprDz+AK/hHBbkFQDWgXHwuqo9/nVAQQZeczfbO4PNUZ
+	ktBr0hfTOj2jTN8PQzOvxda+hwHx+I7d9gCSQ4c+/dkmKl4wirE7JpdhpnCi8+bK
+	UKlzTE+Yb8quABbGgOGs7/6syfNBLW7o9CO6n7hM+94LWoxT5diJ4kCK0KzGhcx2
+	z6+xsVRhIYh5YsSJT7+kVG8925Q3D+vQLtywDJen/zjaLFQBNqkUYdnWSvoi7hq6
+	kqdgbGN9h4SDhbPxWIgFO/PGv6NvKMnvyLWSsMjuvKEme7vj9waGW41EoUVnREjC
+	w==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id LkA43snfI1pg; Thu,  3 Dec 2026 02:01:17 +0000 (UTC)
+ id gmcfKaZFgbYm; Thu,  3 Dec 2026 02:01:18 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXY0QCTzlfpMp;
-	Thu,  3 Dec 2026 02:01:17 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXZ1dC0zlfl6R;
+	Thu,  3 Dec 2026 02:01:18 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -65,9 +65,9 @@ Cc: linux-block@vger.kernel.org,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Bart Van Assche <bvanassche@acm.org>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 41/52] block: Annotate bio_slabs and slab_ref with __guarded_by()
-Date: Wed,  2 Dec 2026 18:00:04 -0800
-Message-ID: <973193d797c212709ac884221cefe9f2ab109f6a.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 43/52] block: Annotate the disk_events list with LIST_HEAD_GUARDED()
+Date: Wed,  2 Dec 2026 18:00:06 -0800
+Message-ID: <0d0bd43f93a5364028af19903ec9811a77a9d550.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -82,40 +82,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-The bio_slabs xarray and the slab_ref member of struct bio_slab are only
-accessed with bio_slab_lock held. The internal xarray lock is not
-sufficient since a lookup and the subsequent reference count update must
-happen atomically. Annotate both with __guarded_by(&bio_slab_lock) such
-that Clang's context analysis can verify that bio_slab_lock is held for
-all accesses. Move the bio_slab_lock definition above the struct bio_slab
-definition such that it can be referenced from the member annotation.
+All accesses of the global disk_events list happen with
+disk_events_mutex held. Define this list with LIST_HEAD_GUARDED() such
+that Clang's context analysis verifies that disk_events_mutex is held
+when the list is accessed.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/bio.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ block/disk-events.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/block/bio.c b/block/bio.c
-index 48d42acd5d90..066aeee9edb7 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -76,14 +76,16 @@ EXPORT_SYMBOL(fs_bio_set);
- /*
-  * Our slab pool management
-  */
-+static DEFINE_MUTEX(bio_slab_lock);
-+
- struct bio_slab {
- 	struct kmem_cache *slab;
--	unsigned int slab_ref;
-+	unsigned int slab_ref __guarded_by(&bio_slab_lock);
- 	unsigned int slab_size;
- 	char name[12];
- };
--static DEFINE_MUTEX(bio_slab_lock);
--static DEFINE_XARRAY(bio_slabs);
-+
-+static __guarded_by(&bio_slab_lock) DEFINE_XARRAY(bio_slabs);
+diff --git a/block/disk-events.c b/block/disk-events.c
+index 074731ecc3d2..ce31d62f6bbc 100644
+--- a/block/disk-events.c
++++ b/block/disk-events.c
+@@ -33,7 +33,7 @@ static char *disk_uevents[] =3D {
 =20
- static struct bio_slab *create_bio_slab(unsigned int size)
- 	__must_hold(&bio_slab_lock)
+ /* list of all disk_events */
+ static DEFINE_MUTEX(disk_events_mutex);
+-static LIST_HEAD(disk_events);
++static LIST_HEAD_GUARDED(disk_events, disk_events_mutex);
+=20
+ /* disable in-kernel polling by default */
+ static unsigned long disk_events_dfl_poll_msecs;
