@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796263267;
-	b=fw7aYZLgcBiMXdutxhGR7FoADMx102EdlvzlFBOXMts6KvTSdj9K4KLfIMSNqqkS0BRZ
-	 cvMG8wadqtlNALJC47r0Yd480OBSRToS8hYDBFW7JaR4TLJWDebr0e+LrHrP0SLuyurlD
-	 gCPt5jaFuHuUO/O+5q2tCf53UiqNeU72/MYglIYiOTERC3mIHudm7pjkgqIyndEqCLH3O
-	 8e6NRmikwqKrOnvhUu105xFtz+Fp0Fp1LSY/j1mkURLWqgCJxN/9IYR00YPFwI1gzQn+Y
-	 uFOCcV8+T3oUGmWYpK+w+KYZzTggZ7G6LEX/5Cey8sCiK009/Hu05snAZRotmAbkzYA==
+	b=DlXZTBNp1TI57B7/tX381x4dccYuQyd0dyjThogQq9wQjwYAikn54Y4Xdztv8MZtrgH2
+	 iPf5ezHqsL1uaxxGlMSr1yT3fh/84eUfnB1gjiWkyBj47mCrUxe6qNh9qtIU4FsV2qYAM
+	 h10NJ7kWdGCVblg6mfP513FjrcroKBNgdq8uLODrRQlS8In1mppgvRDx/RFs/F3IaUxMN
+	 L8v+iYYwqORFO+bL3Duw8ChK0E+IyKh9XNvLY8XPfeLpj96ss1Kqfz8CPS9TLZgD5NrWl
+	 1fW6J8Ql/FhSVRIoBrJaDGFdXEN4wqUY5SO5AfHwJLXbFXR/OVL4hEzS5OpM5j1lstg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796263267;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=djg8MbOvl/UmmZjLrPO6+vGf9dXrb0E9vD3ka6kI9xA=;
-	b=tojeEbqtaC6acJMERJS9fBqETgwOO9OYGouarNItVq4pIhibZfQ7a4H7O6ZTk8joCKrZ
-	 2rLxc69THN4YvVyg/TXo92jh1kBe6mIacAKQ5dqKOveQu2cCtJRU46KwDyplmnwJ6edRf
-	 ZS72IGP9Mgigs30/JyaI05JY9jHA7h2EdqcZpvxmc9GH2K6h3honUgoal6NMFRhv+iDlM
-	 u+6l+rIgZCpZeAb7R83vaLrrWqrpj1aIyOHFDDy9qnn+Uky0S+gVssfyP25NpK1/OSdGX
-	 R5swROyIMjc5gvSUsTgMOitl+hxrVtboZenKfuDpbnzsR/BI7lhXKDQr9vSPmKKBcuw==
+	bh=OQM28vCf4HflrQo7BDAH9tYwbtP9olJQOgK+d/5kvW8=;
+	b=ehuUjdkERJUTkm8tWv7kiqop5MjsstRdSv2H4upixPL67KjMeeuhtUhN/y7yZHmIIUGA
+	 Q2IaWwEEzOcfw4ZcboJk6Ko7g+DtICJ0jsljfDh54TXpDOeKUb6cLmfuyexo0FrrV7yAE
+	 qAipG4ggGb5veu4qXYNvOJ26KJXPwfm5Tl/UoyFaphsdNbUZbKCIrfaf5vnWQ1fvH+DoW
+	 tyVT4nzyCfHG4k4DWxsLGb4Q4kwtbbz1XCkeNWo987XFFGtsFzAWY0uqziebZwzCTaxHi
+	 2+VxEtZRlQfQ/l8V3vsv2w/2EgYZVaSQCHEptRlYwHbnOQcr44Dqwn2lxgDKikzAzYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=sBfN8XDO;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Z4K4k9sR;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15E1606A32D
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15E1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FA6606A332
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FA6606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=sBfN8XDO
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Z4K4k9sR
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXL3VYZzlfl7R;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXL4ySbzlfvqC;
 	Thu,  3 Dec 2026 02:01:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263259; x=1798855260; bh=djg8M
-	bOvl/UmmZjLrPO6+vGf9dXrb0E9vD3ka6kI9xA=; b=sBfN8XDON99AYbK1A9xm6
-	PQolv43B5CHFh1GvNIIEQpLkwDRhSKJqvW1/GXbsig7cZXOoMWM3c7aYTmjNwx8I
-	8TP9Yvd0U3S4JBYxaUOisdEmPd0fJjSfcSfp7GTZBj6q2Vz3eFdU/iPyuLfw+Zl8
-	DjHkmDwMIBU70QPrBGGOKg/NwreDiBwdGyJ4WP4sHp+MqWDXj/EF6DmhYNRnY/OC
-	3BgHRmMCfw4ZykVjOHDt8FjI5oQ/mBFwFAZOzFN7mXpzKiQrhxne3sa7ona6vxRj
-	0M2D28SGXDQWp14Hp0qJ4tKevCTmHBw3xIiQtryOfZn4fBIidetvJGJzDa1+xHod
-	A==
+	:received:received; s=mr01; t=1796263264; x=1798855265; bh=OQM28
+	vCf4HflrQo7BDAH9tYwbtP9olJQOgK+d/5kvW8=; b=Z4K4k9sRPvY2nXGjxZ8Gx
+	wQhZmed4C+jU3+hEYhLMvItA+hxD4a4XVROYOnflOGMMh0ztA9wgtUwGLFL7GXB1
+	cJ1wxfTlXdkyCCM0G4M21aKD3NL5+jpFfvwUgH8oAgiOt5J+ngEBBXAUki/lLtIk
+	Y5I3gGGIrpz2bJAEeHQFgwcr22vfhD9alpKVdfxWrgyI/LyxhQQdulIiNFCUr+at
+	D63++AoYvZOeXi4Kr3WMHHvvjqkbe9K3XglfZ4cuMamh297c7Jv/K4uiS3Bou8ph
+	VBQcCENvuUCA4DxNBCCrqZVnadQThcufyZN+9Uf/Gf138YC4CVIFoqwZ7DRNYxyb
+	w==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 3M-xKlv4UjIt; Thu,  3 Dec 2026 02:00:59 +0000 (UTC)
+ id RnOk59Cq2Qkx; Thu,  3 Dec 2026 02:01:04 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXB4y7mzlfvqC;
-	Thu,  3 Dec 2026 02:00:58 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXH4nv2zlfpMs;
+	Thu,  3 Dec 2026 02:01:03 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -66,11 +66,10 @@ Cc: linux-block@vger.kernel.org,
 	Bart Van Assche <bvanassche@acm.org>,
 	Tejun Heo <tj@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
-	Yu Kuai <yukuai@fygo.io>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 11/52] block, bfq: Add lock context annotations
-Date: Wed,  2 Dec 2026 17:59:34 -0800
-Message-ID: <6610c98c419adc0a8af50433a5f9cf034864177a.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 19/52] blk-iocost: Pass the ioc pointer to hweight_after_donation()
+Date: Wed,  2 Dec 2026 17:59:42 -0800
+Message-ID: <46e0ad4f2d62816d3b40ebf0758ee15aa6336d41.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -85,243 +84,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Annotate the BFQ functions that are called with bfqd->lock held with
-__must_hold(&bfqd->lock):
-- bfq_schedule_dispatch(), bfq_put_async_queues(),
-  bfq_end_wr_async_queues(), bfq_bfqq_move() and
-  bfq_bic_update_cgroup(). Annotate the declarations in bfq-iosched.h,
-  the definitions and the !CONFIG_BFQ_GROUP_IOSCHED stubs where
-  present.
-- bfq_exit_bfqq(), bfq_exit_icq_bfqq(), bfq_init_rq(),
-  bfq_completed_request() and __bfq_put_async_bfqq().
-- bfq_sync_bfqq_move(), __bfq_bic_change_cgroup(),
-  bfq_reparent_leaf_entity() and bfq_reparent_active_queues().
+Pass the ioc pointer explicitly to hweight_after_donation() instead of
+deriving it from iocg->ioc. The only caller, ioc_timer_fn(), holds
+ioc->lock. This change prepares for annotating hweight_after_donation()
+with __must_hold(&ioc->lock). Clang's context analysis cannot determine
+that iocg->ioc->lock and the ioc->lock held by ioc_timer_fn() refer to
+the same spinlock.
 
-Many other BFQ functions are not annotated because the BFQ code obtains
-the bfqd->lock pointer via several different paths and because Clang
-cannot determine that these paths refer to the same spinlock.
+No functional change is intended since ioc_timer_fn() only passes iocgs
+from its ioc->active_iocgs list and since iocg->ioc equals ioc for these
+iocgs.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/bfq-cgroup.c  | 12 +++++++++++-
- block/bfq-iosched.c | 11 ++++++++++-
- block/bfq-iosched.h | 15 ++++++++++-----
- 3 files changed, 31 insertions(+), 7 deletions(-)
+ block/blk-iocost.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
-index 811df3a5216b..d471221453fe 100644
---- a/block/bfq-cgroup.c
-+++ b/block/bfq-cgroup.c
-@@ -642,6 +642,7 @@ struct bfq_group *bfq_bio_bfqg(struct bfq_data *bfqd,=
- struct bio *bio)
+diff --git a/block/blk-iocost.c b/block/blk-iocost.c
+index d4448f335c42..6d348df003a4 100644
+--- a/block/blk-iocost.c
++++ b/block/blk-iocost.c
+@@ -1823,10 +1823,10 @@ static void iocg_flush_stat(struct list_head *tar=
+get_iocgs, struct ioc_now *now)
+  * capacity. @hwm is the upper bound and used to signal no donation. Thi=
+s
+  * function also throws away @iocg's excess budget.
   */
- void bfq_bfqq_move(struct bfq_data *bfqd, struct bfq_queue *bfqq,
- 		   struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock)
+-static u32 hweight_after_donation(struct ioc_gq *iocg, u32 old_hwi, u32 =
+hwm,
+-				  u32 usage, struct ioc_now *now)
++static u32 hweight_after_donation(struct ioc *ioc, struct ioc_gq *iocg,
++				  u32 old_hwi, u32 hwm, u32 usage,
++				  struct ioc_now *now)
  {
- 	struct bfq_entity *entity =3D &bfqq->entity;
- 	struct bfq_group *old_parent =3D bfqq_group(bfqq);
-@@ -713,6 +714,7 @@ static void bfq_sync_bfqq_move(struct bfq_data *bfqd,
- 			       struct bfq_io_cq *bic,
- 			       struct bfq_group *bfqg,
- 			       unsigned int act_idx)
-+	__must_hold(&bfqd->lock)
- {
- 	struct bfq_queue *bfqq;
+-	struct ioc *ioc =3D iocg->ioc;
+ 	u64 vtime =3D atomic64_read(&iocg->vtime);
+ 	s64 excess, delta, target, new_hwi;
 =20
-@@ -761,6 +763,7 @@ static void bfq_sync_bfqq_move(struct bfq_data *bfqd,
- static void __bfq_bic_change_cgroup(struct bfq_data *bfqd,
- 				    struct bfq_io_cq *bic,
- 				    struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock)
- {
- 	unsigned int act_idx;
-=20
-@@ -781,6 +784,7 @@ static void __bfq_bic_change_cgroup(struct bfq_data *=
-bfqd,
-=20
- void bfq_bic_update_cgroup(struct bfq_data *bfqd, struct bfq_io_cq *bic,
- 			   struct bio *bio)
-+	__must_hold(&bfqd->lock)
- {
- 	struct bfq_group *bfqg =3D bfq_bio_bfqg(bfqd, bio);
- 	uint64_t serial_nr;
-@@ -825,6 +829,7 @@ static void bfq_flush_idle_tree(struct bfq_service_tr=
-ee *st)
- static void bfq_reparent_leaf_entity(struct bfq_data *bfqd,
- 				     struct bfq_entity *entity,
- 				     int ioprio_class)
-+	__must_hold(&bfqd->lock)
- {
- 	struct bfq_queue *bfqq;
- 	struct bfq_entity *child_entity =3D entity;
-@@ -856,6 +861,7 @@ static void bfq_reparent_active_queues(struct bfq_dat=
-a *bfqd,
- 				       struct bfq_group *bfqg,
- 				       struct bfq_service_tree *st,
- 				       int ioprio_class)
-+	__must_hold(&bfqd->lock)
- {
- 	struct rb_root *active =3D &st->active;
- 	struct bfq_entity *entity;
-@@ -1415,7 +1421,10 @@ struct cftype bfq_blkg_files[] =3D {
- #else	/* CONFIG_BFQ_GROUP_IOSCHED */
-=20
- void bfq_bfqq_move(struct bfq_data *bfqd, struct bfq_queue *bfqq,
--		   struct bfq_group *bfqg) {}
-+		   struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock)
-+{
-+}
-=20
- void bfq_init_entity(struct bfq_entity *entity, struct bfq_group *bfqg)
- {
-@@ -1432,6 +1441,7 @@ void bfq_init_entity(struct bfq_entity *entity, str=
-uct bfq_group *bfqg)
-=20
- void bfq_bic_update_cgroup(struct bfq_data *bfqd, struct bfq_io_cq *bic,
- 			   struct bio *bio)
-+	__must_hold(&bfqd->lock)
- {
- }
-=20
-diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index 6d88d1350b30..9f9d0ac3ebcd 100644
---- a/block/bfq-iosched.c
-+++ b/block/bfq-iosched.c
-@@ -465,6 +465,7 @@ static struct bfq_io_cq *bfq_bic_lookup(struct reques=
-t_queue *q)
-  * driver that will restart queueing.
-  */
- void bfq_schedule_dispatch(struct bfq_data *bfqd)
-+	__must_hold(&bfqd->lock)
- {
- 	lockdep_assert_held(&bfqd->lock);
-=20
-@@ -2627,6 +2628,7 @@ static void bfq_bfqq_end_wr(struct bfq_queue *bfqq)
-=20
- void bfq_end_wr_async_queues(struct bfq_data *bfqd,
- 			     struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock)
- {
- 	int i, j, k;
-=20
-@@ -5433,6 +5435,7 @@ void bfq_put_cooperator(struct bfq_queue *bfqq)
- }
-=20
- static void bfq_exit_bfqq(struct bfq_data *bfqd, struct bfq_queue *bfqq)
-+	__must_hold(&bfqd->lock)
- {
- 	if (bfqq =3D=3D bfqd->in_service_queue) {
- 		__bfq_bfqq_expire(bfqd, bfqq, BFQQE_BUDGET_TIMEOUT);
-@@ -5448,6 +5451,7 @@ static void bfq_exit_bfqq(struct bfq_data *bfqd, st=
-ruct bfq_queue *bfqq)
-=20
- static void bfq_exit_icq_bfqq(struct bfq_data *bfqd, struct bfq_io_cq *b=
-ic,
- 			      bool is_sync, unsigned int actuator_idx)
-+	__must_hold(&bfqd->lock)
- {
- 	struct bfq_queue *bfqq =3D bic_to_bfqq(bic, is_sync, actuator_idx);
-=20
-@@ -6212,7 +6216,8 @@ static inline void bfq_update_insert_stats(struct r=
-equest_queue *q,
- 					   blk_opf_t cmd_flags) {}
- #endif /* CONFIG_BFQ_CGROUP_DEBUG */
-=20
--static struct bfq_queue *bfq_init_rq(struct bfq_data *bfqd, struct reque=
-st *rq);
-+static struct bfq_queue *bfq_init_rq(struct bfq_data *bfqd, struct reque=
-st *rq)
-+	__must_hold(&bfqd->lock);
-=20
- static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct reques=
-t *rq,
- 			       blk_insert_t flags)
-@@ -6325,6 +6330,7 @@ static void bfq_update_hw_tag(struct bfq_data *bfqd=
-)
- }
-=20
- static void bfq_completed_request(struct bfq_queue *bfqq, struct bfq_dat=
-a *bfqd)
-+	__must_hold(&bfqd->lock)
- {
- 	u64 now_ns;
- 	u32 delta_us;
-@@ -6906,6 +6912,7 @@ static struct bfq_queue *bfq_get_bfqq_handle_split(=
-struct bfq_data *bfqd,
-  * these preparation operations when rq is finally inserted or merged.
-  */
- static struct bfq_queue *bfq_init_rq(struct bfq_data *bfqd, struct reque=
-st *rq)
-+	__must_hold(&bfqd->lock)
- {
- 	struct bio *bio =3D rq->bio;
- 	struct bfq_io_cq *bic;
-@@ -7051,6 +7058,7 @@ static enum hrtimer_restart bfq_idle_slice_timer(st=
-ruct hrtimer *timer)
-=20
- static void __bfq_put_async_bfqq(struct bfq_data *bfqd,
- 				 struct bfq_queue **bfqq_ptr)
-+	__must_hold(&bfqd->lock)
- {
- 	struct bfq_queue *bfqq =3D *bfqq_ptr;
-=20
-@@ -7072,6 +7080,7 @@ static void __bfq_put_async_bfqq(struct bfq_data *b=
-fqd,
-  * exist for sure until all the requests on a device are gone).
-  */
- void bfq_put_async_queues(struct bfq_data *bfqd, struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock)
- {
- 	int i, j, k;
-=20
-diff --git a/block/bfq-iosched.h b/block/bfq-iosched.h
-index 91adf1a31599..64f09e1ec8b2 100644
---- a/block/bfq-iosched.h
-+++ b/block/bfq-iosched.h
-@@ -1053,10 +1053,13 @@ void bfq_bfqq_expire(struct bfq_data *bfqd, struc=
-t bfq_queue *bfqq,
- 		     bool compensate, enum bfqq_expiration reason);
- void bfq_put_queue(struct bfq_queue *bfqq);
- void bfq_put_cooperator(struct bfq_queue *bfqq);
--void bfq_end_wr_async_queues(struct bfq_data *bfqd, struct bfq_group *bf=
-qg);
-+void bfq_end_wr_async_queues(struct bfq_data *bfqd, struct bfq_group *bf=
-qg)
-+	__must_hold(&bfqd->lock);
- void bfq_release_process_ref(struct bfq_data *bfqd, struct bfq_queue *bf=
-qq);
--void bfq_schedule_dispatch(struct bfq_data *bfqd);
--void bfq_put_async_queues(struct bfq_data *bfqd, struct bfq_group *bfqg)=
-;
-+void bfq_schedule_dispatch(struct bfq_data *bfqd)
-+	__must_hold(&bfqd->lock);
-+void bfq_put_async_queues(struct bfq_data *bfqd, struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock);
-=20
- /* ------------ end of main algorithm interface -------------- */
-=20
-@@ -1070,7 +1073,8 @@ void bfqg_stats_update_completion(struct bfq_group =
-*bfqg, u64 start_time_ns,
- void bfqg_stats_update_dequeue(struct bfq_group *bfqg);
- void bfqg_stats_set_start_idle_time(struct bfq_group *bfqg);
- void bfq_bfqq_move(struct bfq_data *bfqd, struct bfq_queue *bfqq,
--		   struct bfq_group *bfqg);
-+		   struct bfq_group *bfqg)
-+	__must_hold(&bfqd->lock);
-=20
- #ifdef CONFIG_BFQ_CGROUP_DEBUG
- void bfqg_stats_update_io_add(struct bfq_group *bfqg, struct bfq_queue *=
-bfqq,
-@@ -1082,7 +1086,8 @@ void bfqg_stats_update_avg_queue_size(struct bfq_gr=
-oup *bfqg);
-=20
- void bfq_init_entity(struct bfq_entity *entity, struct bfq_group *bfqg);
- void bfq_bic_update_cgroup(struct bfq_data *bfqd, struct bfq_io_cq *bic,
--			   struct bio *bio);
-+			   struct bio *bio)
-+	__must_hold(&bfqd->lock);
- void bfq_end_wr_async(struct bfq_data *bfqd);
- struct bfq_group *bfq_bio_bfqg(struct bfq_data *bfqd, struct bio *bio);
- struct blkcg_gq *bfqg_to_blkg(struct bfq_group *bfqg);
+@@ -2424,8 +2424,8 @@ static void ioc_timer_fn(struct timer_list *timer)
+ 			 */
+ 			current_hweight(iocg, &hwa, &old_hwi);
+ 			hwm =3D current_hweight_max(iocg);
+-			new_hwi =3D hweight_after_donation(iocg, old_hwi, hwm,
+-							 usage, &now);
++			new_hwi =3D hweight_after_donation(ioc, iocg, old_hwi,
++							 hwm, usage, &now);
+ 			/*
+ 			 * Donation calculation assumes hweight_after_donation
+ 			 * to be positive, a condition that a donor w/ hwa < 2
