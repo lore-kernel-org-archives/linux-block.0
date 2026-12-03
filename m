@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324284;
-	b=jYyHH4ogD6hPyEET5QZA28Ju40UKiK3HiNhyGbLrRt8c/kP470HiHX5+4EIHOSB2wSRY
-	 eTjpogUpC+jpCbulHxejvHQczqCp+JoQxsai46EJXFNl/WZAdPSqqZEutmdjZmKV7Yyol
-	 SdjI8WERJUl+wlqadvTcBiqz4QmvJBqAAMeq/nw1TMpukB2qKpheKS51dwfS6tWrvcA4k
-	 RekiZyanxHz2EXfh7KYP6M1vExKAqbR2qUBonwMte2f/aRf7iMKRSObWoqUaionD7b3uE
-	 omrzECu9xI10eBjgfKRcn+gMWf3XA+3QJsN8H7aqC+6d3kB/BM/YPBbk7ChdDkSx6OA==
+	t=1796324281;
+	b=cqOutjRvyc8r94jUYAiWY9ecDLWQylFi/tIbm7u1fK2p4uaMBCRmuvyZX/NYSpHcin5X
+	 8BWPoqx9wHas3OLJdW5GbqYiX7DbNhd8qU7XFagXnEl3KiJoyTlh+ab+N/xCIJ/dNdDEG
+	 dxqWrPP+EPHCZG8ITI1BfLumFgsaWqAr33qBemk43sl2Ue7MvttXbTZQnGLiOJjHl5VXn
+	 /JX4itvGJ78sFjbHKEgfeN40ld/ApX1bsp+UtWy5NS6Kv367+/WkiA3UvZ2oVxVJt12BN
+	 IQk7bxprvFw9EtkwICmJwcuJwoWyyIYtlJ7q1+S4rM/Fj97z/jhP2CbphXssICgpijg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324281;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qyIXUTcc30PqwhFMmJVB72XtLHAYbeqjnPp+zMx8kJo=;
-	b=xEif6lEJNQf2vizEnPeq43hXTxe8UVC0Ncoo6uoj48HOQkWu8QKzIy7kNJBnmUHzyUTM
-	 3YacvdER3X8SQIo4mOPB5dW+hzd8VDK0DJBFuzXwzF1/i+tj1EZ8Ur7CEsx0I3WtJmY1l
-	 ECwff2o6ZPD4JqkxPp88fXvA+utEzvBwALCKfgGOnkyI/nnPRlA6sgKdz53+ET+Oyp0yv
-	 K7rCLQvcRd50s6jAYKQZFR3HzatRQVJRloqNtvB6vE2c+oKavmfLYlwuTBhrQp3aIkZ/q
-	 2N8pp7Ma5IYIf19K2Fw9/y2KEgnVv/X1aiGBYWCAR807uK6b2K06xiPE1+BbIEKM+jw==
+	bh=Nm7JsAK7lAltY5C3eAyUJONJDsGMlpMi50QVbyJKOxY=;
+	b=AYAT5OjMHFZDnRlk/AkEXXjD8tLTe+wYGaKalPkrVtC7C8gY1rdG+XKyA0Xv1ijoxcBc
+	 DkGGL2v658zW3joDuOtTNe7iJwsRlQjgoMo0sq6IzQJIGpHkYX2kFYyy18JjEGIPsmFla
+	 b0ThBlIukSYuUskKX5IxCWi9jvzVOOM79TEOh4LRyqnltUuwQ06+4mRlzmkG9sGRMwpqB
+	 4AKybiU305XbsGakW2Wh4cUuK+4e5f+VLZujHO3yBh1o996lh2FjUtbC6k4Ft15Hj7T6u
+	 QWB5ZyvEKfD2NRHduftuBHLYHHWME5Bzo4dZUG/g9eTaWiYwT+Pga7BwoHt+3AIBpQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SC/77Cd0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Geh9wRHU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E04606A32D;
-	Thu,  3 Dec 2026 18:58:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC/77Cd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A191F000C1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85146606A32C;
 	Thu,  3 Dec 2026 18:58:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Geh9wRHU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 102F61F00896;
+	Thu,  3 Dec 2026 18:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324284;
-	bh=qyIXUTcc30PqwhFMmJVB72XtLHAYbeqjnPp+zMx8kJo=;
+	s=k20260515; t=1796324281;
+	bh=Nm7JsAK7lAltY5C3eAyUJONJDsGMlpMi50QVbyJKOxY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SC/77Cd0YCWPbNdNdewi3knnhp0z7kln4Y46yolc+1s6cCH9K+VD44Oi7sZTxvFu4
-	 YFyINNt+QmkoFrj4Ry2Abw/yuNZpjfLLmRoqg4/Hc1rs2LEnpxtPqYluMgoICSAivm
-	 KxnlS0NCx4u3gClJSc4zynohmqMdCcNduIzGzoTGHWaO1Vp3FFDbo38p9xpt+ffNhX
-	 Uai1LBM7Qr8BEpBGqBc+j9WI5k2ntR4K2SXoYTh9cvcHjk+BuMtlsGlsgbvadX2Zu1
-	 Yk39LcYmmhw0fzCu5sgwB1nQlTt0ONDytdjxqkOfkH/7rv4YQ1oKcWFfG8Tcf+4MgJ
-	 A4zBRbuGggIHQ==
+	b=Geh9wRHUGJcb063pNjO0TnASfWHPCiEO1/eA+WFmA26+01tl0c3c4sJwWsmuc7I77
+	 2RVPDEumcqb8GKf0dWAGqvAkh1Hpbvu0VJVzAAGDKPbI3CnC7imi20gXXAg3aw7tAH
+	 Phf2Nnp1CoGj3GDTunvR6fVm19Z6wkvyvsrQDvVh8X9s6hVJYYzezTCTLOpdMtli6/
+	 oFAiP9yZN2ElcCm6ds9L1hxZNMUPZYCZIIp2Awy3BX5QSSZ6wZul/upsJGsa2TUMNe
+	 L2xSlSgSo1uWFsekAkAYdnGCDMK4KL3UcQXLfHCGH1/ym1zkxBlbxrrR+6yJgRNI2R
+	 SEHE5sqzuettw==
 From: Daniel Gomez <da.gomez@kernel.org>
-Date: Thu, 03 Dec 2026 19:56:21 +0100
-Subject: [PATCH 2/2] nvme: enable multiple atomicity mode
+Date: Thu, 03 Dec 2026 19:56:20 +0100
+Subject: [PATCH 1/2] block: add BLK_FEAT_ATOMIC_WRITE_MULTI
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-nvme-mam-v1-2-edad0281b1f7@samsung.com>
+Message-Id: <20261203-nvme-mam-v1-1-edad0281b1f7@samsung.com>
 References: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
 In-Reply-To: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
 To: Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
@@ -66,183 +66,190 @@ Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
  Daniel Gomez <da.gomez@kernel.org>, GOST <gost.dev@samsung.com>, 
  Daniel Gomez <da.gomez@samsung.com>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=6434;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=7342;
  i=da.gomez@samsung.com; s=20240621; h=from:subject:message-id;
- bh=eA3/gE6dAF4oFe0tQN63rHrFMjkcipELAK+WmtavLYI=;
- b=QvL+eK4+xMRgtyeRC73uCAJWJo3wvpGLyHm6KxuR7KIRRfEeiPDv0AkzOzWgpwY7J7wdipmO+
- okVy7ORY1kFD4K93n7AUAfnUq9RPbbBT3Tbp5CrhO2GfJMtuCG0vfuF
+ bh=9bjN9kFFis6VxeWYuc/Dt/wrhUiH+7lL8lCZ5M9LVd8=;
+ b=Wx4x3hPHFx2TcrD5RUuqmOWYQrLCBE4w7JR0HAfLsfmmbcBRtHtA7PLT+F6Ao2n2PnF1Gq+S9
+ d2PxR0TcWeTD14CWDYVRNW2Ayamn/KKEwdPWXgASEvDQwl2aTCM4L4Y
 X-Developer-Key: i=da.gomez@samsung.com; a=ed25519;
  pk=BqYk31UHkmv0WZShES6pIZcdmPPGay5LbzifAdZ2Ia4=
 
 From: Daniel Gomez <da.gomez@samsung.com>
 
-Add support for Multiple Atomicity Mode (MAM), a superset of Single
-Atomicity Mode (SAM) where the controller divides a write command that
-crosses the atomic boundaries into per-window atomic writes. Honoring
-the mode lets contiguous atomic writes merge past the atomic unit
-limits.
+Add a feature flag that allows the block layer to merge atomic write
+commands into larger ones that are not atomic as a whole but are later
+divided by the device at the atomic write boundaries, with each subrange
+treated as atomic. NVMe calls this Multiple Atomicity Mode (MAM).
 
-Set BLK_FEAT_ATOMIC_WRITE_MULTI when the namespace reports MAM (bit 6 of
-NSFEAT) and its atomic parameters are compliant (as per NVM Command Set
-specification since revision 1.1, section 2.1.4.5); otherwise warn and
-fall back to SAM. Derive the flag again on every scan.
+When the flag is set, stop limiting merged atomic writes at
+the atomic write boundary and cap them at max(max_sectors,
+atomic_write_max_sectors). Each individual atomic write still fits one
+boundary window and every window is written atomically by the device, so
+each merged write stays untorn.
 
-Set it on the multipath head too. Requests merge on a path's queue, but
-the head is the disk users see, and stacking the limits does not carry
-the flag.
+The feature flag can only be enabled when an atomic write boundary
+is set.
 
-A merged request may exceed the atomic unit and cross boundaries, so
-validate each of its bios and not the request as a whole.
+Show it as queue/atomic_write_multi, so users can tell whether atomic
+writes merge across the boundary.
 
-While here, rewrite the comment of nvme_valid_atomic_write() to cover
-both modes, and correct the SAM description.
+No consumer yet, so no behavior changes.
 
 Signed-off-by: Daniel Gomez <da.gomez@samsung.com>
 ---
- drivers/nvme/host/core.c | 74 ++++++++++++++++++++++++++++++++++++++++--------
- include/linux/nvme.h     |  1 +
- 2 files changed, 63 insertions(+), 12 deletions(-)
+ Documentation/ABI/stable/sysfs-block | 13 ++++++++++++-
+ block/blk-merge.c                    |  9 ++++++++-
+ block/blk-settings.c                 |  5 +++++
+ block/blk-sysfs.c                    |  3 +++
+ block/blk.h                          |  6 +++++-
+ include/linux/blk_types.h            |  2 +-
+ include/linux/blkdev.h               |  7 +++++++
+ 7 files changed, 41 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f43582e5f6c4a..89e3e2dcc29f6 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -983,27 +983,21 @@ static inline blk_status_t nvme_setup_write_zeroes(struct nvme_ns *ns,
- 	return BLK_STS_OK;
- }
- 
--/*
-- * NVMe does not support a dedicated command to issue an atomic write. A write
-- * which does adhere to the device atomic limits will silently be executed
-- * non-atomically. The request issuer should ensure that the write is within
-- * the queue atomic writes limits, but just validate this in case it is not.
-- */
--static bool nvme_valid_atomic_write(struct request *req)
-+static bool nvme_atomic_write_fits(struct request_queue *q, sector_t sector,
-+				   unsigned int bytes)
- {
--	struct request_queue *q = req->q;
- 	u32 boundary_bytes = queue_atomic_write_boundary_bytes(q);
- 
--	if (blk_rq_bytes(req) > queue_atomic_write_unit_max_bytes(q))
-+	if (bytes > queue_atomic_write_unit_max_bytes(q))
- 		return false;
- 
- 	if (boundary_bytes) {
- 		u64 mask = boundary_bytes - 1, imask = ~mask;
--		u64 start = blk_rq_pos(req) << SECTOR_SHIFT;
--		u64 end = start + blk_rq_bytes(req) - 1;
-+		u64 start = sector << SECTOR_SHIFT;
-+		u64 end = start + bytes - 1;
- 
- 		/* If greater then must be crossing a boundary */
--		if (blk_rq_bytes(req) > boundary_bytes)
-+		if (bytes > boundary_bytes)
- 			return false;
- 
- 		if ((start & imask) != (end & imask))
-@@ -1013,6 +1007,36 @@ static bool nvme_valid_atomic_write(struct request *req)
- 	return true;
- }
- 
-+/*
-+ * NVMe has two atomicity modes, Single (SAM) and Multiple (MAM), and neither
-+ * has a dedicated command to issue an atomic write. In SAM, a write which does
-+ * not adhere to the device atomic limits will silently be executed
-+ * non-atomically. In MAM, such a write is executed atomically within each
-+ * atomic boundary window, but not as a whole. The request issuer should ensure
-+ * that the write is within the queue atomic writes limits, but just validate
-+ * this in case it is not.
-+ *
-+ * In MAM a request may carry several merged atomic writes, one per bio. Such
-+ * a request may exceed the limits as a whole, so validate each bio instead.
-+ */
-+static bool nvme_valid_atomic_write(struct request *req)
-+{
-+	struct request_queue *q = req->q;
-+	struct bio *bio;
+diff --git a/Documentation/ABI/stable/sysfs-block b/Documentation/ABI/stable/sysfs-block
+index 900b3fc4c72d0..19d9c250371f2 100644
+--- a/Documentation/ABI/stable/sysfs-block
++++ b/Documentation/ABI/stable/sysfs-block
+@@ -72,7 +72,18 @@ Description:
+ 		power-of-two and at least the size as in
+ 		atomic_write_unit_max_bytes.
+ 		Any attempt to merge atomic write I/Os must not result in a
+-		merged I/O which crosses this boundary (if any).
++		merged I/O which crosses this boundary (if any), unless
++		atomic_write_multi is 1.
 +
-+	if (!(q->limits.features & BLK_FEAT_ATOMIC_WRITE_MULTI))
-+		return nvme_atomic_write_fits(q, blk_rq_pos(req),
-+					      blk_rq_bytes(req));
 +
-+	__rq_for_each_bio(bio, req) {
-+		if (!nvme_atomic_write_fits(q, bio->bi_iter.bi_sector,
-+					    bio->bi_iter.bi_size))
-+			return false;
-+	}
++What:		/sys/block/<disk>/queue/atomic_write_multi
++Date:		November 2026
++Contact:	Daniel Gomez <da.gomez@samsung.com>
++Description:
++		[RO] 1 if the device writes each atomic write boundary window
++		of an I/O atomically. Contiguous atomic writes may then be
++		merged across atomic_write_boundary_bytes. Each write remains
++		atomic, but the merged I/O as a whole does not. 0 otherwise.
+ 
+ 
+ What:		/sys/block/<disk>/diskseq
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index 501ddc01c4499..30c5845dbe558 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -575,7 +575,14 @@ static inline unsigned int blk_rq_get_max_sectors(struct request *rq,
+ 	struct request_queue *q = rq->q;
+ 	struct queue_limits *lim = &q->limits;
+ 	unsigned int max_sectors, boundary_sectors;
+-	bool is_atomic = rq->cmd_flags & REQ_ATOMIC;
++	/*
++	 * The merged command is itself one atomic write and must not cross the
++	 * atomic write boundary. But in the BLK_FEAT_ATOMIC_WRITE_MULTI case,
++	 * the device writes each boundary window atomically, so its merged
++	 * commands are not atomic as a whole and may cross the boundary.
++	 */
++	bool is_atomic = (rq->cmd_flags & REQ_ATOMIC) &&
++			 !(lim->features & BLK_FEAT_ATOMIC_WRITE_MULTI);
+ 
+ 	if (blk_rq_is_passthrough(rq))
+ 		return q->limits.max_hw_sectors;
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+index 1f5ee2453269f..f0488dedb0b80 100644
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -309,6 +309,10 @@ static void blk_validate_atomic_write_limits(struct queue_limits *lim)
+ 
+ 	boundary_sectors = lim->atomic_write_hw_boundary >> SECTOR_SHIFT;
+ 
++	if (WARN_ON_ONCE((lim->features & BLK_FEAT_ATOMIC_WRITE_MULTI) &&
++			 !boundary_sectors))
++		lim->features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
 +
-+	return true;
-+}
-+
- static inline blk_status_t nvme_setup_rw(struct nvme_ns *ns,
- 		struct request *req, struct nvme_command *cmnd,
- 		enum nvme_opcode op)
-@@ -2039,12 +2063,24 @@ static void nvme_configure_metadata(struct nvme_ctrl *ctrl,
- 	}
- }
+ 	if (boundary_sectors) {
+ 		if (WARN_ON_ONCE(lim->atomic_write_hw_max >
+ 				 lim->atomic_write_hw_boundary))
+@@ -333,6 +337,7 @@ static void blk_validate_atomic_write_limits(struct queue_limits *lim)
+ 	return;
  
-+/*
-+ * NVM Command Set specification, section 2.1.4.5, since revision 1.1: a
-+ * namespace in Multiple Atomicity Mode that reports its own atomic parameters
-+ * set these four alike.
-+ */
-+static bool nvme_mam_compliant(struct nvme_id_ns *id)
-+{
-+	return id->nabsn == id->nawun && id->nawun == id->nabspf &&
-+	       id->nabspf == id->nawupf;
-+}
- 
- static u32 nvme_configure_atomic_write(struct nvme_ns *ns,
- 		struct nvme_id_ns *id, struct queue_limits *lim, u32 bs)
- {
- 	u32 atomic_bs, boundary = 0;
- 
+ unsupported:
 +	lim->features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
-+
+ 	lim->atomic_write_max_sectors = 0;
+ 	lim->atomic_write_boundary_sectors = 0;
+ 	lim->atomic_write_unit_min = 0;
+diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
+index 520972676ab46..f92de9ad86ec5 100644
+--- a/block/blk-sysfs.c
++++ b/block/blk-sysfs.c
+@@ -369,6 +369,7 @@ static ssize_t queue_##_name##_show(struct gendisk *disk, char *page)	\
+ 
+ QUEUE_SYSFS_FEATURE_SHOW(fua, BLK_FEAT_FUA);
+ QUEUE_SYSFS_FEATURE_SHOW(dax, BLK_FEAT_DAX);
++QUEUE_SYSFS_FEATURE_SHOW(atomic_write_multi, BLK_FEAT_ATOMIC_WRITE_MULTI);
+ 
+ static ssize_t queue_poll_show(struct gendisk *disk, char *page)
+ {
+@@ -637,6 +638,7 @@ QUEUE_LIM_RO_ENTRY(queue_atomic_write_boundary_sectors,
+ 		"atomic_write_boundary_bytes");
+ QUEUE_LIM_RO_ENTRY(queue_atomic_write_unit_max, "atomic_write_unit_max_bytes");
+ QUEUE_LIM_RO_ENTRY(queue_atomic_write_unit_min, "atomic_write_unit_min_bytes");
++QUEUE_LIM_RO_ENTRY(queue_atomic_write_multi, "atomic_write_multi");
+ 
+ QUEUE_RO_ENTRY(queue_write_same_max, "write_same_max_bytes");
+ QUEUE_LIM_RO_ENTRY(queue_max_write_zeroes_sectors, "write_zeroes_max_bytes");
+@@ -757,6 +759,7 @@ static const struct attribute *const queue_attrs[] = {
+ 	&queue_atomic_write_boundary_sectors_entry.attr,
+ 	&queue_atomic_write_unit_min_entry.attr,
+ 	&queue_atomic_write_unit_max_entry.attr,
++	&queue_atomic_write_multi_entry.attr,
+ 	&queue_max_write_zeroes_sectors_entry.attr,
+ 	&queue_max_hw_wzeroes_unmap_sectors_entry.attr,
+ 	&queue_max_wzeroes_unmap_sectors_entry.attr,
+diff --git a/block/blk.h b/block/blk.h
+index 105fff157bfbd..61e3f918114e8 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -241,8 +241,12 @@ static inline unsigned int blk_queue_get_max_sectors(struct request *rq)
+ 	if (unlikely(op == REQ_OP_WRITE_ZEROES))
+ 		return q->limits.max_write_zeroes_sectors;
+ 
+-	if (rq->cmd_flags & REQ_ATOMIC)
++	if (rq->cmd_flags & REQ_ATOMIC) {
++		if (q->limits.features & BLK_FEAT_ATOMIC_WRITE_MULTI)
++			return max(q->limits.max_sectors,
++				   q->limits.atomic_write_max_sectors);
+ 		return q->limits.atomic_write_max_sectors;
++	}
+ 
+ 	return q->limits.max_sectors;
+ }
+diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
+index 1a5812fa40529..2a006f759dd3b 100644
+--- a/include/linux/blk_types.h
++++ b/include/linux/blk_types.h
+@@ -407,7 +407,7 @@ enum req_flag_bits {
+ 	__REQ_SWAP,		/* swap I/O */
+ 	__REQ_DRV,		/* for driver use */
+ 	__REQ_FS_PRIVATE,	/* for file system (submitter) use */
+-	__REQ_ATOMIC,		/* for atomic write operations */
++	__REQ_ATOMIC,		/* for atomic write operations or carriers */
+ 	__REQ_DMABUF,		/* Using premmaped dma buffers */
  	/*
- 	 * We do not support an offset for the atomic boundaries.
- 	 */
-@@ -2058,6 +2094,18 @@ static u32 nvme_configure_atomic_write(struct nvme_ns *ns,
- 		atomic_bs = (1 + le16_to_cpu(id->nawupf)) * bs;
- 		if (id->nabspf)
- 			boundary = (le16_to_cpu(id->nabspf) + 1) * bs;
+ 	 * Command specific flags, keep last:
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 215753171cef0..6c6b445bfa381 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -360,6 +360,13 @@ typedef unsigned int __bitwise blk_features_t;
+ #define BLK_FEAT_RAID_PARTIAL_STRIPES_EXPENSIVE \
+ 	((__force blk_features_t)(1u << 15))
+ 
++/*
++ * Device writes each atomic write boundary window of a command atomically. A
++ * merged REQ_ATOMIC request is then an atomic carrier command: one atomic write
++ * per bio, not atomic as a whole. Needs a non-zero atomic_write_hw_boundary.
++ */
++#define BLK_FEAT_ATOMIC_WRITE_MULTI	((__force blk_features_t)(1u << 16))
 +
-+		if (id->nsfeat & NVME_NS_FEAT_MAM) {
-+			if (nvme_mam_compliant(id))
-+				lim->features |= BLK_FEAT_ATOMIC_WRITE_MULTI;
-+			else
-+				dev_warn(ns->ctrl->device,
-+					 "nsid %u: inconsistent MAM parameters, ignoring (NABSN %u NAWUN %u NABSPF %u NAWUPF %u)\n",
-+					 ns->head->ns_id, le16_to_cpu(id->nabsn),
-+					 le16_to_cpu(id->nawun),
-+					 le16_to_cpu(id->nabspf),
-+					 le16_to_cpu(id->nawupf));
-+		}
- 	} else {
- 		if (ns->ctrl->awupf)
- 			dev_info_once(ns->ctrl->device,
-@@ -2607,6 +2655,8 @@ static int nvme_update_ns_info(struct nvme_ns *ns, struct nvme_ns_info *info)
- 		lim.physical_block_size = ns_lim->physical_block_size;
- 		lim.io_min = ns_lim->io_min;
- 		lim.io_opt = ns_lim->io_opt;
-+		lim.features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
-+		lim.features |= ns_lim->features & BLK_FEAT_ATOMIC_WRITE_MULTI;
- 		queue_limits_stack_bdev(&lim, ns->disk->part0, 0,
- 					ns->head->disk->disk_name);
- 		if (lim.features & BLK_FEAT_ZONED)
-diff --git a/include/linux/nvme.h b/include/linux/nvme.h
-index 6248711784b37..9be049d3d6100 100644
---- a/include/linux/nvme.h
-+++ b/include/linux/nvme.h
-@@ -602,6 +602,7 @@ enum {
- 	NVME_NS_FEAT_OPTPERF_MASK = 0x1,
- 	/* Since version 2.1, OPTPERF is bits 4 and 5 of NSFEAT */
- 	NVME_NS_FEAT_OPTPERF_MASK_2_1 = 0x3,
-+	NVME_NS_FEAT_MAM	= 1 << 6,
- 	NVME_NS_ATTR_RO		= 1 << 0,
- 	NVME_NS_FLBAS_LBA_MASK	= 0xf,
- 	NVME_NS_FLBAS_LBA_UMASK	= 0x60,
+ /*
+  * Flags automatically inherited when stacking limits.
+  */
 
 -- 
 2.56.1
