@@ -1,53 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316187;
-	b=PkIo0ow4QwbROIRmktW+WV2VuW1DEWksIrAiLoYrVP1h1kPN4Hl6sxdSwQHt0q1hmFzW
-	 WSg87uPi2786iWHS36hs6kBZHTh/CV/hJICkC1ml9XfiKuA5zdXXl5MYAZhLIq1GsMOPm
-	 0fZZ54K3IL8Q9k3mtWdIZO736HxTkE4+ASty4cwi3S7NAOXdq1R8hf61goC+qL1PCAa5s
-	 NGZghMJmM+HEMNVYVT32Nh++cuipDsXuvPX0yeeHpAOiQw7Hxh9sYCGD+vzKjJkJia/Ny
-	 nuXUMkqJjeY3aot0UMpZrHtH58I5NlCUqd6dSPBnpRiCYohTbmxQ24Rg32+tSvEzcfw==
+	t=1796316252;
+	b=jI3NLN2nNJvga9P/C/+/SBEiD+HLqvN+QfzzBLy9GNuSgHY4/OvfnJ0Gdx5ZzdMgUrvz
+	 EVcGNy9m0QCTK9Qyj8/mtCJ+uhl3FD5OUihI+LwmxilA+etGEYgeM/6K/5s3k6h7jvu8T
+	 kFHxq8VjyjkMlEHBXCeby2yccSLDmE0iQ1yQsamlUfsaAwiSRnclOILadreWmmrntoJs5
+	 FS0KVb0qjEEcJgGq0Fl2kgIBHgrmrtJ9DqFuNSgE9Q1Y3+vfddo6BLqoCZTesG5LjZsQY
+	 LmzqsLCncgjst2S6Acs4o14iE9GrCQdNzQsxKLmykqSnBoGmu/Ee2+EUdbM1qnbSDTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316187;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316252;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=McJRXqRLApTBC8c22UvMt3uvpVqCulVe8akgf3wAZ+M=;
-	b=MdYymDD3LL+rnmdD+Y0gzsoi441b7Cde0rYlR+hFRuWsBgyraSJV/qPilMIoH+yENov6
-	 xHGFT1R6gj27fN6fU9mfB7x8Q6pFVTqZrgHghMEie4ImMTH7Sn2mOfHXhagEJOwq1w/6f
-	 USpUtOgr1FmPlK1hR98L3YWeeRfNj/pyNxh9hzKzq8dmvg28ZIishOZGslwBFlbScEBEP
-	 OnXOXWG6MZmD5gZ7iahDkb35HQ2HLWUbg+1kfXX8eKKH9oKS9stYBjI3qA+tp9n+mTKTw
-	 pn/720SxGTKBOwyZZrHVKicz/7W6YAOAI240kZYoyg5xxuFGL6ZMKQsHx2gUV+mnefg==
+	bh=XVTDYbU9RNHdbnu7XalP7Wqj17AkZajVjRTVm/jKnSQ=;
+	b=K+3glUz7/I6Ub8GsNk+rfUGfnRcJxkBpoPX2NnT//CoE0q9H98QvsVS1lSSPZ5SFT/cA
+	 CvfjG9/j0RdoPzRI4V6KosEpR9hpHNEYxpy9ffc8cl9AV1xS5wFZ+tkiyDUjKxCT1i2yr
+	 3wNS/axtPNi+9L0TfyMkxe1yPECZFjuSnmD1BcpGzeiKOqT5IMyaJ+96q7wxxEhSc023D
+	 CtSdeytCY4kSJHHE7AwQCbEb65zsSA4gnDPoe7Af7e6po4auOochGxaJTzaJ8d83NdMKF
+	 aj2Vt5f/uMWAXPK6Vv1UpYc/cqEipReD25zOSj/g/7hX2aEE6TECS+e77oKNrKuqAAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egrEVJqn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=3+PiHuGo;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F6D606A680;
-	Thu,  3 Dec 2026 16:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA5B606A32F
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 16:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA5B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egrEVJqn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994D81F000C1;
-	Thu,  3 Dec 2026 16:43:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316186;
-	bh=McJRXqRLApTBC8c22UvMt3uvpVqCulVe8akgf3wAZ+M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=egrEVJqn659F9Q7hZeg0w9W10iOXzk3cK1Ukgk7xImlx51vuvT2dpmKNWdpbeU4KL
-	 ruQOFWC3koyaBzquXgAVJbfbfdJ8ACMTBnhxhcLfpCf+zmejpDqNcCfdcRiujB6BiY
-	 tgnb/W9bW6Mn0d0uNd3fUG1+wFaWUJWb87wJ5KNsffLAIA93wXMNnNm1+21A3EjDxA
-	 l4d52tbkYO/z5zIX8MvQZEAjvUa/F/5vc8j9AOpuZvFLAXexIv1+9CL3oal/Omkdyj
-	 OWBnR+tfly3ZR4ZddwybobLAtMlJK0AaKxjX8r/uKwgo++6l39IC8LLE3ZJRFlDbog
-	 n181VzvwMuz1A==
-Date: Thu, 03 Dec 2026 06:43:05 -1000
-Message-ID: <ea1978d9f6f03867c696b2c56f793008@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christian Brauner <brauner@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-block@vger.kernel.org
-Subject: Re: Per-bio cost of BLK_CGROUP=y, measured after 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP")
-In-Reply-To: <20261203130234.3718286-1-changfengnan@bytedance.com>
-References: <20261203130234.3718286-1-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=3+PiHuGo
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jgL7B4C47z1XMFvk;
+	Thu,  3 Dec 2026 16:44:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796316240; x=1798908241; bh=XVTDYbU9RNHdbnu7XalP7Wqj
+	17AkZajVjRTVm/jKnSQ=; b=3+PiHuGowsMcc9CdKECroDjd7LInTRqX/rtxGNYq
+	vRfAS7ahd4fMU6HpqATtnh7WPsdlFgkobBjecQqxAg7J0NNJ2FJe4MCRPoY7e82m
+	i7S0H01mwwXHVCS+uMYh5ZWljrFjtjZVEHjsD5hEVGTvVGwJOgMyR9fnMbD+imQm
+	VHJ9StQoRDFaFImBghCiT3XYN1DGPrzo7PMDFdq/W0MCcTUBRRjUPjxYJrpvDH+6
+	MoobTmjcCK+KpdWQUiHuKlsVHPtQjqQh5Boj+2TqXIizcw7yunFUi5SlsqcS8yrG
+	+gUnHWY9rtJjZgwywaEKpO27Qlaw02ldepHlnPlI+WVqdQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id JaAOlA82ImgL; Thu,  3 Dec 2026 16:44:00 +0000 (UTC)
+Received: from [100.77.36.205] (unknown [104.135.183.85])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jgL7412X8z1XMYJR;
+	Thu,  3 Dec 2026 16:44:00 +0000 (UTC)
+Message-ID: <9d8dd1c0-e9ee-4329-9d57-3d3eb07a4fe4@acm.org>
+Date: Thu, 3 Dec 2026 08:43:57 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -57,27 +70,94 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] block: add context annotations for tag_list_lock and
+ quiesce_lock
+To: Nilay Shroff <nilay@linux.ibm.com>, axboe@kernel.dk, mt4022@columbia.edu,
+ hch@lst.de, mkhalfella@purestorage.com, kbusch@kernel.org,
+ josef@toxicpanda.com, tom.leiming@gmail.com, tz2294@columbia.edu,
+ gjoyce@linux.ibm.com
+Cc: linux-block@vger.kernel.org
+References: <20261203152318.654390-5-nilay@linux.ibm.com>
+ <20261203152318.654390-8-nilay@linux.ibm.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261203152318.654390-8-nilay@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hello, Fengnan.
+On 12/3/26 7:22 AM, Nilay Shroff wrote:
+ > Access to ->tag_list is protected by either tag_list_lock or
+ > quiesce_lock for reads, and by both locks for writes. Annotate
+ > ->tag_list using __guarded_by(&tag_list_lock, &quiesce_lock)
+ > to document this locking requirement.
 
-On Thu, Dec 03, 2026 at 01:02:34PM +0000, Fengnan Chang wrote:
->   - Is this per-bio cost of BLK_CGROUP=y expected and known?
+Please mention that the compiler does not verify the "both locks for
+writes" requirement for this list. Passing &set->tag_list to
+list_add_tail() is treated as a read access, and list_del() does not
+reference set->tag_list at all. If I remove the quiesce_lock
+lock/unlock calls from blk_mq_add_queue_tag_set() and
+blk_mq_del_queue_tag_set(), Clang does not complain.
 
-That's not great. blkcg shouldn't add noticeable overhead when it's not in
-active use.
+ > Finally, mark blk_mq_alloc_tag_set() with __context_unsafe()
+ > because it initializes lock-guarded variables before they are
+ > published and accessed by other contexts. This avoids false
+ > positive warnings from the context analyzer during initialization.
 
-> We have been working on reducing this per-bio overhead without
-> reverting the commit.  Removing most of it takes a series of roughly
-> 8-9 patches across blk-cgroup, percpu-refcount and the block merge
-> path, and it is still being tested.
+[ ... ]
 
-It'd be really great if each improvement comes with before and after
-benchmarks, so that how much overhead each one removes is clear and can be
-weighed against whatever complications it brings.
+ > -int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set);
+ > +int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set)
+ > +	__context_unsafe("/* initialize unpublished/lock-guarded variables 
+*/");
 
-Thanks.
+I see three issues with this change:
+- This disables context analysis for all of blk_mq_alloc_tag_set().
+   That is a large function with several error paths.
+   Please use the *_init guards.
+- Disabling context analysis is not part of the interface of a
+   function. Hence, such an attribute should occur in the function
+   definition instead of in the declaration in the header file.
+- All other __context_unsafe() users pass a comment as argument instead
+   of a string literal, e.g. __context_unsafe(/* conditional locking */).
 
---
-tejun
+Please consider leaving the blk_mq_alloc_tag_set() declaration
+unmodified and making the following change instead:
+
+-	mutex_init(&set->tag_list_lock);
+-	INIT_LIST_HEAD(&set->tag_list);
+-	spin_lock_init(&set->quiesce_lock);
+-	set->quiesce_depth = 0;
++	scoped_guard(mutex_init, &set->tag_list_lock)
++		INIT_LIST_HEAD(&set->tag_list);
++	scoped_guard(spinlock_init, &set->quiesce_lock)
++		set->quiesce_depth = 0;
+
+With this change block/ builds without context analysis warnings on
+my setup (Clang, CONFIG_WARN_CONTEXT_ANALYSIS=y).
+
+ >  	struct mutex		tag_list_lock;
+ > -	struct list_head	tag_list;
+ > +	struct list_head	tag_list
+ > +		__guarded_by(&tag_list_lock, &quiesce_lock);
+
+The kernel-doc comment above this struct still says "@tag_list_lock:
+Serializes tag_list accesses." Please update that comment such that it
+matches the above annotation or remove it.
+
+ >  int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
+ > -		struct blk_mq_tag_set *set, unsigned int nr_hw_queues);
+ > +		struct blk_mq_tag_set *set, unsigned int nr_hw_queues)
+ > +	__must_hold(&set->tag_list_lock);
+ >  int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
+ > -		struct blk_mq_tag_set *set);
+ > +		struct blk_mq_tag_set *set)
+ > +	__must_hold(&set->tag_list_lock);
+
+Both functions have a lockdep_assert_held_write() call for
+set->update_nr_hwq_lock. Has it been considered to add
+__must_hold(&set->update_nr_hwq_lock) to these declarations too?
+
+Thanks,
+
+Bart.
