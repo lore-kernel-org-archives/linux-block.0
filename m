@@ -1,73 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263284;
-	b=VDTEDqkvX1003rYOxJG3Z1cXcbzdB4OjrTHAYaQeb3sccL7Yg7A5MvLG3elqa1807gvP
-	 CggKCCR9wASiQBNmIexgaT5OyyW4idi7fFPj/vX2aEeIG8WmncRIIQzlmhNr4qhq3fg0C
-	 QiK7cJUoQF0apM4worXRDsdIwUdvaEMpif8aldOBPyTvlgn8upG2BlYxo9NjUy7WXO9dk
-	 2sffuD4sTV/dTFIqDMUW7EtzLtn8/aXEdH+L5a5jCLpKMF9MKFmx1m+Eu9fTZoMpM+B+4
-	 y/XACc68gcBdxQS8BBrHNPRySKTVeFRgUvMdivq8ovlBr2miCSbp77NerPptWnoa+jQ==
+	t=1796263289;
+	b=X3Ch9ql7+cePJ97fIq1SZfQyScX2rLSFOalzYvn/sgCtH6BDDx8aLF6BUxQedDUQNyms
+	 f4V+EohftB0uUIGKHpki583aQKZtuhAboO/wKq7AI1wZ19ozJqSHCRj4hLcTxuB5DL02A
+	 tY7dNWNsAuYg08DbDAqN6SQ6lwkElUl7rD7LKlE+4/1XHZMpFIMn/QwGrJXMdsKRhKcjI
+	 PQ0d4+DFRKWG45/5UP+qeQXugBECN3qpZMcnmjLjjrODUHxTGGExy2brz81lWKbw7gMfn
+	 Mdhze5Ke9Kj8nSpvZyKksVNuX56zLnExOeSbZiWzLcKm0eZiBksshkj/mdmkZqKRh3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263289;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=xAA1AezkpL8zGhmWP186zOnjUC+/3oFpDhcv7eY1zFE=;
-	b=DhmXHa+WW7oJ0wsdipo15ko5Eme9deSyuO/PmWvBzuAnhojzImfhx7Yn45Wa4TNaB6lp
-	 ZW2Pi9bJIY5+KRh9LcSeAZNGvDKaQ28rIRg+09QrC5c7xKARJ+SUcAga+0WbjH4a+x+02
-	 1SBVm4EaIqIoC++VOcwSCZSTXg0aw29XAWvkrukGrLbqK1j4wR3flrA6wC1f/NOlKrcBU
-	 28H8/O6z3w0l7/A47t33I+sgwnmlcgYYTf5HAFzd2LYnDutn+w7aq7DLL9GUbmBL8XDXz
-	 NYrQT6QYOjaVskAHkAOvtWXDWUF0wUEREAP/kAVJo0lEoxo1QF6eKFJS98OziUBwcpg==
+	bh=a8Lm0Tg3e5Pu3qT/rUToxGGTp7/EwFIvrkFcS4sUXM8=;
+	b=ORUAOE4InIywrqdN00rbTxHMEjh3HxpZ1kLxYiDoMEAe4cEH86kCt7BoCFAD+55ikvFP
+	 MAJVxiz774c0ToeN8uds3ClqOLOb4uaDJo0xTrLcOd56dmzVAWDEn2ezeClR9MS8XmC2m
+	 vrdqfBbB1SXtp+Pn7cE5+I/gPznK3Zb8mPDZc8WV/fdsxYvERsfcw1Pwlc310anrD3Yfl
+	 Ith4dgZ7NdAFzzLvkeWfbEEOIjCkBG2MAkSMAkQn3jtRTXLcpd9bjjTy2/bk9YCWaUWFZ
+	 wXY0E5RzO2Y4oujkL05QTbY5GVcVqF6EIx37FoBW48luI48AI3obGKYtiMw30H0phQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=KLp5SfzS;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=gXKtr9uo;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC430606A33B
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC430606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2612E606A322
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2612E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=KLp5SfzS
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=gXKtr9uo
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXg1skZzlfl5b;
-	Thu,  3 Dec 2026 02:01:23 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXm6YHVzlfl5h;
+	Thu,  3 Dec 2026 02:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263280; x=1798855281; bh=xAA1A
-	ezkpL8zGhmWP186zOnjUC+/3oFpDhcv7eY1zFE=; b=KLp5SfzSfjslFCvkafUi+
-	fUfDRh+shv81JOe2a8LfFgDZS3dVHRg3KDRkasXvbWvgR9sVfmWirbYXnqpyUSU+
-	js+0z5FqoFBCfXnfu7fMA6KXZ38mg72sLqVaX8Xps4GSGNef32IkShY4NuYkw6UZ
-	oF7PwkNfuF2hFtzHlJgM9CzWUDUE+VVOcoSchrDXeTSfLUii47Fa2lrHmfjlZwaC
-	VdOfbeFtIiPmg5ybTzQtxIK9aRkzQWveLMXY3CsRaUcXFWrkfD9Vn/HFZ5Xm2a4F
-	aryA8QmrhFYq8Iifn5hQ5YOZfl2yZNt3A+rdvI0fTJ1JEv0f5yGW8TSXaVYsuanw
-	Q==
+	:received:received; s=mr01; t=1796263285; x=1798855286; bh=a8Lm0
+	Tg3e5Pu3qT/rUToxGGTp7/EwFIvrkFcS4sUXM8=; b=gXKtr9uo1CUMlO4M9rnDE
+	hDGbJeVq6EBUjeMwPoyWQJDk3hJ0HTRG/M767vGiYgdDqeSWSUc/4klCDf4PKHYC
+	Ibr1sBzE01HLbBrFdaQ1iqbhOPxZ/YN7YFh1y1Hd8jZshjqzCFiNuANtmT4Yi4CL
+	zDXEni12AUCyeGfdRDnTBdoBQ8z0vItX9o4FpwZbEa3/DbjGKnGZVjWJYXdifILq
+	zop/m0OsWjN58LBNpMoD0Opdcckx1qCcMWZNDW/qqqTYoJPOWITfpQ7rm0GvV4yU
+	I4Lxr8jBWdXbarA7dm8CsaSOGN/nbWE0akGDX9Sbvl0Pq8WPXTwvEp5PY2fImJVa
+	g==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id TTFGx0l0VXKP; Thu,  3 Dec 2026 02:01:20 +0000 (UTC)
+ id sIyWS7FupD8t; Thu,  3 Dec 2026 02:01:25 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXc3JbKzlfl6R;
-	Thu,  3 Dec 2026 02:01:20 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXj27j3zlfl6R;
+	Thu,  3 Dec 2026 02:01:25 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
 	Christoph Hellwig <hch@infradead.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Bart Van Assche <bvanassche@acm.org>,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 47/52] loop: Pass disk instead of lo to __loop_clr_fd()
-Date: Wed,  2 Dec 2026 18:00:10 -0800
-Message-ID: <5c5cb28a1d02078980d48ecba2bc65219368a43f.1796261587.git.bvanassche@acm.org>
+	Nathan Chancellor <nathan@kernel.org>,
+	Thorsten Blum <blum@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Subject: [PATCH 49/52] block: partitions: Add __must_hold() annotations
+Date: Wed,  2 Dec 2026 18:00:12 -0800
+Message-ID: <260e6e5174ead8089e3783309f3c19d0021d6233.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -82,82 +84,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Change __loop_clr_fd() to take struct gendisk *disk instead of struct
-loop_device *lo and use disk directly instead of lo->lo_disk. Its sole
-caller is lo_release(), which already has disk and holds
-disk->open_mutex.
+Annotate the functions in block/partitions/core.c that are called with
+disk->open_mutex held with __must_hold(&disk->open_mutex):
+- add_partition()
+- blk_add_partition()
+- blk_add_partitions()
+- bdev_disk_changed() (both declaration in <linux/blkdev.h> and
+  definition)
 
-This change prepares for annotating lo_release() and __loop_clr_fd()
-with __must_hold(&disk->open_mutex). Clang's context analysis cannot
-prove that lo->lo_disk equals disk across disk->private_data.
+Remove the stale comment above add_partition() claiming it may be
+called without open_mutex held, which contradicts both
+lockdep_assert_held(&disk->open_mutex) and the new annotation.
 
-No functional change is intended since disk->private_data =3D=3D lo and
-lo->lo_disk =3D=3D disk.
+Do not annotate drop_partition() since its callers obtain the mutex
+through a different pointer, e.g. disk->open_mutex instead of
+part->bd_disk->open_mutex, and since Clang cannot determine that these
+expressions refer to the same mutex. The lockdep_assert_held() call in
+drop_partition() keeps verifying the locking requirement at runtime.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/block/loop.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ block/partitions/core.c | 8 ++++----
+ include/linux/blkdev.h  | 3 ++-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index d122cb008811..2034205c9cc7 100644
---- a/drivers/block/loop.c
-+++ b/drivers/block/loop.c
-@@ -1030,8 +1030,9 @@ static int loop_configure(struct loop_device *lo, b=
-lk_mode_t mode,
- 	return error;
+diff --git a/block/partitions/core.c b/block/partitions/core.c
+index b5c59b79ca7c..9d55a7ac83d9 100644
+--- a/block/partitions/core.c
++++ b/block/partitions/core.c
+@@ -288,13 +288,10 @@ static ssize_t whole_disk_show(struct device *dev,
  }
+ static const DEVICE_ATTR(whole_disk, 0444, whole_disk_show, NULL);
 =20
--static void __loop_clr_fd(struct loop_device *lo)
-+static void __loop_clr_fd(struct gendisk *disk)
+-/*
+- * Must be called either with open_mutex held, before a disk can be open=
+ed or
+- * after all disk users are gone.
+- */
+ static struct block_device *add_partition(struct gendisk *disk, int part=
+no,
+ 				sector_t start, sector_t len, int flags,
+ 				struct partition_meta_info *info)
++	__must_hold(&disk->open_mutex)
  {
-+	struct loop_device *lo =3D disk->private_data;
- 	struct queue_limits lim;
- 	struct file *filp;
- 	gfp_t gfp =3D lo->old_gfp_mask;
-@@ -1059,15 +1060,15 @@ static void __loop_clr_fd(struct loop_device *lo)
- 	lim.io_min =3D SECTOR_SIZE;
- 	queue_limits_commit_update(lo->lo_queue, &lim);
+ 	dev_t devt =3D MKDEV(0, 0);
+ 	struct device *ddev =3D disk_to_dev(disk);
+@@ -530,6 +527,7 @@ static bool disk_unlock_native_capacity(struct gendis=
+k *disk)
 =20
--	invalidate_disk(lo->lo_disk);
-+	invalidate_disk(disk);
- 	loop_sysfs_exit(lo);
- 	/* let user-space know about this change */
--	kobject_uevent(&disk_to_dev(lo->lo_disk)->kobj, KOBJ_CHANGE);
-+	kobject_uevent(&disk_to_dev(disk)->kobj, KOBJ_CHANGE);
- 	mapping_set_gfp_mask(filp->f_mapping, gfp);
- 	/* This is safe: open() is still holding a reference. */
- 	module_put(THIS_MODULE);
-=20
--	disk_force_media_change(lo->lo_disk);
-+	disk_force_media_change(disk);
-=20
- 	/*
- 	 * Remove all partitions, including partitions added manually with
-@@ -1076,7 +1077,7 @@ static void __loop_clr_fd(struct loop_device *lo)
- 	 * open_mutex has been held already in release path, so don't acquire
- 	 * it here.
- 	 */
--	err =3D bdev_disk_changed(lo->lo_disk, false);
-+	err =3D bdev_disk_changed(disk, false);
- 	if (err)
- 		pr_warn("%s: partition scan of loop%d failed (rc=3D%d)\n",
- 			__func__, lo->lo_number, err);
-@@ -1090,7 +1091,7 @@ static void __loop_clr_fd(struct loop_device *lo)
- 	 */
- 	lo->lo_flags =3D 0;
- 	if (!part_shift)
--		set_bit(GD_SUPPRESS_PART_SCAN, &lo->lo_disk->state);
-+		set_bit(GD_SUPPRESS_PART_SCAN, &disk->state);
- 	mutex_lock(&lo->lo_mutex);
- 	WRITE_ONCE(lo->lo_state, Lo_unbound);
- 	mutex_unlock(&lo->lo_mutex);
-@@ -1695,7 +1696,7 @@ static void lo_release(struct gendisk *disk)
- 	mutex_unlock(&lo->lo_mutex);
-=20
- 	if (need_clear)
--		__loop_clr_fd(lo);
-+		__loop_clr_fd(disk);
+ static bool blk_add_partition(struct gendisk *disk,
+ 		struct parsed_partitions *state, int p)
++	__must_hold(&disk->open_mutex)
+ {
+ 	sector_t size =3D state->parts[p].size;
+ 	sector_t from =3D state->parts[p].from;
+@@ -581,6 +579,7 @@ static bool blk_add_partition(struct gendisk *disk,
  }
 =20
- static void lo_free_disk(struct gendisk *disk)
+ static int blk_add_partitions(struct gendisk *disk)
++	__must_hold(&disk->open_mutex)
+ {
+ 	struct parsed_partitions *state;
+ 	int ret =3D -EAGAIN, p;
+@@ -642,6 +641,7 @@ static int blk_add_partitions(struct gendisk *disk)
+ }
+=20
+ int bdev_disk_changed(struct gendisk *disk, bool invalidate)
++	__must_hold(&disk->open_mutex)
+ {
+ 	struct block_device *part;
+ 	unsigned long idx;
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 558918349888..daaf5c34e8d6 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -1015,7 +1015,8 @@ static inline unsigned int bdev_nr_zones(struct blo=
+ck_device *bdev)
+ 	return disk_nr_zones(bdev->bd_disk);
+ }
+=20
+-int bdev_disk_changed(struct gendisk *disk, bool invalidate);
++int bdev_disk_changed(struct gendisk *disk, bool invalidate)
++	__must_hold(&disk->open_mutex);
+=20
+ void put_disk(struct gendisk *disk);
+ struct gendisk *__blk_alloc_disk(struct queue_limits *lim, int node,
