@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796307423;
-	b=avcKbR8xF/NmcNZmVTukJDWX63FA86364pYe83WcJpIAqxJMdUz/qbqn4uENy3mNxnPN
-	 kF1Bg1FJVNgxI/j7AzCbSjEEXmRxAl5sOQwV9ozl/PhQPmUAh9IcwXBCKyx4XQPJvvJMO
-	 0UdPfZWfmvCeh7FFwPQxQekcLLyQQXFpGRo9EWCauJ2BIwCGahXjRzIbAfkeOAvcDu6M7
-	 ZB3QMZhXzsjzuZ7luCquobcL23BV+gTRfgz/An0vJ/Cy9+q1vwInBH+GkKKToD8xUa0r8
-	 KMPDI5oDyAzJLqJuw1FqWWslsOY/3OAohxInBQcJ6rk7Q6AKeRq+tneHjv7JRQDkISg==
+	b=Gwur/QBrKvbOZb7cmehtg6olOlGqkuMjpyMlE5PufjxqyrYCmfe8Uo57zBwuB1oFsT0Q
+	 8+EBrVY7YwnMyB9dJNrXqsHUrJrPN43YR1EUNlUoz8EzqSpoFywvBWYXvpj+ZnlQpH0+a
+	 PZTL/xBmW36xK4V3DuHkVYzyuJzrNYRA3A1Dyu9OTYTHBQ8ABLySBtc87AvchdlT6Hk+z
+	 eRGuYmwx9zhvd0J5h7DRtUHSX+W1v/MGawRFbqp+cPY8rVhiZAzU9mUUHsrIED9xCF1ME
+	 WFPruVLuKQ9f+YaDx5drpAX16gqdCbxz2fiktA3JRhL1Ap2Sn5xRGGHxe+AG4iya90g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796307423;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=UQrse9KwnJkZgUZm8iyG9KZTStQRSAYsa3RrdKVDbQk=;
-	b=foxViA9cLqFpTpZ7w++wpdME3jUS5sjey3DD8Q7JtDwkaEYYKUITOAkBxVtrOzQcDA8m
-	 DXEzUE149rbb0c4N7VzzV4OWcSRq/D7K+mRudbGb9yUEBr/ykr/qMF4U5YaxrTXJFX5aj
-	 PZTRj/rRryB8KZ87JeiVDkik1ib6rFDt9MkWTnhmL7XEaOgMg5fIblZXn1fOozkIAm8/0
-	 CdvBsItlOQ1kzx0QjT+BTjU2pg9yRG5Xfkm5WSL2LV+UOMGH06kUEI03fNqLURoPXOFim
-	 thDkBNr54P0ZTfi+U7f/4fKRzxmUB+AdvxN5A2mCKsfOuxwODwXtp1lAwWmV2VUl9gQ==
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=CJA6iY1oOBICkO42T0AcdeA0kXf2dmz+nI4M8UV8CNI=;
+	b=K45CembAT9XhEMkVpGqhXiveO2v6xJ8Rb5vxi+zTFCHAia+1lpNTo6OKauULTw9NaEaw
+	 TTzHHUuchf7do8oAmRvetXTQDgkxwr0di/qRjdUXx8ZDLlPAfOzXnPBGXVifM0wOZCFey
+	 MMqGcSOLn04pxG4P0GcADkPBMilLpahDWYIpkJy1XYkT3A5tBOaeeEHK+FbDH3cubYPIn
+	 ptNpVZeVOPQCjb0vlrXVIDngmVTGqSOrlrsk5xqlFqdQiJRFozTPFDsKfc4Si4WBK4rWK
+	 TvrCKUUmV8E49wvBjht2/VS/TI0OxYGbF7USmPyiwFYRxzoQXFIW/x2wxrmNaMgWtTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=whIvcLVt;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=Yxwc+7Qw;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE03E606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C2D606A32C;
 	Thu,  3 Dec 2026 14:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE03E606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C2D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=whIvcLVt
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=Yxwc+7Qw
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jgGsR42Sbz530jC;
-	Thu, 03 Dec 2026 22:16:59 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jgGsQ50ncz8XrrJ;
+	Thu, 03 Dec 2026 22:16:58 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796307419;
-	bh=dEhxU4SnD0/9ZHOlvN9qNk6zhFydXWSO6TpNc04FwaI=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=whIvcLVtMqNMfnwiI8BpkGpz9AQ3SfYFnHezIHO/pTr3GytuQEVYOc7u3A7Z7LJcN
-	 wbxJiDoLzcef6IksRjT6wdJu+PO+qu8klZaVQqh15RCuSZIubUwYWNFseyx0jY9yCX
-	 9RyWNs7Br4VYPsIPwCntj7lvfuQ4uN/wqKcQynJr5csoeYhklfhcRbcH6ljPbcrMXj
-	 9HvktrKcD4tOeUlXEFPh+278NJtdIG4K/BQkt64O2lO8GP7McSipSbVEe/rvdGkdaA
-	 754U32LageENO6LG/ChLozeH0oUt5ZuTXigxVl3QMG2iEe41cGLpvA1OTboNo8iD58
-	 TNJKGO8AspB9Q==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl2.zte.com.cn with SMTP id 6B3EGqZR031348;
-	Thu, 3 Dec 2026 22:16:52 +0800 (+08)
+	s=z202610; t=1796307418;
+	bh=k+qFUwXgGVf1kFL5tE2KgbSbW3Ua8jDmwiIVEdd9kjw=;
+	h=Date:From:To:Cc:Subject;
+	b=Yxwc+7Qwa0o6ESd4TWFB4uSi3UOSCizTnerXmHs9tCUQU4uUbar1lCxuJKqX/aLwE
+	 y+xtZvhz5PfZmsmmUTMMCwqxMVavrrRGKbjlmceJh7KzJfbIyRyM+jBSCX4TAechMv
+	 1dy3wkmJ5qrImemS8EzC+QDJ0iv80vA53PwDtMzgHuo95E/1omMd6W0OmZNPD2Zrvl
+	 Z/Dz1ZXBpdTRuKQu1Mo5/TYo/DHKPU4KFuwDuslwvlVI4VjSpxuouVuMrANV82g62U
+	 SPc2YjS3M0XDfOA1Wzbg4lqjXxVnQ5MIGYBo35/7MMZqGgNJMc7AJeHnkFPIbMTXFj
+	 Ys3Zud75dYYqg==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl1.zte.com.cn with SMTP id 6B3EGn10018286;
+	Thu, 3 Dec 2026 22:16:49 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
+Received: from mapi (xaxapp04[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Thu, 3 Dec 2026 22:16:55 +0800 (CST)
-X-Zmail-TransId: 2af96b1179d7e52-d39ce
+	Thu, 3 Dec 2026 22:16:53 +0800 (CST)
+X-Zmail-TransId: 2afb6b1179d50b8-d5c31
 X-Mailer: Zmail v1.0
-Message-ID: <20261203221655324fEB-dZhlG11TNrYVQ1ClG@zte.com.cn>
-In-Reply-To: <20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn>
-References: 20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn
-Date: Thu, 3 Dec 2026 22:16:55 +0800 (CST)
+Message-ID: <20261203221653261x0AJFl6sJzpbEVtvd_-sh@zte.com.cn>
+Date: Thu, 3 Dec 2026 22:16:53 +0800 (CST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -76,62 +73,51 @@ Mime-Version: 1.0
 From: <shao.mingyin@zte.com.cn>
 To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
 Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDEvNV0gYmxvY2s6IHBhcnRpdGlvbnM6IHVsdHJpeDogcmVqZWN0IG5lZ2F0aXZlIHBhcnRpdGlvbiBzaXplcw==?=
+Subject: =?UTF-8?B?W1BBVENIIDAvNV0gYmxvY2s6IHJlamVjdCBpbnZhbGlkIHBhcnRpdGlvbiBhbmQgcXVldWUgYXR0cmlidXRlIHZhbHVlcw==?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B3EGqZR031348
+X-MAIL:mse-fl1.zte.com.cn 6B3EGn10018286
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 22:16:59 +0800
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 03 Dec 2026 22:16:58 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1179DB.000/4jgGsR42Sbz530jC
+X-Fangmail-MID-QID: 6B1179DA.000/4jgGsQ50ncz8XrrJ
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+This series fixes five independent places in the block layer where a
+value from a partition table or a queue sysfs attribute is accepted
+without validation and then interpreted incorrectly.  Each change
+rejects or bounds the value before it is used; none of them changes a
+valid path.
 
-The Ultrix disklabel parser treats the signed 32-bit pi_nblocks field
-as a boolean, so a negative value is accepted and passed to
-put_partition() as a sector_t.  It is sign-extended to
-0xffffffffffffffff, the partition is created with i_size == -512, and
-/sys/block/<disk>/<disk>pN/size reports 18446744073709551615 instead of
-the entry being ignored.
+Patches 1-2 are partition table parsers.  A negative Ultrix partition
+size is sign-extended into sector_t, and an AIX LVM start sector wraps
+in 32-bit arithmetic; both can create a partition at the wrong place or
+with an impossible size.
 
-Skip entries whose size is not positive before the existing check.
+Patches 3-5 are queue sysfs attributes: nomerges, rq_affinity and
+write_cache.  Out-of-range numbers and prefix-matching strings currently
+change the setting or are silently ignored.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+The five patches are independent and can be applied in any order.
+
+Testing: each change was exercised on next-20261130 in a QEMU/TCG guest
+against an unpatched and a patched kernel, with a valid-input control
+for each patched path; the individual patches give the observed values.
+The series applies to 253f86660c1f and was built with CONFIG_SMP
+enabled; checkpatch.pl --strict reports no errors or warnings.
+
+Shao Mingyin (5):
+  block: partitions: ultrix: reject negative partition sizes
+  block: partitions: aix: avoid 32-bit wrap in the LV start sector
+  block: blk-sysfs: reject out-of-range nomerges values
+  block: blk-sysfs: reject invalid rq_affinity values
+  block: blk-sysfs: match the write_cache strings exactly
+
+ block/blk-sysfs.c         | 11 ++++++++---
+ block/partitions/aix.c    |  8 +++++---
+ block/partitions/ultrix.c |  5 ++++-
+ 3 files changed, 17 insertions(+), 7 deletions(-)
+
 ---
-Tested on 7.4.0-rc5-next-20261130 (QEMU/TCG guest) with a 1 MiB
-loop-backed disk carrying an Ultrix disklabel whose first partition
-entry has pi_nblocks = 0xffffffff and pi_blkoff = 1.
-
-The entry was accepted and the partition was created with a negative
-size:
-
-  unpatched                            patched
-  loop0p1 size 18446744073709551615    no loop0p1
-
-A second image with pi_nblocks = 8 still creates loop0p1 with start 1
-and size 8 in both kernels.
-
- block/partitions/ultrix.c | 5 +++--
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/block/partitions/ultrix.c b/block/partitions/ultrix.c
-index b4b9ddc57a5d..2465b8ee47ab 100644
---- a/block/partitions/ultrix.c
-+++ b/block/partitions/ultrix.c
-@@ -35,3 +35,5 @@ int ultrix_partition(struct parsed_partitions *state)
- 	if (label->pt_magic == PT_MAGIC && label->pt_valid == PT_VALID) {
--		for (i=0; i<8; i++)
-+		for (i = 0; i < 8; i++) {
-+			if (label->pt_part[i].pi_nblocks <= 0)
-+				continue;
- 			if (label->pt_part[i].pi_nblocks)
-@@ -40,2 +42,3 @@ int ultrix_partition(struct parsed_partitions *state)
- 					      label->pt_part[i].pi_nblocks);
-+		}
- 		put_dev_sector(sect);
--- 
-2.34.1
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
