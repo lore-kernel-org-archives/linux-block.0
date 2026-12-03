@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796263269;
-	b=aV4B3VFdevsW+V22NDz4wtEC4hR5WTp/4AwSZv7eS02RWKvSH7PuntqKZglY4g0xjHOF
-	 0CqrxYDOPIbsgrDp/dScJ1ohQ4RIgy7D+Tt521E6G8DjSkqMRZYv27gPfEvVOTkgdpi2c
-	 /5zFvTAS990xztmEJghL88dfTZynWMeCdvgz3DesB69Wsv/rTzP9tFPrWG9pkpgZ86NrO
-	 1hroyNEJcWTam/qv/2IJyKplJPCw8232RBvQU80YYDLuCXF1AmBroPsFy9T4PLxpA20Ea
-	 eAMi08VuBY8JPqJAnUUsNSgM5O7VBbXMFTVWLluWB4e7Umm6Qrh6Hq18YUbEat+SXBA==
+	b=YiWja7AzjipC1i8+DjKgZytqpEdK3mhsgHybo+Xyt7xWDVUEsG3tjWR/ivHAAMj0+56l
+	 ylCh815j8gEwQlJvChkDNyx8tEd3XBSQgF6YBbhBy7vnc3WeuVxhOmV3olLtd72CkAziS
+	 siQtzQCUNH+gaUsDMQk4gd9/N0lnslhChc0H+3oojFWpEOLWwxqoNJ+p46R3N/x9HXKTv
+	 TgW/Uz2Pfg4BommLWSSE56IfMYLSVyLGEZNhXrXA6CAJsZ/+DGwcDHuw/6NzOrhfhe6rl
+	 xN5HwlGRstTKCHqHaDck8LfM9ciVqyfH3EccZ9CH9+IDnM5EYQxzaNB6Ds9sJBsGz5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796263269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=bbcZ9rpjYe2qFvKJYhw70zYzuJveHG0ChrzeElNgNiA=;
-	b=CBM/THQ+QmRNGKcfFaur7IVA2hJh4FpuMfCTxmnyN/TZWP2B4wDMv+3KIee5Dm8vf+rD
-	 iD2kyrGqLwvSPRAvWqeu+ORay7TwzG6Xth2xRo15DxpsFyFPYu7+3GGkxKmJyDFPoAwz/
-	 0nOpZTsgdH2ME8EkeeSUdMQF9D+50e+BzIits3RmVaVltKa1iGi4QwixVDTZuuLtttosD
-	 P1e1DgLRVS8L5mM84n6p93+BqHjXGlI+SSNBSjC1xBUA5KJL+ZjsKLxsKdBoUtA6UKBra
-	 N7hS+sThFhaSP0R8JRrUtLgzQe8cXtcyxjkVArdWbPEj/13zalVxvCCnoZ34vCOTHTQ==
+	bh=LsDX9iLHvipvnD+DchrjBWT3pIhIW6zLVlVmQbnyAQk=;
+	b=BbHAk9E/TlxeLjSGbwCB9VDdbXIHP8A8Flob131IfMTHivwGy08dlfYJ1dVQM9Zfte64
+	 +8pD07+u0ZUQTgZ4YaUbaBS+WRidlFHLP6XfUI61VLkCUDJFGOlhabYuekwnoEQYWPEdV
+	 65Fpkz7D0mF/YuKtQfKR1yYpHktwbui1FYWIxtBDJi5FlUEQo/8VNz4IQsqH5sl10xJgP
+	 yKT3XVEKezGTPLttLlVeJAfm473jJivRv5K2e9p7M5E6KeuTMczqouTgGvvXSULLP2PLN
+	 K/8mYxs1B+yIJSPI+x2vv8/3EhXbhnTTOOMxnxLpMuxlxuAWvqyKJPcWQKKTrvgw7Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=jrBUD2f1;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=zOC7XwFE;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A3A606A335
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A3A606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4128E606A332
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4128E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=jrBUD2f1
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=zOC7XwFE
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXN4MsYzlfl7X;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXN54H5zlfvqQ;
 	Thu,  3 Dec 2026 02:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263264; x=1798855265; bh=bbcZ9
-	rpjYe2qFvKJYhw70zYzuJveHG0ChrzeElNgNiA=; b=jrBUD2f10jvstFYsxdCc+
-	jTByJNv5ZHxUkDNbsMHP+G9UpCM5MDC/eX+A5JCtlKGW1W4oL3f46XXaxjnl2ZUf
-	HX+7taLCMECJN8bdYYshaJAn6OEc99WkNeV3qOR/Jf6qmA7XJ7R5VGPt6ZQdwg3f
-	/qKtbnV+VBphhSdWpGRvfehk5m1rsrx73kMm3cKODIKcJzy52aJXM3oZ4F836tr1
-	4gaGf68OZjBXTa1UJyG1f2LHcxuufXxSkSbs+RAXQ6/8LSRsM0A4QSuKORLi1rPe
-	zbBtE3efH2+tgCT89dftrwt7lOfStMGf0JcgFHHm/zim2hIfyVUGBcTvGhGT+UYO
+	:received:received; s=mr01; t=1796263263; x=1798855264; bh=LsDX9
+	iLHvipvnD+DchrjBWT3pIhIW6zLVlVmQbnyAQk=; b=zOC7XwFENkQ6Qh+YkI1uC
+	3HUviZsFi+sfzKyATcWhRb/pJzNte3+SbeTzY9sVfo1kKMOVg1MA17v0KlXZuBlH
+	mJu6/HYhSGshqiVlj6af5rW0sM7CGffTUOjYokgAE/UMWjNelhxhux/9nJwsZW9f
+	jtkxSg9QJFqYsbkpZDEjbwss9RMTQa4xu+pPBekPtZf9sP4m0TkHEjI6ZNm+lYTL
+	k00+NMymBk3F2Jct8l/WmTXEZ8vgjDQyPQEcpP5Yrcsj/5cMW90d5a6YsJpmeLmz
+	xNVTVfQH7wp5TgiIV1Pc9LTTZ07PPd3sV7iyZVliTPn3eDPpoTBzDNH+uiChsFnR
 	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id AKzoMedRq508; Thu,  3 Dec 2026 02:01:04 +0000 (UTC)
+ id JDH8w4HBzUu9; Thu,  3 Dec 2026 02:01:03 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXJ2GxyzlfvqQ;
-	Thu,  3 Dec 2026 02:01:04 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXH0LNlzlfl8j;
+	Thu,  3 Dec 2026 02:01:03 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -67,9 +67,9 @@ Cc: linux-block@vger.kernel.org,
 	Tejun Heo <tj@kernel.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 20/52] blk-iocost: Annotate struct ioc fields protected by ioc->lock
-Date: Wed,  2 Dec 2026 17:59:43 -0800
-Message-ID: <a542987deb343361c9b8a18af68a5cb141987b05.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 18/52] blk-iocost: Add lock context annotations
+Date: Wed,  2 Dec 2026 17:59:41 -0800
+Message-ID: <5b569b98da5ba0870f371a70264d01f6438625ce.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -84,126 +84,176 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Add __guarded_by(&lock) annotations to the members of struct ioc that
-are only accessed with ioc->lock held: vrate_min, vrate_max, the active
-iocg list, the running state, the vtime error accumulator, the
-weights_updated flag, the debt forgiveness state, the autop state and
-the user_qos_params / user_cost_model flags. This allows Clang's context
-analysis to verify that these members are only accessed with ioc->lock
-held.
+Many blk-iocost functions verify with lockdep_assert_held() that their
+callers hold ioc->lock and/or iocg->waitq.lock. Annotate these
+functions and also a few functions without such an assertion but that
+are always called with these locks held with __must_hold() such that
+Clang verifies the locking requirements at compile time:
+- ioc_refresh_margins(), ioc_refresh_period_us(), ioc_refresh_lcoefs(),
+  ioc_refresh_params_disk(), ioc_refresh_params(), ioc_refresh_vrate(),
+  ioc_adjust_base_vrate(), commit_weights(), ioc_forgive_debts() and
+  ioc_check_iocgs() require ioc->lock.
+- propagate_weights() requires iocg->ioc->lock.
+- iocg_kick_delay(), iocg_incur_debt(), iocg_kick_waitq() and
+  iocg_handle_over_budget() require iocg->waitq.lock.
+- iocg_pay_debt() requires both iocg->ioc->lock and iocg->waitq.lock.
 
-Annotate ioc_autop_idx(), ioc_start_period() and
-hweight_after_donation() with __must_hold(&ioc->lock) since all their
-callers hold ioc->lock. Use scoped_guard(spinlock_init) for the
-initialization of the guarded members in blk_iocost_init().
-
-The remaining unannotated members are read without holding ioc->lock,
-e.g. from the issue path, from tracepoints or under the period
-seqcount.
+Do not annotate iocg_incur_debt() for iocg->ioc->lock because callers
+hold that lock conditionally or through a different pointer expression;
+the existing lockdep_assert_held(&iocg->ioc->lock) keeps verifying it
+at runtime.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/blk-iocost.c | 41 ++++++++++++++++++++++-------------------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ block/blk-iocost.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/block/blk-iocost.c b/block/blk-iocost.c
-index 6d348df003a4..a66fe7e75df4 100644
+index 0ffe34bd95b7..d4448f335c42 100644
 --- a/block/blk-iocost.c
 +++ b/block/blk-iocost.c
-@@ -415,18 +415,18 @@ struct ioc {
- 	struct ioc_margins		margins;
- 	u32				period_us;
- 	u32				timer_slack_ns;
--	u64				vrate_min;
--	u64				vrate_max;
-+	u64				vrate_min __guarded_by(&lock);
-+	u64				vrate_max __guarded_by(&lock);
+@@ -784,6 +784,7 @@ static inline u32 iocg_hweight_cache_inuse(struct ioc=
+_gq *iocg)
+ #include <trace/events/iocost.h>
 =20
- 	spinlock_t			lock;
- 	struct timer_list		timer;
--	struct list_head		active_iocgs;	/* active cgroups */
-+	struct list_head		active_iocgs __guarded_by(&lock); /* active cgroups *=
-/
- 	struct ioc_pcpu_stat __percpu	*pcpu_stat;
-=20
--	enum ioc_running		running;
-+	enum ioc_running		running __guarded_by(&lock);
- 	atomic64_t			vtime_rate;
- 	u64				vtime_base_rate;
--	s64				vtime_err;
-+	s64				vtime_err __guarded_by(&lock);
-=20
- 	seqcount_spinlock_t		period_seqcount;
- 	u64				period_at;	/* wallclock starttime */
-@@ -435,19 +435,19 @@ struct ioc {
- 	atomic64_t			cur_period;	/* inc'd each period */
- 	int				busy_level;	/* saturation history */
-=20
--	bool				weights_updated;
-+	bool				weights_updated __guarded_by(&lock);
- 	atomic_t			hweight_gen;	/* for lazy hweights */
-=20
- 	/* debt forgivness */
--	u64				dfgv_period_at;
--	u64				dfgv_period_rem;
--	u64				dfgv_usage_us_sum;
--
--	u64				autop_too_fast_at;
--	u64				autop_too_slow_at;
--	int				autop_idx;
--	bool				user_qos_params:1;
--	bool				user_cost_model:1;
-+	u64				dfgv_period_at __guarded_by(&lock);
-+	u64				dfgv_period_rem __guarded_by(&lock);
-+	u64				dfgv_usage_us_sum __guarded_by(&lock);
-+
-+	u64				autop_too_fast_at __guarded_by(&lock);
-+	u64				autop_too_slow_at __guarded_by(&lock);
-+	int				autop_idx __guarded_by(&lock);
-+	bool				user_qos_params:1 __guarded_by(&lock);
-+	bool				user_cost_model:1 __guarded_by(&lock);
- };
-=20
- struct iocg_pcpu_stat {
-@@ -840,6 +840,7 @@ static void ioc_refresh_period_us(struct ioc *ioc)
-  *  the init path.
-  */
- static int ioc_autop_idx(struct ioc *ioc, struct gendisk *disk)
+ static void ioc_refresh_margins(struct ioc *ioc)
 +	__must_hold(&ioc->lock)
  {
- 	int idx =3D ioc->autop_idx;
- 	const struct ioc_params *p =3D &autop[idx];
-@@ -1107,6 +1108,7 @@ static void ioc_now(struct ioc *ioc, struct ioc_now=
- *now)
+ 	struct ioc_margins *margins =3D &ioc->margins;
+ 	u32 period_us =3D ioc->period_us;
+@@ -796,6 +797,7 @@ static void ioc_refresh_margins(struct ioc *ioc)
+=20
+ /* latency Qos params changed, update period_us and all the dependent pa=
+rams */
+ static void ioc_refresh_period_us(struct ioc *ioc)
++	__must_hold(&ioc->lock)
+ {
+ 	u32 ppm, lat, multi, period_us;
+=20
+@@ -928,6 +930,7 @@ static void calc_lcoefs(u64 bps, u64 seqiops, u64 ran=
+diops,
  }
 =20
- static void ioc_start_period(struct ioc *ioc, struct ioc_now *now)
+ static void ioc_refresh_lcoefs(struct ioc *ioc)
 +	__must_hold(&ioc->lock)
  {
- 	WARN_ON_ONCE(ioc->running !=3D IOC_RUNNING);
-=20
-@@ -1826,6 +1828,7 @@ static void iocg_flush_stat(struct list_head *targe=
-t_iocgs, struct ioc_now *now)
- static u32 hweight_after_donation(struct ioc *ioc, struct ioc_gq *iocg,
- 				  u32 old_hwi, u32 hwm, u32 usage,
- 				  struct ioc_now *now)
+ 	u64 *u =3D ioc->params.i_lcoefs;
+ 	u64 *c =3D ioc->params.lcoefs;
+@@ -947,6 +950,7 @@ static void ioc_refresh_lcoefs(struct ioc *ioc)
+  */
+ static bool ioc_refresh_params_disk(struct ioc *ioc, bool force,
+ 				    struct gendisk *disk)
 +	__must_hold(&ioc->lock)
  {
- 	u64 vtime =3D atomic64_read(&iocg->vtime);
- 	s64 excess, delta, target, new_hwi;
-@@ -3048,11 +3051,11 @@ static int blk_iocost_init(struct gendisk *disk)
- 		local64_set(&ccs->rq_wait_ns, 0);
- 	}
+ 	const struct ioc_params *p;
+ 	int idx;
+@@ -985,6 +989,7 @@ static bool ioc_refresh_params_disk(struct ioc *ioc, =
+bool force,
+ }
 =20
--	spin_lock_init(&ioc->lock);
- 	timer_setup(&ioc->timer, ioc_timer_fn, 0);
--	INIT_LIST_HEAD(&ioc->active_iocgs);
--
--	ioc->running =3D IOC_IDLE;
-+	scoped_guard(spinlock_init, &ioc->lock) {
-+		INIT_LIST_HEAD(&ioc->active_iocgs);
-+		ioc->running =3D IOC_IDLE;
-+	}
- 	ioc->vtime_base_rate =3D VTIME_PER_USEC;
- 	atomic64_set(&ioc->vtime_rate, VTIME_PER_USEC);
- 	seqcount_spinlock_init(&ioc->period_seqcount, &ioc->lock);
+ static bool ioc_refresh_params(struct ioc *ioc, bool force)
++	__must_hold(&ioc->lock)
+ {
+ 	return ioc_refresh_params_disk(ioc, force, ioc->rqos.disk);
+ }
+@@ -997,6 +1002,7 @@ static bool ioc_refresh_params(struct ioc *ioc, bool=
+ force)
+  * matches what got lost.
+  */
+ static void ioc_refresh_vrate(struct ioc *ioc, struct ioc_now *now)
++	__must_hold(&ioc->lock)
+ {
+ 	s64 pleft =3D ioc->period_at + ioc->period_us - now->now;
+ 	s64 vperiod =3D ioc->period_us * ioc->vtime_base_rate;
+@@ -1029,6 +1035,7 @@ static void ioc_refresh_vrate(struct ioc *ioc, stru=
+ct ioc_now *now)
+ static void ioc_adjust_base_vrate(struct ioc *ioc, u32 rq_wait_pct,
+ 				  int nr_lagging, int nr_shortages,
+ 				  int prev_busy_level, u32 *missed_ppm)
++	__must_hold(&ioc->lock)
+ {
+ 	u64 vrate =3D ioc->vtime_base_rate;
+ 	u64 vrate_min =3D ioc->vrate_min, vrate_max =3D ioc->vrate_max;
+@@ -1188,6 +1195,7 @@ static void __propagate_weights(struct ioc_gq *iocg=
+, u32 active, u32 inuse,
+ }
+=20
+ static void commit_weights(struct ioc *ioc)
++	__must_hold(&ioc->lock)
+ {
+ 	lockdep_assert_held(&ioc->lock);
+=20
+@@ -1201,6 +1209,7 @@ static void commit_weights(struct ioc *ioc)
+=20
+ static void propagate_weights(struct ioc_gq *iocg, u32 active, u32 inuse=
+,
+ 			      bool save, struct ioc_now *now)
++	__must_hold(&iocg->ioc->lock)
+ {
+ 	__propagate_weights(iocg, active, inuse, save, now);
+ 	commit_weights(iocg->ioc);
+@@ -1402,6 +1411,7 @@ static bool iocg_activate(struct ioc_gq *iocg, stru=
+ct ioc_now *now)
+ }
+=20
+ static bool iocg_kick_delay(struct ioc_gq *iocg, struct ioc_now *now)
++	__must_hold(&iocg->waitq.lock)
+ {
+ 	struct ioc *ioc =3D iocg->ioc;
+ 	struct blkcg_gq *blkg =3D iocg_to_blkg(iocg);
+@@ -1468,6 +1478,7 @@ static bool iocg_kick_delay(struct ioc_gq *iocg, st=
+ruct ioc_now *now)
+=20
+ static void iocg_incur_debt(struct ioc_gq *iocg, u64 abs_cost,
+ 			    struct ioc_now *now)
++	__must_hold(&iocg->waitq.lock)
+ {
+ 	struct iocg_pcpu_stat *gcs;
+=20
+@@ -1493,6 +1504,8 @@ static void iocg_incur_debt(struct ioc_gq *iocg, u6=
+4 abs_cost,
+=20
+ static void iocg_pay_debt(struct ioc_gq *iocg, u64 abs_vpay,
+ 			  struct ioc_now *now)
++	__must_hold(&iocg->ioc->lock)
++	__must_hold(&iocg->waitq.lock)
+ {
+ 	lockdep_assert_held(&iocg->ioc->lock);
+ 	lockdep_assert_held(&iocg->waitq.lock);
+@@ -1550,6 +1563,7 @@ static int iocg_wake_fn(struct wait_queue_entry *wq=
+_entry, unsigned mode,
+  */
+ static void iocg_kick_waitq(struct ioc_gq *iocg, bool pay_debt,
+ 			    struct ioc_now *now)
++	__must_hold(&iocg->waitq.lock)
+ {
+ 	struct ioc *ioc =3D iocg->ioc;
+ 	struct iocg_wake_ctx ctx =3D { .iocg =3D iocg };
+@@ -2146,6 +2160,7 @@ static void transfer_surpluses(struct list_head *su=
+rpluses, struct ioc_now *now)
+  */
+ static void ioc_forgive_debts(struct ioc *ioc, u64 usage_us_sum, int nr_=
+debtors,
+ 			      struct ioc_now *now)
++	__must_hold(&ioc->lock)
+ {
+ 	struct ioc_gq *iocg;
+ 	u64 dur, usage_pct, nr_cycles, nr_cycles_shift;
+@@ -2238,6 +2253,7 @@ static void ioc_forgive_debts(struct ioc *ioc, u64 =
+usage_us_sum, int nr_debtors,
+  * iocgs.
+  */
+ static int ioc_check_iocgs(struct ioc *ioc, struct ioc_now *now)
++	__must_hold(&ioc->lock)
+ {
+ 	int nr_debtors =3D 0;
+ 	struct ioc_gq *iocg, *tiocg;
+@@ -2699,6 +2715,7 @@ iocg_handle_over_budget(struct rq_qos *rqos, struct=
+ ioc_gq *iocg,
+ 			struct bio *bio, struct ioc_now *now,
+ 			struct iocg_wait *wait, bool use_debt, bool ioc_locked,
+ 			u64 abs_cost, u64 cost)
++	__must_hold(&iocg->waitq.lock)
+ {
+ 	lockdep_assert_held(&iocg->waitq.lock);
+=20
