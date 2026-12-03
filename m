@@ -1,70 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286962;
-	b=yq5Mp2UIWiRTgQMLTJ6DQVkkik3DC2TojBsKtNIyAuyDdC4j0awkKp6evccLTU//hy1O
-	 ffqZ/ecCkXi7RXb5vpocEv00P03TEM5nPkbKA+0IxSJqjMiQlnRlSLdeUubgdSOwOP06s
-	 TTN+lv+SdQ8sXHxNBXyG55b02UmwtKWJa8z0Guq3QA2IRB3m4yQBIq4tnxqCI1w/MMy+o
-	 WgmV9gHRC8tdkGY9Oi4015wQV/jeN+2Z9qtQUAxysAFwFUJVxKI2rWPFMN1v3am9fPw2R
-	 k+RVG318NA1QUpic1J4Jdi9d1ioKr99rqMTt2e9RcVC57U9P4iHNejvJz1jzJImqzmA==
+	t=1796287404;
+	b=oNJbzNzvbfQ4l4wbqnYWkTGRpuLlRcXlTwiDHrGL/hHST2C4vtdycgA90r9k33F11DE9
+	 hv+jZBB3L8w0q8zepTBYPckKNnVjQ09nT7HGySfHnVrLlaKISND5CPkdsUK7q3gqJjqBQ
+	 VLyYRcllEvsRa+qA2qQZT/6j52JqS2DZgDIlsU2u4zPsh8dFZY49bsdiW5LnYNvdPSsZb
+	 6o+j4pFGr6RiQ51HlXxWtu6AJr9Jt+1uD4hs2+nceZ5GJdzZc5QGM2kUoCZmZPnBTuyPQ
+	 9/it6nMnXn2rExzBdk+NfUZHah2mjfyzR6FgjrUKxq9aKlmLHD06v0JPwKcQ0Ff+ZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286962;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4qy0oPcwAXXAANeJXh6QXWPl7vALGFsVvaeXjfMvcmU=;
-	b=IsU+T0va6oZFoBPdGhYHK+K45op5uoObUoQT/ke6YjimgEGfApt1lyuiuZK7m7AoZirN
-	 lMr9N4kML+mDIbGXoc2f4bIXfCpX+/KoiXTttAZdGUnze0kxXHb3ctFTIqjU/wP7mxMjN
-	 LJnyydAQSNhDvgFPi4NgXLSW1ss+SsH1e1ZZ2uzc8qnLl7ocs7lv4ujd7mx4AMjBQTP+6
-	 LBX0t1clAMxaX5ybctw9Ag08pR48otKFcSItivevuOrtAMkSpUAzXPxJZroYnXXiUwiUG
-	 qPqfqIhNpQmBqF23ev1FEK4I1AjED6tsopHYjBCy6m65SegdnZeUcqTizfSl6IZi3Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287404;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=uZeilcIOLboWzDwcV1z7wQ6qKwBy+oAnS1ah9YIRbQs=;
+	b=zLe8cGFTUdfeKgz/phkTL4eKehaBvAGUxhulmalHngi03q8MZjWtp6U863ub2QzwpP9q
+	 Mmy5362s3AymyNjx6XljmyRY88/mNK9PnxHM2eeDBSe2MAwvfbqc0fyG55nur8ezAqAc/
+	 bgwm2vS7HezY1lN8G67wdTqcNkXgefgQpy5EqvqGLgU0wZYGen1A7JdfBh4j391rePa68
+	 dm8/ylVjiJoH/0gqDL6X5UxqeN+X5pgKbciUtwEIhHgdmwujWmB47Cjjl7KLzItlZw13i
+	 Htv6vQP5bRYxEnNeHUxdZE7Yw6Ehb4URl0mnxyChKQttEqkl/WaG8cUtO3Rvp5LAUUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86215606A322;
-	Thu,  3 Dec 2026 08:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86215606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 8c959396eef411f19a56ed5b684f684d-20261203
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:e5f8a686-498e-40a1-a1fb-85448bf67df7,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:df87c1e5f11bbadaf7cc7de1cfb5b01f,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:5,IP
-	:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV
-	:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8c959396eef411f19a56ed5b684f684d-20261203
-X-User: wangyibo@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <wangyibo@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 800055390; Thu, 03 Dec 2026 16:35:52 +0800
-From: Wang Yibo <wangyibo@kylinos.cn>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	David Gow <david@davidgow.net>,
-	Keith Teeple <keithrteeple@gmail.com>,
-	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="V/EVB6Qg";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B633606A32C;
+	Thu,  3 Dec 2026 08:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B633606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V/EVB6Qg
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.22])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6EB0120B7166;
+	Thu,  3 Dec 2026 00:43:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6EB0120B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796287402;
+	bh=uZeilcIOLboWzDwcV1z7wQ6qKwBy+oAnS1ah9YIRbQs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=V/EVB6QgMs3OmxurG9h2C1nKQVyavIQRarby3Yk12i44BeiFfpQZeRaDyDMCnVybM
+	 xz8sbiUWIUSBbXPbC9p1VCNYo2SzpR4O/90/2vCmnI8gsm1cRW7h3atxkX/0ax93zT
+	 76i94zNe8hu3mCCUrT1lHlMpKmduKosH6Gg1tHKw=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: hch@lst.de,
+	david@kernel.org,
+	axboe@kernel.dk,
+	akpm@linux-foundation.org,
+	viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de,
+	logang@deltatee.com,
+	leon@kernel.org,
+	kbusch@kernel.org,
+	ssengar@linux.microsoft.com,
 	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Thu,  3 Dec 2026 16:35:49 +0800
-Message-Id: <20261203083549.257985-1-wangyibo@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	stable@vger.kernel.org,
+	namjain@linux.microsoft.com
+Subject: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec extraction
+Date: Thu,  3 Dec 2026 08:43:15 +0000
+Message-ID: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -76,87 +74,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Bart Van Assche's commit ddca9a368588 ("sbitmap: Clear alloc_hint and
-ws pointers after freeing") made sbitmap_free() and sbitmap_queue_free()
-clear the pointers they free, so that repeated teardown is safe.  Andrew
-Morton asked for the sbitmap KUnit suite to be updated to cover this.
+Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+in a single bio") made bio_add_page() reject pages from different
+dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+with compatible DMA mapping requirements.
 
-Extend the suite to check that sbitmap_free() clears alloc_hint and that
-sbitmap_queue_free() clears ws, including a second free of each object
-to pin down the idempotency that the scsi error-cleanup path relies on.
+Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+compatible zone device pages") allows these pages in separate bvecs.
+Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+prevents physically contiguous bvecs from different pgmaps from being
+merged into one segment.
 
-Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
-Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
+But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+without checking their DMA compatibility. Direct I/O uses this helper,
+so a non-atomic request submitted as a single bio transfers only the
+data before the pgmap boundary and returns fewer bytes than requested.
+
+Fix this by moving zone_device_pages_compatible() from blk.h to
+memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+zone_device_pages_dma_compatible() to make its purpose clear.
+
+Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
 ---
- lib/tests/sbitmap_kunit.c | 41 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+Changes since v1:
+https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
+Address David and Christoph's comments:
+- Rename the helper to zone_device_pages_dma_compatible() and update
+  all callers.
+- Convert the comment to kernel-doc and explain DMA mapping compatibility.
+- Reword the subject and commit message around DMA compatibility, with
+  direct I/O as an example of the failure.
+Other changes:
+- Correct the kernel-doc: COHERENT pages can appear in bios and use the
+  normal DMA mapping path.
 
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-index 284dcb5..935d143 100644
---- a/lib/tests/sbitmap_kunit.c
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
- 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
- 	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
+ block/bio-integrity.c    |  2 +-
+ block/bio.c              |  2 +-
+ block/blk.h              | 19 -------------------
+ include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
+ lib/iov_iter.c           |  3 ++-
+ 5 files changed, 32 insertions(+), 22 deletions(-)
+
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index b23e2434d80c2..031967e623fc9 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -230,7 +230,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
+ 	if (bip->bip_vcnt > 0) {
+ 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
  
- 	/* An explicitly requested shift is honoured. */
- 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
-@@ -285,6 +286,44 @@ static void sbitmap_test_iterate_set(struct kunit *test)
- 	sbitmap_free(&sb);
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
+diff --git a/block/bio.c b/block/bio.c
+index f95b63c0604af..dcc83de3ab701 100644
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -1057,7 +1057,7 @@ int bio_add_page(struct bio *bio, struct page *page,
+ 	if (bio->bi_vcnt > 0) {
+ 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
+ 
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_page(bv, page, len, offset)) {
+diff --git a/block/blk.h b/block/blk.h
+index 50abfd9328861..460c064f1d1b0 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
+ 	return true;
  }
  
-+static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
+-/*
+- * Check if two pages from potentially different zone device pgmaps can
+- * coexist as separate bvec entries in the same bio.
+- *
+- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+- * state from the first segment and applies it to all subsequent segments, so
+- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+- *
+- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+- */
+-static inline bool zone_device_pages_compatible(const struct page *a,
+-						const struct page *b)
+-{
+-	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
+-		return zone_device_pages_have_same_pgmap(a, b);
+-	return true;
+-}
+-
+ static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
+ 		struct bio_vec *bprv, unsigned int offset)
+ {
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index c8a4979d4c780..ff2f7868081ae 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -202,6 +202,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+ 		folio_is_pci_p2pdma(page_folio(page));
+ }
+ 
++/**
++ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
++ * @a: First page
++ * @b: Second page
++ *
++ * Check whether two pages have compatible DMA mapping requirements.
++ * The block DMA iterator determines the P2PDMA mapping state from the
++ * first segment and reuses it for subsequent segments. If either page
++ * is P2PDMA, both must belong to the same pgmap.
++ *
++ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
++ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
++ * pages are not CPU-addressable and are not valid inputs to this helper.
++ *
++ * Pages from different pgmaps must still remain in separate physical
++ * segments.
++ *
++ * Return: %true if the pages have compatible DMA mapping requirements,
++ * otherwise %false.
++ */
++static inline bool zone_device_pages_dma_compatible(const struct page *a,
++						    const struct page *b)
 +{
-+	struct sbitmap sb;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
-+						GFP_KERNEL, NUMA_NO_NODE,
-+						false, true), 0);
-+	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
-+
-+	sbitmap_free(&sb);
-+
-+	/*
-+	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
-+	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
-+	 * which is what the scsi error-cleanup path relies on.
-+	 */
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
-+	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
++	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
++		return zone_device_pages_have_same_pgmap(a, b);
++	return true;
 +}
 +
-+static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
-+{
-+	struct sbitmap_queue sbq;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
-+						      false, GFP_KERNEL,
-+						      NUMA_NO_NODE), 0);
-+	KUNIT_EXPECT_TRUE(test, sbq.ws);
-+
-+	sbitmap_queue_free(&sbq);
-+
-+	KUNIT_EXPECT_NULL(test, sbq.ws);
-+	/* Repeated teardown must not pass a stale ws to kfree(). */
-+	sbitmap_queue_free(&sbq);
-+	KUNIT_EXPECT_NULL(test, sbq.ws);
-+}
-+
- static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_init),
- 	KUNIT_CASE(sbitmap_test_calculate_shift),
-@@ -294,6 +333,8 @@ static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_resize),
- 	KUNIT_CASE(sbitmap_test_set_clear_bit),
- 	KUNIT_CASE(sbitmap_test_iterate_set),
-+	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
-+	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
- 	{}
- };
+ static inline bool folio_is_device_coherent(const struct folio *folio)
+ {
+ 	return folio_is_zone_device(folio) &&
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index 56c59a2b589d3..32b57f5747782 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -4,6 +4,7 @@
+ #include <linux/fault-inject-usercopy.h>
+ #include <linux/uio.h>
+ #include <linux/pagemap.h>
++#include <linux/memremap.h>
+ #include <linux/highmem.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -1968,7 +1969,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+ 		unsigned int nr_to_add;
+ 
+ 		if (*nr_vecs > 0 &&
+-		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
++		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+ 				pages[i]))
+ 			break;
  
 -- 
-2.25.1
+2.43.0
 
