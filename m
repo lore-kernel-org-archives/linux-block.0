@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320775;
-	b=try6OiY6fu/QsE5QWxB3ttU/NYImPclbGmIdHLVzyN6HyayIJGsGCwt9+KY8hlZDo5iu
-	 QbVrAUKI4h/1mpWUnipscsAEz/T2wlIvqwAFA/Znd+B0+nVILGr+PXlwXBdP+BZrD8mXg
-	 lRnLcMJzvDiloTiOzpS3T8Lc8TQnk7LbwbRvEuuxP/32dbqOW1sr+o/937g01fC/Hu4h1
-	 2OsngbrEEXwDQ6XsqfKsj9BeGObQKFHuGMLVZ1Xfyev1yxARzNDHKLrE+OKTzaD4qboT7
-	 8Aq714vl4sfuqGFMxw8/fENt9zIpVrttFcN4CYNkPxnd/Z30bzx0JyRdjDOdv3G/bEw==
+	t=1796324279;
+	b=mbtEtjZsNV8RVx9o0uVElhFpwxjIIAtUk4utN8m/loUAe6e570cMTsmmhvPiVtHlTlEl
+	 Zap7dwzHL+ecfzIEWnIg91Eq2xWqkyci7ORTueas3UJ8PqIJL0MVSm8kP6znIaRF9dBuZ
+	 PMn+J/cy26TYvcsuBy83Sg+KjE2YoIkk/MATFFcbfnw1lzBZ35OZ5kgMkqO0neKOtCcD5
+	 VzM0IkNTgj/4n/BZdXaHcomKssO9InfGQZ/ySGC8QcLinmocjuCJeOqC3OdDw2PQCsA86
+	 7FjqftPBWRoGY1cuSR4qUnDxnsp7DMpH5KocgjT0QuKVn9GMMzmO5gdHag3cCVahsfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kdams8HEdv5LrtyWevBquqaZ2RVzxCL+cZwfTGPC6k4=;
-	b=v32tXRN6ULqeteCLVI3HydEd7RVtloQH2ceqFuAqe+pnNHIk4A71ub20owwibjIMGfSD
-	 PXb1vJc176f4a8FyeSJTjBvm6dx6r0TL9JPy42DOY/FLQRwe/JpzSnx4xYgGslWgYgGI9
-	 b4kHdQ9P+ETlnOshWa1wvOmqYSFhxtOOwrNPaZ/2pppchKcBy80okIHrw9D1LB702Cvze
-	 CfJr2tf7TVGdnC4UTJqLz/bWIdKBNakeoVjX799fasS6jqbRPbPTftnglJZkFGb98Nw7b
-	 Soioo6SR5kDxhJH+8ITq4ER1IijqXx9YvhShEf/rmJ3XgbS6PfdwY4kfwWbU/PMwvDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324279;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=QW4oSw5koudLPNkTxIny55ZBHNkqCjPvlG2jszAm/To=;
+	b=Wz4VtVkfwxSKpBOb8VEcL6wTN7XJ9lCJ2rMB2OmuLktp3/XiUnQwR7OK8byEpRf71UIT
+	 88pFA+VWzFkJZZDEpOCrpAEHxUFoAm1TkHKRboMeVZ1jiPlhs/uhlLoqKkiW7dB2Dgm0W
+	 OKCcy/uVJNPf1tzbs2uYEWK2ePkB5aQpZgfMaxG55dhRS/kOuKwWMeyphEKh0DkwCBqKW
+	 cg3xAKQsuIiQVe/Q6IlkFdOlTjIkzHpR9CY68Uj0dJ8ulE5LwBF0gxHoh9stEbplyNDAr
+	 gEpuHgKCTK+DB1s6AL8oaijPpM1LiDC1kCOFYRSWgwsImuenunrvsGbZ0c9+kO4oHVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YZtMmtu6;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeBaKaVT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7627606A689
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 17:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7627606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19996606A322;
+	Thu,  3 Dec 2026 18:57:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YZtMmtu6
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5adf7eacdso47949c88.1
-        for <linux-block@vger.kernel.org>; Thu, 03 Dec 2026 09:59:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796320773; x=1796925573; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kdams8HEdv5LrtyWevBquqaZ2RVzxCL+cZwfTGPC6k4=;
-        b=YZtMmtu6pYhrDG9GJaEPJaAM19u7mTQQ2mT8S/je5/rW7vJwKJd1ymTzY8h+JW09iK
-         EYiSQS/TTZtPL4X0l4rCaOkJHILtED7T3rxfOlF3mUKPLP6cuSRnWSDcDrWlcBWd3dBa
-         I1MK21EnaBFF7ivfZakzCw6zHOO9CmBAHkeMNbx2E8B/FcFzmoaqXo6gIvkwXIn4Z6wt
-         IR9s00Y5/se/Kq1j6CL6qkxO4GD9W/1IC9K8t3uu2n1KIfRPborgNIKFgqE6Bgp8siQl
-         knLj/TWDnoMZMB8qL46jpQAGhyL52flWGGF12uq/Iyu8UmKR1pgDZ5bhIjD0g0fe8uRX
-         FusQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320773; x=1796925573;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kdams8HEdv5LrtyWevBquqaZ2RVzxCL+cZwfTGPC6k4=;
-        b=DAG0UIqLR1ULN9klk/65CqjWO+Rp6avt6k8PeiU3Y51ILyPXBW8ZhdAMlW2oMAcP3c
-         PrJ0B0kNdRvAplqwbL110zjmDhPtoBCQGA5T6yq+0DXSQsJ68qzOz0SJosUiahdj5ghU
-         s1tItnLfQLbv11+4W/u/ULAKggxR0oFHq2BZfJFM0m/g/9eMskDMbNFBnW/zOkU/Ne/U
-         DNTTCkr6XTCCKp3w7DL7mmuCFDasOrkPmPNuj9p1ThPYxEep4c4hFUSq1XC7d59AK15S
-         hwjvpuWQXhGy83RtEZhTPpmvgnYANyoFb+MHaWUMDkcqBG1XaoGWx1QqHB35ayhwRCoM
-         m9HA==
-X-Forwarded-Encrypted: i=1; AL+hErGLMR4OnTv/I8rhFQCmBqUJyG7E3dCxXsXDMypQ6T2CFvlkTcDr6t86YkJu2Ji3MVvR64Z5RTfTC9Hcdw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bJd3M6sWM3r3Doqi4dZ9+3J2obY7LKFUVg90CxVQF5T8ZK8i4
-	O0l9e8S491n0jjMGRhtT3W4Ur5W/+Mg/9lMGgjUoFGfWGwsEFCBolXFFWyhlAY9RVp8=
-X-Gm-Gg: AZFdTZflqqTNy97gocEu/RtaL82KLDBfnLJMQKYR9Uq+wUMJJ8fKAgChtLmGk0BfIzo
-	NP2x3bfZ+ivPUEk9yi0vJ4Wcm1Th0Ftu2zy2wAIwIs8uNu1c2bCt1QHVGX2xdSgV80wjPjRtrmE
-	vfEKJ9F7MsHvJRUdWkvPmN7dXBZ/8hzN0mgbqp5oMV6VXc+44puG5ge6/Rs+MiFsjlwY07HSAyt
-	19nNJC9Bz8EbuVUIzdEjTQl/3aNjC/KO+Xpp5dj/+iPga3dmmBsTQIYoKd4s1GkMQ+MTofSUB2s
-	7NUjaT9kBfV5RpvO3Oy99QvI4JrDhm5ejAGzH4/7WxmXV2Hk+Yfgvpk9VBebgPAI1zqtKsWrPgM
-	YcDcP2LgmrS2NHomsAOpSoAiIaZW/ZjQvFwLiTS8PldNbu9aJEdwz12mZh7aTJPGUn2qHjWFEcL
-	1b0QT6908xC9paizZJHKUMy21TwZPOzl6SrpDzj8sNyrIN4HS7YA+0eGcW1v1ny/4Mx169i0Zw7
-	MUpJiyZe7A7bAAtj0x13o5a+M7ivluqJFwg38mYuVsluQjPQTFa+KLlFaBgSsPOM26E2tY3BWDl
-	h/KwFMNJQRbDM3NLOjnNd+Q5z2AkqTI2o5/aTagszwDqYMc2zRosZV+YPdyOaBwCnftUDHrdAaJ
-	zMmSdhMae55mZbJdWYSiw3hCPRZ6EsuDOcSpaWELs/UkFQxI=
-X-Received: by 2002:a05:7022:f513:b0:1b5:3878:aa29 with SMTP id a92af1059eb24-1b55690f9d4mr43721000c88.38.1796320772852;
-        Thu, 03 Dec 2026 09:59:32 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3874af8e2b5sm3851046eec.7.2026.12.03.09.59.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 09:59:32 -0800 (PST)
-Message-ID: <bb6feec1-5985-4963-abd7-c57d5078b1e1@kernel.dk>
-Date: Thu, 3 Dec 2026 10:59:31 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeBaKaVT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD681F00898;
+	Thu,  3 Dec 2026 18:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796324278;
+	bh=QW4oSw5koudLPNkTxIny55ZBHNkqCjPvlG2jszAm/To=;
+	h=From:Subject:Date:To:Cc;
+	b=LeBaKaVT1wzoTuG4gpeSYJJcz752qXesJ1eULFjScaTOGhOf0R+dwKBDtlXJltPDd
+	 7I5rHxEapMNCH20qManxzOYBxRLCqIxw7f3kDrm0xbXUs6bt7FR0y8yhQpLiP4PdaO
+	 MnjLvvX3oWZEMEHQjzkrb69CsH8ND61LN9FJOjrL+XuZoDsgwgGBPT19DinwANLIIC
+	 TFwqG/366x/P9OPSXCykGgSyJWeOiJrGmXICMHEUUCf3lNdqFosPhjt7dfLJwuftx4
+	 NGQQuwwdWjF1uDdgUfPWMoGYCMhaFcK3jQ5unZtI0E7PTgst7S9OrjTyNE+Ru0Tf5S
+	 2m4qdakFK35eg==
+From: Daniel Gomez <da.gomez@kernel.org>
+Subject: [PATCH 0/2] Support for Multiple Atomicity Mode
+Date: Thu, 03 Dec 2026 19:56:19 +0100
+Message-Id: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -93,49 +53,154 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Per-bio cost of BLK_CGROUP=y, measured after 7693e1350b06
- ("memcg: make MEMCG select BLK_CGROUP")
-To: Fengnan Chang <changfengnan@bytedance.com>,
- Christian Brauner <brauner@kernel.org>, Tejun Heo <tj@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>, Christoph Hellwig <hch@lst.de>,
- Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org
-References: <20261203130234.3718286-1-changfengnan@bytedance.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261203130234.3718286-1-changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbU1bjIgr72FY0OkANWkhHWg0h
+ LtLcevyJe+/vwJTdMRwL1aIlBy7MeygTgXg0IaehLM7g5b6Kmtdi5A8Cd96Iauy02RVaSzCrk+
+ ROvc+Us/mx7yYF+Gc99kYHM9j/BxfSWXvTzYpIcXlZtFQVSMhPbj1vIT+jKOHZtu2L/JANXm0A
+ AAA
+X-Change-ID: 20260929-nvme-mam-073f2ed13bdc
+To: Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-nvme@lists.infradead.org, Andres Freund <andres@anarazel.de>, 
+ Pankaj Raghav <pankaj.raghav@linux.dev>, 
+ Arthur Simchaev <arthur.simchaev@sandisk.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, GOST <gost.dev@samsung.com>, 
+ Daniel Gomez <da.gomez@samsung.com>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=5415;
+ i=da.gomez@samsung.com; s=20240621; h=from:subject:message-id;
+ bh=9XFTbrh3RBCKfjx5LAnqLKo9zvd1UMG3mWWDHHk72tI=;
+ b=fFOfG8Cbp0nq594Zoel/fIuOEgalqnJBnMc4ktlnTKPyDdcM5cO+E6a0dNTm5HXFoHOTooXkn
+ Xo1pb6g/ztuCO+nWpUX05Fcl8H09ocO0fSOTGLXVdBFtzVNtBFDeDIq
+X-Developer-Key: i=da.gomez@samsung.com; a=ed25519;
+ pk=BqYk31UHkmv0WZShES6pIZcdmPPGay5LbzifAdZ2Ia4=
 
-On 12/3/26 6:02 AM, Fengnan Chang wrote:
-> Hi,
-> 
-> Since v7.4-rc3, commit 7693e1350b06 ("memcg: make MEMCG select
-> BLK_CGROUP") forces CONFIG_BLK_CGROUP (and with it
-> CONFIG_CGROUP_WRITEBACK) on for every CONFIG_MEMCG=y build.
-> 
-> After it landed, our block/io_uring performance test kernels got 4-14%
-> slower on single-core io_uring 4K random reads: 3.8-7.4% of IOPS with
-> the task in the root cgroup and 7.1-13.8% in a non-root cgroup, on
-> cgroup v1 and v2 alike.  Where the core is the bottleneck that is
-> +65..+172 cycles and +208..+590 instructions per I/O.
+NVMe has 2 atomic modes: Single Atomicity Mode (SAM) and Multiple
+Atomicity Mode (MAM). In SAM mode, as per spec, commands that cross
+the atomic boundaries may or may not be guaranteed to be atomic. In MAM
+mode, commands that cross the atomic boundaries will be guaranteed to
+be atomic at the LBA subrange atomic boundaries, resulting in multiple
+atomic operations.
 
-Ugh... Unsurprisingly, because people seemingly never performance
-test features they add, they just assume it's free. Or if they know
-it has a cost, then the excuse is usually "but it's behind a config
-option so people can just turn it off", when the world runs distro
-kernels anyway and distros turn on everything under the sun.
+This series adds a new block layer feature BLK_FEAT_ATOMIC_WRITE_MULTI
+that gets enabled when an NVMe controller exposes MAM guarantees. In
+this case, and when the block IO requests are SAM compliant, allow
+the block layer to merge atomic command requests that are contiguous
+in the LBA ranges, leveraging block plug-merge infra, and effectively
+increasing the size of the command up to the maximum hardware
+capabilities. The merged command is not atomic as a whole, so it becomes
+a carrier of multiple atomic commands. This is possible because the
+RWF_ATOMIC that the user has requested is honored at the LBA subrange
+later at the controller side when the carrier command is split at the
+atomic boundaries.
 
-So yes I think a series (greatly) reducing the overhead of
-BLK_CGROUP would be _highly_ interesting. I'll echo what Tejun
-said, do it step-by-step, and have profiles and numbers for
-each step.
+MAM QEMU NVMe series [1] covers emulation functionality for testing.
 
-Thanks!
+How to expose MAM to users is left as follow-up. Early suggestions can
+be found in the RFC [2].
 
--- 
-Jens Axboe
+I've also tested on hardware with MAM support, with fio sequential
+atomic writes of 16 KiB through io_uring:
+
+fio --name=atomic-write-max --filename=/dev/nvme0n1 \
+  --rw=write --bs=16k \
+  --ioengine=io_uring \
+  --iodepth=$((16 * D)) --iodepth_batch_submit=16 \
+  --iodepth_batch_complete_min=16 \
+  --atomic=1 --direct=1 \
+  --time_based --ramp_time=10 --runtime=120 \
+  --numjobs=N
+
+* Merged atomics have now parity with plain writes: throughput, latency
+and command count.
+* Fewer commands for the same amount of data. E.g. 16x with 256 KiB
+commands.
+* +1.6% throughput when the link is not saturated (1 job, 2 CPUs).
+* Up to +0.6% throughput when the link is saturated (48 jobs).
+* p99 latency at least 2.3x lower at queue depth 4 and up.
+* 36% less CPU time at queue depth 16, mostly from interrupt handling.
+* No change for plain writes, or for atomic writes that do not merge.
+
+Command line logs covering functionality with nvme-cli, fio and
+blktrace:
+
+nvme id-ns -H /dev/nvme0n1
+NVME Identify Namespace 1:
+{..}
+nsfeat  : 0x76
+  [7:7] : 0     NPRG, NPRA and NORS are Not Supported
+  [6:6] : 0x1   Multiple Atomicity Mode applies to write operations
+  [5:4] : 0x3   NPWG, NPWA, NPDG, NPDGL, NPDA, and NOWS are Supported
+{..}
+
+Sequential atomic write workflows can benefit from the block layer
+plug-merge as the following fio atomic write workload:
+
+fio --name=atomic-merge --filename=/dev/nvme0n1 \
+  --rw=write --bs=16k --size=64k \
+  --ioengine=io_uring \
+  --iodepth=4 --iodepth_batch_submit=4 \
+  --atomic=1 --direct=1
+
+The output below from btrace confirms the merging results into one
+single command:
+
+btrace /dev/nvme0n1
+259,2    3        1     0.000000000  2725  Q  WS 0 + 32 [fio]
+259,2    3        2     0.000003450  2725  G  WS 0 + 32 [fio]
+259,2    3        3     0.000004250  2725  P   N [fio]
+259,2    3        4     0.000005440  2725  Q  WS 32 + 32 [fio]
+259,2    3        5     0.000006400  2725  M  WS 32 + 32 [fio]
+259,2    3        6     0.000007360  2725  Q  WS 64 + 32 [fio]
+259,2    3        7     0.000007490  2725  M  WS 64 + 32 [fio]
+259,2    3        8     0.000008340  2725  Q  WS 96 + 32 [fio]
+259,2    3        9     0.000008460  2725  M  WS 96 + 32 [fio]
+259,2    3       10     0.000009270  2725  U   N [fio] 1
+259,2    3       11     0.000013460  2725  D  WS 0 + 128 [fio]
+259,2    3       12     0.000239642     0  C  WS 0 + 128 [0]
+
+Also tested with QEMU [1], with and without multipath. Under multipath,
+the four writes of the fio atomic-merge job above reach one path as a
+single command, as on a single-path namespace:
+
+  /sys/block/nvme2c2n1/stat writes=1 merges=3
+
+Link: https://lore.kernel.org/all/20260825-nvme-mam-v1-0-afc38ac713ef@samsung.com/ [1]
+
+Signed-off-by: Daniel Gomez <da.gomez@samsung.com>
+---
+Changes in v1:
+- Drop RFC and update cover letter as well as commit messages.
+- block: say what REQ_ATOMIC means on a merged request (Arthur).
+- block: add queue/atomic_write_multi (Arthur).
+- nvme: set the flag on the multipath head.
+- nvme: validate each bio of a merged request (Arthur).
+- nvme: require NABSN, NAWUN, NABSPF and NAWUPF alike (Arthur).
+- nvme: warn for each namespace, with the four values (Arthur).
+- Link to RFC: https://patch.msgid.link/20260929-nvme-mam-v1-0-48dcbe79cece@samsung.com [2]
+
+---
+Daniel Gomez (2):
+      block: add BLK_FEAT_ATOMIC_WRITE_MULTI
+      nvme: enable multiple atomicity mode
+
+ Documentation/ABI/stable/sysfs-block | 13 ++++++-
+ block/blk-merge.c                    |  9 ++++-
+ block/blk-settings.c                 |  5 +++
+ block/blk-sysfs.c                    |  3 ++
+ block/blk.h                          |  6 ++-
+ drivers/nvme/host/core.c             | 74 ++++++++++++++++++++++++++++++------
+ include/linux/blk_types.h            |  2 +-
+ include/linux/blkdev.h               |  7 ++++
+ include/linux/nvme.h                 |  1 +
+ 9 files changed, 104 insertions(+), 16 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20260929-nvme-mam-073f2ed13bdc
+
+Best regards,
+--  
+Daniel Gomez <da.gomez@samsung.com>
 
