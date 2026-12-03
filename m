@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263281;
-	b=Jcpxq1MLFCtiHmy5/akl1Cdm80Puwu3IKr6QA3+g44KZ/YX+w4GsgZFMccyuTJglGcER
-	 P08Oz+Xn5rOAenA4gh7JsTxVIrEE3VR//aZ0aRpSxhLjfNaGQXjBK5iDjvvrRQE48rdVK
-	 cCE+taloj7DHd3HI9a6dFrc4Eu9ZLMe6XUncwmKRr4r7hedkakeVRSoEyrn7NKTuPSSWA
-	 NnoiJlcH9wwK2Lp6adEc1FfDiBRyrt8kt+zx6HbBTAKN+IF50dSyLkaz+oYNX5WB6Noo7
-	 StsW1I3vDhUtw/AY/CRy8IUvE/pTbPaIRGcFfgPsLkn8G1KShyFHRkraog1/ejxzbPA==
+	t=1796263282;
+	b=IeAb5Y38tNYASZNAR6LE+5h55W38dRVlghtRMl0rYbrtiWI5rHDUroTBKtuEDd31+L/n
+	 syUqJ4yl0pSF4JpP9AY4mFPPQwRb/G49cq6/hi3wvSF9SDrpYY3X9iEd1bWbTPwA34B8z
+	 QCuHdWmyFnHDeH7DGNrXK2K2JTKDbYZZRToQxfCD/A16D2Ep8DiIzB+qB/qp9DWFwrwav
+	 HjkyJM8DNLl5PVKyahyzR6kju6ZTGd31Pcj8//6c+vJI5aurcAtJBIUs7TlbrRm52e0ml
+	 L5AyWLvdJZdBKlojlPmwjdwHNEY8xDKhuPKvchGxGrz32mlH4NNryG9RAH2X3qkznJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263282;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=YipR92gMoFCGfwyiZezVx9ubRHF/3zC7o9bOa65R3ys=;
-	b=PZYmUXLXyOxJVwtqAvdto7qkgw5M9twPkU8lXN0g9ZaG7qKTlmbFO5a9syhcMK5sKyqp
-	 AcMrxEYHoCVWHjfUD/6y1JP0sXQq+jqjQdA+edgDOSk04vtpUXDVJW+hDhqFXe+equCqb
-	 /SzvP30wM/DuVh40wvB9DYgCLZH1EHBxqk1D7ucmovYsldKmeLEybh2RpIzSEgbpmsOmd
-	 AfFikyKVC92Cq6ui/FHWGOLO/YdcLdPVYRios/N+KY+A3geLtxxtkHKDSzBpGMz/Xntr6
-	 uE7CV00YpNGdbLTQO9WVwq8WljbhmH6AezpmJTU45F/dL7e7mGzqEVZiEoJ0CL6liGw==
+	bh=UJYm5PysaKkFgIADv/gscBvkxwHeCf2e+EGFgzCSrbM=;
+	b=qO9yjUQQ91H6paG5C3oQRoA1GO2NYTWTKbh9StSWdsWrZggc24acdfjNdKWv/apn0lEP
+	 O3f895rBxUns9H74wQSYFb3fThp+ztsPIGRQ/Tq1aaeHBF4Th2Yfl1sspqWiaYUisUEa7
+	 bsVroX9kFRvCRituZuOxUb98vcOtw+jA1WIVFnV5542dObTVNwAU1C9Q7AmfwKatQeoFZ
+	 3UFgABin4dYeF3vj346Jmlr5BxUvJfWgi8Q9kC40Ir4pYeNjcIANZzmY5HLIqMd+ttfv+
+	 VE5LEzXm+mEA8KUK9VpRb2JTc4/Ayq6B3Tvaeq22zLubCMLn6dLpDG4mLMFaidIyc4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FroLq3eZ;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Awh9waCg;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B95606A333
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B95606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01390606A32D
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01390606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=FroLq3eZ
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Awh9waCg
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXc1Twwzlfl5Y;
-	Thu,  3 Dec 2026 02:01:20 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXd4KNnzlfl5d;
+	Thu,  3 Dec 2026 02:01:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263278; x=1798855279; bh=YipR9
-	2gMoFCGfwyiZezVx9ubRHF/3zC7o9bOa65R3ys=; b=FroLq3eZsjO/bFa/CNLTX
-	si2e5jXKXiaKc7s8HZGIuprDz+AK/hHBbkFQDWgXHwuqo9/nVAQQZeczfbO4PNUZ
-	ktBr0hfTOj2jTN8PQzOvxda+hwHx+I7d9gCSQ4c+/dkmKl4wirE7JpdhpnCi8+bK
-	UKlzTE+Yb8quABbGgOGs7/6syfNBLW7o9CO6n7hM+94LWoxT5diJ4kCK0KzGhcx2
-	z6+xsVRhIYh5YsSJT7+kVG8925Q3D+vQLtywDJen/zjaLFQBNqkUYdnWSvoi7hq6
-	kqdgbGN9h4SDhbPxWIgFO/PGv6NvKMnvyLWSsMjuvKEme7vj9waGW41EoUVnREjC
-	w==
+	:received:received; s=mr01; t=1796263279; x=1798855280; bh=UJYm5
+	PysaKkFgIADv/gscBvkxwHeCf2e+EGFgzCSrbM=; b=Awh9waCgFNN3iN8Zfq4AM
+	b842JgAwacUGHd55m00e8t/vfiq/meM8DORcCl76pL8tmxGILkoAFBn4LcESOzLj
+	yy28c2MTa2Rn0rWCbc0hm1JnJKLVnH/98qHz/r05QkyfZwzg0SoC+R8Yz07bVIMe
+	+PkLMVVab0X4KJo0Y/62USzadbEeA3njDj7pRgDgHmJzboIuBsnHG2bmYdMd4i/h
+	ZKtCc8LDXB/v/k+TNQR8A/hsTATA59qsvf8zJgU0U685gHJEEErEOGbzHdcLQgcT
+	G2gQt4MkLYGctrbVNX0gbeZXYKvLxSD+7EFI9+9+ERT5D28qwphCmPVz6aFG0kGn
+	A==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id gmcfKaZFgbYm; Thu,  3 Dec 2026 02:01:18 +0000 (UTC)
+ id o_8k65Z613eF; Thu,  3 Dec 2026 02:01:19 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXZ1dC0zlfl6R;
-	Thu,  3 Dec 2026 02:01:18 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXb2k8nzlfpMp;
+	Thu,  3 Dec 2026 02:01:19 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -65,9 +65,9 @@ Cc: linux-block@vger.kernel.org,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Bart Van Assche <bvanassche@acm.org>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 43/52] block: Annotate the disk_events list with LIST_HEAD_GUARDED()
-Date: Wed,  2 Dec 2026 18:00:06 -0800
-Message-ID: <0d0bd43f93a5364028af19903ec9811a77a9d550.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 45/52] block: Simplify the major_names[] traversal in blk_probe_dev()
+Date: Wed,  2 Dec 2026 18:00:08 -0800
+Message-ID: <855186cbaae6bdb6b02cf67c31d918ca63260ccd.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -82,26 +82,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-All accesses of the global disk_events list happen with
-disk_events_mutex held. Define this list with LIST_HEAD_GUARDED() such
-that Clang's context analysis verifies that disk_events_mutex is held
-when the list is accessed.
+blk_probe_dev() only reads the major_names[] hash chain. Traverse it
+with a struct blk_major_name pointer instead of a pointer to the
+previous next pointer, as blkdev_show() already does. This change
+prepares for annotating major_names[] with __guarded_by(): Clang's
+context analysis verifies reads of major_names[] but does not yet check
+accesses through a pointer obtained with &major_names[index].
+
+No functional change is intended.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/disk-events.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ block/genhd.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/block/disk-events.c b/block/disk-events.c
-index 074731ecc3d2..ce31d62f6bbc 100644
---- a/block/disk-events.c
-+++ b/block/disk-events.c
-@@ -33,7 +33,7 @@ static char *disk_uevents[] =3D {
+diff --git a/block/genhd.c b/block/genhd.c
+index 251a5b07baff..647765449670 100644
+--- a/block/genhd.c
++++ b/block/genhd.c
+@@ -884,12 +884,12 @@ static ssize_t disk_badblocks_store(struct device *=
+dev,
+ static bool blk_probe_dev(dev_t devt)
+ {
+ 	unsigned int major =3D MAJOR(devt);
+-	struct blk_major_name **n;
++	struct blk_major_name *p;
 =20
- /* list of all disk_events */
- static DEFINE_MUTEX(disk_events_mutex);
--static LIST_HEAD(disk_events);
-+static LIST_HEAD_GUARDED(disk_events, disk_events_mutex);
-=20
- /* disable in-kernel polling by default */
- static unsigned long disk_events_dfl_poll_msecs;
+ 	mutex_lock(&major_names_lock);
+-	for (n =3D &major_names[major_to_index(major)]; *n; n =3D &(*n)->next) =
+{
+-		if ((*n)->major =3D=3D major && (*n)->probe) {
+-			(*n)->probe(devt);
++	for (p =3D major_names[major_to_index(major)]; p; p =3D p->next) {
++		if (p->major =3D=3D major && p->probe) {
++			p->probe(devt);
+ 			mutex_unlock(&major_names_lock);
+ 			return true;
+ 		}
