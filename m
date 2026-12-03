@@ -1,73 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796263266;
-	b=IT2i2xkY958l5cUhd0rz8sn4OGegLDYRNliu6aLMg6YuuvAxLjy9v76ujz9r/E6R52ND
-	 jq9+t926MK/HcyDQbJOim2qA2nNPgC9RB+L0zCVJbVlNfKzBD+DbX4HfjWM9+RX4L/0lo
-	 oHj0vPaPtW7xdQj09qoqE15Lc6fbj1QlQCWEd6J3YdiSSzVPqx4eWbjeVTXhajm1cr3RO
-	 svfIWK9Lt1ykA9upctHvyL311/ClJStp1AcWyaAnqSH+/QjKLu9zkyU5GA3843gqrvQs7
-	 OGB97k/di/pTNuSq6V3mQTW4MBgb4puaN9V5htBWT9bs+/Vs+jxJxBfyQbup7AyW/+A==
+	b=LrZH+jeCAsMIL2VJWIy4fVuAN/pSaUWE43Nr95cG1/xqZUppmiudAuyBZYwQoL9vJ/CO
+	 7EGYNgw1Vbr7wf8TUupcKg+PgnW5twjR0Evskp8TEFAjGv/jvJXYDZLWSPYaLwTSqzbPk
+	 38zs0sjsweQR+utQLm6OwF9Sj0QrjdDtwShdbJy1crh4gLTIiSoK8lEBxt0xBe55//H9A
+	 CzV2+ckTRmCkmyVAHz/L2vg2p/xasR5QIMdqKRx5oBEHbGgcp5SQQKi9KoVf6050nQwDP
+	 BMOtacSX8nOKR3qAFRU3FFJAS1DTN3LXLNivAog0aK0KiIywj4X5INDcy0+Kus52wmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796263266;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=airlbaozVyr/trY3caBdVvOeHwOdGRlNzuzrshKAacI=;
-	b=E9vgGZnJPCpwwfgboMUXTZ2ixmOhVRuejwXUdXarecU/X1JvRlSKe+GJhJdzaosAmnhr
-	 n0DGYHIKxF/YOUBHhUT1+g2PXVJfXOB07w5lkkpEfdpmNXmHfRzUUVQqKKqs9meX7vSgx
-	 GPWZhLoXlCUycY8zBluGn/tbZc6204/g7/HWCtvMFhEvzYHj0OcuhfNSZ8dFQRTV2Tb39
-	 XojkhsCrKzSGVGKdLdg5geaBNcc2muFEMpbiG1Rcg6AwigUHng1i8oPb6Rh0hRBgxOsTt
-	 e8Izh1dfKxzIGxtqmf7f1CVbOu1oGBStl3Df2ppyJqC4ikIvZGQuutv7s6qKjcEXpOg==
+	bh=rCV7bdVOGe8W+KwQs9t/jvFby5JGE3eR6jOvaVIjznw=;
+	b=q7T1wkLdjT4g8MY5wiZML/KVgurj51AM+CNvry0SgGDqFRx5+7+cZUllSkKCiMowPlZo
+	 lk2Wl5EwT2jbk1j7iCPBi2OgGzgIeCS74LrP/Fj2gfuYVqJn9qp3VNUp8fApxtaPQf6Wv
+	 Qn3e6HsWVCUYtbWNyLOZrDcaZ/cS4WZPSpFQYAa9MD4zECzViSc1ZeBQ8TQk/bHCgON/S
+	 Tsj2NpGdXjJ7OY/nTHo7oV7FNx7VdA1cQOYN6Y9GlFDMHEXwcbIXrk2KBT93wgXnNJ5nc
+	 kLWOEy7GQFY6o7a+H7yJK+9t8Jl9N85WWm0x4GB1DuefpT3TayQnSCQAlQSbutqGoSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ndiDEDkF;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=jquk4riy;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96078606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7622606A32D
 	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 02:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96078606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7622606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ndiDEDkF
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=jquk4riy
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXK2lDXzlfvqK;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfyXK1yXdzlfl8f;
 	Thu,  3 Dec 2026 02:01:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1796263262; x=1798855263; bh=airlb
-	aozVyr/trY3caBdVvOeHwOdGRlNzuzrshKAacI=; b=ndiDEDkF6QFqrN7BWWYyJ
-	vILUKjfYuECyDFs90kToas7EdmNMFBs/2OH1+oQB/KsU0ikjzGXeMC+8bBoZpXBb
-	bDRvo7mqkNzRRYR7Yvi4DE5Fc4qQWFG1HAAT/oJYeMdGL4nFxVMRbsvnfBCq7SWd
-	qdRPnP5ldgntXp3BGztSwFnZ1+6/44k0sKsLB5ft1/sv8JPgQ29RkSUIQKicvY6w
-	mWeGJCNbMz6NMdXZq+/yzh2h8wRoXS/4ek/toOMo/z2VuUPHMs3A1qag37mj2/+V
-	38C9C93z3qUOChFdTpoHd0dLh+8dTlRGHYmAza2dOuXnY3X5og1lKJ2zN9wk4NsN
-	g==
+	:received:received; s=mr01; t=1796263260; x=1798855261; bh=rCV7b
+	dVOGe8W+KwQs9t/jvFby5JGE3eR6jOvaVIjznw=; b=jquk4riy38HSkl8/bqEtp
+	2HmZv6/Gt3pRWlcRFIBP3WC8fJymVM6ESfutqFy/JiQMIkWlZ2vHD4dWPdKvnY6i
+	aGqk7HuTNP7w5LEXOMRldG2xiwu37lY4VFsGWngEoWE2VTmko9bGJ++kQlU713kC
+	Yx+vnx1nY26JVSuX+Fhy3DwNpZVWNNyOh+sguxXzpB8UBed9djlnqn6Iw4kxgeXD
+	Q7c1pgpgoS9SliktwqG58cBpi8coO3j+AWlhU2DtehydUph8q331BLIHTjQEM2Ww
+	Tqrnu7XyS5e4CnzBXM+qsJRgOuVynAHsY02nBK+r6wXC8zQ+Bt2sDE3ggaR4BXwC
+	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 82smmYS9U2Pv; Thu,  3 Dec 2026 02:01:02 +0000 (UTC)
+ id WhiMns5tFPcD; Thu,  3 Dec 2026 02:01:00 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXG3Ft8zlfvq4;
-	Thu,  3 Dec 2026 02:01:02 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfyXC2jZ3zlfvqK;
+	Thu,  3 Dec 2026 02:00:59 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
 	Christoph Hellwig <hch@infradead.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Bart Van Assche <bvanassche@acm.org>,
+	Tejun Heo <tj@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 17/52] block: Annotate struct blk_flush_queue members with __guarded_by()
-Date: Wed,  2 Dec 2026 17:59:40 -0800
-Message-ID: <afe55f7807007a3ea3e6ed9fcdc1b0802357fb33.1796261587.git.bvanassche@acm.org>
+Subject: [PATCH 12/52] blk-cgroup: Pass q to blkg_create() and blkg_lookup_create()
+Date: Wed,  2 Dec 2026 17:59:35 -0800
+Message-ID: <7efef1329fe63b4b68409d344bb7c772e6c6ce0c.1796261587.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796261587.git.bvanassche@acm.org>
 References: <cover.1796261587.git.bvanassche@acm.org>
@@ -82,74 +84,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-All accesses of the flush state machine members of struct
-blk_flush_queue happen with mq_flush_lock held. Document this by
-annotating these members with __guarded_by() such that Clang's context
-analysis verifies that the lock is held when these members are
-accessed. Leave flush_rq unannotated because it is set once during
-allocation and read without holding mq_flush_lock.
+Make the callers of blkg_create() and blkg_lookup_create() pass the
+request queue pointer as an additional argument. All callers already
+have that pointer since they hold q->queue_lock while calling these
+functions. Use q instead of disk->queue in blkg_create(), remove the
+local variable q from blkg_lookup_create() since it is now passed as an
+argument, and update the stale kernel-doc comment on
+blkg_lookup_create().
 
-Initialize the flush_queue[] lists inside a spinlock_init scoped guard
-such that the context analysis accepts these initialization accesses.
+This change prepares for annotating blkg_create() and
+blkg_lookup_create() with __must_hold(&q->queue_lock). Clang's context
+analysis cannot determine that e.g. bio->bi_bdev->bd_queue->queue_lock
+and bio->bi_bdev->bd_disk->queue->queue_lock in blkg_tryget_closest()
+refer to the same spinlock. No functional change is intended since the
+request queue pointer passed by all callers equals disk->queue.
 
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/blk-flush.c |  8 ++++----
- block/blk.h       | 18 ++++++++++++------
- 2 files changed, 16 insertions(+), 10 deletions(-)
+ block/blk-cgroup.c | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/block/blk-flush.c b/block/blk-flush.c
-index 34220e2dc480..37fe39578b13 100644
---- a/block/blk-flush.c
-+++ b/block/blk-flush.c
-@@ -495,16 +495,16 @@ struct blk_flush_queue *blk_alloc_flush_queue(int n=
-ode, int cmd_size,
- 	if (!fq)
- 		goto fail;
+diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
+index 5b7a32293dc6..453c03d78caa 100644
+--- a/block/blk-cgroup.c
++++ b/block/blk-cgroup.c
+@@ -391,15 +391,16 @@ static struct blkcg_gq *blkg_alloc(struct blkcg *bl=
+kcg, struct gendisk *disk,
+  * necessary using %GFP_NOWAIT.  @new_blkg is always consumed on return.
+  */
+ static struct blkcg_gq *blkg_create(struct blkcg *blkcg, struct gendisk =
+*disk,
++				    struct request_queue *q,
+ 				    struct blkcg_gq *new_blkg)
+ {
+ 	struct blkcg_gq *blkg;
+ 	int i, ret;
 =20
--	spin_lock_init(&fq->mq_flush_lock);
-+	scoped_guard(spinlock_init, &fq->mq_flush_lock) {
-+		INIT_LIST_HEAD(&fq->flush_queue[0]);
-+		INIT_LIST_HEAD(&fq->flush_queue[1]);
-+	}
+-	lockdep_assert_held(&disk->queue->queue_lock);
++	lockdep_assert_held(&q->queue_lock);
 =20
- 	rq_sz =3D round_up(rq_sz + cmd_size, cache_line_size());
- 	fq->flush_rq =3D kzalloc_node(rq_sz, flags, node);
- 	if (!fq->flush_rq)
- 		goto fail_rq;
+ 	/* request_queue is dying, do not create/recreate a blkg */
+-	if (blk_queue_dying(disk->queue)) {
++	if (blk_queue_dying(q)) {
+ 		ret =3D -ENODEV;
+ 		goto err_free_blkg;
+ 	}
+@@ -416,7 +417,7 @@ static struct blkcg_gq *blkg_create(struct blkcg *blk=
+cg, struct gendisk *disk,
 =20
--	INIT_LIST_HEAD(&fq->flush_queue[0]);
--	INIT_LIST_HEAD(&fq->flush_queue[1]);
--
- 	return fq;
+ 	/* link parent */
+ 	if (blkcg_parent(blkcg)) {
+-		blkg->parent =3D blkg_lookup(blkcg_parent(blkcg), disk->queue);
++		blkg->parent =3D blkg_lookup(blkcg_parent(blkcg), q);
+ 		if (WARN_ON_ONCE(!blkg->parent)) {
+ 			ret =3D -ENODEV;
+ 			goto err_free_blkg;
+@@ -434,10 +435,10 @@ static struct blkcg_gq *blkg_create(struct blkcg *b=
+lkcg, struct gendisk *disk,
 =20
-  fail_rq:
-diff --git a/block/blk.h b/block/blk.h
-index c990d8f000c2..b60556e482b2 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -34,12 +34,18 @@ extern struct dentry *blk_debugfs_root;
+ 	/* insert */
+ 	spin_lock(&blkcg->lock);
+-	ret =3D radix_tree_insert(&blkcg->blkg_tree, disk->queue->id, blkg);
++	ret =3D radix_tree_insert(&blkcg->blkg_tree, q->id, blkg);
+ 	if (likely(!ret)) {
+ 		hlist_add_head_rcu(&blkg->blkcg_node, &blkcg->blkg_list);
+-		list_add(&blkg->q_node, &disk->queue->blkg_list);
++		list_add(&blkg->q_node, &q->blkg_list);
 =20
- struct blk_flush_queue {
- 	spinlock_t		mq_flush_lock;
--	unsigned int		flush_pending_idx:1;
--	unsigned int		flush_running_idx:1;
--	blk_status_t 		rq_status;
--	unsigned long		flush_pending_since;
--	struct list_head	flush_queue[2];
--	unsigned long		flush_data_in_flight;
-+	unsigned int		flush_pending_idx:1
-+		__guarded_by(&mq_flush_lock);
-+	unsigned int		flush_running_idx:1
-+		__guarded_by(&mq_flush_lock);
-+	blk_status_t		rq_status
-+		__guarded_by(&mq_flush_lock);
-+	unsigned long		flush_pending_since
-+		__guarded_by(&mq_flush_lock);
-+	struct list_head	flush_queue[2]
-+		__guarded_by(&mq_flush_lock);
-+	unsigned long		flush_data_in_flight
-+		__guarded_by(&mq_flush_lock);
- 	struct request		*flush_rq;
- 	struct rcu_head		rcu_head;
- };
+ 		for (i =3D 0; i < BLKCG_MAX_POLS; i++) {
+ 			struct blkcg_policy *pol =3D blkcg_policy[i];
+@@ -469,19 +470,19 @@ static struct blkcg_gq *blkg_create(struct blkcg *b=
+lkcg, struct gendisk *disk,
+  * blkg_lookup_create - lookup blkg, try to create one if not there
+  * @blkcg: blkcg of interest
+  * @disk: gendisk of interest
++ * @q: request queue associated with @disk
+  *
+  * Lookup blkg for the @blkcg - @disk pair.  If it doesn't exist, try to
+  * create one.  blkg creation is performed recursively from blkcg_root s=
+uch
+  * that all non-root blkg's have access to the parent blkg.  This functi=
+on
+- * should be called under RCU read lock and takes @disk->queue->queue_lo=
+ck.
++ * must be called with @q->queue_lock held.
+  *
+  * Returns the blkg or the closest blkg if blkg_create() fails as it wal=
+ks
+  * down from root.
+  */
+ static struct blkcg_gq *blkg_lookup_create(struct blkcg *blkcg,
+-		struct gendisk *disk)
++		struct gendisk *disk, struct request_queue *q)
+ {
+-	struct request_queue *q =3D disk->queue;
+ 	struct blkcg_gq *blkg;
+=20
+ 	rcu_read_lock();
+@@ -516,7 +517,7 @@ static struct blkcg_gq *blkg_lookup_create(struct blk=
+cg *blkcg,
+ 			parent =3D blkcg_parent(parent);
+ 		}
+=20
+-		blkg =3D blkg_create(pos, disk, NULL);
++		blkg =3D blkg_create(pos, disk, q, NULL);
+ 		if (IS_ERR(blkg)) {
+ 			blkg =3D ret_blkg;
+ 			break;
+@@ -915,7 +916,7 @@ int blkg_conf_prep(struct blkcg *blkcg, const struct =
+blkcg_policy *pol,
+ 		if (blkg) {
+ 			blkg_free(new_blkg);
+ 		} else {
+-			blkg =3D blkg_create(pos, disk, new_blkg);
++			blkg =3D blkg_create(pos, disk, q, new_blkg);
+ 			if (IS_ERR(blkg)) {
+ 				ret =3D PTR_ERR(blkg);
+ 				goto fail_preloaded;
+@@ -1512,7 +1513,7 @@ int blkcg_init_disk(struct gendisk *disk)
+ 	/* Make sure the root blkg exists. */
+ 	/* spin_lock_irq can serve as RCU read-side critical section. */
+ 	spin_lock_irq(&q->queue_lock);
+-	blkg =3D blkg_create(&blkcg_root, disk, new_blkg);
++	blkg =3D blkg_create(&blkcg_root, disk, q, new_blkg);
+ 	if (IS_ERR(blkg))
+ 		goto err_unlock;
+ 	q->root_blkg =3D blkg;
+@@ -2130,7 +2131,7 @@ static inline struct blkcg_gq *blkg_tryget_closest(=
+struct bio *bio,
+ 	 * time, hold lock to create new blkg.
+ 	 */
+ 	spin_lock_irqsave(&q->queue_lock, flags);
+-	blkg =3D blkg_lookup_create(blkcg, bio->bi_bdev->bd_disk);
++	blkg =3D blkg_lookup_create(blkcg, bio->bi_bdev->bd_disk, q);
+ 	if (blkg)
+ 		blkg =3D blkg_lookup_tryget(blkg);
+ 	spin_unlock_irqrestore(&q->queue_lock, flags);
