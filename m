@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.143.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796290111;
-	b=bVZ0R48y0ItPbUAl07WQwPkcGY4B1QW1XCGhbVMN++noBdzNeAVH/FyDAkawwD9BIDi6
-	 Xq5pcfZVPwjYbAX2YOVTAlvY44tMvyeGcKtfIzzdnaj1uvBPmEkfW48o9Hkbw4t1rjetB
-	 BZwOmJt7bl03r8pMVHA3xWexu4ZwptaGKipWlO6gNnm4BwtUuXYBUwtCr1hc054voQKTd
-	 q+umDC2lAn3e3A1IzwreT+ma0Cl9zVu44nIVNlkYOQomrz9H6Yc1cDZCCL9Qd7wFXs9wp
-	 f0mof/EyehGttiWhjlTri1dIUpsc5p+j5qWdg8R7nQ/aP5WdN7xBpmQq7BpLygTqKbw==
+	t=1796290109;
+	b=Q34OauiBznfJVGn3V/+yVcCaiAKRWNJMn3YfkXVAIlc0uzMy38h6L5bn4TVgOk0YLDRN
+	 H/rZe8J6gXXPR7mpW31nui2HZlN4iWbrFnqZFtnHLUAdbwxVHaEaCCzYVYmV5uFW9WJP6
+	 0ZiWdXBEoYQc+zl3FU2NPFIdg1dC7S1LzB2QzWBmCq7OZrf8LpYJc7dtW1DKYoqJv2u3j
+	 qGIncSkJI7UrQXX1AV2SEZ5Z65X1+LJb//gGisMTxtotTTgM+DxXSbk4UN1/5rQvxYC27
+	 Bmb07ilZxefnawO71dWEpiYuCuy/2mdKRSgEGytxAmlnD/HORDtFrG4Od/81X6J9UVw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290109;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -29,74 +29,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=H3p0WcG9td44nX7ITL4uY55U5jPSP2iNKpK/gOdp8gU=;
-	b=M8Ssp5cX/5zOV47j19NO8EOfI6mycdBmA1h3lQ0J+3IoJVBa24Q+60JkpTrSIB+V+iOn
-	 pMcU7Ne6JfIXoubmQ+eX8qIFY0FNvCnHWarHNtp6hxYes6WbKGQEzjSLn21aLljn6AFXj
-	 ZGnTKE8UsHNe40m/Rc1iWAF6DZaTw5ofrVtulJo0hAWG/cQZtQVRsAflJ+D+Tzga3+ZzL
-	 dVu/5/jAlhq4oc/pmpPXBFZ0QRUk0isQDGvr+Vgc0RY2Cbnu0o+3C/7XwH7PYp7hyVqPH
-	 aphmK8WJnEm4P5cAXlTd3F7m9GUv5BNYqWrBiu6zAmXAluyuxs90IRudP3XJZp3ObKQ==
+	bh=j3v+57QaF/1ozEw3zb99Pt5Y2MBM0Ne8zNxJe3A3uNc=;
+	b=keh7VdThCmqY0Agk5UgfVQTmwbyNAPEtAECAv/E783VocBLmozub8nlTlPI/sJL0a9M6
+	 +vNS/8Mr2PAVqucE0GBiB1HaL6fS6VF9vfnRhwk/wd1fEsFg5IxjRvh4jbNW4cJbJ3jp7
+	 eWJc+ivzEpM+yEmUTpu9bGMLfSpe7qjJHaqnHWywnrRsomdQfnHHRJAW/z0b6qJdbIklV
+	 ENbXYj2MWY3QgLfpTvPPS/VA4f4tHe/rSym/29EpAx5Wloo/EX3RLNo+Mwf5NOoePrhU8
+	 kibgKUOq1uF3u2Bzm5fD9sZbNpc1x0WahSORSGxnB/z20Ce4DgUUfXKakW052rOk5dA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=pEaieRQf;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=MolhSiUO;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=XE63TAwO;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=jsbxD1xJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.143.124
 Received: from esa2.hgst.iphmx.com (esa2.hgst.iphmx.com [68.232.143.124])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38D8606A332;
-	Thu,  3 Dec 2026 09:28:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38D8606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA7C606A322;
+	Thu,  3 Dec 2026 09:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA7C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=pEaieRQf;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=MolhSiUO
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=XE63TAwO;
+	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=jsbxD1xJ
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796290110; x=1827826110;
+  t=1796290108; x=1827826108;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:content-transfer-encoding:mime-version;
-  bh=NzUrXyp9ooFM/If4PKyrgQdu+1rHXbupq+3IkriBkgw=;
-  b=pEaieRQfJZUHB7XBA5AmtWm1nGQ7t/IE/nCe6rOd6CTAI/OAFJAjFwcc
-   ARmuXouunczIg9Ih4rT2xZrP6G5Ud4/IYPYcYpbDfOLDREI+6tsvp2f13
-   tLAy+I1utg33wEMwOxMcBtewHq1OVjAJtxxYLV3O2mgkq98aHBPR4aUfA
-   VJzmWci6oHcClSc/QYJq9MYxlxt3Oh7KZgdWj6wjQK4lEcuFtpKbJnFqB
-   KSxBTBrkbe0TzPTK3mofgb7zipJg6whwvgGvCke44nlj/RAFDODMrTuAZ
-   C2Lai5g0mook/EZ4va749g7DckJIpmOp/BM35ewOreyPGd1aYQDAB5WAG
+  bh=6v4UrPNHyiHYUa/74YJ53PQYDDJh4QYBLPs4Q801jws=;
+  b=XE63TAwO9zCmePvd6wcnrZk1eAUfCXMdeB2raZbPyksesIQQWbe7aJcf
+   4Xj+zXOfX9W5rfM4/QH3W7CiKxEDlgJy3mjOIAfGaFjpj5DsAAFVXy3By
+   M778NSvftiM5fHMru/E8P8KchJpPSMHakWgNnoGRQDIee5BYzgxmH15O/
+   KftcW1Fn8BWRUzOqFMiTFXlXVjd9DalAX80bRindINENQmPgMsdYgtZ7p
+   UpHn8qiTnci98VDATiM+7Ynbu6nzjOgYTUs+oYY01QY5RkFDBcslU4EMQ
+   hlbaS7f4Uyjn40f36H6E4Fg+2RDPSgROSMHv9tPPayVcsCiBklmgMHkE0
    w==;
-X-CSE-ConnectionGUID: FwSxoPfGTxKqImjKptzyxw==
-X-CSE-MsgGUID: gyrThLK5QkO1JO9aohkFyQ==
+X-CSE-ConnectionGUID: 49vsgt1GRXStVeyl+JX21w==
+X-CSE-MsgGUID: AqFoJOtQRLyPTC4i9Pka2Q==
 X-IronPort-AV: E=Sophos;i="6.27,248,1786982400"; 
-   d="scan'208";a="163374565"
-Received: from mail-southcentralusazon11012046.outbound.protection.outlook.com (HELO SN4PR2101CU001.outbound.protection.outlook.com) ([40.93.195.46])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 03 Dec 2026 17:28:29 +0800
+   d="scan'208";a="163374560"
+Received: from mail-southcentralusazon11012040.outbound.protection.outlook.com (HELO SN4PR2101CU001.outbound.protection.outlook.com) ([40.93.195.40])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 03 Dec 2026 17:28:27 +0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rz+X5HZobo8hJCZztH/9gBSR5H0Cj5YZaaULqX6yr6v5Shk/x634hBBbLdv+FTuJagpgG5bypLftYguq7LQ8Js0ck3RRqzcxzAU702h53fZmWTaKdAYGdiRWAMxKySsPy7XbYwtxPF93IC+i9IG2yORXWjfeDNnTrBTwjBq4h0I5L1tK+iTKHrG8ZP8m7K7/AzwuiRaSrYS4P9tn6FaYRxY4JJd4H5A7589rcu4WmzgWnSwnq3m8I4R5924XzY1YdVxRzsODik2IebZJcZNWrq9OptbCNLMLxY5M1Ej8YY3FXFa05Dcz2cllcJtbx/pZVv26vPmmUB3y5xPFOSZAlQ==
+ b=t4qeN1M/Pbfq1UwMxZznOPKPrZxs/xYiI0/dUkfJbMy3BM4fRJNXe7Qu7jv3hisbGZECdOhjXqN18AQYK4X4U9l+GOWjLMsNzTM11ujSGzrHLGMcz2upnfSFxtuhPfAEZjiYy/puI2+p4Vaj5Ha6WIrpCBwhotWSMFqm1YgA8adUAc/oeRanzzhu6o/0Ux73/WVL+boeR7oMcGIub8vh1B9lH9Lvnsm3qLJmCgOqK4j19eF3OjirwpQA47jgj6DJEHiu6PJyfcbHLMRK3nmYMyR7zOmpjG+3gCKi6WLyPY194A+v+w2+ruDwkEv5Tt/l99sdFda3Nr4gXHjL2L4CvA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=H3p0WcG9td44nX7ITL4uY55U5jPSP2iNKpK/gOdp8gU=;
- b=swhRle8hRv1CHFGtwxZp8EDsgUog1A0Zq55AD1Ez/DkdslchXh7KL7PSwXHd9Is8R46D9qDYisP2DZeeOvuLBjncds8lRxlr96zeO0ZqE3X+JwVrwRYRHuvR5KJicJJQSOc2b8ZhFDNlXJQIFfYOK8e97+qD6vWP1eG8zwUxjraA3IZhPZHe169oPR/lSmVY1ADigUd78r11pm48K0EfuYg5qwIN9IGLntIo6xxrc45BHPyarUJzWdO1qvBRXdipRwZKn7QeKretoy3EohBnh0oNso5xHaL7wyEJVQQD4A3IIpppo3rWYirWbte0bLxg5W/B8ClfbzeCJ95xWZ9wtg==
+ bh=j3v+57QaF/1ozEw3zb99Pt5Y2MBM0Ne8zNxJe3A3uNc=;
+ b=Wl1+p9gjABMZMwJUQiIeneWr3UEKyElIaRQztgBufyT6dMZwPzU23PuAcynaTC6tJaQxfQn9j5xHEJ1F72jjKNQfYTIz6txe54YVlVhqndq2pwfFJJMh4d0uq9f9gWgnIbQ7xc0elBpZORiiQcMzM1VN2fI/G0ncxzWTwrp+9DGXsP9+zV9z94qjtudmWpstwBHC1plzZHN+smL2H+Z8wMnLr2saQ5hFCnOXteq7uUhmCtiGuUulnAk9RZEyA65gaLW8ggPM7jHdRXuOPW3tmUFaml+mopAx2MPJ/YxniRhaqN0CXLMcyRkrHhQcXhR5uUnsiHOvWJIoxhirg3ch6g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
  header.d=wdc.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=H3p0WcG9td44nX7ITL4uY55U5jPSP2iNKpK/gOdp8gU=;
- b=MolhSiUOwpNtUkE9Kv8Dxisgm2A2z0xoHKWSrkVbI1VXJqgnW5WpifxoGXUGoSiadqGovcxAnShDUAYPvfBl05XYZOxR9nEzWWZjENGyRSes3hFMX7nFeetauVcVFN/YAmtxQKUCBKr+dIXvn96h6A2t1IfgzuzoC88hN3s05Cs=
+ bh=j3v+57QaF/1ozEw3zb99Pt5Y2MBM0Ne8zNxJe3A3uNc=;
+ b=jsbxD1xJYrGpCl7129SgOMEOI5jdfVQEv3dTzuLxT43xJE/ptq2KrppbZ/K9/aymRwLaAJnEUcCjgqK4F4NJcnq9TPVMPAuItdK4OHwuO0GhzEHmWSwo1PHxhuNCmBU8h2jmR2BB/gEVMSdWeOIUc29knEzu6POwPplhFFqADM0=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=wdc.com;
 Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
  by DS6PR04MB9917.namprd04.prod.outlook.com (2603:10b6:8:368::24) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 09:28:28 +0000
+ 2026 09:28:26 +0000
 Received: from SA6PR04MB9447.namprd04.prod.outlook.com
  ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
  ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 09:28:28 +0000
+ 09:28:26 +0000
 From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 To: "axboe@kernel.dk" <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -110,9 +110,9 @@ Cc: linux-block@vger.kernel.org,
 	"Martin K. Petersen" <martin.petersen@oracle.com>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	Chaitanya Kulkarni <kch@nvidia.com>
-Subject: [PATCH v2 5/5] block: add ioprio to the bio based tracepoints
-Date: Thu,  3 Dec 2026 10:27:48 +0100
-Message-ID: <20261203092748.1960101-6-johannes.thumshirn@wdc.com>
+Subject: [PATCH v2 4/5] blktrace: decode ioprio on ftrace block tracer
+Date: Thu,  3 Dec 2026 10:27:47 +0100
+Message-ID: <20261203092748.1960101-5-johannes.thumshirn@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
 References: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
@@ -132,236 +132,176 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|DS6PR04MB9917:EE_
-X-MS-Office365-Filtering-Correlation-Id: 359deeea-0277-46dc-572b-08df511fc9c1
+X-MS-Office365-Filtering-Correlation-Id: f13754d3-711d-4619-aaf9-08df511fc875
 WDCIPOUTBOUND: EOP-TRUE
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|10070799003|23010399003|19092799006|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261022115727099003|261022113327099003|261022075727099003|261022105027099003|261021135927099003|261021133027099003|261021130227099003|261021121427099003|261021123027099003|261026140227099003|261026130827099003|261026121527099003|261026135527099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|10070799003|23010399003|19092799006|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261009223027099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	q2ugCfwsuVXpEbr0KFNgn3yksEZLErAz2NNyjYyIOrRjCyQXnZN79Tvsxk2VlQrdBZHCPbbQwPLAyFGulvBututKHFoKcikGL1fvsskBhdUNdhoMpfIC4L7jnZNaqr6sWOIea5LNCQWUdOcehmMO7puQKRs016t4p58Qv7wRZ//MhcQC95RBw2C4dVozTESBEzZRYSRGiYHT7OT6GqDNtrPvBp3k7s4VD2k8d44TFqvQHMY0aoM+Xz7c3jUC2UlO1qJHxmuKnoYZIjrecJz2CG8WR4sjOg+254Csg8ytHscDhArHkw2nGps61IE5uy/2GS1Vic7qbtfZnrG/euuw7WsBffL5n4hiX7cOC/xavefTVTnTe9Nfa1B4Hf4k5o1oIa8UvXRdhkf0zkFQsBocMqGPpEoLV7U1nwK8snj/REPDBb4v10Fftf/hSV7bURaoRzABQrt3+wUeSRLwohgk+OW9gWjIPDfvEc5c8VJMhQTkIOhtEbYyZYx/+6q/rJaZNqxPnS7cmXv8kAaDyqjUXjHoWMuRcK4t3mR4UcV+7HYSte7c9nMwOc9ikAIRJLPsvdqnHXiweTbrMz5n2Leux3E8lVQYlIXHHWJQV8qK9yyjY06PqihDf+lGjY5dDDVilRVZxVDgth2CgQMX+dz5YnMTzymBYBZF4+IzBb73mcg=
+	s8u31IQmda6cHmmHpTQ3ZwzjPSifiuc94YGPOsVquFYtARuW7/k8kSLSdfyPVXAHtLeL4ywDWHKNO8VkRn2Cvcg0wfYkre6rw4WRP2qt7muncO34oetrjPkUt1qE62OmewxYd0lKK3dSJ5Qg4AE7bJ+nVSlpVoXz+OMYdJtaboas0WgJZycWOo/wuEF1IEF1/FrWtmt1lwiuCNmAZ/d20lugc2OyAG91/6y4y41ECAEfnosRbHHkCelASl4dcqiuxd4mMKLyxyQr/Vw3N/3ckfs2JwpDnlQDJoS5J/UpbrXUmgkGhFEkWoPF3ivj0/IGVw4ij6sVcp2LPHQoA/DNKsV8odQcqkLF2LTsOSeDvvhFZbjyIV/sjBBakxjsxoNEUdpnhyPJP+qoA54aNfuYyB3pFk/Dvq5Z3gZPZ8BjZeRy9QN4JAK0oE4XQX5oaJ4HXG64DUW1hIgZOjPYCHG2HVSfeyFGvClB5FcMKJlQzDzcijoBFu2O/X5Zf9i2XSMu+jAIzxFNqCnH8r0bRtfOk1+PCqHIljHizVW0kZWYxnOrlrYecxriFhH0syWqh/KKFKqwmLgddy/c/lVZAuTJtLH16t0Jc379AqtO2naCLz8APBUTWqUp1e4xx8HmhFfIkvXkghG9OQKIbEA0gXlVSfdmcet/iRnmJ9UpWp6VAKk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(10070799003)(23010399003)(19092799006)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022115727099003)(261022113327099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026130827099003)(261026121527099003)(261026135527099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(10070799003)(23010399003)(19092799006)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?kYF96PM5HGECnrPEf2ZtmAJrk83zo7lud5LhkaPxodHXAGgBICU7A3FoxXi6?=
- =?us-ascii?Q?OVmtNp2Q4VM60Np3yP/5G7U54/IQLiVAbo1tosXRo/NEMELmAM6qZBB4v1TX?=
- =?us-ascii?Q?dWyPSW6ZtBTBJOinTz+MA9QTBmCez91friugjOkiCY11BA5outRK5L4aCTGf?=
- =?us-ascii?Q?hOQRIGwliXaBjodQY1E0EFLc6fGrtjwP2pbpmlvR+z9YP+aSw8CWx8mPv4Nh?=
- =?us-ascii?Q?9r5Xpnjf9ebs1SE/nNYHudGp+Yhdvz0/8xbw8rApSbACrtuz5UjDB0KxoUHS?=
- =?us-ascii?Q?3s7z9Jr1p1w7myigVeQuMI/lpUU0auNtzXiQFL0ZHGDrZ2XmCl4Cs+04UDH2?=
- =?us-ascii?Q?GMlloJ/tpZs/+CDBJyJAxDQfmuEsgfcza2QjY7wBvQtXVYfJMhSFxKXLjIzD?=
- =?us-ascii?Q?NVDKryURh4YZGzXUk2wjhhzGQtrVZ7KNpXKLqQ5xVpiSfRW5hZxrwqY7TiMy?=
- =?us-ascii?Q?n9hBRUDF1m9XSCXSLiAo+Lu2VXofQcwUWSzNQWux7R5u5h2XzEFvtfQBTH3A?=
- =?us-ascii?Q?PcHr44peymX1WBrPInNYxpO211g/J1I4SUs2ndjqiqGIvonjVOSwm0QYQHUy?=
- =?us-ascii?Q?OWXolX5a3gpviYkTXvqDJ9Yw4jrEdd1LWcHXHgT7OdZ055GesR9v9j7MWLPT?=
- =?us-ascii?Q?kDT69ld07q2A39ywaQXma3TnWv+iMQGMOsbzXDOWSOdT8hXq+xMtad1/aZH6?=
- =?us-ascii?Q?fMhZO4+XRVao0BIK7fnDdYZp4b7zUhlZXZtYMyT9+20OjauNXS3K+hM5uE0f?=
- =?us-ascii?Q?UkdVbYd+k0Kt0XpPe4kmT8efZGSdNAwUcgASW7O/My7AS+4mGe9ukO7fltc/?=
- =?us-ascii?Q?HgFL52VidqAI0bGQNz/cPUJoauYA3Mxw6js3dG3xqv8XAhgudzuLRPbSH+UY?=
- =?us-ascii?Q?Qv7OaEngQJWjDg1PzVzVRh3aUnQIgs/3kuWfgTZuUPcZSl353z+c2jAd97Fd?=
- =?us-ascii?Q?17kLCjdQYnvIyOkq5HvSGZrg42eDKB2zzDFW+VP1fafAmOTDTW3SaGr8EObs?=
- =?us-ascii?Q?jknZ0laMCI9fB+GhYo8FkbMYegPKhTQTkyWWUlTYIuiQNFWkLii6ZRd6Vkou?=
- =?us-ascii?Q?CqKabb1P/Yomz3baOmjLg0YC6hdoj0XHJDH3sa+jHKk0OhuPVNw77JjDRhQS?=
- =?us-ascii?Q?z+VHwcMZMk3ot/P2+EJ99fMvrhYV3TEsIpPzxXqUxw+ubXMLbrDW2mY61wve?=
- =?us-ascii?Q?zErL50J9zuLiQ8HmSqGmQtZswsGOa6KctNNxzIaKmO9WbbRRPbPXR3aUbyqT?=
- =?us-ascii?Q?nrYc4y7KusFwKY+XLGAli7Q5YbT4INtEoYJbQuAd7vtF4Rau2h2H0z6c+Nuh?=
- =?us-ascii?Q?Sn0O/YtD/k1QRq0Ya1UEcu1uJYSwhZ6No9O9nxa41NtpDewiltRBAuC0GvnO?=
- =?us-ascii?Q?N68+oBluQ+HUrQGHl/Zh7c64WAzXCNoWr4KHLvoT4KTs1w0VsFRIjcNs+rX9?=
- =?us-ascii?Q?epu0pLJROEsqTzljBPIJu0VKrMHsGMFIZ0ciKInZ84ADD54Kn4sjuspRkuwa?=
- =?us-ascii?Q?04q1PcJ0dmnKt84i7p/dEAVDrcRC1Yks5xn0E8O5PbeaM5fzAVCpHV2EimIg?=
- =?us-ascii?Q?Wf5BuTXo6qdiYW9rg9sDxTV6Fs3eQ3WEM+BIwfF45nl2OH3fth/GYuIT3XdX?=
- =?us-ascii?Q?mBAwnC9d7jk90Erj3rR0SlriamHTyHMVjAbgECLJ950eszGnxb1XYLB2iXnJ?=
- =?us-ascii?Q?yXnkAz086A7hbHpWPKvWG1rTTddJz9rtcuw70So6uGcGLkaic7I1GQ8BG1P7?=
- =?us-ascii?Q?obhEw02oHGUKTzxO3bKRvROVXjSjkgf714QR7mmgblfwjpUxLET16XgjilML?=
-X-MS-Exchange-AntiSpam-MessageData-1: hQZJG0ddGxA76mLT1jUv79iAEhWpxQFbYBo=
+	=?us-ascii?Q?Y+GtIFmmTsOQP34/RpjWNgk3v2Z1YLvV+mQV+pP/rGrVvEixzQb8vnw5xM8b?=
+ =?us-ascii?Q?OH+JlRgsj9pK6+Rf0NWfLOkIkZ0kcaGBrcv5naA3Q/Rc3yhdp9c2pam+79pH?=
+ =?us-ascii?Q?cyQGDZPVPj+nV8oPiglph3WHdgIvkOM+LyXDPBj8gs4FwM+AuRY0PxV7OB4P?=
+ =?us-ascii?Q?kl2l2GAigBG2QZMeySlF8A2OMPU0uXm5QtQmSbtl4F68GnDpxFJSZgn1D0P0?=
+ =?us-ascii?Q?OpLg4tGq/BjjXRHb2KDNe+BY3iPsrTCvH/TxEOwxNmCWkdpEFFfgCQIOFYYu?=
+ =?us-ascii?Q?B02eCvTtOAtdK/iv9TSKmS5gxqhh5goqAZKPWmMogV2BCSDV8oyeL7r24mDi?=
+ =?us-ascii?Q?FQSTu5lPqYfZjnUMucYJZ8Y++WvVY0H1y7LHpZuafX9dcrwjczatpYSFXOeM?=
+ =?us-ascii?Q?xpfhEsqLlprxV8xbME5B9x8zo6UlZGQE7NYZPs+nzgGNnASh80UpouNd9t/7?=
+ =?us-ascii?Q?TG/l+Yb2L6nqoavPvlrRpwNTPnAJZsRUIOf2ddXgQQ+oxlDSmx+HZebIMAe8?=
+ =?us-ascii?Q?l0IKY9avmZbhATIXZIjjqKaPRtUJglqjuYCcWyJL+KYMAxp1mDBJm/6DSY0j?=
+ =?us-ascii?Q?z4qja6Ur1G8IGW7zmgL1neHv3NsR6dbCviHp3jXQjpxc8X2H4Lmzi44lh3a0?=
+ =?us-ascii?Q?ojUWsoUPldMtQwDd/WfmUgQW9u2thIjIftcAq3XqRAchpL90EQBC4tRkvRg7?=
+ =?us-ascii?Q?/QAqP9qgVLIxrcQWOcY3DBL/9E/euApz4ivpxoEnJfx4Oim/JP7JFs/cYc7d?=
+ =?us-ascii?Q?E3s6hXfVJLlFd/jKKv8wKqcfFh1AOHjCef4fHqEuksUHesrF1woJEKNnhLF+?=
+ =?us-ascii?Q?XGnG9G9n3erAANKIYDXkUGw4muMgrBXyF5q1dR4BOoKwZ5v8iNa9lSKVxh8+?=
+ =?us-ascii?Q?wylJSJHI3FpQvPLuYfyF+P31b5bsgssQspv1DjWAyHElcLOVnPaM6Nug8onu?=
+ =?us-ascii?Q?lwglR6uvvSKSXPucRl1SDUqnDNRGIvPnI5CVtwi6acpp3HG2r07RzLFza2OA?=
+ =?us-ascii?Q?1qVRWQmwsCrTDVCq1vKBBf0SC16inba3Ejhcmw116Lj0IPZn/Vntfj14lz25?=
+ =?us-ascii?Q?0yNwg7nTC728Nn+OUvm4jssNqHaZjxHGI+beRZEzr+DSC7Qmli7LpP1KuoMl?=
+ =?us-ascii?Q?xIjvm4ETu7KngiV0s2jsU8sI6RhFI6j7ZuR/2ih7W5EV/axXnWRko/Ms1vtI?=
+ =?us-ascii?Q?MSoEIGNgAv1Kz7jo1wIjBFm83rQi6m62Hnb6uyIua2eqKpM5eqXO0MCFuXKB?=
+ =?us-ascii?Q?q3F/yp/CPYiWlWff9eeMYaKbX9C6LhjxKHp2g7gv2BSX4WmZOaLEuQ7KPETD?=
+ =?us-ascii?Q?+D1mlig1m5yEFO4q+qAu7or6wMZqsqWbIlGoffA7p1K+iK2EJ+TgBBBmJTEO?=
+ =?us-ascii?Q?yi1NhK6dJ66/l8g6gghz4tkodOvnbEGGC+e5NXc8uVzXamDsM2Oop464yPDF?=
+ =?us-ascii?Q?z4yH4210bb2kz/yp+MFyJMDV3dKSk5yJ+PRlHqmrgRjkqqeVK9pJGr4/NACg?=
+ =?us-ascii?Q?twmKqhyN4xeMjFdEwj6b+oqtLIbZ81KKZQN1AU/trQ+4JxdM5UFRVfPQS4e+?=
+ =?us-ascii?Q?sbnwAC3rCc3p3VXlLy79tQjGb7grs4TV7pPe5ADf8054ARJMPdSTmaCAAFob?=
+ =?us-ascii?Q?XGJ8e70LMIMZcIBMYbN+0oJxxoGTavrc3WRla+AQeyEZpH3pDgf0FlHNPaP/?=
+ =?us-ascii?Q?NBTaUz5Iv2bzX8E0okwKzOeTH1L0HJu5PEouvrr8POPL4PnBg5T64HgcTh0S?=
+ =?us-ascii?Q?0aFnqLbKAueesj28nPHev1h8uM0EYKfcMHF1VbmXyTZccW7xo8DORW8mJBsR?=
+X-MS-Exchange-AntiSpam-MessageData-1: j7uV56szECDbj7vXXHrtoD9fneSOkLzjvCA=
 X-Exchange-RoutingPolicyChecked:
-	I9EyQG2fCZu9Y7cJafriUzeA+J45eQE3JAapKObwpbvXPY1ZuK5kTtx+PcM7/dtE3X1y+yaV5VwJOXJbCARImAX/CAqCo2T0wrYzPcRpmCcQuWTS5fn1KoaN2f8u6bQpJW4mgKoZFOlbAXP3l0YAr3cFEojiunk4FnfVLTau5ogIewTJSmw6OrVUO0I7h7uWKhZKcBm/zyNv8HdlMGd4gIvrmrRVz+aD9ocRyBcV6islDfOhA7G5twDhWKB4e4x7PhvBHQRpEwE+nFPPV+skfNlf4deFpjOvjIfNG1IKAoBIZU8eC5tfmRhuc738DdkkNO5zkKRyuQ0AppBpQmLwiw==
+	LWW0U2xS5vsNTWHpcpirqSP0fElKPr6sXpVGQEq2K8hjBOujFJlXBQIOoO0TvKUrTEEuVvcNoSItk5b3kFgPqhGs83OeOwi3BmoRKz2GasAJXHmMj99ZcveOEI5Sfl1tS6LaZlFefqGgRCZlZkGqUCkwJxeKjybcDfODAb30swkgnpvFpt63RONzWcQUxt/oAEZPi9dPOt7axgxXNeqNx3BlnsypnaV2/S9eOMPmj9jan+H8qJEPx6FfrGOAN+nbP9nzctOIpIeiWEiXkHtRUXHg6+GzJbbQpMWxH0Jm3+srCBPcMXWpE8JfsY+D8sS2LEG8FKGDRn4yhfbVcS4PyQ==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	8dnGxNo3gwCM5HeN1+IJrT8zMzDKF98I3d8egy7qlpEKiuzUd3VKc5+q6xY0sq0AqeytGESm8JXEKnxmvvj8j13doC4FBSOsa2Ey+6eg9MiBr1q8xNssi+kRLgFd8P615NZ2jrgGS7486yN3w8OShi1Kar1zG9s4IYrrjfyDWP8hdvu6plFZJPCtz19xEPtoF4PC0XHA09jqFyHjllF4/CiEE4DL+GvLVoyCseIKPAPPEWiTA3QsZhoROp8VcsqMNSyj/1eA5D01vI7R69AZJc2JmMbY1Ih9yw4PbgaXaWxNZjKEgS5yQfHh0Mn6QLh1qMkBVEwZPTCrZN0TeKGJZXKwCzrl5vILrY/ogAfD/PBqKvueeh/ednkC65tFtLuq+PGrqKL3cS4yNJxjFdFYqb6Z/m7AU/6RqJ+tIWnYZBxrlTrFM413AH18jSRHDa5XocwMbLKHIvOPmOQPSWAYAO5Drd+FVhWKLb9SWusSNHwHiuE4LgopAoHQOM37sa6COscrcw4mt6Lfo4WvLOtZob1etDh03Soj96WW+CvOlEEKj+QCaO60YprLzUrHs7VXmBkehVqq/9fWcZWYl3Aby3j3Kdg4VuEC29lbPC9l9KwOZ4u5fZT5MCEWvQ4tB2Ot
+	9RDpgMEHUOg9un0E8R5FeddQWgRTjBGRe/0koDIXskot6iGNGJPuvuw2svsupcq8JVvyKrVQTq6zEZ+onM5e2K+UI1oPGTkSsBL/aCqEpxW5/ZHpEKaDJ3M3cpSrgvmZjDhClykESXRwv9N9ISotarG/ZWDF9+wkCHGUYFkAlcDvZPCYy3MTxkFExb6oRSTbQZXvTUVj9YBanGFHfJWcHaMhTVQP8nIDIdMmgLqzUQx9J1pYdjWvTsVF5zxMfEj65l8rfS9qCrI16m0roz9ZYkv5qyYwPj9ZSpNaDBTGejRzDed8VoVdaACBT5kQzSjVtv7aFgFQinIl2+L6LX8MM0wFB4HzD5JH0CaBI5aghEHfUkSZXuPYW1jHH9aCuvsc/JoT5jeZa2SzQa+2N0+0ruXM9kzNk22TSTYYMZWaIPe1Zdiq96SnFZbvC+r038MhK0aum8wgDddoir4+ZvV6HKg4BQEm7DlVxHbKk9iV0cF574T71EDhZ2eBTmtDTgV77kmaJg0TOSqZGg6qlxPvqkhY/zyP0+rSmqi4Ud5mc5RxI1abPU3h8yMwGSF9IRqOthHD+6QK3QAfURKkntF3BBZa+fYnV6AhjNXBKSvtsa/1FFjcoqBuMEO3y5kAOw9Z
 X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 359deeea-0277-46dc-572b-08df511fc9c1
+X-MS-Exchange-CrossTenant-Network-Message-Id: f13754d3-711d-4619-aaf9-08df511fc875
 X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:28:28.1470
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:28:25.9831
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FCHqMGVprQLxyaTGG9s0gtKCoOTbdRZz5gEa6LzfwZ/NR7q15F0EblnItru6n4BNDgZsOD4I8gYouKgh2HTdZFL4ynTcTyqel+0BMsLHd7U=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1o/kHXC+VCaS7A71ePWXZbiG8KRNmGc5jex3zJ9+w5su1AQHV62rqXKxeVa8IH/8ggB5PSPD4eYrNGHxtDCrSozOBClpBs7ix80/TveIgZE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR04MB9917
 
-The request based block tracepoints already report the I/O priority
-since commit aa6ff4eb7c10 ("block: Add ioprio to block_rq tracepoint").
-Add it to block_bio_complete, the block_bio class (block_bio_backmerge,
-block_bio_frontmerge, block_bio_queue and block_getrq), block_split,
-block_bio_remap and block_rq_remap as well, so the I/O priority can be
-followed through the whole block layer.
+Add the blk_ioprio option to the ftrace blk tracer. If it is set, events
+with an I/O priority are marked with __BLK_TA_IOPRIO and the I/O priority
+is printed as "class,hint,level" after the RWBS column, in the same
+format as the block_rq_* tracepoints use.
+
+Mask __BLK_TA_IOPRIO when decoding the action, and when synthesizing v1
+records for the 'bin' output, which has no room for the I/O priority.
 
 Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
 Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 ---
- include/trace/events/block.h | 50 +++++++++++++++++++++++++++++-------
- 1 file changed, 41 insertions(+), 9 deletions(-)
+ kernel/trace/blktrace.c | 40 +++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 37 insertions(+), 3 deletions(-)
 
-diff --git a/include/trace/events/block.h b/include/trace/events/block.h
-index 9c97a16850b9..5828ed5df872 100644
---- a/include/trace/events/block.h
-+++ b/include/trace/events/block.h
-@@ -373,6 +373,7 @@ TRACE_EVENT(block_bio_complete,
- 		__field( dev_t,		dev		)
- 		__field( sector_t,	sector		)
- 		__field( unsigned,	nr_sector	)
-+		__field( unsigned short, ioprio			)
- 		__field( int,		error		)
- 		__array( char,		rwbs,	RWBS_LEN)
- 	),
-@@ -381,14 +382,20 @@ TRACE_EVENT(block_bio_complete,
- 		__entry->dev		= bio_dev(bio);
- 		__entry->sector		= bio->bi_iter.bi_sector;
- 		__entry->nr_sector	= bio_sectors(bio);
-+		__entry->ioprio		= bio->bi_ioprio;
- 		__entry->error		= blk_status_to_errno(bio->bi_status);
- 		blk_fill_rwbs(__entry->rwbs, bio->bi_opf);
- 	),
+diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
+index f1a3407d36c9..c779263d2937 100644
+--- a/kernel/trace/blktrace.c
++++ b/kernel/trace/blktrace.c
+@@ -49,6 +49,7 @@ static struct tracer_opt blk_tracer_opts[] = {
+ 	{ TRACER_OPT(blk_cgroup, TRACE_BLK_OPT_CGROUP) },
+ 	{ TRACER_OPT(blk_cgname, TRACE_BLK_OPT_CGNAME) },
+ #endif
++	{ TRACER_OPT(blk_ioprio, TRACE_BLK_OPT_IOPRIO) },
+ 	{ }
+ };
  
--	TP_printk("%d,%d %s %llu + %u [%d]",
-+	TP_printk("%d,%d %s %llu + %u %s,%u,%u [%d]",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->rwbs,
- 		  (unsigned long long)__entry->sector,
--		  __entry->nr_sector, __entry->error)
-+		  __entry->nr_sector,
-+		  __print_symbolic(IOPRIO_PRIO_CLASS(__entry->ioprio),
-+				   IOPRIO_CLASS_STRINGS),
-+		  IOPRIO_PRIO_HINT(__entry->ioprio),
-+		  IOPRIO_PRIO_LEVEL(__entry->ioprio),
-+		  __entry->error)
- );
+@@ -1513,6 +1514,33 @@ static __u64 get_pdu_int(const struct trace_entry *ent, bool has_cg)
+ typedef void (blk_log_action_t) (struct trace_iterator *iter, const char *act,
+ 	bool has_cg);
  
- DECLARE_EVENT_CLASS(block_bio,
-@@ -401,6 +408,7 @@ DECLARE_EVENT_CLASS(block_bio,
- 		__field( dev_t,		dev			)
- 		__field( sector_t,	sector			)
- 		__field( unsigned int,	nr_sector		)
-+		__field( unsigned short, ioprio			)
- 		__array( char,		rwbs,	RWBS_LEN	)
- 		__array( char,		comm,	TASK_COMM_LEN	)
- 	),
-@@ -409,14 +417,20 @@ DECLARE_EVENT_CLASS(block_bio,
- 		__entry->dev		= bio_dev(bio);
- 		__entry->sector		= bio->bi_iter.bi_sector;
- 		__entry->nr_sector	= bio_sectors(bio);
-+		__entry->ioprio		= bio->bi_ioprio;
- 		blk_fill_rwbs(__entry->rwbs, bio->bi_opf);
- 		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
- 	),
++static const char *ioprio_class_name(u16 class)
++{
++	switch (class) {
++	case IOPRIO_CLASS_NONE:
++		return "none";
++	case IOPRIO_CLASS_RT:
++		return "rt";
++	case IOPRIO_CLASS_BE:
++		return "be";
++	case IOPRIO_CLASS_IDLE:
++		return "idle";
++	default:
++		return "invalid";
++	}
++}
++
++static void blk_log_ioprio(struct trace_seq *s, const struct blk_io_trace2 *t)
++{
++	if (!(t->action & __BLK_TA_IOPRIO))
++		return;
++
++	trace_seq_printf(s, "%s,%u,%u ",
++			 ioprio_class_name(IOPRIO_PRIO_CLASS(t->ioprio)),
++			 IOPRIO_PRIO_HINT(t->ioprio),
++			 IOPRIO_PRIO_LEVEL(t->ioprio));
++}
++
+ static void blk_log_action_classic(struct trace_iterator *iter, const char *act,
+ 	bool has_cg)
+ {
+@@ -1528,6 +1556,7 @@ static void blk_log_action_classic(struct trace_iterator *iter, const char *act,
+ 			 "%3d,%-3d %2d %5d.%09lu %5u %2s %3s ",
+ 			 MAJOR(t->device), MINOR(t->device), iter->cpu,
+ 			 secs, nsec_rem, iter->ent->pid, act, rwbs);
++	blk_log_ioprio(&iter->seq, t);
+ }
  
--	TP_printk("%d,%d %s %llu + %u [%s]",
-+	TP_printk("%d,%d %s %llu + %u %s,%u,%u [%s]",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->rwbs,
- 		  (unsigned long long)__entry->sector,
--		  __entry->nr_sector, __entry->comm)
-+		  __entry->nr_sector,
-+		  __print_symbolic(IOPRIO_PRIO_CLASS(__entry->ioprio),
-+				   IOPRIO_CLASS_STRINGS),
-+		  IOPRIO_PRIO_HINT(__entry->ioprio),
-+		  IOPRIO_PRIO_LEVEL(__entry->ioprio),
-+		  __entry->comm)
- );
+ static void blk_log_action(struct trace_iterator *iter, const char *act,
+@@ -1548,6 +1577,7 @@ static void blk_log_action(struct trace_iterator *iter, const char *act,
+ 			trace_seq_printf(&iter->seq, "%3d,%-3d %s %2s %3s ",
+ 				 MAJOR(t->device), MINOR(t->device),
+ 				 blkcg_name_buf, act, rwbs);
++			blk_log_ioprio(&iter->seq, t);
+ 		} else {
+ 			/*
+ 			 * The cgid portion used to be "INO,GEN".  Userland
+@@ -1566,10 +1596,13 @@ static void blk_log_action(struct trace_iterator *iter, const char *act,
+ 				 "%3d,%-3d %llx,%-llx %2s %3s ",
+ 				 MAJOR(t->device), MINOR(t->device),
+ 				 id & U32_MAX, id >> 32, act, rwbs);
++			blk_log_ioprio(&iter->seq, t);
+ 		}
+-	} else
++	} else {
+ 		trace_seq_printf(&iter->seq, "%3d,%-3d %2s %3s ",
+ 				 MAJOR(t->device), MINOR(t->device), act, rwbs);
++		blk_log_ioprio(&iter->seq, t);
++	}
+ }
  
- /**
-@@ -554,6 +568,7 @@ TRACE_EVENT(block_split,
- 		__field( dev_t,		dev				)
- 		__field( sector_t,	sector				)
- 		__field( sector_t,	new_sector			)
-+		__field( unsigned short, ioprio				)
- 		__array( char,		rwbs,		RWBS_LEN	)
- 		__array( char,		comm,		TASK_COMM_LEN	)
- 	),
-@@ -562,14 +577,19 @@ TRACE_EVENT(block_split,
- 		__entry->dev		= bio_dev(bio);
- 		__entry->sector		= bio->bi_iter.bi_sector;
- 		__entry->new_sector	= new_sector;
-+		__entry->ioprio		= bio->bi_ioprio;
- 		blk_fill_rwbs(__entry->rwbs, bio->bi_opf);
- 		memcpy(__entry->comm, current->comm, TASK_COMM_LEN);
- 	),
+ static void blk_log_dump_pdu(struct trace_seq *s,
+@@ -1762,7 +1795,8 @@ static enum print_line_t print_one_line(struct trace_iterator *iter,
+ 	bool has_cg;
  
--	TP_printk("%d,%d %s %llu / %llu [%s]",
-+	TP_printk("%d,%d %s %llu / %llu %s,%u,%u [%s]",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->rwbs,
- 		  (unsigned long long)__entry->sector,
- 		  (unsigned long long)__entry->new_sector,
-+		  __print_symbolic(IOPRIO_PRIO_CLASS(__entry->ioprio),
-+				   IOPRIO_CLASS_STRINGS),
-+		  IOPRIO_PRIO_HINT(__entry->ioprio),
-+		  IOPRIO_PRIO_LEVEL(__entry->ioprio),
- 		  __entry->comm)
- );
- 
-@@ -594,6 +614,7 @@ TRACE_EVENT(block_bio_remap,
- 		__field( unsigned int,	nr_sector	)
- 		__field( dev_t,		old_dev		)
- 		__field( sector_t,	old_sector	)
-+		__field( unsigned short, ioprio		)
- 		__array( char,		rwbs,	RWBS_LEN)
- 	),
- 
-@@ -603,15 +624,20 @@ TRACE_EVENT(block_bio_remap,
- 		__entry->nr_sector	= bio_sectors(bio);
- 		__entry->old_dev	= dev;
- 		__entry->old_sector	= from;
-+		__entry->ioprio		= bio->bi_ioprio;
- 		blk_fill_rwbs(__entry->rwbs, bio->bi_opf);
- 	),
- 
--	TP_printk("%d,%d %s %llu + %u <- (%d,%d) %llu",
-+	TP_printk("%d,%d %s %llu + %u <- (%d,%d) %llu %s,%u,%u",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->rwbs,
- 		  (unsigned long long)__entry->sector,
- 		  __entry->nr_sector,
- 		  MAJOR(__entry->old_dev), MINOR(__entry->old_dev),
--		  (unsigned long long)__entry->old_sector)
-+		  (unsigned long long)__entry->old_sector,
-+		  __print_symbolic(IOPRIO_PRIO_CLASS(__entry->ioprio),
-+				   IOPRIO_CLASS_STRINGS),
-+		  IOPRIO_PRIO_HINT(__entry->ioprio),
-+		  IOPRIO_PRIO_LEVEL(__entry->ioprio))
- );
- 
- /**
-@@ -637,6 +663,7 @@ TRACE_EVENT(block_rq_remap,
- 		__field( dev_t,		old_dev		)
- 		__field( sector_t,	old_sector	)
- 		__field( unsigned int,	nr_bios		)
-+		__field( unsigned short, ioprio		)
- 		__array( char,		rwbs,	RWBS_LEN)
- 	),
- 
-@@ -647,15 +674,20 @@ TRACE_EVENT(block_rq_remap,
- 		__entry->old_dev	= dev;
- 		__entry->old_sector	= from;
- 		__entry->nr_bios	= blk_rq_count_bios(rq);
-+		__entry->ioprio		= req_get_ioprio(rq);
- 		blk_fill_rwbs(__entry->rwbs, rq->cmd_flags);
- 	),
- 
--	TP_printk("%d,%d %s %llu + %u <- (%d,%d) %llu %u",
-+	TP_printk("%d,%d %s %llu + %u <- (%d,%d) %llu %u %s,%u,%u",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev), __entry->rwbs,
- 		  (unsigned long long)__entry->sector,
- 		  __entry->nr_sector,
- 		  MAJOR(__entry->old_dev), MINOR(__entry->old_dev),
--		  (unsigned long long)__entry->old_sector, __entry->nr_bios)
-+		  (unsigned long long)__entry->old_sector, __entry->nr_bios,
-+		  __print_symbolic(IOPRIO_PRIO_CLASS(__entry->ioprio),
-+				   IOPRIO_CLASS_STRINGS),
-+		  IOPRIO_PRIO_HINT(__entry->ioprio),
-+		  IOPRIO_PRIO_LEVEL(__entry->ioprio))
- );
- 
- /**
+ 	t	   = te_blk_io_trace(iter->ent);
+-	what	   = (t->action & ((1 << BLK_TC_SHIFT) - 1)) & ~__BLK_TA_CGROUP;
++	what	   = (t->action & ((1 << BLK_TC_SHIFT) - 1)) &
++			~(__BLK_TA_CGROUP | __BLK_TA_IOPRIO);
+ 	long_act   = !!(tr->trace_flags & TRACE_ITER(VERBOSE));
+ 	log_action = classic ? &blk_log_action_classic : &blk_log_action;
+ 	has_cg	   = t->action & __BLK_TA_CGROUP;
+@@ -1798,7 +1832,7 @@ static void blk_trace_synthesize_old_trace(struct trace_iterator *iter)
+ 		.time     = iter->ts,
+ 		.sector   = t->sector,
+ 		.bytes    = t->bytes,
+-		.action   = lower_32_bits(t->action),
++		.action   = lower_32_bits(t->action) & ~__BLK_TA_IOPRIO,
+ 		.pid      = t->pid,
+ 		.device   = t->device,
+ 		.cpu      = t->cpu,
 -- 
 2.56.1
 
