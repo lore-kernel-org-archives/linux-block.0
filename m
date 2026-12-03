@@ -1,66 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316252;
-	b=jI3NLN2nNJvga9P/C/+/SBEiD+HLqvN+QfzzBLy9GNuSgHY4/OvfnJ0Gdx5ZzdMgUrvz
-	 EVcGNy9m0QCTK9Qyj8/mtCJ+uhl3FD5OUihI+LwmxilA+etGEYgeM/6K/5s3k6h7jvu8T
-	 kFHxq8VjyjkMlEHBXCeby2yccSLDmE0iQ1yQsamlUfsaAwiSRnclOILadreWmmrntoJs5
-	 FS0KVb0qjEEcJgGq0Fl2kgIBHgrmrtJ9DqFuNSgE9Q1Y3+vfddo6BLqoCZTesG5LjZsQY
-	 LmzqsLCncgjst2S6Acs4o14iE9GrCQdNzQsxKLmykqSnBoGmu/Ee2+EUdbM1qnbSDTw==
+	t=1796318105;
+	b=wL+X+GFVGUsiaOAJ4Pp1XXwKMFgva89OdxoNlAQcperbWq1Hg8MVNDBesJIMgbjL70Hd
+	 1kJxNPXulu64Iu4k4PmoM4srDOs1ctAJKRQT0SKFb2YvIXwV5E6KsfXPH1bdGW9HuyspW
+	 WGvWABPIxCabgjdF1fjReqoh5uuYzbfs3mE3i7iQh67Bz3uJm1YRJEs6aDwJptNWsqXKU
+	 4zOKMiA6qI3PNj8yPaqOxUqvYC3qc+LvtraI/zHPWezOHW/lwuoWj/Co3RV6r3MxZlxHz
+	 ldv8nBpQ5btJtF9ayZuKE/F7HyZqoqW0TCFL6F8HCmS8osXUpMwP7uJZJWPHrjUa52Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XVTDYbU9RNHdbnu7XalP7Wqj17AkZajVjRTVm/jKnSQ=;
-	b=K+3glUz7/I6Ub8GsNk+rfUGfnRcJxkBpoPX2NnT//CoE0q9H98QvsVS1lSSPZ5SFT/cA
-	 CvfjG9/j0RdoPzRI4V6KosEpR9hpHNEYxpy9ffc8cl9AV1xS5wFZ+tkiyDUjKxCT1i2yr
-	 3wNS/axtPNi+9L0TfyMkxe1yPECZFjuSnmD1BcpGzeiKOqT5IMyaJ+96q7wxxEhSc023D
-	 CtSdeytCY4kSJHHE7AwQCbEb65zsSA4gnDPoe7Af7e6po4auOochGxaJTzaJ8d83NdMKF
-	 aj2Vt5f/uMWAXPK6Vv1UpYc/cqEipReD25zOSj/g/7hX2aEE6TECS+e77oKNrKuqAAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
+	b=qrniCiKeVRRXXfIV9u8wT1uSDgaSMjU3mZ8VkRsMrseouyRnhxlUirYoLd1wASYIdFIq
+	 rxvaGu1nAqzB9CkBWZPs3e3X5BVKezHPmDYaXWFOAj9ACSB8ksEfEVqcsMyJTAaqeSAw6
+	 LuqvheUmxZSt/K8u5TvDv2lu+O1zG9D6kvyairNo+0D0jKJSr//ywaHOir1J2PgsK70Gk
+	 QuLJQXS+0dTSPLaG8HyPMYV8l34NvLSDoxqxlfcsTepS/MHislMtrRVEbizlfz6E6Yg6E
+	 z0q1+306X/2p6e4qThGQOeWeClTD0xupxOHDdWdGNgNIkIrrkKNR9vz/9K1Emkd62FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=3+PiHuGo;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VpII2QBU;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA5B606A32F
-	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 16:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA5B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0813606A32D
+	for <linux-block@vger.kernel.org>; Thu,  3 Dec 2026 17:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0813606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=3+PiHuGo
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jgL7B4C47z1XMFvk;
-	Thu,  3 Dec 2026 16:44:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796316240; x=1798908241; bh=XVTDYbU9RNHdbnu7XalP7Wqj
-	17AkZajVjRTVm/jKnSQ=; b=3+PiHuGowsMcc9CdKECroDjd7LInTRqX/rtxGNYq
-	vRfAS7ahd4fMU6HpqATtnh7WPsdlFgkobBjecQqxAg7J0NNJ2FJe4MCRPoY7e82m
-	i7S0H01mwwXHVCS+uMYh5ZWljrFjtjZVEHjsD5hEVGTvVGwJOgMyR9fnMbD+imQm
-	VHJ9StQoRDFaFImBghCiT3XYN1DGPrzo7PMDFdq/W0MCcTUBRRjUPjxYJrpvDH+6
-	MoobTmjcCK+KpdWQUiHuKlsVHPtQjqQh5Boj+2TqXIizcw7yunFUi5SlsqcS8yrG
-	+gUnHWY9rtJjZgwywaEKpO27Qlaw02ldepHlnPlI+WVqdQ==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id JaAOlA82ImgL; Thu,  3 Dec 2026 16:44:00 +0000 (UTC)
-Received: from [100.77.36.205] (unknown [104.135.183.85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jgL7412X8z1XMYJR;
-	Thu,  3 Dec 2026 16:44:00 +0000 (UTC)
-Message-ID: <9d8dd1c0-e9ee-4329-9d57-3d3eb07a4fe4@acm.org>
-Date: Thu, 3 Dec 2026 08:43:57 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VpII2QBU
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f27b91so29c88.1
+        for <linux-block@vger.kernel.org>; Thu, 03 Dec 2026 09:15:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796318104; x=1796922904; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
+        b=VpII2QBUxVl6oP/Ja1DNDUkBjlIkyDfyy5NZFGH+6cyGalEZD0/viyIKTrjB3moiI5
+         I75Y3ZQDoV/Nl/PCVx1mHsALxDJTfWaRRvxg1mnpu+Ft3GcjIcu6L0bByve0/HFC0dBo
+         dpvHiQsKL8mjPL3DbKfj84xHpf0b2oh21Ntc7UG6v8/FswvwBXdl9CxIa/5clXvk5+KU
+         kLMJBZyJdT4+Cy/Tarlu6X4pd/OxD6hUZlekEwdEEI+d7Sr4e7fk0y1YJTDYqq8dKykA
+         DNlX4uf/8Wi9mAosj01CV8CJslCjhp8cmgZoyBIZYrevfKdByP3cPsW/t0j330G0Q3TA
+         AO1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318104; x=1796922904;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
+        b=OLfPMLLgu7f3lBqtI+SD9gIy6Gj2l5zD3Pzl7LAsu9//ji3lrg8QPwYJ50Bp6lqFFi
+         a7QZrxX2MCNbBRxolmdIW07TFj0PxmKlRxFKpNl6tT5tWVJnt0cocHeA32CPFdL6ZSn8
+         fc+2Sd9pKDb59TsuleKdwlJVhdpk6S+efjKS8kH88LFs8JSXuh9ldA1Al7t13RHGLmP9
+         SP1y5zrhnuDQqSOF3X2pJvUZqVmrLTat7D0gxBvfmBlCqka0CzZC5FWvFAqxrgD72HN4
+         bjqdj9mBNGbsXoYnMYz1sp/dRpPxW8lU+ZozuT7REQ7lYaxWjRVet7uj4xSZKbnja+ea
+         DX4w==
+X-Forwarded-Encrypted: i=1; AL+hErHm9gS98E7Orpu6nl+c5wIwZtXmVn1p11UkT31idWaPL7UyX2IYnJKs7xvCr+hmZOpEAQmr6IHGBy7gpA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9f+F3XK5bFA1J/ak8F6jGspqauQYm0zPaiggXOSvHyohIgctKJ
+	PbErGq7ZECSYBBgiBLnsU4d84ZnKsPIE7CKvFlLvdommbwF5FqbCVy7X3yO2xE+cr8D3C/9iOPJ
+	Wj6K0Y8BsGA==
+X-Received: from dlgw19-n1.prod.google.com ([2002:a05:701a:cc93:10b0:1b5:7477:ff02])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2214:b0:1b5:cae0:473c
+ with SMTP id a92af1059eb24-1b5cae047bfmr3375472c88.33.1796318103441; Thu, 03
+ Dec 2026 09:15:03 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:14:04 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -69,95 +75,50 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] block: add context annotations for tag_list_lock and
- quiesce_lock
-To: Nilay Shroff <nilay@linux.ibm.com>, axboe@kernel.dk, mt4022@columbia.edu,
- hch@lst.de, mkhalfella@purestorage.com, kbusch@kernel.org,
- josef@toxicpanda.com, tom.leiming@gmail.com, tz2294@columbia.edu,
- gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org
-References: <20261203152318.654390-5-nilay@linux.ibm.com>
- <20261203152318.654390-8-nilay@linux.ibm.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261203152318.654390-8-nilay@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171404.435213-1-irogers@google.com>
+Subject: [PATCH] swim3: Set .owner = THIS_MODULE in floppy_fops
+From: Ian Rogers <irogers@google.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Finn Thain <fthain@linux-m68k.org>, Nathan Chancellor <nathan@kernel.org>, linux-block@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/3/26 7:22 AM, Nilay Shroff wrote:
- > Access to ->tag_list is protected by either tag_list_lock or
- > quiesce_lock for reads, and by both locks for writes. Annotate
- > ->tag_list using __guarded_by(&tag_list_lock, &quiesce_lock)
- > to document this locking requirement.
+bdev_open() calls try_module_get(disk->fops->owner) and bdev_release()
+calls module_put(disk->fops->owner). swim3 can be built as a module
+(CONFIG_MAC_FLOPPY), though it currently lacks a module_exit() handler.
 
-Please mention that the compiler does not verify the "both locks for
-writes" requirement for this list. Passing &set->tag_list to
-list_add_tail() is treated as a read access, and list_del() does not
-reference set->tag_list at all. If I remove the quiesce_lock
-lock/unlock calls from blk_mq_add_queue_tag_set() and
-blk_mq_del_queue_tag_set(), Clang does not complain.
+Set .owner = THIS_MODULE in floppy_fops for consistency with other
+block_device_operations definitions and to prepare for annotating
+struct block_device_operations::owner with Clang's
+require_explicit_initialization attribute.
 
- > Finally, mark blk_mq_alloc_tag_set() with __context_unsafe()
- > because it initializes lock-guarded variables before they are
- > published and accessed by other contexts. This avoids false
- > positive warnings from the context analyzer during initialization.
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Note: Found using Clang's require_explicit_initialization attribute;
+an AI coding assistant helped audit call sites, verify Fixes commits,
+and draft the changelog.
 
-[ ... ]
+ drivers/block/swim3.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- > -int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set);
- > +int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set)
- > +	__context_unsafe("/* initialize unpublished/lock-guarded variables 
-*/");
+diff --git a/drivers/block/swim3.c b/drivers/block/swim3.c
+index a03de4c4d35f..898a5e642c80 100644
+--- a/drivers/block/swim3.c
++++ b/drivers/block/swim3.c
+@@ -1068,6 +1068,7 @@ static int floppy_revalidate(struct gendisk *disk)
+ }
+ 
+ static const struct block_device_operations floppy_fops = {
++	.owner		= THIS_MODULE,
+ 	.open		= floppy_unlocked_open,
+ 	.release	= floppy_release,
+ 	.ioctl		= floppy_ioctl,
 
-I see three issues with this change:
-- This disables context analysis for all of blk_mq_alloc_tag_set().
-   That is a large function with several error paths.
-   Please use the *_init guards.
-- Disabling context analysis is not part of the interface of a
-   function. Hence, such an attribute should occur in the function
-   definition instead of in the declaration in the header file.
-- All other __context_unsafe() users pass a comment as argument instead
-   of a string literal, e.g. __context_unsafe(/* conditional locking */).
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.839.g22a8290db9-goog
 
-Please consider leaving the blk_mq_alloc_tag_set() declaration
-unmodified and making the following change instead:
-
--	mutex_init(&set->tag_list_lock);
--	INIT_LIST_HEAD(&set->tag_list);
--	spin_lock_init(&set->quiesce_lock);
--	set->quiesce_depth = 0;
-+	scoped_guard(mutex_init, &set->tag_list_lock)
-+		INIT_LIST_HEAD(&set->tag_list);
-+	scoped_guard(spinlock_init, &set->quiesce_lock)
-+		set->quiesce_depth = 0;
-
-With this change block/ builds without context analysis warnings on
-my setup (Clang, CONFIG_WARN_CONTEXT_ANALYSIS=y).
-
- >  	struct mutex		tag_list_lock;
- > -	struct list_head	tag_list;
- > +	struct list_head	tag_list
- > +		__guarded_by(&tag_list_lock, &quiesce_lock);
-
-The kernel-doc comment above this struct still says "@tag_list_lock:
-Serializes tag_list accesses." Please update that comment such that it
-matches the above annotation or remove it.
-
- >  int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
- > -		struct blk_mq_tag_set *set, unsigned int nr_hw_queues);
- > +		struct blk_mq_tag_set *set, unsigned int nr_hw_queues)
- > +	__must_hold(&set->tag_list_lock);
- >  int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
- > -		struct blk_mq_tag_set *set);
- > +		struct blk_mq_tag_set *set)
- > +	__must_hold(&set->tag_list_lock);
-
-Both functions have a lockdep_assert_held_write() call for
-set->update_nr_hwq_lock. Has it been considered to add
-__must_hold(&set->update_nr_hwq_lock) to these declarations too?
-
-Thanks,
-
-Bart.
