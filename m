@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356153;
-	b=g9z22WmIf0ikvjhOttRDEf4vIFIbgimjsvfDliEmxg8EhjOxNaVRYHfMmyvffPSATWQI
-	 FOYun1lKYIKR/HiS/3mx9sU1ebUFK6GVKLDzCXAXiWcQUb2D4r5npiY0eOmtojyZPL+L5
-	 QsTtLT+e9iuquZXhZlB/tXiOv1SVhkmmuCeci+G0Lg28uAcPl68k1z4jq6jlpevmV/bXH
-	 eK22tsI84iySPvPoDdyCkiLMpLFBVplOFNff1n6VHg1WVPcAlzuPSnoY5LY20k8NFoZAk
-	 +DiXZxHYZIr7oa513sZoxo3v0ZKEoDaaiJUyXgi8f8qGvokl++kXoE8/alnh00V5iXg==
+	t=1796356310;
+	b=HTeBeS4ry55Oz1jJLY/XdkEPaicUjP7YK3/Iv9kIZh/NJESQEuc12/jvwmi2x3CRIL/g
+	 fsBnvnNMVTZW/i0qPMu+vVsM8E3+mGzyDmRFeuXuXAAC2ah9HMlLRfWK24mIOpoPt/DoS
+	 40lb17ElAFIGeODPbin9TqriI4sRqs6iPGdFNCPy+/Vg3UwqJ8tAHYTlrbsdJoxzDR6Oo
+	 P0bliE86fcG0LxtlvgrQibRTNB1Ze+qOcBWXBYJpDRgaFw7NCS0hbWTO4b9bdvL1MxHiO
+	 ViEnC+vAx4GAl6EEki3rQOTO+JZ9KMRUcAkHgfBfXvJDwgBvXYtHMEDBdBVQK46NOwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=K62Whgpi51LYmf5zKD/VcS1swZB/JClrE1WqLYM63h4=;
-	b=0pwpdUqfNN4gSvtzus7B6LsGrnpYsK9kIHBoaVHfy5vemDTmZT68kKYn/v4I/IDHWrMm
-	 3UdIAuO3gs5cLspVkREp9sT2gbfAQM5qKS1XR4zMiru5rbQPVpMAi9+kXs4Zx9RBfcujY
-	 OxKPGrJnoc9vJB9ASp3EycTcZQ62CYOgltmiIRwN5l9WuPt9acjd1zlAYla0Uq/ZIvK12
-	 oHdrnPghmSKkppxHlFMK9h6UtiNJIEDBTuq8lZ8xgvY7T6gKi2te31XBHOsLXSJ2TVhyY
-	 hSyiW7M1ZxSGZ5HnFqre73tS1R6m3QoNqWOxnprPAsP39uTg/X0DmaPKcla4ARUHPpw==
+	bh=Lyj2+O67vSBW7GeCffjXHbE8xo1dTMJuNyR/k4r0qSc=;
+	b=tAgCvu0HaVe9IB3R7WLuiYdaUZFScU0fPcKwnTde+/9MXoAT6UzP5HdrpN91E1Cnm5DC
+	 gm+wVbG6kWgEiZsqtX34MokgsG9FArKaGox8k/Lj2Oay0LK8td4Gfh5Jcpic2Okj2XYVI
+	 m1wOHbXIFb4jKcPITCSkdxRjCMR0mmC3tHo8XA70qy7E+fBG+xA8LjPxqRBfoUSG/haaT
+	 evWJlsHfpFk8KWMrMqZue2J6PaH2HKxfZZgB3S3I018I0O58PYk9FGzwQ1rhToofy0kol
+	 q2wWp8J8UYzyyJr/eBAFwrm/mHr50tmebYPNkTxnOYfRbbp4MxCU39ArSH6q+kn/Zzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aDp1znq+;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=T4rYJh9o;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880C5606A322
-	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 03:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 880C5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B86606A32D
+	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 03:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B86606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aDp1znq+
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385d8a00598so681461eec.1
-        for <linux-block@vger.kernel.org>; Thu, 03 Dec 2026 19:49:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=T4rYJh9o
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so1048590eec.1
+        for <linux-block@vger.kernel.org>; Thu, 03 Dec 2026 19:51:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796356152; x=1796960952; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796356309; x=1796961109; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K62Whgpi51LYmf5zKD/VcS1swZB/JClrE1WqLYM63h4=;
-        b=aDp1znq+pyFGj3C/S764AM5XrPA6yRMky1mnj6qs6RQlU47ivD5vUhbQVPRe6U4RBi
-         C6FQQNNcqDKgpGcR8eXT28aNmEpzncsE8Qk2RccrwwfwAGrpoqxSLKwPajIFsEb7P2f9
-         hE2uh3LJuv/ReeGSQ+iVP3hqUumG18A8qEmu0=
+        bh=Lyj2+O67vSBW7GeCffjXHbE8xo1dTMJuNyR/k4r0qSc=;
+        b=T4rYJh9oByMooY6Jkj1e38fY6eA0NVOgjGep9MAor7FUppNpc0yMVl+5DHKVHLp6WT
+         1pplw+R2llt/ByZKFNyPQDW+pHOjVHX+QIgg8ChsWkpAJQOIu4PulhVBpZnbO/5p+OGu
+         SYatsb+Hpe7qMoN4uNJcQsuUf2g/xP7cRN58M=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356152; x=1796960952;
+        d=1e100.net; s=20260707; t=1796356309; x=1796961109;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K62Whgpi51LYmf5zKD/VcS1swZB/JClrE1WqLYM63h4=;
-        b=wgO1g7lSlhyWc5Czk8pJrQv3ZT+8rh3EiJpzcLjW+a+PzrCMQAiEp6Z9OeLJbQMesE
-         aVmK47tvY3sUAl0NmkGkMTwHFFxjkwUy0Hr1xx0I0/x9YtfW1z1nmrpY+Llz+G8Oaur8
-         WGvgYnUwsG/kGO0K3gHZFcWfNq/YpMfSTdQn1TTPs8A8WnQUmLPBG4XEHaDTmInWchkC
-         nFcyLQ1BnJpb3do2GC5ORz1vTE8wLXbZteHd+4ftH+ZUEnd3oiUUKd0p9bQaJw61V6BX
-         F1+ZYHfkXRT32SycUWd2SjkmDLrVe80KFmH8sYvKFgo0VQaiY4fptsS3LyF4k3f8K7ls
-         Ejjg==
-X-Forwarded-Encrypted: i=1; AL+hErFX2wLerHBE3cdSkiywuUnlazOqtl+8rP2DAl/Lp9bKCh4wX/jTn4uvn+T3bvvR7FUGjme1sLvtL8Hn5Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3PWClY+TDYJ11A0KX+ecMswSSY1Me71ZrJeEBJJWKNxxH0IoO
-	EhNED6RQZhOwcX6eedJSwOWe9zIR+LysllP1sZQH1RxUJPGRF8KqVZU6/nI1GIOeBgUTMtO/8m6
-	sXys=
-X-Gm-Gg: AZFdTZfZs6Pe1MhDh1Ef8BtLqLRGsCqCLj4CjFxBatVXCbmHAECHqtf2YeRVDIHOKHk
-	I9nhgQRsoEWWSlolwRbTuyh9L/xotE1X9zgJUjfnSLicFvMBav1a5dLOo9CZnW7YtLH0rkeUkFu
-	Pqov6kyy7+ddaJAXpqryc0A0DrDPqv+LOVE1b5Qk56g7KH3dvmoFJ3FUktCrKJ+PXbSGZ/gw04B
-	8uPzURAPrJK/x1BG6++Jck35McOeh8bpNkEE16DIUCuxH1YdxPpt7Qg9POkfmAUM/1kJCBBfezW
-	MgDnE78KB6S6FlljEVZL+TqhPnUQRSwtec8u4A1T1AS9QYYtXAAHVQJ1LCZfpTeVox/CIHLxU3l
-	g+QsfGcGWP7s8BB7wwxwKtJeruPyHuS8EoGdKfSV41lflXHuXkcf2H59++HU5G8OyRsBapMXF4a
-	ZU8+gS727iFxdOI7xYWRTMM+9Z/gxlKOtOlG8yrx0MXX5bE51N7IDU8W+P+ZVURhtzCuKnCOyre
-	r7DGmyuXpwGvJpvN54GKNVwmHLyHJ7UtoRs9+8sL+kLxnPk/VpnUgsu9dNZVDYScwEJzRfr9o/n
-	X+XKQIX7KgXMw3jxL/gMpXsdbH8ixNMGH/w3rDLu0Hn1ExJ+PnSD5wiR8Apmrlhgs4P2
-X-Received: by 2002:a05:693c:69d8:b0:376:6aea:ab with SMTP id 5a478bee46e88-38751fca9b8mr878650eec.3.1796356152417;
-        Thu, 03 Dec 2026 19:49:12 -0800 (PST)
+        bh=Lyj2+O67vSBW7GeCffjXHbE8xo1dTMJuNyR/k4r0qSc=;
+        b=tq0lnrGCdWH7K+SWD3DJgJxkF/eaAmNPUHDBN2Q+vQY9e8y1UR9L7xiqIDBjI2zgZN
+         6R6KOpxpJNZOnwdMb+wbh26FkDlw1ftoln3gVSWXfaM8qVpRpkSkCpMt8ebq1RxGmztF
+         dJxc1DhIwAu8CootSoKn/xHueWo2QNTC/BZcDQgF+p0zBODd1bORzLwvaYORjl/41x8Z
+         K3PLj3pivVV8l+QLdPmuEH+Rxnz+RZEU6jRNKxpuWAgJkTeWRFoOkwM2O0cnopMPsU3W
+         z4yBqjpXx91hSuXNU2qkYvlIXUNHBQiBoXVXxeYGDHz0fLNpX/tj2Aff4XcANJNZ45qm
+         xh+w==
+X-Forwarded-Encrypted: i=1; AL+hErEJGiRZFF+QX67ZfBBoXJGP8yKnl5tSAiv4DB63TAXbQ377h2UD8OfohFg+vILu9JBfSbqSX/DOuokb5Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IGW1ltR+SV8Veu3hNBnODvrPlBlw81+8BdLWa+oMnjxRb3t1Z
+	kpREsLsu/L+FH7tiHZQAmxyUZfbKW1Jtuq7iHyb2MkxdQjMxvP5MaJNLvsg9Z1kG1w==
+X-Gm-Gg: AZFdTZdgbnSEOWK8Z1TFkL9048hhShPmvAnw+KhjWdk7INxK3NZ6uevAsjipGvb9qie
+	Fg3lci7KuDT6rFdzhL8YpL9dOiEeg9xMnUopZVCXGfH9IPwjpjvvDdaPKPFQScUWhjldWFGugO5
+	5VKYwrMWnlNZMhPu5GMZSLbgGFDT1zMyAYo/aRBK2ysQ4+e9H01kdHneRfvZyzjmAOvZCmGxK8e
+	/peuwLW6nZZqZVyYzDKHA2KvlfghPqYG9PyUR+CpUQFUw6lxopaRqnryqCxy4rKqcJEP7Nfugug
+	vn7uVvyjFiVuGiBbCW7s07S6oBRNmut12JdLtNEvgKoWvKYbhqGv0iR7BF8qTJ6hM6rQk1SuAvC
+	BtsTVWYE3HA8RRNjrmkDsZZA6djsppW6XY/5uCBEr6EZdrricTkscSFjscClhSAXCYu0NEf3yHn
+	aGVpClu6Ef3eBfaNo46ihFxBFRQNh+cYb2Vaany+hBZl9FDy9RTQ4DxcARwsTGHpLalK29ndki2
+	A08mf17N5TysXT408wBrnsuJ2QqX4Qm1tV9QBg3Ne/C6LYWHYSgAtu5yvxcXwRZ/e7QDce7CmTK
+	OWrbCDsBMF8N2WfCU6H1MaeyRYjD9aQmYRPowVoByqfHlCTpRbdOBJ4DWs6bmejEUsqp
+X-Received: by 2002:a05:7301:6198:b0:386:954f:7c18 with SMTP id 5a478bee46e88-387521e5467mr726778eec.31.1796356308858;
+        Thu, 03 Dec 2026 19:51:48 -0800 (PST)
 Received: from google.com ([2a00:79e0:2031:6:b1d8:8dc2:95bf:66b9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm2487221eec.27.2026.12.03.19.49.09
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm2519587eec.13.2026.12.03.19.51.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:49:11 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:49:07 +0900
+        Thu, 03 Dec 2026 19:51:48 -0800 (PST)
+Date: Fri, 4 Dec 2026 12:51:44 +0900
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Xueyuan Chen <xueyuan.chen21@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
+	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
+	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
 	Xueyuan Chen <xueyuan.chen@vivo.com>, Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, 
 	linux-block@vger.kernel.org, linux-mm@kvack.org
 Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred
  compaction
-Message-ID: <axI3n-HQ6vKxRmII@google.com>
+Message-ID: <axI4Om3xVmMSG9R7@google.com>
 References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <179635291992.1911544.5833379956441668587.b4-reply@b4>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -103,45 +101,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179635291992.1911544.5833379956441668587.b4-reply@b4>
+In-Reply-To: <20261203101411.3609533-1-senozhatsky@chromium.org>
 
-On (26/12/04 10:55), Xueyuan Chen wrote:
-> On 2026-12-03 19:13 +0900, Sergey Senozhatsky wrote:
-> > This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-> > Pixel 6 fragmentation numbers [2].
-> > 
-> > Removing the shrinker avoids mid-swap compaction stalls, but without
-> > any automatic compaction we risk regressing memory footprint on systems
-> > that do not run a userspace compaction daemon, and on systems that do
-> > proactive swap-out without hitting memory pressure (no shrinker
-> > triggers).
-> > 
-> > Replace shrinker callbacks (now removed) with deferred threshold-based
-> > compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-> > configure or disable it).
+On (26/12/03 19:13), Sergey Senozhatsky wrote:
+> This is a follow-up to Chris's shrinker removal patch [1] and Barry's
+> Pixel 6 fragmentation numbers [2].
 > 
-> Hi Sergey,
+> Removing the shrinker avoids mid-swap compaction stalls, but without
+> any automatic compaction we risk regressing memory footprint on systems
+> that do not run a userspace compaction daemon, and on systems that do
+> proactive swap-out without hitting memory pressure (no shrinker
+> triggers).
 > 
-> I wonder if we could also consider cross-class reuse to reduce the
-> need for compaction.
+> Replace shrinker callbacks (now removed) with deferred threshold-based
+> compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
+> configure or disable it).
 > 
-> In my Pixel 6 Pro workload, I observed that the 2048-byte class
-> grew by 3.5 MiB within a 2-second window while other size classes
-> had about 125 MiB of compactable memory.
+> Link: https://lore.kernel.org/linux-kernel/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com [1]
+> Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [2]
 > 
-> When a class runs out of free objects, could we try allocating from
-> an existing zspage in a slightly larger class before allocating
-> a new zspage?
+> Chris Wiseman (1):
+>   mm/zsmalloc: remove shrinker
 > 
-> This would introduce some internal fragmentation, but might reduce
-> physical page allocations and object migration during compaction,
-> without changing the existing zspage layout or the allocation fast
-> path.
-> 
-> What do you think about this trade-off?
+> Sergey Senozhatsky (3):
+>   zsmalloc: introduce lockless zs_class_can_compact()
+>   zsmalloc: add deferred threshold compaction
+>   zram: add compact_threshold sysfs attribute
 
-That idea did pop-up sometime in 2015-2017, but we were never sure
-about it.  Borrowing free space from a higher size class comes with
-higher object padding overhead, potentially, so we never explored
-it in depth.  This kind of changes zsmalloc design, from being slab-like
-to managing free spaces.
+And just as a follow-up, here is the current compaction timeout
+exponential backoff patch, which replaces a static 10s delay with
+a dynamic delay in the range of 5s to 80s.
+
+---
+ mm/zsmalloc.c | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index 920ac07443ae..72c4152c65d7 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
+@@ -42,7 +42,8 @@
+ #include "zpdesc.h"
+ 
+ #define ZSPAGE_MAGIC	0x58
+-#define ZS_COMPACT_DELAY	(10 * HZ)
++#define ZS_COMPACT_DELAY		(5 * HZ)
++#define ZS_COMPACT_MAX_DEFER_SHIFT	4
+ 
+ /*
+  * This must be power of 2 and greater than or equal to sizeof(link_free).
+@@ -273,6 +274,7 @@ struct zs_pool {
+ 
+ 	struct dentry *stat_dentry;
+ 	unsigned int compact_threshold;
++	unsigned int compact_defer_shift;
+ 	struct delayed_work compact_work;
+ #ifdef CONFIG_COMPACTION
+ 	struct work_struct free_work;
+@@ -2156,26 +2158,39 @@ static void async_compact_pool(struct work_struct *work)
+ 	struct zs_pool *pool = container_of(work, struct zs_pool,
+ 					    compact_work.work);
+ 	unsigned int threshold = READ_ONCE(pool->compact_threshold);
++	unsigned int shift = READ_ONCE(pool->compact_defer_shift);
+ 	unsigned long total_pages;
+ 	unsigned long pages_to_free;
+ 
+-	if (!threshold || atomic_read(&pool->compaction_in_progress))
++	if (!threshold)
+ 		return;
+ 
++	if (atomic_read(&pool->compaction_in_progress))
++		goto backoff;
++
+ 	total_pages = zs_get_total_pages(pool);
+ 	if (!total_pages)
+-		return;
++		goto backoff;
+ 
+ 	pages_to_free = zs_pool_can_compact(pool);
+ 	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
++		goto backoff;
++
++	if (zs_compact(pool)) {
++		WRITE_ONCE(pool->compact_defer_shift, 0);
+ 		return;
++	}
+ 
+-	zs_compact(pool);
++backoff:
++	if (shift < ZS_COMPACT_MAX_DEFER_SHIFT)
++		WRITE_ONCE(pool->compact_defer_shift, shift + 1);
+ }
+ 
+ static void maybe_schedule_compact(struct zs_pool *pool,
+ 				   struct size_class *class)
+ {
++	unsigned long delay;
++
+ 	if (!READ_ONCE(pool->compact_threshold))
+ 		return;
+ 	if (delayed_work_pending(&pool->compact_work))
+@@ -2183,8 +2198,8 @@ static void maybe_schedule_compact(struct zs_pool *pool,
+ 	if (!zs_class_can_compact(class))
+ 		return;
+ 
+-	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
+-			   ZS_COMPACT_DELAY);
++	delay = ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
++	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
+ }
+ 
+ static void init_deferred_compact(struct zs_pool *pool)
+@@ -2199,6 +2214,7 @@ int zs_set_compact_threshold(struct zs_pool *pool, unsigned int threshold)
+ 		return -EINVAL;
+ 
+ 	WRITE_ONCE(pool->compact_threshold, threshold);
++	WRITE_ONCE(pool->compact_defer_shift, 0);
+ 	if (!threshold)
+ 		cancel_delayed_work_sync(&pool->compact_work);
+ 	return 0;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
