@@ -1,112 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395937;
-	b=f+QeTAPiyM2z0tERdozReQaSnOaXq8DHzLVkjfEOIj4IWBryvyAGXtzC23DNwQrS2U3W
-	 gMknClEl0WtvNf3habYZslk1bAxVfGzXWS6PxGgh3gF26DRf/++mb8xJM94tSIQ3KnkPd
-	 oR9qSbyIgQCAXwQFrMgvJerTHQTcx87HRvpCf3AOGoyI2e4cD0BVL4WKNTxkIXGrU+xcw
-	 S62MuA7yC+gWufnwYxDHhTG/5CNpC4q2gNs3EBlFc5fflsloY7y4+U73a2O0dCvDrBZZN
-	 pZA+q7d9GO0MEtscYtWtbUifr77/GE5Rt2uqP7DIboIjX5SwRRJ1tNFOy9x8TJc8jXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395937;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796396651;
+	b=SUEhCFoFGbkjfjYvDHpUZ1RWg/kh/eLqRxdC2g4WEH5a/bSpl/yFRnsGHPhBqXP0CMx0
+	 qQXwGCalFbmlcspt0DVl4bzZS7zX2JA1+G3e+pTa5+t45q9pZplyFDCabj3ZcRFLw5Uf8
+	 YQpihuIQ6fu4ryy3+QDIjphpZ1c6CZCxVFvscm1zmHSuYIuMuyC1K2bUNybVGmQXh13pN
+	 jn+P7JK49pi+QvGv70MlvubRhZ72tZqzeJMMxfoBmpDL3o2hGQl/GKLZS5Zlhj0+olmwY
+	 ytyyt9MD4Bg2072ltkDFMBYdqI43Bm5fVCzSW+RZAZKGCVEceXr0UeeH+eRQENrml8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396651;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6VoaFSTB2Hvh5EUb0xitbdzzFK2+vmK4fsTcbkFOw8E=;
-	b=hr2GCFGDR2ijjbJ1omiDMhdxDPDIYq862Yx/tO1L+Mswu3095bho6/B51t3CRcRcC+Rl
-	 d8SJh6YJiI1iVk3KCA/UTuhyGOCNGBJO46+JNKSBu3YBtFtH2fqE+N/OclbLu9v57ntBS
-	 b1rGTB/G2k4C0XOxhZDnxZ3BO6NMfroF1cryRwLc2G0owVDMOM1PpWgpXXgtWq0OmQ1qD
-	 2u3OaNYmjx/Lf0uT8gVKwAZqQNvavMENsAsDq/VgnLly8eqYgCIJoN8qGfz5tnLGvYzSz
-	 K90NeSFfVMI0w0CalagTsW3iUXgdXAzaxEHdE5ImfIUH3HuoEQ5KyV3/4fXT3cYyT/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0FfQYLni78Nid5Ve1usUlI5ptqkJFh6/Q4dlbqRshSc=;
+	b=rGJEIXpWddAZNDB2GCELQ6uZUTzSdTsgFW8X5eW3U1MZ5uDFM4ZAa+6YUqRlMW8ZOSRo
+	 maCIQZcpMHbAJZdGlWxbANyyuWjQHVHhHLvO/xkF8SXOzvQaLEde0gCNo4LgvavGYBoI0
+	 12y9rQ87QdSEZLdstrgc6keXZrF5I4kfjEGtaGKoV0ibLc1y2bfo6Bp+8bC0aAgHKGYwz
+	 4bApkDDl88lEcAhE7u6RtMQsuIl4VzPhvLEANqKWS3FcGYBIiMQKmfbs6LTa7t+tPr16g
+	 QbtsJm+Pi5r0yIvn+MBpTwqQylzft+C33OMj0MRXJ0LHZo0jJa/tr8L4sfyHkh18EbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejHgzwfu;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6oQ+ON2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DAF606A32D
-	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 14:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DAF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B3C606A333
+	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 15:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2B3C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejHgzwfu
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f037bc348dso6855755ad.0
-        for <linux-block@vger.kernel.org>; Fri, 04 Dec 2026 06:52:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m6oQ+ON2
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae3b5b1027so1156341fa.2
+        for <linux-block@vger.kernel.org>; Fri, 04 Dec 2026 07:04:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796396649; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qtbI61VJR5AcgglHEPqnRd3yvqAb+X4vSSrHwG9CKiGeGqGmNhnyp4q42H/B0snaXJ
+         HhI+Iilnxb0yRh5aWNoaHcpfCNQAtFOKlzmIVaAWgk1HMZ1Z0ke7yxGwwoT6C4n+3uks
+         oyikvkrL13pZdbXL1qHpy7E8mYcG4O6f4zACuNpSTHl3pma8HNA/OVAAY8qAa5Hj5F6K
+         ZsMLNz16GqZ0+Ltf0oXluP65OTlXR9NidvaJKSwhnX+2XcdsUwV1NJCxB8wDiwHdz03r
+         f0blmIyuqfakPPRD0VUf/vUPlxNNL0C+c4sEq0iVYmnJ4tJX30oZLFl2tcLg/XaOMxpJ
+         QAgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0FfQYLni78Nid5Ve1usUlI5ptqkJFh6/Q4dlbqRshSc=;
+        fh=Ae7PiEiBYK/rmPYxWYyZDUswxWff0hRTXlWq0I/7TtM=;
+        b=O/YNArvZfEfgvwfUJrtOA0BX3rCZl3x1NK9KaGAGGcy6ZaDsYjqh/XMKu1+p3Z/+4l
+         5SentJGMfHciBXjy8exw5PBayQ5OjaKb1LkSZcKiWbHDu4jhdZet7gs1WLtBYpg4yiiL
+         s8Qhjs6Rz+ATiLChK0JPsv9LyZaGy7KJjtYFQELWCuG8NlJJ9fj84otzh85OdoU2J2qP
+         4neNuOmIICbpEhPnXgh+ATGQlBdWiuXNCPCvZXEm1s6EuA66wxo1Q8JZYesJ2jloNgCl
+         LH7PrOWskCPKS3Yvaboj8TpEUbytri99oN77dVukxTZ29qtvRiQVXTSIOtLcW4mXL2Bm
+         p9vQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796395936; x=1797000736; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6VoaFSTB2Hvh5EUb0xitbdzzFK2+vmK4fsTcbkFOw8E=;
-        b=ejHgzwfuqXsjoGcG5yEFJyUrG2nCGWF7YzAdlETtpgQIqhpSSmodhiPkqN7fDF28r9
-         80xLWGRCNytkeY7Ugd2oa+DNzvS1M7fj8tEaqPFZBWHXfHx+wDZO3A0diYAMM/B2tqG2
-         sqe37pHOT6dInzHAlcY8vwi8eTqvpiU0AwVimEeIHQwzB+faVVeyIvPymV5mS96nW6lx
-         4krJuAS7OqEv6NVXzg5IbbvZcrARXiEhphjiGUMqIZqBPScCEFb5XuhNHCrXxJ6awTVA
-         q7PmJaAOGe9p8Alf2VZjx0726UcCo+tcOCDpGOTXMdYwFV0gj9NOvT0nKOkpFLY/cBKs
-         230A==
+        d=gmail.com; s=20260707; t=1796396649; x=1797001449; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0FfQYLni78Nid5Ve1usUlI5ptqkJFh6/Q4dlbqRshSc=;
+        b=m6oQ+ON2ZtOo8+tqB64sKVVXfjp/rMdDaqnG7cVhhQ7XTFxo/5Bb/bbZqvs1hFzLpg
+         muf5Zz4nrIFyuB2UvZ/vCe7HErdEUuKpLjV0qLvSPTP/QnjgpGmQHtAlKwmU822FOqTz
+         MsTuzpMEqdwNcLb758b+x44Eg6sDJawe4CY73iTIU2nrprhuOembLu4IO62uWW0wQzul
+         yB9xdfTnFTELL2/5w851+s0INFMq3/PJh2EwSF0CxOb00ktYVlX2MiMgIvSzj76q1P4z
+         xWT4hRpSzdswImaf92QsFKaH7DlBBG82BNndu8UepCE/6OHlUx1+ufXtxU+IzCnIQXkk
+         IuPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796395936; x=1797000736;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6VoaFSTB2Hvh5EUb0xitbdzzFK2+vmK4fsTcbkFOw8E=;
-        b=DY28vHoGBsoz9+RSlgirJz1h76j5Gt4SELEAsjNiUijm+NE5JBrmmI0cBzUXFBPRyr
-         WwzKcnH7EZ51PLyrGNdhRVo5+yFbNBDebfZxGYyqUTOn+IUpabzk1224oUqS/9Sg3ZEi
-         RQBEGisoUbUcJzYgV85rrqyP/D50XGcxTDqlad1GmOmregPS7QvGcTrWWy5uIUWssu1T
-         SOoO7HciBjIRyHsLHq/xvCjcxMbroXfdaXSqGcIlxqU6BbZMzZyiXesO+9avb85D90JX
-         99fAvrh3gd568zmqYcPdnBzVdo3o1C3mDjpxLL8gStNEZF4spmRYyCwX8UJvirzDm8lB
-         3AtA==
-X-Forwarded-Encrypted: i=1; AL+hErFDEVjjFRkrcz0M5Sp0TKfrPF8HCXF/347W9ABvgO8Az3jCu2TU773vSSNsixOoKKfV3pIFSBWMoM3ddA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDkJoiWokoUKuYO3W2f3eVh8eEW8GtwfQXY8+0/Rc8Yo/G20W1
-	va3U+UMrSQ4abu29JX/7SC/x+SRxbUePq9Gd9COCv4wy/XWo1ooQKRKi
-X-Gm-Gg: AZFdTZcK/utNS5waMOB5a1KaTb64JWK7J9GLzE0azIbDuZ4ESFR42axC5oI1smZliTY
-	M8BSS67qkhwq5xxao3e+uM0a2mnSqzOJ6aD1nBVm0ZuSgwTCYEpeCS1QyhMuam4UAqfR73EhPnb
-	eJl65af7y99CW4bh7oVIZX/dOJ06JO8gtaTPdTKoiKXnJetWlco1dg54y0c3SNVqiODIINWK0na
-	UZ97Ss5Sd3Yn5kfKaEr5u7HaxrrU2qZRssvRyIB5xHTUmOmgep2ByQjLNq7IcfJt1AQ9Fi4SUxQ
-	GxeXKiFslsw6IkfBUMTCcOsIHwovq/RscahW2Dd1ZXLYmfZJwHFhh0sVCqbvaAtCjcKfS5Be6Ga
-	fWUV4pLd/nX/Z2lxDjjZAwqOH+M/rotvlaYIysphYZ+Q6uLZuhyeGYlFxaUku1SF+M4wSqbIRBE
-	F9A2x+/z4hfWK104p0czLsb0byCbG2pij6fh7ysf2yXDJ4FlSxj095oWgpqRmBexCZPg5bZcI6G
-	Ps94tz47tZR+mQynI0GAdq19yjNsSWlFhp4evX6K5HwYUq6Lfc3LNrC8QwVQGt0RFcJuX6WprVj
-	VZZpn1IbHVVF1p5GG/46PuAm6xGudOHKOes9wa0NwApu4eLsCNNTyva/FYQiVEUb7dIiXbZ2GxK
-	MZF/8kvGzbAIGewWqJv5HxkkysWpCZcytPUQGYuEhpk1YgA==
-X-Received: by 2002:a17:902:dac1:b0:2d9:216a:cdd3 with SMTP id d9443c01a7336-2f1ba135632mr20972725ad.18.1796395935521;
-        Fri, 04 Dec 2026 06:52:15 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa381sm13828885ad.14.2026.12.04.06.52.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:52:14 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Asahi Lina <lina+kernel@asahilina.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Zhi Wang <zhiw@nvidia.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Carlos Llamas <cmllamas@google.com>,
-	Yingjie Wang <x-professor@outlook.com>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: [PATCH v3] rnull: reject device size overflow
-Date: Fri,  4 Dec 2026 22:51:56 +0800
-Message-ID: <20261204145156.2564382-1-poilandgginchi@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796396649; x=1797001449;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0FfQYLni78Nid5Ve1usUlI5ptqkJFh6/Q4dlbqRshSc=;
+        b=BKHIhJ0Xwp+QYJMW0SJflY+QKa54n7aePC38bsFEiL/r4lUNeIbS7nMNC0En8uciCw
+         GouiSSLeIAN5dBMRQh7SzyZuGIVAgZKKga2SmsgCDbCi225Y2CDdw0/47dPbpE4tW+AP
+         B+OzWIWCtzinAm/6c3ezlK1/5dfHCinDMRnY4HzG5cCCv/OehEG7gs9Zr+0sjIu0YtMf
+         g5ChjQ/tz3sZuC8khzGdE3iO8l6mKCAR06ga92iXRhw6OnEpK4kKt+gbNEVrtiCoK3gM
+         fXMWTD7kxa+uslgsONQC65cTG+nAaA96AgshjhgMlcuZF9ajVfrfe/ZKMwD0mW7ZqV1b
+         kSgg==
+X-Forwarded-Encrypted: i=1; AL+hErHyRdak0+37HEQKlrjjUoyqWJ8FRxUYB/bQ5Eg1K401jqaQD5D6low4IQ252/Qf9fAtHMi0/fqFWAlBBA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yImBlhKHC6JWT4nrh7s2v9uqQKvN58ocRg7YuZfePmjPdyU8v
+	Bje+z6rdRa/8TZSKhA/m8LGz5qX9tgYakyXiwF9STZBlHXwUHtA7EDUZvnyEl/lkklvLC8t+xeR
+	BfGpUpc+jzGkaJVCU1h5P1fjs4B3PZzo=
+X-Gm-Gg: AZFdTZfe35KXqQL2KyY1khKttOfrD0eCoTEKYGIBFQE4uPOrlUJCc4LShGyuDJxJjT1
+	fUq0sP1xpndd0MnpHNMygIJl1qikleXizo6imAPC+cFSGu+l7cFDam9Mu2hmiGWZwyUM3sKB/DY
+	rx6/+jNjuLyKdZisLoZucqKRloC2fC+7aAWZPB8hgb7pSY2nlszjg9PrFinbZA0Fp5B+onaXJSk
+	18OkQwXRg5hxMYIWtSeWYJgm49AwKOvEonn+wpilakEW6NouJFJuRHMHWQ+ZwH03vr+qvqsunSG
+	JhfKOW2E0O7Dz14hp016kI/O8VdGDjK4L1pkjYG3FSkWyEAeWsNmxhEbbonJ7nRAhwZJdQFVosT
+	3j9V7r1LCSTR7+1A6hreNcRnd88RAOibvRNCX5HsI0rW08+HWWMG8H8+o9u2g1ohTxP1Ha7kKfq
+	ey7xHHEkYSTQQgVQd75nN9FKcq6KKnWkLqcGmCg9+VwlPWFVWWo8QXErJr2juqEg68IEgskWUap
+	BWuxos1p9S33taAt7M+bowl/bAeGGjuNwawV0ocLDTjNclh1Np0DKv4g2Gn6ce/na4vr/ZV
+X-Received: by 2002:a05:6512:260a:b0:5c1:4e17:1ed6 with SMTP id
+ 2adb3069b0e04-5c3861f41famr579115e87.6.1796396648784; Fri, 04 Dec 2026
+ 07:04:08 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -116,190 +106,32 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+In-Reply-To: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Fri, 4 Dec 2026 16:03:56 +0100
+X-Gm-Features: Aa3M54qOVgQClqBsQGsyJLOX9Qvx7Zu03A9RPYUnzrA9tAyOxmxw_mMNqN-PDKg
+Message-ID: <CANiq72m84NqLhM_d0q+ZtZycCVN-3cq7++pT1V25_nMVayCyVQ@mail.gmail.com>
+Subject: Re: [PATCH] rnull: do not zero past the backing page
+To: Vitaly Wool <vitaly.wool@konsulko.se>
+Cc: Andreas Hindborg <a.hindborg@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Jens Axboe <axboe@kernel.dk>, Miguel Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	Bjorn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur Ozkan <work@onurozkan.dev>, 
+	linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The configfs size attribute accepts any u64 value in MiB.
-NullBlkDevice::new() converts it to a count of 512-byte sectors with
-capacity_mib << (20 - SECTOR_SHIFT). Bits shifted out of the u64 are
-silently discarded, so 2^53 MiB becomes zero sectors and 2^53 + 1 MiB
-becomes 2048 sectors. Smaller values can also exceed
-BLK_DEV_MAX_SECTORS and are clamped by set_capacity().
+On Fri, Dec 4, 2026 at 11:45=E2=80=AFAM Vitaly Wool <vitaly.wool@konsulko.s=
+e> wrote:
+>
+> Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
 
-Reject sizes above BLK_DEV_MAX_SECTORS / SECTORS_PER_MIB in the
-configfs store before updating the saved size. Also use checked_mul()
-and check the resulting sector count in NullBlkDevice::new(),
-returning -EINVAL if either limit is exceeded. Validate capacity before
-allocating the tag set or queue data. This prevents a device from being
-created with a wrapped or clamped capacity.
+This tag is not expected anymore. Instead, please explain the tools
+used in the cover letter.
 
-Apply the same overflow and capacity bounds proposed for C null_blk
-in the linked patch by Yingjie Wang.
-
-Fixes: d969d504bc13 ("rnull: enable configuration via `configfs`")
-Link: https://lore.kernel.org/all/20261201140214.346038-1-x-professor@outlook.com/
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
----
-Changes in v3:
-- Move MAX_CAPACITY_MIB to configfs.rs and make it private (Andreas).
-- Include the maintainers listed in the v2 review in the recipients.
-
-v2: https://lore.kernel.org/all/20261204094213.2149164-1-poilandgginchi@gmail.com/
-
-Changes in v2:
-- Move MAX_SECTORS and SECTORS_PER_MIB to rust/kernel/block.rs (Andreas).
-- Define MAX_SECTORS from the C BLK_DEV_MAX_SECTORS macro. Move the
-  macro to include/linux/blkdev.h and add a bindgen constant helper.
-- Use the shared block-layer constants in rnull.
-
-v1: https://lore.kernel.org/all/20261203115742.384873-1-poilandgginchi@gmail.com/
-
-Applied with git am --whitespace=error on v7.4-rc5 (fe6ff8d5d675).
-Build-tested rust/kernel.o, drivers/block/rnull/rnull.o and block/genhd.o
-on x86_64 with LLVM=1, CONFIG_RUST=y and CONFIG_BLK_DEV_RUST_NULL=y.
-The standalone capacity conversion model passes all nine tests.
-
- block/blk.h                     |  1 -
- drivers/block/rnull/configfs.rs | 21 ++++++++++++++++++---
- drivers/block/rnull/rnull.rs    | 11 ++++++++++-
- include/linux/blkdev.h          |  2 ++
- rust/bindings/bindings_helper.h |  1 +
- rust/kernel/block.rs            |  6 ++++++
- 6 files changed, 37 insertions(+), 5 deletions(-)
-
-diff --git a/block/blk.h b/block/blk.h
-index 105fff157bfb..13fa24aa05ea 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -23,7 +23,6 @@ struct elv_change_ctx;
-  */
- #define BLK_DEF_MAX_SECTORS_CAP	(SZ_4M >> SECTOR_SHIFT)
- 
--#define	BLK_DEV_MAX_SECTORS	(LLONG_MAX >> 9)
- #define	BLK_MIN_SEGMENT_SIZE	4096
- 
- /* Max future timer expiry for timeouts */
-diff --git a/drivers/block/rnull/configfs.rs b/drivers/block/rnull/configfs.rs
-index 34ef96fa125f..a6f5268314c0 100644
---- a/drivers/block/rnull/configfs.rs
-+++ b/drivers/block/rnull/configfs.rs
-@@ -2,9 +2,12 @@
- 
- use super::NullBlkDevice;
- use kernel::{
--    block::mq::gen_disk::{
--        GenDisk,
--        GenDiskBuilder, //
-+    block::{
-+        self,
-+        mq::gen_disk::{
-+            GenDisk,
-+            GenDiskBuilder, //
-+        }, //
-     },
-     configfs::{
-         self,
-@@ -25,6 +28,9 @@ use kernel::{
-     sync::Mutex, //
- };
- 
-+/// Maximum capacity in MiB that does not exceed [`block::MAX_SECTORS`].
-+const MAX_CAPACITY_MIB: u64 = block::MAX_SECTORS / block::SECTORS_PER_MIB;
-+
- pub(crate) fn subsystem() -> impl PinInit<kernel::configfs::Subsystem<Config>, Error> {
-     let item_type = configfs_attrs! {
-         container: configfs::Subsystem<Config>,
-@@ -247,6 +253,15 @@ impl configfs::AttributeOperations<3> for DeviceConfig {
-         let text = core::str::from_utf8(page)?.trim();
-         let value = text.parse::<u64>().map_err(|_| EINVAL)?;
- 
-+        // `NullBlkDevice::new()` converts MiB to 512-byte sectors by
-+        // multiplying by `SECTORS_PER_MIB`. Reject values that would overflow
-+        // that conversion, or that exceed the maximum block device capacity,
-+        // instead of letting the device be created with a silently truncated
-+        // or clamped capacity.
-+        if value > MAX_CAPACITY_MIB {
-+            return Err(EINVAL);
-+        }
-+
-         guard.capacity_mib = value;
-         Ok(())
-     }
-diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-index 13048cea8bb0..269f55d65168 100644
---- a/drivers/block/rnull/rnull.rs
-+++ b/drivers/block/rnull/rnull.rs
-@@ -59,12 +59,21 @@ impl NullBlkDevice {
-         capacity_mib: u64,
-         irq_mode: IRQMode,
-     ) -> Result<GenDisk<Self>> {
-+        // Reject capacities that cannot be represented as a 512-byte sector
-+        // count instead of silently truncating the shifted-out bits, and
-+        // reject capacities that the block layer would have to clamp to
-+        // `BLK_DEV_MAX_SECTORS`.
-+        let capacity_sectors = capacity_mib
-+            .checked_mul(block::SECTORS_PER_MIB)
-+            .filter(|sectors| *sectors <= block::MAX_SECTORS)
-+            .ok_or(EINVAL)?;
-+
-         let tagset = Arc::pin_init(TagSet::new(1, 256, 1), GFP_KERNEL)?;
- 
-         let queue_data = Box::new(QueueData { irq_mode }, GFP_KERNEL)?;
- 
-         gen_disk::GenDiskBuilder::new()
--            .capacity_sectors(capacity_mib << (20 - block::SECTOR_SHIFT))
-+            .capacity_sectors(capacity_sectors)
-             .logical_block_size(block_size)?
-             .physical_block_size(block_size)?
-             .rotational(rotational)
-diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 215753171cef..3acdcb895394 100644
---- a/include/linux/blkdev.h
-+++ b/include/linux/blkdev.h
-@@ -58,6 +58,8 @@ extern const struct class block_class;
- #define DISK_MAX_PARTS			256
- #define DISK_NAME_LEN			32
- 
-+#define	BLK_DEV_MAX_SECTORS	(LLONG_MAX >> 9)
-+
- #define PARTITION_META_INFO_VOLNAMELTH	64
- /*
-  * Enough for the string representation of any kind of UUID plus NULL.
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc7..d9ff2be53e17 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -123,6 +123,7 @@ const gfp_t RUST_CONST_HELPER_GFP_NOWAIT = GFP_NOWAIT;
- const gfp_t RUST_CONST_HELPER___GFP_ZERO = __GFP_ZERO;
- const gfp_t RUST_CONST_HELPER___GFP_HIGHMEM = ___GFP_HIGHMEM;
- const gfp_t RUST_CONST_HELPER___GFP_NOWARN = ___GFP_NOWARN;
-+const u64 RUST_CONST_HELPER_BLK_DEV_MAX_SECTORS = BLK_DEV_MAX_SECTORS;
- const blk_features_t RUST_CONST_HELPER_BLK_FEAT_ROTATIONAL = BLK_FEAT_ROTATIONAL;
- const fop_flags_t RUST_CONST_HELPER_FOP_UNSIGNED_OFFSET = FOP_UNSIGNED_OFFSET;
- 
-diff --git a/rust/kernel/block.rs b/rust/kernel/block.rs
-index 32c8d865afb6..99548379c73d 100644
---- a/rust/kernel/block.rs
-+++ b/rust/kernel/block.rs
-@@ -4,6 +4,9 @@
- 
- pub mod mq;
- 
-+/// Maximum sector count accepted by the block layer.
-+pub const MAX_SECTORS: u64 = bindings::BLK_DEV_MAX_SECTORS;
-+
- /// Bit mask for masking out [`SECTOR_SIZE`].
- pub const SECTOR_MASK: u32 = bindings::SECTOR_MASK;
- 
-@@ -13,6 +16,9 @@ pub const SECTOR_SHIFT: u32 = bindings::SECTOR_SHIFT;
- /// Size of a sector.
- pub const SECTOR_SIZE: u32 = bindings::SECTOR_SIZE;
- 
-+/// Number of 512-byte sectors in one MiB.
-+pub const SECTORS_PER_MIB: u64 = 1 << (20 - SECTOR_SHIFT);
-+
- /// The difference between the size of a page and the size of a sector,
- /// expressed as a power of two.
- pub const PAGE_SECTORS_SHIFT: u32 = bindings::PAGE_SECTORS_SHIFT;
--- 
-2.43.0
-
+Cheers,
+Miguel
