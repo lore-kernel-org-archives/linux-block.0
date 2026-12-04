@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387484;
-	b=gIFfhbKYwoHcCKI31ZLpbEzzXnKAP9JDF8gK1/GXQXhVTKd9FB1qU7C5++IcJbXTxxeN
-	 +XsNRuZlfKBPZrgs3TDYYHI8y3cRZQLnbcOkdyKnWwoUvaQ0tlC/RD6JE6SAHGWdzYYkH
-	 q+G4lupBQlux/z/FnIdKwfwy9z0J6aYy2mk0SH3+96qP28m9IagscRLCc90bciwhOf8uI
-	 l0B/7wK7YvOAdF7lGQJtLUYEj6DK/2FQDBYbFbSGVsecliN6GFrTYT2Q3WmY1okk7Ecvy
-	 4bgo3O87OtTu7IqSbIGup99GMsR3tOfFMBIutYCKNeCWpcjNRV9lYUhLJLEuWpKHilA==
+	t=1796388442;
+	b=f5zh3S8bOHN2r3+YcizLLx/4/bhnvqZ2BYA7zSJHvOXEyA+Bx45rHZQL1DOYTRdzrzUz
+	 +M/19z3iCf3XZxbl/NT7Jd7yAyhnG3vMfDBiPwR5QuoQeCVo+wJlChvhNRO7eV8Ipkkf/
+	 4x5WJAlVbNE/kBrUrFcHsnbKthjaXLXHCCjY8NjlG7SYOoo8Rzxf90ByRZTP3/XMRbmW3
+	 tEHhlPpZm4w4Mgv9+CRz5aEgkbBSfMmpgDEtCJNewL11HE1LM9BlzmQKUt2ZexsINTDr0
+	 22yTRusCIWO+DWBwgT1SMnqeW4C0fYliPOJKUuCGRUNH2YRLJS+IibhGgLtULbVZhPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387484;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=8LO/ruhZW03XTs8t9ok6FoMa6dzLRbDA1xaaIk2UNDM=;
-	b=jiHgGXE6PAIwghlAOPBcqPa6KpyGTZEpOkcb4L44c9cEwJ/SYMEEB43z8QrzhDa+vkKn
-	 B39rQbMJZm3xUXUTnL25s+dowLu2a2q1n9nIswzXT1hzA0QVnrvB/xOGY2+Za8bYAez8+
-	 5vKxD51ebvlQuESoC3gSODeDk9ivGDPj3Vu/h1jkVcWjpABJi2xTJSNXVgb1JNrYRZUmu
-	 rULaJQLk1ADFRm/sHNtlcbI3dXDq8ZBSY5K6zU7+fRpTr3oMfdXHc+DZVlz94yF5HuJaU
-	 ymVQEHrPlvYG0+KWC6MB94MvsbcPBSv4pVWGK+EwLaFSlN0aoGq5paohMVHdQzyr9Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388442;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+EuHV+IIT5N6Zj4mzaKk/l4/TVKxG0RJ+w0pPwiR9Tk=;
+	b=U1wVAPIH9pNXPRZfI6QZUe3rY6qRJhKI7a3MI0pR/ENNzDq9iFIXTprCO4+9I05oS6g7
+	 rSUbKJxQ7jqfwq2MX7xXTvnR8H1wyNtIWpANwTJ39NkexwVanOKAXUS+lPqc54vBNhXmh
+	 8TjFtcMpprdzFwHAFNQh9rG/jO6J7rjCZqEK2u3bLY3g6+vvyX7T1+vVZ41rxVx+yuT9H
+	 CqO/SH2uyjspBJIq2YYUE7p/peg9cucDGWu53nfrczzuk+4dv8y0N6PAVCUYsRfY54d9p
+	 dCiEnVqGnHoax7HlBKUcrfTcfZvwAZUHvD8dTOPEXE+9cO59uGvxrblHSUgCPIj9Cnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qR2R5vQn;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ccqsgj9R;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4EF606A332;
-	Fri,  4 Dec 2026 12:31:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4EF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440A2606A32F
+	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 12:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440A2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qR2R5vQn
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jgrT4214kzMlfF;
-	Fri, 04 Dec 2026 13:31:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796387480; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8LO/ruhZW03XTs8t9ok6FoMa6dzLRbDA1xaaIk2UNDM=;
-	b=qR2R5vQnm4Co13a//fGugl+nnp7K8MLqjJT/xbZ6a5DbeMlyuI0hy2j5KnrRdi7i2sUlTM
-	xfOvWMg5qcouA74mhDtK7gW1oksF29QYoT4DQCYdWTEy/rt/Lcb7bf/LRCSSKgrukRGymH
-	1Mtwgb1MULuQVasErkUM9Y6qbTWWr+Nf4cwIOlPAwFBJcel3RFwyjUABaqf5QiOa3b6v8/
-	vH/rxL0LVnwGGKJpXkSxL8AH0QcKtEZPIiuTHHrZCxb2bMyjhd4RGnImdm4M6paKk9Lmuz
-	fppL3ghMdE4WywNxfhK9f7HbVhDRHRNzQkrcDaCKAreytKKvLxFUlUyq9ROUzA==
-Message-ID: <b3ecf7048bdd29f9719222da0566dcff97fa9aeb.camel@mailbox.org>
-Subject: Re: [PATCH] rnull: do not zero past the backing page
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Vitaly Wool <vitaly.wool@konsulko.se>, Andreas Hindborg
-	 <a.hindborg@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>, Jens Axboe <axboe@kernel.dk>, Miguel
- Ojeda	 <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, Bjorn Roy Baron	
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Alice Ryhl	
- <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich	
- <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
- Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur Ozkan <work@onurozkan.dev>, 	linux-block@vger.kernel.org,
- rust-for-linux@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 13:31:17 +0100
-In-Reply-To: <20261204104434.234417-1-vitaly.wool@konsulko.se>
-References: <20261204104434.234417-1-vitaly.wool@konsulko.se>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=ccqsgj9R
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 08EE6240103
+	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 13:47:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796388439;
+	bh=+EuHV+IIT5N6Zj4mzaKk/l4/TVKxG0RJ+w0pPwiR9Tk=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=ccqsgj9RAZpHRZWbGlTrCn1Rpfc7vKYnECgstV8cJ8qAD0SsE8zn8YB/Liw39ge0P
+	 UxDUirjZgFORvgTobzpsJHYqqmXU7qVVkrRol6SsMclrD4Bct5lynEW0dFQ0guO/A9
+	 85+ykUC4WKFgNuGHFNVTM57DpDqHv3CYlLlftkXuPni4XVeX7aTCdQBluR9NmLDujV
+	 3hk0tM2Za/BU/KxUWYCpr3wGClflmZzKVVAsPzGthEwMVJke0kCNnaM5cP4lm04TNs
+	 UiO9+FLTgEPRLhdTLNWrJPfRRfMerFPG9tyJaZD3VYsNwUTTl6PW/lOrJQFNC+Sev2
+	 jMWGsGULlQlcw==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgrqH6Vnmz9rxb;
+	Fri,  4 Dec 2026 13:47:07 +0100 (CET)
+Date: Fri, 04 Dec 2026 12:47:11 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>
+CC: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ regressions@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>,
+ Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: =?US-ASCII?Q?Re=3A_=5BREGRESSION=5D_DMAR_fault_?=
+ =?US-ASCII?Q?by_Intel_H97_SATA_controller_?=
+ =?US-ASCII?Q?since_=22block=3A_Increase_BLK=5FDE?=
+ =?US-ASCII?Q?F=5FMAX=5FSECTORS=5FCAP=22_=286=2E17-rc1=29?=
+In-Reply-To: <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info> <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info> <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
+Message-ID: <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -81,75 +77,70 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: zoecf9zunt5wdh4r9fr9qa171is3kumf
-X-MBO-RS-ID: 5df77d0cd8a184aef3a
-
-On Fri, 2026-12-04 at 11:44 +0100, Vitaly Wool wrote:
-> When a read hits a backing page that was never written, rnull fills the
-> segment with zeroes up to the end of the segment's current page, which
-> is a page of the bio, not of the backing store. If the read does not
-> start at the beginning of the backing page, the zeroes run on into the
-> next backing page, which may hold data, and the read returns zeroes for
-> it. For instance, with 512 byte blocks, a direct read of 4K at sector 7
-> into a page aligned buffer, where only sector 8 was written, returns
-> zeroes for sector 8. Fix this.
->=20
-> Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
-> Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
-
-So does it need Fixes: ?
-
->=20
-
-[=E2=80=A6]
-
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // CA=
-ST: Casting from `usize` to `u64` never overflows.
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 secto=
-r +=3D copied as u64 >> block::SECTOR_SHIFT;
-
-If it always works, can't it be written as u64::from(copied)?
-
-> =C2=A0=C2=A0=C2=A0=C2=A0 /// Copy zeroes to the current page of this segm=
-ent.
-> =C2=A0=C2=A0=C2=A0=C2=A0 ///
-> -=C2=A0=C2=A0=C2=A0 /// Copies=C2=A0 `PAGE_SIZE - (self.offset() % PAGE_S=
-IZE` bytes of data to this
-> -=C2=A0=C2=A0=C2=A0 /// segment starting at `self.offset()`. This call wi=
-ll advance offset and reduce length of
-> -=C2=A0=C2=A0=C2=A0 /// `self`.
-> +=C2=A0=C2=A0=C2=A0 /// Copies at most `max_len` zero bytes to this segme=
-nt starting at `self.offset()`, and never
-> +=C2=A0=C2=A0=C2=A0 /// past the end of the current page, i.e. at most `P=
-AGE_SIZE - (self.offset() % PAGE_SIZE)`
-> +=C2=A0=C2=A0=C2=A0 /// bytes. This call will advance offset and reduce l=
-ength of `self`.
-> =C2=A0=C2=A0=C2=A0=C2=A0 ///
-> =C2=A0=C2=A0=C2=A0=C2=A0 /// Returns the number of bytes written to this =
-segment.
-> =C2=A0=C2=A0=C2=A0=C2=A0 #[inline]
-> -=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self) -> usize {
-> +=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self, max_len: usize) -> usize =
-{
-
-The function name would make me think that this zeros the entire page.
-Maybe a different name might make sense?
-
-And what about max_len =3D=3D 0? Often API functions use that for "write
-till the end"
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
 
-Regards,
-P.
 
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let offset =3D self.offs=
-et() % PAGE_SIZE;
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let length =3D (PAGE_SIZE - o=
-ffset).min(self.len() as usize);
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let length =3D (PAGE_SIZE - o=
-ffset).min(self.len() as usize).min(max_len);
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let page_idx =3D self.of=
-fset() / PAGE_SIZE;
-> =C2=A0
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let dst_page =3D self.pa=
-ge(page_idx);
+Am 4=2E Dezember 2026 09:51:41 MEZ schrieb Thorsten Leemhuis <regressions@=
+leemhuis=2Einfo>:
+>On 12/1/26 10:04, Baolu Lu wrote:
+>> On 11/26/26 07:27, Bart Van Assche wrote:
+>>> On 11/25/26 2:51 PM, 70sp wrote:
+>>>> as I mentioned in the referenced regression thread I reported, the
+>>>> patch I sent out was basically an example to show that it works for
+>>>> my use case=2E I wrote that I don't think the patch is ideal (in fact=
+,
+>>>> I think it's an absolutely terrible solution to fix this)=2E This is
+>>>> also the reason, why I just sent it as a snippet of code=2E
+>>>>
+>>>> Please take a look at the code before the regression started to
+>>>> occur=2E It was implemented universally=2E These vibe coded patches a=
+re
+>>>> horrible compared to the original code=2E We are literally making an
+>>>> exemption for a specific CPU in a place where it shouldn't be=2E The
+>>>> actual correct solution would be to make a patch which works
+>>>> similarly to the pre-regression state=2E
+>>>>
+>>>> If we are going to merge something that is made by a LLM we should
+>>>> at least make it good=2E Ideally made by an actual human=2E
+>>> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
+>>> Fixes: tag)
+>>>
+>>> Is a better solution possible than the patch "iommu/vt-d: Disable
+>>> superpages on Haswell with integrated graphics" I posted here:
+>>> https://lore=2Ekernel=2Eorg/linux-block/
+>>> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
+>>> Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
+>>> Qs1eAg5zbDP0s58=3D@protonmail=2Ecom/T/
+>>> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
+>>=20
+>> I noticed that there is a similar fix here
+>>=20
+>> https://lore=2Ekernel=2Eorg/linux-iommu/20260929151832=2E80069-1-
+>> johnathanc@novasilicon=2Edev/
+>
+>I might have missed something, but it looks like this is stalled again=2E
+>And no wonder, even I feel uncertain here, as there are multiple threads
+>and fixes (some of them similar) for the problem=2E Will likely be simila=
+r
+>for maintainers, so I suspect none will take a closer look at those
+>fixes unless someone re-submits one as the agreed on path forward
+>freshly, containing all Reported-by and Links to earlier discussions
+>(the one from Bart gets close already from what I see, unless I
+>missed/misunderstood something, which is quite possible)=2E
+>
+>Baolu Lu, could you maybe take care of this, given that you authored the
+>culprit, even if that was quite a while ago? Unless somebody has a
+>better idea=2E
+Hi Thorsten,
+
+I am afraid it is not clear yet whether superpages also need to be disable=
+d when the iGFX is disabled=2E=20
+Please bear with me=2E I would like to test this over the weekend=2E
+
+Best regards,
+Tobias Laas
+
+>Ciao, Thorsten
