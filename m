@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.130
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796386366;
-	b=W2BBMwyW4zHwzK/gBrPAV7ZTtCN8RgyVD1bwXWA4TXj4rqpcxqaZYadlN5ayGsjTNuGi
-	 YgRttdJmGZCZYlnALjFyuqLh+br7wM6GhI0cMJk6oHJU51YB94aQucrlP7XGQwk5WmHAY
-	 fzWAtms2u/1Pd/WWEenft/rKAAoUtDX1kVtwsG2bN8vyU5n7/Pu7snmuowLWBIaHXY+/f
-	 8/DlAeVHc43WAa5POqzdd2YzfOEoxzw6o4C2zby62OJChd+FM9RMwosy6mHhQS+Z9DU7U
-	 seSuURZDx4IXxvf8d3oz65TTfJzKAZCbMSAmEs0pbnma9qMrfK+xi1+gZL6j9N+XayA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
-	b=fbsbFt0ecGKL3hHbgQPRCya6Ai4beep24DUg50ylFcNYHeQHYtpBY5dcfHHaALiPKaTB
-	 kzgGXIsS0WvNrlcfrmLrA9y9qkKoR60MzlCpocW17yMx5+cpEva++AMA5am9afc2TCI34
-	 W8X9voUlOhzLRgf1P+1BXkO5L7r13jLjenAT4IcW56DMU3e9CE+Em+RqHR7/qZtvgiXYu
-	 GwAu+Zb/HA6B6+wgZKpX4pJiJYGvzTF997ikmhB6QnPOSOSaUI5RO79Y5CUrm3YK53oJX
-	 ok48gC1ANfaQeEqnqaLLBGCH3i3GEr5/YNb9zpw9ji0Tu4be5KkYrCrUK5Lk1caHOkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3egL7HX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796387484;
+	b=gIFfhbKYwoHcCKI31ZLpbEzzXnKAP9JDF8gK1/GXQXhVTKd9FB1qU7C5++IcJbXTxxeN
+	 +XsNRuZlfKBPZrgs3TDYYHI8y3cRZQLnbcOkdyKnWwoUvaQ0tlC/RD6JE6SAHGWdzYYkH
+	 q+G4lupBQlux/z/FnIdKwfwy9z0J6aYy2mk0SH3+96qP28m9IagscRLCc90bciwhOf8uI
+	 l0B/7wK7YvOAdF7lGQJtLUYEj6DK/2FQDBYbFbSGVsecliN6GFrTYT2Q3WmY1okk7Ecvy
+	 4bgo3O87OtTu7IqSbIGup99GMsR3tOfFMBIutYCKNeCWpcjNRV9lYUhLJLEuWpKHilA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387484;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=8LO/ruhZW03XTs8t9ok6FoMa6dzLRbDA1xaaIk2UNDM=;
+	b=jiHgGXE6PAIwghlAOPBcqPa6KpyGTZEpOkcb4L44c9cEwJ/SYMEEB43z8QrzhDa+vkKn
+	 B39rQbMJZm3xUXUTnL25s+dowLu2a2q1n9nIswzXT1hzA0QVnrvB/xOGY2+Za8bYAez8+
+	 5vKxD51ebvlQuESoC3gSODeDk9ivGDPj3Vu/h1jkVcWjpABJi2xTJSNXVgb1JNrYRZUmu
+	 rULaJQLk1ADFRm/sHNtlcbI3dXDq8ZBSY5K6zU7+fRpTr3oMfdXHc+DZVlz94yF5HuJaU
+	 ymVQEHrPlvYG0+KWC6MB94MvsbcPBSv4pVWGK+EwLaFSlN0aoGq5paohMVHdQzyr9Uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qR2R5vQn;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D25606A33D
-	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 12:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52D25606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4EF606A332;
+	Fri,  4 Dec 2026 12:31:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4EF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3egL7HX
-Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a5ac28e9so399226a34.1
-        for <linux-block@vger.kernel.org>; Fri, 04 Dec 2026 04:12:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796386365; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NiX73A6Oas7IvQWRoip8b81AQuCYuDQtc0wauY/Y5iR7PjiwOJbgiB0I0SULRZ7CFb
-         sTkqiirko2rRkLgGEfbobNS9TNDYTBWmjDS35mspyKu7fPiFBCyhIAKqRUOEKpGLemJe
-         IU7n7TwuWSrAuByyaA0wD9ewiH9i60a3WiVhXeBOh41wG0B0o5YSBxAX3SQC4dELxq7Y
-         v2aiZXRs0yLqatEah3n1Czl0JHadahOCv+PG+ucyr4vzfkkeIdTZjF0B1eO38x1v1Rco
-         Z9qr7ISRaqdv59uwGFUG7EoKlj0EL/SRPqFjaDyUA4qO53K5L3xWVyMFYVqvhb0HsLSH
-         x8FA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
-        fh=c/Nfki0ude8lwpbdkZ54z+P9jruZXIWJRkkvOGHX/Ck=;
-        b=pBIT1kpupbxOx1e7nxwG7xgNDdd1RHxqa4qmbYlnmBKKluQ2GIYvgGpK9XN+FSMz6f
-         Yy8DwrsBHNIsTsxffMTGuwKeY6rNeuqPh0n8VV3qO6bp68wefdbu0eGhs1qaXZ5apHFk
-         wWJhTsdx+vWDkKf6JOZw9PLEoP4v7fM/y7mXI2apE+C/3K+5qmjAGpfXdTMyPXtY6Fs/
-         traZyIb59F68wZI4EGf6P09GBnPkp8/Xq/K4raiLhq2mfcwFS/jvFOospxc/Xf3FFfJx
-         2wP8YyJx5VE8NJLeov1bSi7oMYnHCVhygKl6hAsqhak6io9A7F6DfbMIap7Dt0YiUX2y
-         XpFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796386365; x=1796991165; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
-        b=f3egL7HX7D7Y/bxXi3rAaZPdfUzvE8rzrO8opwWTQOVQzuX4O0dGMaWPWtMjWEDol7
-         LzSI8iPB4nnXLyXCL1gXR5FvYgfTxDjWdjeKz26GeLPDyFy9R9YUB0M3YWRxaTFyInt+
-         w7mFxR+9uSowtqzuamP4cWZrL/wyPGgRRO3cQ41UfOfY04rRORgmWIBqjWKa7wqtX22A
-         Zd1vOtvMe525+Tr3fIidd1tgsmIFymlt3d6lVe9jkoSU6rq+hroyc2VGy8rWhFeFzpMb
-         VVy0LRHX0rXEExHn1YOhManzGSxzK01+WmnbIzPlXJmQepZKavYxv7QO7gSC0lMUz5h7
-         TLYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796386365; x=1796991165;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UK6wEh8W2XrWW+xK4OsRZ92luMyvQfvaMh/oOMcryR8=;
-        b=UMuqjOChObrp/thPVzCLb80OTbQ6OJ4j1h/9MySgag+JLJ+jK66RWrP6giB3qvcVLx
-         ubIovQSbqmAepsFGDGVMgAuPW1JTa/OjmISJWQNfebSd4SmVfmGeh/bzzbuupHAGsTNm
-         f81T1xRJJEYCWWx2SDemKk0/Bgi+7kUXeGGwAoz99hxn1VcNhmx+q8XKvjHCz11/ReU/
-         4aLTQXeC+Vn/JkFmoouUgl5ghqZplowFbrTa7pX+abgyxmer8DzE030s0miZ9RcmRGBZ
-         fb3J3uDAtudqJ81M2Auv5K32YQIq57cGQCDA+c4gpr/Xu2TUUVBVF6ZpkuLknITGMPYH
-         h7Ww==
-X-Forwarded-Encrypted: i=1; AL+hErHmq7EDtUM1sAM/ksWNyA/wP9TCAnFbfxuTZqIb5N5fXySBqJ/f4VcQUVHt50IT6qDl0Wsm05sq5y1oEA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WUtTlaLWSiCDjESfOQDMVlfQsz7mF9RFwnq31YDvIi6WxSJgV
-	VAnjfAo3BvLR1bEt4KDb3z+JQ1Xsg5CDAmuxiuMV/SHXm+j8fTBzBjwh864lkxAEf2+mB2Vldqq
-	Zgh40B9nEmF57v2cNWSHnto/c4JxVWYc=
-X-Gm-Gg: AZFdTZeuxGJInPU4vKUoC3S5KNnLQ6gK8Bd28fHkKdlbiZuvVfgUVwDqE5RTGmnlh+w
-	KZnlWYcfCCfL1krpvZbdE7YsCMxx8GI+rJihmqLmiuR/qdL7Gwlr/YomaSX8TAZ2NB0pBU9+kPY
-	Z5hDQAt2htB11nUFkYiKDRBt45Cv1vJIITsprT2T3/OjCYxqMcYo9msNimuuOG4vL/g0RCLlx7U
-	16nTuhE5Ww9Tx49W2mjmNFf71joOsPI8QfATZtA9TAZ0tfESwUiqulzCHmuwbR6+2GLN47ek9Mq
-	35rRRPuskMZ6G2jwGgi+DplKgHus3JXmuSuh9TFbcR/izKXX4W2BUsCrFFCY3nRwXkDyUklevdd
-	5wvCsecCeO8ZfAwBA8DsPq1f9FBotFFLwLpmhX0wGypcDrblGZNU/iltKB4dOUfLCWCVS1H2Yjl
-	ENFnIC3nMROvEkMMtyB/PZ8aFvV+33V3kddEMjpA6385NGO/jazdxn
-X-Received: by 2002:a05:6820:617:b0:71b:44d:4fc6 with SMTP id
- 006d021491bc7-71bf206faa9mr1511820eaf.14.1796386365297; Fri, 04 Dec 2026
- 04:12:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qR2R5vQn
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jgrT4214kzMlfF;
+	Fri, 04 Dec 2026 13:31:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796387480; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8LO/ruhZW03XTs8t9ok6FoMa6dzLRbDA1xaaIk2UNDM=;
+	b=qR2R5vQnm4Co13a//fGugl+nnp7K8MLqjJT/xbZ6a5DbeMlyuI0hy2j5KnrRdi7i2sUlTM
+	xfOvWMg5qcouA74mhDtK7gW1oksF29QYoT4DQCYdWTEy/rt/Lcb7bf/LRCSSKgrukRGymH
+	1Mtwgb1MULuQVasErkUM9Y6qbTWWr+Nf4cwIOlPAwFBJcel3RFwyjUABaqf5QiOa3b6v8/
+	vH/rxL0LVnwGGKJpXkSxL8AH0QcKtEZPIiuTHHrZCxb2bMyjhd4RGnImdm4M6paKk9Lmuz
+	fppL3ghMdE4WywNxfhK9f7HbVhDRHRNzQkrcDaCKAreytKKvLxFUlUyq9ROUzA==
+Message-ID: <b3ecf7048bdd29f9719222da0566dcff97fa9aeb.camel@mailbox.org>
+Subject: Re: [PATCH] rnull: do not zero past the backing page
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Vitaly Wool <vitaly.wool@konsulko.se>, Andreas Hindborg
+	 <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Jens Axboe <axboe@kernel.dk>, Miguel
+ Ojeda	 <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, Bjorn Roy Baron	
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Alice Ryhl	
+ <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich	
+ <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
+ Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur Ozkan <work@onurozkan.dev>, 	linux-block@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 13:31:17 +0100
+In-Reply-To: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+References: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,31 +81,75 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120153939.81178-1-dennylin0707@gmail.com>
-In-Reply-To: <20261120153939.81178-1-dennylin0707@gmail.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 4 Dec 2026 04:12:34 -0800
-X-Gm-Features: Aa3M54oaoVrSbR41ilh7iNRHX25SJpk1IMk9bouVPI4X0pZIST_AtcEl1c2rs8k
-Message-ID: <CAGEkeHdbSPH1aUPKgMUVjZc1t5_NkyQjysW5XSnJJ0BKkhBkdA@mail.gmail.com>
-Subject: Re: [PATCH v3] blk-ioprio: check capabilities before promoting a
- cgroup to RT
-To: axboe@kernel.dk
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, josef@toxicpanda.com, 
-	bvanassche@acm.org, cuitao@kylinos.cn, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, cgroups@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MBO-RS-META: zoecf9zunt5wdh4r9fr9qa171is3kumf
+X-MBO-RS-ID: 5df77d0cd8a184aef3a
 
-On Fri, Nov 20, 2026 at 7:39 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> ioprio_set() and the per-request I/O priority of aio and io_uring only
-> hand out IOPRIO_CLASS_RT to tasks that have CAP_SYS_ADMIN or
-> CAP_SYS_NICE. The io.prio.class cgroup attribute has no such check.
-> Writing "promote-to-rt", or its alias "none-to-rt", to it changes the
-> requests of the cgroup to the RT class.
+On Fri, 2026-12-04 at 11:44 +0100, Vitaly Wool wrote:
+> When a read hits a backing page that was never written, rnull fills the
+> segment with zeroes up to the end of the segment's current page, which
+> is a page of the bio, not of the backing store. If the read does not
+> start at the beginning of the backing page, the zeroes run on into the
+> next backing page, which may hold data, and the read returns zeroes for
+> it. For instance, with 512 byte blocks, a direct read of 4K at sector 7
+> into a page aligned buffer, where only sector 8 was written, returns
+> zeroes for sector 8. Fix this.
+>=20
+> Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+> Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
 
-Jens, gentle ping. This has Bart's Reviewed-by, and it still applies
-cleanly to block for-next. Could this be picked up?
+So does it need Fixes: ?
 
-Thanks,
-Hungyu
+>=20
+
+[=E2=80=A6]
+
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // CA=
+ST: Casting from `usize` to `u64` never overflows.
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 secto=
+r +=3D copied as u64 >> block::SECTOR_SHIFT;
+
+If it always works, can't it be written as u64::from(copied)?
+
+> =C2=A0=C2=A0=C2=A0=C2=A0 /// Copy zeroes to the current page of this segm=
+ent.
+> =C2=A0=C2=A0=C2=A0=C2=A0 ///
+> -=C2=A0=C2=A0=C2=A0 /// Copies=C2=A0 `PAGE_SIZE - (self.offset() % PAGE_S=
+IZE` bytes of data to this
+> -=C2=A0=C2=A0=C2=A0 /// segment starting at `self.offset()`. This call wi=
+ll advance offset and reduce length of
+> -=C2=A0=C2=A0=C2=A0 /// `self`.
+> +=C2=A0=C2=A0=C2=A0 /// Copies at most `max_len` zero bytes to this segme=
+nt starting at `self.offset()`, and never
+> +=C2=A0=C2=A0=C2=A0 /// past the end of the current page, i.e. at most `P=
+AGE_SIZE - (self.offset() % PAGE_SIZE)`
+> +=C2=A0=C2=A0=C2=A0 /// bytes. This call will advance offset and reduce l=
+ength of `self`.
+> =C2=A0=C2=A0=C2=A0=C2=A0 ///
+> =C2=A0=C2=A0=C2=A0=C2=A0 /// Returns the number of bytes written to this =
+segment.
+> =C2=A0=C2=A0=C2=A0=C2=A0 #[inline]
+> -=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self) -> usize {
+> +=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self, max_len: usize) -> usize =
+{
+
+The function name would make me think that this zeros the entire page.
+Maybe a different name might make sense?
+
+And what about max_len =3D=3D 0? Often API functions use that for "write
+till the end"
+
+
+Regards,
+P.
+
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let offset =3D self.offs=
+et() % PAGE_SIZE;
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let length =3D (PAGE_SIZE - o=
+ffset).min(self.len() as usize);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let length =3D (PAGE_SIZE - o=
+ffset).min(self.len() as usize).min(max_len);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let page_idx =3D self.of=
+fset() / PAGE_SIZE;
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let dst_page =3D self.pa=
+ge(page_idx);
