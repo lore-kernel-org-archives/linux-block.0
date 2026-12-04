@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376439;
-	b=chAl77hn4pqgkG9D1nEpN5tBdkvxgqYrZ4c0mZCbyEuCYkD2reGB0nztGL6zuisBInhu
-	 OwvTYFFUmeXbK9kfzfi4iH+9gsY86jBtAVffAGgoCzJxgYXs+2emGLToxVmvtZ9okJHR6
-	 l6cE4/fqmG+Cb1B3J21OYOcJtA0YkTDqXflF48zokFxShX/iypMVtGHsNNMeKymv8faJB
-	 e4txElVnKHL7zWOoY4/Qs6/7+7RFqD1wWwaAJSAO3GfwMzXvisxDiLFXHYezHS4cWyhZM
-	 7Zcm8RF3yRu2ZWItLk1bOW2SqGNgoKSif9b0IB6b9xsl/F0BJa2ApKgBJdkWFoQcGXA==
+	t=1796376993;
+	b=HUjAh1HSRSYDmH8A/yG6xg8EJtU3CDPvEWTEQL7WAbDDae7MiVD4xCe8AYkAS/rlZiqq
+	 rZHu+fdYOdDpg1bYSI5pruPj5Y5XG6Z5CgOs3ty2tX1XDuwTpv0vdOkrUkWQtpsycvbmF
+	 XfqWahAGnJdqkz3VOg6wh46FlNSSn9RmG6YJlzkUYArpGmgca2vFuvou3OB/L1C3Rfrb9
+	 XkhIle2SEa+C9MKvnZ2dBaaJy1oblylWky+CbilCqd6wVTXZZ2RVus7CX0QDLvoElc1OX
+	 I5kNYK4N2OXcX5RmQFN87eVniM44rIf3vbFlo2wy71dRYBk6ZFPG8pk8O0mIJ3tDLYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376439;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cVv2gM7Gk57zlfNlpIBOY2vsQOVSi9mp2vBnN5Je7GQ=;
-	b=KPe7tbnNYtNoG0wRhc+enCGuftKucOC92ry7csbB4aIjDa7vOlHrHmlQKgAWtImvNlTT
-	 PAqgXZufw76vvbslS71qelO3tkHVxcbClvJFbVYTyeHXglXQ4vevhxeBOPozM1u0USU3B
-	 VgCkKoaYNdLnUaBENXp6dap40U9Ph3lgy5GQno5i1yC1mXX6nTh6mnNJ/IKkFyzTuvfuU
-	 O8p+dgla9yPvVGT1eayf+3wutT75KG43Zrr97dH/fgsIYAAcQ1DdSxkWEV9O73sCeNfI1
-	 G3Z8EwFdb8BMmQHx04pVqU9aAyJefUVW2vyJ/4V85fxxGWrnBYxdDsQKS+MisaYhTVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376993;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=K6i4hZWEFIUWGCDrd5Vy7WBHdmRbDCPNT+7oUctV5YQ=;
+	b=0IrTEC2NgOerssPqSsHAKXQEc41CkqVvCF56QFUj0qK9m3223ZYEZ6kJ5BexkJgg4AZQ
+	 +WNh4JaJoBccEucyHRuto1q5FJLXMzy3eqO00hyaqkg9uYWpoaixglahFYYfgs4oHQPB/
+	 /L90e7cUEg3qMKVdOj6v9TQYqM3n7uF8fRPDedcU/QDnNMWlukFY2GG6r4CCODjpUATyX
+	 WWxIsWwl12QwwjbO4EirsSY401EnSHp/7ishwnxXo5hPvGdXSQKxrCp4NJvq7SfrxrAtJ
+	 Z3zZAjj1cbZaqLuDfQYM47jckTVsOpZkpjJ7O9o0oghJ7O+S1nneZjgeR1MWzAxRFyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VI+pSySu;
-	arc=none smtp.remote-ip=91.218.175.218
-Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=e3uZKcbk;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A136606A32C
-	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 09:27:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A136606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2494C606A322
+	for <linux-block@vger.kernel.org>; Fri,  4 Dec 2026 09:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2494C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VI+pSySu
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ztTQyIFu0cEe08RYP3ClYCzvInNRGMrV+ZQ/trsr+ok=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796376436; v=1; x=1796981236;
- b=VI+pSySuLN4xWjuCMZe/tvWDr+Te81ubdshQVSnO48gC0SxNhlWTb+6Ly+3QhPso5FSEnAhM
- MGbbP4hQHuwBbzcguXZOVse3EjNJrh0Dce0xjXZTJS9Pz484a7qOM0+IP640mPPmO9BQCmjiLcE
- o0kZ48JuqBYAuzXTRzHjMZ60=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 503ada0125a3ec81;
-	Fri, 04 Dec 2026 09:27:16 +0000
-X-Mizu-Trace-ID: 503ada0125a3ec81
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4e451855-720f-4236-8f62-2d1a01e02288@linux.dev>
-Date: Fri, 4 Dec 2026 17:27:05 +0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=e3uZKcbk
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZKKG1277113;
+	Fri, 4 Dec 2026 09:36:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=K6i4hZ
+	WEFIUWGCDrd5Vy7WBHdmRbDCPNT+7oUctV5YQ=; b=e3uZKcbkel1Nqm7zhmZgkw
+	WTqb1jLPch2zV/I0MyxlATGuL0ZowlmMCM1xnakuFLiVhkfChheYcdrZVfSdijOK
+	0rxw1pSyuK7/CaLuiVCN801+PPmDOoCeVzhOgNJx6O5fKhUpqzjHUAf0LA6H8xuJ
+	A882lTh8JrbaUb3Nr+mbXGa1Iz6fJL245U4Rdgz4EVA3gBGk1E0gx6GIrBApwxsL
+	TiE82F40d0XaTwgAWE8XYecUIe15fhOkk+a33+gQQVxMVgbOGF3OKJoiPNkMmQIF
+	MsijMXNPPqIH6Y9CEc6ZVgLKXTQKCHvDuwXcUeDvU42avHoUYWfxKBCdOeF4tT/w
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg0quw-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 09:36:22 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B48dw0I2589331;
+	Fri, 4 Dec 2026 09:36:21 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggh2f6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 09:36:21 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B49aLOX60490090
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 09:36:21 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 51AD05804E;
+	Fri,  4 Dec 2026 09:36:21 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 238375803F;
+	Fri,  4 Dec 2026 09:36:16 +0000 (GMT)
+Received: from [9.61.147.78] (unknown [9.61.147.78])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 09:36:15 +0000 (GMT)
+Message-ID: <ac1e67a1-9822-4bc4-b0b4-ec1c88e71faf@linux.ibm.com>
+Date: Fri, 4 Dec 2026 15:06:13 +0530
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,325 +86,162 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, cgroups@vger.kernel.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org,
- eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org,
- cuitao@kylinos.cn, ameryhung@gmail.com, martin.lau@kernel.org,
- yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
-Subject: Re: [PATCH v15 1/4] blk-iocost: add BPF struct_ops cost model support
-To: bot+bpf-ci@kernel.org, tj@kernel.org, josef@toxicopanda.com,
- axboe@kernel.dk, ast@kernel.org, alexei.starovoitov@gmail.com
-References: <20261203150338.2625598-2-cui.tao@linux.dev>
- <76ee7f0cd787e3afcce95e7529d42ba30d4cd71071eb02dce7c43ea7018d955b@mail.kernel.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <76ee7f0cd787e3afcce95e7529d42ba30d4cd71071eb02dce7c43ea7018d955b@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 3/3] block: add context annotations for tag_list_lock and
+ quiesce_lock
+To: Bart Van Assche <bvanassche@acm.org>, axboe@kernel.dk, mt4022@columbia.edu,
+        hch@lst.de, mkhalfella@purestorage.com, kbusch@kernel.org,
+        josef@toxicpanda.com, tom.leiming@gmail.com, tz2294@columbia.edu,
+        gjoyce@linux.ibm.com
+Cc: linux-block@vger.kernel.org
+References: <20261203152318.654390-5-nilay@linux.ibm.com>
+ <20261203152318.654390-8-nilay@linux.ibm.com>
+ <9d8dd1c0-e9ee-4329-9d57-3d3eb07a4fe4@acm.org>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <9d8dd1c0-e9ee-4329-9d57-3d3eb07a4fe4@acm.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: ca3PS7FidiSnD4pJjnMmGE2e_TOQLa_H
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzOCBTYWx0ZWRfX18wQK1zsNWtk
+ 2uCVgwa46BGshwRSirmewqG1Hv0aGozYiSiJRbyGqTrGqNrLCY4LQUbVfnQKWQwVju83QYSLC4C
+ fpDS2ySpj/zsIya/rgXwxCMrekXd1Mw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzOCBTYWx0ZWRfX8J9dtnZ1/mKG
+ VhU28jyQZ9vaw8fv8Aj8nNcxlpeIcXoGztSGxfes244jV48gPEmoyLfivM4FB0jRfR2fLUB5bnj
+ LkD7gXD0gYqpGAbIaN8pnP/GHiOdIe52qjfldQafGevdAZbpW4ntT8e9OKUm6R25fPT9gsPi81d
+ AcnSDgWhiJNmMOYWqLHeQLaNyuI/EXCFiJYknqBXSQfOjf2M+lk8NiTfmBOtCu1sUIGH+NSKctF
+ abtrRbGV4TSZjHLHZvYwfbVofZSKwho1db0RfAa+uIVqIXSQzfl0/xYDwIICemzUs/0XXxSN8hS
+ BXLM7tZrBK4GjsQGmZnoTLSR0PEC7hYEq6R7Qo6JIBznbEMOIKzXdzlf73AEMXU+PnlUJUpazeb
+ zi47yS9EzkRx8cmV6j1kEzUB80Q5tI7DlKXSHyA/RIj9h7ffigpV9x/tzQWv52B+U4/2IClZjlx
+ PCUt0AMUl6OX4y3/Jfw==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b128996 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=LeZpcoP_ZW_hmhIJJXkA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: -_6i_6uwUiYwZQ2amvnVhRst6LTixFaO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040038
 
-
-
-在 2026/12/3 23:44, bot+bpf-ci@kernel.org 写道:
->> blk-iocost: add BPF struct_ops cost model support
+On 12/3/26 10:13 PM, Bart Van Assche wrote:
+> On 12/3/26 7:22 AM, Nilay Shroff wrote:
+>  > Access to ->tag_list is protected by either tag_list_lock or
+>  > quiesce_lock for reads, and by both locks for writes. Annotate
+>  > ->tag_list using __guarded_by(&tag_list_lock, &quiesce_lock)
+>  > to document this locking requirement.
 > 
-> TL;DR:
-> - ioc_bpf_reg() may overwrite shared ops->bdev on re-attach after device
->   removal, possibly causing use-after-free of freed map/link
-Yes, and it is the same shape as the RFC v7 report.  v16 will
-reject a second attachment with -EINVAL when ops->bdev is already set.
-> - done_bio clamp can under-credit done_vtime, stalling iocg, and affects
->   non-BPF users
-Confirmed on all three counts.  The premise does not hold: a payoff is
-recorded against vtime at commit before it is paid into done_vtime,
-and every shift moves both counters by the same delta, so done_vtime
-cannot pass vtime.  v16 will revert ioc_rqos_done_bio() to the
-unconditional add and drop the clamp sentence from the commit message.
+> Please mention that the compiler does not verify the "both locks for
+> writes" requirement for this list. Passing &set->tag_list to
+> list_add_tail() is treated as a read access, and list_del() does not
+> reference set->tag_list at all. If I remove the quiesce_lock
+> lock/unlock calls from blk_mq_add_queue_tag_set() and
+> blk_mq_del_queue_tag_set(), Clang does not complain.
+> 
+Yes agreed and that's the reason commit message only mentions that
+__guarded_by(&tag_list_lock, &quiesce_lock) just documents this
+locking requirement. But yes I should be more explicit here. I will
+update the description accordingly in the next revision of the patch.
 
-> - Commit message -EOPNOTSUPP claim, a misleading comment and an __rcu
->   annotation are nits
-All three will be reworked in v16: the -EOPNOTSUPP sentence will drop,
-the detach comment will rewritten to the actual teardown order, and the
-prfill goes through ioc_bpf_model() so the #ifdef block, the duplicated
-seq_printf() and the __rcu local are gone.
+>  > Finally, mark blk_mq_alloc_tag_set() with __context_unsafe()
+>  > because it initializes lock-guarded variables before they are
+>  > published and accessed by other contexts. This avoids false
+>  > positive warnings from the context analyzer during initialization.
+> 
+> [ ... ]
+> 
+>  > -int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set);
+>  > +int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set)
+>  > +    __context_unsafe("/* initialize unpublished/lock-guarded variables */");
+> 
+> I see three issues with this change:
+> - This disables context analysis for all of blk_mq_alloc_tag_set().
+>    That is a large function with several error paths.
+>    Please use the *_init guards.
+> - Disabling context analysis is not part of the interface of a
+>    function. Hence, such an attribute should occur in the function
+>    definition instead of in the declaration in the header file.
+> - All other __context_unsafe() users pass a comment as argument instead
+>    of a string literal, e.g. __context_unsafe(/* conditional locking */).
+> 
+Yes noted all points. Regarding last point, I think that was typo and
+not intention to add comment as literal string.
 
+> Please consider leaving the blk_mq_alloc_tag_set() declaration
+> unmodified and making the following change instead:
+> 
+> -    mutex_init(&set->tag_list_lock);
+> -    INIT_LIST_HEAD(&set->tag_list);
+> -    spin_lock_init(&set->quiesce_lock);
+> -    set->quiesce_depth = 0;
+> +    scoped_guard(mutex_init, &set->tag_list_lock)
+> +        INIT_LIST_HEAD(&set->tag_list);
+> +    scoped_guard(spinlock_init, &set->quiesce_lock)
+> +        set->quiesce_depth = 0;
+> 
+> With this change block/ builds without context analysis warnings on
+> my setup (Clang, CONFIG_WARN_CONTEXT_ANALYSIS=y).
+> 
+I did consider using scoped_guard(_init, ...) helper here, but
+then realized that doing so would make lockdep class name and key
+for these locks registered as "_T->lock" instead of &set->tag_list_lock
+or &set->quiesce_lock respectively. And that then might make the
+lockdep splat involving these locks difficult to trace, isn't it?
+Does this unintentionally degrade lockdep class identity or diagnostics?
+
+grepping through kernel source, I found only handful of mutex_init/
+spinlock_init guard users. Still if you think scoped_guard(_init, ...)
+is the only alternative here, I'd do this but other preference would
+be to create inline helper involving initialization of set->tag_list
+and set->quiesce_depth  and marking the helper with __context_unsafe.
+Alternatively, I could also directly make use of context_unsafe(...)
+as a statement expression and add both initialization under it, like
+shown below:
+
+context_unsafe(
+     	INIT_LIST_HEAD(&set->tag_list);
+         set->quiesce_depth = 0;
+);
+
+>  >      struct mutex        tag_list_lock;
+>  > -    struct list_head    tag_list;
+>  > +    struct list_head    tag_list
+>  > +        __guarded_by(&tag_list_lock, &quiesce_lock);
+> 
+> The kernel-doc comment above this struct still says "@tag_list_lock:
+> Serializes tag_list accesses." Please update that comment such that it
+> matches the above annotation or remove it.
+> 
+Yes okay will update comment.
+
+>  >  int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
+>  > -        struct blk_mq_tag_set *set, unsigned int nr_hw_queues);
+>  > +        struct blk_mq_tag_set *set, unsigned int nr_hw_queues)
+>  > +    __must_hold(&set->tag_list_lock);
+>  >  int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
+>  > -        struct blk_mq_tag_set *set);
+>  > +        struct blk_mq_tag_set *set)
+>  > +    __must_hold(&set->tag_list_lock);
+> 
+> Both functions have a lockdep_assert_held_write() call for
+> set->update_nr_hwq_lock. Has it been considered to add
+> __must_hold(&set->update_nr_hwq_lock) to these declarations too?
+> 
+Yes I considered doing that but then realized the scope of
+annotating set->update_nr_hwq_lock is much bigger then only
+annotating these two functions and so thought I'd address it
+in a different patch covering all relevant annotation needed
+for set->update_nr_hwq_lock instead  of adding it in this series.
+
+That said, if you prefer, I could add one more patch in the same
+series to address locking requirement of set->update_nr_hwq_lock.
 Thanks,
-Tao
-
-> 
->> blk-iocost: add BPF struct_ops cost model support
->>
->> iocost prices IO with a linear model derived from a handful of
->> device parameters. The real cost of an IO depends on device
->> internals the formula cannot capture and the right formula is
->> device specific. This lets a BPF program take over pricing for
->> a device so that the model can be adapted to it without
->> rebuilding the kernel.
->>
->> Attaching an iocost_model_ops struct_ops binds the model to one
->> device: each device has at most one attached model, and
->> attaching switches the device's pricing to it while io.cost.qos
->> keeps controlling whether the device is throttled at all. The
->> attached model also resets the per-iocg accounting, dropping
->> what was priced under the builtin model. "model=linear" and
->> "model=bpf" select between the attached model and the builtin
->> one across io.cost.model writes, and the model steps down when
->> the struct_ops link is deleted or the device is removed, at
->> which point the device reverts to the builtin model; a device
->> with no attached model rejects removal with -EOPNOTSUPP.
->> Attaching does not enable the controller.
->>
->> Switching between the builtin and a BPF model changes the
->> pricing, and debts, delays and waiters priced by the previous
->> model would keep the cgroup near-stalled while they pay back.
->> The accounting therefore starts fresh on a switch: debts and
->> delays are dropped, waiters are released without being charged,
->> and vtime snaps to the activation target. Leaving a BPF model
->> waits for an RCU grace period first so every bio it priced has
->> finished accounting; the reset runs only when the model is
->> still selected, and in-flight payoffs are clamped to vtime so
->> stale costs cannot push done_vtime past it.
->>
->> The model cannot go away while it is pricing: the bdev
->> reference from .reg() pins the queue until .unreg() drops it, so
->> the queue stays reachable even after del_gendisk() has unhashed
->> the bdev, and the link holds the model until .unreg() has run,
->> so iocost keeps no reference of its own. ioc_rqos_exit() ejects
->> through a work item because it runs under rq_qos_mutex; the
->> eject holds the link against a concurrent close. Models
->> without calc_cost or with zero or out-of-range transfer
->> coefficients are rejected when attached.
->>
->> The kernel keeps no per-cgroup state for the model; models
->> which need per-cgroup data keep it in their own maps, created
->> and freed with the cgroups. Without CONFIG_BLK_CGROUP_IOCOST_BPF
->> the struct_ops is not built and the builtin model is the only
->> choice.
->>
->> Suggested-by: Tejun Heo <tj@kernel.org>
->> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
->> Acked-by: Alexei Starovoitov <ast@kernel.org>
->>
-> 
-> The commit message says "a device with no attached model rejects removal
-> with -EOPNOTSUPP".  Which code does this?
-> 
-> I couldn't find a removal or detach request in the patch.  io.cost.model
-> accepts only ctrl=, model=linear, model=bpf and the coefficient tokens, and
-> ioc_bpf_unreg() returns void.  The only -EOPNOTSUPP returns added are attach
-> failures in ioc_bpf_reg():
-> 
->     if (!link)
->         return -EOPNOTSUPP;
->     ...
->     if (bdev_is_partition(bdev) || !queue_is_mq(q)) {
->         blkdev_put_no_open(bdev);
->         return -EOPNOTSUPP;
->     }
-> 
-> The nearest real case, writing "model=bpf" to a device with no attached
-> model, fails with -EINVAL in ioc_cost_model_write():
-> 
->     else if (!strcmp(buf, "bpf") && ioc_bpf_attached(ioc))
->         model = ioc_bpf_attached(ioc);
->     else
->         goto out_parse;
-> 
-> Should this sentence be dropped, or changed to say that model=bpf is
-> rejected with -EINVAL while no model is attached?
-> 
-> The commit message also says "in-flight payoffs are clamped to vtime so
-> stale costs cannot push done_vtime past it".  See the ioc_rqos_done_bio()
-> comment below for why that premise looks incorrect.
-> 
->> diff --git a/block/blk-iocost.c b/block/blk-iocost.c
-> 
-> [ ... ]
-> 
->> @@ -2923,8 +3139,24 @@ static void ioc_rqos_done_bio(struct rq_qos *rqos, struct bio *bio)
->>  {
->>  	struct ioc_gq *iocg = blkg_to_iocg(bio->bi_blkg);
->>  
->> -	if (iocg && bio->bi_iocost_cost)
->> -		atomic64_add(bio->bi_iocost_cost, &iocg->done_vtime);
->> +	if (iocg && bio->bi_iocost_cost) {
->> +		/*
->> +		 * A model switch reset re-anchors vtime and done_vtime
->> +		 * while bios priced by the old model are still in flight.
->> +		 * Their completion would pay the stale cost into done_vtime
->> +		 * and can push it past vtime, breaking the (vtime -
->> +		 * done_vtime) invariant the accounting relies on until new
->> +		 * IO advances vtime again. Clamp the payoff to vtime; the
->> +		 * excess is priced by a model that no longer exists and is
->> +		 * what the reset drops.
->> +		 */
->> +		u64 vtime = atomic64_read(&iocg->vtime);
->> +		u64 vdone = atomic64_read(&iocg->done_vtime);
->> +
->> +		atomic64_add(min(bio->bi_iocost_cost,
->> +				 vtime - min(vtime, vdone)),
->> +			     &iocg->done_vtime);
->> +	}
->>  }
-> 
-> Can the premise of this clamp actually occur?  iocg_model_switch_reset()
-> moves both counters by the same delta:
-> 
->     atomic64_add(vtarget - vtime, &iocg->vtime);
->     atomic64_add(vtarget - vtime, &iocg->done_vtime);
-> 
-> iocg_activate(), hweight_after_donation() and the debt payoff in
-> iocg_kick_waitq() also move both counters together, so (vtime - done_vtime)
-> should still equal the cost of the bios in flight and each completion can
-> add its full bi_iocost_cost.  Bios released by iocg_release_waiters() or
-> charged as debt are never committed, so their bi_iocost_cost stays 0.
-> 
-> The clamp also reads vtime and done_vtime as two separate lockless loads.
-> Can it under-credit a bio when a writer lands between them?  For example,
-> with one bio in flight with cost 10, vtime=1000 and done_vtime=990, the
-> completion reads vtime=1000.  Then hweight_after_donation() discards an
-> excess of 500, so vtime=1500 and done_vtime=1490.  The completion reads
-> done_vtime=1490 and computes min(10, 1000 - min(1000, 1490)) = 0, leaving
-> done_vtime 10 behind vtime permanently.
-> 
-> A similar loss can happen while iocg_model_switch_reset() runs, since it
-> lowers vtime before it lowers done_vtime when vtime > vtarget, and a
-> completion between the two adds sees vtime < vdone and adds 0.
-> 
-> Plain min() on wrapping u64 vtime values is also not wrap-safe, unlike the
-> time_after64()/time_before64() comparisons used elsewhere in the file.  A
-> bio in flight when vtime wraps gets 0 credit.
-> 
-> Nothing closes the gap afterwards, because later adjustments shift both
-> counters equally.  iocg_is_idle() checks done_vtime != vtime, so the iocg is
-> never deactivated and the period timer never stops.  ioc_timer_fn() also
-> counts a phantom inflight_us for it and, when rpct/wpct QoS is configured,
-> counts it in nr_lagging each period, which prevents vrate from rising.
-> 
-> The clamp is not under CONFIG_BLK_CGROUP_IOCOST_BPF, so it affects iocost
-> users who never attach a BPF model.  Should the clamp be dropped and the
-> unconditional atomic64_add(bio->bi_iocost_cost, &iocg->done_vtime) kept?
-> The comment and the commit message sentence would need correcting as well.
-> 
-> [ ... ]
-> 
->> @@ -2980,10 +3212,105 @@ static void ioc_rqos_queue_depth_changed(struct rq_qos *rqos)
->>  	spin_unlock_irq(&ioc->lock);
->>  }
->>  
->> +#ifdef CONFIG_BLK_CGROUP_IOCOST_BPF
->> +/* Called by .unreg and by device removal, whichever is first. */
->> +struct ioc_bpf_detach {
->> +	struct work_struct	work;
->> +	struct bpf_link		*link;
->> +};
-> 
-> This comment doesn't seem to match the code.  struct ioc_bpf_detach and
-> ioc_bpf_detach_workfn() are used only on device removal: ioc_rqos_exit()
-> allocates and queues them, and .unreg never does.
-> 
-> If the comment refers to ioc_detach_model(), that function has a single
-> caller, ioc_bpf_unreg().  On removal, ioc_rqos_exit() queues the work, which
-> calls .unreg, and ioc_bpf_unreg() then finds q_to_ioc() == NULL and skips
-> ioc_detach_model().  Could the comment be updated to describe the actual
-> teardown ordering?
-> 
-> [ ... ]
-> 
->> @@ -3535,14 +3862,37 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
-> [ ... ]
->> +#ifdef CONFIG_BLK_CGROUP_IOCOST_BPF
->> +	{
->> +		const struct iocost_model_ops __rcu *ops;
->> +
->> +		rcu_read_lock();
->> +		ops = rcu_dereference(ioc->bpf_model);
->> +		if (ops)
->> +			seq_printf(sf, "model=bpf name=%.*s\n",
->> +				   (int)sizeof(ops->name), ops->name);
-> 
-> Is the __rcu annotation on this local correct?  rcu_dereference() returns a
-> plain kernel pointer, so with CONFIG_BLK_CGROUP_IOCOST_BPF=y sparse should
-> report an address-space mismatch on the assignment and a noderef dereference
-> at ops->name.  The local should probably be
-> "const struct iocost_model_ops *ops".
-> 
-> Since ioc->lock is already held here, would
-> "const struct iocost_model_ops *ops = ioc_bpf_model(ioc);" work instead?
-> ioc_bpf_model() already does rcu_dereference_check(..., lockdep_is_held(&ioc->lock))
-> and has a NULL-returning stub when CONFIG_BLK_CGROUP_IOCOST_BPF is off.
-> That would drop the extra RCU section and the duplicated seven-coefficient
-> seq_printf() in the #ifdef/#else.
-> 
-> [ ... ]
-> 
->> @@ -3703,6 +4142,205 @@ static struct blkcg_policy blkcg_policy_iocost = {
->> +static int ioc_bpf_reg(void *kdata, struct bpf_link *link)
->> +{
->> +	struct iocost_model_ops *ops = kdata;
-> 
-> [ ... ]
-> 
->> +	if (ioc->attached) {
->> +		ret = -EBUSY;
->> +		goto out;
->> +	}
-> 
-> [ ... ]
-> 
->> +	ops->bdev = bdev;
->> +	ret = 0;
->> +	goto done;
-> 
-> ops->bdev is per-attachment state stored in the struct_ops map value, but
-> every link created from that map shares the same kdata pointer.  Can
-> ioc_bpf_reg() overwrite an already-set ops->bdev?
-> 
-> bpf_struct_ops_valid_to_reg() checks only the map type, BPF_F_LINK and READY
-> state, so several links on one BPF_F_LINK map are allowed.  The
-> ioc->attached -EBUSY check rejects a second link only while the first is
-> still attached to the same live ioc.
-> 
-> On device removal there is a window.  ioc_rqos_exit() only queues the eject
-> work, and skips the eject entirely if kzalloc(GFP_NOIO) fails.  Until the
-> work runs, link1 is still registered and ops->bdev still holds B1.  If the
-> same dev_t comes back (for example LOOP_CTL_REMOVE followed by LOOP_CTL_ADD
-> of the same index) and the same map is attached again:
-> 
-> link2 reg:
->     blkdev_get_no_open(X) -> B2
->     q_to_ioc(q2) == NULL -> blk_iocost_init()
->     ioc2->attached = ops, ioc2->attached_link = link2
->     ops->bdev = B2          /* B1 reference leaked */
-> 
-> eject work:
->     ioc_bpf_detach_workfn() -> bpf_struct_ops_map_link_detach(link1)
->       -> ioc_bpf_unreg(ops, link1)
->         bdev = ops->bdev (B2); ioc2->attached_link != link1, no detach
->         ops->bdev = NULL; blkdev_put_no_open(B2)  /* drops link2's ref */
-> 
-> link2 close:
->     bpf_struct_ops_map_link_dealloc() -> ioc_bpf_unreg(ops, link2)
->       bdev == NULL -> return, ioc_detach_model() never runs
->       bpf_map_put() -> map freed, kfree(st_link)
-> 
-> After that, ioc2->attached and ioc2->bpf_model still point into the freed
-> map, so calc_vtime_cost() calls model->calc_cost() through freed memory.
-> ioc2->attached_link points at the freed link, so a later removal of the
-> disk does bpf_link_inc_not_zero() on freed memory in ioc_rqos_exit().
-> 
-> hid_bpf_reg() guards against this case:
-> 
->     /* prevent multiple attach of the same struct_ops */
->     if (ops->hdev)
->         return -EINVAL;
-> 
-> Should ioc_bpf_reg() similarly reject a reg while ops->bdev is still set,
-> for example with -EBUSY, or keep the bdev reference in per-link state
-> instead of the shared map value?
-> 
-> 
-> ---
-> AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-> See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-> 
-> CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47135984243
+--Nilay
 
