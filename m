@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796461130;
-	b=xMSq4qYANntygzLtr7M7Ypq+pLUcmzOYgSztfjuwlyIdmn1y9awE5gQnTC2W1dGcE9Ha
-	 Fw1sYwARwdESAb9vLzAhPW/yMbwZXa/8E0TzSIcg0pUzj3O2fm48VKHX30T44zg8VpVpT
-	 PsVTO/XYDgu7lNKfcUVex/juVa/w6KmRd1NS1wRgOLVe1yPUkYarGY0GQAut5zT1iYQ0I
-	 jw+DGoLCV0tJTlX1KH+TROcExjQuc/Q3hgi9YIpPLO7Amd5QebFLUbTeo0ZquMv7MEa43
-	 RAHgHM/frztr4dxreTiFEyayb5sHCvQs2M5w5AESoJ0SGlundrDO8iRHgINOx/3Fpbg==
+	t=1796472750;
+	b=1hdG4iOSOGiBsZkxIn1K56EA2POprkCoZAb8djZSLwYXkakRf80UMhVJdU4vLFxWcMR1
+	 ypRvmTz7oLQZxOE1Jt6jDifUhnpODeJxIHScnzPtrK+PRszffOL7u8pB4WM2rOxCNwd3o
+	 9jgDHhbpt1d9GhzcCSUyTmQtnGOgEKmeD5oHCHHdUG+oeGDwpvG2FsbRPP2fuolDw7l2O
+	 lKMkfcvEdjH5qUze0TvbJsnjGDcB6j5lhXu04apcVKT29XRlK6L7J/LvwNeRGFsnRKmpo
+	 RbwNg0fxgtt6aj5yACsf91VUc8BOipH1Lmiir/N+blSKC2chAiOMf7Pyxiojcsq433g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796461130;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
-	 X-CM-SenderInfo;
-	bh=6rngEAvw+6snxrBxk62ZMY45mXV3i7SMOLc3ke9vnvQ=;
-	b=j8zQRf7xVp8UApL7hd/r8TxJU80egSpeuBzvKngqn0BUF7zi1cDoN1R9W5Dh13gN/mVC
-	 eOjsQD72/FnSty8EPL1zxNA4mLnLv/NRyd5AVxEgXoaUCnz1kiNGJ3zrmiGN1lbv+oU5p
-	 B3wuJOC7znZo8w0RULAsnQXT9mUQaBvuzAo/1l+GCrIAmEWJkmwpz1rF+65/G2WEki1Gw
-	 OsxrSsuTnNAiFT9IR4J4NqBHrrEZwrdYeAz3UbjWtFrPrfok5WTN7wrKQJAiSjMXiWP5M
-	 6lsKsYpmQA3fudUlkwPbt0gr8+16GwEyFeNPDzpSjO9Jy1yS93jGtR5JmbeHq7xamNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472750;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
+	b=hBRi1fSi0ytOryhdxgA1r9elScObQqExdDJnKsOxGmReAIGWeYi8u1bEaEGCsRcQ5nKi
+	 vOMlM1fceiPHBo65lmMFcajG4IWN45S9jyZiJj6X5G/7XejfiQZIakzRz3oCpeD5JLyqt
+	 dLoYkP1d43VfsDPQhnR0kciFuRgq2RQzUUbZl3IpsTukc0Y426jQw71T5aoTNu1po1s49
+	 fGBpfWyqu/dw8srx8IHuBMzeNaW80J/FZVwK3OaQDSu4gSk03n34MobXjh1DQqaiXf7uN
+	 rUAFXZD9ylBJyFo8eitWIVfa8dlBldt9UBpeSId6MLGLW1LjB/rWfbakczJs2w/LPHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="Fa/bBoEq";
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9;
+	arc=none smtp.remote-ip=109.224.244.27
+Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE15606A330;
-	Sat,  5 Dec 2026 08:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE15606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1F5606A332;
+	Sat,  5 Dec 2026 12:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C1F5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Fa/bBoEq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=6rngEAvw+6snxrBxk62ZMY45mXV3i7SMOLc3ke9vnvQ=;
-	b=Fa/bBoEq39IN/f1jg5otHbBpGCdoCTVBxVBMbigavUR+77TRrad8LNBrS4nXNi
-	J3EglRb8bWpYn/7Zrgw/rFHi55mKEQdsS3I3Gpw+vM0qEDS0ILHzO/UYAOf70JxU
-	zkb7oc/lKmFecXb8rXW7xSB9Z6oyeRwtzhhtf0GdtAYGY=
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCkvCgD3X_wK0hNrFmXgEg--.34645S2;
-	Sat, 05 Dec 2026 16:57:47 +0800 (CST)
-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Barry Song <baohua@kernel.org>,
-	Brian Geffon <bgeffon@google.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Xueyuan Chen <xueyuan.chen@vivo.com>,
-	Nanzhe Zhao <nzzhao@126.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred compaction
-Date: Sat,  5 Dec 2026 16:57:45 +0800
-Message-ID: <20261205085745.12736-1-zhaonanzhe@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axI4Om3xVmMSG9R7@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org> <axI4Om3xVmMSG9R7@google.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=g11T4ru9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796472745; x=1796731945;
+	bh=u1gslz3VYqjc94ogGKh9tz5lZsYEyzPBM61dZkhBmgE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=g11T4ru9JCcZdlPlQg0cwpbWidDsZ8o61prRmecer/sNxT/7oeVtnQcVIw+6GvQ7C
+	 nmvzZnggDPwCayuoeP10ngiwo5t++qgNjMzoUc/gWIV8+ZQvdqXOSf/SVWDadbOfuJ
+	 253dM18SjFsBCPpcp7lDsGs+ISh1YgiUWdwgxY/LmaaJy4lH66ntAVUiON9N6NaHHd
+	 fsu9U7vq5BVXG51MNWW01deJsWRJEE7qLAw+NeOtoXGy7+7cKC8fWtY7+ia8Gcqyia
+	 /g4BiS4KhB7UHLU8HhqoW2Vq3laeI1732TF7owPig0UOSGztaTo0YjVcjmmWhOoyEi
+	 drjyvlXEDFz5A==
+Date: Sat, 05 Dec 2026 12:12:19 +0000
+To: Laurence Oberman <loberman@redhat.com>
+From: 70sp <70sp@protonmail.com>
+Cc: Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis <regressions@leemhuis.info>, Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+Message-ID: <0Fo0X0ZiGX46GnFyYjv0tHPnkSnYbA-mgSd7NaLk-FRqf2Qm5hjzXXU03DmrkV7D8bs5wwx94kiBQhsCug6jyU55_E67FmolcnGcfVe_mm0=@protonmail.com>
+In-Reply-To: <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com> <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com> <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com> <0318408a-20b8-4237-85b2-e522883f5436@acm.org> <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
+Feedback-ID: 144929603:user:proton
+X-Pm-Message-ID: cc0e2c46b49ca4b01e57734c4436a1d0f105b220
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -75,73 +64,26 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCkvCgD3X_wK0hNrFmXgEg--.34645S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWktFW3Xr4xtr15CFyxGrg_yoW5Jr18pr
-	Waqryqya98XF4xGr1UtF1xXF1fuFs7KF4Y9rn2yF4FyrW3CF1rtr17KFWUJFyUXws3X34F
-	qFZ8XwnxAFn0qaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRm2N_UUUUU=
-Sender: nzzhao@126.com
-X-CM-SenderInfo: xq22xtbr6rjloofrz/xtbBsQtWJmsT0gu98gAA3k
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
->	pages_to_free = zs_pool_can_compact(pool);
->	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
->		goto backoff;
-...
->backoff:
->	if (shift < ZS_COMPACT_MAX_DEFER_SHIFT)
->		WRITE_ONCE(pool->compact_defer_shift, shift + 1);
+Hello,
 
-Is increasing the delay every time the threshold is not met a bit too
-aggressive?
+Just a quick update from me. Broadwell might also be affected. It has some =
+sort of workaround for iGPUs and I'll try to dig up more information about =
+it.
 
-I tested this on Pixel 6 with a shorter workload. Sampling the wasted memory
-(mem_used_total - compr_data_size) time series, the dynamic delay (5s-80s)
-gave a median waste of ~33 MB and P90 of ~127 MB (P99 ~217 MB). With a fixed
-5s delay, the median stayed at ~18 MB with a P90 of ~47 MB (P99 ~109 MB), and
-with 1s it was ~15 MB with a P90 of ~31 MB.
+I found the completely same paragraph in both documentations:
+Intel VT-d superpage: support of Intel VT-d superpage (2 MB, 1 GB) for the =
+default Intel VT-d engine (that covers all devices except IGD)
+IGD Intel VT-d engine does not support superpage and BIOS should disable su=
+perpage in default Intel VT-d engine when iGFX is enabled.
 
-What happened was that in about 62% of the executions, the work ran when pool
-fragmentation was still below the 5% threshold, taking the backoff branch.
-Because so many checks found the pool below threshold, the delay quickly
-climbed to the 80s ceiling (about a quarter of all queues were at 40s-80s).
-As a result of staying at 80s, waste above 100 MB lingered for 15.4% of the
-run time on average (ranging 9% to 27%, lasting 14-71s). By contrast, under
-fixed 5s waste above 100 MB only lasted 1.1% of the time (2-3s episodes), and
-under 1s it was 0.3%.
+Haswell:
+Page 43
+https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-da=
+tasheet.pdf
 
-Looking at the queueing side:
-
->static void maybe_schedule_compact(struct zs_pool *pool,
->				   struct size_class *class)
->{
->	if (!READ_ONCE(pool->compact_threshold))
->		return;
->	if (delayed_work_pending(&pool->compact_work))
->		return;
->	if (!zs_class_can_compact(class))
->		return;
->
->	delay = ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
->	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
->}
-
-Could we also check the pool fragmentation threshold at queue time before
-queueing the work, and only queue when the threshold is reached?
-
-In our data, about 75% of the works were queued when pool-wide fragmentation
-was actually below 5%. Under active churn, zs_class_can_compact(class) almost
-always passes for some class. These premature queues are the direct source
-of why the queued works repeatedly run, find the threshold not met, and
-rapidly push the delay to 80s.
-
-Perhaps we could consider a dual-watermark design? For example, check against
-a lower watermark at queue time to avoid scheduling premature work, and check
-against a higher watermark when the work runs before actually compacting.
-
-What do you think?
-
-Thanks,
-Nanzhe
-
+Broadwell:
+Page 43
+https://m.media-amazon.com/images/I/B1coNJwn%2BlS.pdf
