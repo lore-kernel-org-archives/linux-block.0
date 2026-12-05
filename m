@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796455405;
-	b=cElDO46jIMASoTtRQNz1sJp+MjErKujYjD5M0Ps4Vt3Zgp0Is0MYebq4L2Ud1wr64d/z
-	 bcieiFNDbpZdu9PsrpgVk9nJew0Av8oSFBoDibtumUcNHLVWaRT9uhD1u9yX3mhQ/QnJk
-	 qhQLD1+pRtHGXZzPSCJC6awTIGMl/uRojJeyIED7yq+SjPS5Zk1mobSpwuggW9fO3AoGf
-	 OYh0L2FEkC+i53rLzqFcdPiyIJiwfXj94hiHtagAmPDZ5BpZiF+GLTPfc/pp9Jge8uiwS
-	 6Zvkm5Hap+zeHk38vGYzNvHEpkNH3n1NHt2XC0uzHzr/+35l/kLPNr7ScB1ChnBIFfg==
+	t=1796455505;
+	b=C+V1wozynGqq42URkVEQi5lvvzgxeVM99R4d7BBGC74tYH9F3Bl7dzYhaeHOF9BCmEmj
+	 GGENRRNp+wkzLYW0tH7lRdrR/sDTqxNkwrvwkSOdlZMtejJpQJih7x7JJLBnKtJGA5WWT
+	 JCfqoftO1xjzTDwa2brO5KzA6t4dxspG43nAskuE+c0KVQEgL8n1fQNWWzSEkz/zCPlqt
+	 m4of9ppq/+snKl20cetkcwW3KZxx+EILvwWUbnt+MR0zn7ht8hLcC8eTQAEALMDrgOf+S
+	 snxWk3K8FIEqKPR1qh4P/ly5AxFJ7qO0VSgb2ylk3FoLD92Ef+w1KBqa7YGS+Q47Ibg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455505;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
-	b=0+wNJDjTKT4H899qHgpckTQ50SAUuMI44XYBqKO19rKvH/LT3bAY7ohTjECw3yipJ4jS
-	 ICSGwz9sPnZ4ksiWWRl1/ZDFhEFeFM/B59lVaoTb/d8f/gIHA3jiSZqD1uDZzqJK49vUA
-	 mQ6MvpaDMik6ArCP83SMNHqWMjfJutj42ADmnOt+yq6hfDDj0GCrO5RyrMYXcjdXM+NBN
-	 6fqUHecvVGLOOLhhbuRfgVVQVioMa6a2KKNyEWFG7k6EDEthiqQRn9UwibPRmqEeOuzFP
-	 iCZdYzt/oQwKFws3lSJA+9/hg/04Q5HcZthnS9RzcgFqnMD3UwN5URVPH5JiBO4IS7Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=TGe60EYLo2pZ1Luou971viK5EVyVqXIPhrJ93HW0hGo=;
+	b=sISwzB7GPqMqtjvlb1nswhSUZ2MYOwshLHHjr6+EMKspHWeJE7x6Pd3Nh4eQRaSWLDd8
+	 ANkWaTX2rBOuLYkk8GywNMoRGul/ptZhnRzeNEIyS97xNQ4dSueXdIOpn2Rz+wAJJdWuQ
+	 RU9k1BZEsBwrEbPqyGI9p98cHNJr61bSKF/qCoR3BC0H+S9hW+DnFIPdvcGYAP2rwTtKq
+	 Wqmk9cl7AqYxbxYVKbJAEtzOE8k7pPmR/pIfT6aM5sqHpdPLlZaKfWGDZE7XrCPx1PM8P
+	 vzZc5oTXFk9NJHVQEgd1FKUnFuz7Czl1sexCClR96EsBqB5VemHpgaN/z6Z9//Ow9DQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e30t7xd+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4rVtw0F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F627606A32F
-	for <linux-block@vger.kernel.org>; Sat,  5 Dec 2026 07:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F627606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BDE606A322
+	for <linux-block@vger.kernel.org>; Sat,  5 Dec 2026 07:25:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BDE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e30t7xd+
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-71aea92f666so993668eaf.2
-        for <linux-block@vger.kernel.org>; Fri, 04 Dec 2026 23:23:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796455404; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4rVtw0F
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71ad047710aso930802eaf.3
+        for <linux-block@vger.kernel.org>; Fri, 04 Dec 2026 23:25:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796455504; cv=none;
         d=google.com; s=arc-20260327;
-        b=s2hiJn3TrMHBgEkaI9zLpqsh+hsWWNm3q8aUVT8AsmVDu2XOzttoTeTjNKXIR6Qgq2
-         7sX5qdVnoFvctvqyDoqBY+m1TdL/DX4S8nnCvc5d+xz4A8SSuSZiZ58F+F1SCPkHyt+J
-         8QIQbPMwtNWOQXBWCpSnU1t5/x/j78s79RJVK+uoxa8ehds6fJJuHnZKJSEf2n2GIkJZ
-         V7ga+9wN3tfK8mX6Lq9WThujYvSNSXkzSrdd2HPdUbKsg6x1VhN1WvZPkKS8Vuerffyp
-         +mSdQjcyZh6o+sZARcZHme77SV0GxMkNsvYT3fmOJTayxWSmF3uIpxElvqG7DFj2Q0AA
-         gsJw==
+        b=EPGp58oV//AsYsGaGXHvMFq6ZmdVjeGjKrLPAOKkByQEjUTOxKd7e0HlwhxivQXaoR
+         WOiKAtHnKpvTmbP4BHIadp7KWdfwTQHcdtU4/x21wWG/qRfIOmxyz0FoqcAt8nH3biAP
+         wXQiO6tuk2XnxzGKaII5/A6raumAuVO1kQiBur7KaaohfPjO421GZcrXM1rXGzyXy969
+         6BWT6wRsrIIrFv1zYXhH45OwqEN8bWm3131KzUZUcROPSikmNaJzFw321NxvGDxMJM0h
+         nvNUUrm8E0m3NlLs7+KklkWvws2ns8QMyb9yCHbsx5J3GzyhBXBsb2zfGzoVOn1LOa4j
+         bTnw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
-        fh=vp5Ds6/shKwbAsAULE1Z6O53c+GXE8cayyIbXtXxPEM=;
-        b=KFeo3TzOTHEdOsd0hh8FRMX+NIt8vN/ZXKfoZ3xkde2XNjB0mMQ+bCiEkdVcHALlrl
-         7aABRdMCKNeedup21r6PH/yymNCazL7kpPx4FVnRUhO8qxXEGZhO/QGdCROEVyLVjqAF
-         meZtc7LmmmKWl7Ux2VVd0WK0lBF/8nbw6YEPXIyYWBh+u5qDaeVo3Q1JmXQJiy+OZLv5
-         LAHioGnZEfko6b2KDCaFNvgBTCfMwmaESx6gpIu9sJtmVilfHBIblRUY0ZR+JLn96wTT
-         YQDDu605itJVMnvC7VFleuLcPe6ej9Kzh71VV7zRAiJLquXFaYYl4QRgaIFlAIqlQ6qx
-         4eCQ==;
+        bh=TGe60EYLo2pZ1Luou971viK5EVyVqXIPhrJ93HW0hGo=;
+        fh=msCQr2n6MqXHcw6pSDvurZcVxrP1u5ht3wJIFVgaB3I=;
+        b=Xz1kJ/WCPMMNoaDMEq+2jWn7i6UqvQJuRJz4hma9Q77Ec6hYvNzw2je3Z1LwI/JQIn
+         d4zMpaC43cOhHdJD6OGAgnTdDKupewrY+rBSo6M3+BP37aMGsPekaoYmnLtN4Bnlo7Pu
+         jpaZbZKeLb9T8tkrakXz8j36Evca3TujhDA6s/UFGyyXiz74jxpADEOhA6Cjjd3YkmVY
+         qf9SP5bRDgheFXnrIbiriyKd+X6P4UlHEScs5hpe208IxgFcBWWycFh5QwbETihPMjEn
+         wtrw5JvWt9NBbj7L+DjRD2gXuARYFFHDLw56pUbZyqq63JkSSw0WLVIud0n3wK/lHcqD
+         nfPg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455404; x=1797060204; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796455504; x=1797060304; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
-        b=e30t7xd+nLAdv4ZHemF3WhkBGYmD3mWtNreN4NjT3ZR0oRBDKYcbQM7B2mZRUjwrFr
-         8Pnl4QFnx4h+h8YFajC4gkIiik4a8Jav61e/NVY7ll+48bwZqm/BACYzZzz5CoKdVMCf
-         nnqUb+ZUbxvpylmezET+53QCXX/yApkECFhmE4tceDOCw81CkbFw0PDKKz8AMSKlESGb
-         4NklchYyK1V4izg5X+xT3lBBsCY2vOMUCDFfkP9H0G68L2wrjSH7k0EEW0+GJEVbEBuU
-         xuXgN8lqJxtpNFX8ovLOfa5My+lVYEtLO/EU/ftZeuXFnjese5K8vRvDttThR3Udv6iV
-         DNwQ==
+        bh=TGe60EYLo2pZ1Luou971viK5EVyVqXIPhrJ93HW0hGo=;
+        b=z4rVtw0F8CIZN1iD+5oAoHphxOmGyKhuIMa2AEdFtnmmfiB3paxWB8dvmaznX/r/2l
+         6lt85zGnwPaBaJjP3A3CmnGeUP3gcYNnHDDm7IuEFEnzoYMMqbysHPV9Cgmi/j/zxUtq
+         CpRkzyI3FOhHJYPi4IazNZiH1Zw/AxINOF58xCZZND26dGLrThEruAR0clp4+Jgr0omW
+         qBYfzUPrid8eqkp/KA/Bc9uQzouDVJpkBjP3fYOJmErl5+nwMxGmoUupoDgCY5EdJd8w
+         jNy0VxL4ACdE5iCgXZG15D88VBNTJ40yR42qdFjgoo4QcggqkUy/ZCotEMcBHpjsUjsu
+         g3Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455404; x=1797060204;
+        d=1e100.net; s=20260707; t=1796455504; x=1797060304;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=GL7Sr1YZ0//rlKUC1aHTmeoYt8Z60W4t6Bm72yEkk0A=;
-        b=i0FIT5lmCDcOe3+O+8EmTZrtRd2Bmmt09A+uvmXXew97JDvRNmy7tNhVJKWcpf7svw
-         mZd5OybFNf+p2bzQdFTmKTBxOh530PXYlsqNgFQMpBKSTIBWPf+v7CgRMn2q0OceSjjT
-         pGFL+QC7/Gqd5MOZOruK46L2dMZnELICYJLFg1U/sbfdAXOGpRoxMTJVzgwuiL6em1oG
-         eRFZbh0px8SATNAyL+B/BTALI2i0nzwHxKfhJqcxblqUs50EhGdDe5DlgtuIxHDMY0BW
-         EMFNjHs3K09xU27StJ8LxkZ/GTpgAeCGteyG9wMIqW7H0pAFoiIKILcl8pAjcpo4h8Of
-         HGJw==
-X-Forwarded-Encrypted: i=1; AL+hErFruzNsM5MeAcL8kE7nyjpKIzBv81nwiAaTxCdE9e4QBz6emTgxSbMF/xMd5aYmIZoWgNo+gB8oIt12YA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uKMbpuWzSRjPOhDc431YRlznTEQfDRR8cWGxJD/zfSdd6ab3s
-	Vt6gefyQllFMZLCorhnscp8nH/Jc8VB37uDQPwJ712DY/jq8Q6hBZoqULfLn8IkgqgieG8gchYZ
-	kDwGdupsQDd0hheuWV1FQIr2bfI5+R8M=
-X-Gm-Gg: AZFdTZdAA/yf8iH3xSO8lNhuemTFVls7+DHdJsVbMRxyaxyhNTqHIX2h5linO/Q0dh+
-	Bepv2X+8I9HBCHzIEF4rqT5jucVTy6VChRXnUXbzVFLbEdb5DHjCsPAmuUbQsmYQHijnoORj5GP
-	bu6CdjvinJdGN+4yXCs1/vxbR7VXpAohLSCpk7Yo8urQiCcF4NgA2jaYjM/1ohnZtcdV2+18wO+
-	bIeuit/q3wB5wgEOteo7EVxBd700rdyc+bC6l3j9d9ngOU7VQdYKXn8PSR5OC3hfSzv+QAlgB9g
-	ioUPe62266LfBiLHzWUFm1QmWh0fnolSLyxOVH7eUBR5TyqTQrVZ0qkVZn1pLFsBburgM5ZRb0z
-	KwkyoYDGJfC2UDsYKmIFVoBF78OFqNW6cVEmmjv+69lktR29bHGV47hZfWzB0t4A4283S8q1yft
-	lsjqhD02TmJupgn9uoGuHBvGJyVPxzkwfmiWDV+W94vU2Geh1X+joNbt4EX+DcBjSdJp6vwB2OU
-	XbCM3/uiBky9Eb7juFCfWl77lKig3IJ+fiPI8XiCxSW+3Kgyt3J6dyk7Kieygqtrx5rog==
-X-Received: by 2002:a05:6820:a293:20b0:71a:cf71:eac8 with SMTP id
- 006d021491bc7-71bf207cdcamr2901328eaf.57.1796455404378; Fri, 04 Dec 2026
- 23:23:24 -0800 (PST)
+        bh=TGe60EYLo2pZ1Luou971viK5EVyVqXIPhrJ93HW0hGo=;
+        b=Hh34QRsBpBlqbTpU7Re3jT4c7fJ62t4/Ek4ISCFQ7ecriNbYjwwZSZZU8GKzu59p3J
+         lICWk109IYgfIFpfMNZIpWvKUAmWgJwq3OXrUwVhkD8/n2Mq3QyULF4h1DFN971QYltc
+         +RyDtVm+9jFKfnpuc8agf8Ce5pnkMNNGI2FKuAj8+p5vQXjo3L8AN+x5YG59EXaTVeBb
+         87FAeIi928FizeJn8jRSwCEz7c2K+/JZm/tCNMOxAz0TWK28c4FZth/zQcIKVN2PIoT9
+         uwHyx6zg5FRuuws2lq+W8FGaPre0N1+ftuqkofHMUB7M8u3eXAsRCa023wigRiyOg79E
+         2Qmw==
+X-Gm-Message-State: APuU4Z/iTpg+H4k85jFccuIru7hm43+Lbc8ec/UDJM+IGcmiP8X9iVWk
+	Ks5DGcFdTny1M133NiS+gsJYtJhp3Y8VqG5tXrbVwmicdF1zDb0pxjUPzNpGwDRwuh2UJyV9jeX
+	YSGNiULfHUOpa6ak2Q92cmE1QLQ0pw9hucA==
+X-Gm-Gg: AZFdTZfUPh4VlwAtSt15kdy1AHWuQocTikphw6pyljmfzdSJuQmwtYUVJlCNuOxBVUv
+	48SsBUR7qMu6hPSbzrQo6L/aKptZJdpqsatJyriwizYwqnky4ySw5ZdmddkhA2KoHHTaqY1Ct8y
+	ZSoErBDKo/lAmZBo50CCLE0lrPzhLUzmSvV/3q6yOVz7buQem40RwigOEO9DrOQs3q+sOnlStnB
+	XjEihfBVSwf/EiDZl9s7FcU72f1SHs0GE3dxs0jsWg+smurw9pZ0ZMgL3qdrsjkLRIczZUiVd/m
+	OirPcr0inzmTRmNcCwkNw8XuLZogm3jvDIlQbAfIn52X+4dAVEeC+DTojSiwmFqH34P4n0vhLqq
+	nGWJn6U6UAPix8A6mYnNZk3Zj0iZGUmdMGCg0GKl+EUOk436095SBllsiIfnlwPjTpdJExCg0Mm
+	gCwb+cH+QRci/Hd0QXe5LqPSmzCWLtsv5PM7BFst3byyo7RDf6p9cDKzw8+9It4Ha3RPM5BGCX6
+	g5TmCcYQrZcN5geNfEJBoP42I0nrM2cFO4bbWdZyow/X+qpNucK6XV/EeZhaZwKYpFf2g==
+X-Received: by 2002:a05:6820:f023:b0:716:d376:1676 with SMTP id
+ 006d021491bc7-71bf22e236bmr4037062eaf.87.1796455504327; Fri, 04 Dec 2026
+ 23:25:04 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,48 +102,41 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Akash Kumar <meakash7902@gmail.com>
-Date: Sat, 5 Dec 2026 12:53:13 +0530
-X-Gm-Features: Aa3M54q0ixseKl4wrFR5oUh5J476gFArxyaPBmocYjyl9G5wm_gh26UU484n3hA
-Message-ID: <CAH7bVTtP2sMvMZdBU27i1TXe5BUq0_5i6zymK919tLP=QfEevg@mail.gmail.com>
-Subject: [LSF/MM/BPF TOPIC] Orphan MAINTAINERS entries: what happened to them
+Date: Sat, 5 Dec 2026 12:54:53 +0530
+X-Gm-Features: Aa3M54rGPxPrnjfTCvcjS-9Yl6nStNFIXJuVMXOs_bg9-FhOe7UQLjSfC30v8JQ
+Message-ID: <CAH7bVTsgAjmO9A+Y4k2hA54_0m5SD_NVB3G0+OW24YNOwWHoxg@mail.gmail.com>
+Subject: [LSF/MM/BPF TOPIC] Known-failure lists: record x of N and configuration
 To: lsf-pc@lists.linux-foundation.org
-Cc: linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org
+Cc: linux-block@vger.kernel.org, linux-fsdevel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-A MAINTAINERS entry marked Orphan has no current maintainer. I ask the
-filesystem and storage maintainers what such an entry should trigger: a
-check on who uses the code, a review date, or nothing.
+Known-failure lists in fstests and kdevops hold test names. Some entries
+add a comment such as F:1/N. I propose a short topic on whether the
+lists should record x of N runs, the configuration and the date, so a
+reader can tell a deterministic failure from an intermittent one. LSF/MM
+2022 discussed a planned rerun mode, exclude lists that depend on
+kernel, configuration and device, and agreeing on configuration names,
+and kdevops already writes per-configuration lists. I add a record
+format and counts from the lists.
 
-LWN's article "Unmaintained filesystems as a threat vector" (28 July
-2023) covers the risk. I add a comparison with entries that were
-Maintained at v3.0.
+I counted 13,333 entries in 773 kdevops expunge files (main, 5 December
+2026). The files are not independent: only 360 are unique by content,
+and 6 of 80 kernel folders have any ratio. In this preliminary first
+pass, 924 entries (6.9%) carry a ratio, all with numerator 1, and there
+are 25 distinct denominators. The 101 groups with a ratio in 3 or more
+configurations span those 6 kernels. A second script counted 776 files
+and 13,442 entries.
 
-I took the 921 entries with a status line in the v3.0 MAINTAINERS file
-and looked each up in master by title and F: paths. This is a
-preliminary first pass over all subsystems, not only filesystems and
-storage. Of 37 Orphan entries, 18 are gone, 3 changed title, 8 remain
-Orphan, 6 became Maintained and 2 Odd Fixes. Of 642 Maintained entries,
-147 (23%) are gone. The odds ratio is 3.2 (Fisher exact p=0.001) when
-the 73 Maintained entries that changed title count as not gone, and 2.4
-(p=0.015) when 35 entries with no F: paths count as gone. A second
-parser counted 19 and 144 gone, an odds ratio of 3.65. Master as of
-early December 2026 stands in for the current release candidate, whose
-tag I could not fetch.
+These counts cannot show a configuration effect. No kdevops document I
+looked at defines N, and I have not read the commit history, so a
+denominator may mean runs done or the run on which the first failure
+appeared, and the two readings give different expected spreads.
 
-The data cannot separate lost maintainers from lost users. The one
-removal commit I read (EFS, 2026) cites an obsolete OS and the
-maintenance burden together, so falling use may explain part of the gap.
-I have not labelled removal reasons, some gone calls are probably
-renames or moves, and the control is not matched by subsystem or age. I
-did not run v4.0 to v6.0, so I have no timing from the Orphan tag to
-removal.
+1. Would it help if the lists stated whether N counts runs done or the
+   run of the first failure?
+2. Should an intermittent entry record x of N, the configuration and the
+   date?
 
-1. Should an Orphan entry for a filesystem or storage driver prompt a
-   question on the list about who uses it?
-2. Would it help if an Orphan entry carried a review date, after which
-   maintainers re-check it?
-3. Of the removals you know, which followed lost users and which
-   followed lost maintainers?
-
-I ask for about 10 minutes of data, then discussion, for the Filesystems
-& VFS and Storage tracks.
+I would lead a 10 to 15 minute short topic with one chart of the
+denominators, or a hacking session. It concerns the Filesystems & VFS
+track.
