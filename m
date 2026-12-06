@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796539082;
-	b=dBFKsBBQ63czY/5+yf96FKYQb54zrGX3kSCGBmVGwjvsbVU5KWWMcUB+tW2YtY48zSlA
-	 WTfanZi32r4N3auJlLVH582axmn7UjDCEO7KRWeI8O8XtXeCwavJtydUVyGGxql0PM1yV
-	 fBVMCtjFLh7YYrcQrsGgC7mo7ZVKclf15nU91M+Jq4yP5fgrDIReb8zi7RatHorYy7svr
-	 PtdVr0/Xz19yJnMgQBqQF53FDc54ULrlAIcJjbOM6oAsW1V3bZ5AXAeHcXWsZNp9pn2Jx
-	 +kEZkrecGlD2D8C5Fh7RkCbI0Zl7yX2k3uFLYeaKIdkT9mMrCYRNLYkIvMsZKoCc7Ng==
+	t=1796540049;
+	b=F+tcOBR3v+5iscjtcjdq/KmNv5fiTd0bYX7u452VWVuVqoDYHOYJAIcRebgbhRcI+JMd
+	 +nqemp3+j7v1cNzpkSMcmujuzVtuKSNjdSjF3XYpXbNJvN/F3haCCbHSZlxGSsD9YAu3Z
+	 uPugHDQkCbS26nim2LRnsfAYUARJkOCD9UNxXQLdcAtMitmKszYpUrK5i5qUHku8cEf7v
+	 ghmKzFv00nWG4akG8+up0IkPcThyY/aUmqmsm3ZDUa3YhbH60zG9Y3e3UwZx8NZsjZF2x
+	 gUx0ms/e3gEcCHKp846KA3h+FO3TOYjF0wXXBXL6EjC3PItEpjVHOg1tdLLd+HNC7xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796539082;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=DJuH8gs0YdnBgZp5EGUcKq3rW9GZx4YThvG3IKhZjRY=;
-	b=1izhOUuOw8FdJdHtEMqPplqANppzUfFNIwVeSk1EEx2Jrc0dawmkp8jk7er9CJMvyWdT
-	 6alLsMu3Xq2R3ghkJ2qK7FfE+ksPJVhMHbc62YF0L9p8UqEvuWO+7IKd0ZJwZPLRsJyCg
-	 zP1xdWg4eyrslUhaJ9IZpx7ZTdnHPXCgvRhYFXvVNRW8IleyNMmtFTM0ajBQG0K8hR91t
-	 CnWLqruElrBduvFddSJmzXENggzso7UJ7HSvCxP4VQ4DwLIQqSsCWPa42OOD5xqtxVWC1
-	 A2F9OiiTQ2VV7XazdA8AGuUXwqJFnwbNwQqcDRCC60Vvymo7i4hPeJ1A8x/xmd7SpOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540049;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7uW1nsO+xX4olBWqFEWbpJ6M9U+h/YEE7ToE8rp8vGk=;
+	b=NFgLQdMSpW5iOCh9UeTgTDl/USd9bMhbSfdBzBgbIQo7X4oQ4Tha2sDSWj0sNvm6G41B
+	 lHgnHdghYnZFE7NDjgTc230oTeFhqfpcYHgZCWovrx3vbpt8zVPNt10lPHlqjQyg/BpkB
+	 Qbei3gVO5xCXw9RCQy6SeK7ramVnQSrrbT5kfNhjKk9Chr4dlDCOzl2UtUSGTlhKzvSV9
+	 +Noq6UDJeUEajRGjqqgAuwR5KTWUDOO4bcFJYGcqqzEGQKVUX6+vISvUjcLK81j6tep7j
+	 iql7wXRoOcssntAFYSYcyyRYB4q1rg8fEnWYenSL+ZaPwh0X33fKdOMrCykSJsiPRDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eq0bsrKm;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnciyjpw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD50606A321
-	for <linux-block@vger.kernel.org>; Sun,  6 Dec 2026 06:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD50606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2FA606A321
+	for <linux-block@vger.kernel.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eq0bsrKm
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so3747993eec.1
-        for <linux-block@vger.kernel.org>; Sat, 05 Dec 2026 22:38:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796539081; x=1797143881; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DJuH8gs0YdnBgZp5EGUcKq3rW9GZx4YThvG3IKhZjRY=;
-        b=eq0bsrKmWx3naamrKvGbjlmYOQF4/Fl3wBFXrlBVdnSkHncFoGFyB79+HQbC3kFKMz
-         fmdA72nDyM5MZ5nlq6X07gV1RR0D39bElA4FPmn6mq3W3vwOa1QoUbTmoZTq74dGpI3c
-         sF3tlZ3hrbff5I/yLl6kscBU9dgdxN2iq6JpQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796539081; x=1797143881;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DJuH8gs0YdnBgZp5EGUcKq3rW9GZx4YThvG3IKhZjRY=;
-        b=W8f9t0hwSQys+ogS631v2dvQY3uzh6fHTvJaoCFAgrFwr+caJ2HdosrPSTCNm/0KWm
-         jxAN4yyhKOOLDIvYi9AV06L4tPeToeAHqyYpaijWw2O/9JXS+gaeHdJnTYbgcysRR3zu
-         UCStm6oLrtNtf1uLa9uHPj02fE9LBjDWx8W/KL9PQjfJbIVNuJ9JkoMmv5TZL62KDQE7
-         nRZv9ONry4o+XIGgUh7yvAC276y+zZt7/1R4GD7oDeJYFPKTQdDIMGKxzCUXBuj20UWV
-         qcL7hIasPonoV2liRA7JeHOY+KbOvseglL/4j5NbR11Pygqt4W1/RKXB9kjgE3+xgMvu
-         wkdw==
-X-Forwarded-Encrypted: i=1; AL+hErEM6XIteodqE9PK+ePA96RMQfCev2yTRU+IXDprJReYu8fdj2gIu5x0+UWX0TXcYf+59lb8/vWttzM+7w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uETIXdY76Ap5aharxQI1v2WvkIBpiz8/6lUyuteLIGQk+IM3Csu
-	SixZfRbIfoiloe8JIutISxoR6o+26xIqY5rXSNvp1LUeD0jkDbQmruuMjNO3a92MWQ==
-X-Gm-Gg: AZFdTZf7XEpXhTgd9+VMDT6Vq1jENndY8Kn5jIEmFHxy7raiYQWu7YKJj4jm3vCcjfY
-	kekpyJzG+ck7yhC2uPD3aWwPdfl8s9mEGAiLDvFMkUYVf2HfGHua32BBjAKkN5wcojxSe9CVI+Y
-	n4z3DYvJQnopEV2UkQpG9RR8Z6Zc1W3k7mVTw0rgfw2CrWJSwaHXYnRG8StHB6KS35KOvja75hp
-	w912xw/NAP0+4LbGFUWEdhsPhlLcu7AZDMG19d+i08pzVRAbvObwL8mnRmC1sI9OSaPzHsjO6YQ
-	dnruTja+qR8H6Tyb86I35YKBI0CgbHHdjPIQDJLiFH+b1IKCJxurkyG6sb+wwh1rUGrB/R6zQEZ
-	k0skd5vWQy7yQFHrt6B9LNppW31SPVwXM3UZtJ8g06leh7iSeJ/I7Py+cqCMsy80APMO4eIj7ld
-	vBj4gL4n+jx0luuwhdkeDiUj2FeRCPh/RTte5gJYfk1uAcYp5X1djrWTgy84u54onI12qGVRWMe
-	nHpGV4Hw82zupHXbqlv8FNsCq7BNUclsAghvmKvH6HLoOx3gphn5oB9H+0GuTHd9E9fXN8pol5g
-	Rn6HR5sqDmf9SDeuvihbOLkdWuTGaSANGNNliNg6l/KfY3TnAM7A1rNCNhpjwhfSOSvJ
-X-Received: by 2002:a05:7301:da85:b0:387:3248:15d4 with SMTP id 5a478bee46e88-38751fc3beamr7663512eec.4.1796539081090;
-        Sat, 05 Dec 2026 22:38:01 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm28297778eec.22.2026.12.05.22.37.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:38:00 -0800 (PST)
-Date: Sun, 6 Dec 2026 15:37:53 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Xueyuan Chen <xueyuan.chen21@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
-	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
-	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-mm@kvack.org, Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: Re: [RFC PATCH 0/4] zsmalloc: replace shrinker with deferred
- compaction
-Message-ID: <axUBwGRik5EDBvGL@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <179635291992.1911544.5833379956441668587.b4-reply@b4>
- <axI3n-HQ6vKxRmII@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnciyjpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6074A1F00A07
+	for <linux-block@vger.kernel.org>; Sun,  6 Dec 2026 06:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796540044;
+	bh=7uW1nsO+xX4olBWqFEWbpJ6M9U+h/YEE7ToE8rp8vGk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gnciyjpwdsGigMml4e7CVc6d/JJNDo7yuZgtY161+Sarjwk3i6l7Q8+iDwduMp8eQ
+	 T2CjBhCbMOiJR1nlcjKGiQD4KODA39G7pPYtlC1NilhEijTfeIfGuacSWqqRixaAey
+	 Ge+G9UPZRkl2oZ/qjHJdv+yhGSHLe+Tctr0pNjoNb/RSKRZ06QAzEjXKOUZATu3g1H
+	 pCJc/KlOHg4ylz2yNgCozZ5QRKgMoDciHUUvBMDqX8WwxfIrz49eqgxrxf0vasdUNR
+	 trbpsYYF0hiT8zNbJuxccdzXlVfDuSlNbc4DbcR/S9EhwBwbKsyjSCon8CQ1AQPvz8
+	 CM6jdX/8BEL9g==
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921d2f3d65dso25723886d6.2
+        for <linux-block@vger.kernel.org>; Sat, 05 Dec 2026 22:54:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEPLm2IY+1vMDMZ9bsGnP1ipIFOMyZkRsygRFqCtLo73Jj0uemQcniaLZG9Sft/YiCUS1IAcUYP14iNIQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qtbH4ZHjDREgjGZpgwUaLRXt3/J7r98TBEw06pCEppYi8S/OR
+	JYdIfU8Ah37wvtvbOATd/9Hqso6lA2sog0KDLlZQcPfPdm3TvBZUOSFI33jsa4wyVExMeTDUV2U
+	aZ4AsLmET37/4KtBTAwRX5bmkh4ZqVP4=
+X-Received: by 2002:a05:620a:130f:b0:949:7b40:5678 with SMTP id
+ af79cd13be357-94a82ae8372mr1050704185a.53.1796540043767; Sat, 05 Dec 2026
+ 22:54:03 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,57 +59,128 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axI3n-HQ6vKxRmII@google.com>
+References: <20261124001128.7408D1F000C6@smtp.kernel.org> <20261206052927.2499698-1-senozhatsky@chromium.org>
+In-Reply-To: <20261206052927.2499698-1-senozhatsky@chromium.org>
+From: Barry Song <baohua@kernel.org>
+Date: Sun, 6 Dec 2026 14:53:52 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
+X-Gm-Features: Aa3M54rHisk4EqNItMHctQh0rJfUUh6DnNj5q3DQlyO72hfTSyjdlX_FGKETB2A
+Message-ID: <CAGsJ_4yBPX1f5rvrcN+OMdW_S+tcWB8A+6533pnn8PYq0HqaJg@mail.gmail.com>
+Subject: Re: [PATCH v2] zram: keep the hot statistics per CPU
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Minchan Kim <minchan@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On (26/12/04 12:49), Sergey Senozhatsky wrote:
-> On (26/12/04 10:55), Xueyuan Chen wrote:
-> > On 2026-12-03 19:13 +0900, Sergey Senozhatsky wrote:
-> > > This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-> > > Pixel 6 fragmentation numbers [2].
-> > > 
-> > > Removing the shrinker avoids mid-swap compaction stalls, but without
-> > > any automatic compaction we risk regressing memory footprint on systems
-> > > that do not run a userspace compaction daemon, and on systems that do
-> > > proactive swap-out without hitting memory pressure (no shrinker
-> > > triggers).
-> > > 
-> > > Replace shrinker callbacks (now removed) with deferred threshold-based
-> > > compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-> > > configure or disable it).
-> > 
-> > Hi Sergey,
-> > 
-> > I wonder if we could also consider cross-class reuse to reduce the
-> > need for compaction.
-> > 
-> > In my Pixel 6 Pro workload, I observed that the 2048-byte class
-> > grew by 3.5 MiB within a 2-second window while other size classes
-> > had about 125 MiB of compactable memory.
-> > 
-> > When a class runs out of free objects, could we try allocating from
-> > an existing zspage in a slightly larger class before allocating
-> > a new zspage?
-> > 
-> > This would introduce some internal fragmentation, but might reduce
-> > physical page allocations and object migration during compaction,
-> > without changing the existing zspage layout or the allocation fast
-> > path.
-> > 
-> > What do you think about this trade-off?
-> 
-> That idea did pop-up sometime in 2015-2017, but we were never sure
-> about it.  Borrowing free space from a higher size class comes with
-> higher object padding overhead, potentially, so we never explored
-> it in depth.  This kind of changes zsmalloc design, from being slab-like
-> to managing free spaces.
+On Sun, Dec 6, 2026 at 1:29=E2=80=AFPM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
+>
+> When several processes free swapped out memory at the same time, e.g.  on
+> munmap() or exit, all CPUs update pages_stored, compr_data_size,
+> same_pages, huge_pages, huge_pages_since and notify_free stats, so the
+> cachelines bounce a lot [1].  Keep the six counters per CPU instead, as
+> s64 + u64_stats_sync updated with preemption disabled.
+>
+> munmap() test:
+>                   before     after
+>   4 x 256 MiB     18.69 ms   14.12 ms   (-24%)
+>   8 x 128 MiB     14.82 ms   10.09 ms   (-32%)
+>
+> Link: https://patch.msgid.link/20261123054746.2579253-3-senozhatsky@chrom=
+ium.org
+> Link: https://lore.kernel.org/20261017031542.3504947-1-hongfengchen@xiaom=
+i.com [1]
+> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+> Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+> Co-developed-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+> ---
 
-The last sentence in my previous email can be ignored, I don't
-understand what I was trying to say there :)
+The patch looks good to me:
 
-Now, back to your numbers.  I guess with threshold-based compaction
-we won't be having a problem of wasted 125 MiB in some size classes.
-So maybe rather than counting on possibility of lower size clasess
-borrowing free space from upper classes, which they may not do and
-then we just have wasted memory, we can just free unused memory.
+Reviewed-by: Barry Song <baohua@kernel.org>
+
+One thing, though: the original patch was part of a series, but
+only one patch has been updated this time. I suspect this might
+have confused Sashiko, as it reports "Failed To Apply".
+
+Also, I'm not sure how Andrew will update the changelog, as he
+usually says things about the entire series.
+
+>  drivers/block/zram/zram_drv.c | 116 ++++++++++++++++++++++++++--------
+>  drivers/block/zram/zram_drv.h |  27 ++++++--
+>  2 files changed, 110 insertions(+), 33 deletions(-)
+>
+
+[...]
+
+> @@ -1962,20 +2004,20 @@ static ssize_t mm_stat_show(struct device *dev, s=
+truct device_attribute *attr,
+>                 zs_pool_stats(zram->mem_pool, &pool_stats);
+>         }
+>
+> -       orig_size =3D atomic64_read(&zram->stats.pages_stored);
+> +       orig_size =3D zram_stat_read(zram, ZRAM_STAT_PAGES_STORED);
+>         max_used =3D atomic_long_read(&zram->stats.max_used_pages);
+>
+>         ret =3D sysfs_emit(buf,
+>                         "%8llu %8llu %8llu %8lu %8ld %8llu %8lu %8llu %8l=
+lu\n",
+>                         orig_size << PAGE_SHIFT,
+> -                       (u64)atomic64_read(&zram->stats.compr_data_size),
+> +                       zram_stat_read(zram, ZRAM_STAT_COMPR_DATA_SIZE),
+>                         mem_used << PAGE_SHIFT,
+>                         zram->limit_pages << PAGE_SHIFT,
+>                         max_used << PAGE_SHIFT,
+> -                       (u64)atomic64_read(&zram->stats.same_pages),
+> +                       zram_stat_read(zram, ZRAM_STAT_SAME_PAGES),
+>                         atomic_long_read(&pool_stats.pages_compacted),
+> -                       (u64)atomic64_read(&zram->stats.huge_pages),
+> -                       (u64)atomic64_read(&zram->stats.huge_pages_since)=
+);
+> +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES),
+> +                       zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES_SINCE))=
+;
+>
+
+I'm wondering if batching multiple counter updates and reads would
+help further, along the lines of what Hongfeng originally proposed
+(with the code adapted to Sergey's new implementation, of course):
+
++     stats =3D get_cpu_ptr(zram->pcpu_stats);
++     u64_stats_update_begin(&stats->syncp);
++     WRITE_ONCE(stats->pages_stored, stats->pages_stored + pages);
++     WRITE_ONCE(stats->compr_data_size, stats->compr_data_size + bytes);
++     WRITE_ONCE(stats->same_pages, stats->same_pages + same);
++     WRITE_ONCE(stats->huge_pages, stats->huge_pages + huge);
++     u64_stats_update_end(&stats->syncp);
++     put_cpu_ptr(zram->pcpu_stats);
+
+and
+
++static void zram_pcpu_sum(struct zram *zram, struct zram_stats_sum *sum)
++{
++ ...
++
++ stats =3D per_cpu_ptr(zram->pcpu_stats, cpu);
++ do {
++     start =3D u64_stats_fetch_begin(&stats->syncp);
++     pages =3D READ_ONCE(stats->pages_stored);
++     bytes =3D READ_ONCE(stats->compr_data_size);
++     same =3D READ_ONCE(stats->same_pages);
++     huge =3D READ_ONCE(stats->huge_pages);
++     notify =3D READ_ONCE(stats->notify_free);
++ } while (u64_stats_fetch_retry(&stats->syncp, start));
++
++ ...
++ }
++}
+
+Hongfeng, do you have any performance data on this? If batching does
+help, I guess we could address it in a follow-up patch. If the numbers
+show no meaningful improvement, there's probably no need to add
+extra complexity.
+
+Thanks,
+Barry
