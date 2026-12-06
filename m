@@ -1,60 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796569619;
-	b=cPV1zJcraNdIMrnA7QtKMxL1cJbbcNRYZPFSsGI+Ik5Igfcj22o7jVqeeNoD6CCqcat3
-	 HBYlZUfNoV9Ufx7ZpOESVAFjXHOUMU8dQTI5zvBnvvX9vPcrkpx1COAnMtFOwgA9sV3rF
-	 uz2t/XO8rPgti1+85y9g83LYsKDfC4lEyblw/tmfxGNK0VDJYnOoP8FKnSCftHPYk/ibV
-	 U/LVra1CZ/Zv9zopm5NKMmr3kx+8V06kkV9M7XacaOkO8Tem+nJoDkaE6f3b5pykOs5L2
-	 mzM1r4rcnv6lCVNczeQwTZdCKKL6KguFfjwY2qyQ5ZPsu4YGDVsKjrs2noXedutBcYw==
+	t=1796600390;
+	b=LOejFFJc2u5+dIkPazlCPYU4iWQOQG6YEJ1NvmxJpn71M6FATCpFkTyeqzfS0k0hpRSu
+	 90D+X8DTFSrS6NsOLPkRnGDJjpkJjloakUDMpLGOO4mOp7RZRbEnfC2mpnH52EEPgvopS
+	 6fh7uGRwybs09G3kTFOt64IvpKgvc6Tr/+lNZbAnGN0oSkAtwiDaRasX4qhekEEkoiSXq
+	 L9wTs/Fbv+ivCfq5JM4mmI8dXGqqvXDIHtmMR0mjRttPwWtbHEjK49F0615hjCkVtG+iK
+	 yWbvJKJfAGALT8nXll5DP//QB/hX4AsMoDvP8PgDrIRofsf8mygXQzN64yjUUfX3ywQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796569619;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	b=0gskZBzPah/3EG3VtMioDPctzz901jJ8nalXyoYJDdolUNB4BzL73esRkWf5elDDXv5u
-	 BsnsUOQaM/eU/dr3WCPvXcJ214G5DPeid8tQURTatwES+oMAzGmt+D9S7U+fsKiDCM8wO
-	 3abxWUN7FWWYzEsYM6saDhI9dtky+1qVyqtrN60cToKox0h0BPmusNDdxzwHjEpKthODU
-	 fJja9QOIvg9Rzo70WdXsnH07sxaQoiflzdToe4fKXyIcfUvJJOLIy3anMZQ/9QW+Z6i21
-	 tnpvmU0N1GEOMKXzRFoNWChbx0f1OyYkWSB/mH9tkgn4Z8TrzHz/YS61pSZJyPV4S8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+	b=hh653DT19hrwJVeyLl8mQ8zxvMSDd1niI/ybTAsuygkS/ZuHHvIfOYZr+XgQixlVI0p8
+	 TxElyWX1+LZ8WAoDE1u3Cq58nNSKzgw8X2e9qwo/mt2YFn2DJWwr20sP6AgfajvxztWU8
+	 LPdq9fnmp8ww7Rr6A9TCf0r3o3yAEN6RIPNonQCTX4gySX7HjfhSbi/rtOvOvL6YVi5kc
+	 7unD2qtqG5a2+3XjrYG2Psda9BDJvOQkCd/YVyYqq51M+LUeYteZeAFK88ox8omxhgB8r
+	 SHp0vnQmUxdwemELJIXjgfwf7gIUDeXSpX3qvab2amobL4CQCrZFA5tPs05sC27TywQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=TZlkIaGd;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFA9606A324;
-	Sun,  6 Dec 2026 15:06:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFA9606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C072E606A32F
+	for <linux-block@vger.kernel.org>; Sun,  6 Dec 2026 23:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C072E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q14YN3yE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796569615; x=1796828815;
-	bh=XSXVCS6uJKtzkl7QzmbG/QCa3T6JgTWJ7a1DmW6P3T0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q14YN3yEj+T/i/lH+2YhXspntIvGd70G5FpA/NIPRKug9D6Z1zIxshbbRnkQrw9ia
-	 +eXgtI9BoT2Jiy74DcIPoSNeudYiQoUSLpGjnEwTbOHzJw20dXcrARQFNuH72X7dJx
-	 B+Gfmz5pMecHkCYZT5D4hmMNW0/zPq7U4nHiM10bq2vGddFjYQQSm/v9T/W/FBQu4a
-	 lW/uFfUnpMY1o8sDggtclwBuA0iyZ4yMwfoN2LZmyJyC13MZwGw24I827zz3F6Kti8
-	 sNj9SXiOz/FRt8njlvhha/E66qt9FI5guuzLkwD9JBYdYdVCF7CSpE5hy2sw07Fy3R
-	 NYi6zbfT4NqEQ==
-Date: Sun, 06 Dec 2026 15:06:49 +0000
-To: Laurence Oberman <loberman@redhat.com>
-From: 70sp <70sp@protonmail.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Johnathan Chan <johnathanc@novasilicon.dev>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-Message-ID: <-BEhKIOJnG7bGM6taIjvSstdtZyw1Tp4dMnqk1Ty20XoPE0HjoXgquXF-P0Q7O79Lroa15yOIFrZoP-arqnVStBku4oaHh5gEdDpouUbUEM=@protonmail.com>
-In-Reply-To: <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de> <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com> <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org> <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev> <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info> <82B1AB2F-EC1F-4A79-B791-9C14FAFD6F62@posteo.de> <b60754d048d6eea9bcf8efcbc17fa3b822a374e5.camel@redhat.com> <8be5db5c24af59ff7f83a1b9de978953@posteo.de> <f870897aa128c1dcd38d35d01833469ea87262f9.camel@redhat.com>
-Feedback-ID: 144929603:user:proton
-X-Pm-Message-ID: aee5c7eaaa14a43442e4d2db0cd2b0c27f9970ce
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=TZlkIaGd
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so23487055e9.2
+        for <linux-block@vger.kernel.org>; Sun, 06 Dec 2026 15:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796600388; x=1797205188; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+        b=TZlkIaGd4UdKXe3eHr+R/AOgwgiOfLFxX+bEE6urIx5gH+u+Fn+Ejksd7j3I35vslu
+         WqT0HKnJM9smkj6oSFrXUBAtX1U0GjRDCPXCvqLSygiE8N9rUfwiiDH8WfOBKqJv9pYS
+         0II3u6pS+cdeEgTD4ErKbT/uy3CCn3XUg6OC+lYc0NxnsiGwX7DkRooyt6OFScmZet+Q
+         IdMrmNY5Zu0IuRvZwavsUHOmYXGjZVLTMRSF251KikTyiDbJ9M7yjoYoNlfpkAiKa3X+
+         3KaRWSKniwkbnMDdS+iz9ThXEgOi53OVVWUYn36TZh9l3ajvS0hVxo/rIJIPcrC6/BWS
+         B5BQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796600388; x=1797205188;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qDzqvDepmNtB13WQXm6L6mZNdb5g1nvLzQcQiNGDSf8=;
+        b=BPQXVcJLKvYdtJH3gM22S0sYO7NADuLcfJzxm1q7r98ion+NNVoYJhFApG3TQGV12M
+         DrN+I1+rpSsOhIULy29SyU+srD+AtVyVupFXIur8RMdI3deZ5bj+GkwpFiZiTM5v3+QB
+         bq0HdhLzGzVDiN+kgKyp74gqVpY5w3CLgoCBsWz8dPTgduwRDvgjGDfcn0RJU+bGa0dY
+         pCRAPiGJpQM9P+1psoEQS5BprU7RdRscBVJRh1ILvcB2Wf9Ntr3XfwyyExq43UYCrr48
+         y3PGJs9FY0A0x4rwgYdz5u0CnM0YlhnKzy/azxGNSN0X+tpWZEKtd6hPPcdUP+JESpdh
+         3Ruw==
+X-Forwarded-Encrypted: i=1; AL+hErEX6DU0k45pnTJwTtystlnX09jIwAM3JvW6TVd+wRWmbhuMLX7SrKvPzEse4xPCttsjog6V65FPCZ5tnw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AUUTLstzrd4Jj4gZNk7fwKi4Iuj1nXwWMC3+RLUxCfU/3vkt6
+	YEbL9p2g6Td+H9qf9Cg1avPCdTqpwmaLyglswxpsSC9ZgPgB7SKZ4X554v6avGytZ6c=
+X-Gm-Gg: AZFdTZfER5RFvlIVJ6fLpXIDmyXb5tzzeUeHXtO12TAaa67i90CmnIrYO7iq2dWNp99
+	bBO3itlpoH7QYCBuslA7ogIX2YwG4ESZT1K3CCcqJzwgCgV1mZj8WHdwLlde7rRNv7lvmfxlL0Z
+	TTsW57gQwOnrBCZOJHCj9Q3zN2VyASoB/9EI7XrG9FArJCWB7kRUjAVSb4G5KOW52JXNxCjHkPl
+	vr7vUCAgfWUpw3BtA4svTpgBWklVfSm+8HtCSsudRH6B7ZIBcUy3EG36QYWEesiQyYq6xGJZY1Z
+	QafSzrn0B+jARdrFtHlkhSssB1MIrJm4sYuKosrfp8QfW337KZHmt1Y8gtRKFqxbcOH0jz/982Q
+	BqpUjP/whciG8ZgtHapXoslnf5/SZd8mkBrlQE5qPF/Mq1ZP/b7MMnKFysUnl0FZPrLis8YjWiD
+	GZ9QqZgz46v4RMP8YGjPP/BliLXvsi11bj9ZPOJSBmJTH+nVPaVC+tKO3GOUdtTBi1SIMJLhZx0
+	uZc4vPWhUbcqbZDa/YYQvJT5F64dhhUvU2JnQRdEZJ7BcBsl0UV9ISUK/O7uZmH8yh7GduzgLgw
+	vJYFYqWWazLw0HkaCODJvcjlGZ6KvDcigkPWSs4FtBmLQPN0weiVtGYzpC/DtQPu19aOolqS5ds
+	=
+X-Received: by 2002:a05:600c:4f84:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bbeb84cd78mr178674805e9.7.1796600387824;
+        Sun, 06 Dec 2026 15:39:47 -0800 (PST)
+Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm20390804f8f.56.2026.12.06.15.39.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:39:46 -0800 (PST)
+From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Philipp Reisner <philipp.reisner@linbit.com>,
+	Lars Ellenberg <lars.ellenberg@linbit.com>,
+	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+	Chuck Lever <cel@kernel.org>,
+	kernel-tls-handshake@lists.linux.dev,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	nvdimm@lists.linux.dev,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	Donald Hunter <donald.hunter@gmail.com>
+Subject: [PATCH v5 00/21] drbd: DRBD 9 rework
+Date: Mon,  7 Dec 2026 00:39:20 +0100
+Message-ID: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -64,80 +118,183 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sunday, December 6th, 2026 at 3:25 PM, Laurence Oberman <loberman@redhat=
-.com> wrote:
-> Hi Tobias, =C5=A0imon,
->=20
-> Thanks Tobias, that settles the scope: with the iGPU disabled the
-> BIOS drops the igfx DRHD, the remaining unit keeps the same SLLPS, and
-> superpages work. So the quirk only needs to apply while the iGPU is
-> enabled, which both Bart's versions already do.
->=20
-> =C5=A0imon, regarding the datasheet paragraph appearing from Ivy Bridge t=
-o
-> Rocket Lake: one possible explanation is that the requirement only
-> matters when the igfx VT-d engine itself lacks superpage support, and
-> that differs across generations. On Tobias's Haswell the igfx DRHD
-> reports SLLPS =3D 0 (cap c0000020660462). On my Coffee Lake (i7-8700)
-> the igfx DRHD (dmar0, scope 0000:00:02.0 only) reports SLLPS =3D 2M|1G
-> (cap 1c0000c40660462), and the platform is not affected. If that
-> holds, only generations where the igfx engine lacks superpages and the
-> BIOS left them enabled on the default engine would show the problem.
-> dmar cap lines from an Ivy Bridge or Broadwell system with the iGPU
-> enabled would confirm or refute this.
->=20
-> That is also the case for Bart's v2 checking the capabilities rather
-> than CPU or device IDs: it covers any generation with that combination
-> and skips the rest. For what it's worth, I tested v2 on v7.4-rc5 on
-> the Coffee Lake system: it does not trigger, superpages stay in use
-> (2 MiB leaf PDEs confirmed via domain_translation_struct), and there
-> are no DMAR or ATA errors.
->=20
-> Tobias, on the PCI fixup approach: I don't think running earlier
-> makes a functional difference, since intel_iommu_superpage is only
-> consulted when paging domains are allocated, after intel_iommu_init().
-> The capability check also cannot run from a header fixup: the DRHD
-> device scopes are populated by dmar_dev_scope_init(), which walks the
-> PCI devices after enumeration, so they are not available while the
-> header fixups run. The ID list is precise for Haswell, but would miss
-> other generations if their igfx engines also report SLLPS =3D 0. Small
-> thing: two lines in your diff end with a stray backslash after the
-> comment (0x0A1B and 0x0A1E).
->=20
-> Lu, either approach fixes Tobias's system; it's your call which you
-> prefer.
->=20
-> Regards,
-> Laurence
+As discussed in [0], this is the DRBD 9 rework series, for
+for-7.x/drbd and linux-next, and later the block tree.
 
-Hello Tobias and Laurence,
+The in-tree driver is DRBD 8.4. Development has continued out of tree
+as DRBD 9 [1] for more than ten years, and the two have diverged a long
+way. This series brings the in-tree driver up to DRBD 9: multi-peer
+replication, a transport abstraction with a TCP transport, the new
+state machine and meta-data format, and an optional DRBD 8.4
+compatibility layer. The patches are grouped by topic. Some of them are
+large, because they replace most of a file.
 
-I think the issue with the documentation is that they just copy-pasted it. =
-The paragraph says "The processor supports the following added new Intel VT=
--d features", which is straight up wrong when the paragraph is the same for=
- 10 years.
+Existing userspace keeps working. The "drbd" generic netlink family is
+still served at version 1, with its serialization and UAPI header
+unchanged, so every released drbd-utils works with this driver. DRBD 9
+utilities use a new family, "drbd2", specified in YNL under
+Documentation/netlink/specs/. Both families map onto the same core:
+version-1 clients see single-peer semantics, and drbd2 exposes the
+multi-peer model.
 
-I like the solution from Tobias because it should contain (hopefully) all a=
-ffected CPUs. From what I managed to find, it should be all types of Haswel=
-l CPUs and it looks like Tobias listed them all. Otherwise it's very readab=
-le and easily quirkable.
+Most of this code has shipped in DRBD 9 releases for years, so
+automated reviews such as sashiko also report findings in it. We fix
+those out of tree first, where each fix can get a proper review instead
+of being rushed into the next revision, and they reach this series with
+a later sync. Findings in code that is new with this series are fixed
+here directly.
 
-I found that all generations before Haswell (Ivy bridge and older) don't su=
-pport superpages at all and generations newer than Haswell (Broadwell and n=
-ewer) support superpages on both the iGPU VT-d unit and the default VT-d un=
-it. Haswell seems to be the only special one.
+The RDMA and load-balancing TCP transports will follow as separate
+series.
 
-I had a solution in mind that would be universal, since the code is current=
-ly written in a way that doesn't work with different size superpages on dif=
-ferent VT-d units. It would check SLLPS on all DMAR units and if their capa=
-bilities wouldn't match, then it would disable superpages. I can't work on =
-this issue fast enough so I'll just let it be. If anybody thinks this might=
- be better I can make it though.
+The series is based on for-7.5/block.
 
-Thanks to everybody.
+Thanks,
+Christoph
 
-Best regards,
-=C5=A0imon Posp=C3=ADchal
+[0] https://lore.kernel.org/linux-next/899e0337-9642-4ca6-9050-aeab14fa22ef@kernel.dk/
+[1] https://github.com/LINBIT/drbd
+[2] https://lore.kernel.org/linux-block/20261111083505.3998706-1-christoph.boehmwalder@linbit.com/
+[3] https://lore.kernel.org/linux-block/20261126145257.592085-1-christoph.boehmwalder@linbit.com/
+
+v4: https://lore.kernel.org/linux-block/20261125153511.3060599-1-christoph.boehmwalder@linbit.com/
+v3: https://lore.kernel.org/linux-block/20261110162646.3028472-1-christoph.boehmwalder@linbit.com/
+v2: https://lore.kernel.org/linux-block/20261006154607.3936501-1-christoph.boehmwalder@linbit.com/
+
+Changes since v4:
+- Fixed the warnings the kernel test robot reported for v4, and the
+  problems the sashiko review found in code that is new with this
+  series; sparse and smatch now report nothing for drivers/block/drbd/
+- Rebased onto the current for-7.5/block. It now has four in-tree DRBD
+  fixes [3], which this series replaces: DRBD 9 does not have the bugs
+  they fix
+- Synced with the current out-of-tree state
+
+Changes since v3:
+- Fixed the problems that the kernel test robot and the sashiko review
+  found in v3 in code that is new with this series, mostly in the
+  version-1 netlink compatibility layer and the drbd2 family: among
+  others, string attributes longer than their buffer, the 8.4 peer slot
+  and history UUIDs in 8.4 meta-data, the peer commands before the
+  first connect, the resource-name filter of the drbd2 resource dump,
+  and the notification error paths
+- Fixed the link failures with NET_HANDSHAKE=n and with BLK_DEV_DRBD=y
+  and DEV_DAX_PMEM=m: TLS for the TCP transport is now its own option,
+  BLK_DEV_DRBD_TCP_TLS, which a new patch allows to enable
+  NET_HANDSHAKE; the DAX meta-data code now depends on FS_DAX instead
+  of the device-dax driver
+- The link failure with CRYPTO=n is in the current in-tree DRBD as
+  well; it is fixed by a separate patch [2]. This series applies with
+  and without it
+- Dropped drbd_transport_template.c, which did not compile and was not
+  built
+- Removed the userspace branches of the #ifdef __KERNEL__ blocks in
+  the protocol and meta-data headers
+- Fixed kernel-doc warnings
+- Synced with the current out-of-tree state
+
+Changes since v2:
+- Rebased onto for-7.5/block; v2 no longer applied
+- Kept the in-tree DRBD changes that went into v7.4: the explicit
+  linux/umh.h include and the conversion to sk_set_nospace()
+- Synced with the current out-of-tree state
+
+
+Christoph Böhmwalder (21):
+  drbd: mark as BROKEN during DRBD 9 rework
+  drbd: extend wire protocol definitions for DRBD 9
+  drbd: introduce DRBD 9 on-disk metadata format
+  drbd: add transport layer abstraction
+  drbd: add TCP transport implementation
+  net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+  drbd: add DAX/PMEM support for metadata access
+  drbd: add optional compatibility layer for DRBD 8.4
+  drbd: add application/resync IO synchronization documentation
+  drbd: rework sender for DRBD 9 multi-peer
+  drbd: replace per-device state model with multi-peer data structures
+  drbd: rewrite state machine for DRBD 9 multi-peer clusters
+  drbd: rework activity log and bitmap for multi-peer replication
+  drbd: rework request processing for DRBD 9 multi-peer IO
+  drbd: rework module core for DRBD 9 transport and multi-peer
+  drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+  drbd: rework the netlink core for DRBD 9
+  drbd: serve the "drbd" genl family at version 1 for existing userspace
+  drbd: add the "drbd2" genl family
+  drbd: update monitoring interfaces for multi-peer topology
+  drbd: remove BROKEN for DRBD
+
+ .../application-resync-synchronization.rst    |   208 +
+ .../admin-guide/blockdev/drbd/index.rst       |     1 +
+ Documentation/netlink/specs/drbd2.yaml        |  2605 +++
+ drivers/block/drbd/Kconfig                    |    63 +
+ drivers/block/drbd/Makefile                   |     9 +-
+ drivers/block/drbd/drbd2_nl_gen.c             |   811 +
+ drivers/block/drbd/drbd2_nl_gen.h             |   113 +
+ drivers/block/drbd/drbd_actlog.c              |  1515 +-
+ drivers/block/drbd/drbd_bitmap.c              |  2144 +-
+ drivers/block/drbd/drbd_config.h              |    46 +-
+ drivers/block/drbd/drbd_dax_pmem.c            |   175 +
+ drivers/block/drbd/drbd_dax_pmem.h            |    43 +
+ drivers/block/drbd/drbd_debugfs.c             |  1767 +-
+ drivers/block/drbd/drbd_debugfs.h             |     2 +
+ drivers/block/drbd/drbd_int.h                 |  4111 +++-
+ drivers/block/drbd/drbd_interval.c            |    39 +-
+ drivers/block/drbd/drbd_interval.h            |   130 +-
+ drivers/block/drbd/drbd_legacy_84.c           |   653 +
+ drivers/block/drbd/drbd_legacy_84.h           |   129 +
+ drivers/block/drbd/drbd_main.c                |  7198 +++++--
+ drivers/block/drbd/drbd_meta_data.h           |   163 +
+ drivers/block/drbd/drbd_nl.c                  | 10435 ++++++---
+ drivers/block/drbd/drbd_nl.h                  |   416 +
+ drivers/block/drbd/drbd_nl_84.c               |  4066 ++++
+ drivers/block/drbd/drbd_nl_defaults.c         |   168 +
+ drivers/block/drbd/drbd_nl_drbd2.c            |  2675 +++
+ drivers/block/drbd/drbd_nl_types.h            |   402 +
+ drivers/block/drbd/drbd_polymorph_printk.h    |    42 +-
+ drivers/block/drbd/drbd_proc.c                |   327 +-
+ drivers/block/drbd/drbd_protocol.h            |   621 +-
+ drivers/block/drbd/drbd_receiver.c            | 17987 ++++++++++++----
+ drivers/block/drbd/drbd_req.c                 |  3248 ++-
+ drivers/block/drbd/drbd_req.h                 |   343 +-
+ drivers/block/drbd/drbd_sender.c              |  4663 ++--
+ drivers/block/drbd/drbd_state.c               |  9262 ++++++--
+ drivers/block/drbd/drbd_state.h               |   338 +-
+ drivers/block/drbd/drbd_state_change.h        |    80 +-
+ drivers/block/drbd/drbd_strings.c             |   103 +-
+ drivers/block/drbd/drbd_strings.h             |     4 +-
+ drivers/block/drbd/drbd_transport.c           |   550 +
+ drivers/block/drbd/drbd_transport.h           |   526 +
+ drivers/block/drbd/drbd_transport_tcp.c       |  1828 ++
+ drivers/block/drbd/drbd_vli.h                 |     6 +-
+ include/uapi/linux/drbd.h                     |   305 +-
+ include/uapi/linux/drbd2.h                    |  1039 +
+ include/uapi/linux/drbd_limits.h              |   138 +-
+ net/Kconfig                                   |     2 +-
+ 47 files changed, 64273 insertions(+), 17226 deletions(-)
+ create mode 100644 Documentation/admin-guide/blockdev/drbd/application-resync-synchronization.rst
+ create mode 100644 Documentation/netlink/specs/drbd2.yaml
+ create mode 100644 drivers/block/drbd/drbd2_nl_gen.c
+ create mode 100644 drivers/block/drbd/drbd2_nl_gen.h
+ create mode 100644 drivers/block/drbd/drbd_dax_pmem.c
+ create mode 100644 drivers/block/drbd/drbd_dax_pmem.h
+ create mode 100644 drivers/block/drbd/drbd_legacy_84.c
+ create mode 100644 drivers/block/drbd/drbd_legacy_84.h
+ create mode 100644 drivers/block/drbd/drbd_meta_data.h
+ create mode 100644 drivers/block/drbd/drbd_nl.h
+ create mode 100644 drivers/block/drbd/drbd_nl_84.c
+ create mode 100644 drivers/block/drbd/drbd_nl_defaults.c
+ create mode 100644 drivers/block/drbd/drbd_nl_drbd2.c
+ create mode 100644 drivers/block/drbd/drbd_nl_types.h
+ create mode 100644 drivers/block/drbd/drbd_transport.c
+ create mode 100644 drivers/block/drbd/drbd_transport.h
+ create mode 100644 drivers/block/drbd/drbd_transport_tcp.c
+ create mode 100644 include/uapi/linux/drbd2.h
+
+
+base-commit: 6a810e54342ffe3efe6c6d55c584a4c6244a087c
+-- 
+2.56.0
+
