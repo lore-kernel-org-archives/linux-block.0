@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796529193;
-	b=nNrvtv8/sX0xhYlllJn+Ufuyo+4vSknp0l6QOmGxEvOaPnQ+b6aHU6iPplS5fQ2EYxw0
-	 P0cyzWtrVB+aAfLPGUqgWWa+yk3SKSDRJgrZE1OQmFTvzGMWYCkKjhDyNYb6HubsFNVCa
-	 +0TLL58Xfe6Kx1agJK19hz7VHD3ag89X+BnocqExrBvmIp3+szk/XawJzZHiKwU9eP818
-	 dkmprtYVC8eQ851Yzaj79YJ32McQSnG8qGJE3d0LUFvswqZQhoPDLHGh5Bv6uPIX/jKpZ
-	 85RY1fzPTib9RtFSh9zVym60PGDa+6zPzf39tL7Z74A8YpeupHqAmjRR6t2y1DiOZsA==
+	t=1796529339;
+	b=F6KSS6bMNYJN3JObu5O5990EBYbHzY/OK0qXNnO62GJyB1VOZPmafBsYnKOfESCfC2ze
+	 6nFBbHaRun8K8tDgel5vbJZDe48/duFleC0HbuwqUnske41y+HylQDMESSwfMqK4kuAqD
+	 xAUAohKJWfLNJBEbI4gzqSgmFsAxfmqpK19wr7AnIm3o64Upu7FrVkn0eB/6VQwKZNqgq
+	 wEoThbIlL979ORD6AKfzF94SiVkGURPVtbQV3ZCZLSVK2CpHqA5tv0zC7p59C4r2AtjRi
+	 /qNeLJnF59fo9JD8+HUptuSRhVtZFd80OBRpPBIkSAvTM9twAhG57Cd5X84gnsTHuSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796529193;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FGEuKlS7IORBaxiHHFQ3xFdNxmnUvEi7A/lpc2RyVDo=;
-	b=lcHyWebYhKqqs31bg9jRilnD8ScfNIFclPri0j2raSntCAzKhDrmBi350sMvUaMYWOnL
-	 BA1vPShK9t/z29vOw1iSJvh0mub9speNqlkODCZjqqO4s8cuoBkmXhuMYMXrmwyN7ca5d
-	 CSXBKD2dOv3jcZFl1X0F+/IYrT9n9IP9nBtyWuKqUVcxxF9GiJ2gQsK16EQFCptKcB9SO
-	 7PqhYaGTvGfVQSlUDFskq1xTaOdaQ4cAC8cTvB83a8W3H2Tygm+wKMMWIjbQ3xfiYF3mt
-	 cjut1BxCS+U8gG7OiTRWN0oczLjSgluSyvaJt+o2WOt/CyBbJBDS4pw0gOeVJHmU/xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796529339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=JlGBC1oscyeyaKqEsRwmAT6adR5l6RmZG2lnSruGfHU=;
+	b=cFSLLNo5QafL+Pk+phi+Nesbaiq8JLrAWblkhO1BCmS9XI6xY88vprK1hIGG+AJx0jrV
+	 Z8DAOQcc4LrQliltzEDcAqD686CB8AHh4FPZ5JvdgL2J82RD13/Zz4tzNB5Wdp5uvmWrk
+	 fSdPlrgGpKhcoc5BIgaAnTLsH68g9lwtBNTOQB2OYwDopEnT5/ejwzqlzjHI+wRyUw6ng
+	 KxUPuzxUiefKaznNBp214enCRccuecWF1gxwIkd3VA0qROoS9bHDTZnpUfwXNTjVKmrPd
+	 IlVvi+XE+4CbaQEBRu0EO99Tc3KwRCp12Wxt1ejxm5bXKhn3usdukeJdLQnERKnpWnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="B45iOf2/";
-	arc=none smtp.remote-ip=91.218.175.144
-Received: from mta0.migadu.com (out-144.mta0.migadu.com [91.218.175.144])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="gVbo/V21";
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0A4606A31F
-	for <linux-block@vger.kernel.org>; Sun,  6 Dec 2026 03:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0A4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3036606A31F
+	for <linux-block@vger.kernel.org>; Sun,  6 Dec 2026 03:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3036606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=B45iOf2/
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=V9Hu8sSxpTFxToQDcgsC9slLHGQklBeZXAqkWDLMHhY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796529189; v=1; x=1797133989;
- b=B45iOf2/IajzE1TCi9SGe1mZOUFHU6Bv57sTODI+WRTjn00b+psAE2o5BuzNW7LpjN/7Na5d
- uUAzpdoA7ufPFPv1Zwz5WvRCGcNJ33NrUThnXrm1UIgdLbm6hPsLnT60hlMyUp79ckzSLV1USko
- MFbX3tYRRFtyUzsVzLLFPfxA=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a683226c0f5045f1;
-	Sun, 06 Dec 2026 03:53:09 +0000
-X-Mizu-Trace-ID: a683226c0f5045f1
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <31ece5c2-a3bb-4c03-a41a-f596cf92845c@linux.dev>
-Date: Sun, 6 Dec 2026 11:53:02 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=gVbo/V21
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2492762c88.1
+        for <linux-block@vger.kernel.org>; Sat, 05 Dec 2026 19:55:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796529338; x=1797134138; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JlGBC1oscyeyaKqEsRwmAT6adR5l6RmZG2lnSruGfHU=;
+        b=gVbo/V21g0S2wF+g1yC/bT3yhbr1GEzhKImdkmRassVC65JBXk60kPLgdBObDr94qB
+         FQV8in2c/3xAJ2x72mfW6iN4EukXnEnNT1pZ4Kgzy2HedriGk+4wC4c2sF+fOZaDBxeD
+         1UU1dn7Veo7iXUuwlxX9p30y9qAxKtGvQD0b0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796529338; x=1797134138;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JlGBC1oscyeyaKqEsRwmAT6adR5l6RmZG2lnSruGfHU=;
+        b=yL+GJYxJ0BHSDjKMk3ZD/QPQsSJavzBIMu1RGHMmiLD1O5K1lmjhmdBSCa38QG3xTW
+         yDF7T/yVRMokiW7kYbOz4EDvNzmCS3paHl8TJcPkxrV8QbLF3XKaAfYEy8z3ycTax1/l
+         X3VAX7v+OHAeUOdfUSim/SBZPAvaS4yap4uq2ezoGREi/S5peVxa8pRQWuPuJ9trtsuI
+         IVIL/gumPIr3yDssBw07MEx7GWjOXLSW7eYmPoOwsPaP03dYzJGFTSs8KDOCaeNYhtdg
+         fI++osneosCJr7iee0el/28dTtgM+3yFnGSctJ79rfmCMKZjzspOGQENIRmnpchyNdxl
+         fbaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFP4npuecdKMuNdg/BCX/Eh4Tv06mC3O9m9NkfNgWJqnqIhd5RrzJVf3v8vV6OGZK5gqOqaTlIFzOOCPg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8te0mUMC747fvNDiwMVXtdV274FMEx5J5+M8AKP+REYt+Q0Om
+	tUKDLlBpLz0zZ11/brwRkNvfnHl7pNk7x1XqZEPbAeaGKE/5q05au8Nn1zy6KX9CdQ==
+X-Gm-Gg: AZFdTZfjIeFE3ThuSgc6OnRXAFFXevz/Zbx89cPUQ5dJTMtK656nA07rlAG4gQj0wdf
+	PFVw6bisTpn2X8MVibea5GrMUQgHD2sDsPuoAw9vFJLR+pC/RFjQKQmbbUv35FsDBnN+qehLgGm
+	3wnpouAqN36AIbUgBvxM73W1cTMIxrx4X8e3BFid2qRp2b9dcKj0E/tZOoYrPgQwrLU3piQjYB/
+	y9SXuOoT9a2xzhb92Atdi6MRJ1qWiz5slG+iUVLdfF/4B8U9QbrwyrC8PD1phSSignm4dEC5aM4
+	qLqm/lfsXaKlgD8b0TQbZFFhcEB/SeLJa3HZdbKFVuz39LG0NlKNUY95D7qiIqjOOjPtnLZVLIc
+	GUnf2l7dtD3CVea7G+NjtUox0qp7OeI4b1N3pwNSQ8N5kN6tzEzY7DR241+xMwcpvzuUPXRjeWm
+	RjBMiGW+qYVBE7hR9IalVYSujCH9u4lVKbW/rIDy2DsPY6l35MmyV9A+JEwMDtmY14Fkj2wYbBr
+	xW9kkaNQPZI8QPl32NlFPrcJcAAgizcJIgZATO+G7BD3yhd9GerUKhbeM0C/iaQirK/l5VQ9ctX
+	6f3Av5+PoG2PnhmcCnAiIHDNMXwSOoE6GNMmAuufEzmJtiVkFWpomT+maaCuZkibtT8A
+X-Received: by 2002:a05:701b:418e:10b0:1b5:b911:d048 with SMTP id a92af1059eb24-1b5d713a70fmr6819401c88.34.1796529338163;
+        Sat, 05 Dec 2026 19:55:38 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm21870463c88.2.2026.12.05.19.55.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:55:37 -0800 (PST)
+Date: Sun, 6 Dec 2026 12:55:33 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Hongfeng Chen <hongfengchen@xiaomi.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, 
+	Brian Geffon <bgeffon@google.com>, Barry Song <baohua@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	linux-mm@kvack.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+Message-ID: <axTcYGKlBli05jpe@google.com>
+References: <20261123054746.2579253-3-senozhatsky@chromium.org>
+ <20261204035642.582133-1-chenhongfeng0212@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,62 +97,34 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, hch@lst.de,
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: Re: [PATCH v10] loop: defer the queue limits clear to a workqueue
-To: Bart Van Assche <bvanassche@acm.org>, axboe@kernel.dk
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261203081657.2577866-1-cui.tao@linux.dev>
- <aa704a7a-32b3-4f7d-a18b-55a4966a727e@acm.org>
- <dc6eeb74-5cb4-41a5-8aaa-9f48a203bc36@linux.dev>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <dc6eeb74-5cb4-41a5-8aaa-9f48a203bc36@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204035642.582133-1-chenhongfeng0212@gmail.com>
 
-Hello, Bart,
+On (26/12/04 11:56), Hongfeng Chen wrote:
+[..]
+> @@ -106,7 +106,7 @@ static void zram_stat_add(struct zram *zram, enum zram_pcpu_stat item,
+>  {
+>  	struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
+>  
+> -	local64_add(amount, &stats->stat[item]);
+> +	WRITE_ONCE(stats->stat[item], stats->stat[item] + amount);
+>  	put_cpu_ptr(zram->pcpu_stats);
+>  }
+>  
+> @@ -115,7 +115,7 @@ static void zram_stat_sub(struct zram *zram, enum zram_pcpu_stat item,
+>  {
+>  	struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
+>  
+> -	local64_sub(amount, &stats->stat[item]);
+> +	WRITE_ONCE(stats->stat[item], stats->stat[item] - amount);
+>  	put_cpu_ptr(zram->pcpu_stats);
 
-在 2026/12/4 17:58, Tao Cui 写道:
-> Hello, Bart,
-> 
-> 在 2026/12/4 1:18, Bart Van Assche 写道:
->> On 12/3/26 12:16 AM, Tao Cui wrote:
->>> +        lo->clear_wq = alloc_workqueue("loopc%d",
->>> +                        WQ_UNBOUND | WQ_MEM_RECLAIM,
->>> +                        0, lo->lo_number);
->> WQ_MEM_RECLAIM creates a rescuer thread per loop device. Is that flag
->> really needed? Additionally, has it been considered to use a single
->> workqueue for all loop devices?
-> Agreed on the flag: v11 drops it, loop%d, which runs the request path
-> itself, does not use WQ_MEM_RECLAIM either.
-> 
-> On a single workqueue for all devices: I'd rather not, if you're OK
-> with that.  The work function reads the loop_device, and the
-> per-device queue is what keeps that safe, since lo_free_disk() destroys
-> it before the loop_device is freed.  A shared queue cannot be destroyed
-> at teardown, so the work item would have to carry a new reference on
-> the loop device.  loop%d is per device already, so I'd keep this shape
-> unless you prefer the shared queue.
-I implemented your shared-queue suggestion and measured it against the
-per-device one, and the tradeoff I mentioned turns out not to be a
-real problem: the work item just carries a reference on the loop
-device (get_device() when queued, put_device() when done), and nothing
-else needs to change.
+How about __local64_add() / __local64_sub()?
 
-With your suggestion the clear workqueue is allocated once at module
-init ("loopc") instead of per device.  Both variants pass the same
-suite with identical results (loop/011, the concurrency sweep, the
-mkfs/unbind stress, with PROVE_LOCKING enabled), and 16 devices
-clearing concurrently converge in the same ~38ms on both.  The only
-measurable difference is device lifecycle churn: a create/configure/
-unbind/remove cycle takes ~9.9us with the shared queue vs ~10.4us with
-the per-device queue, since the per-device version allocates and
-destroys its workqueue under the global workqueue mutex every cycle.
+>  struct zram_pcpu_stats {
+> -	local64_t stat[NR_ZRAM_PCPU_STATS];
+> +	s64 stat[NR_ZRAM_PCPU_STATS];
+>  };
 
-So I'll use the shared queue in the series.
-
-Thanks,
-Tao.
+Is {WRITE, READ}_ONCE of s64 is going to work on 32-bit arch?
