@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667318;
-	b=xJWyrmGMgw/T82lUKNnO385K7it07QQjVrg22rFeFwzTD54pFJMjVYXGvvKY54vmdty0
-	 ys4wNSLx55QljqnclHcERbzpldKGhBWAP1egB5rJCrKTQHhHzs4HTcQM3GZrO2YQ6qBEh
-	 INuqC72P/hRs8FSkU+ZtQx7N7wuL+GudbIj7Ck1m98MrP/qtroBTJtVjz+a6FurGrFwE8
-	 05X87WsTygaDrYHDquVTjY/g3yyszZFN+9ofSYooEeFRRXglg3Ubma5i/KrdhMX4IV5t4
-	 hG4oZ6AWsS7vwgOHmnaWZvNmm8qXy8/nQV2lfycHvbRfvyfPofOE7hG4dzY6WRW0S8g==
+	t=1796667748;
+	b=l87bi+SUECr6ZwEufhNaGXEuJzkoGq66eVM6XdQZY0bk5zZHfKQLz5YGy+YLxYTMk30d
+	 SdgTN3HX1TzOCXSDHLZOVAqu9uNvok86P4U3jUG5w9WhrsKjjJAB+Dx/82dHcsqGpacyj
+	 SY1TEDD+eH5gVFfs5fs5nSDQ81q9TOkq1GHVqteHNZn/N9FYlLKNdcz9m7jIxYQ5e4b0Z
+	 AyoA6W+UZhuH2PJwpb2AvvhvaA8tMIigp+yaghZIBKT9dEOiUB7xRwxWnuD4gsGvETFsG
+	 Cthe45T211NrNkTi4edOfJcbLPNnsaFlhxQp9y3SJVx5vK/H3OEJE5ieXDZMDTc/Mjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667318;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=nWd/rCfyNO4BO+pKQlcHeCc5OH0RPaML28PeW4OTuUw=;
-	b=z1Q+FVJL5FYwUp5oYndnBHAPUZMM7PTik9SZeXCmYJXfl7+a+iJEWZW8lwydw/MlhalA
-	 PFs5w0pcs7XVfAjpyWcl+BflwarW5ty6BC+3vd38SGJyKvbmXk97mKEibroy1OHhuvt9T
-	 yK2Uf3G56yDWHk7TXbTXkQeUmytMHAw/BnN/WVunNmeRuI97v/2nz9fLGNdQsqb5Crilk
-	 mR2NNemwmuGmvhvDADL4tTwLexTmYRJIDWdbYUZeXbQ1jCUzaQO++mdPd+gBkzvqNGFYL
-	 WLHnTFNpN1bPMvBhONCUz4MgtTZqpuV6rVNUQ+lD0a8zk3e+HsnyCugEMHlRIKI+Umg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667748;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	b=RionHaNfFqiErRkm/Fw3TqTTwhrVyKPOvW7LkrbBr+W6Ku3iFz5Bd6nWJzHwrjAB5E4U
+	 4it2+ljjZd7rJrGPGMaz5cD7YtRzchIgap1CxtS0SbrItKxPk5q/iFkKp5pK/ke52DF+u
+	 dd1C9wYzOhTVq2X77IdcfT2lrFUS4+iZwNMNF4dT744vSka7HQyl03u68bwkp9bKCxppx
+	 dDrdpH+j40D+9FATcwS1+8BiMSjx6uj2DOxW6fUGs8rOrQqBMgoeNVGU3wPqrC70N9axt
+	 /XBiJFZz+XAdv6sq/SiTKnZPKnXMvVMlcrlof1qmz+QMxsF7epp/VEgQ9f8LNOVDAqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uELIKIYl;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16ABA606A338
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 18:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16ABA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0E8606A32D;
+	Mon,  7 Dec 2026 18:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0E8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uELIKIYl
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949680e6d83so322535685a.3
-        for <linux-block@vger.kernel.org>; Mon, 07 Dec 2026 10:15:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796667317; x=1797272117; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nWd/rCfyNO4BO+pKQlcHeCc5OH0RPaML28PeW4OTuUw=;
-        b=uELIKIYlHgJoAZoughXMOU0bIO9cTFfLT+9VtltGFKlaCXBxI/BQLAzg3MotodvlNl
-         hOVhkWTAJKFxXg7cUPqiRuPYyxii0U2jr4hV91wfezorBMDf2wPk/hcgIFztMfMmeqcp
-         lMF5KBanYJN32NYAcVBYOkpdnx87X4lKl0jcE//5bVMwQrWdcmxBlcuQjZlcqMONeFk+
-         ZY7xDZuopwu0X38FKRHV5cn8/p3C6/geAsIBnFpJCh6b4dBBllL6x3sOcryOe/X2KSNG
-         z8mA3XkPoelzLp1zwlRA+f9d4105a40iNiD0FZrfzJbLApq9UBDY2ljuXDVPI74+unks
-         LMNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796667317; x=1797272117;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nWd/rCfyNO4BO+pKQlcHeCc5OH0RPaML28PeW4OTuUw=;
-        b=AGtD7Qo8QDpVmG9UQxYnKMQcLf4YWWWKQjhTNYOoCv6oKbM1pywMUksD4J+f9PrjAI
-         R4VmWJlTPzV6hBzhfromyXNCXYwfoY+pjYKHIUoIlCxqzgfIFZXQEUDVFqVhXo20f4TJ
-         PhEy4DyjbAOkoe1LnkoDcMqfjFuEUMOylcVTI2xENhBrcRyNvz4zEKo2IpQy6VC7Xsgq
-         OkgS7m4WLNKVpkabOrfSSpvCrtMChL1Qrx+TKHPS7alnJhUWugqYmwBPI2HdFGSaE4BR
-         sBR8zaiv+e6JT87N+Zp0XlZqc9MCyX/UjFxHzrMpe7MlnwjLMerj+E/3Aht7C+ul+fIi
-         07Xg==
-X-Forwarded-Encrypted: i=1; AL+hErE0TyDI4wBdjrUQcHINQwYBTKnA4LeRqf5MRnwZv3oDBZ/PVa4Ecqe4ZX5SSmyVAVmdE3p+P5mVKrQdCA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Mv4MhI06LOmK3Cspt6yz4DHrVF6ZhOWGTn4Dmw5VhB5Q803lP
-	PbYYugqGM0TcQ9b5D2mAJjp3eS3IaMz6rl5KBZViDqb02bso8YIOef+FzFfu1Kubdis=
-X-Gm-Gg: AZFdTZcMiwkBjOdaVxVP9Ou1OdgpbfisMxsdXP66bKYvgRQWUOFeHPqcoCbDcwpeUMI
-	wvHgr4ekri6xdvWIz0CkzoZu8wtqrxNPUsf0/FJnewcfAyizwhfKFTz02SvVCZ9JqA2wwXZ9ws4
-	Tr67zVhHikNfZmGozp2qOMqJUC9lEMkQtbE93cT8LioN89SpKzsWgZsAken9XCiIFQQkz4VBNlE
-	OERvCcpx8YGRLygLxwwxxHzERsC83Br65P78vzZ2xfb24ex5fh593JQu20GMW8uvBU8qBR1N6ek
-	mpeQKFJ6WL+rzAjERFpAF6SDUPvhVfUZyA934uN33K1vEgiFtFhbUFpAxGhTRsSaDP0DhEPVCtK
-	oTCVQP1tKyO8FFEnvvGy+/9j65HBFfxbUWSmtAOy2Ez0ckd57jhStc9tQD566KXapc/ND6o59QG
-	2fy1n2WSZ0HSA9xMhPjrBQu19SjsutWAZIL59MQ1mULW2TgGTLisUYhoXssUM/iIFzLbFh+4epq
-	UEVDlz7Ndz6aSziVuN+GZIqCZ924fXtIUfaG+pyz9142VO2qoB+Pc+zYuP/oqUK7mAEZQ5RsgN5
-	GfQD4Hk7k7IPxFshVjtJiJsL7qyiI3BvVH98k9aInt4tYz/1+JtGfDOEzw3ABT0rhTn4RvUPngT
-	b+uTHcYs=
-X-Received: by 2002:a05:620a:618b:b0:947:8354:c694 with SMTP id af79cd13be357-94a82df5783mr1643579585a.49.1796667316959;
-        Mon, 07 Dec 2026 10:15:16 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f49f2c5sm977321185a.17.2026.12.07.10.15.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:15:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796667744;
+	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
+	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
+	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
+	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
+	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
+Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
+Date: Mon, 7 Dec 2026 19:22:21 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -89,80 +64,90 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
+ search speedup
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYg7RGyOhgTTheN@google.com>
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 07/11] ACPI: NUMA: switch acpi_map_pxm_to_node to
- runtime nodemask length
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <20261127230128.111933-8-ynorov@nvidia.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-8-ynorov@nvidia.com>
-Date: Mon, 07 Dec 2026 13:15:10 -0500
-Message-Id: <179666731037.2841792.15795392216532420375.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
+	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
 
-On 2026-11-27 18:01 -0500, Yury Norov wrote:
-> In preparation for switching nodemask API to runtime nr_node_ids,
-> update the boundary checking condition.
+
+
+On 12/7/26 04:01, Sergey Senozhatsky wrote:
+> On (26/12/07 11:58), Sergey Senozhatsky wrote:
+>> On (26/12/02 18:33), Michal Wilczynski wrote:
+>>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
+>>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
+>>> than x86_64 has general-purpose registers, and tests for an external
+>>> dictionary on every candidate, even when none is loaded. On the 4K
+>>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
+>>> replaces.
+>>>
+>>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
+>>> up the hash chain search without a dictionary": input without a
+>>> dictionary gets its own copy of the search, without the external
+>>> dictionary branch, which checks the maximum match length on pointers
+>>> it already holds. Output is unchanged.
+>>>
+>>> The pull request is not merged yet. If upstream changes it, this patch
+>>> follows; once a release has it, the next re-sync replaces this patch.
+>>> Note the change in lz4_deps.h's description of upstream/.
+>>>
+>>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
+>>
+>> Worth noting that this and next PRs are not merged upstream yet,
+>> as far as I can tell.  Do we want to wait until they are merged?
 > 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->  drivers/acpi/numa/srat.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Ah, #2217 was closed in favor of #2230.  It probably makes sense
+> to not take any un-merged PRs (now and in the future).
 > 
-> diff --git a/drivers/acpi/numa/srat.c b/drivers/acpi/numa/srat.c
-> index f5616830f5a9..d7acb2e973a3 100644
-> --- a/drivers/acpi/numa/srat.c
-> +++ b/drivers/acpi/numa/srat.c
-> @@ -74,7 +74,7 @@ int acpi_map_pxm_to_node(int pxm)
->  
->  	if (node == NUMA_NO_NODE) {
->  		node = first_unset_node(nodes_found_map);
-> -		if (node >= MAX_NUMNODES)
-> +		if (node >= nr_node_ids)
->  			return NUMA_NO_NODE;
->  		__acpi_map_pxm_to_node(pxm, node);
->  		node_set(node, nodes_found_map);
 
-This code is used during __init to actually fill the nr_node_ids map,
-which makes this confusing if you don't know nr_node_ids=MAX_NUMNODES
-during __init.
+Agreed, the intention is to carry only merged changes, ideally released
+ones (#2230 is merged already, just not released yet).
 
-That would have been helpful in the changelog.
+I carried those patches in v3 so as not to regress zram, as explained in
+the cover letter. v4 will drop 16-18 and take only what upstream has
+merged.
 
-I doubt we'll ever allow adding a new PXM at runtime, so this is fine,
-but please update the changelog to reflect this nuance.
-
-This is another example of "subtle changes" that aren't laid out in the
-changelogs. I agree with Lorenzo that these changelogs are incomplete.
-
+Best regards,
 -- 
-~Gregory
-
+Michal Wilczynski <m.wilczynski@samsung.com>
