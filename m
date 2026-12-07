@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636100;
-	b=clwB6DLmEHV//2uEnJaKyYxDLdI4xZr9mMmTMJVR794vK0ZINaUt/iL2x4Ego0u418c9
-	 NeXQNQ35AMMJF2+E+fcRkHUxfO3Bdc5h+yc5nWVBwoIxjvUO032n1EzWpdJ6rINY7HVmF
-	 KFTj52XByEo4Z97FoIzdjVUw6Vs3yH3PHJvToh8Cze0UJNelqOZT13tQSlNuyjFJwCIj0
-	 6W3lzCyUxpYmw3mqkdhZRq0nXqpR5CsiesBqo0KrFoer2XBklVLvew04OSyshSXyyQJZw
-	 ZBfAvwxtGMtSvb4Dh0MnBA13D2T5JKSD2s/RMP18IAmKHg5+C/gCGWpqeulVFuFTVAg==
+	t=1796636112;
+	b=efppoBSWgalkhnTLG3vYqlDrxDkVd0dgg4ga5uOV2x7l3ZRnqti72KcbZt3KdG1q84V0
+	 Mrko3rsUBs1og7hiwRPP5RvcSEw0N5+nbDEuYSc0e+lfFHkEuJyxkxNypcMUNVtekymQN
+	 J7P9uvyAaY8q6GLzn7IzSDF2WHvIgY/UpZQCL9OO7lnZQ947YLqtRfSjjIwt7jtZ8UQ1k
+	 n1SvC79BCvyQMYm50Xy94QjrUOg7PaF/mpDBBHBv5p9DJ6DUPwNF0BQahRZNIb7Cauzs3
+	 ZYiBA+6/nYU63LZccSRIsrCaYUsS2hDsChJM0KD/yQnGVyUXhcfXF770tBcdXHwr/0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636112;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JycOZIpVu6SB4s62v+zc14j3MIrd/uMxLekNAoiB3+w=;
-	b=DPu0/cBtSRmZ9J+rpfP9GGFp3hIq+XUnfNe8uCtnBvL0ZK/bLHIgkUfTjZJ/ImbqW0CN
-	 bMIgvstkcnLeaxD/3bZ0uHzc0MO45SXl8plv3n5iibL4m3ZTaqTf7TIvqgYsUbx9PW1jM
-	 wofpFKEJiQCwx9GRoB8Yyybv5IS9FAZXiPQ2x0QFShy41T8K6lLTmvhUHBx69L9Q+e8Tj
-	 ozyaIpnrPDBzltAvqwFxWkZksQxeBrLIeH8Earwax7x6X8Je7NiFGN5rpbV2MImHGWuQE
-	 oUtFwGPLpUAq2BMTzaYFNnFWPskFC/GD6UkovMDkU8+vCg0JtbWnZIZbwX9HLCwePHA==
+	bh=mSvx+c/n7rYuUIsawHeNq6O2CMppqyWAp14KFkvIZpE=;
+	b=JX/TUxp14M4jY/JAGP+pvwJO/rWc5vuIwFQCcajFjfRJHeJKpuMiGWrmfjKP1G6BT8bj
+	 XAcNBf78rhSLmvLztT3+rBffrzj12lT1bWJBfn5tVDdrRgsUZ8jOCeh7OamYdUSxuf3r/
+	 KCcguEB1MkjzYdhehdfaIENZWdG0ie/uHDW4E7nWtY4zWj1QvpWG6Da2WcObxpmQDxlXk
+	 HmQshNzcw8AIAHGz7wVZe3HuXnTXHJeiwMeyElx1z/PX68hf8C0YCX47ewEG6Uzzc654k
+	 XrZHDznRO6sKVZ0iP3l9kwyyUWR5CuZeCwEzq7EOcYFDWyfvxVRBAC3rikasa+2nMjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GSaqs9uK;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="VIhu9d/P";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADC1606A31D
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 09:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ADC1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3E2606A31D
+	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 09:35:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB3E2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GSaqs9uK
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7707eM1624393;
-	Mon, 7 Dec 2026 09:34:50 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VIhu9d/P
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770HQH209563;
+	Mon, 7 Dec 2026 09:34:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=JycOZIpVu6SB4s62v
-	+zc14j3MIrd/uMxLekNAoiB3+w=; b=GSaqs9uKFe5LV8P9VbAsuQ2cX3AWqpdeL
-	qpkgAsqw/8ClJA4CsF0s/jaZPPoZVgybU5aH3X/vwvVaa6892fkptrXFOCORCPVh
-	qucNFvgZwteagd/lIvc4YNZv3mzAVUg7pVl7DJUSkJzW8M/pl1Jb2wvOSUFLpaj5
-	IafLQykb2BOTAPcKCqWxm34w+8rHOQOuJ64BxSLqJCrMTzXJph8abHzRNm1R2xIj
-	4P1Yws1v3pYyxcLmsAz0HQvpTUGYFYA6WIPHE2aVM3Mj6hFrMuLu4vl3z0JPn2qj
-	qJROn/GgKxL25FSrWtf9HpMa6jr3p5ThKVXFNPJcqYJC6W6kpRtBQ==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca4304j3-1
+	:mime-version:references:subject:to; s=pp1; bh=mSvx+c/n7rYuUIsaw
+	HeNq6O2CMppqyWAp14KFkvIZpE=; b=VIhu9d/P02MuZ5JilIwEn0GspajLu7ZGO
+	kNyS/awmsZB1SZPJ2hLlYhUp98qbN0r9Asv2+hW2Zrh4qcrPZiE7MzKXc3Rd3P7b
+	yeqKsjxaZXaDDB4Nae1Y5HO/GNqDhe+IuJcejbRdtjqwSeqahKZCCQ66nRrWFJzT
+	HBpEYd91/NYiK/Ks1QSSH4irfciA+WeRJEbZhY8PQyjt3q7CCQcSVtBBrfR21Cta
+	+guTMIsLA7tMyr+oSrcsOxjJ6NrMEVOhgV7cyOQ9K02jTOjK+xJI8th4y4UZjiIJ
+	ZEMWwkN7Fz/KCLmQN1ecJy5ENiAUhdxDShBkWM13GCK/6NL3UYGmg==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7d7rt-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 09:34:49 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nDhK3554256;
-	Mon, 7 Dec 2026 09:34:49 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk4hgc-1
+	Mon, 07 Dec 2026 09:34:54 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nFQb2034465;
+	Mon, 7 Dec 2026 09:34:54 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpmp4w-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 09:34:49 +0000 (GMT)
+	Mon, 07 Dec 2026 09:34:54 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B79Yl4D14418668
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B79YqUF17760792
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 09:34:47 GMT
+	Mon, 7 Dec 2026 09:34:53 GMT
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CFCFE58059;
-	Mon,  7 Dec 2026 09:34:47 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id BE23958055;
+	Mon,  7 Dec 2026 09:34:52 +0000 (GMT)
 Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6EBD958066;
-	Mon,  7 Dec 2026 09:34:43 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 72B4758065;
+	Mon,  7 Dec 2026 09:34:48 +0000 (GMT)
 Received: from li-a84c74cc-2b13-11b2-a85c-acdd023f0674.bl1-in.ibm.com (unknown [9.123.7.57])
 	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 09:34:43 +0000 (GMT)
+	Mon,  7 Dec 2026 09:34:48 +0000 (GMT)
 From: Nilay Shroff <nilay@linux.ibm.com>
 To: axboe@kernel.dk, bvanassche@acm.org, hch@lst.de, kbusch@kernel.org,
         hare@kernel.org, mt4022@columbia.edu, mkhalfella@purestorage.com,
         josef@toxicpanda.com, tom.leiming@gmail.com, gjoyce@linux.ibm.com
 Cc: linux-block@vger.kernel.org, Nilay Shroff <nilay@linux.ibm.com>
-Subject: [PATCH v2 2/4] block: remove unused blk_mq_free_sched_res_batch()
-Date: Mon,  7 Dec 2026 15:02:06 +0530
-Message-ID: <20261207093421.2548886-8-nilay@linux.ibm.com>
+Subject: [PATCH v2 3/4] block: add context annotations for tag_list_lock and quiesce_lock
+Date: Mon,  7 Dec 2026 15:02:07 +0530
+Message-ID: <20261207093421.2548886-9-nilay@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207093421.2548886-6-nilay@linux.ibm.com>
 References: <20261207093421.2548886-6-nilay@linux.ibm.com>
@@ -96,95 +96,200 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfXyLRB++5/6vhb
- Dky2l3MTrRxe1TzraZWe/7dOJXhhhi59RffSI8IHiB5OgGXBkTumboaeB1MR1puLNaKSzgkL3+a
- oR+IH7CAzSexKJg/SI63fj3zSlwClEghqtDihQqBdZUBrm8qh71oPq7vpwrZXdJDIc2URkDY2lu
- sH5gP0Q5G9Tv2MML7+J2UFXNENiouN8y05qqHmVA5r6TZ2qjQPRcq1gQoQ49PChho2XmEC8g3xY
- jfT9cXjwdGIMsM7ypLTnu8s5Dc57PT3nmXrEBonOE299ZNumTFDacb/NocdbcBqsSnwDVDhj6+w
- cjODTnwDF4Y2cpdfpsKeLqggFU8M6Cpzayz4dpobMVyXVNX0r9OjHUo7H6XfoOxB/p2Jv1GoIjF
- AFVgQ7ljBjiiyBziiOCxGWHUnKjAvtu0Zshs1GtyeWavy3et/jivF52q2lJ8JVWNWGEAy4HZ07k
- jRmsB0vB7DakSmNrLOw==
-X-Proofpoint-GUID: hwjWECnlvMi62EP-M8SNb2KhLoWPwuSN
-X-Proofpoint-ORIG-GUID: -4vtjpRD2a6VTZ-gpg1mcX40OWo54bW_
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b167dba cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX9YHDbZ3JOcEs
+ shKTuo91fTTtVA47BRlZSoXy2qEaD56dCMHxDYJgwCCoabCSrQI4cjufIBZDv9Nj9wFQTlxDOKL
+ E16Wimdy7BmMEsr/KiE4L+OohZy7X6ZX0JTm5tZrDqhINdX7MnxGDQpYdO7/aW9GynFGo2NmaaG
+ pOkJU+eemNZNAlcQs58fitf4YmqkOZuWV2eS8gAKr1tTLABzsQojcL0hjjUILOY5aFGmAYZVz1W
+ FSvVVgwi0Q9pxxaWBGPXl/h9+PS6x/2thYQB0vVkVjYbRBf57eVAlSq+bemyhCws+/bo0+NWRU4
+ e0lvGcS7Q+M7rif22nqvivSTcpjHtYzHKePu8TExyxOQu37/S4KvAPT8KivWgfTWYdQf4NfhCFe
+ 3pNo7FC8Jf4V61HuuhdhCr4GKXChu/TQCmWtf2xT8SQcFDGs12x1T+msAngSDYNMLztDwGskRmp
+ oreqdXSYPn6cUy500lQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfXwwRm50gEcVGL
+ iYZcX2n92f7uMcnostVLta+bBlm7aotwkB0hkKbPEj5sl0L7Hr4G8dvO3MMJ3oLTAdjUFFufayc
+ 2vxh8VJxgTJ0Xx9LgfLBS+J1mA+X4+k=
+X-Proofpoint-GUID: lZ4MJIfKhVXeNwAwJ3QWvRW7aCCiqJhy
+X-Proofpoint-ORIG-GUID: aAJZJmu-FOntH3MtvI8LXjsdRDUgF-5m
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b167dbf cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=N54-gffFAAAA:8 a=VnNF1IyMAAAA:8
- a=jtSk_1F0F1fTgvG6bDgA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNyBTYWx0ZWRfX6b2MGOS4eDjU
- Pt90EivbgHoQNbJnfDv0zo4ZnSBcooazL97IbBg78aEvHWcnEKo/3TqmmtaAgJqUerSrY/Ncr4p
- Ww5LLJQJn+jxRhbwx7Srht0iKlbuV0M=
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=Vi1zz1rjk9gje0WFpJIA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070027
 
-blk_mq_free_sched_res_batch() is not used by any code path.
-Remove its implementation and declaration.
+Access to ->tag_list is protected by either tag_list_lock or
+quiesce_lock for reads, and by both locks for writes. Annotate
+->tag_list with __guarded_by(&tag_list_lock, &quiesce_lock)
+to document this locking requirement. However, note that the context
+analyzer cannot enforce the requirement to hold both locks
+when ->tag_list is passed to list_xxx() APIs. Since these APIs take
+&tag_list, the analyzer treats the operation as a read access.
+
+Similarly, all accesses to ->quiesce_depth are protected by
+quiesce_lock, so annotate it using __guarded_by(&quiesce_lock).
+
+Additionally, annotate blk_mq_alloc_sched_ctx_batch(),
+blk_mq_alloc_sched_res_batch(), blk_mq_update_tag_set_shared(),
+blk_mq_del_queue_tag_set(), blk_mq_add_queue_tag_set(), and
+__blk_mq_update_nr_hw_queues()  with __must_hold(&tag_list_lock)
+to document that tag_list_lock must be held when these functions
+are called.
+
+Add lockdep_assert_held() checks to blk_mq_alloc_sched_ctx_batch() and
+blk_mq_alloc_sched_res_batch() to verify that tag_list_lock is held at
+runtime.
+
+Finally, use context_unsafe() when initializing ->tag_list and
+->quiesce_depth in blk_mq_alloc_tag_set(). These fields are lock-
+guarded but are initialized before the tag set is published and
+accessed by other contexts. This avoids false-positive warnings from
+the context analyzer during initialization.
 
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Nilay Shroff <nilay@linux.ibm.com>
 ---
- block/blk-mq-sched.c | 27 ---------------------------
- block/blk-mq-sched.h |  2 --
- 2 files changed, 29 deletions(-)
+ block/blk-mq-sched.c   |  2 ++
+ block/blk-mq-sched.h   |  6 ++++--
+ block/blk-mq.c         | 14 ++++++++++++--
+ include/linux/blk-mq.h | 15 +++++++++++----
+ 4 files changed, 29 insertions(+), 8 deletions(-)
 
 diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
-index d7b45778732b..bf501f772f9c 100644
+index bf501f772f9c..3f3287d1b541 100644
 --- a/block/blk-mq-sched.c
 +++ b/block/blk-mq-sched.c
-@@ -446,33 +446,6 @@ void blk_mq_free_sched_res(struct elevator_resources *res,
- 	}
- }
+@@ -464,6 +464,7 @@ int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
+ 	struct elv_change_ctx *ctx;
  
--void blk_mq_free_sched_res_batch(struct xarray *elv_tbl,
--		struct blk_mq_tag_set *set)
--{
--	struct request_queue *q;
--	struct elv_change_ctx *ctx;
--
--	lockdep_assert_held_write(&set->update_nr_hwq_lock);
--
--	list_for_each_entry(q, &set->tag_list, tag_set_list) {
--		/*
--		 * Accessing q->elevator without holding q->elevator_lock is
--		 * safe because we're holding here set->update_nr_hwq_lock in
--		 * the writer context. So, scheduler update/switch code (which
--		 * acquires the same lock but in the reader context) can't run
--		 * concurrently.
--		 */
--		if (q->elevator) {
--			ctx = xa_load(elv_tbl, q->id);
--			if (!ctx) {
--				WARN_ON_ONCE(1);
--				continue;
--			}
--			blk_mq_free_sched_res(&ctx->res, ctx->type, set);
--		}
--	}
--}
--
- void blk_mq_free_sched_ctx_batch(struct xarray *elv_tbl)
- {
- 	unsigned long i;
+ 	lockdep_assert_held_write(&set->update_nr_hwq_lock);
++	lockdep_assert_held(&set->tag_list_lock);
+ 
+ 	list_for_each_entry(q, &set->tag_list, tag_set_list) {
+ 		ctx = kzalloc_obj(struct elv_change_ctx);
+@@ -551,6 +552,7 @@ int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
+ 	int ret = -ENOMEM;
+ 
+ 	lockdep_assert_held_write(&set->update_nr_hwq_lock);
++	lockdep_assert_held(&set->tag_list_lock);
+ 
+ 	list_for_each_entry(q, &set->tag_list, tag_set_list) {
+ 		/*
 diff --git a/block/blk-mq-sched.h b/block/blk-mq-sched.h
-index 5678e15bd33c..50e19f5ca90a 100644
+index 50e19f5ca90a..5f3583fdfd47 100644
 --- a/block/blk-mq-sched.h
 +++ b/block/blk-mq-sched.h
-@@ -39,8 +39,6 @@ void blk_mq_free_sched_tags(struct elevator_tags *et,
- void blk_mq_free_sched_res(struct elevator_resources *res,
- 		struct elevator_type *type,
- 		struct blk_mq_tag_set *set);
--void blk_mq_free_sched_res_batch(struct xarray *et_table,
+@@ -30,9 +30,11 @@ int blk_mq_alloc_sched_res(struct request_queue *q,
+ 		struct elevator_resources *res,
+ 		unsigned int nr_hw_queues);
+ int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
+-		struct blk_mq_tag_set *set, unsigned int nr_hw_queues);
++		struct blk_mq_tag_set *set, unsigned int nr_hw_queues)
++	__must_hold(&set->tag_list_lock);
+ int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
 -		struct blk_mq_tag_set *set);
- /*
-  * blk_mq_alloc_sched_data() - Allocates scheduler specific data
-  * Returns:
++		struct blk_mq_tag_set *set)
++	__must_hold(&set->tag_list_lock);
+ void blk_mq_free_sched_ctx_batch(struct xarray *elv_tbl);
+ void blk_mq_free_sched_tags(struct elevator_tags *et,
+ 		struct blk_mq_tag_set *set);
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index b3d26f0ec1a7..b7c124f7b7bc 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -4331,6 +4331,7 @@ static void queue_set_hctx_shared(struct request_queue *q, bool shared)
+ 
+ static void blk_mq_update_tag_set_shared(struct blk_mq_tag_set *set,
+ 					 bool shared)
++	__must_hold(&set->tag_list_lock)
+ {
+ 	struct request_queue *q;
+ 	unsigned int memflags;
+@@ -4345,6 +4346,7 @@ static void blk_mq_update_tag_set_shared(struct blk_mq_tag_set *set,
+ }
+ 
+ static void blk_mq_del_queue_tag_set(struct request_queue *q)
++	__must_hold(&q->tag_set->tag_list_lock)
+ {
+ 	struct blk_mq_tag_set *set = q->tag_set;
+ 
+@@ -4363,6 +4365,7 @@ static void blk_mq_del_queue_tag_set(struct request_queue *q)
+ 
+ static void blk_mq_add_queue_tag_set(struct blk_mq_tag_set *set,
+ 				     struct request_queue *q)
++	__must_hold(&set->tag_list_lock)
+ {
+ 	unsigned int i;
+ 
+@@ -4979,9 +4982,15 @@ int blk_mq_alloc_tag_set(struct blk_mq_tag_set *set)
+ 		goto out_free_mq_map;
+ 
+ 	mutex_init(&set->tag_list_lock);
+-	INIT_LIST_HEAD(&set->tag_list);
+ 	spin_lock_init(&set->quiesce_lock);
+-	set->quiesce_depth = 0;
++	/*
++	 * Safe to init lock-guarded variables before those are published or
++	 * accessed.
++	 */
++	context_unsafe(
++		INIT_LIST_HEAD(&set->tag_list);
++		set->quiesce_depth = 0;
++	);
+ 
+ 	return 0;
+ 
+@@ -5170,6 +5179,7 @@ static int blk_mq_elv_switch_none(struct request_queue *q,
+ 
+ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
+ 							int nr_hw_queues)
++	__must_hold(&set->tag_list_lock)
+ {
+ 	struct request_queue *q;
+ 	int prev_nr_hw_queues = set->nr_hw_queues;
+diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
+index 3c9667854c46..aad5dce8c8ff 100644
+--- a/include/linux/blk-mq.h
++++ b/include/linux/blk-mq.h
+@@ -520,12 +520,17 @@ enum hctx_type {
+  * @shared_tags:
+  *		   Shared set of tags. Has @nr_hw_queues elements. If set,
+  *		   shared by all @tags.
+- * @tag_list_lock: Serializes tag_list accesses.
++ * @tag_list_lock: Serializes tag_list accesses together with @quiesce_lock.
++ *		   Updates to @tag_list must be serialized using @tag_list_lock
++ *		   and @quiesce_lock, while reads  must be serialized using
++ *		   either  @tag_list_lock or @quiesce_lock. See also
++ *		   @quiesce_lock.
+  * @tag_list:	   List of the request queues that use this tag set. See also
+  *		   request_queue.tag_set_list.
+  * @quiesce_lock:  Serializes blk_mq_[un]quiesce_tagset() against each other
+  *		   and against a request queue being added to or removed from
+- *		   @tag_list.
++ *		   @tag_list. Also serializes access to @quiesce_depth. See also
++ *		   @tag_list_lock.
+  * @quiesce_depth: How often blk_mq_quiesce_tagset() has been called without
+  *		   blk_mq_unquiesce_tagset().
+  * @srcu:	   Use as lock when type of the request queue is blocking
+@@ -552,9 +557,11 @@ struct blk_mq_tag_set {
+ 	struct blk_mq_tags	*shared_tags;
+ 
+ 	struct mutex		tag_list_lock;
+-	struct list_head	tag_list;
++	struct list_head	tag_list
++		__guarded_by(&tag_list_lock, &quiesce_lock);
+ 	spinlock_t		quiesce_lock;
+-	unsigned int		quiesce_depth;
++	unsigned int		quiesce_depth
++		__guarded_by(&quiesce_lock);
+ 	struct srcu_struct	*srcu;
+ 
+ 	struct rw_semaphore	update_nr_hwq_lock;
 -- 
 2.53.0
 
