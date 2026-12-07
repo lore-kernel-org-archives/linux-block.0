@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624011;
-	b=IFghCzfmohDMDkmCcZ0oSu/ds+OiwnNZllM9gkH71CyYRDZsox4tiIX68DGwiwd0PdEs
-	 CqV5N9VvCYmlPFVKc13wX98xc2+PH6DY8uScPdWOK/c464pI388nh25jfMOE3oH7iQrNM
-	 NFzT2W8NLkNAgonFBZbeWr7QHE25c6aeVSJiJ+7TAJZhb0pSxLnFnSnbDKppRTCW40C7p
-	 7pAni/Q7rcssgAtQFW6vd9+RQ9Wz2u5lMppWNgWg4XP4hgOTj3kxuWT0SbUTUmgnmlnnW
-	 Ni8ureOZVBD8IrHamRZhxQ1ln7j9Tt6vlJHSWOiDm8iTUvtoby4ctmbIX+c575yLZlg==
+	t=1796624229;
+	b=yUtimQux1tsn8VbdjFzU1M8z0FkBSs9a/Yx/4jQftWmYk7W4+sfQ6AZ+kyStplUMIghN
+	 0+t10VFIV/oVwIRfyc0y5lxNEHmRs8nP5Wy1nsSsMSW0CDU7Cf1TEoIKJoIM8YTXK90kH
+	 6UXqu1la+cUXX+RzFEAPAHIw5LQqXRtS8vfYD8u88vlcqSB4NB+jw+FJkQ3MTZ02wEw5q
+	 f5d8NansldVy33e8j2ArQmoYtyzcxD/idX+2np1Krw/ADwZKv19disUpuC0sA3qW7b4D6
+	 YMuHBLs5H3gBJ27IWH1wqezRVP7VaFR0hCQ3delV1JOoFhK5kF7WSF+nRS05dU5I+GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624011;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
-	 X-Content-Kind-Code:In-Reply-To:X-CPGS-Detection:X-Drm-Type:
-	 X-Msg-Generator:X-Msg-Type:X-Reply-Demand:Message-ID:Date:
-	 X-CMS-MailID:Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:
-	 CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=oCfTD5gXq+tNq0R8AhqTvmMv4hBiuVKSEFO+0LyY/EY=;
-	b=CGCMl1t6Hpi58z9yOB1CK6juWQUJgi50Ov2P7h47YAlb2zLJ7vHxyAQn2rr2QbVZ+NEW
-	 DDs2lxlzdUs9f6MIdRKHV7rhYzK2c7KRcZ/gfnFEtAKxM4B6rCy4MyzW9yeXnVQ/I/i6A
-	 UhU8QHWhy93Lhj9VMFzdg0XPvsZFnRGnr8mB6XtYSgBdnMVHagsf08mzT8gt+4S+kUSkT
-	 1yFkwMNA/gCBGZxzZ5cfZLsL8SOVdGZ6HkCMuRJmxKa8Xnw+KG+tHu2gOAYghkyhxKAEN
-	 zS9l5e2HfAS1sr2dFUW6Nn8fyEOKBa4KwEUbjndY4xOPc4CHFm3TRS0NtHk6sr1+UDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624229;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:X-Lms-Return-Path:
+	 Content-Type:To:Subject:Mime-Version:Content-Transfer-Encoding:
+	 X-Mailer:Cc:Date:From:X-Original-From;
+	bh=mp1pgD+smo8XZOfZdEVu558N91srfcqk9RmZkeIMTp4=;
+	b=HZ5ymajRcv7mkFe1XVT7MAmIzkSYVeSLjc/dq5iZrR4TyHz6DhjgWusrWIOr2V6yGPtS
+	 Y3KFkoUTKJVhGGZ90uTkXV79C0SGyc0biHO2p4wBo3O9YzMKWLFJsOuOvPT3ImgLLmmz9
+	 TKrxJP8lU4Ja5wtDtvNE2apK8ohZIkqfMh5UZBVTonUA2/lh0FVvoEYmGUCPkw5CP077J
+	 Lkx4rn/ZR8EonAHxXIkUyWUN0aKgC3vZPLdEPBvgRqeVH/22x96KBrsBrLIZ9/zRf9UDP
+	 sSouue+yuJbtnmMRj5rld+SiqPr3MTs3ACyqyhYU0w8PEUtpi9nkZ5gtw67D0I5YBkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=vgPean1W;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=p1nDpgGQ;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFCE606A322
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 06:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFCE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA1B606A31D
+	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 06:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=vgPean1W
-Received: from epcas2p3.samsung.com (unknown [182.195.41.55])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261207061321epoutp020709f48cabfc13c0ed5530ba4c77cdbb~u5ALJDUs-0485004850epoutp02M
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 06:13:21 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261207061321epoutp020709f48cabfc13c0ed5530ba4c77cdbb~u5ALJDUs-0485004850epoutp02M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796624002;
-	bh=oCfTD5gXq+tNq0R8AhqTvmMv4hBiuVKSEFO+0LyY/EY=;
-	h=Subject:Reply-To:From:To:CC:In-Reply-To:Date:References:From;
-	b=vgPean1WUeD/ps/E7XKhBp35uAmQHQ2wKsQZIfNIPs9V+UDTfcAM232W91AUv/68S
-	 Rv7y5D+m5ZZqNE+FwlQVZ2/GqFUArtbTPS7HhzKgoOqLqENuRlvsyXhzbg9qkAGCAA
-	 FB9XPZxXuePvGuNKTI5OmBOkYx0fax3ev01qQajg=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas2p4.samsung.com (KnoxPortal) with ESMTPS id
-	20261207061321epcas2p4f6dfef3f064631deceb8368522a1c26a~u5AKu4WZ70964809648epcas2p4A;
-	Mon,  7 Dec 2026 06:13:21 +0000 (GMT)
-Received: from epcas2p3.samsung.com (unknown [182.195.38.210]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jjWxY1c8Mz2SSKm; Mon,  7 Dec
-	2026 06:13:21 +0000 (GMT)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=p1nDpgGQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796624223; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=mp1pgD+smo8XZOfZdEVu558N91srfcqk9RmZkeIMTp4=;
+ b=p1nDpgGQy5J9+MjW1g6ZQUh3SVWSOuwuOAq2n6I7iGsvsdvl5zPKQblOr6tfjs63t5iqei
+ lHBiWYBAUpgFTiv9LODT5S4rYcVaigJNMTZYq7dXSxjEq6HaqoN3ctDRKV8Z/MJYChiN+P
+ TwMdHIaTmb1qmBEzxlXwvQSC4xtT2JUk6Qgdkr0SrumgoER9jcmHc3EmzcezjoCI+kcDuq
+ CwL4B6zjJIIgOzTM24e0aW1TZXBDUL3J0qMaT4e/wSdigFepaNbJa17OQiXuDN3c8nqtWx
+ TbgrlQoGJZmVLyl0TVnLiV6OMNQilfAovHF5kCc7HRWROVW03oeq2qjm07OLBA==
+Message-Id: <cover.1796614246.git.changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b164f5d+4ed75a+vger.kernel.org+changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Jens Axboe" <axboe@kernel.dk>, "Tejun Heo" <tj@kernel.org>, 
+	"Josef Bacik" <josef@toxicpanda.com>
+Subject: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -62,40 +58,98 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Subject: RE: Re: [PATCH v3] blk-mq: scope the no-sleep requirement in
- blk_mq_alloc_request_hctx()
-Reply-To: hmi.jeon@samsung.com
-Sender: =?UTF-8?B?7KCE66+87Iud?= <hmi.jeon@samsung.com>
-From: =?UTF-8?B?7KCE66+87Iud?= <hmi.jeon@samsung.com>
-To: Hannes Reinecke <hare@suse.de>, "hch@infradead.org" <hch@infradead.org>,
-	"axboe@kernel.dk" <axboe@kernel.dk>, "linux-block@vger.kernel.org"
-	<linux-block@vger.kernel.org>
-CC: =?UTF-8?B?7KCV7J6s7JuF?= <jaew.jung@samsung.com>
-X-Priority: 3
-X-Content-Kind-Code: NORMAL
-In-Reply-To: <562f7e29-5613-41fd-be2b-960aaa8b10ec@suse.de>
-X-CPGS-Detection: blocking_info_exchange
-X-Drm-Type: N,general
-X-Msg-Generator: Mail
-X-Msg-Type: PERSONAL
-X-Reply-Demand: N
-Message-ID: <20261207061320epcms2p56b8a46088b84ad1eb26630a1dd70b494@epcms2p5>
-Date: Mon, 07 Dec 2026 15:13:20 +0900
-X-CMS-MailID: 20261207061320epcms2p56b8a46088b84ad1eb26630a1dd70b494
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-cpgsPolicy: CPGSC10-223,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261125073914epcms2p653a329ef9213d5a9e2f74ec5401a3018
-References: <562f7e29-5613-41fd-be2b-960aaa8b10ec@suse.de>
-	<20261125073914epcms2p653a329ef9213d5a9e2f74ec5401a3018@epcms2p6>
-	<CGME20261125073914epcms2p653a329ef9213d5a9e2f74ec5401a3018@epcms2p5>
+X-Mailer: git-send-email 2.39.5
+Cc: <linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>, 
+	"Fengnan Chang" <changfengnan@bytedance.com>
+Date: Mon,  7 Dec 2026 06:16:43 +0000
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
 
-Hi Jens,
+Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
+BLK_CGROUP=y is on in every MEMCG=y build with BLOCK=y.  As reported
+earlier (see Link below), that costs IOPS on single-core io_uring 4K
+random reads: in the tests below, v7.4-rc4 with that commit reverted and
+BLK_CGROUP=n gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
+reduces that cost.
 
-Gentle ping. Could you pick up this patch, please?
+Patch 1 lets bio_associate_blkg() find and reference an existing blkg
+inside a single RCU read section.  Patch 2 sets the blkg lookup hint
+when the I/O path creates a blkg, so the radix tree walk is skipped; the
+hint still covers only one disk per cgroup.  Patch 3 checks bio/request
+adjacency before the more expensive blk_rq_merge_ok(); it touches only
+block/blk-merge.c and doesn't depend on the other patches.
 
-Thanks,
-Minsik
+Test setup: 2x Xeon 8457C, PREEMPT_RCU, t/io_uring 4K random reads
+pinned to one CPU, raw NVMe block device (polled QD512 and IRQ QD128),
+and polled QD512 on ext4 and xfs files, from the root cgroup and from a
+non-root cgroup (blkio on v1, io controller enabled on v2).  All kernels
+were built with the same compiler (gcc 8.3): v7.4-rc4, rc4 plus patch 1,
+1-2 and 1-3, and rc4 with that commit reverted and BLK_CGROUP=n, without
+and with patch 3.  Each comparison uses two boots of each kernel
+(forward and reverse kernel order), with 3 runs per case per boot.  The
+averages of the two boots are mostly within 0.5% of each other (at most
+2.1% apart).  Instructions per I/O were taken with perf stat on the test
+CPU.  The per-patch numbers in the patches are each against the previous
+kernel.
+
+Whole series, IOPS change against v7.4-rc4:
+
+                      non-root cgroup      root cgroup
+                       v1       v2         v1       v2
+  raw bdev, polled  +10.9%   +10.6%      +5.0%    +4.7%
+  raw bdev, IRQ      +6.6%    +5.1%      +3.6%    +3.0%
+  ext4, polled       +7.9%    +7.6%      +3.3%    +2.8%
+  xfs, polled        +6.0%    +6.2%      +3.5%    +3.9%
+
+Patch 3 isn't specific to BLK_CGROUP, so to see what BLK_CGROUP=y still
+costs, this compares the series against v7.4-rc4 with that commit
+reverted, BLK_CGROUP=n and patch 3 applied:
+
+                      non-root cgroup      root cgroup
+                       v1       v2         v1       v2
+  raw bdev, polled   -1.1%    -2.5%      -1.4%    -1.0%
+  raw bdev, IRQ      -2.6%    -4.1%      -2.8%    -2.3%
+  ext4, polled       -2.9%    -1.2%      -2.8%    -0.2%
+  xfs, polled        -2.8%    -3.4%      -1.5%    -1.2%
+
+On BLK_CGROUP=n, patch 3 alone gives 1.5-1.8% on raw bdev IRQ, 0.6-1.3%
+on ext4 and about 2% on xfs; raw bdev polled doesn't change measurably.
+
+The v1 ext4 numbers are less certain than the rest.  When the kernel
+with the whole series was tested again, its v1 ext4 IOPS were 2.4% lower
+at the same number of instructions per I/O, and I don't know why.  The
+table against v7.4-rc4 and the numbers in patch 3 have the higher
+result, the table against BLK_CGROUP=n has the lower one.  With the
+lower one, patch 3 would gain only 0.1-0.3% on v1 ext4 instead of
+2.6-2.7%.
+
+Step by step, raw bdev polled against BLK_CGROUP=n without patch 3:
+
+                      non-root cgroup      root cgroup
+                       v1       v2         v1       v2
+  v7.4-rc4          -11.1%   -12.0%      -6.5%    -6.6%
+  patches 1-2        -4.9%    -5.8%      -4.9%    -4.6%
+  patches 1-3        -1.4%    -2.7%      -1.9%    -2.2%
+
+What is left in a non-root cgroup on v2 is spread over several places.
+In the raw bdev polled profile, finding the css and the blkg takes about
+2.0% of the cycles, the io controller's per-bio iostat update about 1.3%,
+and rcu_read_lock()/rcu_read_unlock() about 1.2% more than with
+BLK_CGROUP=n.
+
+Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@bytedance.com
+
+Fengnan Chang (3):
+  blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+  blk-cgroup: set the blkg lookup hint when the I/O path creates a blkg
+  block: check request adjacency before blk_rq_merge_ok()
+
+ block/blk-cgroup.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
+ block/blk-merge.c  | 11 +++++++++--
+ 2 files changed, 54 insertions(+), 3 deletions(-)
+
+-- 
+2.39.5
