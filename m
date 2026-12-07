@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649771;
-	b=sXshyKjzrWTSzmmwVjIEzlWBrYZvnEPetpTq6kHJe63U23EbTkKOEsUr6qyHbs0Aw4zW
-	 cj+zT4LIEZ5YXz9DIFGNGznSCcn4nKhvMxazk55nppiRTvGXk6AF9j4rClbWBzWHkJtmH
-	 pIETAU9qbbITwKZPTUC5LFuUpAW41ERwgSJM1zkGaRHCo+T6FTkh+mogZhRYdRiuF5A+L
-	 fnuE/zTiAkQD+FAVn0FzXUdTpKQEDvnMurV0jqQ11AM/YxXyLGk0mDRjuivzf4qcVJDmt
-	 MCuCX4OCpDp+Nn11/vKZBxQwQMQcqetDa2hXK46jAElbKOoXXBlL/SI4pvYr4XOqRHA==
+	t=1796654041;
+	b=zpdrMG99U/MRJyhMqW5YG2Sh4KBPS998BKsjG9MQeuR4F14K28HY3/vE0K0oBwdxU74d
+	 H5HO+uD1DlGAUhW34ewXtmvN3Bl/MVwSikrhhn6hLZfk65O0pXQF6Bu2zW63BRyNoMIoO
+	 u34drp9/xRvfwt/Ui4rNJReLCsLQBFzakR5jJr81ZhAuCtZknuVMjI95vhvI7yl8N9P7n
+	 YCoImqU8uEoWNqACf3Go9PGrkhFdaOzjQxzq+O4nfHJ1aZ/oe5+q2TNgmR1ySSdgIj0xm
+	 iBOmFMZHMdp93UAkPFQyJAorHXMH0y0YE36rTPNUhItoVwGlj6RJaCWwDBOcyH0G+pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649771;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=0xppM1pFMV8lSpYvNQsgKPfv7Ej2zAfTgR9UXS0mNcg=;
-	b=pWQqd5Z2uRFd6iQ6t1dh+0m4rdt4aUS56ovjFXedEHtRgmfkdMqeIebLEn3wofPAQiW+
-	 Gr+uBz/1I2Q7qPF7O51ACPkwCKr7HLjnhQJssxveaJRm3Sk7QMNpoIQQJS8bAfOVjmgyA
-	 dRa71l/evRBSGxn4rnKSt0+eb6onbVdr2KpJFytozS+Ux9Mg0dVEXKY1XT7A5TUhHl8wg
-	 5HYMvT/Mm7T2WU61ybSoj91DVnyINPSNiSn3XedPhu5Gswo2Ox3eP+vh4I1CmEOICLLYU
-	 ZkI55+aBoeY/IBgNK2fsPAh92yjvzsoc3XBGhsw8MiGZN0WQqvXvTLLc6U2+P90uRig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=U1mHGvg0kRizU535YID6meyJ9tIiFe5qUZ0JANpjtpE=;
+	b=WswzonhQGethlEuYtI66CuK+uRrbSfqJTbrQ3aQQxqYiFlurrCwpMuS2c6fYZldHXV81
+	 miGtQryAUTpB3W3SSLtOQGok5Q0lGAXVa5jQjyxUBDTbHynQxikbUG1CXCFuYWlsET9aU
+	 1aUJJQGd5JApeEP+FRnRpM2ObBAmuFO+8g7mdedhDWaTBAedotvZImH/CU8X6tge6VxY/
+	 vlGI6M2V9S6el0XlUmfzOHrMyE+dYPvLwD5DcK3sp7iY/v0tRyAaAgei4axsUjfEx5gEF
+	 TAlIlgHrHj3FmsBNvOj7bm+bCWPCCS74VALxLtAB9eGfzta/arHo8RDXIS4akkgcO1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nv2rk6lT;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28AB2606A33B;
-	Mon,  7 Dec 2026 13:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28AB2606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E283606A31D
+	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 14:34:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E283606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=p0mFYbLV
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 613576123D;
-	Mon,  7 Dec 2026 13:22:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796649769; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=0xppM1pFMV8lSpYvNQsgKPfv7Ej2zAfTgR9UXS0mNcg=;
-	b=p0mFYbLVmmGa1lXhqDKOmr3Js7Q6dsWljFWvG6LEixNYI2L/G9IxxkexJeiM0EOtfn7NW7
-	phZPwsBlGuU0n9BdY9FVN1OWz5qswkOSCTC98IjViBnSNnGPld18H+ozVbu4lM/DFI9jTq
-	y8IqKOTmY9D0y4EHl2MYhHbaRS6Nb7s=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796649769; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=0xppM1pFMV8lSpYvNQsgKPfv7Ej2zAfTgR9UXS0mNcg=;
-	b=p0mFYbLVmmGa1lXhqDKOmr3Js7Q6dsWljFWvG6LEixNYI2L/G9IxxkexJeiM0EOtfn7NW7
-	phZPwsBlGuU0n9BdY9FVN1OWz5qswkOSCTC98IjViBnSNnGPld18H+ozVbu4lM/DFI9jTq
-	y8IqKOTmY9D0y4EHl2MYhHbaRS6Nb7s=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F37A913A22;
-	Mon,  7 Dec 2026 13:22:48 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id QeW/MyizFmvuJwAAD6G6ig
-	(envelope-from <jgross@suse.com>); Mon, 07 Dec 2026 13:22:48 +0000
-Message-ID: <1579443d-d87c-4b5a-82ba-3e5715491b71@suse.com>
-Date: Mon, 7 Dec 2026 14:22:48 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nv2rk6lT
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so23779961fa.0
+        for <linux-block@vger.kernel.org>; Mon, 07 Dec 2026 06:34:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796654039; x=1797258839; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U1mHGvg0kRizU535YID6meyJ9tIiFe5qUZ0JANpjtpE=;
+        b=Nv2rk6lTCNK1x8RPTkPkbZJ9JOFil28sqiRa4hvcDWNYRlbWHWG/N4jmY2/hUQmdqo
+         t7raGs4fpsWEMD4JIqA/J9HNLljWR8MjbTB31rbfQRwFkWupQDU8GeLfzLabNlxh0vAM
+         Q9l6wa3bL1y+yQ88IwHP3Jl1iptd7Z6sGEpK8iVvJXJFfTAWeWSXO8RsvcRqP/4SGhuA
+         1cRKZtBVr5yPdCnIAWSHvnK0erdkrbO7ovJBsLlrydDQEQB9sXJz/c/Mdi4CIwwBqYiB
+         2rU039UCkNyCtqoytlO9B3UK4HKJV+1Yp5UJg1eHopahEPtmLuKYdr+rITglL9G99q1h
+         VMQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654039; x=1797258839;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U1mHGvg0kRizU535YID6meyJ9tIiFe5qUZ0JANpjtpE=;
+        b=YSDzhKeWtiDE3KWUXFYEYEzJdP4aOOBe/tk4I/Df7j7Bi1D/v9F7MluuVH71DymxLP
+         EK+CjNpniXe9gmFsqIDPp3LmtQGv0uU8xs0LayDeakNPgwbVYIvl+9J3bcwWq+47s6cm
+         4Khdmqorxjaij4l6mV6ux3vbICU13uNXslWz32ycd/5x34f98ZRXdGF9iy7h1k3EDXIQ
+         0JUG/rUgK/6DaGXTru1kw4bpoCQKQ4oDnOd6YW+d6kTMT+UGAs96r3/G7XqviBlyppVE
+         Fsd03Lb1WD4GkiuetezSBsGYJbmYsUluQQmW30rxRzHF1uX+aROd7xidXR42X7KPrsmu
+         VA2g==
+X-Gm-Message-State: AB4q+uGxqpq6zQrn5/6LMtMZzehkQaQH+Bjdye9gRqUEh7LohbrXhSGG
+	iJhUVOShIK8l6ifYII/hSQY5WH9K6qyCdB0c/W93gIrXKE8vLk2JcJxjnQp8RmGG
+X-Gm-Gg: AZFdTZfAaOiYGYN4fstE7HwQfcrFWvRm4K61LTngXhEG2iHY5eO/zJF03r5BbHJtRDW
+	tvzR56lv/YDYXvjF/JTn6/CZJfPTp9FFddXB0HlcZtGMYTxw2NMJoRtRKmQ8b6r119nugTUAo4B
+	AmDOfFqhUuQ300hgjh3yK2Ei8rvPxqDSyRAd55eCAFcHP2ox18JTb0ynAtPm/q3W6VlvBkI5qqA
+	/ekz2hFAMPmMv0odoZw7t6CzacupQdVphKB/WexaP/1zIzQfWbjSUSfLHuGteVC14WSl4vJ80Ro
+	5xGyq50wiiHZDNGDKQoG98cgBw3lCU6rm9HCqfj0Dh9ZXNEwHCDqQSZscPlfqAANOA+SOixGhLZ
+	z846HkCtbsezTrHB6AV1uJQCt7pTrLky/oAf5//yuaY5fU4HD/EdARiQyHUqBsRTzBTau0nhHI1
+	qPHy/Pjcpg6nuDyyQ2IXb/gexFvvFR7AnabuajJns0N0vbpn0jk3+47/Dq/u7UPuc/l/WBO6X1U
+	ft2KjRg/PJm9Zo8CTImJxrTrcaUNiXVvuExpIGEqd0M96Qa+pS2PiR2Vejj3XHOfhA1M7n3MIRD
+	+GZhHKQy3iM3vHPWOWRdjqB3k38LY3R0yulHZyesxq8MuiNUtMSnNWrZNf5ewVQFU/uZ
+X-Received: by 2002:a05:6512:3a8f:b0:5c3:9f38:36ad with SMTP id 2adb3069b0e04-5c39f383865mr1067389e87.6.1796654039127;
+        Mon, 07 Dec 2026 06:33:59 -0800 (PST)
+Received: from localhost.localdomain ([185.237.97.169])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b02b55a57asm6082551fa.36.2026.12.07.06.33.57
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 06:33:58 -0800 (PST)
+From: Mikhail Gavrilenko <qrutyq@gmail.com>
+To: axboe@kernel.dk
+Cc: linux-block@vger.kernel.org,
+	colyli@fygo.io,
+	zhengqixing@huawei.com,
+	Mikhail Gavrilenko <qrutyq@gmail.com>
+Subject: [PATCH] badblocks: fix infinite loop on ranges of 2^31 sectors or more
+Date: Mon,  7 Dec 2026 17:33:54 +0300
+Message-ID: <20261207143354.40115-1-qrutyq@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -81,143 +94,92 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/blkback: Fix memory leak in xen_blkif_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, roger@xenproject.org,
- axboe@kernel.dk, jeremy.fitzhardinge@citrix.com, konrad.wilk@oracle.com
-Cc: xen-devel@lists.xenproject.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261117131114.1393829-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117131114.1393829-1-haoxiang_li2024@163.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------HqegLdjbh5B73gXZLnrMcrll"
-X-Spamd-Result: default: False [-9.84 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	NEURAL_SPAM_LONG(3.45)[0.986];
-	BAYES_HAM(-3.00)[99.99%];
-	SIGNED_PGP(-2.00)[];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FREEMAIL_TO(0.00)[163.com,xenproject.org,kernel.dk,citrix.com,oracle.com];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	HAS_ATTACHMENT(0.00)[]
-X-Spam-Score: -9.84
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------HqegLdjbh5B73gXZLnrMcrll
-Content-Type: multipart/mixed; boundary="------------96sMLGyZCy26rAgxE0gphgty";
- protected-headers="v1"; hp="clear"
-Message-ID: <1579443d-d87c-4b5a-82ba-3e5715491b71@suse.com>
-Date: Mon, 7 Dec 2026 14:22:48 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/blkback: Fix memory leak in xen_blkif_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, roger@xenproject.org,
- axboe@kernel.dk, jeremy.fitzhardinge@citrix.com, konrad.wilk@oracle.com
-Cc: xen-devel@lists.xenproject.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261117131114.1393829-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117131114.1393829-1-haoxiang_li2024@163.com>
+_badblocks_clear() and _badblocks_check() walk the requested range in a
+loop and advance it by 'len' on each iteration. 'len' is an int, but it
+is assigned the whole remaining length when the range does not overlap
+any table entry, and the distance to the next entry otherwise. Both are
+sector_t values.
 
---------------96sMLGyZCy26rAgxE0gphgty
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+For a remaining length of 2^31 sectors (1 TiB) or more the assignment
+truncates. The result is either 0, or a negative value that grows the
+remaining length to a multiple of 2^32, which then truncates to 0. From
+that point 'sectors' never decreases and the loop never ends. In
+_badblocks_clear() this happens under write_seqlock_irq(), so the CPU
+spins with interrupts disabled until the watchdog fires.
 
-T24gMTcuMTEuMjYgMTQ6MTEsIEhhb3hpYW5nIExpIHdyb3RlOg0KPiBJZiB4ZW5fYmxraWZf
-eGVuYnVzX2luaXQoKSBmYWlscywgeGVuX2Jsa2lmX2luaXQoKSByZXR1cm5zIHdpdGhvdXQN
-Cj4gZGVzdHJveWluZyB0aGUgc2xhYiBjYWNoZSBjcmVhdGVkIGJ5IHhlbl9ibGtpZl9pbnRl
-cmZhY2VfaW5pdCgpLg0KPiANCj4gQ2FsbCB4ZW5fYmxraWZfaW50ZXJmYWNlX2ZpbmkoKSBv
-biB0aGlzIGVycm9yIHBhdGguDQo+IA0KPiBGaXhlczogODc3MGIyNjgzZjlmICgiRml4IGNv
-bXBpbGUgd2FybmluZ3M6IGlnbm9yaW5nIHJldHVybiB2YWx1ZSBvZiAneGVuYnVzX3JlZ2lz
-dGVyX2JhY2tlbmQnIC4uIikNCj4gU2lnbmVkLW9mZi1ieTogSGFveGlhbmcgTGkgPGhhb3hp
-YW5nX2xpMjAyNEAxNjMuY29tPg0KUmV2aWV3ZWQtYnk6IEp1ZXJnZW4gR3Jvc3MgPGpncm9z
-c0BzdXNlLmNvbT4NCg0KDQpKdWVyZ2VuDQo=
+The int variables date from the multiple-ranges rewrite, but they were
+not reachable with large values while the 'sectors' argument was an int
+and got truncated on entry. Since commit d301f164c3fb ("badblocks: use
+sector_t instead of int to avoid truncation of badblocks length") the
+argument is a sector_t, so lengths above INT_MAX reach these loops.
 
---------------96sMLGyZCy26rAgxE0gphgty--
+It can be triggered through null_blk configfs by a privileged user:
 
---------------HqegLdjbh5B73gXZLnrMcrll
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+  modprobe null_blk nr_devices=0
+  mkdir /sys/kernel/config/nullb/nb0
+  echo "-0-2147483647" > /sys/kernel/config/nullb/nb0/badblocks
 
------BEGIN PGP SIGNATURE-----
+The helpers that return int (front_clear(), front_splitting_clear())
+only return the length of a single table entry, which is at most
+BB_MAX_LEN, so they are fine. The same holds for the other 'len'
+variables in badblocks.c (in _badblocks_set(), insert_at() and
+can_front_overwrite()): they only hold the length of a single table
+entry and cannot truncate.
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsWsygFAwAAAAAACgkQsN6d1ii/Ey+N
-Dgf/TVx2RfoCgR06iQ2H/2Euz8+7wF+piB+j6i/TTVIXprwiUakvwMzXtcIJjUdbdRxUj5Xlqp1f
-3Hp/YP+EYVLR2DnxaHkfkIe96Fh4juDzHxnkArr7ma8p3fZDNw/XfLuczxLAqxfLEDVHStp9Vf/Y
-MO2S4cwvB4OEbR/e+gL8lgjCtceQXQ1Ivf5tSiu0q8c4DM50W75Gz6rJUMzYOh9hZFYJ9vKBt7Hj
-fS639BFKPzlFLJgvXYP0PnTXJtSQbWGaIOkp646C2iYqdnm1SwDvp+/idEozGO5EFiaceGc0hU4f
-nGtpTJwdKxffw4yWAmzxVELW+wpixadBr5phnk0PCA==
-=CN+z
------END PGP SIGNATURE-----
+Make 'len' a sector_t in both _badblocks_clear() and
+_badblocks_check().
 
---------------HqegLdjbh5B73gXZLnrMcrll--
+Fixes: d301f164c3fb ("badblocks: use sector_t instead of int to avoid truncation of badblocks length")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mikhail Gavrilenko <qrutyq@gmail.com>
+---
+Affects v6.15 and later.
+
+Tested with the null_blk reproducer above in a Lima (aarch64) guest
+on v7.4-rc6 with a Fedora 43 config.
+
+Without the patch, writing "-0-2147483647" hangs the guest.
+With the patch, clears of 2^31-1, 2^31, 2^32, 2^32+5 and 2^40 sectors
+all complete. Setting entries at sectors 100, 5000000000 and 9000000000
+and clearing [0, 2^33) removes exactly the first two.
+
+The _badblocks_check() change is build-tested only.
+
+This is independent of the rounding/overflow series for badblocks.c
+from Ramesh Adhikari: that one does not touch the 'len' variables and
+does not fix this hang, which also occurs with bb->shift == 0.
+
+ block/badblocks.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/block/badblocks.c b/block/badblocks.c
+index ece64e76fe8f..1d7f14c1d747 100644
+--- a/block/badblocks.c
++++ b/block/badblocks.c
+@@ -1050,7 +1050,8 @@ static bool _badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ {
+ 	struct badblocks_context bad;
+ 	int prev = -1, hint = -1;
+-	int len = 0, cleared = 0;
++	sector_t len = 0;
++	int cleared = 0;
+ 	u64 *p;
+ 
+ 	if (bb->shift < 0)
+@@ -1191,7 +1192,8 @@ static int _badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
+ 	int unacked_badblocks = 0;
+ 	int acked_badblocks = 0;
+ 	u64 *p = bb->page;
+-	int len, rv;
++	sector_t len;
++	int rv;
+ 
+ re_check:
+ 	bad.start = s;
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.49.0
+
