@@ -1,104 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628998;
-	b=GIAwfu6dhY5YDHT2MPgK4whZ+X5u0AtD0fqK0tQGUsKX7qh+CbBmV/OVqyuWoDA0F5Kw
-	 ve2AJWokAkfJy2mScUjLMdIDt6lKgPkvBUuL48iHWV5FxZwiBuPkdoLTUT7w/3DLyAxWp
-	 7Tj6c0WcSeuIukZT3/Ip3D/oIhNL0gZR2bbJiKyCMJYAX3nJg33UDHGICbjUq1ey1Aq0O
-	 TtB6gwGj5l4epSO4CojiwSX9rE4ogQAyYlTvjPBGsyX+SsXcbVRJHoDwZaAqnq7EW7HsS
-	 Npzc+qFnQW+ElZxf1UTTamWGJjrWpQq1ZTZjApTY81FXpN1qA0TGKS8/1uOP029qmgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628998;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=54PhlzFj6iseA9SSeYl6ArzbNxopYm00lRry4izMzgk=;
-	b=d9vrdZuiQWgoXH4MSqDnF74OKh/08vXErZjVC74acd6DWymAcCwDqp55SNCISMBQ2S2G
-	 T4dqo5CuWtHKd6W157oAjGbzJNzY3+In1mopyoLjqiakRzD1K/pTcg7fiz3D5MMHQL8RW
-	 X2F4o9oOxwAqeHFisY5R3/rWkdvfjRrXqEwpA+Buy+xnB4PY7GNpjJUReTqoM+kUoGDJh
-	 UGhTyLeIS4a8FUnAqR4OZwVrsjjNJHxzawG4tqVderKh5sv4jkQVENw5S5mjnW+xHd9CV
-	 qNTzCdxmhbPm3HqyjRcLhLo1etZ8VrM68Veun/EEN1LXA1w3NtiTY9ng86KzqwZtFXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ptVpj4LT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iHHGKPp5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IqHrJEZv;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZIIfCnmP;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796629127;
+	b=vP7EAzi6/2XBxW471X08dnWR/BwImlcdWsgq4De9kEwxhFoSoQ/BkXw8WKKLEgAqVplv
+	 kt300zPqGnWyOn8HSDk98qW5LGzLTTEXxGbFNTdQ0Dw21uAJ0FlFrgQ1K31wBXpw6B6qR
+	 L05LRdFC7fQ5bbj6EtUVChB7W7uNoLqV6fNY2I8F4YGTo6/biI75U3oveHLsM4+7+7oDq
+	 Xgi7uKohdYypKsqxDgw0fzRX8sK2XF8hOGTQmmgP8YL7nUfLBQCzIzRQolxaiZkQvrVyz
+	 Ww8+k9syNsIZqEUuARfyFvZMMe3nGGe3qdQaMJ3o8SY6dowdpEqXA1giX8YcttnBVlA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629127;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0ZXhnpt/H69/3LaMcNciWVQVzbplFKmuT1aKFldW3Wo=;
+	b=1cJV2gEJUbLVTUgvaO1YjSj02eaLgkWwggq3XfrwtZo9ZcZn7TtE1tdKsC+LyYfscWmd
+	 BvxU0S2H3ipkXb2Ee8SK1jGvWIFy76nWy07erxfHyVcUkxte8yoJ14c0fmM8DpxOgozK+
+	 /dsTcNUOWX67gF78Xk5m4lDm4aqEx1lm07Yfy/IhJAPna27PzjmnvgrTuJ6CIZBqo4uZH
+	 MlkUEL67S+gpe3B8vKXndMvEhjDfDMwoIMrdZ8h3o8O5FUqo1f7JVS3AhcvCOJgkqig90
+	 9VaYxLTFZFsnWEkfvwFBjUJdhauYqjS3tH0lzAEksNW6/q761YQ/2p+WIMgtuTKkFRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RXre/OWH";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BC7606A31D;
+	Mon,  7 Dec 2026 07:38:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXre/OWH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796629127;
+	b=GYah00Yb6AQExgeLskcUgtuGd0KMoqLAkC20e75GGEM+GROHOdaZGO8MVJwvPxWSBPr0
+	 LhMEdcByzpGmBB4lQBcf8Kw8vvLiddnkujlZTbtXWz+KMc2zHuGolc2+FHBC+7nSIpK86
+	 VdzsVgxkxnYFDaLFugy5sBZ544Xo4N2gQrPzbo/PDGGMf6iHh2jmVsGExW1JlP6gpT2oS
+	 StiKGlMw9db7Nl/aQC+mQoX/SqFPxZkCvR14kqKldDAuL5EROEYc1KkApsvTvGeaFtCNM
+	 rqR0XRJs3/SLEKz9040RUDot1nL+t2vDf3X7hdV+ppVuzSF30k+Qvi8n7yE4eBmig3g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796629127;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0ZXhnpt/H69/3LaMcNciWVQVzbplFKmuT1aKFldW3Wo=;
+	b=Hz8uzPMR0f9mOsdq21JNqQa3VojY5Rig0cHSthII4BQYkxiK/11Ok1Cb/2DMJXMer8WA
+	 ChYRrTcWXUfwXaaVpdadFeuGEucHERhKVjtS1Ce88wLPDlRQDK6uUZyej4UkWhVsO7TRb
+	 /Yv0TMCB30Y+gBm59Dzf9FgQqnJ0+HaP90RuEkXVoVOFvohTewYn7stBEpwye9E3Qf3yl
+	 x67YPEPOmwwIrbhL+6o3JD3R7kODpPj3rVdKcY6E/etqTMKFkWE5pr4cw6FjkH09YNm+Z
+	 NVFkaLOuZbigcRV/9KO3TeODIGq4/dmS1c0VxiCVhT26ih1k73hasef3YWKVEzGfvQg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCBB606A31D
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 07:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCBB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ptVpj4LT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iHHGKPp5;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IqHrJEZv;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZIIfCnmP
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id B9AF83499D;
-	Mon,  7 Dec 2026 07:36:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796628996; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=54PhlzFj6iseA9SSeYl6ArzbNxopYm00lRry4izMzgk=;
-	b=ptVpj4LTfXtIC6xHZz1EhuFb3UuGU7yAJ1Ms7FAwTFC1s02pXt4Wr82scslmCRaQppaxbE
-	ZNoXgK1K40nNbonBjgdHrR7IgR1pf4CStxelftn44VlrN6NdBdMWas5a1wj6bdSl6VbG3K
-	49k+J3Udfb6M3/KZMO+QOR1AOdzMIPg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796628996;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=54PhlzFj6iseA9SSeYl6ArzbNxopYm00lRry4izMzgk=;
-	b=iHHGKPp5RuNwMiqhzOqCvaZFmuo8EuHjS1q9f00Ro8jMuEtZpyNYkK17S/qX7QUKMhSMas
-	zC/LfXJvy95Dk+Aw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=IqHrJEZv;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=ZIIfCnmP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796628994; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=54PhlzFj6iseA9SSeYl6ArzbNxopYm00lRry4izMzgk=;
-	b=IqHrJEZvmK7+mlMdHnM6ZkwRacZmuccYk3ScAaXUGO0qUQfqJDo01FW/VWPmnAzUedquJn
-	L2obBGyyZHCbeECoL1LP9A/DsXufiN6gub4nrCa/d97N8qMkM0c9zY9+e4GWW7TPg6wKZU
-	1ZWtMqDf+Cvdin7/e/ct235WQCUjv04=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796628994;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=54PhlzFj6iseA9SSeYl6ArzbNxopYm00lRry4izMzgk=;
-	b=ZIIfCnmPQ0EkCXVVjIqkTIf1VEsD6mKcODnBgpA29PFELcyVmivye0hmPq91B7Swqes26w
-	upv2csg/nyftp2DQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6F4AA134C6;
-	Mon,  7 Dec 2026 07:36:34 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id YKs+CwJiFmvzOAAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 07 Dec 2026 07:36:34 +0000
-Message-ID: <9887b256-858d-4c44-965a-b66cd95d1402@suse.de>
-Date: Mon, 7 Dec 2026 08:36:33 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 96A351F00936;
+	Mon,  7 Dec 2026 07:38:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796629127;
+	bh=0ZXhnpt/H69/3LaMcNciWVQVzbplFKmuT1aKFldW3Wo=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=RXre/OWHGFswhz/1xx0DNWnD4hMiNrx1DcKjZUbaLORXUe9qRnIMoYB9AzfW+5nWS
+	 9OG63C7Wi3fyonEow4STv+6JMn7pISo98dFzkD49DeeV1FEGB0WrSrdGGKS+/XvzC1
+	 vq/JPFuehPs83uLWbSDjJDM5znHhmsrJFYrHswCbVwxbfHZ1ZZf9IO41XVletWKsdH
+	 5TyQtZ21WDzNuddY4GU4Gy6uhZEdXERX3AQLqaxuOmaN9vLqZQdSizbWYlVyU0VL3g
+	 yQUrmzs/RZjgWuuBQCrU3lHWtpo/RtctBzEbcjhr8A8QH5XZ421qS0JQBeOnYLoNFG
+	 gQWGXfsyyectg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EAB5A50B66;
+	Mon,  7 Dec 2026 07:38:45 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: philipp.reisner@linbit.com, lars.ellenberg@linbit.com, 
+ christoph.boehmwalder@linbit.com, axboe@kernel.dk
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] drbd: shut down remaining device timers on teardown
+Date: Mon, 07 Dec 2026 15:38:45 +0800
+Message-ID: <20261207073845.508-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -108,89 +89,102 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] blktrace: zero out blk_io_trace2 pad
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
- "axboe@kernel.dk" <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
- Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
- Damien Le Moal <dlemoal@kernel.org>,
- Chaitanya Kulkarni <chaitanyak@nvidia.com>
-References: <20261204075018.2176638-1-johannes.thumshirn@wdc.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261204075018.2176638-1-johannes.thumshirn@wdc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_EQ_ADDR_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,wdc.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.50
-X-Spam-Level: 
-X-Rspamd-Queue-Id: B9AF83499D
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629125; l=3860;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=26ZKLj6qQ3sfZNnqYzsLGd/ECm1FP3HOl2CNeGJmpTA=;
+ b=R3Ps7+lSZ94/bzhOOK6y+tsHZs+kxRGBxQvozoLKylYV4YHymTeIHwQTkQRDEfQNBNFz91GWu
+ kZ83a8FtD3oBqpE8XHBIRrlL8kE+FcqGTIy3czwamaVHO3KHv1x5ClQ
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On 12/4/26 8:50 AM, Johannes Thumshirn wrote:
-> In record_blktrace_event2() zero out struct blk_io_trace2::pad, so any
-> uninitialized data in it cannot be relayed to user-space.
-> 
-> Fixes: c44347d60626 ("blktrace: add definitions for struct blk_io_trace2")
-> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-> ---
-> 
-> This is a prerequisite to the blktrace io prio series and I thought I
-> already sent it, but Shin'ichiro pointed out I forgot it
-> 
-> 
->   kernel/trace/blktrace.c | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
-> index 27936cd64fc2..04a450542389 100644
-> --- a/kernel/trace/blktrace.c
-> +++ b/kernel/trace/blktrace.c
-> @@ -107,6 +107,8 @@ static void record_blktrace_event2(struct blk_io_trace2 *t2, pid_t pid, int cpu,
->   	t2->error = error;
->   	t2->pdu_len = pdu_len + cgid_len;
->   
-> +	memset(t2->pad, 0, sizeof(t2->pad));
-> +
->   	if (cgid_len)
->   		memcpy((void *)t2 + sizeof(*t2), &cgid, cgid_len);
->   	if (pdu_len)
+From: Bin Luo <luob87709@gmail.com>
 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+drbd_init_set_defaults() initializes four timers on struct drbd_device:
+resync_timer, md_sync_timer, start_resync_timer, and request_timer.
+However, drbd_destroy_device() only calls timer_shutdown_sync() on
+request_timer and start_resync_timer, leaving resync_timer and
+md_sync_timer unhandled:
 
-Cheers,
+1. resync_timer is armed for SLEEP_TIME (HZ / 10) in make_resync_request()
+   and make_ov_request() (and for jiffies in after_state_ch() and
+   drbd_start_resync()), and is only deleted in drbd_disconnected().
+   Because adm_del_minor() allows deleting a diskless secondary minor
+   while the connection is still active, resync_timer can still be
+   pending or running when the device is torn down.
 
-Hannes
+   Worse, resync_timer_fn() queues the embedded &device->resync_work
+   directly onto connection->sender_work without holding device->kref.
+   Even if resync_timer were shut down only in drbd_destroy_device(),
+   the timer could fire after adm_del_minor()'s drbd_flush_workqueue()
+   and before drbd_destroy_device(), leaving &device->resync_work
+   linked on connection->sender_work after kfree(device).
+
+2. md_sync_timer is armed for 5 * HZ in drbd_md_mark_dirty(), and
+   drbd_md_sync() / drbd_determine_dev_size() only call non-synchronous
+   timer_delete(&device->md_sync_timer), so it can also remain active
+   or running when drbd_destroy_device() frees the device.
+
+Shut down all four device timers in adm_del_minor() before flushing
+connection->sender_work (once the device is committed to deletion), and
+also shut down resync_timer and md_sync_timer in drbd_destroy_device()
+to cover direct destruction paths such as module cleanup.
+
+Tested in QEMU KVM with KASAN, LOCKDEP, and DEBUG_OBJECTS_TIMERS
+enabled using a loopback DRBD pair (two loop-backed resources connected
+over 127.0.0.1): 5 cycles of Primary/Secondary replicated I/O data
+verification + Online Verify + DRBD_ADM_DOWN, and 15 cycles of live
+DRBD_ADM_DETACH + DRBD_ADM_DEL_MINOR while connected during active
+VerifyS / SyncTarget transitions, all completing with zero KASAN,
+ODEBUG, or Lockdep warnings.
+
+Fixes: b411b3637fa7 ("The DRBD driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/block/drbd/drbd_main.c |  2 ++
+ drivers/block/drbd/drbd_nl.c   | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
+index 111111111111..222222222222 100644
+--- a/drivers/block/drbd/drbd_main.c
++++ b/drivers/block/drbd/drbd_main.c
+@@ -2163,6 +2163,8 @@ void drbd_destroy_device(struct kref *kref)
+ 
+ 	timer_shutdown_sync(&device->request_timer);
+ 	timer_shutdown_sync(&device->start_resync_timer);
++	timer_shutdown_sync(&device->resync_timer);
++	timer_shutdown_sync(&device->md_sync_timer);
+ 
+ 	/* paranoia asserts */
+ 	D_ASSERT(device, device->open_cnt == 0);
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index 333333333333..444444444444 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -4486,6 +4486,16 @@ static enum drbd_ret_code adm_del_minor(struct drbd_device *device)
+ 		_drbd_request_state(device, NS(conn, C_WF_REPORT_PARAMS),
+ 				    CS_VERBOSE + CS_WAIT_COMPLETE);
+ 
++		/*
++		 * Stop all device timers before flushing sender_work so a
++		 * firing timer (notably resync_timer) cannot queue device
++		 * work onto connection->sender_work after the flush.
++		 */
++		timer_shutdown_sync(&device->request_timer);
++		timer_shutdown_sync(&device->start_resync_timer);
++		timer_shutdown_sync(&device->resync_timer);
++		timer_shutdown_sync(&device->md_sync_timer);
++
+ 		/* If the state engine hasn't stopped the sender thread yet, we
+ 		 * need to flush the sender work queue before generating the
+ 		 * DESTROY events here. */
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.43.0
+
+
