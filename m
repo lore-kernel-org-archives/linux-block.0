@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673507;
-	b=fRryUocNM4vqoElO2LCfiwuG/vX8yz5A/AMoq+PDwegrqjQNQ8oVpp95cWhb4RmS7EN5
-	 gw2syU0pPAcaoyWo703MM337p+tBIA+RidFReh0gi8WfLSlS5Zrd3FBkyfqtl7SxZJ03m
-	 tc+rUz11dMItqRgxVHsNT28TeGo2B0Q5tgVjj4F4QA8KW0w/z8qWgny6cEyH+leTZx66k
-	 u8c5gPi/9IaJOV/6Ol5EW1Tjz7a0VqeVkOnSTnRxp8Drvt6V/9ATbtSX9p9+GFE4d6Hfb
-	 JInADdg7kGa9IfuKPGRTsLweQKlF3kqeNkmvEfOtahm9YcH0LUjaeJUKIMhmWvZocXw==
+	t=1796683019;
+	b=LLapF4PBM7f/45gb6Xe6R4zRt7ei9wrHqSCLGDvw5KZMvqiF3DZyermslz41ZzsiE3x8
+	 xlgLcF38oUnfVIXQ9XaoubPfaD5BK/L/+2BprSYxrCooXMm3StHUPNfgu4e55WGKBWp/i
+	 bzLAPWz2T9vjBJUEkRBB58TYhwNhwz0ukVeKZGodts3PI2zHGqXDNC2cGC7jTk5g2F8f4
+	 NMESHZnan4Epm6q/i4bnu7b4uIhJWJb6lAGNmXhUWSzORuKARve2a84NRfqYnsL/5tdNI
+	 UhvJ180m951xvdu7yYfybws5Q3M9BKBtKuxjN0rBgOw2ARloKM8U7LWyB9ibbUBGcyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673507;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=xHCxF91BvGQpXN2sdB1vKFBMmq7O9kSZYA/hrBpKM5Y=;
-	b=CvBtVj2FjtHl5ETmeijLv5tFG1BxJnjMSjtuBlQV275/CTqhMTREwl1imBAPFVfQ8piS
-	 Swk9N7WpeqSZiNovgUzM6i6OXyVqhTGizw40chzTuRM1oYXc+QOd5fnIwuOAwtpHEcoWV
-	 AJjmnuJvPTvKg5GkHat/NB1IlS5N5hlLwhDVkI4zHJRoGnIR7pv8ydjvCGvkryfXkOGXV
-	 OG/xP14veIQx7wDyqIDiJMR6EB6NYRc0TGIB+R4ilgEtWa9VTpXMqnd+EjPKo2EJCvE8o
-	 SBJRO5WYz8lqoP3bKvQcv+Ouq0hM8WD5ion1PFRULJdQosYmGoHA13w0uPyrSh0VTcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683019;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yxYg/gdIxp3vJD95lH9anKgAoUzRJHR50HPyH74Jqlk=;
+	b=QGfYfl2yGNKxSp0W6HAfFLBo3/qho5xDLn3gYbI9lj43cjWCHJw2ukky1F5ykX2LDEt2
+	 oV/brqgkrrNELrzZCrpu5kauYpRTQxvRD12d2HnbcU93cYNXHM/1NXWKsgdjbFqYxbrew
+	 JjfAM8Kf+BPmKuvW+CvbTZB3plxga8LWj8M0CNBFdioXGbdkach+/cormn14WQeL687OL
+	 toaPItjcY6pm8GgRCzSosXIBt1HX2FvbD+Ydm1D5BaAQdDCyHmLjtpmj0QuMfOpLGLVx0
+	 3xSuD9wKBTdySIwXXTIR9Xy8C9tTqVBLJQTNpQunjmrw2AJRPuANeVzo3JaXymdAcNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BSvGJq9m;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dhavale.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjMzNeZl;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F960606A31C
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 19:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F960606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA96606A692
+	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 22:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA96606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dhavale.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BSvGJq9m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796673506;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xHCxF91BvGQpXN2sdB1vKFBMmq7O9kSZYA/hrBpKM5Y=;
-	b=BSvGJq9m5WBQR+Yr+aPcRR/t7MOJI1AbYon7ukkdIx/vt4TM5O+2Jvky1DB3P5H0IqbVdr
-	Mwy2nueUhPOCUIa4w86GB8sijAnZJwmpWs75QQA8yyNtZwqfhr7xLgVkjVn4Jyl4LA8ETL
-	OGN1Ld85TCG7zh6hni+dhLVW12bTbds=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-304-APTdCm-BML6n-YgG6pOiVw-1; Mon,
- 7 Dec 2026 19:58:21 +0000
-X-MC-Unique: APTdCm-BML6n-YgG6pOiVw-1
-X-Mimecast-MFC-AGG-ID: APTdCm-BML6n-YgG6pOiVw_1796673500
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 78BBA180539F;
-	Mon,  7 Dec 2026 19:58:19 +0000 (UTC)
-Received: from redhat.com (unknown [10.44.48.9])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D3C3B2EF;
-	Mon,  7 Dec 2026 19:58:15 +0000 (UTC)
-Date: Mon, 7 Dec 2026 20:58:13 +0100
-From: Kevin Wolf <kwolf@redhat.com>
-To: Alberto Faria <afaria@redhat.com>
-Cc: linux-block@vger.kernel.org, virtualization@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>, Jens Axboe <axboe@kernel.dk>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jason Wang <jasowangio@gmail.com>
-Subject: Re: [PATCH v3 1/2] virtio_blk: add fua write support
-Message-ID: <axcP1YaWJJ-6UrjX@redhat.com>
-References: <20261125083947.263216-1-afaria@redhat.com>
- <20261125083947.263216-2-afaria@redhat.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KjMzNeZl
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so7635724eec.1
+        for <linux-block@vger.kernel.org>; Mon, 07 Dec 2026 14:36:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796683017; x=1797287817; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yxYg/gdIxp3vJD95lH9anKgAoUzRJHR50HPyH74Jqlk=;
+        b=KjMzNeZlEoFKBEHml4J3QCZIL+U4HIHo6dOvbBLI6VoRCAYz8ZViS+UocCO91AvkKD
+         b9S6krC7ab8vUD750eOf4p7qKi0SczTimIPoQZzGXobjOYhYIshMVTOPVCpYRP43Hvk0
+         fbmNPdiC5QDpcSowOwCH0/4jdacyfs1DJfC9fPIm5tdFV3v8BvpQ/uwny9O9sOcir0TW
+         bPd+OKOvF/46sbewmQt/bsfFBpEdwO6fhAb4ivktbgH8XhS30HsoASv6CU40jzgbotFK
+         3e1IAmYizxtOxm3DuVr5l9Gbs3X6Xi8pYMfhbFp9QGeWW7eEKr888hqpcmaNBd0f+4xh
+         NfoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796683017; x=1797287817;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yxYg/gdIxp3vJD95lH9anKgAoUzRJHR50HPyH74Jqlk=;
+        b=lucGue9uDb6HbBTaDzDvOacpuAN1NEJAnPnoh+PcjsEzJV5Awf9Pz1T4U9hjIQS4R7
+         NVp2MEtS3kqltkAOeSzwXy07sw3pCl6XW9NaX2GegSJFYC7F24D5tQa2+X4hO37iIM2j
+         s9EnoQdoloDLqDldmiWkhF0WY3xLb1A4DVXZq0bw0dVjzFPT3zcFc9KSLnE8O8vIdghe
+         wem6htwL8MAfMR7r4xZzhptSdLkTdgByH7HvE+V/qzoRBkPJSjGlg74dyUFveTO46qAj
+         n7mBK0pOijPhbFkThSuIZnLEpeqWr/i4txku3LC1VIB7kcON3Z93Zxn24QoznNq0Pk4F
+         5JZA==
+X-Forwarded-Encrypted: i=1; AL+hErF+BpDLrZ4naMD1hYdHmFCGigfSxw0zeRy2zIwx9lGMLXfgLD+Adbv8fKsLcgOJ4MWl7VBI5wyn2SLCqw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gbTf2F9/oJgK+guqWrs7S/pHnOkZI3jLKYbpEcZkKLkCGASy3
+	T7S6PWu/YzZHcBdHbdq1NLxF46mGxHfuSFEW+tLU2DmLQ40BLhQeqJIzB4B14NWoBj9iE+gmQMv
+	+DzyYGBU32A==
+X-Received: from dled5-n1.prod.google.com ([2002:a05:701b:42c5:10b0:1b5:a9b3:6bcc])
+ (user=dhavale job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ccd8:20b0:1a3:8d5f:6f93
+ with SMTP id a92af1059eb24-1b5d70def34mr11908759c88.17.1796683016392; Mon, 07
+ Dec 2026 14:36:56 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:36:46 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -81,77 +75,75 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125083947.263216-2-afaria@redhat.com>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207223647.472703-1-dhavale@google.com>
+Subject: [PATCH] ublk: set BLK_MQ_F_STACKING on tag_set
+From: Sandeep Dhavale <dhavale@google.com>
+To: Ming Lei <tom.leiming@gmail.com>, Jens Axboe <axboe@kernel.dk>
+Cc: kernel-team@android.com, Sandeep Dhavale <dhavale@google.com>, stable@vger.kernel.org, 
+	Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Am 25.11.2026 um 09:39 hat Alberto Faria geschrieben:
-> Add the new virtio-blk request FUA flag uapi definitions and
-> corresponding virtio-blk support.
-> 
-> Signed-off-by: Alberto Faria <afaria@redhat.com>
-> ---
->  drivers/block/virtio_blk.c      | 29 +++++++++++++++++++++++++++--
->  include/uapi/linux/virtio_blk.h | 13 +++++++++++--
->  2 files changed, 38 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-> index 2b462005cdb68..7ee2e6a6a591b 100644
-> --- a/drivers/block/virtio_blk.c
-> +++ b/drivers/block/virtio_blk.c
-> @@ -248,7 +248,10 @@ static blk_status_t virtblk_setup_cmd(struct virtio_device *vdev,
->  		return BLK_STS_NOTSUPP;
->  
->  	/* Set fields for all request types */
-> -	vbr->out_hdr.ioprio = cpu_to_virtio32(vdev, req_get_ioprio(req));
-> +	if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS))
-> +		vbr->out_hdr.flags = 0;
-> +	else
-> +		vbr->out_hdr.ioprio = cpu_to_virtio32(vdev, req_get_ioprio(req));
->  
->  	switch (req_op(req)) {
->  	case REQ_OP_READ:
-> @@ -258,6 +261,11 @@ static blk_status_t virtblk_setup_cmd(struct virtio_device *vdev,
->  	case REQ_OP_WRITE:
->  		type = VIRTIO_BLK_T_OUT;
->  		sector = blk_rq_pos(req);
-> +		if ((req->cmd_flags & REQ_FUA) &&
-> +		    virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
-> +		    virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA))
+ublk_add_tag_set() currently omits BLK_MQ_F_STACKING from tag_set.flags,
+so blk-mq registers every ublk hardware queue on CPUHP_AP_BLK_MQ_ONLINE.
+When the last online CPU mapped to a hctx goes offline while requests
+are still in flight on that hctx, blk-mq waits for all in-flight
+requests to complete before allowing the CPU to go offline.
 
-These two conditions repeat a few times. If you have to respin for some
-other reason, maybe worth having a virtblk_has_fua(vdev).
+Because ublk requests are completed by a userspace daemon rather than
+hardware interrupts, the daemon may be unable to make progress while a
+CPU is being taken offline. For example, on Android systems where
+snapuserd uses multi-queue ublk to serve virtual A/B OTA snapshots,
+system suspend freezes userspace (including snapuserd) before
+freeze_secondary_cpus() takes non-boot CPUs offline. If an asynchronous
+read (such as readahead) remains in flight on a non-boot hctx when
+userspace is frozen, taking the last CPU of that hctx offline stalls
+waiting for the frozen daemon to complete the request until a wakeup
+event occurs or a hardware watchdog resets the device.
 
-> +			vbr->out_hdr.flags |= cpu_to_virtio32(vdev,
-> +				BIT(VIRTIO_BLK_REQ_FLAG_OUT_FUA));
->  		break;
->  	case REQ_OP_FLUSH:
->  		type = VIRTIO_BLK_T_FLUSH;
-> @@ -1151,10 +1159,17 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
->  	virtio_cwrite8(vdev, offsetof(struct virtio_blk_config, wce), i);
->  
->  	lim = queue_limits_start_update(disk->queue);
-> +
->  	if (virtblk_get_cache_mode(vdev))
->  		lim.features |= BLK_FEAT_WRITE_CACHE;
->  	else
->  		lim.features &= ~BLK_FEAT_WRITE_CACHE;
-> +
-> +	if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
-> +	    virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA) &&
-> +	    !(lim.features & BLK_FEAT_ZONED))
-> +		lim.features |= BLK_FEAT_FUA;
+Like loop and dm-rq, ublk is a virtual driver whose userspace server
+commonly stacks I/O on top of underlying blk-mq storage devices, has no
+managed IRQs or per-CPU hardware resources that must be quiesced before
+CPU hotplug, and can complete in-flight I/O from any online CPU once
+thawed or rescheduled. Set BLK_MQ_F_STACKING on ub->tag_set.flags so
+blk-mq skips the CPUHP_AP_BLK_MQ_ONLINE drain callback and lets CPU
+offline proceed without deadlocking.
 
-I don't think it causes any practical problems, but in case someone else
-knows that there is in fact one, I just want to point out that this code
-can in theory result in the unusual configuration of advertising
-BLK_FEAT_FUA, but not BLK_FEAT_WRITE_CACHE. The pattern in other drivers
-I looked at suggests that they would make BLK_FEAT_FUA dependent on
-virtblk_get_cache_mode(), too.
+Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sandeep Dhavale <dhavale@google.com>
+---
+Note: Gemini was used to assist with root-cause analysis, test
+reproduction; all analysis, code changes, and tests were reviewed
+and verified by the author.
 
-Both of my points shouldn't lead to incorrect behaviour, so:
+Tested on an 8-CPU VM running a 4-queue ublk server (Android snapuserd
+via snapshot_bench) with an in-flight async read pinned to hctx2
+(CPUs 4-5): before the patch, offlining CPU 4 hung in
+blk_mq_hctx_notify_offline() and pm_test=processors suspend stalled on
+CPU 4; with the patch, CPU 4 offlines cleanly and I/O completes with
+verified data after resume/thaw.
 
-Reviewed-by: Kevin Wolf <kwolf@redhat.com>
+ drivers/block/ublk_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 642b2d14b599..89e9d2d146e5 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -4505,7 +4505,7 @@ static int ublk_add_tag_set(struct ublk_device *ub)
+ 	ub->tag_set.nr_hw_queues = ub->dev_info.nr_hw_queues;
+ 	ub->tag_set.queue_depth = ub->dev_info.queue_depth;
+ 	ub->tag_set.numa_node = NUMA_NO_NODE;
+-	ub->tag_set.flags = BLK_MQ_F_NO_SCHED_BY_DEFAULT;
++	ub->tag_set.flags = BLK_MQ_F_STACKING | BLK_MQ_F_NO_SCHED_BY_DEFAULT;
+ 	ub->tag_set.driver_data = ub;
+ 	return blk_mq_alloc_tag_set(&ub->tag_set);
+ }
+
+base-commit: 537338f3ca7edc90776bd6d48cb4b38dc3da7aee
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
