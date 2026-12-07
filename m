@@ -1,121 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796669151;
-	b=uyrPjULiI+kwdIMrfDjrk/cufNu1sy6/fRhJK0RxJUxRc2JO5IOPAvODgdbG8YRSpWDI
-	 kHiZyGeuQV4YFE18VPl0fYsO0OUsyJRhXpHdpWOU+V5ByLNSgG1S+9oETDj6/vRJCrMRq
-	 jRAQd9klzJ5WKAMfwcKJll5AS14+nKyrLHasIbphEbRb8z/tspUsLEpzQhFg0/gRfJCto
-	 tbC1pHqaRMWKp7fvbk145XhpQETilr+/EZcw8KG5l745kwPhyOhVdUMq0IcJ5qDN21rRu
-	 cbGjnjDl0YQfrVelM933VsNqwyKDNcFJxZLbS0bd7L8fN77iBb/Ha2HWh4FTk0A59Nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669151;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jEu9D88LhhoBox0Hkd+/jL5Sh4+FbntRaZ4Cbhl3Ub4=;
-	b=nnqqsAe+TE3ZBHAd5dWU9u4Z+MFKoxmXu53NVffq3ZdBbOI2eQ07oGOKoPbqN0Wb5ERr
-	 70sq63T9V/RTHFYyq9+RbodIcnNqPGIlZrjbbRgkyrpl3ULMEsYJwDvNzokbqYdwRHTMn
-	 kAUk5IoOC41a+KZ+oNXevfWQ/nO1+7rPq06Jt96BMc6InlRZKvxiwIQoiJoVKIMenglNS
-	 HAWWRj6DgpkHyDr8ReSB8suSwyqDYWBFG+xim12W15UvMxuIG3haKLeqUVFhfQhGjERxu
-	 8WHXXxFO9Oq44dp/uJvhPdsJlx1mJi9u1vlbEEYcr1YJQqADeik/szEuNJF+ZmYTZYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=njJvmqEs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.23
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011023.outbound.protection.outlook.com [52.101.52.23])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796669501;
+	b=YGGwxGyvjGMD6kvpBJ48neV7QY8vDPQmQPVf9ucIStUjbkbXEMy1GFwswdi7LAHFq4nt
+	 jNtx1ZiiN7FQDtnCuJKQSvFNsYJ1rh53tGkM6lbBzfTCOZJae5MPozN8Q1ijf0w+lN380
+	 4x8ZaQfgmp79zY4fE+qYkeBi5G9IleL8ZW2WWzJgjip0jPwQnOz0BejHcHsWTpqrMuMhc
+	 qHz+/VtmtzTFKqzA0atz8qPWuTz+SIMzvU2mZv3agh+iMSox2b06gI1kvDIExUe5dEHVF
+	 BAtdqiGNOytS089sYeAfeI3Ih/qidMXJq5ukTKFoKov9Ij2TqDMbrfOwb4nhxiO5d7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669501;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KVVhwuhbvviClA6ue8VPI1V/kLw6+daQV1AJqnYPdV4=;
+	b=sNN2/vLtD3jiTTvadECxZLFutxK33OB9FoZjURraSA7/fdGpRXmhBEOak8HWgm7uBY6r
+	 QK7HN1x5fzdvseTkDtVRMMN5wIKDH6bYiLlbgi1IeUapO9s2u58GhgZl/m04+mYPWnDQC
+	 oBebB1IqMsbaBYJSuNgxHDVSd7OhgGT/raoSLERlY1atAnKpW6sMQC+DHrB+nakgkoadE
+	 5M5U4B+ANn8oNHqBfHxlDBQS+Q/Y8WHTE1c4M6dY4RrZVr/dplBqFIhtmV+W1/HtQx+M/
+	 /5s7uNSed0CBqgygbP3vxjPPCHaWyxAFgFQ2qe8MXuDtlygu6qGwgqaMpQx4nRhFybw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=nPnHAXiz;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C67A606A31D;
-	Mon,  7 Dec 2026 18:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C67A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979A4606A31D;
+	Mon,  7 Dec 2026 18:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=njJvmqEs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cxwIuo0iRsmB597ukxo1EhtbnYlGP541Glt2RTDQNsCn4FvRAJhA/myWCB0MBWrUi9GrgOmEudFm1ex2L+DGWQmrlHT6NtJPptk2CtpCTEoxLGSTF8WR0TsbofF11iBXUzXKqgnBKBDrcfpOsjQ89TRKdzHJmvygjY1eMXHkUJXual0cVk5lf1yJQzT4zSVqomGdGDdaH4cq54Ysyq9G3ozSllFooo2bsPGKMcZ0f8AMv42SG7hzVr6m3IzogRsWlgICDcn9TZI4vxvmJbwiE98VHcka4PwTKnEqUZnD4qba3QMLeaM5PeV322FrcLr5R3Nk3cVCvnoo65/7/xNddw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jEu9D88LhhoBox0Hkd+/jL5Sh4+FbntRaZ4Cbhl3Ub4=;
- b=X8QhkNMlh7qCWuEvHxSTITgEr6sd2Z3ZJa4OPeCKnRmI/YOhhvf9bm/fTtx/tzZYctMHLNSY8XsN4nmJrasPzWwCx6johN17rRv39koVxiYpwUzhKXLbMMl4oTHCIn3xPTatNF28JBDHIR03SR4JuV8cY5GVEnKfb6JSRHmOBa13bpY+URLMUAqWsNOjBm2w7krcpR9DyzPNJ8tfWr3KdjPWsoPZCTM+foUixd9n3z3PUmRxec5CG4C2dV4gU24Je6KiRdvUcCS+Igu38YJ5pILmOk9ImRKGmThCJWAp15WZUGFQKQ903tKLZIVrZA0S+BzT5ugPOY/lW6ZQtNDn7A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jEu9D88LhhoBox0Hkd+/jL5Sh4+FbntRaZ4Cbhl3Ub4=;
- b=njJvmqEsUfWhR7N/p2Am83Wd+wGSIFn1+zzDOQoNP01ip+5Zd+z4volZs7jPWZkrQQ4ipPOy4qQucb8+Td8Dpg7R1skPzofjeMNOldeefo2+G0W8oVxpPLUYbu56V/PQctPg1RshSzDLBhkCI0/FVdXy5zreS3WYC33gZuf7yHnIc9SPEl6W3kK9hkRNHOJaonijXHm+JmXCSHRHhq9iHoqLoqp43byQEOTERd5Dphd0n2+7K6Y0o9EoMYdnm3sFMSmPHIRoarlEu+DTu3XlDMaqbNm6rlVKGth4ld61Rc95QIyfItT+Xg3KADIkdiNEVb1CUpsHYe6QR6qbhMVnvg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by LV3PR12MB9412.namprd12.prod.outlook.com (2603:10b6:408:211::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Mon, 7 Dec
- 2026 18:44:33 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 18:44:30 +0000
-Date: Mon, 7 Dec 2026 13:44:28 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 07/11] ACPI: NUMA: switch acpi_map_pxm_to_node to runtime
- nodemask length
-Message-ID: <axb-jFEtvG6fhMAs@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-8-ynorov@nvidia.com>
- <179666731037.2841792.15795392216532420375.b4-reply@b4>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179666731037.2841792.15795392216532420375.b4-reply@b4>
-X-ClientProxiedBy: BN9PR03CA0145.namprd03.prod.outlook.com
- (2603:10b6:408:fe::30) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=nPnHAXiz
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jjrmW73xmz1XM0p5;
+	Mon,  7 Dec 2026 18:51:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796669494; x=1799261495; bh=KVVhwuhbvviClA6ue8VPI1V/
+	kLw6+daQV1AJqnYPdV4=; b=nPnHAXizTChZ/Dg4ql5oSKcquLbCq6hENhcFw4SR
+	tnt9nGvBP5FsGB6sKVRbJc780/9GNv2qTRAXYlm/y8xTHDayGl+P5XwiO5qtoNmT
+	+fkaZOXHf7nz8ohLD3NT06o1WF5k9BSheDYa+NJFNQcaKIMAxIwF2Lh7E+5Ywn19
+	4C5cMeJmLtQc4zUIAO27TPjk6n6carCCUDojtjgktSJblrAFeD8p5Gb0VDzwP7CO
+	VEikoiLiIHRv5EzDp58FbIa6UOk/+gDH7vaECX8sprvRGDtovSzT8zDnqL1+KauD
+	fDSC1sntBzJLEAbpx4gaO2YLLAS4u2Zyd4QAK9HIjIwmyg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id H_3Zkmk6sEdg; Mon,  7 Dec 2026 18:51:34 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jjrmQ2c1zz1XM30h;
+	Mon,  7 Dec 2026 18:51:34 +0000 (UTC)
+Message-ID: <51cba96f-9ee0-424a-9631-d63790025c5b@acm.org>
+Date: Mon, 7 Dec 2026 10:51:33 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -125,97 +70,118 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|LV3PR12MB9412:EE_
-X-MS-Office365-Filtering-Correlation-Id: 447bb968-f0d3-40c5-a23e-08df54922100
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|10070799003|7416014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003|261022075727099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	jaCG/YeDohBpJP9HbIWeYzeuX/TLViFb/56qZe/qMxljQG54n4Ai9d1VkRDKJ4j7AoxNmHmpcrnFhKGtZO8GHIul49eotiX9GImqw37KpOe1C62L7fs2YWCP8D1giVpGf7P0JFeeknuPM1sDJJN+B0od6Qy4fKtOMXBC2idJ8qGPtenzbxTk3lKpxV2qfLavIGdptFr33vuyYa7qB1+fPlx+RhQSd/Fcu4TrV2iNWct1OBuopIl/7s4VO47vNeOK3rd4Z/phE20cUMpyZpf1ONF25cLsBHTcOM+C6KY3s4iZYiwJORT6ULxbhn+XQ6HG+ewweAGWsIYbwBxxYKPLm+EDDExsq4aIfei8XmzNIwRwv9qNanwO21hmNioxFCCpBsesZ0ADqtFOv4ZY3JzazCZ9e7Jn2Fe9G2Yi/uV7BtKcXWGIY47++6t/ufL9hMzT+oIlz9o4/IGBkvkvmsOAxxUBTpqR7kSvVsj+Hp2DAn3bu1syJagV69jK3OhXTAHSuJn5aQEgm3LdIawQDvvxzlVd2OsRrV7XwZiXkabo5erFZmZvM62K9TQwAsqnJl1+EF8jDy7sRvH1E6ySTtdlI/EV9ezIFMM/0snUhnJQe6JKl8I5PikkUvGAoOEw5qO8j7Qt+YFjBzcKTodhLpXRWN4Zss6pnG2rArhlu8bkYCs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022075727099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?9QjuSIOJTk9x3jAbYKNVCNzfYzmZG12etRa8m+5IgljHwskfX622cmRYGO6W?=
- =?us-ascii?Q?/FWd50yCeGSsSrQhMIOPpyY2ZcJwd8LtRyar1AxGCM7klbDbrQjlx2K26JPD?=
- =?us-ascii?Q?0U6RbeynZAlWLkvS8MAvq37Q51Q8kYpJOd1CU2Pw091iZMllrOuw3vUPXeKp?=
- =?us-ascii?Q?K4I4KFbqJP3+UijZ/KdBp/PS2Yq7JlhF9DCM9cg1zIZANVRga0OsGmiFAB2m?=
- =?us-ascii?Q?pboSIub6nnCe2RAgZ/ahegy1RAa1dEIPeDYoXDiBUC4VhOViqYXGrBXGEItl?=
- =?us-ascii?Q?dJ3Acffc8wGp1hKaA69p0XHaJ53SStOfEd008ICZ3mKZp8OG0wH/9Wa6bksN?=
- =?us-ascii?Q?wVZHAK9SfJ75mYgloUMkzXifZJHPDTgSaLbx1oEEfbtWsCk4AlqowULByMEd?=
- =?us-ascii?Q?rVgHhDrkNw0uQZzkROV4zEV1Qc73Ghw+kCMhbk9SYGDIQTgEmJ5iAOalTl6k?=
- =?us-ascii?Q?KzCp7/zGxOn4pLOxieudfpczU3yKw72mDbj2nVoS5ldTTYounuYArbZhiR7G?=
- =?us-ascii?Q?ZB/dMetx0j+W7bfurP2zonmT8KmYo1TY47yKtBziIGDseHEGNRRgWBy0eDHx?=
- =?us-ascii?Q?wuDTzFv1cza3RupJ826/SKB0SODF2WiGHy7oEDROr+nNi6//REwLReCNb9BB?=
- =?us-ascii?Q?4utpZ5ZQnu7UJ7FprpXQt3sGZAKQ9g5lwJ+9hDubm+KgzEE5n2QvlPkOBQMW?=
- =?us-ascii?Q?Qj515fKpRCw5knJ0hILks+SwXE2KpKX4hBH0AMO6IYD+MDUn/e+NO8pcxqdR?=
- =?us-ascii?Q?AQOyLWIYL87Yc1maYIkYslFFKsybf6NDkM6tEm95GPwJb8BicuueZXVTPgxU?=
- =?us-ascii?Q?zQo56dUqUohMVbeqlUK+jDO6//68edO1njDgyIrT69U2F7wpmpXzqlHdl46k?=
- =?us-ascii?Q?dR9CtqJ1rvwkCV0h3HDRcAOqJDMACj9HGoKj8/NigjmXe92i/kXr1+q9IcA9?=
- =?us-ascii?Q?K0RW6KT2Eq6E3oRPfp5rWlTq0n/4Ehktq+fGjHP4GWj7akLKfaX0ij3LX1js?=
- =?us-ascii?Q?w0zkyW6jg+J27Aj7xIQxKMP+CR1Cj8eEYisiTaVtljku8OR3QKV4JyW2XEKX?=
- =?us-ascii?Q?5dc59xKyxoUrnZUZ8c0r7JFtxeaD/AQ0GkJwaFlsVo1eHaYJYT3MzzR9Zq5v?=
- =?us-ascii?Q?S68JKTmkpgjavXtD56qnByywcJtZmh6is5/KUXtQ3VggRAk5//t8v4dFeO+3?=
- =?us-ascii?Q?mktsxtLr2OKzf1QRnvJJJAj/DxOyAgOwrplavK9W2i/Xv5zd//OXcy7bR72K?=
- =?us-ascii?Q?9U2vNwinIBMDFnhdRoiRprR0rniFmNS6uXeeGLig7GLwQLxmixRpqbUy2F/C?=
- =?us-ascii?Q?Yr7S9BLqnArAVco3IOklSXLk8veUMgosVmjSP3hSNH8332yKhz8GdCC10iyR?=
- =?us-ascii?Q?kusfKgVzoWaKym2L5M6so9jQagD1IoaklXiF7JgFSfVLunFMeuWSfywe1J7L?=
- =?us-ascii?Q?+Yv9+2kF2y3v16G+AylCQ1ZplSA16b03EZ+/de/hIW9Zw9gA6A+7UsaEyq0k?=
- =?us-ascii?Q?wdl8s7gkvJR7LMWOI6tyAu+bhlLrm+ON+BXxhNSQovjN+lAISpMaw/QA32vH?=
- =?us-ascii?Q?J9X5IuCeu23AcINqgOWH+m78VBEr0JPK1QOtfh0qpHu5R6lsDYBRdXhVIHIp?=
- =?us-ascii?Q?sPpKggi1JjqzQN6LV+1mZFRrgR3V6eaUc7pXuSvdshHD5u4HQJPqjXJGO32r?=
- =?us-ascii?Q?LlZbYUOVEc4awV99X2sZ9PxuU6p2al3o1VvW/3f8goLwyLBFdbcdQYazkLSa?=
- =?us-ascii?Q?6vij3nSk9jcNejOWMczWR1T/K5o7yw2yGD48fsbvd4gW4djc2oPc?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 447bb968-f0d3-40c5-a23e-08df54922100
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:44:30.7794
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UGFFjQDhgS22aiEg0vxApOzwLfkd2HSGg8DCcLxO5zccLghZ3NP+vb6PivGlIZuhkAx+YT6YHi0ch/VtjOiXmg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9412
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] lib/sbitmap: test that free() clears alloc_hint and ws
+To: Wang Yibo <wangyibo@kylinos.cn>, Jens Axboe <axboe@kernel.dk>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Ming Lei
+ <ming.lei@redhat.com>, David Gow <david@davidgow.net>,
+ Keith Teeple <keithrteeple@gmail.com>,
+ thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+ linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261203093139.283431-1-wangyibo@kylinos.cn>
+ <20261207090740.1103541-1-wangyibo@kylinos.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261207090740.1103541-1-wangyibo@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 01:15:10PM -0500, Gregory Price (Meta) wrote:
-> On 2026-11-27 18:01 -0500, Yury Norov wrote:
-> > In preparation for switching nodemask API to runtime nr_node_ids,
-> > update the boundary checking condition.
-> > 
-> > Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> > ---
-> >  drivers/acpi/numa/srat.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/acpi/numa/srat.c b/drivers/acpi/numa/srat.c
-> > index f5616830f5a9..d7acb2e973a3 100644
-> > --- a/drivers/acpi/numa/srat.c
-> > +++ b/drivers/acpi/numa/srat.c
-> > @@ -74,7 +74,7 @@ int acpi_map_pxm_to_node(int pxm)
-> >  
-> >  	if (node == NUMA_NO_NODE) {
-> >  		node = first_unset_node(nodes_found_map);
-> > -		if (node >= MAX_NUMNODES)
-> > +		if (node >= nr_node_ids)
-> >  			return NUMA_NO_NODE;
-> >  		__acpi_map_pxm_to_node(pxm, node);
-> >  		node_set(node, nodes_found_map);
-> 
-> This code is used during __init to actually fill the nr_node_ids map,
-> which makes this confusing if you don't know nr_node_ids=MAX_NUMNODES
-> during __init.
-> 
-> That would have been helpful in the changelog.
-> 
-> I doubt we'll ever allow adding a new PXM at runtime, so this is fine,
-> but please update the changelog to reflect this nuance.
+On 12/7/26 1:07 AM, Wang Yibo wrote:
+ > Extend the suite to check that sbitmap_free() clears alloc_hint and that
+ > sbitmap_queue_free() clears ws, including a second free of each object
+ > to pin down the idempotency that the scsi error-cleanup path relies on.
 
-Or switch it to the __first_unset_node(MAX_NUMNODES).
- 
-> This is another example of "subtle changes" that aren't laid out in the
-> changelogs. I agree with Lorenzo that these changelogs are incomplete.
+The SCSI error-cleanup path (scsi_alloc_sdev() ->
+scsi_realloc_sdev_budget_map() -> failed sbitmap_init_node() ->
+scsi_device_dev_release() -> sbitmap_free()) does not call
+sbitmap_free() twice. It relies on sbitmap_init_node() clearing
+sb->alloc_hint on its kvzalloc_node() failure path. Testing repeated
+sbitmap_free() and sbitmap_queue_free() calls is still worthwhile, but
+please reword this (and the comment in
+sbitmap_test_free_clears_alloc_hint()) so it describes the SCSI path
+accurately.
 
-Yes, I'll write better changelogs for v2.
+ > This patch requires ddca9a368588 to be present in the tree.  The
+ > assertions before the second free make a missing dependency fail cleanly
+ > rather than passing a stale pointer to free_percpu()/kfree().
+
+Please drop the dependency sentence from the commit message (or move it
+below the --- line if you want a note for reviewers). Commit
+6a810e54342f ("lib/sbitmap: add KUnit test suite") in for-7.5/block is
+already built on top of commit ddca9a368588 ("sbitmap: Clear alloc_hint
+and ws pointers after freeing"), and the bare commit hash here triggers
+a checkpatch.pl error. Explaining that KUNIT_ASSERT_*() guards against a
+double-free on regression is clearer and stays relevant after merge.
+
+ > Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
+ > ---
+
+For a v3 (and v4) patch, please include a brief changelog below the ---
+line summarizing what changed from the previous version.
+
+ > +static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
+ > +{
+ > +	struct sbitmap sb;
+ > +
+ > +	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
+ > +						GFP_KERNEL, NUMA_NO_NODE,
+ > +						false, true), 0);
+ > +	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
+ > +
+ > +	sbitmap_free(&sb);
+ > +
+ > +	/*
+ > +	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
+ > +	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
+ > +	 * which is what the scsi error-cleanup path relies on.  Use ASSERT
+ > +	 * before freeing again so that a failure stops the test instead of
+ > +	 * passing a stale pointer to free_percpu().
+ > +	 */
+ > +	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
+ > +	sbitmap_free(&sb);
+ > +	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
+ > +}
+
+Please also check sb.map here: KUNIT_EXPECT_NOT_NULL(test, sb.map) after
+sbitmap_init_node(), KUNIT_ASSERT_NULL(test, sb.map) before the second
+sbitmap_free(&sb) so a regression cannot pass a stale map pointer to
+kvfree(), and KUNIT_EXPECT_NULL(test, sb.map) after the second free.
+
+ > +static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
+ > +{
+ > +	struct sbitmap_queue sbq;
+ > +
+ > +	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
+ > +						      false, GFP_KERNEL,
+ > +						      NUMA_NO_NODE), 0);
+ > +	KUNIT_EXPECT_TRUE(test, sbq.ws);
+
+sbq.ws is a normal pointer rather than a __percpu pointer, so please use
+KUNIT_EXPECT_NOT_NULL(test, sbq.ws) here to match KUNIT_ASSERT_NULL() /
+KUNIT_EXPECT_NULL() below.
+
+ > +	sbitmap_queue_free(&sbq);
+ > +
+ > +	/* Assert before freeing again so a stale ws never reaches kfree(). */
+ > +	KUNIT_ASSERT_NULL(test, sbq.ws);
+ > +	sbitmap_queue_free(&sbq);
+ > +	KUNIT_EXPECT_NULL(test, sbq.ws);
+ > +}
+
+Since sbitmap_queue_free() also calls sbitmap_free(&sbq->sb), please
+assert KUNIT_ASSERT_FALSE(test, sbq.sb.alloc_hint) and
+KUNIT_ASSERT_NULL(test, sbq.sb.map) before the second
+sbitmap_queue_free(&sbq) call (and check them after init and after the
+second free as well).
+
+Finally, commit ddca9a368588 also changed sbitmap_init_node() to clear
+sb->map and sb->alloc_hint up front before the depth == 0 early return.
+Consider adding a test (for example in sbitmap_test_init()) that
+poisons a struct sbitmap with memset(&sb, 0x5a, sizeof(sb)), initializes
+it with depth == 0, verifies that sb.map and sb.alloc_hint are NULL, and
+calls sbitmap_free(&sb).
+
+Thanks,
+
+Bart.
