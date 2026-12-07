@@ -1,69 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637249;
-	b=tTeAWBB+ezmWytGpbhbDccT0FZOklMuSvh6ZK6pDTGkLYi/Nmd2KERJxVhfVsiHhQeUB
-	 aQ2tjDOqnrqvZYERfBmYEFaBhuTC3bDf0NQsgW586lCjVWmM8xUXYPI2Uwrwnueia4xnF
-	 /EWblvMnGFmWhOSS90/luUctawbR8FACP2iY+NjDfpZFjUSTX2oaLmHZD8HQPeLTuj9Wv
-	 8NS5+yOSmcbitm8LQeO1gwKrMQRv0VOJlg0pANWb+jtuAqD4FCcwEWlTpfhYDuU4FMEWG
-	 aARHQmKeb3WZmyvPLJsPrqkI0YeHR6fVDzZcQi1fYQBxVKl8yRVrDNOiKmy3uQWM2Eg==
+	t=1796638304;
+	b=PTESd1HpwSy069npj5H2tcvJ1pozLfBNnh/5FYQDIY88hoMBQumFHqA27L5Tl5JHrV62
+	 6SgNnS0Klo/LtSq6XJLBD4/rOik5iiDR/3NeIsaSU4yjE4v+66ZPa+yyYpauR7SLG06Kx
+	 3CIc2ClyEl5McL+ybo20idbL8dqVNTPGyqe48y4rZXJoFTeV7p34izEAGaFLITlzZgsND
+	 20Y+4mMv0PmlKC89LbNn7XilhPaFsUw/XhTwLlBGCvQXTTE0M/kLQEy5wRnEVFvNIdeYH
+	 AY/6I0RXz+juPKKGB82rgz8ZMRbQt/oSHXbNklyDWbpTKBdkk6r71W7/CkZnu2NSqPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637249;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6AV6VnmB14B4xIZg2YataaGbh3uCrdw0y+kSJvY8slI=;
-	b=UNm4WRL5+ekMdHCq2KXZM7GfbCFf1Kw8pMLPPR/L1TQTPVyWJTNCCg9L9vacSU+LT86+
-	 +TR8dWHlse9Stw3TfsaQIlMYRobfW7W+qoe4Uq8r/GYv64pFjtEsc8NUda6xC1c/pMsEQ
-	 L+WNyGL1oD7tCuqBCrh/7GKaxew6kIzPWAbTqXbPYPJvaEn4P1q6C2emZgmi0uAUcJVi8
-	 tsWC8URq/7O56z5W/Ho27zBhs0bCoceOZGdbR26Caug4B3AoyVZLZQFO4pHR0mpHYQhJ1
-	 UDhS4W9RdoMRAvOhb5f6B5O9fwEhW28uylmh9gszQRPKoOCfL+2CM3Uw6ZK32ucBS1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638304;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
+	b=CKSP8Rg0i03478Irkvv/9DLKbsVyPSuN8G06ToI8XSCZuukivqFQX1pPnDKG/ipQ/e8l
+	 R/GsN9ibY9hWJw9Z8LLygcltFQ92iILVuXz6CUR590RIXdzz9BHqKVU7LpNxd4JUFMRp9
+	 lOOPj0PhtDbC6grp100CnHK790u4hRQu847hwFa99wzaIhHCivXcMhlRzMjwSYhtNY7tC
+	 nLGWD3NQykjNcLnvgsG8beKAR5aTlpe7CfnjL72bc/u2hwQBi3izJoo93Vcgn9aiNWrsU
+	 GjDUcRjGRZKb248/hE0MP+grriDbjC9ra5FOxWhvAqBLD0A999r98h9KTBUvfKfU2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oFbtWL7U;
-	arc=none smtp.remote-ip=95.215.58.118
-Received: from mta1.migadu.com (out-118.mta1.migadu.com [95.215.58.118])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848F9606A31D
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 09:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB8D606A321;
+	Mon,  7 Dec 2026 10:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oFbtWL7U
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Yfdumzq5rlndcFFEw3+nl4a3gG4HFEf5v616ADfpvhI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796637246; v=1; x=1797242046;
- b=oFbtWL7UngaDVP+3F33y1JgCMWcIfvuwydpk6MFN0q7VaacaNbSRPKxUZzGb8wzILYnqhhs/
- SD5hOI9fBsW2Qx62Cfy4en4eKv2zyPV4tUffSmay0IxssKlXjSOVJhlmqfLsiEhs9qpR6ya53H4
- bX988GPSXENXnW9mwM/Ew01I=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5042a0bed566df5e;
-	Mon, 07 Dec 2026 09:54:06 +0000
-X-Mizu-Trace-ID: 5042a0bed566df5e
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: Bart Van Assche <bvanassche@acm.org>,
-	axboe@kernel.dk
-Cc: hch@lst.de,
-	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
-	cuitao@kylinos.cn,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	cui.tao@linux.dev,
-	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v11 2/2] loop: report only the first unsupported-fallocate failure of each mode
-Date: Mon,  7 Dec 2026 17:53:41 +0800
-Message-ID: <20261207095341.479013-3-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207095341.479013-1-cui.tao@linux.dev>
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261207095341.479013-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+SWB4Lc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787671F00936;
+	Mon,  7 Dec 2026 10:11:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638304;
+	bh=GI0qfV9Ld6HmLeEica6V3ADkzInI4K9/3Mwd1A5Q274=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V+SWB4LcodFi53b0zkERZq2k3bqMGoeT/X8DkbZIIXBN1jDHYM58tB7xtI1O6IRVY
+	 mayUWmdS5Ahagkr/Q0bdJVVxCABSxI8vgBY8FEfvojQ5qGb6TKLVMoT5TQWsz79CYu
+	 9Hd5NwDbEhjpU7LCqocSoQChwBEZlNEDDrApI9SiAcUAXPfzi+u22IKV1r6GYZx13w
+	 DCgb4lrga7iHcCd5lApNwyogKz0DQbmk6BpfapvYdNW3b4XDt9qWc0fM3ZUbL7nVYP
+	 RO46ask1FjkITw8SACQX/aRl1bYKWNvbBa9D5x3QVxHT4kTOUeTuR4dQM7cpbFI90a
+	 D4vH83WsBKvxw==
+Date: Mon, 7 Dec 2026 11:11:25 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>
+Cc: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -73,107 +141,37 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
 
-From: Tao Cui <cuitao@kylinos.cn>
+Hi Juhyung,
 
-A fallocate failure that the backing file does not support is reported
-by the block layer when the request completes.  The limits clear is
-now deferred to a work item, so concurrent failures can all report
-before the first clear commits, while loop/011 expects exactly one
-console report.  Make loop_clear_limits() report whether the work item
-was queued, and count the first failure of each mode as reported:
-repeats of that mode are completed quietly and the report state resets
-when the backing file is detached.  A failure whose work item could
-not be allocated is not counted as reported, so later failures stay
-audible.
+On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> FYI,
+> 
+> 1. The 'current' macro rename is merged upstream:
+> https://github.com/lz4/lz4/pull/2112
+> 
+> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> I've been personally running latest LZ4 and encountered this recently while
+> working on Android.
+> 
+> This was fixed upstream via https://github.com/lz4/lz4/pull/2102
+> but not released as a tag yet.
+> 
+> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> stable release. I'm sure he'll cooperate if it's for kernel merge.
 
-Tested with PROVE_LOCKING enabled: loop/011 stays at exactly one
-console report, and the concurrency sweep and the mkfs/unbind stress
-run clean.
+Yes, thanks for catching this.
 
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
+LZ4 v1.11.1 codebase is now broken, it should be fixed before
+this series lands into the kernel:
+  either this patchset merges the inplace LZ4 fix or
+  wait for another new LZ4 release tag.
 
-Changes since v10:
-- split out of the main patch (Bart)
-- report the first failure of each mode separately instead of one bit
-  per binding, matching the per-mode limits handling
- drivers/block/loop.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+Thanks,
+Gao Xiang
 
-diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index cbf29f903b85..60343e214469 100644
---- a/drivers/block/loop.c
-+++ b/drivers/block/loop.c
-@@ -67,6 +67,7 @@ struct loop_device {
- 	struct list_head        rootcg_cmd_list;
- 	struct list_head        idle_worker_list;
- 	struct rb_root          worker_tree;
-+	unsigned long		clear_limits_reported;
- 	struct timer_list       timer;
- 	bool			sysfs_inited;
- 
-@@ -298,19 +299,19 @@ static void loop_clear_limits_workfn(struct work_struct *work)
-  * the backing file and the request queue so that both stay alive if the
-  * device is unbound or removed while the work item is pending, and
-  * lo_free_disk() drains the clear workqueue before freeing the
-- * loop_device.
-+ * loop_device.  Returns true if a work item was queued.
-  */
--static void loop_clear_limits(struct loop_device *lo, struct file *file,
-+static bool loop_clear_limits(struct loop_device *lo, struct file *file,
- 			      int mode)
- {
- 	struct loop_clear_limits_work *w;
- 
- 	w = kmalloc_obj(*w, GFP_NOIO);
- 	if (!w)
--		return;
-+		return false;
- 	if (!blk_get_queue(lo->lo_queue)) {
- 		kfree(w);
--		return;
-+		return false;
- 	}
- 	w->lo = lo;
- 	w->q = lo->lo_queue;
-@@ -319,6 +320,7 @@ static void loop_clear_limits(struct loop_device *lo, struct file *file,
- 	w->mode = mode;
- 	INIT_WORK(&w->clear_limits_work, loop_clear_limits_workfn);
- 	queue_work(loop_clear_wq, &w->clear_limits_work);
-+	return true;
- }
- 
- static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
-@@ -345,8 +347,16 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
- 	 * We initially configure the limits in a hope that fallocate is
- 	 * supported and clear them here if that turns out not to be true.
- 	 */
--	if (unlikely(ret == -EOPNOTSUPP))
--		loop_clear_limits(lo, file, mode);
-+	if (unlikely(ret == -EOPNOTSUPP)) {
-+		/*
-+		 * Silence repeats only once a work item is actually queued,
-+		 * so that allocation failure keeps later failures audible.
-+		 */
-+		if (loop_clear_limits(lo, file, mode) &&
-+		    test_and_set_bit(mode & FALLOC_FL_ZERO_RANGE ? 0 : 1,
-+				     &lo->clear_limits_reported))
-+			rq->rq_flags |= RQF_QUIET;
-+	}
- 
- 	return ret;
- }
-@@ -1111,6 +1121,8 @@ static void __loop_clr_fd(struct loop_device *lo)
- 	filp = lo->lo_backing_file;
- 	lo->lo_backing_file = NULL;
- 	spin_unlock_irq(&lo->lo_lock);
-+	clear_bit(0, &lo->clear_limits_reported);
-+	clear_bit(1, &lo->clear_limits_reported);
- 
- 	lo->lo_device = NULL;
- 	lo->lo_offset = 0;
--- 
-2.43.0
-
+> 
+> Thanks,
