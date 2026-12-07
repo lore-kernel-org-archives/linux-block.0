@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630168;
-	b=SxyaM/bu8qSzOjT0qPQJLZLryj4yDAWewu0uclSwUf22VFPOR5cXKTPg2uwMz+F2I6e3
-	 0OaoV9BCSHfWFPPlmc9RBtBBTcEMqfIwKdji2reXCOsqzW5+T6ArYtXbq7n4qKRkRoTXU
-	 xlbnOtKU589h8XuKmA9+TTBqL8lVodrv6sdhgWXFU23hUIU2j9uV6aAlzb/Gs6FmjrR04
-	 1xWy6yuKML073tM+aZq+rKZlj5DHdlngOd1wagdicNnaNy1Jyh4Wht/WVY+bUeQbVN8fP
-	 3OkVqzVQcwnxOqouigkQaLW0q81smIMHWLXVpq7DqM3wwOQV/YtpbOD1ixmrpsdCa8Q==
+	t=1796634476;
+	b=Wqx0jXfdvJstkIAjLcEAA9/PUB0Wt2fVziGEHm/qnJTIJot7jcq+65bmO0UBCtKH94Ig
+	 XHCADaVFvr/YTa4nzbza47NjgIxdzt8qPnrICSi7MtKGIh8gBGYUPziicsqLpT1n8PBqZ
+	 EiIQ/JjDSblK5mN9Ihgi12pEW484rEJWinnvgOUpqHNVp+0Mlrb7afMRdTIv7S/t1JOsb
+	 SxD52XHn2dbo+fAgAOWHemvpo9wWdBY0HSVgOt+1MfyuKyeuusWoqdBkDUqzOo1phrw7U
+	 DNBS1FshegTjlxueUCJsuNLUTzLx25FoQYJMJL44FAIlts4LsK6PcNB5BClOMu/oY5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630168;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=bfA9EbUxMMldRU4Msr2w78lG2hzq0FiIdYjMdxyFZT4=;
-	b=LWHqQJM9lhXU81egDtLvKchMLaRHm1M/K06jNuvl/RHOl/dHOlE1mZ8GW9QYQdv7C36k
-	 axhqr+ue0EMGTVZG0fAZCF/h9dJrPdTIXthUrKsAG3fLXsVjJC4P8fu/PJT1H5RfJcQPw
-	 3IqCO9PM+vBURDQKUaxJcZrE6EBo6g+6vktCu6T3Hv+Pj3QeIguevCbwiHiPAMcaZnrT7
-	 Q0htLUh22kwASb0H6OEj41aHvubwDvmLNo43AH8ojs0CdH+A5pEaSqAqmtle53Hh+kCOV
-	 88dIzydyIHDF5u5NHLGivmvugT7j8i7me001dUKq8XiRe6f7Yr5aMFhksOA2Bm5vQnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634476;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=S4gzFg/DBdVWZd27gc3hgi8eC2TYyIepZBQ11bQVYLk=;
+	b=hgrYiPd8LiK1GqJKH6yaBKEZY0u9Vy8ItQex0bE5c5CbdJnHe/afJi4YrEVO5UzhoYv2
+	 UzQGYDSaaaGsNwGE1VuSaY3iDN1+lt7qFi73zt9WIvm8wx/z2gfPFGYFQ7trVONsLWxm+
+	 Z2yxjxF3cFFid7+tyTwsId0Y+UHVUUql4u7/udBVvIox9UacAdJCTIb42OVJv/t+y2SLN
+	 Ei8YfztM9DZmHi9GOvbQZp095QrzNil5tyuqN0R64Asx4N4gEbS3RmnGCDjLMTzIqvEpD
+	 wWQ8Yg9Bc0TBaeQf/gaW+GQzkAhxe7apCvKxI3g6cCEUGTqBcRI29aUrtvCXzsfhwJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BHh3LfV5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/TwsIllH";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BHh3LfV5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/TwsIllH";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183AA606A31D
-	for <linux-block@vger.kernel.org>; Mon,  7 Dec 2026 07:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BHh3LfV5;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/TwsIllH;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BHh3LfV5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/TwsIllH
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 803A434913;
-	Mon,  7 Dec 2026 07:56:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796630166; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bfA9EbUxMMldRU4Msr2w78lG2hzq0FiIdYjMdxyFZT4=;
-	b=BHh3LfV5AtP1Z/4cswKh+suAbrFZ3yTGto6ooS2cAI60XS+cFM8WCg0dsjMgW4w5A3SmMe
-	MKayBzkHOJmU1lATHBotJtfouge8fgR8QrEP9BoLMNhF2toQlXdHUc/awzZldBBSvYwkfQ
-	eWuRzMJWOsfyA1PN4XfdNsVu7N+z2rg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796630166;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bfA9EbUxMMldRU4Msr2w78lG2hzq0FiIdYjMdxyFZT4=;
-	b=/TwsIllHaNg/WltI1gwMcrij1IBNHYAP3jmRiTwA6MZJ8s5o/6ULUq/XvBJZFFzKVCS52k
-	LpSydsnBjkZYsGDw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796630166; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bfA9EbUxMMldRU4Msr2w78lG2hzq0FiIdYjMdxyFZT4=;
-	b=BHh3LfV5AtP1Z/4cswKh+suAbrFZ3yTGto6ooS2cAI60XS+cFM8WCg0dsjMgW4w5A3SmMe
-	MKayBzkHOJmU1lATHBotJtfouge8fgR8QrEP9BoLMNhF2toQlXdHUc/awzZldBBSvYwkfQ
-	eWuRzMJWOsfyA1PN4XfdNsVu7N+z2rg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796630166;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bfA9EbUxMMldRU4Msr2w78lG2hzq0FiIdYjMdxyFZT4=;
-	b=/TwsIllHaNg/WltI1gwMcrij1IBNHYAP3jmRiTwA6MZJ8s5o/6ULUq/XvBJZFFzKVCS52k
-	LpSydsnBjkZYsGDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 04772134C6;
-	Mon,  7 Dec 2026 07:56:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id f5DkLpVmFmt0TgAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 07 Dec 2026 07:56:05 +0000
-Message-ID: <66180980-de01-44b6-88b4-aeb844b7a4e1@suse.de>
-Date: Mon, 7 Dec 2026 08:56:05 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B369B606A32D;
+	Mon,  7 Dec 2026 09:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B369B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: a9b4fd28f21d11f19a56ed5b684f684d-20261207
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b59458e5-807d-497d-b76f-910ee49efa2b,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:f9e92a04126c570a5feb6aca1905b273,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
+	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_ULS,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a9b4fd28f21d11f19a56ed5b684f684d-20261207
+X-User: wangyibo@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <wangyibo@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 307094967; Mon, 07 Dec 2026 17:07:44 +0800
+From: Wang Yibo <wangyibo@kylinos.cn>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Ming Lei <ming.lei@redhat.com>,
+	David Gow <david@davidgow.net>,
+	Keith Teeple <keithrteeple@gmail.com>,
+	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] lib/sbitmap: test that free() clears alloc_hint and ws
+Date: Mon,  7 Dec 2026 17:07:40 +0800
+Message-Id: <20261207090740.1103541-1-wangyibo@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261203093139.283431-1-wangyibo@kylinos.cn>
+References: <20261203093139.283431-1-wangyibo@kylinos.cn>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -106,84 +76,95 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] block: add context annotations for tag_list_lock and
- quiesce_lock
-To: Nilay Shroff <nilay@linux.ibm.com>, axboe@kernel.dk, mt4022@columbia.edu,
- hch@lst.de, mkhalfella@purestorage.com, bvanassche@acm.org,
- kbusch@kernel.org, josef@toxicpanda.com, tom.leiming@gmail.com,
- tz2294@columbia.edu, gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org
-References: <20261203152318.654390-5-nilay@linux.ibm.com>
- <20261203152318.654390-8-nilay@linux.ibm.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261203152318.654390-8-nilay@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_TO(0.00)[linux.ibm.com,kernel.dk,columbia.edu,lst.de,purestorage.com,acm.org,kernel.org,toxicpanda.com,gmail.com];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TAGGED_RCPT(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.79
 
-On 12/3/26 4:22 PM, Nilay Shroff wrote:
-> Access to ->tag_list is protected by either tag_list_lock or
-> quiesce_lock for reads, and by both locks for writes. Annotate
-> ->tag_list using __guarded_by(&tag_list_lock, &quiesce_lock)
-> to document this locking requirement.
-> 
-> Similarly, all accesses to ->quiesce_depth are protected by
-> quiesce_lock, so annotate it using __guarded_by(&quiesce_lock).
-> 
-> Additionally, annotate blk_mq_alloc_sched_ctx_batch(),
-> blk_mq_alloc_sched_res_batch(), blk_mq_update_tag_set_shared(),
-> blk_mq_del_queue_tag_set(), blk_mq_add_queue_tag_set(), and
-> __blk_mq_update_nr_hw_queues()  with __must_hold(&tag_list_lock)
-> to document that tag_list_lock must be held when these functions
-> are called.
-> 
-> Finally, mark blk_mq_alloc_tag_set() with __context_unsafe()
-> because it initializes lock-guarded variables before they are
-> published and accessed by other contexts. This avoids false
-> positive warnings from the context analyzer during initialization.
-> 
-> Signed-off-by: Nilay Shroff <nilay@linux.ibm.com>
-> ---
->   block/blk-mq-sched.h   | 6 ++++--
->   block/blk-mq.c         | 4 ++++
->   include/linux/blk-mq.h | 9 ++++++---
->   3 files changed, 14 insertions(+), 5 deletions(-)
-> 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Bart Van Assche's commit ddca9a368588 ("sbitmap: Clear alloc_hint and
+ws pointers after freeing") made sbitmap_free() and sbitmap_queue_free()
+clear the pointers they free, so that repeated teardown is safe.  Andrew
+Morton asked for the sbitmap KUnit suite to be updated to cover this.
 
-Cheers,
+Extend the suite to check that sbitmap_free() clears alloc_hint and that
+sbitmap_queue_free() clears ws, including a second free of each object
+to pin down the idempotency that the scsi error-cleanup path relies on.
 
-Hannes
+This patch requires ddca9a368588 to be present in the tree.  The
+assertions before the second free make a missing dependency fail cleanly
+rather than passing a stale pointer to free_percpu()/kfree().
+
+Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
+Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
+---
+ lib/tests/sbitmap_kunit.c | 43 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
+index 284dcb5..c54e904 100644
+--- a/lib/tests/sbitmap_kunit.c
++++ b/lib/tests/sbitmap_kunit.c
+@@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
+ 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
+ 	sbitmap_free(&sb);
++	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
+ 
+ 	/* An explicitly requested shift is honoured. */
+ 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
+@@ -285,6 +286,46 @@ static void sbitmap_test_iterate_set(struct kunit *test)
+ 	sbitmap_free(&sb);
+ }
+ 
++static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
++{
++	struct sbitmap sb;
++
++	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
++						GFP_KERNEL, NUMA_NO_NODE,
++						false, true), 0);
++	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
++
++	sbitmap_free(&sb);
++
++	/*
++	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
++	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
++	 * which is what the scsi error-cleanup path relies on.  Use ASSERT
++	 * before freeing again so that a failure stops the test instead of
++	 * passing a stale pointer to free_percpu().
++	 */
++	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
++	sbitmap_free(&sb);
++	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
++}
++
++static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
++{
++	struct sbitmap_queue sbq;
++
++	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
++						      false, GFP_KERNEL,
++						      NUMA_NO_NODE), 0);
++	KUNIT_EXPECT_TRUE(test, sbq.ws);
++
++	sbitmap_queue_free(&sbq);
++
++	/* Assert before freeing again so a stale ws never reaches kfree(). */
++	KUNIT_ASSERT_NULL(test, sbq.ws);
++	sbitmap_queue_free(&sbq);
++	KUNIT_EXPECT_NULL(test, sbq.ws);
++}
++
+ static struct kunit_case sbitmap_test_cases[] = {
+ 	KUNIT_CASE(sbitmap_test_init),
+ 	KUNIT_CASE(sbitmap_test_calculate_shift),
+@@ -294,6 +335,8 @@ static struct kunit_case sbitmap_test_cases[] = {
+ 	KUNIT_CASE(sbitmap_test_resize),
+ 	KUNIT_CASE(sbitmap_test_set_clear_bit),
+ 	KUNIT_CASE(sbitmap_test_iterate_set),
++	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
++	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
+ 	{}
+ };
+ 
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.25.1
+
