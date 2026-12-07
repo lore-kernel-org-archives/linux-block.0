@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667748;
-	b=l87bi+SUECr6ZwEufhNaGXEuJzkoGq66eVM6XdQZY0bk5zZHfKQLz5YGy+YLxYTMk30d
-	 SdgTN3HX1TzOCXSDHLZOVAqu9uNvok86P4U3jUG5w9WhrsKjjJAB+Dx/82dHcsqGpacyj
-	 SY1TEDD+eH5gVFfs5fs5nSDQ81q9TOkq1GHVqteHNZn/N9FYlLKNdcz9m7jIxYQ5e4b0Z
-	 AyoA6W+UZhuH2PJwpb2AvvhvaA8tMIigp+yaghZIBKT9dEOiUB7xRwxWnuD4gsGvETFsG
-	 Cthe45T211NrNkTi4edOfJcbLPNnsaFlhxQp9y3SJVx5vK/H3OEJE5ieXDZMDTc/Mjg==
+	t=1796668647;
+	b=mcLRkPeoavNIYB6RtnFw1R/k9884l7zaQZq+6Hz/DVpm7yXQEpJ0lqubnYs2YMI/8HtO
+	 MlEVM4Zr8nm2bGN9W17P0aT0ZuAGeZGImA/1vdLy8ap3aR+n9tJYM5JEdoDD8e0xOt/NU
+	 Y6CQrOND3apaijD+r5CSvFRU6m883y01pyZADWnirn67i/tiTzk1NpzIncZoF39a+38Jp
+	 2JZPlMu8G5ouGlCWqEQTIBkozkgBsy9tFHqx+NsUpyG7ZSAgNORyOdiRwKUJVZthgiQvq
+	 fmfW2/HAgznbKTyvZjaOPkt15yjXAJPssbfyjoegD69S9g21Vs+o1iA5JtKIwUGGb7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667748;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
-	b=RionHaNfFqiErRkm/Fw3TqTTwhrVyKPOvW7LkrbBr+W6Ku3iFz5Bd6nWJzHwrjAB5E4U
-	 4it2+ljjZd7rJrGPGMaz5cD7YtRzchIgap1CxtS0SbrItKxPk5q/iFkKp5pK/ke52DF+u
-	 dd1C9wYzOhTVq2X77IdcfT2lrFUS4+iZwNMNF4dT744vSka7HQyl03u68bwkp9bKCxppx
-	 dDrdpH+j40D+9FATcwS1+8BiMSjx6uj2DOxW6fUGs8rOrQqBMgoeNVGU3wPqrC70N9axt
-	 /XBiJFZz+XAdv6sq/SiTKnZPKnXMvVMlcrlof1qmz+QMxsF7epp/VEgQ9f8LNOVDAqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=X3R99Okgaf3HA9K0ktnpTP9Udh5cuP4Ed4O61z8O1JE=;
+	b=Qk+re6o5U1RxoZBaQFPIiHo8aW09mJpxOEB19+k86S/uk6denOP2+K8/e1vYbXyH/FUQ
+	 vuI1/ZlEVOGenUvzePix3BEMH238g8WLTN5cXxayZzrh2Q5I3AL9H9SXONvWmAynjRKJS
+	 +4rKn4AOm3GqfosObgoftR3vwjGtKP4RhTnKM3B7o7JAK4Xa0O17AlfFtGm84x5f1IdpY
+	 MA5lioKTh4LzKC9txh7jFZaJbpnJ2nVrE85YvP25UcgIZk/dLjCtlhPB+zN/ue5Iy0WX6
+	 aC0n7JticUFKF/ybLUe4Qsv3v/8chAEWYVl+3ZiuO8HxzY7k7wRV6flkSxhGH43kkRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=P80izpKl;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0E8606A32D;
-	Mon,  7 Dec 2026 18:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0E8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768E3606A31D;
+	Mon,  7 Dec 2026 18:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 768E3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=h0Rk6ln1
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027;
-	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207182224euoutp02ab7b9c6106456e6b49917dcc2072d5cb~vC8tabt7X0684006840euoutp027
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796667744;
-	bh=0wm+2SeVF9k80PQm3mNhUWa6z1tmGrcYwzMe3ArRAgc=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=h0Rk6ln19s80kwcezpd3wl6zDMTTNYa7eb4kfnzNfkb5qWadcZuKHKWangcMcksbH
-	 VH39eXJuwp68O/lt7OZR2D6d1On56TjsoLv+oyJBTvInAHdjkp83vI1JKCxa1mAfZ3
-	 mj9ln/9YlfKpK+OZkoOwAbhuw69o3AO+A03ANLWs=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c~vC8tKtd_z1164611646eucas1p1G;
-	Mon,  7 Dec 2026 18:22:24 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207182222eusmtip15a8acf0127ba68b74a827892d5bd1447~vC8rOi5Mm2962829628eusmtip1a;
-	Mon,  7 Dec 2026 18:22:21 +0000 (GMT)
-Message-ID: <b4d2a4cb-50c0-45ec-9228-5cda23e21fae@samsung.com>
-Date: Mon, 7 Dec 2026 19:22:21 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=P80izpKl
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jjrS65gPYz1XM6JG;
+	Mon,  7 Dec 2026 18:37:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796668641; x=1799260642; bh=X3R99Okgaf3HA9K0ktnpTP9U
+	dh5cuP4Ed4O61z8O1JE=; b=P80izpKlzjNWLLiWmKUXhMo8brSX1auWstV0j/DW
+	P7bM9Lgcl2WJwzC14iiB0EPR9sg53F38CbkhZUgVfF/SU+0z5WX893HIq/gYSiOr
+	YSE3ObVSWwnYiZQKm8Ic4Ec46o9p/dogceawuUN4HjRjGxlzVmP6cTipy+RI7It1
+	xNC0VZBAEoXJ+tejdYyNnS02A2XUJYIZNUcSnhjL+/ZGPYhu4k83obagnC3SaKUg
+	b2j1ONJpWwAQkFvfzPWa71KwI2cCT1LoQSV2xLUsEU9g2eZeu48BsR5VGG9smdqC
+	bhKHSDoz4mxbfw0mDjj84PJ+VU8zyeSCy2UJtiFxomE4Yw==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id IFJjLAkVQzOv; Mon,  7 Dec 2026 18:37:21 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jjrS157K8z1XM30h;
+	Mon,  7 Dec 2026 18:37:21 +0000 (UTC)
+Message-ID: <01066314-66f7-4f78-a611-bea97eacde77@acm.org>
+Date: Mon, 7 Dec 2026 10:37:21 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -65,89 +71,100 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 16/18] lib/lz4: take lz4 PR #2216's lz4hc hash chain
- search speedup
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v11 1/2] loop: defer the queue limits clear to a workqueue
+To: Tao Cui <cui.tao@linux.dev>, axboe@kernel.dk
+Cc: hch@lst.de, Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
+ cuitao@kylinos.cn, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+References: <20261126054223.176824-1-cui.tao@linux.dev>
+ <20261207095341.479013-1-cui.tao@linux.dev>
+ <20261207095341.479013-2-cui.tao@linux.dev>
 Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axYg7RGyOhgTTheN@google.com>
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261207095341.479013-2-cui.tao@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207182224eucas1p1b7586d4bf92053aee53ef12b4d9d223c
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173418eucas1p2e78299f7a2ab57d8398c8b4ac6d8b747@eucas1p2.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-16-a53bffa82fbb@samsung.com>
-	<axYgcgKnVdGxkv2M@google.com> <axYg7RGyOhgTTheN@google.com>
 
+On 12/7/26 1:53 AM, Tao Cui wrote:
+ > +struct loop_clear_limits_work {
+ > +	struct work_struct	clear_limits_work;
+ > +	struct loop_device	*lo;
+ > +	struct request_queue	*q;
+ > +	struct device		*disk_dev;
+ > +	struct file		*lo_backing_file;
+ > +	int			mode;
+ > +};
 
+disk_release() is what calls both blk_put_queue(disk->queue) and
+lo_free_disk(disk), and neither lo->lo_disk nor lo->lo_queue changes
+after loop_add(). Holding a reference on lo->lo_disk via
+get_device(disk_to_dev(lo->lo_disk)) and releasing it with
+put_disk(lo->lo_disk) already keeps lo, lo->lo_disk, and lo->lo_queue
+alive, so w->q (with blk_get_queue()/blk_put_queue()) and w->disk_dev
+are redundant.
 
-On 12/7/26 04:01, Sergey Senozhatsky wrote:
-> On (26/12/07 11:58), Sergey Senozhatsky wrote:
->> On (26/12/02 18:33), Michal Wilczynski wrote:
->>> lz4hc levels 3 to 9 spend most of their time in the hash chain loop of
->>> LZ4HC_InsertAndGetWiderMatch(). In v1.11.1 that loop reads more values
->>> than x86_64 has general-purpose registers, and tests for an external
->>> dictionary on every candidate, even when none is loaded. On the 4K
->>> pages zram compresses, v1.11.1's lz4hc is slower than the fork it
->>> replaces.
->>>
->>> Take the lz4hc.c change of upstream pull request #2216, "lz4hc: speed
->>> up the hash chain search without a dictionary": input without a
->>> dictionary gets its own copy of the search, without the external
->>> dictionary branch, which checks the maximum match length on pointers
->>> it already holds. Output is unchanged.
->>>
->>> The pull request is not merged yet. If upstream changes it, this patch
->>> follows; once a release has it, the next re-sync replaces this patch.
->>> Note the change in lz4_deps.h's description of upstream/.
->>>
->>> Link: https://protect2.fireeye.com/v1/url?k=5b5d5526-3ad64061-5b5cde69-000babff99aa-cc3caba8e94f1042&q=1&e=6caaac6b-409b-47c1-97e5-17a95b024f96&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2216
->>
->> Worth noting that this and next PRs are not merged upstream yet,
->> as far as I can tell.  Do we want to wait until they are merged?
-> 
-> Ah, #2217 was closed in favor of #2230.  It probably makes sense
-> to not take any un-merged PRs (now and in the future).
-> 
+ > +	/* Fast skip without holding lo_mutex across the freeze below. */
+ > +	if (data_race(READ_ONCE(lo->lo_state)) != Lo_bound ||	/* unlocked */
+ > +	    data_race(READ_ONCE(lo->lo_backing_file)) != w->lo_backing_file)
+ > +		goto out;
+[...]
+ > +	memflags = blk_mq_freeze_queue(w->q);
+ > +
+ > +	/*
+ > +	 * Re-validate after the freeze: the device may have been unbound
+ > +	 * or rebound while the drain was running.  The pinned reference
+ > +	 * keeps the comparison stable.
+ > +	 */
+ > +	if (data_race(READ_ONCE(lo->lo_state)) != Lo_bound ||	/* unlocked */
+ > +	    data_race(READ_ONCE(lo->lo_backing_file)) != w->lo_backing_file) {
 
-Agreed, the intention is to carry only merged changes, ideally released
-ones (#2230 is merged already, just not released yet).
+There are two issues with skipping lo->lo_mutex here:
 
-I carried those patches in v3 so as not to regress zram, as explained in
-the cover letter. v4 will drop 16-18 and take only what upstream has
-merged.
+- lo->lo_backing_file is read lockless with READ_ONCE(), while
+   loop_assign_backing_file() and __loop_clr_fd() write it without
+   WRITE_ONCE().
+- Because re-validation happens after blk_mq_freeze_queue(), an unbind
+   followed by a rebind or LOOP_CTL_REMOVE between the fast check and
+   queue_limits_start_update() causes this work item to freeze a newly
+   rebound queue or a dying/removed queue (__loop_clr_fd() leaves
+   max_write_zeroes_sectors and max_hw_discard_sectors non-zero), only to
+   cancel the update afterward.
 
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+Why not acquire lo->lo_mutex around the update and release it before
+put_disk() and fput()? loop_set_dio() and loop_set_block_size() already
+use the same lo_mutex -> limits_lock -> blk_mq_freeze_queue() lock
+order. Holding lo->lo_mutex prevents concurrent unbind, rebind, and
+removal, removes the data_race(READ_ONCE(...)) checks and double
+validation, and lets the freeze/commit/unfreeze sequence collapse to
+queue_limits_commit_update_frozen().
+
+ > + * Hence defer the queue limits update to a work item.  The work 
+item pins
+ > + * the backing file and the request queue so that both stay alive if the
+ > + * device is unbound or removed while the work item is pending, and
+ > + * lo_free_disk() drains the clear workqueue before freeing the
+ > + * loop_device.
+
+This comment is stale after switching to the shared loop_clear_wq:
+lo_free_disk() no longer drains a clear workqueue; the disk device
+reference is what keeps loop_device alive.
+
+ > +	/* Works on lo->workqueue can queue more clear work. */
+ >  	if (lo->workqueue)
+ >  		destroy_workqueue(lo->workqueue);
+
+This comment is also a leftover from v10 when lo_free_disk() destroyed
+lo->clear_wq. Please drop this hunk.
+
+ > +	destroy_workqueue(loop_clear_wq);
+ >  	unregister_blkdev(LOOP_MAJOR, "loop");
+ >  	misc_deregister(&loop_misc);
+
+Since loop_init() allocates loop_clear_wq first, please move
+destroy_workqueue(loop_clear_wq) to the end of loop_exit() (after
+idr_destroy()) to keep teardown in reverse order of initialization.
+
+Thanks,
+
+Bart.
