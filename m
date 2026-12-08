@@ -1,53 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796704414;
-	b=ApDx/UpdQh3O6368V2n0lT822c90vE+H+uImk1iJnhqZtg3uYso7NA0Qu2B+BUZ8u31+
-	 LrMI3QrLYNdH0jh67OMtIX77lxqV+8Gtz4TISPim8srjPMyBCSWqn0Dk8MlciYz3FZy1d
-	 Q+gx8i2TFt2YMoSRKle3itr2dr9YAXC1QLWd/J2RZVCsEX/swlheAnjY/pIbgnyTfw2cX
-	 z5pmd8AY1x8Sn7bTdraH5Xkih2Cn4+1gazZ1Xx36sQ23hAONglf+VtGq+RghnLknMQv/U
-	 8GK6EHIN9pdsnpsr5urwa5qNJIsEMH4rEe9aaGPfobLlkhDXdJxZRU2cgOAmLERNa5Q==
+	t=1796706915;
+	b=lO2gN7dlaIm70WzLeT7QTLcZoKIDJVOLH6yjXULgeh79hrCOoi4bEIdmIppOJWxC28v2
+	 IoJDgPIJJSEMG2OHNURq2QLckvyO2V9uQ80CKzUTaxl8o3whCw8s53TgUpLp/G/8Y7Vdu
+	 rgpdRgZo8FdcowDknMPQ4kQNiBni/GJyWgjQH7GvFCByicyxJ/ichxuCnKgZWZvJlVpAH
+	 6U+bEtCCMC1z7UI2Wy6/CLJmKRmGXWouckA5ID3dRousAeK6fFwgFXo8ARpooC/jFjUeo
+	 ZRgxagN2Jz2Tfgkh45gNvB8AOlIsV7cWyvekFCNSJCaH+s5ApvZX7YwQAz3QOHDvDKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796704414;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=IevxKyF83x0F//sh20bM5gKDS5mipUJ5TDuufFkM9rw=;
-	b=hSAgc4WW4YqDmyv36/FBIDimwixfkIQSQhaoXgKwFcR/d7Vp4mYhrowNLY0iAVZh7kww
-	 gcMCIhGzBYGe+9BLz4OrezpXuz7LNudaHKGGwMbUM8UNdlN+X3/ZuxsUHXhCVNdj9aiXS
-	 9ubRCpL4he57hjFsE9cXGyXgJFJM/aVZNuzKTz5Sb1ZxHQfl2lrpVKbrVRHTPMJHiOw7Z
-	 BiiezSyuGKVlyNjHZWB6vN6G5AS43BM1zEW72gGemIsV/hnzz7c1ScfKgQu/5uvskSQMG
-	 7uDGqvg+BtNS02O6Ih046X6w0vhVk4ksygV3YpN9qVS4E0QdRhFO7dqDt1BKs1EGdMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706915;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
+	 X-Content-Kind-Code:In-Reply-To:X-CPGS-Detection:X-Drm-Type:
+	 X-Msg-Generator:X-Msg-Type:X-Reply-Demand:Message-ID:Date:
+	 X-CMS-MailID:Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:
+	 CMS-TYPE:X-CPGSPASS:X-CPGSPASS:cpgsPolicy:X-CFilter-Loop:
+	 X-CMS-RootMailID:References;
+	bh=6GSYkwJ1ohGwo+tqInh0LMQbDtJArGAgJ3keLPETKBE=;
+	b=Px7xSPPMLc+xcVsT1jSqDu7tR1ivO+rZZSjroeFzjujYTZ8ja+dO4hVNoLmcNV+kr5xn
+	 LaQdY7eYl/ZwtNkJfc3RcKksx6MFT2K36NirUENSMfsFuGvNK0npdJzZlPx1gWdx0EZY9
+	 5e5TBxrNcsmQ4OuylfcDRpxK2zo+RkbWfE8fjKTNLPFXQ7CB6KgaVeqwWp55HlnxS49k8
+	 QWni+j2gWLuSKtqs8EEIhAQRoH5eLb7zTagitLD6UpqUIXft9Ah903EBDCxB6bAKZVMsW
+	 gF0wPg+7dcWERRQQxLo/myjkV1/IHXC8Tr8YPPLLvt9N9VWMCRIcCR0EVCSGKytmDuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lC0lMhJv;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16A4606A31D
-	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 04:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16A4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8628955a085so5146629a34.3
-        for <linux-block@vger.kernel.org>; Mon, 07 Dec 2026 20:33:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796704413; x=1797309213;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IevxKyF83x0F//sh20bM5gKDS5mipUJ5TDuufFkM9rw=;
-        b=MSr1BKxQ8r/XzIiWWyFiMaaKMM6it0z+MBZ8w2penrTyQCgwnixvLfh4uP/eBMQK+k
-         idKMgTX6QeyPWvAQfa669IrVR2/7tOrT/1+uuuHEZwJt2/FG589999oFxfHIAOsLTaxF
-         W54VQLjd5hYM6yPfFOyW9YdGBh6z7CqcBpkvlo+Eo6jUMS2HigoqqvAff14dT0/IGJwc
-         xJ+CtzJo2S95ZA2jmtv128kGQWOuspbVTQPYhS+S9rfFTg/YAjAY77L1c7AeOSztx3v2
-         l03ih3B5htrRxYEhEYX1pAdTzEclG15MAarfmkNKSzVUOYb/f2g5JRZV9iUE8YYwGfqz
-         29lw==
-X-Gm-Message-State: APuU4Z+vqewOq6GV2NrXpKEOpNQV3PD9m7GeYnqjEBenHeTsSf2IvCSK
-	Xv+zvP/6yFtMxz44nsxL/DC57PeHRH8YS+NuRqKbqPqFlwm5ej2O6wawK30WG0KC571pWxOGGst
-	6CecVExphGUZ9cJpWpRZbR0580iIiPkrVOcuIisTJ/4vBp0Rw2lRPsaK+AxQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8979E606A32F
+	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 05:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8979E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lC0lMhJv
+Received: from epcas2p3.samsung.com (unknown [182.195.41.55])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261208051511epoutp028c3f5fc1f4d7f436c0b6e7f8964e6652~vL2rCcNhu1245412454epoutp02t
+	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 05:15:11 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261208051511epoutp028c3f5fc1f4d7f436c0b6e7f8964e6652~vL2rCcNhu1245412454epoutp02t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796706911;
+	bh=6GSYkwJ1ohGwo+tqInh0LMQbDtJArGAgJ3keLPETKBE=;
+	h=Subject:Reply-To:From:To:CC:In-Reply-To:Date:References:From;
+	b=lC0lMhJvUQs3cWeJ75S4q49lUlXKQ+u97dBxmqfZ2Bq4b8w3OjSwoeG67DyB3CWat
+	 blOGKQQeoIXhCgiR9v+pJptRfAFHrPaKDEhwBFg+IsvQDYudVBuVGPZzSzVWU/2aW9
+	 fEzGKUODVozlXqrAR/8HAqDwwoDzYfWZU0bN1x9c=
+Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
+	epcas2p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261208051511epcas2p43ad7887804cd5f5a8c9d3c0d67d66296~vL2qq3rMj2508125081epcas2p4S;
+	Tue,  8 Dec 2026 05:15:11 +0000 (GMT)
+Received: from epcas2p3.samsung.com (unknown [182.195.38.211]) by
+	epsnrtp01.localdomain (Postfix) with ESMTP id 4jk6bz0ryZz6B9m7; Tue,  8 Dec
+	2026 05:15:11 +0000 (GMT)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -56,51 +62,54 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:50a8:b0:57e:c959:7910 with SMTP id
- 5614622812f47-57f205c5417mr12699238b6e.13.1796704412973; Mon, 07 Dec 2026
- 20:33:32 -0800 (PST)
-Date: Mon, 07 Dec 2026 20:33:32 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b17889c.fe9f304b.d2479.0204.GAE@google.com>
-Subject: [syzbot] Monthly block report (Dec 2026)
-From: syzbot <syzbot+listadd7133d013c2a681e01@syzkaller.appspotmail.com>
-To: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Subject: RE: [PATCH 0/2] block: write streams on partitions
+Reply-To: keosung.park@samsung.com
+Sender: Keoseong Park <keosung.park@samsung.com>
+From: Keoseong Park <keosung.park@samsung.com>
+To: "hch@lst.de" <hch@lst.de>
+CC: "axboe@kernel.dk" <axboe@kernel.dk>, "kbusch@kernel.org"
+	<kbusch@kernel.org>, "hare@suse.de" <hare@suse.de>, Kanchan Joshi
+	<joshi.k@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>, Jinyoung Choi
+	<j-young.choi@samsung.com>, Jeuk Kim <jeuk20.kim@samsung.com>, Yunjae Jo
+	<yunjae00.jo@samsung.com>, "linux-block@vger.kernel.org"
+	<linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, SSDR Gost Dev <gost.dev@samsung.com>
+X-Priority: 3
+X-Content-Kind-Code: NORMAL
+In-Reply-To: <20261203095228.GA5091@lst.de>
+X-CPGS-Detection: blocking_info_exchange
+X-Drm-Type: N,general
+X-Msg-Generator: Mail
+X-Msg-Type: PERSONAL
+X-Reply-Demand: N
+Message-ID: <20261208051510epcms2p3cc9930de7918d064f3d10465bfbc14be@epcms2p3>
+Date: Tue, 08 Dec 2026 14:15:10 +0900
+X-CMS-MailID: 20261208051510epcms2p3cc9930de7918d064f3d10465bfbc14be
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: AUTO_CONFIDENTIAL
+CMS-TYPE: 102P
+X-CPGSPASS: Y
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-223,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d
+References: <20261203095228.GA5091@lst.de>
+	<20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d@epcms2p2>
+	<CGME20261203083228epcms2p2bd8ded692377baa9f3116da00b2d085d@epcms2p3>
 
-Hello block maintainers/developers,
+On Thu, Dec 03, 2026 at 10:52:29AM +0100, Christoph Hellwig wrote:
+> Please revert that broken f2fs patch now.  The proper API to implement
+> streams is still beeing discussed, and the above commit is very
+> broken.
 
-This is a 31-day syzbot report for the block subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/block
+Thanks for the reply.  This series only covers the partition side: a
+partition can reserve its own subset of the disk's streams through
+sysfs and sees them as streams 1..N, and the block layer translates
+them when it remaps the bio to the disk.
 
-During the period, 0 new issues were detected and 0 were fixed.
-In total, 21 issues are still open and 128 have already been fixed.
-There are also 31 low-priority issues.
+Does that look like the right direction to you?
 
-Some of the still happening issues:
-
-Ref Crashes Repro Title
-<1> 1749    Yes   INFO: task hung in blkdev_fallocate
-                  https://syzkaller.appspot.com/bug?extid=39b75c02b8be0a061bfc
-<2> 16      Yes   INFO: task hung in blkdev_read_iter
-                  https://syzkaller.appspot.com/bug?extid=afa7aef0c237038586e7
-<3> 6       Yes   WARNING: lock held when returning to user space in blk_throtl_init
-                  https://syzkaller.appspot.com/bug?extid=1eb53c83ab8b0a0302a6
-<4> 98      Yes   INFO: task hung in blkdev_flush_mapping
-                  https://syzkaller.appspot.com/bug?extid=20e9a5e0dd424a875f55
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
-
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
-
-You may send multiple commands in a single email message.
+Thanks,
+Keoseong
