@@ -1,89 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714847;
-	b=nI3e6WVw7hdmsifGkQ+8FP8vnijRy5jzU5LkYuIqypGJoQMVW1CuQgbqA2YIXJff3UH4
-	 Ag6UUnSRXsfWj7DDSvDMpo9qLB7LgQD+KrvVPLUa/wfrvj+2CAuJ1HKWNj96utKh0d+O6
-	 wWz+epYhzVSAAAcdc0V6YKlCzov3XsbBoh3560CjHDpdptMWtjQp+OF6Lj2PUI4pt1qL+
-	 D8x6qyulLfIxoBLNN+gDd1k+MUQmdsGAhBBIA9Z2qucy4sMWfKnlYMOg1/13Kv1o+kT+I
-	 FWgc9z3j1lzQn/YDLm2ooqHpFV8OUHAjAXbW/03ONRfZhoFxe2rnxqjhnOetEGCNEXQ==
+	t=1796715849;
+	b=zzrLqX1oN6rDBGtzzwPgYO9Ec8T8hNyOAyaADAkWrqNikt04OX1jOaBPeNtZL7doLbPC
+	 vNsWA2PySXj5c9sgIjOn6uN3gHgIyRKpwRkyV0iSVrEZ/lHHp+8PbU1KcUBdlkEIGrAZJ
+	 Ms19t+nRz+ptG6JeQ0IO5EALAgXfSqosW1Sv7k2egcph42r0eRsrcnRnd3SPzr0bjpNMW
+	 xgftC3eFSQfzt/vTufLpA3cvSb3eVSYK6XyokqhEBZ5yFlnfG1gy6mqwIkK50y5SxSY+B
+	 VjYQycoVT3DsfALkZjIO91gAwDDPMSR5glBzabb080TtjCfKCL71p53VuAlGZ+3Woeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714847;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8ZWwcRCE0C9e4YeZCnShCRRFUqEiyp+0hLjPDdGOJhc=;
-	b=iRaeKYzdf1BPSJnwLzQ1BmX4d2OYiwI0yh7C3wo/SNnHkLJyjxpb8Raq1e2bLHFUaEe2
-	 mUuLP7qK5DAiYpOinbs+/qGwJEuG0yFLbp2yP2I+s2mXDHzcJ4kBXKy1CKmHuv6ZCGl+u
-	 2DnX4Kgq5BKEIERkpAiMvnIRflp268OQaNMBeXqjIw3Kz3Zm77Motkgh+vK4mBQ4sA/cY
-	 9MpQFi1iS0SmoyD6xyf//0H9tUf8HfLXAE/RDtqP6pi9zTi6M2LjKuZ8kTzeip0KJwYtw
-	 sLcaf2B6sxcKTMTIotcaukTFaz5ncThTMMcDs2USx04dxZxBmMhEevxMoo1HiwaJw/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715849;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	b=o3Q/9wR89mXbrZxY589siNw2GmxYhkK1/5gURMPpRA1Ggju0ahvXj2URMYMyJIgzI3r5
+	 Zd/k7LOMEZ9LwFodfB+mMF0zyL4tnI2IjFEPzFbZ9r0iIQvZbvGEzyEJ2pYViJD6ZCEJL
+	 YfJUv+3SKObmf/dblxvmgC9PB813d4+sUH6jASP1USRq3UMwwBwMyi+1oOMur7FdRbMDe
+	 wFSjXR8VASKzkUd7CYdfeDE3UmqA2S5lHhm+cjR4F4PFF6fgFGwC3z+0fjwLsuIvGHT/V
+	 JhdJ3t3eK11WjLn5Cg7XXyl8zByfJxWSJduVNV75G2q5h7LrZrd8TPwlh7TlLv4wULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HrskIzPl;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696B3606A31D
-	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 07:27:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696B3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D499E606A31D;
+	Tue,  8 Dec 2026 07:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HrskIzPl
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B80K1dN3601075;
-	Tue, 8 Dec 2026 07:27:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=8ZWwcRCE0C9e4YeZC
-	nShCRRFUqEiyp+0hLjPDdGOJhc=; b=HrskIzPliu/3CyTOPQonPlZoItzP+QHOJ
-	qrgWffETX297jj+5rxqFY9PjsicNgW83ASk6bc+WMvEXDFF43sf2SV/ZXWoxM6hm
-	bTF62U9lkadU4b/RAVz09wCD8amtsyUVMbwoBbZWQe5M5zUaRUJZqk7HrTf5l0C0
-	0UhqoaqaaLHr/GtnhesOxJHdzHfKSiuCG9jazPyd3ENas1OotKxp4NW4lfp2Xo/l
-	WRYtgMtmAbeEpbaRtdT91x8CbVrhgpcBoASd5XF2l0P4o532ZtStHuo+82WZ+N7T
-	Oqrc1M6Wz+ObdKn3ScTnpvzbfuy3KEgH7msdWIpSrzyztenJL9D4g==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78u9aq6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 07:27:15 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B83ALZB234630;
-	Tue, 8 Dec 2026 07:27:15 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk9eru-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 07:27:15 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B87REPf3277590
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 07:27:14 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E102658249;
-	Tue,  8 Dec 2026 07:27:13 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 049355823A;
-	Tue,  8 Dec 2026 07:27:10 +0000 (GMT)
-Received: from li-a84c74cc-2b13-11b2-a85c-acdd023f0674.ibm.com.com (unknown [9.61.22.61])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 07:27:09 +0000 (GMT)
-From: Nilay Shroff <nilay@linux.ibm.com>
-To: axboe@kernel.dk, bvanassche@acm.org, hch@lst.de, kbusch@kernel.org,
-        hare@kernel.org, mt4022@columbia.edu, mkhalfella@purestorage.com,
-        josef@toxicpanda.com, tom.leiming@gmail.com, gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org, Nilay Shroff <nilay@linux.ibm.com>
-Subject: [PATCH v3 4/4] block: add context annotations for update_nr_hwq_lock
-Date: Tue,  8 Dec 2026 12:56:24 +0530
-Message-ID: <20261208072646.3132859-10-nilay@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208072646.3132859-6-nilay@linux.ibm.com>
-References: <20261208072646.3132859-6-nilay@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE021F00A04;
+	Tue,  8 Dec 2026 07:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796715849;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QI23y3oH65n4cgUfXE/Swu419Fi2nQTExYS/HGv5UJlx8s/qXxra4Zd4FnPu6biFD
+	 anB9+OTIQ2jT2L+baGH1Rt0uvEVr3gA06Pnsja49ieUJdfdmHsxkZ4jWb1pDkt+qdC
+	 DJ5UvwTaW2UTzxBTTQT4czvIiygRfY1zso+Az2PD7/K56Q7FIOs2RDhFDNWDwlnhcz
+	 ko0kyRNpHOHSFJw2qL0RLpDsyFuI72jzt6PeTjfYxi0zfQGQwpnP9bAOrsJamwhAJX
+	 eYoR07VAJbdcUwB5OkGg4KhlaOMtstwyfI/ti/rVp1pF7i8Tpr89oV+opUA7EeE6Ev
+	 bgfRSwAHHbyNg==
+Date: Tue, 8 Dec 2026 08:43:49 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axe1NAT1WHz_c6xT@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+ <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+ <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -93,305 +141,74 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfXyZLOKE6iYmc+
- nrd1z2sKLjbLF00+MaeerPX/sLYtJkDc+/3o9HUtNEpLdBlBC+iva0raDvZtyQ4no6bczMp1Y6U
- GAbtc2mntZBlnqT4npuFmbPZmEpPLpDJqc1uHSSIzcwo4bIKAXxMCNX2ZvWSv/qmd0JonTXvBRi
- uLy1NvBQqDX6gcjHJyssMAkkNI4eBfqV3N3/7NYeJwy0VUiy8qh+qWg/wdbz63jovP6SnFUgoXR
- 5YkxDkOVr9jQG2aL1ZXNLceRQ/MjC0DCsuoIc1Nhpd7iJ/v2fSXm8W7/88PNOWl3iRKOiH/WONJ
- pupHKf3mw1CqeoR1edWu9XLX2737B8Nprd9CSRE6NKpwsx02ZIdyKs2Tdi3UhehzmCEVs6CcTST
- 9dJnACXvcUGevezWWJ1GF+mwayxcoTAIxAxeHbCo6WGTIeexAOlxZ9GhLiudvICI9M1sTsZDgZD
- UhfK93Ey6meRW6STsvw==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b17b154 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=AsQKqwHKoDmG54WDYzwA:9
-X-Proofpoint-GUID: NbOVT83sWTr6hLuMOZmmvt-8IUHyqnw1
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX28z7W3DhsFEi
- wAu8BVwZ2zQwfnqA6PB9Sf7he5dCH6PYRAeRO/fZbYw1dLe5Tlz+k4t90Wh0xYXt+cp/8GzbAnp
- Pb2x/haO9LSKafqAhhpuODLqoTUol8g=
-X-Proofpoint-ORIG-GUID: Bve_iBCm0hGLlXnifkvOFe6FRh0kJUYI
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080025
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 
-set->update_nr_hwq_lock is a read-write semaphore. Annotate functions
-that require this lock to be held by the caller, distinguishing between
-exclusive and shared ownership using __must_hold() and
-__must_hold_shared(), respectively.
+Hi Michal,
 
-Annotate __blk_mq_update_nr_hw_queues(), blk_mq_elv_switch_none(),
-blk_mq_alloc_sched_res_batch(), blk_mq_alloc_sched_ctx_batch(),
-blk_mq_elv_switch_back(), blk_mq_update_nr_requests() and
-elv_update_nr_hw_queues() with __must_hold() since they require
-exclusive ownership of set->update_nr_hwq_lock.
+On Mon, Dec 07, 2026 at 07:44:55PM +0100, Michal Wilczynski wrote:
+> 
+> 
+> On 12/7/26 11:11, Gao Xiang wrote:
+> > Hi Juhyung,
+> > 
+> > On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> >> FYI,
+> >>
+> >> 1. The 'current' macro rename is merged upstream:
+> >> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
+> >>
+> >> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> >> I've been personally running latest LZ4 and encountered this recently while
+> >> working on Android.
+> >>
+> >> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
+> >> but not released as a tag yet.
+> >>
+> >> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> >> stable release. I'm sure he'll cooperate if it's for kernel merge.
+> > 
+> > Yes, thanks for catching this.
+> > 
+> > LZ4 v1.11.1 codebase is now broken, it should be fixed before
+> > this series lands into the kernel:
+> >   either this patchset merges the inplace LZ4 fix or
+> >   wait for another new LZ4 release tag.
+> > 
+> > Thanks,
+> > Gao Xiang
+> > 
+> >>
+> >> Thanks,
+> > 
+> 
+> Hi Gao, Juhyung,                                                                                                                                                                                                               
+> Thanks for looking. v3 already carries that fix as patch 11 sets
+> LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
+> 
+> Agreed it is cleaner to take it from upstream though. #2104, #2112 and
+> #2230 are all merged, so v4 will pick those upstream commits and drop
+> the override. I've also asked Yann for a release with them in previously
+> closed #2230 PR thread [1].
 
-Annotate elevator_set_default(), elevator_set_none(), elevator_switch(),
-elevator_change_done(), and elevator_change() with __must_hold_shared().
-The elevator switching functions are invoked from multiple code paths,
-some holding set->update_nr_hwq_lock exclusively and others holding it
-in shared mode. An exclusive lock holder also satisfies a shared lock
-requirement, allowing the context analyzer to validate these functions
-when called from either locking context.
+Thanks, but that is not a blocker for this series.
 
-Additionally, add missing lockdep_assert_xxx() checks to relevant
-functions that require exclusive or shared ownership of
-set->update_nr_hwq_lock. These assertions verify the locking
-requirements at runtime and complement the context annotations.
+> 
+> Gao, could you have a look at patch 11?
+> 
+> [1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
 
-The context analyzer cannot determine that set->update_nr_hwq_lock and
-q->tag_set->update_nr_hwq_lock refer to the same lock. Pass
-struct blk_mq_tag_set * explicitly to blk_mq_elv_switch_none() and
-blk_mq_elv_switch_back() so its locking requirement can be expressed
-using __must_hold(&set->update_nr_hwq_lock).
+Thanks for the explanation, yeah, I checked it,
+that is fine.
 
-Finally, add_disk_fwnode() conditionally acquires
-set->update_nr_hwq_lock in shared mode for blk-mq queues before calling
-blk_register_queue(). Since blk_register_queue() invokes
-elevator_set_default(), which requires the set->update_nr_hwq_lock to
-be held in shared mode, add lockdep_assert_held_read() before
-blk_register_queue() invokes elevator_set_default(). A
-__must_hold_shared(&set->update_nr_hwq_lock) annotation on
-blk_register_queue() cannot express this conditional locking
-requirement, as the lock is only held for blk-mq queues. Besides
-checking the lock at runtime, lockdep_assert_held_read() also invokes
-__assume_shared_ctx_lock(), informing the context analyzer that the lock
-is held in shared mode. Similarly, del_gendisk() conditionally acquires
-set->update_nr_hwq_lock in shared mode for blk-mq queues before calling
-blk_unregister_queue(). Add the same assertion in blk_unregister_queue()
-before calling elevator_set_none() for a similar reason.
+It looks okay to me now.
 
-Signed-off-by: Nilay Shroff <nilay@linux.ibm.com>
----
- block/blk-mq-sched.h |  2 ++
- block/blk-mq.c       | 20 ++++++++++++++------
- block/blk-mq.h       |  3 ++-
- block/blk-sysfs.c    |  8 ++++++--
- block/blk.h          |  9 ++++++---
- block/elevator.c     | 11 +++++++++++
- 6 files changed, 41 insertions(+), 12 deletions(-)
+Thanks,
+Gao Xiang
 
-diff --git a/block/blk-mq-sched.h b/block/blk-mq-sched.h
-index 5f3583fdfd47..530706a0d732 100644
---- a/block/blk-mq-sched.h
-+++ b/block/blk-mq-sched.h
-@@ -31,9 +31,11 @@ int blk_mq_alloc_sched_res(struct request_queue *q,
- 		unsigned int nr_hw_queues);
- int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
- 		struct blk_mq_tag_set *set, unsigned int nr_hw_queues)
-+	__must_hold(&set->update_nr_hwq_lock)
- 	__must_hold(&set->tag_list_lock);
- int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
- 		struct blk_mq_tag_set *set)
-+	__must_hold(&set->update_nr_hwq_lock)
- 	__must_hold(&set->tag_list_lock);
- void blk_mq_free_sched_ctx_batch(struct xarray *elv_tbl);
- void blk_mq_free_sched_tags(struct elevator_tags *et,
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index b7c124f7b7bc..430c45603ea4 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -5064,6 +5064,8 @@ struct elevator_tags *blk_mq_update_nr_requests(struct request_queue *q,
- 	struct blk_mq_hw_ctx *hctx;
- 	unsigned long i;
- 
-+	lockdep_assert_held_write(&q->tag_set->update_nr_hwq_lock);
-+
- 	blk_mq_quiesce_queue(q);
- 
- 	if (blk_mq_is_shared_tags(set->flags)) {
-@@ -5118,11 +5120,14 @@ struct elevator_tags *blk_mq_update_nr_requests(struct request_queue *q,
- /*
-  * Switch back to the elevator type stored in the xarray.
-  */
--static void blk_mq_elv_switch_back(struct request_queue *q,
--		struct xarray *elv_tbl)
-+static void blk_mq_elv_switch_back(struct blk_mq_tag_set *set,
-+		struct request_queue *q, struct xarray *elv_tbl)
-+	__must_hold(&set->update_nr_hwq_lock)
- {
- 	struct elv_change_ctx *ctx = xa_load(elv_tbl, q->id);
- 
-+	lockdep_assert_held_write(&q->tag_set->update_nr_hwq_lock);
-+
- 	if (WARN_ON_ONCE(!ctx))
- 		return;
- 
-@@ -5137,8 +5142,9 @@ static void blk_mq_elv_switch_back(struct request_queue *q,
- /*
-  * Stores elevator name and type in ctx and set current elevator to none.
-  */
--static int blk_mq_elv_switch_none(struct request_queue *q,
--		struct xarray *elv_tbl)
-+static int blk_mq_elv_switch_none(struct blk_mq_tag_set *set,
-+		struct request_queue *q, struct xarray *elv_tbl)
-+	__must_hold(&set->update_nr_hwq_lock)
- {
- 	struct elv_change_ctx *ctx;
- 
-@@ -5179,6 +5185,7 @@ static int blk_mq_elv_switch_none(struct request_queue *q,
- 
- static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
- 							int nr_hw_queues)
-+	__must_hold(&set->update_nr_hwq_lock)
- 	__must_hold(&set->tag_list_lock)
- {
- 	struct request_queue *q;
-@@ -5189,6 +5196,7 @@ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
- 	struct blk_mq_tags **new_tags;
- 	bool queues_frozen = false;
- 
-+	lockdep_assert_held_write(&set->update_nr_hwq_lock);
- 	lockdep_assert_held(&set->tag_list_lock);
- 
- 	if (set->nr_maps == 1 && nr_hw_queues > nr_cpu_ids)
-@@ -5218,7 +5226,7 @@ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
- 	 * updating the new sw to hw queue mappings.
- 	 */
- 	list_for_each_entry(q, &set->tag_list, tag_set_list)
--		if (blk_mq_elv_switch_none(q, &elv_tbl))
-+		if (blk_mq_elv_switch_none(set, q, &elv_tbl))
- 			goto switch_back;
- 
- 	new_tags = blk_mq_prealloc_tag_set_tags(set, nr_hw_queues);
-@@ -5261,7 +5269,7 @@ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
- 		/* switch_back expects queue to be frozen */
- 		if (!queues_frozen)
- 			blk_mq_freeze_queue_nomemsave(q);
--		blk_mq_elv_switch_back(q, &elv_tbl);
-+		blk_mq_elv_switch_back(set, q, &elv_tbl);
- 	}
- 
- 	list_for_each_entry(q, &set->tag_list, tag_set_list) {
-diff --git a/block/blk-mq.h b/block/blk-mq.h
-index 1e64236d34d4..14b9743b20ba 100644
---- a/block/blk-mq.h
-+++ b/block/blk-mq.h
-@@ -48,7 +48,8 @@ int blk_mq_poll(struct request_queue *q, blk_qc_t cookie, struct io_comp_batch *
- void blk_mq_exit_queue(struct request_queue *q);
- struct elevator_tags *blk_mq_update_nr_requests(struct request_queue *q,
- 						struct elevator_tags *tags,
--						unsigned int nr);
-+						unsigned int nr)
-+	__must_hold(&q->tag_set->update_nr_hwq_lock);
- void blk_mq_wake_waiters(struct request_queue *q);
- bool blk_mq_dispatch_rq_list(struct blk_mq_hw_ctx *hctx, struct list_head *,
- 			     bool);
-diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
-index 520972676ab4..7e04acfef60c 100644
---- a/block/blk-sysfs.c
-+++ b/block/blk-sysfs.c
-@@ -988,8 +988,10 @@ int blk_register_queue(struct gendisk *disk)
- 	if (ret)
- 		goto out_unregister_ia_ranges;
- 
--	if (queue_is_mq(q))
-+	if (queue_is_mq(q)) {
-+		lockdep_assert_held_read(&q->tag_set->update_nr_hwq_lock);
- 		elevator_set_default(q);
-+	}
- 
- 	blk_queue_flag_set(QUEUE_FLAG_REGISTERED, q);
- 	wbt_init_enable_default(disk);
-@@ -1069,8 +1071,10 @@ void blk_unregister_queue(struct gendisk *disk)
- 	kobject_uevent(&disk->queue_kobj, KOBJ_REMOVE);
- 	kobject_del(&disk->queue_kobj);
- 
--	if (queue_is_mq(q))
-+	if (queue_is_mq(q)) {
-+		lockdep_assert_held_read(&q->tag_set->update_nr_hwq_lock);
- 		elevator_set_none(q);
-+	}
- 
- 	blk_debugfs_remove(disk);
- }
-diff --git a/block/blk.h b/block/blk.h
-index 105fff157bfb..611a2029c8f6 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -373,9 +373,12 @@ bool blk_bio_list_merge(struct request_queue *q, struct list_head *list,
- bool blk_insert_flush(struct request *rq);
- 
- void elv_update_nr_hw_queues(struct request_queue *q,
--		struct elv_change_ctx *ctx);
--void elevator_set_default(struct request_queue *q);
--void elevator_set_none(struct request_queue *q);
-+		struct elv_change_ctx *ctx)
-+	__must_hold(&q->tag_set->update_nr_hwq_lock);
-+void elevator_set_default(struct request_queue *q)
-+	__must_hold_shared(&q->tag_set->update_nr_hwq_lock);
-+void elevator_set_none(struct request_queue *q)
-+	__must_hold_shared(&q->tag_set->update_nr_hwq_lock);
- 
- ssize_t part_size_show(struct device *dev, struct device_attribute *attr,
- 		char *buf);
-diff --git a/block/elevator.c b/block/elevator.c
-index 66edf1a5768a..1370e36babb5 100644
---- a/block/elevator.c
-+++ b/block/elevator.c
-@@ -560,6 +560,7 @@ EXPORT_SYMBOL_GPL(elv_unregister);
-  * to restore the old io scheduler, so leaving the io scheduler being none.
-  */
- static int elevator_switch(struct request_queue *q, struct elv_change_ctx *ctx)
-+	__must_hold_shared(&q->tag_set->update_nr_hwq_lock)
- {
- 	struct elevator_type *new_e = NULL;
- 	int ret = 0;
-@@ -626,9 +627,12 @@ static void elv_exit_and_release(struct elv_change_ctx *ctx,
- 
- static int elevator_change_done(struct request_queue *q,
- 				struct elv_change_ctx *ctx)
-+	__must_hold_shared(&q->tag_set->update_nr_hwq_lock)
- {
- 	int ret = 0;
- 
-+	lockdep_assert_held(&q->tag_set->update_nr_hwq_lock);
-+
- 	if (ctx->old) {
- 		struct elevator_resources res = {
- 			.et = ctx->old->et,
-@@ -651,6 +655,7 @@ static int elevator_change_done(struct request_queue *q,
-  * Switch this queue to the given IO scheduler.
-  */
- static int elevator_change(struct request_queue *q, struct elv_change_ctx *ctx)
-+	__must_hold_shared(&q->tag_set->update_nr_hwq_lock)
- {
- 	unsigned int memflags;
- 	struct blk_mq_tag_set *set = q->tag_set;
-@@ -703,6 +708,8 @@ void elv_update_nr_hw_queues(struct request_queue *q,
- 	struct blk_mq_tag_set *set = q->tag_set;
- 	int ret = -ENODEV;
- 
-+	lockdep_assert_held_write(&q->tag_set->update_nr_hwq_lock);
-+
- 	WARN_ON_ONCE(q->mq_freeze_depth == 0);
- 
- 	if (ctx->type && !blk_queue_dying(q) && blk_queue_registered(q)) {
-@@ -734,6 +741,8 @@ void elevator_set_default(struct request_queue *q)
- 	};
- 	int err;
- 
-+	lockdep_assert_held_read(&q->tag_set->update_nr_hwq_lock);
-+
- 	/* now we allow to switch elevator */
- 	blk_queue_flag_clear(QUEUE_FLAG_NO_ELV_SWITCH, q);
- 
-@@ -766,6 +775,8 @@ void elevator_set_none(struct request_queue *q)
- 	};
- 	int err;
- 
-+	lockdep_assert_held(&q->tag_set->update_nr_hwq_lock);
-+
- 	err = elevator_change(q, &ctx);
- 	if (err < 0)
- 		pr_warn("%s: set none elevator failed %d\n", __func__, err);
--- 
-2.53.0
-
+> 
+> Best regards,
+> -- 
+> Michal Wilczynski <m.wilczynski@samsung.com>
+> 
