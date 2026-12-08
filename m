@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713754;
-	b=Hd2Pc9xbhrCx2ar877QBXbfHeHZnkw85tzF1kY7QrMe0WWLWlg1kc3TZPFEEpGzNwAtu
-	 miqvcIb7nHfbtPR6TZKHYS6UBMx8q1A+c8akXmgKWByFpdcUlUDk9BiwSYs++2ioqrqr/
-	 soaQ6agjUGkACN5910951V7T78LC58BwkaYXAkM2V0fV5pt0kNvqgYeKFf+lG1XTKElWZ
-	 TsY/uzDb7E/ZBlF2C73EoQCwIOGd5KX3CbaTYSnkU81BhDowkKXY/Ej93QrZtGLxC3lmN
-	 /uQ+O9hpzdmtxeBg6cqVbrtRid+jAoPsL1XL08ekABJlVjiATl2IbfwAsauOkw/XamQ==
+	t=1796713762;
+	b=LDAxdNd4sVk1CLTbhjJ2O9X33OZK+tizfI34ofcfLvmlUzqVwoxNQck7GOktLLKdKJ/0
+	 cY7euwbiBg+fVt1el+IvhdW/KQJY7z9kNYz2TvoLaZplvwJ3RQ6LjN/oBBTfMkE8C52wl
+	 5JEzLf5UoOlowMWdCWH+6PFLHD952s7FgELFWYFbUyOo1EUoE9xB/s8JbqhWPXO8J9SuM
+	 GU3pe+ewfBjsa3Smha/1lbnGmYmGStEEILf+5cu+YKWgJLvOtfI9SZjjAmIdBWqlWNHwl
+	 HM5HbG9zggRXTVSXrY15RWOsHKVf9S+pQfHp3gmTz443sCHx3ucoCuIbyZZao3QfnjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713754;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:X-Lms-Return-Path:
-	 X-Original-From:To:Cc:Subject:Content-Transfer-Encoding:From:Date:
-	 User-Agent:Mime-Version:In-Reply-To:Content-Type:References;
-	bh=pJynuqwgMI795QkpNCMW0mM3b9BvZ2aFS0GV8Yh0n+o=;
-	b=Jn4xaNyw1Jt7NMiMNkWJ432YKQ4XlfmncV1XraTbbEqHOFFdRpFYwaa2uWbr/ZjnUNR4
-	 MtKpQ8XxCcqeGvN2kdFCLedL0KxObqFbHHV7gvR39GU54Cn3KfLAczQIjyFclxmuBoJC3
-	 WFI/gRvHgtOMMx7mUq06Qh+Sc3Q7DfPkWCtE1U1CvlTy54Llc7JUngyHu+5X73i2dBkd4
-	 /hlGRC2EBniif9bp0PFnRWhmPZuJfn3+uiTXZCbmWZFZoUqg9RcdEANn1m3H0XcSdlVoy
-	 64S2yeFPbPRX8ZRSZbSDj2ELIWBcvfJLkTmZctIDnc+ZEsE/U5UTR08iccI8ET9NPSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713762;
+	h=DMARC-Filter:DKIM-Signature:User-Agent:Content-Type:Date:
+	 Content-Transfer-Encoding:X-Original-From:X-Lms-Return-Path:
+	 Mime-Version:Cc:Subject:To:Message-Id:In-Reply-To:References:From;
+	bh=IjvQJTB0toa/sJhCLRFhbeArK2d/9+CvDSPAXiicySA=;
+	b=YTU53iu/marqyNuRf+/fsmvez4y3oq1Ue7zZbtyn4TpAAehijhdpFYqPJNosBz9f+JPM
+	 k7XsxomwMmkIORsT/40RU786ZXqwOOKtINoKQrG3B6ANO/lHBl6t6ggwsjyirW24S4cA8
+	 nFnznGWhn+EmPO1AfEFc7e3xhZsBAB5rozceg6rzc4lZaLhSS9PYpdl/e19nKMbWxLwnd
+	 PEUg64B6jy4AYY4aUt1wRkedufROIFFj+h3IHb+zqb8Fc1BOjBkemrJFSM/XgIFtZVsxF
+	 e7/YlNxLOpz+fFI7cVP4IsoLqRaDQom8ximuX1XfLztoDXdFqCmDqV/4jQ96RlxVPCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H1rNaajJ;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=pPRmtoJo;
 	arc=none smtp.remote-ip=209.127.230.114
 Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFE6606A330
-	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 07:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FFE6606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA3F606A692
+	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 07:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA3F606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=H1rNaajJ
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=pPRmtoJo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796713745; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796713755; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=pJynuqwgMI795QkpNCMW0mM3b9BvZ2aFS0GV8Yh0n+o=;
- b=H1rNaajJ6Gp8YMxD2GCbo7p9E9SL9wSCfymXXgk9q4BAMI0MUUAoiGVdXCimD0nrzegQ/G
- uxGySarv9MXNGZtqGNAHbhUs43hXK6Tbvq19Y4wC3yXFHjAzITfPPYqaMErrajdoxtojYi
- lwTG1IIQIIxzPZcldbqp0prWi+5OckD6W+7YCpNvCmWhppM7iYQQMDaJ2nvZjbteXLQfxx
- hhq/sBgQ81p83yTj3OXpF/gLJt54J0VabI3NgTzApazw2dMBd26nHd4U2H6MV8Uk6sehhf
- yW/To9MiYqjtZhJt+lbmOlTdmJdyPWWo4ECOpGXUNx3Onagxl4O0xfLuscftow==
-Message-Id: <6cbf0581-2278-4983-9d09-f3fdae45d1fa@bytedance.com>
-X-Lms-Return-Path: <lba+26b17ad0f+64fd3b+vger.kernel.org+changfengnan@bytedance.com>
-X-Original-From: Fengnan <changfengnan@bytedance.com>
-To: "Tejun Heo" <tj@kernel.org>
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Josef Bacik" <josef@toxicpanda.com>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>
-Subject: Re: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
-Content-Transfer-Encoding: quoted-printable
-From: "Fengnan" <changfengnan@bytedance.com>
-Date: Tue, 8 Dec 2026 15:08:50 +0800
+ bh=IjvQJTB0toa/sJhCLRFhbeArK2d/9+CvDSPAXiicySA=;
+ b=pPRmtoJoz37m6dLHjAGGxZBxYI2+whzZfWJLGC0FAECC9lFEgyxQUvqXjIAi9QkTdoLr9S
+ ZjjrCnlgAPGNPUtvPIDQ+tASzdKNrd/zFtdj+SflXmgaTztOsORHumR2bUz4FsJDj9W5T8
+ 82c7d91th8KEjxCifFySLGCaaqvxy3ri4Dm+42igXrxMJO/yT6yi45FlXQlPCB3LF760A4
+ xcMScWWYUNqSQ/XCKTrHOpygTkw8c5/gu0JYGHlGr0By3YLYKtnw2Ccgka8S/itms5uZmv
+ htKYJ24dQOLRmY24ChJjd+vopb+9i3TfkwKb/GVgnjnumGr3EC4zHFWMGHt8qw==
 User-Agent: Mozilla Thunderbird
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 8 Dec 2026 15:08:59 +0800
+Content-Transfer-Encoding: quoted-printable
+X-Original-From: Fengnan <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b17ad19+2f3b3d+vger.kernel.org+changfengnan@bytedance.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -65,85 +58,176 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <5f07fab20114f1acef8f9c8cfde817d3@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-References: <cover.1796614246.git.changfengnan@bytedance.com> <5f07fab20114f1acef8f9c8cfde817d3@kernel.org>
+Cc: <linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>
+Subject: Re: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
+To: <yukuai@fygo.io>, "Jens Axboe" <axboe@kernel.dk>, 
+	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>
+Message-Id: <0709f9eb-d562-4825-9806-fcd1b5f709cf@bytedance.com>
+In-Reply-To: <c847e709-7a5a-4661-b760-1cc920cf6628@fygo.io>
+References: <cover.1796614246.git.changfengnan@bytedance.com> <c847e709-7a5a-4661-b760-1cc920cf6628@fygo.io>
+From: "Fengnan" <changfengnan@bytedance.com>
 
-Hi Tejun,
+Hi Kuai:
 
-=E5=9C=A8 08/12/26 09:42, Tejun Heo =E5=86=99=E9=81=93:
-> Hello, Fengnan.
+=E5=9C=A8 08/12/26 09:55, yu kuai =E5=86=99=E9=81=93:
+> Hi,
 >=20
-> On Mon, Dec 07, 2026 at 06:16:43AM +0000, Fengnan Chang wrote:
->> As reported
+> =E5=9C=A8 2026/12/7 14:16, Fengnan Chang =E5=86=99=E9=81=93:
+>> Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
+>> BLK_CGROUP=3Dy is on in every MEMCG=3Dy build with BLOCK=3Dy.  As report=
+ed
 >> earlier (see Link below), that costs IOPS on single-core io_uring 4K
 >> random reads: in the tests below, v7.4-rc4 with that commit reverted and
 >> BLK_CGROUP=3Dn gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
 >> reduces that cost.
->=20
-> A bigger point. While the root blkcg is the only one, can't most of this =
-be
-> turned off with a static key? Skip the association and leave bio->bi_blkg
-> NULL until the first non-root blkcg is created, and treat NULL as the roo=
-t
-> blkg where it's used. It's fine to have some inaccuracies when the first
-> blkcg comes online. That should remove most of the overhead when blkcg is=
-n't
-> in use.
-
-Agreed. I'll add this in v2. But it doesn't help once there is a non-root b=
-lkcg,
-e.g. on container hosts, so I'd like to keep the active-path changes as wel=
-l.
-
->=20
+>>
 >> Patch 1 lets bio_associate_blkg() find and reference an existing blkg
->> inside a single RCU read section.
->=20
-> This adds a fast path next to the existing one. blkg_tryget_closest() sti=
-ll
-> has its own RCU lookup and a miss in the new path repeats it, and the roo=
-t
-> and non-root cases are now told apart in two places. Can you restructure =
-the
-> existing path so that there's one lookup path which does this, instead of
-> two parallel ones?
-
-Yes, I'll restructure it.
-
-
->=20
->> Patch 2 sets the blkg lookup hint
+>> inside a single RCU read section.  Patch 2 sets the blkg lookup hint
 >> when the I/O path creates a blkg, so the radix tree walk is skipped; the
->> hint still covers only one disk per cgroup.
->=20
-> It'd be better to keep the hint more up to date. With this, it's set only
-> when the I/O path creates a blkg and never follows which blkg is actually
-> being looked up.
-
-Right, I avoided updating blkcg->blkg_hint directly in blkg_lookup()
-because blkg_destroy() relies on queue_lock to prevent a destroyed blkg
-from being written back after it clears the hint.
-
-However, Yu Kuai's v4 series [1] removes blkg_hint and the radix tree,
-and stores the blkcg in the bio instead of the blkg.  I posted numbers
-for it in my reply to Kuai.  The static key and patch 3 make sense
-either way, but patches 1 and 2 would have to be redone on top of it.
-Do you want v2 based on v4, or on the current code?
-
-[1] https://lore.kernel.org/all/20260920092351.2434283-1-yukuai@kernel.org/
-
->=20
->> Patch 3 checks bio/request
+>> hint still covers only one disk per cgroup.  Patch 3 checks bio/request
 >> adjacency before the more expensive blk_rq_merge_ok(); it touches only
 >> block/blk-merge.c and doesn't depend on the other patches.
+>>
+>> Test setup: 2x Xeon 8457C, PREEMPT_RCU, t/io_uring 4K random reads
+>> pinned to one CPU, raw NVMe block device (polled QD512 and IRQ QD128),
+>> and polled QD512 on ext4 and xfs files, from the root cgroup and from a
+>> non-root cgroup (blkio on v1, io controller enabled on v2).  All kernels
+>> were built with the same compiler (gcc 8.3): v7.4-rc4, rc4 plus patch 1,
+>> 1-2 and 1-3, and rc4 with that commit reverted and BLK_CGROUP=3Dn, witho=
+ut
+>> and with patch 3.  Each comparison uses two boots of each kernel
+>> (forward and reverse kernel order), with 3 runs per case per boot.  The
+>> averages of the two boots are mostly within 0.5% of each other (at most
+>> 2.1% apart).  Instructions per I/O were taken with perf stat on the test
+>> CPU.  The per-patch numbers in the patches are each against the previous
+>> kernel.
+>>
+>> Whole series, IOPS change against v7.4-rc4:
+>>
+>>                        non-root cgroup      root cgroup
+>>                         v1       v2         v1       v2
+>>    raw bdev, polled  +10.9%   +10.6%      +5.0%    +4.7%
+>>    raw bdev, IRQ      +6.6%    +5.1%      +3.6%    +3.0%
+>>    ext4, polled       +7.9%    +7.6%      +3.3%    +2.8%
+>>    xfs, polled        +6.0%    +6.2%      +3.5%    +3.9%
+>>
+>> Patch 3 isn't specific to BLK_CGROUP, so to see what BLK_CGROUP=3Dy stil=
+l
+>> costs, this compares the series against v7.4-rc4 with that commit
+>> reverted, BLK_CGROUP=3Dn and patch 3 applied:
+>>
+>>                        non-root cgroup      root cgroup
+>>                         v1       v2         v1       v2
+>>    raw bdev, polled   -1.1%    -2.5%      -1.4%    -1.0%
+>>    raw bdev, IRQ      -2.6%    -4.1%      -2.8%    -2.3%
+>>    ext4, polled       -2.9%    -1.2%      -2.8%    -0.2%
+>>    xfs, polled        -2.8%    -3.4%      -1.5%    -1.2%
+>>
+>> On BLK_CGROUP=3Dn, patch 3 alone gives 1.5-1.8% on raw bdev IRQ, 0.6-1.3=
+%
+>> on ext4 and about 2% on xfs; raw bdev polled doesn't change measurably.
+>>
+>> The v1 ext4 numbers are less certain than the rest.  When the kernel
+>> with the whole series was tested again, its v1 ext4 IOPS were 2.4% lower
+>> at the same number of instructions per I/O, and I don't know why.  The
+>> table against v7.4-rc4 and the numbers in patch 3 have the higher
+>> result, the table against BLK_CGROUP=3Dn has the lower one.  With the
+>> lower one, patch 3 would gain only 0.1-0.3% on v1 ext4 instead of
+>> 2.6-2.7%.
+>>
+>> Step by step, raw bdev polled against BLK_CGROUP=3Dn without patch 3:
+>>
+>>                        non-root cgroup      root cgroup
+>>                         v1       v2         v1       v2
+>>    v7.4-rc4          -11.1%   -12.0%      -6.5%    -6.6%
+>>    patches 1-2        -4.9%    -5.8%      -4.9%    -4.6%
+>>    patches 1-3        -1.4%    -2.7%      -1.9%    -2.2%
+>>
+>> What is left in a non-root cgroup on v2 is spread over several places.
+>> In the raw bdev polled profile, finding the css and the blkg takes about
+>> 2.0% of the cycles, the io controller's per-bio iostat update about 1.3%=
+,
+>> and rcu_read_lock()/rcu_read_unlock() about 1.2% more than with
+>> BLK_CGROUP=3Dn.
+>>
+>> Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@by=
+tedance.com
+>>
+>> Fengnan Chang (3):
+>>    blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+>>    blk-cgroup: set the blkg lookup hint when the I/O path creates a blkg
+>>    block: check request adjacency before blk_rq_merge_ok()
+>>
+>>   block/blk-cgroup.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
+>>   block/blk-merge.c  | 11 +++++++++--
+>>   2 files changed, 54 insertions(+), 3 deletions(-)
 >=20
-> This one looks fine to me.
+> Does following patchset fix this performance problem? IO fast path no lon=
+ger create
+> or reference a blkg anymore:
+>=20
+> [PATCH v4 0/3] blk-cgroup: store blkcg in bio before blkcg_mutex=20
+> conversion - Yu Kuai <https://lore.kernel.org/all/20260920092351.2434283-=
+1-yukuai@kernel.org/>
+>=20
+I rebased v4 onto v7.4-rc4 and tested it side-by-side against v7.4-rc4
+and this series (same setup, gcc 8.3, BLK_CGROUP=3Dy with no blkcg
+policies, 2 boots per kernel and cgroup version).
+
+IOPS and instructions/IO vs v7.4-rc4 (cgroup v2):
+
+                         non-root cgroup                root cgroup
+                      v4         this series         v4         this series
+  raw bdev, polled   +0.1% (-120)  +10.1% (-290)   -1.3% (-62)   +4.4% (-18=
+6)
+  raw bdev, IRQ      +1.9% (-116)   +5.2% (-272)   +0.6% (-74)   +2.6% (-16=
+0)
+  ext4, polled       +0.8% (-116)   +7.5% (-338)   -0.8% (-67)   +2.9% (-17=
+2)
+  xfs, polled        +0.7% (-122)   +5.4% (-278)   -0.4% (-70)   +3.0% (-15=
+8)
+
+cgroup v1 shows the same picture: v4 is +1.0% to +2.8% in non-root (-148
+to -168 insns/IO) and -1.4% to +0.9% in root (-64 to -69).  The two
+v7.4-rc4 boots on v1 differ by up to 3.7%, so the instruction counts are
+the better measure there.
+
+Perf profile (v2 raw bdev polled, non-root, self % of cycles):
+
+                                           v7.4-rc4  this series     v4
+  __rcu_read_lock                            1.33%      0.55%      1.22%
+  __rcu_read_unlock                          2.60%      1.46%      1.93%
+  bio_associate_blkg                         1.07%      1.11%        -
+  bio_associate_blkg_from_css                1.02%        -          -
+  __radix_tree_lookup + radix_tree_lookup    0.84%      0.73%        -
+  blk_cgroup_bio_start                       0.71%      0.98%      1.76%
+  __css_rstat_updated                        0.25%      0.30%        -
+  bio_associate_blkcg                          -          -        0.55%
+  bio_associate_blkcg_from_css                 -          -        0.52%
+  bio_put_blkg_ref                             -          -        0.19%
+  blk_rq_merge_ok                            1.13%        -        0.99%
+  blk_integrity_merge_bio                    0.22%        -        0.19%
+
+So v4 saves instructions, but recovers little of the IOPS.  What is
+left, from the profile and the code:
+
+- For every non-root bio on v2, blk_cgroup_bio_start() now enters RCU
+  and does an rhashtable_lookup(), and goes from 0.71% to 1.76%.
+- A non-root bio on v2 still enters 4 RCU read sections
+  (bio_associate_blkcg(), css_tryget_online(), blk_cgroup_bio_start()
+  and css_put() in bio_endio()), against 6 in v7.4-rc4 and 2 with this
+  series.
+
+
+Patches 1 and 2 here conflict with v4.  If v4 goes in first, I can redo
+the fast path work on top of it.
 
 Thanks.
+Fengnan
 
+
+> It's been a while, I'll resend this reviewed set soon.
 >=20
-> Thanks.
->=20
-> --
-> tejun
+>>
