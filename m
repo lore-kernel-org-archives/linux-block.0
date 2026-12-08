@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725445;
-	b=dvzydmhppRbzK/v07dh024bVYRMvnbhvOSl+t24VIIvvHKzKrsx/fzL8BpU2Hm/Kq1Jc
-	 YX73zxevxobgSQarQtZNP/OqjK41E1Fv5/e6JxKW/7wWMyrnhUea+/RmamvPINNYhr+SD
-	 mL3ntPNaDPh59tMTqetCE3sxLdZtrn4hAMCpop08ebnEdTXWZVNzuS19srEY5r7IOALB/
-	 /nPoCucadwevfAeAp1baMkI3vex7L7Gj0o8jUjIGyBuP+lUSPayuOEGbdtIXNAo6x9crQ
-	 0xiM+ZFxCNgQIeOu8nSkg/CYAN7rDH7SHRtlRap1ez6eBxXckup07alsS7hB79D8dxw==
+	t=1796727012;
+	b=4tSB08VfWvceBL8Wne1gDWMibXlqwSCpP0knAul+SRXTc6xT9mjH1LfvdwFVCe+A6E8n
+	 ujJynvWEpZlARqpSi/NvcfiGAacqLhmnfpnFR0XircVKPqVuzQOxet9zqnqZt6A3WFk4W
+	 btTwRGh30sSQpkwnXaNfY9uhuxXkG9bGWFX/+DonnrhcERhWHh+v2ftncJAk1OzHiDIKa
+	 9bfo4ndQ9nKfqLy9gHmgbl0Wx9kqlC+W6/3XlB/7q6WDYHYR+MPglOQSJ4BzKWvDmXH/8
+	 umfG0Uxzko3kkZ7/d6ALZBNxClA0s8F9gzQYUGErgIm6y4Vn9YSn1UBmEwp52rsXGZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725445;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=joouGSakZzTO+fjjs/9KfLkKWAIhLxLYaV5AIzz7wGU=;
-	b=mvQ6YIT9NAOCsvuZ/A4khC9fFOOmZOtTb0bxIJ3CnkniBwJpqAUJWdL0w2+FmkzSDI9X
-	 l/o2sDhNkG8VQUdj9ssAxvdZ6XlgGW5nT6wOAl/ncF7A8eMpHbPXEYhMOGVLBEFkRVG4N
-	 e87ft86Y9n0o/GfncQMUqKAYvzOLx1q8CsrJav6h9hCwAN1PrB8psckqIp5fM+Yfumppl
-	 UfvC4KHTq8nglUus/z2DC9YBDTnmmtW7/SKGXFjilSWf22Cs+iBGo4E7cfV2lRbdi4ffj
-	 Le2ZrCeTbq/KmywN86YKZqjQGbog3aeFECVIG9sz3b68IgHe6+6kRdZh+ZoCIo0Zajg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727012;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=eSQSnfQHQMMwDPs4DXNZcz8rX3CDfoj+cF+utIUqAs0=;
+	b=d8wSoRJKs61o8m8s6UGfz8bBA1zctT2WlZfsP8Kw7CPFuzEf7VSPBFSWiVfU4P9RGq+s
+	 2Xo2fEuGm57g6tntHk3N8vdoVM6gOtqQSCDPp08gNL0Kb7FRPxpPprnxEPFgwh+oIK40n
+	 UtxnSs64cW6XMHugnKVtg1McGdAJmwKHxgQGT2OU7dyRCPLDSh6VQymSRbmOlz60TdDCo
+	 nzSlNXks50g2EXvUJNs/HmmRyq6+z1Ii7BDLa9mHjJD12V/H/qf0APwnlrlthn6ZeLQq/
+	 pcKAWuHfpi2MCx/fikfbCqC6Zu5k2VB6R3mLzsDQFB+qnVLF81XYJC3WO19sA0bfsMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f/kHQVZT";
-	arc=none smtp.remote-ip=209.85.161.44
-Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4138606A31D
-	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 10:24:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4138606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f/kHQVZT
-Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71ad099391dso283466eaf.3
-        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 02:24:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796725444; x=1797330244; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=joouGSakZzTO+fjjs/9KfLkKWAIhLxLYaV5AIzz7wGU=;
-        b=f/kHQVZTQsrzu7nZq6XXl1rPlKr+mWtKrDweTKA8K3I729FnI8yvclcC+TwhyLAc8C
-         kLRoujqhgraQe8iPBMf5SaxYq9ENfxBGI81b3Inm5xgWXmhCM6LY88NAv3M/JyrU8YRP
-         lLcw8VPoN3tv+sNjuRoDnPfCf9RhrUoc+b9+OmONJpNm7xvSqYNLPB/x8Sbw4frX7Bm6
-         KcM79vf8zE7C/s9NX+lr4AeGuGhTxl76tmy/mihBgxlYpvFTP1W87coa5yDHQTeF26AK
-         DpEzign9UdFMfs//xOrH2WWp59VvFDGSpQedGEHddEJfWBFP09dcA1CM+Ie+wCy66nKh
-         D5EA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45360606A32D
+	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 10:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45360606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8628955a085so5476323a34.3
+        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 02:50:11 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796725444; x=1797330244;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=joouGSakZzTO+fjjs/9KfLkKWAIhLxLYaV5AIzz7wGU=;
-        b=htMZte7W52H+qqopPYBZx1efE5dATRCCCAJ3isVBbosHxbwV/WYNSxNebeJjNWJmXV
-         prBebr4/zRU/r83z+vrNik2XEpUd2udYC7dG+EaJhR65JMNK0GQccg1fyWtCKpH6eUNZ
-         QLnzZ4o1nV5VmgU0TfamQJzplP97euVw9a73GVRocllLfreMn2k3oiuRPB8N3cRRzlPQ
-         yEyXZ1VJL4O0u07FuxD32mxuZ6Sriv4WuF3JBjFTmzCho3BRN2cIk5B6P1yuRNHf/YW3
-         uI78DgqkvAJ0Kzx9KnkMhAtOMoXZvklYnMQhBd8f1/6tos88bAyEmnur+Y536RS4hRQ0
-         k3sA==
-X-Forwarded-Encrypted: i=1; AL+hErEwOVVAg13tXYYtnrNDETZPYKAJlVhUFk/3nRWiPgZXqdcYIY/Y45zXySbxQIUFoE9UH+qWJ9iu0LvzGw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/QaWmqk/IVwkSRu774iaqOcg3Vc2aTlp+Kcw2T5waU80VSoOG
-	zuTNu5fEyqo/eRu7LCtGhWN6PTi2py1vCSTGKAGrRwz0gRh80uqk6ENX
-X-Gm-Gg: AZFdTZdlNCpoGDlgUlsLFrAx7W6ERh/K0d87D6dOz3lFewnokK4oxyA60vWaj7Z6BZW
-	Po8h9Vo+PguMSnqMkjzQIAa8+JyRe/sxEqlI2ylSYKnGsKXmq/f41Im3d2pMjfwFlLNFtVPTMnG
-	vFJfBZ5MQgwGMn1TYzUbRDnUqvl6wyXHWzb0SGwmnpBGbEkzMs2gUpmJF9716dOf7iLOa5OuNX9
-	q/kCff2lhXFuGPlFQjHwqC351TJbqe+kDbO3u10SPjd96bP5WVNxf5HXQtLvUU1CguUQY++1Y+n
-	Heeg8l09bc+05szypZuXClwAi1xvYI4yrG5Eui+uU6pnuKKlB0ES90gbpQ/oMvuVnyylAWTWnwg
-	O+MUa6X2h8F7T2hxyxyvAw/d8N1jjSpKaNboXUWLHJmBJA3IEBDXsk/xx5ejLpG8lH2QdV1U8hd
-	x46VGyFWUabgB8KBAsq1OoETAxhmnsoMm8s0+qGg7ctih2F1pnYmXuMbiL2Hx/UpAGvgp4ItVP8
-	g6NDh7zRKvpcHbbV+GSd8HuID0hKoZpkDlw/DJvfXq+1rQLX95KaLT2T0m1t2YXRxB3Dt471enH
-	ymQbo86ZeM7r0Z9J7Ivs/XMD7mX5n4WNO4sjYd3H+exSH5YFDzUUVeYWg0gGaTLuqyk460wgsgD
-	Z1AIhoXFREiHe4/W0sxtsukONjlMiqzeHkVlM03Fz7OAsbzCuYC/AAyydDw==
-X-Received: by 2002:a05:6820:81e:b0:71b:7e60:c346 with SMTP id 006d021491bc7-71bf22c8332mr11308170eaf.70.1796725443693;
-        Tue, 08 Dec 2026 02:24:03 -0800 (PST)
-Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c097ada5sm9221935fac.12.2026.12.08.02.24.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:24:03 -0800 (PST)
-From: Ming Lei <tom.leiming@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org
-Cc: Ming Lei <tom.leiming@gmail.com>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 2/2] selftests: ublk: cover logical block size limits in SET_PARAMS
-Date: Tue,  8 Dec 2026 11:23:48 +0100
-Message-ID: <20261208102350.744321-3-tom.leiming@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208102350.744321-1-tom.leiming@gmail.com>
-References: <20261208102350.744321-1-tom.leiming@gmail.com>
+        d=1e100.net; s=20260707; t=1796727010; x=1797331810;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=eSQSnfQHQMMwDPs4DXNZcz8rX3CDfoj+cF+utIUqAs0=;
+        b=yj45QdQGhQ6crVfMj92blKg2rRbw/b5wHmURXrhgBOKFvOZwwH2y2ARwJdTY/UQiM+
+         AoZQYU92h0kORXkut+Dwy9DW9CFdW/17lFHOfbKCrv2ch11BEe2tmhriKvBOajPvjXs6
+         0RqCnEXTdIdnQ/K2Wu7X54MF5EtJXPLgOr9Jf+EZ/cqSn+gVj5DF2Mgt42cjws2bcyHl
+         Ncv4Zi+cVYBPWdxSVt5Phpey7hu7vQSGVfGeN2qVQPhzckiqPyXFhyfItkkQsED5iMXe
+         agV6FJNMs78NytRr1rej45tt6tuNfDPqQPIIDQxJleOcJCEFGfRcGn5/RGYt/1rwzbpy
+         6JKA==
+X-Forwarded-Encrypted: i=1; AL+hErFxiz/V9J2DslElJnqEVfkau+lAZJVwfbCRbTBvQiZ7FpctRAs3UU4LuaS5fRXYb/w1cZFghnlCK8JQgA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2/psqw+8vb2o7u0IlaOLq4oQo807Cw1whO+P6XAf6q+TyuMQ5
+	cfAmdLMZJ0Dp2dnfdQOGikJ2wPa5ijUxNdHOQNy3ZiloNd6k8KAppf9ZZIjlYOH0gEI47//6Xo8
+	WtDI5Xjb/WGcDcHplwDUKTcwwH5etfDFm7KGfYKXZy4FXwAhTLtjV6+fRTI8=
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,67 +58,83 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1307:b0:57f:d85:2393 with SMTP id
+ 5614622812f47-57f203ed49cmr13909131b6e.8.1796727010371; Tue, 08 Dec 2026
+ 02:50:10 -0800 (PST)
+Date: Tue, 08 Dec 2026 02:50:10 -0800
+In-Reply-To: <20261201204920.2835539-1-ville@vmb-tech.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b17e0e2.5bcce40b.3b9993.009e.GAE@google.com>
+Subject: [syzbot ci] Re: loop: retry short writes
+From: syzbot ci <syzbot+cib4aae16b171b55b8@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, bvanassche@acm.org, christian@brauner.io, 
+	hch@infradead.org, linux-block@vger.kernel.org, ville@vmb-tech.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Check that SET_PARAMS rejects a logical block smaller than 512 bytes,
-one bigger than the block layer limit, and max_sectors smaller than
-one logical block, and that a 64K logical block is accepted when the
-kernel supports it (THP enabled, or 64K pages).
+syzbot ci has tested the following series
 
-Also teach 'kublk features' about UBLK_F_LARGE_BLOCK_SIZE.
+[v3] loop: retry short writes
+https://lore.kernel.org/all/20261201204920.2835539-1-ville@vmb-tech.com
+* [PATCH v3] loop: retry short writes
 
-Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+and found the following issue:
+WARNING in lo_complete_rq
+
+Full report is available here:
+https://ci.syzbot.org/series/1a1857f9-8b9e-456f-81c9-74349d0cb105
+
+***
+
+WARNING in lo_complete_rq
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      e85a061b9d58c0d3b4d00d15362e07882475d19d
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/860e42ea-6464-489c-aae1-1e76b01148e9/config
+syz repro: https://ci.syzbot.org/findings/7270bfb5-8a5b-465d-aa34-06fefb182ae1/syz_repro
+
+------------[ cut here ]------------
+!IS_ALIGNED(cmd->ret, SECTOR_SIZE)
+WARNING: drivers/block/loop.c:297 at lo_handle_short_io drivers/block/loop.c:297 [inline], CPU#1: ksoftirqd/1/24
+WARNING: drivers/block/loop.c:297 at lo_complete_rq+0x24a/0x2c0 drivers/block/loop.c:328, CPU#1: ksoftirqd/1/24
+Modules linked in:
+CPU: 1 UID: 0 PID: 24 Comm: ksoftirqd/1 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:lo_handle_short_io drivers/block/loop.c:297 [inline]
+RIP: 0010:lo_complete_rq+0x24a/0x2c0 drivers/block/loop.c:328
+Code: 85 f6 75 d5 e8 47 e8 76 fb 48 89 df be 0a 00 00 00 e9 a0 fe ff ff e8 35 e8 76 fb 90 0f 0b 90 e9 57 ff ff ff e8 27 e8 76 fb 90 <0f> 0b 90 e9 49 ff ff ff 44 89 e1 80 e1 07 80 c1 03 38 c1 0f 8c 05
+RSP: 0018:ffffc900001e7c70 EFLAGS: 00010246
+RAX: ffffffff86523909 RBX: ffff888109279000 RCX: ffff888160475a00
+RDX: 8000000000000100 RSI: 0000000000000100 RDI: 0000000000000000
+RBP: ffff888109279128 R08: 0000000000000100 R09: 1ffff110478c6e84
+R10: dffffc0000000000 R11: ffffffff865236c0 R12: 0000000000001000
+R13: 0000000000000002 R14: 1ffff1102124f225 R15: 1ffff1102124f203
+FS:  0000000000000000(0000) GS:ffff8882a780a000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000561ca6ab8950 CR3: 000000017326c000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ blk_complete_reqs block/blk-mq.c:1242 [inline]
+ blk_done_softirq+0x10a/0x160 block/blk-mq.c:1247
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ run_ksoftirqd+0x36/0x60 kernel/softirq.c:1133
+ smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
 ---
- tools/testing/selftests/ublk/kublk.c          |  1 +
- .../testing/selftests/ublk/test_params_01.sh  | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
-
-diff --git a/tools/testing/selftests/ublk/kublk.c b/tools/testing/selftests/ublk/kublk.c
-index 115f25351d30..b366b7092e8e 100644
---- a/tools/testing/selftests/ublk/kublk.c
-+++ b/tools/testing/selftests/ublk/kublk.c
-@@ -1812,6 +1812,7 @@ static int cmd_dev_get_features(void)
- 		FEAT_NAME(UBLK_F_NO_AUTO_PART_SCAN),
- 		FEAT_NAME(UBLK_F_SHMEM_ZC),
- 		FEAT_NAME(UBLK_F_IO_DESC_SIZE),
-+		FEAT_NAME(UBLK_F_LARGE_BLOCK_SIZE),
- 	};
- 	struct ublk_dev *dev;
- 	__u64 features = 0;
-diff --git a/tools/testing/selftests/ublk/test_params_01.sh b/tools/testing/selftests/ublk/test_params_01.sh
-index 928e72b1035d..aa7da271d6f2 100755
---- a/tools/testing/selftests/ublk/test_params_01.sh
-+++ b/tools/testing/selftests/ublk/test_params_01.sh
-@@ -79,6 +79,29 @@ run_set_params_failure "too large max sectors" \
- 	--max_sectors 2049 ||
- 	ERR_CODE=1
- 
-+run_set_params_failure "logical block smaller than 512 bytes" \
-+	--logical_bs_shift 8 ||
-+	ERR_CODE=1
-+
-+run_set_params_failure "logical block larger than max block size" \
-+	--logical_bs_shift 20 --physical_bs_shift 20 ||
-+	ERR_CODE=1
-+
-+run_set_params_failure "max sectors smaller than logical block" \
-+	--logical_bs_shift 16 --physical_bs_shift 16 --max_sectors 64 ||
-+	ERR_CODE=1
-+
-+# the limit is 64K with THP, otherwise PAGE_SIZE
-+if _have_feature "LARGE_BLOCK_SIZE" &&
-+		{ [ -d /sys/kernel/mm/transparent_hugepage ] ||
-+		  [ "$(getconf PAGESIZE)" -ge 65536 ]; }; then
-+	run_set_params_success "64K logical block size" \
-+		--logical_bs_shift 16 --physical_bs_shift 16 ||
-+		ERR_CODE=1
-+else
-+	echo "large block size unsupported, skip 64K logical block size case"
-+fi
-+
- if _have_feature "ZONED" && _have_feature "USER_COPY"; then
- 	run_zoned_set_params_success "valid zoned params" \
- 		--param_types basic,zoned ||
--- 
-2.56.1
-
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
