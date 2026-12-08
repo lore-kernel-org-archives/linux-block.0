@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713762;
-	b=LDAxdNd4sVk1CLTbhjJ2O9X33OZK+tizfI34ofcfLvmlUzqVwoxNQck7GOktLLKdKJ/0
-	 cY7euwbiBg+fVt1el+IvhdW/KQJY7z9kNYz2TvoLaZplvwJ3RQ6LjN/oBBTfMkE8C52wl
-	 5JEzLf5UoOlowMWdCWH+6PFLHD952s7FgELFWYFbUyOo1EUoE9xB/s8JbqhWPXO8J9SuM
-	 GU3pe+ewfBjsa3Smha/1lbnGmYmGStEEILf+5cu+YKWgJLvOtfI9SZjjAmIdBWqlWNHwl
-	 HM5HbG9zggRXTVSXrY15RWOsHKVf9S+pQfHp3gmTz443sCHx3ucoCuIbyZZao3QfnjA==
+	t=1796714829;
+	b=v7mZ0yE/6MRBusU1JsVH2QhtsQazCVpnFYWzOHnsenE0bZnoFIHdfFu/MHTEXCK1Yv9y
+	 HYr9N4DEN6kQeC7B4FE+bpP7oERK9MKBeiFQD6GsvrpNS6NcyQ+bAijemeh3qY+eCGlC0
+	 kW+3NuhvhL9Yc5wIYI/Qv+KDKdnNpgQrxc/nt3cKC8VUJ0BuBvBXdhk/Pk166cNUUeoIB
+	 XabSsp9kwIP7YFHyUkP3k3XmpSy+4E2UsXQxemTCflmHzDwff/XjgXnP5u/wAR2a7wGHo
+	 spfs6r3XRYqCrDvNogNnZeMdkGgmNAeyoKeRW6bnpxaK/p3R/PlqbzmSeFO7r3/Xsiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713762;
-	h=DMARC-Filter:DKIM-Signature:User-Agent:Content-Type:Date:
-	 Content-Transfer-Encoding:X-Original-From:X-Lms-Return-Path:
-	 Mime-Version:Cc:Subject:To:Message-Id:In-Reply-To:References:From;
-	bh=IjvQJTB0toa/sJhCLRFhbeArK2d/9+CvDSPAXiicySA=;
-	b=YTU53iu/marqyNuRf+/fsmvez4y3oq1Ue7zZbtyn4TpAAehijhdpFYqPJNosBz9f+JPM
-	 k7XsxomwMmkIORsT/40RU786ZXqwOOKtINoKQrG3B6ANO/lHBl6t6ggwsjyirW24S4cA8
-	 nFnznGWhn+EmPO1AfEFc7e3xhZsBAB5rozceg6rzc4lZaLhSS9PYpdl/e19nKMbWxLwnd
-	 PEUg64B6jy4AYY4aUt1wRkedufROIFFj+h3IHb+zqb8Fc1BOjBkemrJFSM/XgIFtZVsxF
-	 e7/YlNxLOpz+fFI7cVP4IsoLqRaDQom8ximuX1XfLztoDXdFqCmDqV/4jQ96RlxVPCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714829;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xfFAGJKyzQQuSSgyijEsOisZdMVjOwHhVcJig4XXY1s=;
+	b=KqldKx7K55UuUAN3eHBO2/DW38SdpujSRU+HcftVc9mBzdGo+2cj744diaB56aurTr2g
+	 b5699mTEWONaElBdW7QvnJmZvbyEIADJODqS1oxZNaT0Gv3GNQD+tVcMH+iWT7V6niVXQ
+	 DOJouqETuQHn6GOucz0Os0oa7HZJt8mr1u9006fb37QF00E/TTJoihexSzQQjZGhFpk0W
+	 woreaXLJYZp05HfXJgJdMxXAgG81nL5e96FwBRElr4fXZ21rY86ZX3Fd5rDV0s/o2gohv
+	 Rm3AgoDpvZer5l9IUq9+LwDe7PKy4uj488QPMnUna3rr/Cuqji735XptlVAkxpploaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=pPRmtoJo;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LtoBdF5x;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA3F606A692
-	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 07:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA3F606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1744B606A32D
+	for <linux-block@vger.kernel.org>; Tue,  8 Dec 2026 07:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1744B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=pPRmtoJo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796713755; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=IjvQJTB0toa/sJhCLRFhbeArK2d/9+CvDSPAXiicySA=;
- b=pPRmtoJoz37m6dLHjAGGxZBxYI2+whzZfWJLGC0FAECC9lFEgyxQUvqXjIAi9QkTdoLr9S
- ZjjrCnlgAPGNPUtvPIDQ+tASzdKNrd/zFtdj+SflXmgaTztOsORHumR2bUz4FsJDj9W5T8
- 82c7d91th8KEjxCifFySLGCaaqvxy3ri4Dm+42igXrxMJO/yT6yi45FlXQlPCB3LF760A4
- xcMScWWYUNqSQ/XCKTrHOpygTkw8c5/gu0JYGHlGr0By3YLYKtnw2Ccgka8S/itms5uZmv
- htKYJ24dQOLRmY24ChJjd+vopb+9i3TfkwKb/GVgnjnumGr3EC4zHFWMGHt8qw==
-User-Agent: Mozilla Thunderbird
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 8 Dec 2026 15:08:59 +0800
-Content-Transfer-Encoding: quoted-printable
-X-Original-From: Fengnan <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b17ad19+2f3b3d+vger.kernel.org+changfengnan@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LtoBdF5x
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B806T1w3557475;
+	Tue, 8 Dec 2026 07:26:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=xfFAGJKyzQQuSSgyijEsOisZdMVjOwHhVcJig4XXY
+	1s=; b=LtoBdF5xcb6CscRvVFZLUnJ4tXzGaUlcuAuv2yxrVWjTjka0Ua4Z6qtd1
+	3BdoPYeDKpjVKhcOYm358ZyTtNq2Q72UbW55Rd05uazn8nKl4AejNMuF3Drp3vOV
+	X0g8OGLRWFwXFB9RIgS5fUg5aZRtTHvgbZNLrkauSyx2YdDX3ZOXMyoFAX9mkJWM
+	os+XXbO4IFaUmoBMa/tXeFS+nTTrsV/y78jh/+bMAl5i9WtRsahzoJSbCLRCdRqX
+	rQSk1ZYLcZUGxbT01kkdWriL0i/dArlPTCwHKukr5uNG1gYzNFBOOpz5Hw0qzoRr
+	fyNtO2QJfBlxaukp0IwAYcBvOuD3g==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71q9pxw-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:26:57 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B82in703029640;
+	Tue, 8 Dec 2026 07:26:56 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxs625-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 07:26:56 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B87QtRc19530282
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 07:26:55 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1FD9D58241;
+	Tue,  8 Dec 2026 07:26:55 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 407DF5823E;
+	Tue,  8 Dec 2026 07:26:51 +0000 (GMT)
+Received: from li-a84c74cc-2b13-11b2-a85c-acdd023f0674.ibm.com.com (unknown [9.61.22.61])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 07:26:50 +0000 (GMT)
+From: Nilay Shroff <nilay@linux.ibm.com>
+To: axboe@kernel.dk, bvanassche@acm.org, hch@lst.de, kbusch@kernel.org,
+        hare@kernel.org, mt4022@columbia.edu, mkhalfella@purestorage.com,
+        josef@toxicpanda.com, tom.leiming@gmail.com, gjoyce@linux.ibm.com
+Cc: linux-block@vger.kernel.org, Nilay Shroff <nilay@linux.ibm.com>
+Subject: [PATCH v3 0/4] block: remove RCU protection and add context annotation
+Date: Tue,  8 Dec 2026 12:56:20 +0530
+Message-ID: <20261208072646.3132859-6-nilay@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -57,177 +90,109 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Cc: <linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Christian Brauner" <brauner@kernel.org>, 
-	"Christoph Hellwig" <hch@lst.de>
-Subject: Re: [PATCH 0/3] blk-cgroup: reduce the per-bio cost of BLK_CGROUP=y
-To: <yukuai@fygo.io>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>
-Message-Id: <0709f9eb-d562-4825-9806-fcd1b5f709cf@bytedance.com>
-In-Reply-To: <c847e709-7a5a-4661-b760-1cc920cf6628@fygo.io>
-References: <cover.1796614246.git.changfengnan@bytedance.com> <c847e709-7a5a-4661-b760-1cc920cf6628@fygo.io>
-From: "Fengnan" <changfengnan@bytedance.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: 95WVnIeC0ZmrR61vRjSu0WvBvBtSL6CK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX4oVdmOZrEiFq
+ lWgFx3LEMy4BJvodCLsJOypibFHxFLpWEuL3asdiL2BdcrAxjBnTwmV5GtWQPiqb1oilCA0XsO8
+ qhH3NsYDw0TcgVSn2mD0i/XnRm5G1C6Y/fU36wnOFSfcUQhSlGoq3gWJYdPyu4nIQqn5+RQU1Ga
+ q0C/io/0L0n2Q6QOzVlbbajVdnpf3XTPsfhAzfDLI3kC58XGkJltYzu7mui8AC1Us93wLWHYveO
+ Fp2TAkqK4K1Bd0UpqH8FvfF0SCm1i8P1oWrDVNpKj4MHWghDY1sfHYtYZ1+6R+3rDu0wLcYJCtZ
+ DM7dZwd2MTrctGVacU7fBeL/WzukhXB23tWmqjIn4G6m11VITdyeL0K/Wl7j+7ChOc0fTZWjtPV
+ ITyVvjHP8g1GntfSArCmYKsN1i9ajtsY54ufKsjxSrOZmmKaMDXRVtWhsetzZqsda6WQakM7kss
+ QefmYMUzALKBMbU8MRQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfX+a0OKTfbrdiA
+ sm2yRyishBetW5fbxqHai7P7wssX6CNEgfy7FWwTEGx7tmI4SiYxsBl5Ux3Rj0sHw/AHbkFbw/O
+ 7N5W9Y002p/GR2XwHZ/kdDEzK8fa6QE=
+X-Proofpoint-GUID: vKYExohFtCo1BVYmjSctpsG1_NvMgHYx
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17b141 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=qS3aW3Pyk9Z_jKbn3KQA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080025
 
-Hi Kuai:
+Hi,
 
-=E5=9C=A8 08/12/26 09:55, yu kuai =E5=86=99=E9=81=93:
-> Hi,
->=20
-> =E5=9C=A8 2026/12/7 14:16, Fengnan Chang =E5=86=99=E9=81=93:
->> Since commit 7693e1350b06 ("memcg: make MEMCG select BLK_CGROUP"),
->> BLK_CGROUP=3Dy is on in every MEMCG=3Dy build with BLOCK=3Dy.  As report=
-ed
->> earlier (see Link below), that costs IOPS on single-core io_uring 4K
->> random reads: in the tests below, v7.4-rc4 with that commit reverted and
->> BLK_CGROUP=3Dn gets 2.3-13.6% more IOPS than v7.4-rc4.  This series
->> reduces that cost.
->>
->> Patch 1 lets bio_associate_blkg() find and reference an existing blkg
->> inside a single RCU read section.  Patch 2 sets the blkg lookup hint
->> when the I/O path creates a blkg, so the radix tree walk is skipped; the
->> hint still covers only one disk per cgroup.  Patch 3 checks bio/request
->> adjacency before the more expensive blk_rq_merge_ok(); it touches only
->> block/blk-merge.c and doesn't depend on the other patches.
->>
->> Test setup: 2x Xeon 8457C, PREEMPT_RCU, t/io_uring 4K random reads
->> pinned to one CPU, raw NVMe block device (polled QD512 and IRQ QD128),
->> and polled QD512 on ext4 and xfs files, from the root cgroup and from a
->> non-root cgroup (blkio on v1, io controller enabled on v2).  All kernels
->> were built with the same compiler (gcc 8.3): v7.4-rc4, rc4 plus patch 1,
->> 1-2 and 1-3, and rc4 with that commit reverted and BLK_CGROUP=3Dn, witho=
-ut
->> and with patch 3.  Each comparison uses two boots of each kernel
->> (forward and reverse kernel order), with 3 runs per case per boot.  The
->> averages of the two boots are mostly within 0.5% of each other (at most
->> 2.1% apart).  Instructions per I/O were taken with perf stat on the test
->> CPU.  The per-patch numbers in the patches are each against the previous
->> kernel.
->>
->> Whole series, IOPS change against v7.4-rc4:
->>
->>                        non-root cgroup      root cgroup
->>                         v1       v2         v1       v2
->>    raw bdev, polled  +10.9%   +10.6%      +5.0%    +4.7%
->>    raw bdev, IRQ      +6.6%    +5.1%      +3.6%    +3.0%
->>    ext4, polled       +7.9%    +7.6%      +3.3%    +2.8%
->>    xfs, polled        +6.0%    +6.2%      +3.5%    +3.9%
->>
->> Patch 3 isn't specific to BLK_CGROUP, so to see what BLK_CGROUP=3Dy stil=
-l
->> costs, this compares the series against v7.4-rc4 with that commit
->> reverted, BLK_CGROUP=3Dn and patch 3 applied:
->>
->>                        non-root cgroup      root cgroup
->>                         v1       v2         v1       v2
->>    raw bdev, polled   -1.1%    -2.5%      -1.4%    -1.0%
->>    raw bdev, IRQ      -2.6%    -4.1%      -2.8%    -2.3%
->>    ext4, polled       -2.9%    -1.2%      -2.8%    -0.2%
->>    xfs, polled        -2.8%    -3.4%      -1.5%    -1.2%
->>
->> On BLK_CGROUP=3Dn, patch 3 alone gives 1.5-1.8% on raw bdev IRQ, 0.6-1.3=
-%
->> on ext4 and about 2% on xfs; raw bdev polled doesn't change measurably.
->>
->> The v1 ext4 numbers are less certain than the rest.  When the kernel
->> with the whole series was tested again, its v1 ext4 IOPS were 2.4% lower
->> at the same number of instructions per I/O, and I don't know why.  The
->> table against v7.4-rc4 and the numbers in patch 3 have the higher
->> result, the table against BLK_CGROUP=3Dn has the lower one.  With the
->> lower one, patch 3 would gain only 0.1-0.3% on v1 ext4 instead of
->> 2.6-2.7%.
->>
->> Step by step, raw bdev polled against BLK_CGROUP=3Dn without patch 3:
->>
->>                        non-root cgroup      root cgroup
->>                         v1       v2         v1       v2
->>    v7.4-rc4          -11.1%   -12.0%      -6.5%    -6.6%
->>    patches 1-2        -4.9%    -5.8%      -4.9%    -4.6%
->>    patches 1-3        -1.4%    -2.7%      -1.9%    -2.2%
->>
->> What is left in a non-root cgroup on v2 is spread over several places.
->> In the raw bdev polled profile, finding the css and the blkg takes about
->> 2.0% of the cycles, the io controller's per-bio iostat update about 1.3%=
-,
->> and rcu_read_lock()/rcu_read_unlock() about 1.2% more than with
->> BLK_CGROUP=3Dn.
->>
->> Link: https://lore.kernel.org/r/20261203130234.3718286-1-changfengnan@by=
-tedance.com
->>
->> Fengnan Chang (3):
->>    blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
->>    blk-cgroup: set the blkg lookup hint when the I/O path creates a blkg
->>    block: check request adjacency before blk_rq_merge_ok()
->>
->>   block/blk-cgroup.c | 46 +++++++++++++++++++++++++++++++++++++++++++++-
->>   block/blk-merge.c  | 11 +++++++++--
->>   2 files changed, 54 insertions(+), 3 deletions(-)
->=20
-> Does following patchset fix this performance problem? IO fast path no lon=
-ger create
-> or reference a blkg anymore:
->=20
-> [PATCH v4 0/3] blk-cgroup: store blkcg in bio before blkcg_mutex=20
-> conversion - Yu Kuai <https://lore.kernel.org/all/20260920092351.2434283-=
-1-yukuai@kernel.org/>
->=20
-I rebased v4 onto v7.4-rc4 and tested it side-by-side against v7.4-rc4
-and this series (same setup, gcc 8.3, BLK_CGROUP=3Dy with no blkcg
-policies, 2 boots per kernel and cgroup version).
+This series removes RCU protection for set->tag_list, as access to
+the list is now serialized using set->quiesce_lock. Both list
+traversal and modification are protected by the appropriate locks,
+making RCU protection unnecessary.
 
-IOPS and instructions/IO vs v7.4-rc4 (cgroup v2):
+The series also removes the unused blk_mq_free_sched_res_batch()
+function and its declaration.
 
-                         non-root cgroup                root cgroup
-                      v4         this series         v4         this series
-  raw bdev, polled   +0.1% (-120)  +10.1% (-290)   -1.3% (-62)   +4.4% (-18=
-6)
-  raw bdev, IRQ      +1.9% (-116)   +5.2% (-272)   +0.6% (-74)   +2.6% (-16=
-0)
-  ext4, polled       +0.8% (-116)   +7.5% (-338)   -0.8% (-67)   +2.9% (-17=
-2)
-  xfs, polled        +0.7% (-122)   +5.4% (-278)   -0.4% (-70)   +3.0% (-15=
-8)
+Third patch in the series adds context annotations to struct
+blk_mq_tag_set and relevant functions to document the locking
+requirements for set->tag_list and set->quiesce_depth. 
 
-cgroup v1 shows the same picture: v4 is +1.0% to +2.8% in non-root (-148
-to -168 insns/IO) and -1.4% to +0.9% in root (-64 to -69).  The two
-v7.4-rc4 boots on v1 differ by up to 3.7%, so the instruction counts are
-the better measure there.
+And the last patch then address locking requirements for the
+set->update_nr_hwq_lock.
 
-Perf profile (v2 raw bdev polled, non-root, self % of cycles):
+Thanks!
 
-                                           v7.4-rc4  this series     v4
-  __rcu_read_lock                            1.33%      0.55%      1.22%
-  __rcu_read_unlock                          2.60%      1.46%      1.93%
-  bio_associate_blkg                         1.07%      1.11%        -
-  bio_associate_blkg_from_css                1.02%        -          -
-  __radix_tree_lookup + radix_tree_lookup    0.84%      0.73%        -
-  blk_cgroup_bio_start                       0.71%      0.98%      1.76%
-  __css_rstat_updated                        0.25%      0.30%        -
-  bio_associate_blkcg                          -          -        0.55%
-  bio_associate_blkcg_from_css                 -          -        0.52%
-  bio_put_blkg_ref                             -          -        0.19%
-  blk_rq_merge_ok                            1.13%        -        0.99%
-  blk_integrity_merge_bio                    0.22%        -        0.19%
+Changes from v2:
+  - Address a few nit comments in patch #3. (Bart Van Assche)
+  - Drop Hannes Reinecke's Reviewed-by tag from patch #3, as the 
+    updated patch includes non-trivial changes. (Bart Van Assche)
+  - Address minor nit comments in patch #4 and add context annotations
+    to a few missing additional functions that access
+    set->update_nr_hwq_lock. (Bart Van Assche)
 
-So v4 saves instructions, but recovers little of the IOPS.  What is
-left, from the profile and the code:
+Link to v2: https://lore.kernel.org/all/20261207093421.2548886-6-nilay@linux.ibm.com/
 
-- For every non-root bio on v2, blk_cgroup_bio_start() now enters RCU
-  and does an rhashtable_lookup(), and goes from 0.71% to 1.76%.
-- A non-root bio on v2 still enters 4 RCU read sections
-  (bio_associate_blkcg(), css_tryget_online(), blk_cgroup_bio_start()
-  and css_put() in bio_endio()), against 6 in v7.4-rc4 and 2 with this
-  series.
+Changes from v1:
+  - Clarify in the commit message for patch 3 that the Clang context
+    analyzer treats passing &tag_list to list_() APIs as read access.
+    Consequently, annotating tag_list with both tag_list_lock and
+    quiesce_lock does not allow the analyzer to enforce the requirement
+    that both locks must be held when list_() APIs modify the list.
+    (Bart Van Assche)
+
+  - Remove the __context_unsafe() annotation from blk_mq_alloc_tag_set(), 
+    as it prevents the context analyzer from analyzing the entire
+    function. Instead, move initialization of set->tag_list and
+    set->quiesce_depth into a context_unsafe(...) statement expression
+    to avoid false-positive warnings when initializing these
+    lock-guarded fields. (Bart Van Assche)
+
+  - Update the kernel-doc comments for @tag_list_lock and @quiesce_lock
+    to accurately reflect the locking requirements. (Bart Van Assche)
+
+  - Add patch 4 to document the locking requirements for 
+    set->update_nr_hwq_lock using context annotations. (Bart Van Assche)
+
+Link to v1: https://lore.kernel.org/all/20261203152318.654390-5-nilay@linux.ibm.com/
 
 
-Patches 1 and 2 here conflict with v4.  If v4 goes in first, I can redo
-the fast path work on top of it.
+Nilay Shroff (4):
+  block: remove RCU protection for tag_set_list
+  block: remove unused blk_mq_free_sched_res_batch()
+  block: add context annotations for tag_list_lock and quiesce_lock
+  block: add context annotations for update_nr_hwq_lock
 
-Thanks.
-Fengnan
+ block/blk-mq-sched.c   | 29 ++------------------------
+ block/blk-mq-sched.h   | 10 +++++----
+ block/blk-mq.c         | 47 +++++++++++++++++++++++++++---------------
+ block/blk-mq.h         |  3 ++-
+ block/blk-sysfs.c      |  8 +++++--
+ block/blk.h            |  9 +++++---
+ block/elevator.c       | 11 ++++++++++
+ include/linux/blk-mq.h | 15 ++++++++++----
+ 8 files changed, 74 insertions(+), 58 deletions(-)
 
 
-> It's been a while, I'll resend this reviewed set soon.
->=20
->>
+base-commit: 348d25516523c3edfec477d56abde2b2491dbf9d
+-- 
+2.53.0
+
