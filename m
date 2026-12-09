@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791727;
-	b=ErKguVdt92gxLijOYsxdkkKwQg8VE4aH9HUO59wp12I4z2vtzS+fQ1ygGFBo9andCbUY
-	 YXCEOwXNDW2RkQd2bB7sB1EOytMVqqX128CUYkbxk4k4eUXVaUY0z9H7Dv28rZahGcS1c
-	 bTh2vMfj+51Mb29XWAbyYHUzY+qpflsfWG5vCCF/p3KcsBbBxiT/7uGUWMeoxUFUbdStq
-	 cP8krrYt9WsEEM6fBRrwYHRv7wSlZf5e+wzay0Krde5d/KRxdygKxPCQLxhdcz6dfp6Qm
-	 ORwwmgW7KJRry0RPWTq3Y6f4+HLYaEKMzYDAlNhI/FndE1hyTAVPfdM/l/XnC/tm6Cg==
+	t=1796791731;
+	b=VbdxxKjxBnMqH+M9Z1J7fvpsrglrOD72W08v92ToK1Id+7nkpJ98Bmmqv+URnTEAbRAq
+	 wZlMEMfNaIXi7b5mKk20I2/cghL+0JcZuOEJyY5ZLrMoY8f4zNwk335DAUNXiaUyQkoc1
+	 sFPmHuth1oiOczSMPVLoF0geokETEYAUbsB0kKc3eNXoltpc9VGm4RCBrNYauslJMqVN1
+	 IV1B807KtuBb45Gdfr5RfbEywR5qXmsKXu+9fr+C6OUTpseV4+kmXFrM9gF2qzJ19fqGX
+	 V3mfEpunbKcjzOa8n3sCnVuA/6aMwzT9hPkHYjNO3zGYPwfeI7DyU1GbeVnAwIhEHVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791731;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wE5LMLfA+zeCVkS2n+hSNxROIpGRc+y2gzvxLI6SvNs=;
-	b=hJN/1CIjWIAeXutkwMGk9yDCAmjDIvA4mXGpYpIUxWr4jplTdPO5niYBBdQG08q9z0a1
-	 0VgTzPJb6bBHOKy1ItbqSmH6oBzZ+/5wjI4qObzjF5Pl/8Wa2Za0YlspUAIXSNIeQvhmC
-	 eMyO9fpX2U2t0L8MynSRZTdKTm7TvNqyHJIu5AiEBgbg7HCijE/8GJmIa5CfYcV6/ZlMu
-	 rDSBVeJ0qes9U27j9Ycolr0xT3ZLiPzpRRh7pZ5N4hs5IBTaDnsI+PeUI29rA8/kQ9vEs
-	 Nj8SejbvEXgaagsno7dKT1Hl9XkopRH4Baya+cphazqKwTBIvtEYg5Ga+KwBkeVscGA==
+	bh=oLWpa/tBOMJv1iRh3bYjfyRyvqgc28kNBHpyCrVw3w4=;
+	b=DaLPG6JGd0dEKjY/idHbkA+4xeu7dRzazkKDI2N5iw2rkvI8L8Q+za/+5qHsn5Yv+daO
+	 cruEqdJNKdOw1CZC9TXY9dCNr4yVP2rNUniUXgx3dDfsQIFaUAnIJ6QKGFGUAvx/q0H7p
+	 BNPCxgSCryNL7+0Syi/DbGUzx0ABBopBDW/usXGYFewbiuI+Ll8xkX24QBTfrFTcxzcX/
+	 7A2NqLVyIM/3ucJ+QN4iOB67PPLxLiuPtGTUBEeeJVpCFxnjJtWDyPuGRnmKHtxtVG8Ry
+	 7rI3hbEjjpTj/cOAL6j/2qHduHPlfIQz15ecKMNW/YEaoeiFtCo1IWRRUYvsRk5A20g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOwsoMts;
-	arc=none smtp.remote-ip=209.85.160.49
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oBogeyf5;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABDE606A320
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 04:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABDE606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E57606A320
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 04:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E57606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOwsoMts
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so303210fac.3
-        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 20:48:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oBogeyf5
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-703be215729so185279eaf.1
+        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 20:48:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796791726; x=1797396526; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796791730; x=1797396530; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wE5LMLfA+zeCVkS2n+hSNxROIpGRc+y2gzvxLI6SvNs=;
-        b=xOwsoMtszjkt3aIsGEN/TOajc8qCdkw8xR2QDGZxUy0MVk4XMTBjtL5GxaPQhMMEdY
-         7c3Z4REyizJqSy2k9n8Kn7iwAb730aMyHa8NjcNjP/FjGKKP5S1/zNLyhP93iVtiN5Za
-         Q7XEdF+wukEX5S60yHoF0OQsMzp35Wun+087+y0bxPPK9py71KebDCIG4kgRXPxkBW5O
-         dXjMZj0h+8t8WFj8yEC2DTQii6aONXfIH8/skduk2NgKhtmmsn1+JsOaunnLEaVO4pbI
-         Y64xSuVlPCs+Kvqj1k6W/UhhxV1igeDahfISFBqKcRQlde1JQBPgtff90JyHdn+chzlF
-         J1xQ==
+        bh=oLWpa/tBOMJv1iRh3bYjfyRyvqgc28kNBHpyCrVw3w4=;
+        b=oBogeyf5aN3XweiuAsHr7c2PEQPGa26n33BmOXecAyPEcUR249EF5ImsZar7ZmXMR8
+         n7fFVctiFfphzgVTMj47O/vc8iKmrvrGTyjx2926m7H5H563nps1+OJl3cp5A1aVpSiZ
+         HzuplHMKYirzQDX7Mexo7kdVn8MZROOfqr46+MOTEvq9QA4OgbGA6Gbp8PHcwqAJeI7R
+         7pqFmll3ot4Crj9eR8sHEIDnwW0Bth8SucjsiCG+5U7PnnXfRdWFz0xSV+47CVSCOpP/
+         zAVjH8YQEv4M6jF+lndFxNCca1LXNOR3Rkf3NmrA3yZA5MW0hhx2EdxaigGxnIMRGXwI
+         n0mQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791726; x=1797396526;
+        d=1e100.net; s=20260707; t=1796791730; x=1797396530;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wE5LMLfA+zeCVkS2n+hSNxROIpGRc+y2gzvxLI6SvNs=;
-        b=I7QBGZTqUlN0+lq+WUEH2s1Ir7RwipxhTivzLGVbty0zCnCsYAoR6GwYz7vdLMJLDB
-         IBSMaqiyfiy7lF0lRyGbeNQZkj6Of7OkHmUeqzZ+JGMlpP09YD+N8SrC05EkQGp1Su2V
-         /k+SO0QpwPFLBr0pmofq1PLxrhTULs+yAfGp3M4xmO7zqvr8PcMr3ujVYIalnvwqNMXm
-         vzrDbHfQBresfw8vzFprSdIF78gvuiNxLPIZ7hSPaHVEBSSX6igO9WnYJ8pk6Jb+trJr
-         6xm9Lozeaze0kgo/XzL/0oCb8BOIBSJdMNwjm+rQZzDXlLYixUyQJ3EhIgTRVGHZH9YU
-         JKRw==
-X-Forwarded-Encrypted: i=1; AL+hErEEBhMk3IBsZQO2b9eyrfu0xETzxjnBAriEAT5LuPtUpgmthvx9k2BZorArs/LIDbft7EgqCc/8hMk1HQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx7+2atbAm8RHd7PFNY/BpcVKD0rQ0NzQ2nGNGVWmO6ONLQi77
-	gK0Tkd3UbNhHUEtlmBbB70hCKcmKngbhulYeR4tR2rsiXv7uT6phma8C
-X-Gm-Gg: AZFdTZdY1UaUdGYV5NjVp8fxeeSHsVGM8qM1sseDNpovdpsZ+m2l6F5Xn5CmEJI4+dl
-	yeb1u8Jo3oBPKZTOFlPEGsYQUTxzhVv9Z8ryEeNqNH8pyyHgmdfDv1e7jcbUeyj0XadJSQsOKIS
-	Ko2e++hWeHtNguaYaWAnuItiYruPHnPZpMTVXmENTrQGS1ni7uCm3k3WWsGMfnsvV1IDdG01qeT
-	0wTs+NJCVKNntpTl0peiIwvXYgPeN0iFhXKlPuzHeykPfbn5adUsaJuAdDKayapgTg2k0jiZNLi
-	Q39nxRkzJlkMzUmGjCVhK9BHTZ8FJrnQdV0BBMrEj0HHdDRGOGb3fk06O6DdZGE8QV3oLPpLDf1
-	EwStkWc3kM9FjD2HPzDiBBEZAO/VlDJXGi8M3yelP3SmCU/9En1UjI1D3TP7zIWZI48A74qara8
-	yZv1+1Q9q3AFgfQG1DpBfE7tD8YmSkHkmJvONUUFNTtzC2YD650sw/B53KQqngI/J1EfFj3VL14
-	3NWM8/Mmn3X77SB2QPQ++6su7+V+ylq2Zhq56eew2ZjZUVvNJlzYeEyTRshTFIKywOb1yBhAGBi
-	rSRyAK4Lg24kBZPeJoAtvdKKMZlyyP0JBZy9dTveRHxdnckBtuqQ9LTr8k/bQ2RhN9lSUN3EBuX
-	/jf2BNH1rt5q7amOeR2SsaMdcofAYowEJl9TBnKiXOVGBs9xo+E53nHEndw==
-X-Received: by 2002:a05:6871:7428:b0:49e:241:5fee with SMTP id 586e51a60fabf-4f513bb8e34mr885475fac.22.1796791726275;
-        Tue, 08 Dec 2026 20:48:46 -0800 (PST)
+        bh=oLWpa/tBOMJv1iRh3bYjfyRyvqgc28kNBHpyCrVw3w4=;
+        b=Dx+LgafMmiADIt1MZIuIfkFyvK9pIAbLv4I1VwWgHRYdf17CyjDJQgTbW3rwSiKAT5
+         uSkF5OdLn/p+3ELn/DpF3w+0G1oRsEGnFO5nHlmTIDcqxZN6kSdK+LoKLwVvvIDnLOkC
+         PVlBiyaupYysdY9gRB3tmXKP28+GPaHOxVJLmsl0VEaN5MobuVIucgFoYKo3OjNk5W2b
+         0X/PlNIomtCi1rZ7UogeFuab579thdRXep5GfmErdATHo8302811smww9LBbFfT/Zq3R
+         dJ7aMxPGKlCs6FDGJbpcgMQooAfuPlQLOulzqzfrNb9Y4J7Yi1Kvp9AmRwIIrktMNLTs
+         T5sA==
+X-Forwarded-Encrypted: i=1; AL+hErHfbvmhCik2UvlMc2a9tr2Nk0oyBJBmKe/LW3Zz6pzLK8V3syjPujhj7vwVAjIMVaFcMFWhQJGPb69iow==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Y1ZQYpokB+JUomFLSpWaxzMWgSGWUJED+vPvTzi2groHQL633
+	6kcDhDCI/nGVdd4cI6Jr4f7gH4ZnicDITPIRvLFi5arKyL0dAyQqYCMq4cGeMnyIWgY=
+X-Gm-Gg: AZFdTZcd/AeYPvU1+cEiP2YWtbKK6g9vVXtu08PF2/mb8Q5PfNkAR67vsQn8c0KwzSz
+	iQc3ip941vulqjwRsnDkD919fbkqofhXyP8r8lpx2hqxLgDeFb70Nr1cckNnQ2+Gw5pe2z2wsCu
+	S6k9xv2ud0Um/E4gMwMNVicI/vpcjsmgzCMNYof5MvuTAyAo6/tiGMlN+ZB1iG36oN/4jvtyT1R
+	WdtgBCBtaX1/3aL5nggFVFwgJ0ACi9tEH8YCzds17r2iLMzRzFxmAHcGPprLEH9ZKkqD8r2AwE+
+	9Cy7iWJMOaM9CJ6mICe9yzWfcviNc3QaWdxF1heIPbXOKFyZXf66uGT1cSOgrWUl5pVWVFNcaIc
+	P0IvrpO/sagNWG063IMv+P1EqE7cKVpUQcRrzfHyfjx+YX35M1pz5L0UocFedU1G29Z8ontndF/
+	/CheXwuAQk6AZ0tBgK3s77qDMSYydMvsawWgX57X+6DfTUmaVgPL7xDwS8qxm+Cxnfp96/jZjNV
+	54F0ZHMhneliEtzBJagT/GHmpwy6om0Ad83njqY76DCyb/7N1U2CAMldhZCv1X4EccIq+n9COvW
+	XwzqHrLZToQjrX3y+beXIq0JYcvWQi3jDC3/2w5JhWb8BAF4+hNPe2GVhr3qSGcdRx7uKDpmLMj
+	qGCdtlcuKUiCZv56i+QMNErXkucdshIMNMyFosHsb1WiddvQEsv2pZ6Iv9w==
+X-Received: by 2002:a05:6820:a705:10b0:71b:7d6f:d400 with SMTP id 006d021491bc7-71c299a2d4emr835333eaf.22.1796791730156;
+        Tue, 08 Dec 2026 20:48:50 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c064da7esm1266725fac.9.2026.12.08.20.48.42
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c064da7esm1266725fac.9.2026.12.08.20.48.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:48:45 -0800 (PST)
+        Tue, 08 Dec 2026 20:48:49 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: Ming Lei <tom.leiming@gmail.com>,
@@ -87,9 +87,9 @@ Cc: Ming Lei <tom.leiming@gmail.com>,
 	Yoav Cohen <yoav@nvidia.com>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH V2 3/4] ublk: allow logical block size up to BLK_MAX_BLOCK_SIZE
-Date: Wed,  9 Dec 2026 05:48:17 +0100
-Message-ID: <20261209044821.1293652-4-tom.leiming@gmail.com>
+Subject: [PATCH V2 4/4] selftests: ublk: cover logical block size limits in SET_PARAMS
+Date: Wed,  9 Dec 2026 05:48:18 +0100
+Message-ID: <20261209044821.1293652-5-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209044821.1293652-1-tom.leiming@gmail.com>
 References: <20261209044821.1293652-1-tom.leiming@gmail.com>
@@ -104,102 +104,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The block layer has supported logical block size bigger than PAGE_SIZE
-since commit 47dd67532303 ("block/bdev: lift block size restrictions to
-64k"), but ublk still rejects logical_bs_shift > PAGE_SHIFT.
+Check that SET_PARAMS rejects a logical block smaller than 512 bytes,
+one bigger than the block layer limit, and max_sectors smaller than
+one page or one logical block, and that a 64K logical block is
+accepted when the kernel supports it (THP enabled, or 64K pages).
 
-Follow the block layer limit instead. BLK_MAX_BLOCK_SIZE is never less
-than PAGE_SIZE, so nothing accepted before is rejected now.
-
-'max_sectors >= PAGE_SECTORS' no longer guarantees that one logical
-block fits in a request, so check that explicitly. Otherwise userspace
-can trigger the WARN_ON_ONCE() on max_hw_sectors in
-blk_validate_limits().
-
-Add read-only feature flag UBLK_F_LARGE_BLOCK_SIZE, always set by the
-driver, so that userspace can tell if the block layer limit is followed
-before setting parameters.
+Also teach 'kublk features' about UBLK_F_LARGE_BLOCK_SIZE.
 
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
- drivers/block/ublk_drv.c      | 21 +++++++++++++++++----
- include/uapi/linux/ublk_cmd.h | 10 ++++++++++
- 2 files changed, 27 insertions(+), 4 deletions(-)
+ tools/testing/selftests/ublk/kublk.c          |  1 +
+ .../testing/selftests/ublk/test_params_01.sh  | 27 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
 
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 2c592346bbad..38c057912af9 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -91,7 +91,8 @@
- 		| UBLK_F_NO_AUTO_PART_SCAN \
- 		| UBLK_F_SHMEM_ZC \
- 		| UBLK_F_IO_DESC_SIZE \
--		| UBLK_F_SUPPORT_RQ_AFFINITY)
-+		| UBLK_F_SUPPORT_RQ_AFFINITY \
-+		| UBLK_F_LARGE_BLOCK_SIZE)
+diff --git a/tools/testing/selftests/ublk/kublk.c b/tools/testing/selftests/ublk/kublk.c
+index 77cd56ce015b..e6b0d0dc39a0 100644
+--- a/tools/testing/selftests/ublk/kublk.c
++++ b/tools/testing/selftests/ublk/kublk.c
+@@ -1813,6 +1813,7 @@ static int cmd_dev_get_features(void)
+ 		FEAT_NAME(UBLK_F_SHMEM_ZC),
+ 		FEAT_NAME(UBLK_F_IO_DESC_SIZE),
+ 		FEAT_NAME(UBLK_F_SUPPORT_RQ_AFFINITY),
++		FEAT_NAME(UBLK_F_LARGE_BLOCK_SIZE),
+ 	};
+ 	struct ublk_dev *dev;
+ 	__u64 features = 0;
+diff --git a/tools/testing/selftests/ublk/test_params_01.sh b/tools/testing/selftests/ublk/test_params_01.sh
+index 928e72b1035d..20a541c8f05b 100755
+--- a/tools/testing/selftests/ublk/test_params_01.sh
++++ b/tools/testing/selftests/ublk/test_params_01.sh
+@@ -79,6 +79,33 @@ run_set_params_failure "too large max sectors" \
+ 	--max_sectors 2049 ||
+ 	ERR_CODE=1
  
- #define UBLK_F_ALL_RECOVERY_FLAGS (UBLK_F_USER_RECOVERY \
- 		| UBLK_F_USER_RECOVERY_REISSUE \
-@@ -969,7 +970,13 @@ static int ublk_validate_params(const struct ublk_device *ub)
- 	if (ub->params.types & UBLK_PARAM_TYPE_BASIC) {
- 		const struct ublk_param_basic *p = &ub->params.basic;
- 
--		if (p->logical_bs_shift > PAGE_SHIFT || p->logical_bs_shift < 9)
-+		/*
-+		 * The block layer supports logical block size bigger than
-+		 * PAGE_SIZE, and BLK_MAX_BLOCK_SIZE is never less than
-+		 * PAGE_SIZE.
-+		 */
-+		if (p->logical_bs_shift > ilog2(BLK_MAX_BLOCK_SIZE) ||
-+		    p->logical_bs_shift < SECTOR_SHIFT)
- 			return -EINVAL;
- 
- 		/*
-@@ -992,7 +999,12 @@ static int ublk_validate_params(const struct ublk_device *ub)
- 		if (p->max_sectors > (ub->dev_info.max_io_buf_bytes >> 9))
- 			return -EINVAL;
- 
--		if (p->max_sectors < PAGE_SECTORS)
-+		/*
-+		 * One logical block has to fit in a single request, and the
-+		 * block layer needs max_hw_sectors to cover one page at least.
-+		 */
-+		if (p->max_sectors < max(PAGE_SECTORS,
-+					 1U << (p->logical_bs_shift - SECTOR_SHIFT)))
- 			return -EINVAL;
- 
- 		if (ublk_dev_is_zoned(ub) && !is_power_of_2(p->chunk_sectors))
-@@ -5043,7 +5055,8 @@ static int ublk_ctrl_add_dev(const struct ublksrv_ctrl_cmd *header)
- 		UBLK_F_URING_CMD_COMP_IN_TASK |
- 		UBLK_F_PER_IO_DAEMON |
- 		UBLK_F_BUF_REG_OFF_DAEMON |
--		UBLK_F_SAFE_STOP_DEV;
-+		UBLK_F_SAFE_STOP_DEV |
-+		UBLK_F_LARGE_BLOCK_SIZE;
- 
- 	/* So far, UBLK_F_PER_IO_DAEMON won't be exposed for BATCH_IO */
- 	if (ublk_dev_support_batch_io(ub))
-diff --git a/include/uapi/linux/ublk_cmd.h b/include/uapi/linux/ublk_cmd.h
-index 47b5fba9519c..2d0430d3f998 100644
---- a/include/uapi/linux/ublk_cmd.h
-+++ b/include/uapi/linux/ublk_cmd.h
-@@ -428,6 +428,16 @@ struct ublk_shmem_buf_reg {
-  */
- #define UBLK_F_SUPPORT_RQ_AFFINITY (1ULL << 21)
- 
-+/*
-+ * Logical block size isn't limited by PAGE_SIZE any more, and the block
-+ * layer limit is followed: up to 64K if the kernel is built with
-+ * transparent hugepage, otherwise PAGE_SIZE.
-+ *
-+ * Read-only: always set by the driver, and what userspace passes in is
-+ * ignored.
-+ */
-+#define UBLK_F_LARGE_BLOCK_SIZE (1ULL << 22)
++run_set_params_failure "logical block smaller than 512 bytes" \
++	--logical_bs_shift 8 ||
++	ERR_CODE=1
 +
- /* device state */
- #define UBLK_S_DEV_DEAD	0
- #define UBLK_S_DEV_LIVE	1
++run_set_params_failure "logical block larger than max block size" \
++	--logical_bs_shift 20 --physical_bs_shift 20 ||
++	ERR_CODE=1
++
++run_set_params_failure "max sectors smaller than one page" \
++	--max_sectors 1 ||
++	ERR_CODE=1
++
++run_set_params_failure "max sectors smaller than logical block" \
++	--logical_bs_shift 16 --physical_bs_shift 16 --max_sectors 64 ||
++	ERR_CODE=1
++
++# the limit is 64K with THP, otherwise PAGE_SIZE
++if _have_feature "LARGE_BLOCK_SIZE" &&
++		{ [ -d /sys/kernel/mm/transparent_hugepage ] ||
++		  [ "$(getconf PAGESIZE)" -ge 65536 ]; }; then
++	run_set_params_success "64K logical block size" \
++		--logical_bs_shift 16 --physical_bs_shift 16 ||
++		ERR_CODE=1
++else
++	echo "large block size unsupported, skip 64K logical block size case"
++fi
++
+ if _have_feature "ZONED" && _have_feature "USER_COPY"; then
+ 	run_zoned_set_params_success "valid zoned params" \
+ 		--param_types basic,zoned ||
 -- 
 2.56.1
 
