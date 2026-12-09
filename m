@@ -1,84 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796808701;
-	b=3EbPUAuEko4CDL1Fph+7OjdsQiNc8P8HstjDztQwNtUz7Mum/aRPn8MTE0hCzGA9ZMw4
-	 9IiOrWwSOelYCJlU3m9yFmDvUJgwn8pd8ByodCU399OGHQTI2BX5dPstHsnYtU6jvsVF0
-	 DXs1/Z5uPkxsy1KQPaU9NBUuz7kRv2KQdm9FcM5Sym9g4GKnXiZV6MsRagM321LekF6JI
-	 d4Q06RKsNjaNl4NqpYNN7Fyua/350O2Y6rcwdqo0rUpJto6xi6KDfs9f7e1A9P+A8GvmB
-	 K6Ns+v6D8Jgv57W7lhT8DOTNsuksH1EVlkwUh6iuKuO40QA5ANLXlLdeHR4myN5WzvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808701;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=rB5NJrLag7+JLw2h5zemvwFimQp8zrW2x9N1LbQYHCI=;
-	b=xNfIfPQHvG83aoKlrt4WkFOnxfwoayZ/aPABQqxKFFg8at16xg+xu7q8Gk/YuVESGtGU
-	 R6RAUh/9cXpAId4Y+U4aqMryLHP0/XsiweoZYy6plWaQP86+hU9I5eiHgNuRcu88S3CkB
-	 ROUTZPtdRuGdBL+Qdpzz56EZmoqesUsqMypRekS3gjYQsImRDjVCOpQ1mwi8+3q+nTMUh
-	 zReayWbMxj/yeybB5KoRBbGmtxm0uRGYokg9iy+hd32EX4DdWEgfGWEasYJWLBn3EQoI/
-	 taBOAw3v1BuMztQpxfoqJMjd9XZGpUQXF1aAHzfYj1IYYPf9VLXLiLi5c872/BkclmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzODs4NP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF5D606A32D;
-	Wed,  9 Dec 2026 09:31:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mzODs4NP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796808700;
-	b=AgrZ9ViYBkJhlMl7chzmA20R91l80CwNZYvQAVdO1U6ZleUjoDNpNx0jpibabw3PXcTm
-	 mizS67k+kEsUpHjxEo1MM3aOK+uLRIosJP4asr41BzTLg6lwWzJ6F45Fn6+2iuy4UkDD8
-	 wQOBpOcKR6m0BTSVN7pjGErsI3Nc9lvmKlavy1e4mgHmVae2oLpJtqe016qAXCWQFXDYj
-	 ASv30dV+jJ53dIEWSwvxLkEoaAOf/XIf78LpISn+JHhyaTYBqyBx2QAQJJmaZlrYR9ikC
-	 I/jQXfl67C8pdR3lmuV8b2LhWEYJndYZdV2F9Wa9mDTQjBJDYIkOoMyzok5Sqec9tOQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796808700;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=rB5NJrLag7+JLw2h5zemvwFimQp8zrW2x9N1LbQYHCI=;
-	b=wap8cAkXpaahmjihDYcmI+a6Ijo+GMPdg5suzFhECjlN1PgX/1MNojyCqqGVyN/NY8D5
-	 Akz2ww8Lae6OqFmPB9liiCOCgxD+YIrg6PlxECoMgl/4ENlXPkqK3nMAh0iiKh9qcHS0S
-	 9/oRF7dp37GAvQaUj0NI3GeYL8/E9hOmYOk7HQVqwTTToNeGTOb0Se8An1lhTUG94LLcT
-	 iqLjtFSLJ5s69N2qLdYholccG6KnlEVvIi1SrZ2OxcMA8uq8OFA6mzfnxqkjQxAaeBGwL
-	 RL42NXvVcNRp4h2v1q6ykNAb7+YT6Tgy68T9xT3wcgIf5xNTOSD9v9vr2tMplYo4cnw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796808823;
+	b=e6fGk/XHjAVReD+MBemEG0ozf43g4bvaFN5azNZxpBEWqQpH2qajZnd/MEGQdccwBPA4
+	 qRQ+Y5YnoQxqRNASX/PlG/qoUuZ/qgiBGsnc9x1CFOtFbBEBF47G0o0vXQ53NyreokOrM
+	 4WW/xLTu8FIAFhPS2lbd84cxPrgwDkT5dEutWFe2u+iBmoHmOwZwlyqFmZuRCgfEpTcoj
+	 HWSoq5KJQugqiqauRx3EiO/CkkPtzbXxFFn+0MmrHzNnSBvHdIuyPQ2U2z+Jx5PdfvYij
+	 74d9PA3KVKwt/ruPH6OLEKuC7dTdPK2DCMqPdb9uF9baeawTxOGhiC7lwHumYTlWBlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808823;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
+	b=xmE/P1fBPHWdB4FddatrjW3eF4IjSPTnFJyrJC3VM0f/v4UryMDapaKosCV7FdGeCY3t
+	 e/PjrJLDw5sTnAEX5z2yHZABAm4+rRQcbfB2jm9DA/9od+AwoUbO6QUVt6F+QhlXUlGPG
+	 Rf3Xe/rZ6h1oChwwF5B3y3X08P2WE++Ra31opf3J5QOBSSM0HaoDzpRkQVfv+eWT5loe3
+	 NLFG1B9fvl7w1q4kDVBsV1NU5S4fTjULnGJwI4k5ycmFKeGFqUCD6o/ZEXfgy1bY5hMpp
+	 IHxDppRI8pT30/vKjt8jq/HVFT7YNBpMKPzUyPh+jyLxtsU1NcLvpy8Wb/b7rwR58Tg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=k9wOj8HG;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rswD6z6M;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=eWVmF3hy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qSzYr7tx;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 641B11F00936;
-	Wed,  9 Dec 2026 09:31:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808700;
-	bh=rB5NJrLag7+JLw2h5zemvwFimQp8zrW2x9N1LbQYHCI=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=mzODs4NPA2I6L7ezVJfKU9vW+ciS81j6lx3ZLc2Du8H9ET5xP1Yk4YHmcarZ72uQV
-	 /aCGVr5A7f90VwOHDOTmtGnKdvwHlxGr/vz/VSeiNzsBcgTzfqyBcEeaJ/muhAVSG+
-	 z0sOroNEIqkvsSWfM3QTum88ieO3mvDh/j3WYy6UaQRnO8qEPq/O1pFkck9iv5lYch
-	 mvCVmmFJWRRWMhpFolawv5Fosk/j5q1Nlp84srTWFwt7dsDNMgO0s3+9tQarkt8QSg
-	 +gI1LDpaEngen1U2gjnlvZj5+PvefspNh7yXDrz4+y4lb+dCNkTVwCJecJIY7qsST0
-	 nCPyfOfQgqS/g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E8FC1517F2;
-	Wed,  9 Dec 2026 09:31:39 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Ming Lei <tom.leiming@gmail.com>, Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ublk: prevent opening or starting a device after deletion
- begins
-Date: Wed, 09 Dec 2026 17:31:37 +0800
-Message-ID: <20261209093137.490-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6DB606A31D;
+	Wed,  9 Dec 2026 09:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE6DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=k9wOj8HG;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rswD6z6M;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=eWVmF3hy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qSzYr7tx
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D2608226AD;
+	Wed,  9 Dec 2026 09:33:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796808821; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
+	b=k9wOj8HGBS0oZQvk76hv0DYRZGO8ah1nFDao3J7UWM0x+FhpzauucmyFAJf1dc36Z2TDVs
+	DvlMseRbcSpaegJsGtjidJEHvt1aD8Zkd5iGKbTemrQ8BaI2VHHHTI0PMhVqGav5YFY/0x
+	aMCY6Z9KVwLFeiHr6TjZ6TA+0H7IRYw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796808821;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
+	b=rswD6z6May4VSv4a0lXbb4LhR+VsI7CxVOOaFYbp2CYl5fk9pOrSAm7vOx5BCYGctIlDg8
+	E8myr3yRw6nXUKAQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=eWVmF3hy;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=qSzYr7tx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796808820; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
+	b=eWVmF3hycCfCFEBrAhtzz90lnOLUPXCqPvXuTJ72Y9CpTZzNvqVABEGJ2aW3azx0K8Mx/c
+	CoQ3T5fZ3DIuuZSMSNbS0QRgLT2ull5j+3ZR12jU0PGYWlSBY1fYmEmbumEjUd5FcolL9Y
+	phc928KNo4vgWJk1yLCu+PwUhM1ELGE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796808820;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMzFcuc9pA1Tiw6+zHmO6wdxS/UpdeBYnHCVKQLOkwM=;
+	b=qSzYr7txV/t3QJKCDbzeZbPpdmmbmzp2G6cMSmixzs4MP6ajq8jwrHblKlCu3z0yZFfkiY
+	TlWvrSe4K9WqL/Aw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9E040134C6;
+	Wed,  9 Dec 2026 09:33:40 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 8j5mHXQgGWsxUwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 09:33:40 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 221DCC9F55; Wed, 09 Dec 2026 10:33:40 +0100 (CET)
+Date: Wed, 9 Dec 2026 10:33:40 +0100
+From: Jan Kara <jack@suse.cz>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>, 
+	linux-block@vger.kernel.org, Doug Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, "Martin K. Petersen" <mkp@kernel.org>, 
+	David Howells <dhowells@redhat.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
+Message-ID: <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
+ <20261209011104.2861034-5-rdunlap@infradead.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -88,147 +117,197 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808697; l=4902;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=XA7resCsXj4oRAQlVqt8CJi4q4nYx9o0jSeF1UvNWm8=;
- b=sfShqcgg5Rc/oFVF1oNAXuOq17Tf3j++99plwqnGVnHZqVi1rMqmDkvB7BW8MzFzpPWjVBIpd
- gkxyS6FVa2gBtWXkewzFgRMopncbBofwLMoTWWTOwX+C5Q1mzEFaN/9
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209011104.2861034-5-rdunlap@infradead.org>
+X-Rspamd-Queue-Id: D2608226AD
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[infradead.org:email,suse.com:email,suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.01
 
-From: Bin Luo <luob87709@gmail.com>
+On Tue 08-12-26 17:11:04, Randy Dunlap wrote:
+> David wrote in 2012 in fs.h
+> (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
+>   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+> 
+> Move the block IO controls from fs.h to a more appropriate place
+> in blkpg.h.
+> 
+> After this move, I did multiple cross-ARCH builds and found 3 drivers
+> that need to include blkpg.h. They are patched separately (prior to
+> this patch).
+> 
+> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
 
-In ublk_ctrl_del_dev(), UB_STATE_DELETED is claimed atomically before
-calling ublk_remove(), which runs ublk_stop_dev() and then
-cdev_device_del(). When no server holds /dev/ublkcN open at the time
-ublk_stop_dev() runs, ublk_get_ch_file() returns NULL so
-UB_STATE_STOPPING is not set and nr_queue_ready waiters are not woken.
+Makes sense to me although I'm somewhat wondering whether this won't break
+some userspace compilation (similarly as it broke some in kernel drivers)?
 
-Before cdev_device_del() finishes unregistering the character device, a
-concurrent open() on /dev/ublkcN can enter ublk_ch_open(), which does
-not check UB_STATE_DELETED and succeeds while pinning ub->cdev_dev via
-cdev_get(). After DEL_DEV_ASYNC returns 0 and removes /dev/ublkcN, that
-server can still submit FETCH requests and issue UBLK_U_CMD_START_DEV.
-Because ublk_ctrl_start_dev() checks UB_STATE_STOPPING but not
-UB_STATE_DELETED, it allocates and calls add_disk() for /dev/ublkbN on
-an already-deleted device.
+								Honza
 
-With UBLK_F_USER_RECOVERY, closing /dev/ublkcN then leaves /dev/ublkbN
-live in UBLK_S_DEV_QUIESCED while /dev/ublkcN is already gone (making
-recovery impossible) and UB_STATE_DELETED is already set (causing any
-subsequent synchronous UBLK_U_CMD_DEL_DEV to skip ublk_remove() and wait
-indefinitely for ublk_idr_freed()). For UBLK_F_UNPRIVILEGED_DEV,
-unprivileged_ublks_added has also already been decremented. Similarly,
-if UBLK_U_CMD_START_DEV or UBLK_U_CMD_END_USER_RECOVERY is already
-sleeping in ublk_wait_dev_ready_and_lock() when DEL_DEV runs with no
-server attached, ublk_stop_dev() returns without waking nr_queue_ready,
-leaving both the waiter and DEL_DEV blocked.
-
-Fix this by:
- - Checking UB_STATE_DELETED under ub->cancel_mutex in ublk_ch_open(),
-   serializing with ublk_get_ch_file() in ublk_stop_dev(), and clearing
-   UB_STATE_OPEN with -ENODEV if deletion has started.
- - Including UB_STATE_DELETED in ublk_dev_ready_or_stopping() and waking
-   ub->nr_queue_ready in ublk_stop_dev() whenever UB_STATE_DELETED is
-   set even if no char file is attached.
- - Rejecting UB_STATE_DELETED with -ENODEV under ub->mutex in
-   ublk_ctrl_start_dev(), ublk_ctrl_start_recovery(), and
-   ublk_ctrl_end_recovery().
-
-Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/block/ublk_drv.c | 30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 0699f22714fd..20339822caa1 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -2420,9 +2420,14 @@ static int ublk_ch_open(struct inode *inode, struct file *filp)
- 
- 	if (test_and_set_bit(UB_STATE_OPEN, &ub->state))
- 		return -EBUSY;
-+	mutex_lock(&ub->cancel_mutex);
-+	if (test_bit(UB_STATE_DELETED, &ub->state)) {
-+		mutex_unlock(&ub->cancel_mutex);
-+		clear_bit(UB_STATE_OPEN, &ub->state);
-+		return -ENODEV;
-+	}
- 	filp->private_data = ub;
- 	ub->ublksrv_tgid = current->tgid;
--	mutex_lock(&ub->cancel_mutex);
- 	ub->ch_file = filp;
- 	mutex_unlock(&ub->cancel_mutex);
- 	return 0;
-@@ -3094,12 +3099,13 @@ static void ublk_stop_dev(struct ublk_device *ub)
- 	}
- 	mutex_unlock(&ub->mutex);
- 
-+	/* wake a START_DEV waiting for the device to get ready */
-+	if (file || test_bit(UB_STATE_DELETED, &ub->state))
-+		wake_up_var(&ub->nr_queue_ready);
-+
- 	/* no server: nothing to cancel */
- 	if (!file)
- 		return;
--
--	/* wake a START_DEV waiting for the device to get ready */
--	wake_up_var(&ub->nr_queue_ready);
- 	ublk_cancel_dev(ub);
- 	__fput_sync(file);
- }
-@@ -4562,7 +4568,8 @@ static bool ublk_validate_user_pid(struct ublk_device *ub, pid_t ublksrv_pid)
- 
- static bool ublk_dev_ready_or_stopping(const struct ublk_device *ub)
- {
--	return ublk_dev_ready(ub) || test_bit(UB_STATE_STOPPING, &ub->state);
-+	return ublk_dev_ready(ub) || test_bit(UB_STATE_STOPPING, &ub->state) ||
-+		test_bit(UB_STATE_DELETED, &ub->state);
- }
- 
- /*
-@@ -4672,6 +4679,10 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
- 	if (ublk_wait_dev_ready_and_lock(ub))
- 		return -EINTR;
- 
-+	if (test_bit(UB_STATE_DELETED, &ub->state)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 	if (!ublk_validate_user_pid(ub, ublksrv_pid)) {
- 		ret = -EINVAL;
- 		goto out_unlock;
-@@ -5256,6 +5267,10 @@ static int ublk_ctrl_start_recovery(struct ublk_device *ub)
- 	int ret = -EINVAL;
- 
- 	mutex_lock(&ub->mutex);
-+	if (test_bit(UB_STATE_DELETED, &ub->state)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 	if (ublk_nosrv_should_stop_dev(ub))
- 		goto out_unlock;
- 	/*
-@@ -5303,6 +5318,11 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
- 	pr_devel("%s: All FETCH_REQs received, dev id %d\n", __func__,
- 		 header->dev_id);
- 
-+	if (test_bit(UB_STATE_DELETED, &ub->state)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	if (!ublk_validate_user_pid(ub, ublksrv_pid)) {
- 		ret = -EINVAL;
- 		goto out_unlock;
+> ---
+> Cc: Jens Axboe <axboe@kernel.dk>
+> Cc: David Howells <dhowells@redhat.com>
+> Cc: linux-block@vger.kernel.org
+> Cc: linux-fsdevel@vger.kernel.org
+> Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+> Cc: Christian Brauner <brauner@kernel.org>
+> Cc: Jan Kara <jack@suse.cz>
+> 
+>  Documentation/userspace-api/ioctl/ioctl-number.rst |    3 
+>  include/uapi/linux/blkpg.h                         |   42 +++++++++
+>  include/uapi/linux/fs.h                            |   48 -----------
+>  3 files changed, 43 insertions(+), 50 deletions(-)
+> 
+> --- linux-next-20261207.orig/include/uapi/linux/blkpg.h
+> +++ linux-next-20261207/include/uapi/linux/blkpg.h
+> @@ -5,8 +5,50 @@
+>  #include <linux/compiler.h>
+>  #include <linux/ioctl.h>
+>  
+> +#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
+> +#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
+> +#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
+> +#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
+> +#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
+> +#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
+> +#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
+> +#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
+> +#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
+> +#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
+> +#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
+> +#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
+>  #define BLKPG      _IO(0x12,105)
+>  
+> +#if 0
+> +/* Some people are morons.  Do not use sizeof! */
+> +
+> +#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
+> +#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
+> +/* This was here just to show that the number is taken. */
+> +#endif
+> +/* A jump here: 108-111 have been used for various private purposes. */
+> +#define BLKBSZGET  _IOR(0x12,112,size_t)
+> +#define BLKBSZSET  _IOW(0x12,113,size_t)
+> +#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
+> +#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
+> +#define BLKTRACESTART _IO(0x12,116)
+> +#define BLKTRACESTOP _IO(0x12,117)
+> +#define BLKTRACETEARDOWN _IO(0x12,118)
+> +#define BLKDISCARD _IO(0x12,119)
+> +#define BLKIOMIN _IO(0x12,120)
+> +#define BLKIOOPT _IO(0x12,121)
+> +#define BLKALIGNOFF _IO(0x12,122)
+> +#define BLKPBSZGET _IO(0x12,123)
+> +#define BLKDISCARDZEROES _IO(0x12,124)
+> +#define BLKSECDISCARD _IO(0x12,125)
+> +#define BLKROTATIONAL _IO(0x12,126)
+> +#define BLKZEROOUT _IO(0x12,127)
+> +#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
+> +/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
+> +/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
+> +#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
+> +/* 143-145 are used by storage element management for zoned block devices. */
+> +
+>  /* The argument structure */
+>  struct blkpg_ioctl_arg {
+>          int op;
+> --- linux-next-20261207.orig/include/uapi/linux/fs.h
+> +++ linux-next-20261207/include/uapi/linux/fs.h
+> @@ -272,54 +272,6 @@ struct file_attr {
+>  #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
+>  #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
+>  
+> -/* the read-only stuff doesn't really belong here, but any other place is
+> -   probably as bad and I don't want to create yet another include file. */
+> -
+> -#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
+> -#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
+> -#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
+> -#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
+> -#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
+> -#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
+> -#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
+> -#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
+> -#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
+> -#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
+> -#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
+> -#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
+> -#if 0
+> -#define BLKPG      _IO(0x12,105)/* See blkpg.h */
+> -
+> -/* Some people are morons.  Do not use sizeof! */
+> -
+> -#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
+> -#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
+> -/* This was here just to show that the number is taken -
+> -   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h. */
+> -#endif
+> -/* A jump here: 108-111 have been used for various private purposes. */
+> -#define BLKBSZGET  _IOR(0x12,112,size_t)
+> -#define BLKBSZSET  _IOW(0x12,113,size_t)
+> -#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
+> -#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
+> -#define BLKTRACESTART _IO(0x12,116)
+> -#define BLKTRACESTOP _IO(0x12,117)
+> -#define BLKTRACETEARDOWN _IO(0x12,118)
+> -#define BLKDISCARD _IO(0x12,119)
+> -#define BLKIOMIN _IO(0x12,120)
+> -#define BLKIOOPT _IO(0x12,121)
+> -#define BLKALIGNOFF _IO(0x12,122)
+> -#define BLKPBSZGET _IO(0x12,123)
+> -#define BLKDISCARDZEROES _IO(0x12,124)
+> -#define BLKSECDISCARD _IO(0x12,125)
+> -#define BLKROTATIONAL _IO(0x12,126)
+> -#define BLKZEROOUT _IO(0x12,127)
+> -#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
+> -/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
+> -/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
+> -#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
+> -/* 143-145 are used by storage element management for zoned block devices. */
+> -
+>  #define BMAP_IOCTL 1		/* obsolete - kept for compatibility */
+>  #define FIBMAP	   _IO(0x00,1)	/* bmap access */
+>  #define FIGETBSZ   _IO(0x00,2)	/* get the block size used for bmap */
+> --- linux-next-20261207.orig/Documentation/userspace-api/ioctl/ioctl-number.rst
+> +++ linux-next-20261207/Documentation/userspace-api/ioctl/ioctl-number.rst
+> @@ -87,8 +87,7 @@ Code  Seq#    Include File
+>  0x10  00-0F  drivers/char/s390/vmcp.h
+>  0x10  10-1F  arch/s390/include/uapi/sclp_ctl.h
+>  0x10  20-2F  arch/s390/include/uapi/asm/hypfs.h
+> -0x12  all    linux/fs.h                                                BLK* ioctls
+> -             linux/blkpg.h
+> +0x12  all    linux/blkpg.h                                             BLK* ioctls
+>               linux/blkzoned.h
+>               linux/blk-crypto.h
+>               linux/blkdev.h
 -- 
-2.43.0
-
-
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
