@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816019;
-	b=RDPMips4KuPND8beFLJ1heBa48iZCTzfucUgbdRO5otF6yUNZHoSP648wOqRYlZB689v
-	 DaExrrMlwkbttQWa776ErEoYlDqH+zZRwcXnpUaWXInF1yxP5z2bCBNPSGmO6b3O+8rWl
-	 aivFJfmdcp1/L9jD0vCs7sR6GC24qThwX4synPB6KhuvonGLScvt4fpk48XsfQIO1Y9+k
-	 Q6PBR3I4PL0hs9DOjjXgqmFIvYDvaJYOhfquTLiMh1zrj4f+f0HIRlvSsEDnVUHEBQ7yT
-	 N7ybr+By+yhSOqIbIcfuQYq74SVXcOpnPHhuONs6Rw3PyP5cFTsrPw5+9qLJIj8BIuA==
+	t=1796816018;
+	b=W59QgE8Al6AS6VEZbR0O65F+TAny2ITSPauhVJgSQuEA5X9o0R/VtJNrPmCIrBwZv7DQ
+	 /L2dmyHXlK9TUsNBPo1XsfHOmIRTXTKXa7932eDVqRcRxUJjY2fgzbY3wmVwTuuLqDq9k
+	 o9+P4Je9j3fe0tDUBYPJeg994em4NLj8AvP8KEvsAR2QWmU1NQ3uBS+JcVWF5gm7Y4DtC
+	 y3lLPRCwiab5DhaOzFGcyk3WJgL6yV7h/UkAmi9UteXBXHMliSHspf4EMQLleNSrUjpjh
+	 rk1MdiuEOY0kSuyiGMNmrwnotelQ82QB/PbpPU/0oPE15HU37CzaHMXgOGFOJ8KoTFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816018;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-	b=5CiEfzYEU2sgFPYrBPuvWEKNT1jpfWIrW9gX1dI0MAizx7oaOamp+FKk8rJC7tl9hPzL
-	 wtLEFij81JuOQLURO0UdYUo0sjIOLFYTUCQcD8Eij8oTSt0VZzBm/2i/hS+00Nbb99b/s
-	 vk1bhHkSNfH2l7Z3+0ScX7FLq5AvlmVdq0KoclHSt8uE820iYHFBFNOcvZxPQUHHKRX34
-	 NkOfAXSulb2AfsWg64PuUsYRYdN/WTm25m5f381EoN4f2IZxi7puLu/9arQDQ7s0sK47H
-	 uNIsYjiE1KRbG48OaL3G4kwY+zLQNYSj7QxhnfvLz/vYR1bB6LneoayQI71GQPRRLlg==
+	bh=hwgU/hc6y+DmhNOSxd2TrMaOwlhKN/sHojKtl1xTLEw=;
+	b=hSl6qw3IIHXSgJqo6bgTm8219s25c5V3y+1aCFC78wy80LFBx00XT8Mmv17StTMvVHUw
+	 X1LM5AeAv8ojiTnS2SKuR5pDVa2U/gpHz2jBTdIN2AodM14G9f6XoVrsYtLa7p0IGQ7RG
+	 8I4oErnLOK82eJLhPUh1fsHipJmhDwM/zJrb5QR3RVijBPsW9mpIUE+qeW87j2WEnuZsc
+	 h25ugix2Hnp1KeNfsICiSRiRgJGMotzyOcUnvkrnoHTrrEPV8Awk1Xv+B6Lhp7hfj3wKY
+	 HHNyZY+lWowbLB7B9tHwl0KF7dJ4aq43LVEgNfuNf/FzeCjereBe0XY7Ja510m/MdXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=pezr6sFk;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=zT38dgVS;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7574A60A2600
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 11:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7574A60A2600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8610D606A6A6
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 11:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8610D606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=pezr6sFk
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso903299f8f.0
-        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 03:33:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=zT38dgVS
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so593284f8f.3
+        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 03:33:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796816018; x=1797420818; darn=vger.kernel.org;
+        d=linbit.com; s=google; t=1796816017; x=1797420817; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-        b=pezr6sFkCfTCqx5ctH6TRx6IQ11FTaT23mSBUoUszYVMrMJ97XCsE9scJVFjnCXYAK
-         6qkd7R+QCTr11Mtu7JIU6Hp6TSvBaMos60l4096tEkHuM6neoUENAntyFUEEH4ZXxLqU
-         IBhFX9646XTneZfY5PkFubiT+Mmqk6c3PX2zghnYRf5fTyOJSmTYHnxb96VgL6hKYkdp
-         GkZPy3tOb66g83IfaY1l5SXmBH/DfJgcdoXFpkDH5RBQ4jX050SxKMqw0yt4BGaukwrn
-         wIAubKnGpwfDMToiGlBzcfCEJ4Y+m52K6NCmYRK5VTeDQ+IO2cWHQySkRhDxD0z8H2Cu
-         6nxw==
+        bh=hwgU/hc6y+DmhNOSxd2TrMaOwlhKN/sHojKtl1xTLEw=;
+        b=zT38dgVS7KVj0LlTFIDjg0qJp1CT3CDZH8A3919/CQ+HIqFPuNUj4lfmpLO2yE8d+e
+         78XQxrED9hdbDDL0cxvItlE9KqKJOPRJGN6l3cfZrbOzUrEXM2nD/pzfzlWqx1lBmIJJ
+         3YQVpLCuBzQph/tNF+Mu5kP8ZK67jCiVK+aYsAek4R5JAigX8DspZZX2ByCLgIwOgXc9
+         h+e0XbOTDY7tdaTqSa74rjplCmAQB0P45exnjkn56rbUNch+2QH86MFLDpg4+8cm6KwK
+         aWJUjQGQE3tmSoJtOeZe7wIFpJdTBJrlmb2JT9bEgDotMieP5cTua/uyA8FNNTPwQAJ2
+         aJ+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816018; x=1797420818;
+        d=1e100.net; s=20260707; t=1796816017; x=1797420817;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-        b=ayhlsDNoiRQ94xIGCoSn0lPVDgyrw6PP1bR56ljUiI1MJvYWnWbKVMGQ2U07clAwTX
-         IGfDEH4jn+dgRPrhz9clcU7EojYxX1kPDc47LJCm8HCfHnb7Q0iPo2J+8ABar5kjtUX0
-         ykDPMhsJC2P0Eqg50ifcpOrUtFCbC08qCSpPdxTunPiXday0fiW8t6HhyAtMwplGyGXO
-         Nv5z9EeAUy7bNjuLS/ZFVE3kSCQgc2VG/s3UkxrqRgfhCjTdAqkdYLGDMAS+9IqOxzKN
-         kL4LwJgrP8+Ro6t6FZj/MbL9uRBlLZEhDYIQtah/LHQtZL/EBEwvGN8DbrefoYwCo3GZ
-         n3KQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVRMLqZpUTiiYFfAJJNrMpwLfArYgqGUjBviGCRhK9jxaKtCdi5hq5LO+4zROeGb/hyj7GcyRHXaEvPg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqXX6jk8rwUMTCFczhqXltspzg8L3HyZcb68uWX7QgtLbo39dB
-	kx3xle8RJ8x+tUbnZsni2sypUw7kcpDWKdywjNdc8n65bSlz46M1P+sc27HQxdcdNi4=
-X-Gm-Gg: AZFdTZd74tEVtIJOkqJirwjyKti3lNNPruTa4Jfxdog+YjixS/boO49GQuOt4Jc7AhH
-	fs+Dv73jrTA2nWvIvf5csCiWh9+VXizbXrajZB7voquWpJ2n4dSeMPl6aS5qZvtdafu5EbXGkvQ
-	Jts5GcIoMuNscT/SAiZTosok2XN82tHtHgTg04awXvzjURnYlkVUo9RBfGCfh/nNw0vBCONW4HH
-	hcDBKa2wLIHvBZtnp3Btmp1jigJx4gE2ZYQPw6LGErOvP9xAtnEgZvcEDFdPCy5K9suBz/tGbzJ
-	V18kV15eLWl9GX2lGscDlJj3a7odSTqa0p88neYnrDQeAKoA3ZP4lXuiIgtdlzWK0vV4I8NA6G6
-	Z5aCmH2pFFihweQM2FvDH+06eSPr2Jy/311cxB9cLjRcScb3VGitKNUVcK19ovKkaRv9dkYyIGf
-	dk8w8vEadiVgL+amnfeKRlr4071WC6OeZFbDnsWmq6Zo5tko1SyvmQD58mfiLbob1I412clkg6K
-	kfLIOPadL/xOok/ZyU67nrtwsqV66BnAD5fsrscNqNdYtLi4cDx6aMOePpD27ivfnvnMmYl3/Ts
-	3VCzlpcOJzECbFTuXpY+BRT9eZnYNCEWeCBQW9M/bhQsZdKV/ZMamEtzgG+FwbSj0Owrvpgo9A=
+        bh=hwgU/hc6y+DmhNOSxd2TrMaOwlhKN/sHojKtl1xTLEw=;
+        b=zDYdedCGmaBzdeMLxVL1PCBgEXewPCBqqAMrJ+2MPEN6ODr9An31XDlnXbtLSSXc3u
+         CLayE+2jCDv7j4ExtWPkrYQ7n8xxabRVpWHG5oW7CF3Nk/cfXvgQBgejhe46oiOVBrNf
+         g5sRdDbInJ4AzflHpPsyD1kivT13RTBKO3JJZxOf/MTDaMyT15U89s7yDbVlWO5EO1/3
+         qrmjwqy4lu5FVrSkJCXWpEcys+OKOBts8SrFq7isjmqkCW7iIW5U5R2fo26pQu5f7pdm
+         rFJM13tbQwMsxoyeSPtbHGoc+mi8GxtpYXQH0MLQCM8QtZsFWRdFX6K4TskAWr7B4d4G
+         dVkg==
+X-Forwarded-Encrypted: i=1; AL+hErF2ivlCSqm4VaxERI2kGAsRrnTEuMKdw+eMNr8kOVsJOqp2A92f9Ldrxg/4sb6npNH93NTWbxlzQaNwNg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQF9WLFo+DNkGrAoFjIM7TosjrfMr4SGvC0GuCkRlGyCWnVy8F
+	lrhm6IHXcoBmAjYk6ro0hM+l1BPgUx6Q1k/waBa7rbpyHjzcM8FWcXXp+0evvsOJJeM=
+X-Gm-Gg: AZFdTZdgH95pQUv4EI1A7RcBtgTve6jL40aISd20zkT+LZ94Gx2kFgJvhIlu1oxXL19
+	h15qLhAKkD6hF4mxGjy3KAhB9wdkkunu9/w3cXdi0xScvrGu9GXh4qx5TFUny2hRcNv1rGHfwQS
+	X3djvan3bbTxYJq+z0Pr6B/ni6UbDEZ19HInxaAP7gpQgsky0OunBbrQK5Nuj7FIPIAFjomduBF
+	+3HAI97iiSZy+s0FF95//FbgWQuFgHeQCRTK4t71aWWVJ9cR2gG9nz/i8w8e8s+TGh7AAcEjVYd
+	bzg5aAfbAVmErdkvXf2EOCDhZehA7iRiYbCCC/ZRSRPLNKQoQuK3KXYBDJor/LE2QOZXqeKu8wm
+	kAsbTAUjqgvMYXv+SPJELB4I3Dh0LOxi/uvtMS7TV1SbA2D3GgjRFVCQ+aUXC1ZGa4TM9BTknPy
+	TtaqOJ09ieeQ57atm+KLY0LftzzHdbCiSDsDzkxLEnccsjMF+PGrMn3SMoEPMywDmS78+VsEknp
+	bw0CDopX7MTj1J/PAn8/HTqCm0j/Igulb4eas4jHkOrtKiDd/oxw2IpU9s99aVTLV4JrC0GTLCx
+	qnSs1w1lg/nNXV32OL69yd9WD9cpiz0mj0GRR9+tTtxoU4s1mP3ADyKXSDJkwPjVeY9niGjhzA=
 	=
-X-Received: by 2002:a05:6000:3101:b0:4d1:45e4:6e12 with SMTP id ffacd0b85a97d-4e03fc973e1mr5391038f8f.3.1796816017858;
-        Wed, 09 Dec 2026 03:33:37 -0800 (PST)
+X-Received: by 2002:a05:6000:45c7:b0:4a4:d03b:ef34 with SMTP id ffacd0b85a97d-4e048798790mr2853289f8f.17.1796816016874;
+        Wed, 09 Dec 2026 03:33:36 -0800 (PST)
 Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:33:37 -0800 (PST)
+        Wed, 09 Dec 2026 03:33:36 -0800 (PST)
 From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev,
@@ -89,9 +89,9 @@ Cc: drbd-dev@lists.linux.dev,
 	Lars Ellenberg <lars.ellenberg@linbit.com>,
 	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
 	kernel test robot <lkp@intel.com>
-Subject: [PATCH 4/4] drbd: pack the trailing union of struct p_twopc_request
-Date: Wed,  9 Dec 2026 12:33:31 +0100
-Message-ID: <20261209113331.1837009-5-christoph.boehmwalder@linbit.com>
+Subject: [PATCH 3/4] drbd: don't truncate the divisor in the c-fill-target 0 controller
+Date: Wed,  9 Dec 2026 12:33:30 +0100
+Message-ID: <20261209113331.1837009-4-christoph.boehmwalder@linbit.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
 References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
@@ -107,36 +107,35 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The union after nodes_to_reach sits at offset 20, but holds 64-bit
-members and so keeps an 8-byte alignment: the outer __packed does not
-reach into it. Compilers then access primary_nodes, user_size and the
-other members as if they were 8-byte aligned. On strict-alignment
-architectures that traps; clang warns with -Wunaligned-access.
+do_div() takes a 32-bit divisor. duration_ns is capped at
+10 * RS_MAKE_REQS_INTV_NS (1s), so duration_ns * 10 reaches 1e10 and
+is truncated once a controller cycle lasts longer than ~430ms. The
+controller then computes a wrong fill target.
 
-Fix this by marking the union __packed. The layout does not change:
-sizeof is still 36, and all offsets stay.
+Fix this by using div64_u64().
 
-Fixes: 4b8615812663 ("drbd: extend wire protocol definitions for DRBD 9")
+Fixes: 7ed52b81a220 ("drbd: rework sender for DRBD 9 multi-peer")
 Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261209033830.p8L0Frod-lkp@intel.com/
+Closes: https://lore.kernel.org/oe-kbuild-all/20261209114023.KgaWKG5L-lkp@intel.com/
 Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 ---
- drivers/block/drbd/drbd_protocol.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/block/drbd/drbd_sender.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/block/drbd/drbd_protocol.h b/drivers/block/drbd/drbd_protocol.h
-index 390470e130e6..a97012ba3f22 100644
---- a/drivers/block/drbd/drbd_protocol.h
-+++ b/drivers/block/drbd/drbd_protocol.h
-@@ -673,7 +673,7 @@ struct p_twopc_request {
- 				__be64 exposed_size;
- 			};
- 		};
--	};
-+	} __packed;
- } __packed;
+diff --git a/drivers/block/drbd/drbd_sender.c b/drivers/block/drbd/drbd_sender.c
+index 4c1f53e116e7..23d8a9c05040 100644
+--- a/drivers/block/drbd/drbd_sender.c
++++ b/drivers/block/drbd/drbd_sender.c
+@@ -946,7 +946,8 @@ static int drbd_rs_controller(struct drbd_peer_device *peer_device, u64 sect_in,
+ 		} else {
+ 			u64 tmp = sect_in * pdc->c_delay_target * NSEC_PER_SEC;
  
- #define TWOPC_HAS_FLAGS     0x80000000 /* For packet dissectors */
+-			do_div(tmp, (duration_ns * 10));
++			/* duration_ns * 10 can exceed 32 bits: no do_div() */
++			tmp = div64_u64(tmp, duration_ns * 10);
+ 			want = tmp;
+ 		}
+ 	}
 -- 
 2.56.0
 
