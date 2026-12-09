@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816016;
-	b=C5VDfAamJaIMqe70r0c50k7JLnzjjv0Sn2SFNp+7SLlOq+gEwCv76Hhss61sQ0yF3mLx
-	 KdH35H4qob0Ycd42BM9O7TefSmW6rrMk3TeNjXORoM/6L7yg/GI5bstr9yXN7bMwGBfgV
-	 aeMYTOzVnNrjuyrixtY5IUK0s8i+rSGPKuu5FVWBFhfO2WOXhHXgiZ1jdZnep7EAfPwZw
-	 DfY0Y2oZEXxxgQUYT7mexjXYa1RBT5/VPAIZItbWJ76JX+/9hJBxBAMKFUwhK62Eep+zh
-	 14QyU4/KIWiLfSS2PcygXnKFo3vdsR/ZGzI894s4PTrF5SabHdJlCTIvXN4571KRCSA==
+	t=1796816017;
+	b=bohFiC419tIukJkcdQSHUpdY8nT47VuRQ9D70D+GPC8mKH5lXIagjPVdBDavmld0484A
+	 XqD11xBTHqOCcgrS8PrcYWsl3gC3YiUky/FwRnXZsBmx7ipBT3t+eeiAQxpTwY+gZLxUi
+	 jP4gULOnjlShp+ijoBAH0yfp42cudeHVMnaPaRYCXV1frjVMKctwlY2nhpESHd9AT8glL
+	 LzdSMje3rFA6eD4Ap/DalCWdLrJRqIW2rSn+MFffp72r2vhxXA1CNXYK/loqIx8mrcTFV
+	 As04DH34/tpzyB2hesTZ+/KjgBitiowi6lZW5lVyNXkTlOm7oBhrVj+bbNzzSnwEe0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EqwHRzFQRF803bMoBjgwJaF7cwl/sd6u4BoUVx5Omzs=;
-	b=o2238yQdPg+NAWHlD2mjOJef2uuZepkA8nK8lH9bhhRIUnZEI1UPqgar+RSoKWYQRn2I
-	 O1GwQYMe3cz7nxtbvSvwmcs0rUL+hn5LzNuntWeZS18lQSCrCUOAWA0EdwiyejjonU+VE
-	 p26hrcytGzt187/U9X6lTEnBctI/ozRyLTJUiR+/Sn8HtYEfEHykZ+sn4129Tp2aP9mCh
-	 Ym7oSDCX7cLTvu4k9E6UHxzwYHMZ4Bha9WucXL3CaOicfmrbTkjJyoJKSG9iQAx3onTjz
-	 3iLFZJD2EawomortQOfzQxQlHI7Mo8qoEbFkY5RlBZ2PZcESEEbOalR0fb9R1T5eh3g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xE3AFWfFZ2r3fD82DmC9nFmSKCP3tP/QRwTrd+Zbu0M=;
+	b=PXMmYUP6BM0f53QVjMTR3Qx8zYrrjZMpI6PUUSpLqW68QNl2JhBNuGljecDzNN8REAUK
+	 avyqD5bNHIfxuK4FHEH5ulTXS33+xlC+VJoQJ4VpzZEU7xP/430pVAoUnbRZU7eYkMGXX
+	 bST2NoBjUCBYsNLESJig49iPEEmVLXEgkPqpuPBteS5PzDfl1J55RqncrR25hPqL0ahOt
+	 TE9RlrQlAkXZvrqd3B0BQRLL5TE9NRau+e9U0l9WChZT4vVUOqzRF+lqrcz0z0bwHcCfZ
+	 oBrOWU7i2ILLCyncMslRGbw6+QGaQiZrD2v2d+G+k5pl7wvvH2AURSEWR6XjOKn0r4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Wh0fPN9X;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=BuAfCdsC;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B66A4606A32F
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 11:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B66A4606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A19606A335
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 11:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A19606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=Wh0fPN9X
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso6536885e9.1
-        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 03:33:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=BuAfCdsC
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso5030855e9.0
+        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 03:33:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796816014; x=1797420814; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EqwHRzFQRF803bMoBjgwJaF7cwl/sd6u4BoUVx5Omzs=;
-        b=Wh0fPN9XqJB90cGs9mLCH5sh9wvCgjMkigVFIA4oaw/LZHBo1sYifVQ5d/D7/thC7a
-         uUHH1DuQDnFbMQFDKNEA93Qr5RLiweIv0elT/jj1fwV811zFC19UFXTMoK+OKUh670bG
-         9e84wHhH03J0rNp8s67gD2sEtHpj9pqe7ACZK8CnRq4RWH70oOXGoXUJggbdLtqjzW70
-         EUtzfTTTwN1pGL+4SXclaHakWQs0F4Jv6ii0HHupLJhdj5upDqSHfGciQYZ7vAljr7lJ
-         zHoxmDt6ynidMPQsWRT2Zg9h8+kyKaRYJYhoJiIec05s9gnFMkEYX/Y50HYbVQ7iPdrX
-         2ZUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816014; x=1797420814;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=linbit.com; s=google; t=1796816015; x=1797420815; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EqwHRzFQRF803bMoBjgwJaF7cwl/sd6u4BoUVx5Omzs=;
-        b=VGat68v995QCd7tpV5j2etkR5A5iSJ++Mu9pNE3gMBm7QA9VsnIJ5SVpQk4RA8xIDj
-         hI2Zv8khA2DqfkNPdXQ0SlzLeI/jwjYfdq46GB6I9m4m5csueo9Aze8BImiMaTl63tcU
-         efnQyxestNMXGR0jTVh83Ja8ker6jbBnUowQY62Ssr1CuQwVUhAqLoyw8x0cVzAwkjNM
-         d3aReujRx5shtPephmcQ7usWfjVuawqGB9UJMEb2w4AwE5bPKY3usnU+4CsJbOYqES7B
-         docqL1WZC+J8QRkTXLuOQwMkwoY7bm4Vhfce1fKGYXjuqY2yJCiZgbZAIdKq1KKHS9Cj
-         e7+w==
-X-Forwarded-Encrypted: i=1; AL+hErE5uOA2eLYXwzM9w8ApOAbdyzeEoqGw0WUMNVUIIp0AU/vbDGALXHqxH1lyGjzG38fpuxEhfyhkPhfjZw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8p9QyPLXkUIyuFC/6fEZISLiqJNmOvyNziJBq0VQDnrumPjIXo
-	jXjr+e4DoeNImwTiss+6thx2MtwL69tftA7WwwijNpW5nRLlvWJfBBANsWAcyV/1PdE=
-X-Gm-Gg: AZFdTZfhaMpAd1ZwM1owP+ze1svqCsQCSNYlN0RZnrshxzFsq6RQSCpq1fP5Cg67mkf
-	SwOGqFi3tv8d0FGr3n0aieMyhOsZrSbjIwRGBrqwTevBnLHxz93+XPywGz5+g8jCLD2+oNqWfIo
-	pOiEZ6eUrlTQyDihzA+wPIalTVdHNu8WhAZPADawwDUdDRAjIItVdLHVIw+Dwg+kaonSRta4j/b
-	FCj0+zzj3hUzbvsQ4BDxsSfxTxrU/1RWC0hQ8Gu4r3fBBiT98NhOzc8oORVyVpkm8DXDnt+Ba2O
-	Rp80KV/hqRI8yEjuXtjFaF2rWfBKEW4twqUDTbe8ul+sBiG4Pe17RoT4YJ33tiJeasnvdriyN9B
-	bAiqf5kcqxn/pzRGQ5myiUCn56BA6LBzGhHsFGW0LxsbNxDQMCuDbe3ocZC28DkUQf5TS14FIgc
-	j0Bt3uKlva+jvOcxCaAWkiJsgcrerI+Md/kH9ak1yqcsPA7pf/0NdO/PsWgU500/H02cmkJR3wn
-	oL82g5ji7QTdjAlr0XM1UwC/BC5npxn7/FinBTEcvo2rwa31IoFU+9sw96U7SFSR4gY+b/3dD/P
-	lEAyDb+lSIWHOPxTl9SU0MoJyIUpCFQmdZjOawWbhPZEt1W2hkmbKMvUKwZQuSvxSd/5kJSizQ=
+        bh=xE3AFWfFZ2r3fD82DmC9nFmSKCP3tP/QRwTrd+Zbu0M=;
+        b=BuAfCdsCswIk7TuO8VcsFllzr24dcd+Ix43YKV0zQUyclVCqY6XlJVILBaF1mS8GxY
+         iTDLNEq5gBymhYA3u/PuHo2xow6nMhBrFDu1B7yKLsdpaMK79ypckcv18i5J415CtMXs
+         gKSmBETcqC8yuN9WUwv9738DOZHq9ok32cp2DYNykkCuBQGZv5AnQDbByPGdbAS6kXIh
+         3RcV8B2ET955wshmFpVkY+D7uJgY9dmeOsAsobCvYipReuO+NrOiAcx8X20++PLQycsL
+         LjxFpY2BaKci43n9bogbm2aohG9UgJCK3M6lqEIdyvtQaXL7ZqusXB+IbOzSF396ExKw
+         IItQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796816015; x=1797420815;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xE3AFWfFZ2r3fD82DmC9nFmSKCP3tP/QRwTrd+Zbu0M=;
+        b=EHfF4snQWl+54SSlJO+EoflCkyWkBrRXhDMlk7l80BWGHEWvU2L9xO4Ks2DwFK2PCx
+         tE7+q1z66rfrVBvlG0nkDhO7e1OI03opm6BESYRXUjxBde2kKEBoWNse4WQR8ZH36GuH
+         IJ49NJpuBsB6BAGUHFwkgq0UugQYFhsZQUo+kOV8zKLGwrvq9risXHNDncnzb/Y4hwUk
+         txTPGETw4iphdnPb6S3YldfGpAoKrgwuTs30OSQQgPkTmDChowrWwweD3J+Qm7o/oPH6
+         5YTcdWnlUtqcpwFD+KcOlkiAO+QHa1GJaOIHcuBK8AlevXqh2L5m/8BvsJPOtRZauxbH
+         p4mw==
+X-Forwarded-Encrypted: i=1; AL+hErFc/FrnFk9xtth8y52YBFH1NxvQj/hM4bR8nDOm1v8CFi8twL7plPtdFSzY/rFuDk+Tb203GX+iACR1mA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0vMtL4Rqqb1nrjiSQynLPosmEbYTwDXAgAR/DeoJz0ceqYehw
+	S3CY1LarxnpSt18iJ9wDWFbx3F6fIcHW0gVLBC1sAcwvaujKE1T9fKEBII2/gqwJXx8=
+X-Gm-Gg: AZFdTZf3DzLB65XCXhVuAJKmksicl9AGSDqDO8EfzLtCgDj5S1p9inXNHVHUMU1/Zw1
+	5E6XFwr8EFer4VJeMNIpM2HqVLmxvtWed37gD0XjdYyv+P7F/OL/4XWu52zZ7qO/axtSkOAV5hZ
+	dpXiZakKGGr2g9mXRWKvxA6yM+ifwFCpG6x2st+mHcTaEJW/HeRnx1Fo8Z+lOoS8faiv7XRnyVt
+	xhseBuNJTdGUKLzUswhUJ4DRxtmopsYkrGczm0z8LEDZYus6XSWQwbzFXdEU3mfGIUAaFZ5DI3K
+	LQ+T6lJiJhKEWTK3CbWh9vguUGCYlZggKNdw3rD71+fdr4i/x5QTPFYfJQPBXumRcm1E96bGZrF
+	FaBbdCpLTURX+6ZuBgoh3UgrZtOSAYBbbxOoKqlzkM7cl/YZ3XFOcWVT9rEnNpWqqyUtVtY4hq9
+	OgP62RZZNni6UirbwJAoKJs3/wJZaq30WgD6KWcj4+HXwddOjvOqWPSttqwVYdp0Ifkq84gMFqv
+	mn1YNS/FzMidyhqt8mbpssrqwdYe752hJmPMHg9yGIE5puJjIOJwsNeAvDqvpnkIHImDmpCI2Mx
+	4ATmNiEMdgYI/Jho7/RX3eau1yqk9RfqykBDgpeQKRM6884r/Qlra4cr5U5OcYY8qcIYB/yrKg=
 	=
-X-Received: by 2002:a05:600c:698d:b0:4bc:5e8:80e6 with SMTP id 5b1f17b1804b1-4bc0ed3a0d8mr45875655e9.29.1796816014054;
+X-Received: by 2002:a05:600c:46cd:b0:4bc:8f7:5e5f with SMTP id 5b1f17b1804b1-4bc0ed5198cmr47417875e9.29.1796816014992;
         Wed, 09 Dec 2026 03:33:34 -0800 (PST)
 Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:33:33 -0800 (PST)
+        Wed, 09 Dec 2026 03:33:34 -0800 (PST)
 From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev,
@@ -87,10 +88,12 @@ Cc: drbd-dev@lists.linux.dev,
 	Philipp Reisner <philipp.reisner@linbit.com>,
 	Lars Ellenberg <lars.ellenberg@linbit.com>,
 	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Subject: [PATCH 0/4] drbd: fixes for the DRBD 9 series in for-next
-Date: Wed,  9 Dec 2026 12:33:27 +0100
-Message-ID: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
+Subject: [PATCH 1/4] drbd: remove the unused page chain helpers
+Date: Wed,  9 Dec 2026 12:33:28 +0100
+Message-ID: <20261209113331.1837009-2-christoph.boehmwalder@linbit.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
+References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -103,25 +106,111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jens,
+struct drbd_page_chain and its accessors in drbd_transport.h have no
+users in the kernel. On 32-bit configurations with a page size above
+64 KiB (hexagon or 44x with 256 KiB pages) the struct still breaks the
+build of every file that includes the header:
 
-four fixes on top of the DRBD 9 series in your for-next branch, for
-problems found since it was applied.
+  drivers/block/drbd/drbd_transport.h:477:2: error: "won't work."
 
-Christoph Böhmwalder (4):
-  drbd: remove the unused page chain helpers
-  drbd: allocate the connection's digests after its net_conf is set
-  drbd: don't truncate the divisor in the c-fill-target 0 controller
-  drbd: pack the trailing union of struct p_twopc_request
+Remove the struct, its build-time size check and the accessors.
 
- drivers/block/drbd/drbd_nl.c        | 26 +++++++---
- drivers/block/drbd/drbd_protocol.h  |  2 +-
- drivers/block/drbd/drbd_sender.c    |  3 +-
+Fixes: 0139097a9837 ("drbd: add transport layer abstraction")
+Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
+---
  drivers/block/drbd/drbd_transport.h | 79 -----------------------------
- 4 files changed, 21 insertions(+), 89 deletions(-)
+ 1 file changed, 79 deletions(-)
 
-
-base-commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
+diff --git a/drivers/block/drbd/drbd_transport.h b/drivers/block/drbd/drbd_transport.h
+index 99a070a5f5f2..6a3e4ae42d08 100644
+--- a/drivers/block/drbd/drbd_transport.h
++++ b/drivers/block/drbd/drbd_transport.h
+@@ -435,85 +435,6 @@ void drbd_control_data_ready(struct drbd_transport *transport,
+ void drbd_control_event(struct drbd_transport *transport,
+ 			enum drbd_tr_event event);
+ 
+-/*
+- * Some helper functions to deal with our page chains.
+- */
+-/* Our transports may sometimes need to only partially use a page.
+- * We need to express that somehow.  Use this struct, and "graft" it into
+- * struct page at page->lru.
+- *
+- * According to include/linux/mm.h:
+- *  | A page may be used by anyone else who does a __get_free_page().
+- *  | In this case, page_count still tracks the references, and should only
+- *  | be used through the normal accessor functions. The top bits of page->flags
+- *  | and page->virtual store page management information, but all other fields
+- *  | are unused and could be used privately, carefully. The management of this
+- *  | page is the responsibility of the one who allocated it, and those who have
+- *  | subsequently been given references to it.
+- * (we do alloc_page(), that is equivalent).
+- *
+- * Red Hat struct page is different from upstream (layout and members) :(
+- * So I am not too sure about the "all other fields", and it is not as easy to
+- * find a place where sizeof(struct drbd_page_chain) would fit on all archs and
+- * distribution-changed layouts.
+- *
+- * But (upstream) struct page also says:
+- *  | struct list_head lru;   * ...
+- *  |       * Can be used as a generic list
+- *  |       * by the page owner.
+- *
+- * On 32bit, use unsigned short for offset and size,
+- * to still fit in sizeof(page->lru).
+- */
+-
+-/* grafted over struct page.lru */
+-struct drbd_page_chain {
+-	struct page *next;	/* next page in chain, if any */
+-#ifdef CONFIG_64BIT
+-	unsigned int offset;	/* start offset of data within this page */
+-	unsigned int size;	/* number of data bytes within this page */
+-#else
+-#if PAGE_SIZE > (1U<<16)
+-#error "won't work."
+-#endif
+-	unsigned short offset;	/* start offset of data within this page */
+-	unsigned short size;	/* number of data bytes within this page */
+-#endif
+-};
+-
+-static inline void dummy_for_buildbug(void)
+-{
+-	struct page *dummy;
+-
+-	BUILD_BUG_ON(sizeof(struct drbd_page_chain) > sizeof(dummy->lru));
+-}
+-
+-#define page_chain_next(page) \
+-	(((struct drbd_page_chain *)&(page)->lru)->next)
+-#define page_chain_size(page) \
+-	(((struct drbd_page_chain *)&(page)->lru)->size)
+-#define page_chain_offset(page) \
+-	(((struct drbd_page_chain *)&(page)->lru)->offset)
+-#define set_page_chain_next(page, v) \
+-	(((struct drbd_page_chain *)&(page)->lru)->next = (v))
+-#define set_page_chain_size(page, v) \
+-	(((struct drbd_page_chain *)&(page)->lru)->size = (v))
+-#define set_page_chain_offset(page, v) \
+-	(((struct drbd_page_chain *)&(page)->lru)->offset = (v))
+-#define set_page_chain_next_offset_size(page, n, o, s)			\
+-	(*((struct drbd_page_chain *)&(page)->lru) =			\
+-		((struct drbd_page_chain){				\
+-			.next = (n),					\
+-			.offset = (o),					\
+-			.size = (s),					\
+-		}))
+-
+-#define page_chain_for_each(page) \
+-	for (; page && ({ prefetch(page_chain_next(page)); 1; }); \
+-			page = page_chain_next(page))
+-#define page_chain_for_each_safe(page, n) \
+-	for (; page && ({ n = page_chain_next(page); 1; }); page = n)
+-
+ #ifndef SK_CAN_REUSE
+ /*
+  * This constant was introduced by Pavel Emelyanov <xemul@parallels.com> on
 -- 
 2.56.0
 
