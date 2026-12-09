@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830254;
-	b=ISQKdxdG36r75pAyudkjlaGZIK5cik1JDY03QeGfkAZeejD484ZDk3FDzfdl4IOw4sDP
-	 V8QSDC4PtKR828CYCg9SnURH8Fm3IbWXP+Mx666dOK1Z1jz6xhlyY60Ldivd0EIGGTH5G
-	 sIqvdYp7O5keaJWZDYfliM5O1SX3JRYJQIWItm9L0e1uS1KR1bWSrh+61xTYZAK4GLyM7
-	 D1g6ZC6a+5eLrpHqUsUiDv1E1YLyBUuie62Xm7H1+vw7uLRFEWx94bopeq3iA1nOstIJm
-	 /WuOaPqUJQVNKd07+i7JoGHru3eOQhjF5NEvfBrUYb+VUTPUds71zsyVv/xkYsjn/sA==
+	t=1796830280;
+	b=zEEjVjamT4Ujo52lETsgqj9Mn2vHqa0vx+LSqr7me7W9/BbMZLETUw31L0gQytycxRfo
+	 menS9LLDwTNiQZbNKjHqR9Jpu37tyf9Gd3GgvBfANHH3hMu8Li3vk6rWwG+n7nngMWWov
+	 b/5Ho+JiDOBraSEegMW1Kw53wCav7XejeHSExQWNikjJAzuYBwivmkqRh0FMAYe0OkMFW
+	 inM3gdF5P47FwmUoXJQW6I9MYrQHvFImIrUqvEiTCSAV6iF4Gk11vsnie9SweWm75CP6o
+	 mw07+uZfyQ0LT8HcSSvEoL5pJ/PPIRaU9S2CVD3qkNEhiQRPvJA/e8ipUpCXbx7KEvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830280;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
-	b=iPNXNBwLLVKDQ7rfwUtrABWaNZF6NHcflC9bxaPqGLaCcp6JaDUQgqTI9TMbwDNxJMcr
-	 zTZUfKJkk3/TQVK0n+41Zh2nGB7q/fxAJljT0mgujNr3Bh/GlfedU4fCGTS9eOq5hlxmG
-	 5aaZlcgrnU6DqCsFMdzMGN2wUoThdIFezLw7JlT5bp2CfF8DUwUrQ3ZYrVEJHzy/tDOOh
-	 f+ORb9gVl1GdKx0n13NzqD/zgWDSgYA81yCObVxLEd7wbpqnX7pIPBxiCsubSZlwSTnZe
-	 /ZIEopYHVM8ENgCY+R/YSDU5Z1h1lYk4VucDFxQJjckA2dhs/TbLdYgrHEz2TTabJBQ==
+	bh=avroJVXI7FYPP9BX1mpXsZCBZ9F8Uq429Emp0GZBvxk=;
+	b=FBbvWka1XTGgbUaefmtcxkGIShalZWpLn/y72av37AZHNS7DthtEOhP+dEWNCGuSk8Uz
+	 h78l2cNIqY83zXzPo7UthI91EAhe7vu/OEqGlSQgziNe+1XA094E4OMtHQPgWruXTIRHp
+	 UVCDIiRqBmvqvM2lVUvr9l59o9U+bQDGG+ZMqVJ376fma3JOXcTvbRTtx8viETRDaJIgH
+	 JytvHgoiH4bRY6p/bAmLwX/AyQTzmaXnHYqyeCkGZ3V6XwsUDm25CymqzisP1aSgcCC3k
+	 2zu2ZAYcCIh7pa5O39RixKqSRYbKoVoKviUXITeiX0ux1GHyM5OftjqRzBd93zt8DAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPtE5iBy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqdxLWsA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5683E606A330;
-	Wed,  9 Dec 2026 15:30:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A1E606A33A;
+	Wed,  9 Dec 2026 15:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPtE5iBy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4EB1F0092B;
-	Wed,  9 Dec 2026 15:30:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqdxLWsA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB26B1F0092B;
+	Wed,  9 Dec 2026 15:31:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830253;
-	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
+	s=k20260515; t=1796830279;
+	bh=avroJVXI7FYPP9BX1mpXsZCBZ9F8Uq429Emp0GZBvxk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hPtE5iBy4lNiNiNlAdaUlcA/0KT6hpUTwD+uXhWsncxXBuBQzzkY4QDxGm7qSWA6A
-	 0fjw8A3Z8JP3MitkF2TZ/5naRySmNyHMWZvwlQgrk4gzO6pKxx7Nsm1RrSQc/SAZ+4
-	 gHNxqc/Mul4QbgmrWFeppL7iwITLc78OCuhFh5/F+6Sz3c7tQPsJqmVL+jobzXVLrq
-	 eC5TU/dNV1lICZ2LU+CgLWyyODxZjoyULmZWG2SxORJLpVF7NpfKfx7TJe2ltrGwZ4
-	 2kWMCaHnTgVzHpsq6NZV4OgETNzO/LkeBfcR+nhQz1gerLhxRhWB0j0OjP5sZZW3u/
-	 7/qXfJYirJXCw==
+	b=TqdxLWsA2jn3J9rZ5/fD+f6yhpnQXfRjsShrXAgLa+YvBpKspu8bQBttb+cduSkYe
+	 TkxPDUaxvT5ZGoeTEXqduYMzv5Qlr1WoaLJbyO1zu/hOSpj7kX6fQ0i5DUjjNB8Uwh
+	 A/nHEZtDQPNd1bCIdvcTVeiuQW3x2ozDq4OIBDQO1tef4A645HeYkldwRdXgz+7glz
+	 sRzPClqv6h++iUrSg/FlMk+A4Uz4J+jgmKOZkeHDsKkArWvPZ+Iyn7M0tNTo+LW3ZE
+	 Z5Y64k5PN0IWpmGlR0Upq9vREPNydyg+QJvDms56sSrFtR/ENRDsW0ylMMwwvFHeGA
+	 YzTAtOQgh+57Q==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Wed, 09 Dec 2026 16:29:57 +0100
-Subject: [PATCH v23 1/5] rust: alloc: add `KBox::into_non_null`
+Date: Wed, 09 Dec 2026 16:29:59 +0100
+Subject: [PATCH v23 3/5] rust: implement `ForeignOwnable` for `Owned`
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-unique-ref-v23-1-e0aaf7edc1b5@kernel.org>
+Message-Id: <20261209-unique-ref-v23-3-e0aaf7edc1b5@kernel.org>
 References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
 In-Reply-To: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
 To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
@@ -99,55 +99,106 @@ Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
  linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
  linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1214; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=nnq/EApvqpnDipb7ZMMGHyUc30IDlzBw/XCY2d2nR2I=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGXQSH3DVk1WUoaG9kGP+6bEsz5V7tNvchXKhR
- OR2+J+pv4iJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxl0EgAKCRD6UCkIqsW9
- 0BwED/9vv5x+JsZHaOPPET2lwnkXor5spuAYTcZqSLVXfZa7/JWBAef7Z8HgIysNXS/7miPOUsb
- EuEICeyoKKlRtYQJhbvdimTdD43yCleCOIN8EVjQsMTnLRXc8vDjrhD3ALySb9WLvUKCDc6Bwkd
- K9Yymx4z1eKSjBrkqtB57SFwKq09tdeFpruV9lAzocmJry5WNRj1a3sCQsUjm/lSdPJ/UHz/Q0t
- agegNd7MAraUz7S9uzFlZydWQRNs4qr56BEKmSnsyy5rUuQe1sSr7bt/G0Vz/rt2ILCgjpl5Fpe
- kC1fzD+KTAGrEnx2WuDGMBKjuaK6c6ZVtyTvgTLjQ2cttuRr/wW4jSK/jBIZUiWsGOUCuxOxasg
- O5xCk5PpIEYqdVM41R7YmGqeTv6eYUgufYRHTetZLR8oNVQMz8rhTF95VCSU+NzcE/1izD/cPPM
- apjK7AJWFQ+b9urCHX1ZrvBv7yGWKUtEb8dx+Sllh//TQtqyjIgRtRdmRsIppwnzeRW0pzcPZTh
- FePLtqbOol6ioIbOJx93ZpbcOGICxiFVWvUNHjcsSTZgr/9H+G/bD//cpPgIHDO6Aj5WKVZozNc
- s+WKv+ZtnVD/se3TqeY50P5g/7LYLQVTyAE9PVD8+LDZ/AObx+3QHmTpFHAI41lI0uT3ijiEdlS
- yPeyHVUS4sm8pyQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3413; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=yxSwAMf1WCPKfeJBxmCTAk/DQrKQubqT1B9hug50/gI=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGXQUETd7bYkanFaq3z2y2FL5hIlO5j9y+yG5v
+ 0ydiwQTMROJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxl0FAAKCRD6UCkIqsW9
+ 0ECTD/41RxE+UwTxIsy30r58f92DS8ijMpHcdFilCyolyq14r2R1LR3Kj50DbvFu4gn67eI2ISr
+ /7QRYI/7m0WAjwjy6o//Czj6I8Ol0mf8cOi3Ur+9XrG8tMBnoACogF3UD1IIazinE2M7bG36zF8
+ MzoMaC+iWrSu5rCaYZLxczTKw9Ge8sVTEvHsaJ43FhmUXyoL6sDl/YAhTHwqYb2i59nxZ9m1jad
+ bin/E5AY8C48edot1IwJ/mB2HXtcMhlyjOkGR2aOqpPFIBgoqXoGjogsxDp/hRy/fd2d1tcQDSg
+ LNmqA5o4C7G+hbvcgZlNjOneoBjCFs5tvpPGtcU6dCEFtVgqQVRbH94sgP02KQ/rWiHzIdG5xiz
+ wm/02Cyx448gEhk2qN+Ld5LogIGdkgdUanNgshP5NqSHvVCl9lpnY8zShToiYKkdIgsXnpjXv3g
+ e2YFPjICf7FGsTnCr88Qb57mMVdeIp+3k3agLa75xPCqQG0IFQqmm3u309wk27Doauksn9h7b3k
+ SipYgdolkUJjkXQGX3LvIstlBYjOGO668O1jkyw72mAZ1tFAcZGG5uyiZ4VYnpraQbUuXfmJDz/
+ 1T8cXKj5VZHYJSzFLVvRD6d8OCmuH4j6IwnO0GktV1oy4khBe8O1AjkOlE1y2GXiTvekEaEszOl
+ DyGfUqFAOEhLPXw==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Add a method to consume a `Box<T, A>` and return a `NonNull<T>`. This
-is a convenience wrapper around `Self::into_raw` for callers that need
-a `NonNull` pointer rather than a raw pointer.
+Implement `ForeignOwnable` for `Owned<T>`. This allows use of `Owned<T>` in
+places such as the `XArray`.
+
+Note that `T` does not need to implement `ForeignOwnable` for `Owned<T>` to
+implement `ForeignOwnable`.
 
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
 ---
- rust/kernel/alloc/kbox.rs | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ rust/kernel/owned.rs | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
-diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
-index 2c929eb1c3d6..7e8ce3b36673 100644
---- a/rust/kernel/alloc/kbox.rs
-+++ b/rust/kernel/alloc/kbox.rs
-@@ -211,6 +211,15 @@ pub fn leak<'a>(b: Self) -> &'a mut T {
-         // which points to an initialized instance of `T`.
-         unsafe { &mut *Box::into_raw(b) }
-     }
-+
-+    /// Consumes the `Box<T, A>` and returns a `NonNull<T>`.
-+    ///
-+    /// Like [`Self::into_raw`], but returns a `NonNull`.
-+    #[inline]
-+    pub fn into_non_null(b: Self) -> NonNull<T> {
-+        // SAFETY: `Box::into_raw` returns a valid pointer.
-+        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }
-+    }
- }
+diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
+index 51da9bc7e1f4..c255420f8383 100644
+--- a/rust/kernel/owned.rs
++++ b/rust/kernel/owned.rs
+@@ -15,6 +15,8 @@
+     ptr::NonNull, //
+ };
  
- impl<T, A> Box<MaybeUninit<T>, A>
++use kernel::types::ForeignOwnable;
++
+ /// Types that specify their own way of performing allocation and destruction. Typically, this trait
+ /// is implemented on types from the C side.
+ ///
+@@ -272,3 +274,58 @@ fn drop(&mut self) {
+         unsafe { T::release(self.ptr) };
+     }
+ }
++
++// SAFETY: We derive the pointer to `T` from a valid `T`, so the returned
++// pointer satisfy alignment requirements of `T`.
++unsafe impl<T: Ownable> ForeignOwnable for Owned<T> {
++    const FOREIGN_ALIGN: usize = core::mem::align_of::<T>();
++
++    type Borrowed<'a>
++        = &'a T
++    where
++        Self: 'a;
++    type BorrowedMut<'a>
++        = Pin<&'a mut T>
++    where
++        Self: 'a;
++
++    #[inline]
++    fn into_foreign(self) -> *mut kernel::ffi::c_void {
++        Owned::into_raw(self).as_ptr().cast()
++    }
++
++    #[inline]
++    unsafe fn from_foreign(ptr: *mut kernel::ffi::c_void) -> Self {
++        // SAFETY: By function safety contract, `ptr` came from `into_foreign` and cannot be null.
++        let ptr = unsafe { NonNull::new_unchecked(ptr.cast()) };
++
++        // SAFETY: By the function safety contract, `ptr` was returned by `into_foreign`, which
++        // consumed an `Owned<T>` without calling `T::release`. The requirements that were upheld
++        // for that `Owned<T>` are still upheld, as the ownership it represented was only held by
++        // the foreign pointer in the meantime. We retake that ownership here.
++        unsafe { Owned::from_raw(ptr) }
++    }
++
++    #[inline]
++    unsafe fn borrow<'a>(ptr: *mut kernel::ffi::c_void) -> Self::Borrowed<'a> {
++        // SAFETY: By function safety requirements, `ptr` came from `into_foreign` and the
++        // `Owned<T>` it was created from is not reconstructed or mutably borrowed during `'a`. By
++        // the type invariants of that `Owned<T>`, `ptr` points to a valid `T` and it is sound to
++        // create a shared reference to the `T` for `'a`.
++        unsafe { &*ptr.cast() }
++    }
++
++    #[inline]
++    unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a> {
++        // SAFETY: By function safety requirements, `ptr` came from `into_foreign` and the
++        // `Owned<T>` it was created from is not reconstructed or otherwise borrowed during `'a`. By
++        // the type invariants of that `Owned<T>`, `ptr` points to a valid `T` and it is sound to
++        // create a mutable reference to the `T` for `'a`, given that we only hand it out as a
++        // `Pin<&mut T>` below.
++        let inner = unsafe { &mut *ptr.cast() };
++
++        // SAFETY: We never move out of inner, and we do not hand out mutable
++        // references when `T: !Unpin`.
++        unsafe { Pin::new_unchecked(inner) }
++    }
++}
 
 -- 
 2.54.0
