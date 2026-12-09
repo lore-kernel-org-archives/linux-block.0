@@ -1,97 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825675;
-	b=qF+D8vdWs/EiJUrYH+/BWsAQSpRmmZJgMMC5ZgLdq44KxZy06ISWfG8mo+RE7vhPXQ9+
-	 Xy4GHPkO/tiUIHvhfMoD+MS3CvOuKjiZ5uJVeNmXzCUDGWV5UFfZh6lCxdHx0WTDTL5yW
-	 WdnvWTj84UErTzKS0yjIUVOsElTfcPp1IJC9+l3VEhEHoMA4XYp2ipRt1dxUT3CMUMfMz
-	 gZXXOajwSZKOf6wXyncObqjPPkgIzpMURzKZKu32XwcMYBURnN77sK/vXNlxOryhcEu6R
-	 5umvArdPVwuWApQC+hBZKkaFJTtEZkLpyQ4rB1v3EUE+2yMSkXQRitss8ecKhhByr4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825675;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qgDhemMPszUvwj0g6D5wttmgFtp/nj1dgosAuzBvJBA=;
-	b=IQJTHSwm90UUu7C1VfcuH/Tb5OkZsd58JiCHJTBLuEv0JUeR6A6693Gqj+GbLZ5rU981
-	 fKpSnDgjZ1CM8bAAwiW1Vs7d/pKha+wVLYKjmod9xIkhHjmtHSnZnESoxkVb38+NMUmAd
-	 54RNhtJJvc7dpvKTlG99SiRaDb9wFVbRxWMUj3fJrjFrjsfJiv8ro5cY3AJMUGCf0sfe7
-	 WZoBJ5ytmH/E+8CJ/aOUJcpdjHb6ke4GsgzgdhISBtlpsyOMMJlzC7nNdHDQZLeKerOF0
-	 /0AHUw3PpDfRn122CcOhY7vXqOA8j26cpTpt+ZONA1DdEzlWFasUeroCdo0MEUhNnLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="iElu/y46";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.98
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796826023;
+	b=gkQxSzLkrsMZEly7wPYOlVUQeddU3UAzamHoiVdXgVsb+qHhezbVHe3gsru/tESe8Evo
+	 QYgisdgd8E6Btf1ZY2nAEONBo9NK99jXrSMit9x/0d1uVOi92JUGthk/NQ39QoITc4wwm
+	 bIxcAJ9EWXK4c8NiAD9cj6j3+ZJLT57JfyZVkQyaYMmSB1irI7c/rvp44s9SXshEkC+lF
+	 Yvz3Ye4NbGwVznk18HrBoiZvPYeoNxPlbgupsGw2Wkds+Yi4+tHxz/DSNKJlAkq4kHnEO
+	 G7DGDE6g0/mPBh/HBAJFkEzoGC+j44UH/VKVkn04/GBd/veV9kNubNqOcRWdpCOQEkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826023;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SMnaXF5p4wCxAlK8iaMnC6AUBc/ctfYmsVZTdEzg1Y0=;
+	b=CNkszzny1/xyJe0RnNWGxnRGwAweyCN6GbXtxQdpO557qPFLckwi/pkvk/8SfB1lKclo
+	 W1Pqs8EbEoWqWkwCaSH4VziUBMo5HsmI7CoBBqmv6fV4SlcLTKTiVmg8lt4MKluosDxy4
+	 ZAQppLmA0d5+JPEGSy0szeYdBRY0PTxvSZwe7lhrHfjA0AA6nfLrZ3irQIyAarklwopHR
+	 HH5LBb30E5+LkTsPqN/mpDcV+EYeXUvpEMjsnU+zjEcVYDpbh3fCi2k7sXFfXwkNEhSVW
+	 +55DtA1285cWI7g9VAMuQsHZ7pF4zUd/bos/PswbABcKoBcNMKLhOTbuB4MZROn6YqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b="Gb/L/LJt";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.98
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021098.outbound.protection.outlook.com [52.101.100.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A171606A32D
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 14:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A171606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2861E606A32D;
+	Wed,  9 Dec 2026 14:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2861E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=iElu/y46
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1378383c88.1
-        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 06:14:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796825674; x=1797430474; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qgDhemMPszUvwj0g6D5wttmgFtp/nj1dgosAuzBvJBA=;
-        b=iElu/y46GULqNuAeDhKfNyymQqkNS+8t0eHT5x0w3fK+S5uSE3Rd6Mzz3sjFTslwR/
-         R6WhNSEa5RPzoBQjFIXVKjoDvKjNYrvbYChp2ZsQd3m0NXjcnvC7I4j48UMtI0ZitIaj
-         Ahy+UDbNW2cyA6Ww0PKrkFhepaGSDFin6/t7A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825674; x=1797430474;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qgDhemMPszUvwj0g6D5wttmgFtp/nj1dgosAuzBvJBA=;
-        b=P/ozFRUNsUgu076zN6GMEgeDExQWvxGiKFHnHrK5zgh2Dz0GBKBXQhI7JVWAZauYga
-         URacOmEBPRMdLXzUYTjHz4m2l363GaVW3kIF/sn5tREuarkbTPKJ/ZBBAlyx4pAWkMOK
-         J0cH0jrpWl60G2e4opHITnWqvekYMdN1xmnFZuMSbXpvnOudF3Nx++IE5lf1Gy5XQtXH
-         icIN3YfX3SmQ40r0GzUi+dm1Ry/aqsrrQefpjMR0XD67B+V1gupFaiz2vLbV3XWwpX+q
-         azGPuHz54ONIZxFgn7nk8T3PyI6maHJW3Z4/Rgxjb7SHOqNvBEJVa2GeqPBJqSnN0r38
-         EW3A==
-X-Forwarded-Encrypted: i=1; AL+hErFML53k4lX6IYExlZaW3tj+qKjNcbisXhgzimb0Sf2rVNHTgGSPA6gPxhbh31upf4c/VofV3umbp51GAg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RicfNFIDH6IWbY+SYeGVUdgvA8UWGC5yukK5SSLwitjDntq9h
-	yZgb/sG57zZFrlc4xGx4TpVnohNba9boi8An7pkhkJsz5YlvAeeFz3lgMV2CMP2xhA==
-X-Gm-Gg: AZFdTZd6/HtDhmUAwUkEs+AXgWvlCxLqMe9ejWGeqlYuZReGxsx5PwrCvOEckD7O6UG
-	tYk1pw4wWuaK3s3knuN3dnE500HrKTcteVEAPgbzSijnjKtaQhuuEn8gKftV/JD2Zy9HR8OD54E
-	d6iI8VlWE2+5hwUaux7nSnzY8FH2QM5TyLYJ/pUhF+lsSivK2CAiz+5rxPxa7mIIetQQNHJ+NjD
-	th8FPjISl7ekF9KrBQkNkJXCTq4KLBpHS+ytofOOUuNh0IU1IlfMbxBsluCOm2JJKsbe1PoE2nd
-	EYp5TGVSY7O42RBughwwy1NxJJGP4Os6TlRxUOnkwt1Ym2LgWpJ7lsvyz4iXIoRQ8x08nd5gK0o
-	VhWGPHkUmNFS3i58LFTJGVeQ/AZGPYhtlRXq5bmWaoSd6W19b0tVA9lboJhv0VU5kHxe13BNxYU
-	WrMvHzr5toLeAUG309XZIytXkremob2rlrYPeNbgp7UjsusTWMJoaERITBFga0KotkHJ/EgJKA1
-	QkbKItVTxoZWRCHLwBf+vtFfPvu9OXEQoZlVNPtKIFPY7V4faKu/GjhAhvN/beWmjP09h3eTB00
-	GukVlXMTs1VFXV7+b50UHSAADPvaBn9NTfovjOaiOlsxrsoLheg9VfNqYD7Mt3SXvHI=
-X-Received: by 2002:a05:701b:4594:20b0:1b5:1a41:f3b6 with SMTP id a92af1059eb24-1b5fe715c2emr1867097c88.4.1796825673806;
-        Wed, 09 Dec 2026 06:14:33 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6581e9sm8007730c88.4.2026.12.09.06.14.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:14:33 -0800 (PST)
-Date: Wed, 9 Dec 2026 23:14:23 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Nanzhe Zhao <nzzhao.sigma@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Chris Wiseman <chriswiseman@google.com>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-mm@kvack.org, Nanzhe Zhao <nzzhao@126.com>
-Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on
- no-op runs
-Message-ID: <axlgXxHq494C22-B@google.com>
-References: <20261209064551.1637354-6-senozhatsky@chromium.org>
- <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Gb/L/LJt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wZjT+qvlsV9i/WF0siu/r7m+/5gVMBNAzWC0sYw7nUT1jGdHDifIMOqC+C1n6Zf8hqpIYMM5lPfEy6gXaD4QIt7ORYMdZLj1MYWpPFqglXm2oW8kU6fKzM9eZCMlTEmmS/PFQYOcWySHU3lU9Pwcae3x44GLg+OJy+D4l+j9Pw2gBjcsiT1QiNL8vJvoAR0o/1nihW0okHPx9NB7nrQrmudoULMN2VgeHwlMUvf2UhogKEDy1heYNAe/jVNnwt1+Kh/u4CHBkerHjFg36JnDZUeZMRPhYvgUx/aNRz5y0QFJBHHeL2DIuj10L/tagom0eTebkApz87zJc/yBQV798A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SMnaXF5p4wCxAlK8iaMnC6AUBc/ctfYmsVZTdEzg1Y0=;
+ b=KfNIkm+B3kRu4W8Bbf6KA2cdi8/GAcZC/PnbfZ5pKKZOERSA06Z3Z5+x3iMIaaIs/rabIc847embt51/5n/XJeieZpGtUKchW8hymbSrHF+FqId5V+xV9cxyztXivaHQS1Ht1daUOXBOQ6bOHgni+vxxapzJrRcDmzNa6pMGI5GOKtsXOgd0e6+qcZEsxzBoB2SQLmHhWN/SUR3wUAkQ0TzUuTZ3DgMan9RZSTtD3q/G7cJaG/99o7VeNZ+pWNLFav1QIWB9L+wTcpa1p1IWete9Wh7tmCaxSRYRahaDfDnyozyaxLzsMzR54AS+M0AItqTz5ldB1XwVC0hohbVx/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SMnaXF5p4wCxAlK8iaMnC6AUBc/ctfYmsVZTdEzg1Y0=;
+ b=Gb/L/LJtrc69ZmiZo8Fgp704iwmLQfVz8YtdBSrkpMuwnILIGEupyd7EzoLmppedhmhxzTFZHmsNIMquBfof68p8hsQwFIhehBrYCzbedw29usyex+Hmgc+NynmokC8GvyuwtV07MwV7WeQFbnd3DwyzRKYUK8ZY2n28NIUyVJc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO0P265MB6440.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2cd::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 14:20:14 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 14:20:14 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 14:20:12 +0000
+Message-Id: <DNG9NUJ3ZBEQ.29F42R09820FS@garyguo.net>
+Cc: "Philipp Stanner" <phasta@kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <driver-core@lists.linux.dev>, <linux-block@vger.kernel.org>,
+ <linux-security-module@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <linux-pwm@vger.kernel.org>,
+ <linux-usb@vger.kernel.org>, <linux-media@vger.kernel.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-serial@vger.kernel.org>, "Oliver
+ Mangold" <oliver.mangold@pm.me>, "Viresh Kumar" <viresh.kumar@linaro.org>,
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+From: "Gary Guo" <gary@garyguo.net>
+To: "Markus Probst" <markus.probst@posteo.de>, "Andreas Hindborg"
+ <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>,
+ "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
+ Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lyude Paul"
+ <lyude@redhat.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Christian Brauner" <brauner@kernel.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
+ Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
+ Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
+ Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
+ Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd"
+ <sboyd@kernel.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, "Pavel
+ Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski"
+ <m.wilczynski@samsung.com>, "Ira Weiny" <iweiny@kernel.org>, "Matthew
+ Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
+ <thomas.hellstrom@linux.intel.com>, "Johan Hovold" <johan@kernel.org>,
+ "Sumit Semwal" <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, "Dave Jiang" <dave.jiang@intel.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Saeed Mahameed" <saeedm@nvidia.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, "Jonathan Cameron" <jic23@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+ <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+ <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+ <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+ <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
+In-Reply-To: <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
+X-ClientProxiedBy: LO4P123CA0046.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:152::15) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,60 +136,109 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB6440:EE_
+X-MS-Office365-Filtering-Correlation-Id: 59b3ab0c-9ab5-463b-8edd-08df55ff8a73
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|7416014|23010399003|366016|376014|1800799024|921020|261022105027099003|10067099003|261028144727099003|56012099006|261026140227099003|261026121527099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	umHxjb6q18wi9FvK7G0cs7zuRMp3oDQ87x89jr80UG3Ujch3tYYf4Il+gCP09q4j7tp+Z+2BMI+flkhHlPMSSlc7N+cy/taF4koaglADqtGe4cOQZEYfbaTK2dVCzF5nAN0DC78mbj6HL2YPQNSE33/wu+TD0A6utiNNEFsdCnDc+0OIcytXEge6VVeRSOlQwCWmrhyGcMcJufnZPYKOKfXtc9oN5gwq8W9kUQFOJtIGlWKFiSd20+ZfuZkg9BiWFAwwhrlDnpnYNNzU8OCUTCEzRXacLNy7Nbbjc5vkNLfRqQmT8dzOh9wZnBziTy2KcPjy5TVJEgb8UVJ2cEQ/RFNd+CGr4ikz+iT89nigjSGofgpdFDaoWgQP+8Iaf+22V5yVvYnZHgb6g3Xy2EmyGU1gyYOu3bklGZnR8u37/H3GMlgBrvFPtq/dzH/VXS48bdY9JTPVNYEOZAIModRMh9mca/3I6t6tMEwtuUN2oPwKHmpdK2fCG1CeFehxNcepcTlFkMlng+KybaiMXHG49OsiV27DL9DEa1HzYNmUz/HoXEIKAkvbxkslCV+4WF/ofaFo7mE3SKsLlGtbFXXtAPjNebJ4aa6OmObY+pBQ0tla7uxHwlM++yfZSzXmqApQOAdGN6/w+9y0/6Xb0LzpwOpmZQprpCEbMbu7DUUkld6UEEvqZaVu0j3lB9WiefhM46068y0Csp4XHDMOmRVdHw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(23010399003)(366016)(376014)(1800799024)(921020)(261022105027099003)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T3U3YXZxMldFeC82SXBCc09OamNDcDB5dWVEYXJxQkRDWmIyaTI0VjNRMWtV?=
+ =?utf-8?B?Wk44U01sMkh6Y1V3R1Q3VUxBdytNTUdNaG1vSDB2WUtqUmtoUDlxMEV6TExO?=
+ =?utf-8?B?WWZaWlpadm5DZU1CVXIreXVsbDJEUmNWSmd2MXIrZ1VHaFdQbSs3UzE1aUpC?=
+ =?utf-8?B?T1k3SExhN21jTTZuZERBWnhodHh0WGU0YmM5dmRhUjZ4TnFIY2ZuUWdoS3RU?=
+ =?utf-8?B?N29wZlNvdDFQR3RWM01YdCtTWFJMNkFUaUxmaDJnTkp2aTc5ZEE4a0FjOFo5?=
+ =?utf-8?B?elcvVkZYUS9Ibm9BbnJTVzVvNXA3TVlmMGIyemZxTENrOXlVRUgvVEtRSDgx?=
+ =?utf-8?B?WWxWbmtEZUZkaVNKMEt5bGVsRVBRWFgvaUVjdWFLTUh0N0p4d0kwNGtIbW5H?=
+ =?utf-8?B?NEJMNEZFODAwR1hDMWNZQUlBYm9mL0FlUmo1WFluR1pqU0ZaMGN1QXV2R0dh?=
+ =?utf-8?B?bFI0UVJTYitOSzNOVnpBV0loVXpwK24ydldXRE5UMEozZFVVRE13b3NURjNm?=
+ =?utf-8?B?NHJJLzE4Mll6YmZZSEFXS2dlK3h1aEZPbFZHb1MwcVlrR2R6YTFranEzY0FC?=
+ =?utf-8?B?VW1Ic2oyTmFyT1FlbW9jTW45UXZSZTFjcFpNVXhiZmJvRUZiQXdwVFJPbUdE?=
+ =?utf-8?B?SzlVRENkRFlGbHQ3NGRVN01xK0pXazhnTW9FclhDSklZUndOakgwaEhPays0?=
+ =?utf-8?B?a0orVnVUamx3emRpUnlPSnU5R3J1VzlwaENKb216dnR4ZTZRVENDbUNXMUl6?=
+ =?utf-8?B?Y25BKzdzUkNuMmhpZUhhVDhsTUcxRk9ZbjA1bUpNL0lxT01FcmtZSnk3TXZJ?=
+ =?utf-8?B?VDJXb3dQK1hnTnptaHBsS2hWOFdFWkRhT2pDQUtFa1hHOEY5VWFqM1lIR3lT?=
+ =?utf-8?B?OE1DUm1RTDB2RStKU1FNdUZIQldiZHR4QnNzZ2xkUnRjTytIbkRXc2xBSC8w?=
+ =?utf-8?B?amJOSmdKTS9WRlZpbXk3VTNhd1NnMThkS2FialFCRCtlT0tURVZPdUM4YU5E?=
+ =?utf-8?B?c2Y0UnQ0QkRyMU9PRDVYejdmWmVVN0VYUlBQV2FRdyt6Q0tXL1JtbGFmSW9U?=
+ =?utf-8?B?bW1jcWlCazl6MDRSTjJyNE1weXUvVlN3WTYzS3hIcnJLZmJteE5vT1lPUHly?=
+ =?utf-8?B?WW15by9uUUFtaXJaL2dKTEIwM1BGbU51SkdseUtrTEpNTzhiYUxjY25ZTXdU?=
+ =?utf-8?B?aHlQc0lwMHRteHVxNU4rM0FISjFTU09uckt3eWp4b1EzOGMwYnVRcUQ5Lyt5?=
+ =?utf-8?B?aWxkOWlyb3lCT2N6c28zaDNMOG1EZnRqM3pWaVY2bUlESkFFM0xEOWVVdE1x?=
+ =?utf-8?B?em5nMWpTc1A1YS9rNDJSQ1B2YnE2VmV4LzNrZnJqcjFTbjdJNjlBRE5oNGd4?=
+ =?utf-8?B?d0J1cGR1R0E3dlUzL3lpdEhvSDdiNmMxbjhabjl4TUE0WEhPNUNhZjdYUUZy?=
+ =?utf-8?B?dGtGbTN1a2xrWUZGUnU0Qy9aVm1RYU5NSVF2RGZ5TGtrM1Y1cjJNVlFDYU5L?=
+ =?utf-8?B?VXJoOC81SUJDeTQ3bGt0TjJhMHZDUGdnVXgvbC90ZjlaQ3VzS29XQjB4NWpt?=
+ =?utf-8?B?V0RBSkhFL2h4ZEkwWTBYdk9ZaXlwdnppNW9xb1BER0hDeko0TExhdndzbEFa?=
+ =?utf-8?B?M2dOZDBDeGJLUFZKdjBxbjlyWnpaK3MvMy85SFZqeE11RjBjaFhZMVp4SUNh?=
+ =?utf-8?B?QXdVMHh3amtITG0vcC9nNng4Q3g2OHMzWDJERzk2VzVwSThMckVGZWNCMk1u?=
+ =?utf-8?B?cmF3OVdaTnBvUjNURDg1NHVKdWJEVE1laDBHd0VoUVpIZTZQSmpldlppc0R5?=
+ =?utf-8?B?WlBaWm1TaFNWRDhwUkdHTlg4dzJ5eTh4UHB1Yk1kNlo4NlpyMnRxN0N0cmpB?=
+ =?utf-8?B?NFJuNzVOTmhoZHJoRktKcC9ZOWMvOUdMaEQ1Yng5Y3I5WUQraU5qYnVrTnpr?=
+ =?utf-8?B?bGw5T3lmUzRLalVDUWpKWldXWSszS05Zdi9mSWtvbmV0R0JUT0V3ZmhNOG42?=
+ =?utf-8?B?dEh2dHVvczl6Z1NLNi9LQkxIN2IrWGM1Y21tNmpzaW1Pb3NWaGdRbEhsWVht?=
+ =?utf-8?B?WUs1bDZhT1YyeWJuSmJKRi8yL09pdVhHOFBDSWhRa0I3SjlaRFJlVFpKOEVN?=
+ =?utf-8?B?WUkya2tibWF3Qnl0bGhxZk9SMUY3MWZrUHdlcnNPazRtOWtBZnZtenVuQXBX?=
+ =?utf-8?B?dE1HZDROSUtkUmE4REhUb3JSUlIwWGN6cEJqcTIyVFpHa3BVSmpxVy9RYjM4?=
+ =?utf-8?B?QTNUcWpFbUxNRS9Zbmg3dHJpWjVaUGxhK0gxRk1IOWVrYWcyQkVwMWJyNUo3?=
+ =?utf-8?B?Z2dodmJVWURLbDRFVVh2ZWZIYldwQnNUSUpKS3N4dmVsU0JkYnRYUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 59b3ab0c-9ab5-463b-8edd-08df55ff8a73
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:20:13.9880
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 60r/FqIcVMNzH6uiBFfziDELKpKWgGWQYE1BirKtSX+h81tWTV7F/EwCHIBA13zaKjfeCv1u/89qzB/Tp/8xnA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB6440
 
-Hi Nanzhe,
+On Wed Dec 9, 2026 at 1:29 PM GMT, Markus Probst wrote:
+> On Wed, 2026-12-09 at 14:21 +0100, Andreas Hindborg wrote:
+>> Markus Probst <markus.probst@posteo.de> writes:
+>>=20
+>> There are types that may be both reference counted in some cases and
+>> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+>> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>>=20
+>> For instance, in block we want to have both `Owned<Request<_>>` and
+>> `ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+>> in this case, so it should not co-exist with the `ARef<_>` kind.
+>>=20
+>> Before applying this patch, it is always possible to obtain an `ARef<T>`
+>> when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+>> would be possible to obtain an `ARef<Request<_>>` while holding an
+>> `Owned<Request<_>>` via the deref on the latter.
+>>=20
+>> So we split up the trait to allow types that opt in on the `&Foo` ->
+>> `ARef<Foo>` conversion, and types that do not. To do this, we rename
+>> `AlwaysRefCounted` to `RefCounted` and add a new trait
+>> `AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+>> ARef<T>` for the new trait so that only types that implement both the
+>> traits get the conversion.
+>>=20
+>> Does that make sense?
+> It does. Thanks!
+>
+> If I understood it correctly now, `Owned<T>` is an `ARef<T>` with the
+> invariant that the reference count is 1, which allows it to be safely
+> mutated.
 
-On (26/12/09 21:24), Nanzhe Zhao wrote:
-> Hi Sergey,
-> 
-> > 	pages_to_free = zs_pool_can_compact(pool);
-> > 	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
-> > 		goto out;
-> 
-> I retested this on Pixel 6 with a shorter workload than our initial test
-> on Chris's standalone shrinker removal patch [2] (using the same workload
-> as in my previous v1 email [1]).
-> 
-> The delay here still quickly climbs to the 80s ceiling. I compared three
-> setups across 5 runs each (zram 8G, threshold 5%):
-> 1. Baseline without this series applied (shrinker intact)
-> 2. v4 without backoff when below threshold (forcing next_shift = 0, fixed 5s)
-> 3. v4 default (dynamic delay, 5s-80s)
-> 
-> Wasted memory (mem_used_total - compr_data_size) across 5 runs
-> (values are mean with min - max in parentheses):
-> 
-> Metric                                Baseline (shrinker)     v4 (fixed 5s)           v4 default (5s-80s)
-> ---------------------------------------------------------------------------------------------------------
-> Wasted mean (MiB)                     33.1 (28.6 - 39.5)      40.4 (35.9 - 45.7)      72.7 (61.0 - 80.7)
-> Wasted P90 (MiB)                      53.0 (44.7 - 59.3)      73.6 (65.1 - 84.1)      195.1 (138.0 - 268.5)
-> Wasted P99 (MiB)                      182.7 (104.4 - 259.6)   179.7 (169.6 - 200.6)   339.0 (272.5 - 382.8)
-> Time waste > 100 MiB (% of run time)  1.9% (0.1% - 3.7%)      2.9% (2.3% - 4.5%)      19.5% (15.9% - 21.3%)
-> Time waste > 100 MiB (seconds)        13.5s (1.1s - 25.7s)    20.7s (16.6s - 31.4s)   139.0s (114.4s - 155.2s)
+Conceptually yes, although the reference count doesn't matter until it beco=
+mes a
+`ARef<T>`.
 
-Hmm.  I see.
-So fixed timeout is not that bad.  We probably still can do something
-with the backoff, just need to think what.
+A type `T` can have no reference count at all and thus implement no
+`RefCounted` trait, so only initialize the reference count to 1 when
+transitioning from `Owned<T>` to `ARef<T>`.
 
-> Once we stop increasing the shift when below the threshold, the tail memory
-> waste immediately drops back to the baseline range.
-> 
-> Here I ask the same [1]:
-> 
-> 1. Is increasing the delay every time the threshold is not met a bit too
-> aggressive?
-> 
-> 2. Is it possible to keep a pool-wide atomic_long_t pages_wasted, which tracks
-> how many pages compaction could free across all size classes? It would be
-> updated in zs_malloc(), zs_free() and zspage free, and zs_free() could then
-> check the pool-wide threshold directly, instead of looking only at the class
-> being freed. One possible downside is the extra shared atomic access on the
-> zs_free() path, which might cause cache-line contention. Any thoughts on this
-> direction?
+Best,
+Gary
 
-Since this is the first time I actually received email from you ;)
-(also other 20+ emails from you that I recovered from SPAM folder),
-I need to think about it for a bit before I can say anything useful.
