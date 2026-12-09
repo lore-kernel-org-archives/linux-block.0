@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770023;
-	b=uy5L7/uMsR+NerO9HPhY3LfzP+eyYSSjXIDtc2AmlvbbHF93P4jl6NeKPjWK05JBB+n1
-	 DFP3a0BO3F8Q5L1KCrX0vBALBbOZG4zhrpABx4dcDb8WBCKrPjMMrRpOh4dOK6EovLaSn
-	 sgo1t41efJl6zI2/AlhGyTSFAPdaWSDLKyZxA3YnBrdxVssh7N+N7a93JFxqgAgRuS5H7
-	 INLzpLc82VJ9ZnjZyN6ldwqeOVuIVHAT6mhSxlLIpSOFUfDTLA2Y/+U8en0CnmMoybU/4
-	 Q5OpUa2TbOs7bnHSitkoqIC5vn9JYU7xQMMFbhhsQDwhkTZrBZVCUZBLMEzSueGczdg==
+	t=1796778668;
+	b=HzbuaajzkQcEi+Z5wbOG591ygb2Vzze0CoUpRupKbyb9Aq/o+0uxgZV32Xu39Aq52/eC
+	 j/pARBs2gHVnzUqYXQvafM8j2uNQLVE88eA2ClUpD24y68x5Uj3uNXf4m7+wAYoMkWK6M
+	 yTfxasfL3QIOwX7nQrgPj+U29fNaZxzA48UX9u972Lsr8dawKBPN8WaVkPWEj0gbXMfln
+	 fMJiAHTSRtANuxTo/YpW0NnhAPIEArjUkilHRySvlZz7+nFbiIirQPm/2nunQcNhX7VaQ
+	 +VAy0nD6XRbtaQK/nvCWZ6YJ2wTaR7+XA9O2rkt9ONY525cTrN85zZ6eo7qDwdoJbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770023;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QGFTLI3OKSPSU4OE2fnxMY8u6t3XI/N0D1YY/p8zas4=;
-	b=uhinI5P/bc+mUrAHxqXAq34b7RZqdihz7Ssfta+oJhHRy7tZdVYvRCgjGcVlgRSPocjo
-	 4cnQM0ZDOHcumrqgOKBZapc2sjCablrN4cO0G0R9OrWwkivgPJrufLbEVdM93PIfGG4Su
-	 hwlyaQnvkwh4vVqbUDnbI6/Af9GXE2e9o3Tv12ekKAbZXJQcpoLMYxvVNmTmLFjX1DWSb
-	 mA5BNXMhNWuoc9Lf1aJjFF/bTA76Dv++aIIf05RpdK0MFXq5ckG0KycssVpzTujkwEhIV
-	 lYHnxLxsIBPJBooulRVo05GYHfdo0zcugj846xILjfeaZcorvNg9eB3NEBE8DTYM1EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=;
+	b=Bc0p5pM8sek7j+t+f0WSixbmTGpZy+QJ4cvGVRAZBSX9OELiHgvKvxnb2xQjVVH/CdoM
+	 l6Goxnek4cGSzHzD5RTbCfc0+nuPBKQOa6Ds5tvWMWHhZXaWFkG2DGiRFaIDoglsW+Yo1
+	 g8CRDVah743Hy06Aq2OCKDj9zKAOdGRSBDLxVxI0SmPiNOVOLgY0fK7D9uCqYy19yQy4E
+	 YKlmGm4IRwg4uZjB1M7II29uJOju1cT0MNyReJcnBUcIcTaabS8O4tmi5llPr7OrCIz8M
+	 IR/6uCKCPCSB3gucGBpbfwBFYE4HkIZlSs7u3Ol+UIZpcaBZ2um7ZSaXH0U6UV1HZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTs4gTNq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lVr/aReo";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD28606A31D;
-	Tue,  8 Dec 2026 22:47:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CC606A320;
+	Wed,  9 Dec 2026 01:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTs4gTNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0141F0092B;
-	Tue,  8 Dec 2026 22:47:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796770022;
-	bh=QGFTLI3OKSPSU4OE2fnxMY8u6t3XI/N0D1YY/p8zas4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iTs4gTNqIf7z5W+BmuAzp4BXNlrvKJiqQQhB/wZwXhfaR8uAT6oMKVkOa6W6nc6Ll
-	 YO62DoxKaYNEiUJX+y4SZKvIGxXFHBSoR9xGl6oiKn6w6qZ2ZQ4hc6KZ3786JdJZQA
-	 wTUCTacg9y0v7quaEjo6ZHSUPZsyCj+RB3EMceqQ0FkF74RcKQOP1t911lwiMOagfy
-	 Bb4ll1wwgYhY8LpOLMXpUBtPAP5Otj2ksSwcY2DiJ5KNbXYfwfc/t0QLjoIiXWu0my
-	 GichVoDmRcJ/rjq7djWxF1GV4n4qarQupepDxkwVQgGlVfWEDYzIWUPeCTP1VbS1rI
-	 RDtjxOao9ICXg==
-Date: Tue, 8 Dec 2026 22:47:00 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
-	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
-	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v3 0/5] zsmalloc: replace shrinker with deferred
- compaction
-Message-ID: <axiIkDkzZaxRyK8-@google.com>
-References: <20261207115852.49249-1-senozhatsky@chromium.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVr/aReo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=; b=lVr/aReoiOdAAyteeXlUeqyTNd
+	WxA8Hxfp/pjR72T3evW93PoOipTzVg0CNFooPB9PgshTWON2YOesp/cAT3PeTTf9bLQQ1C8tYxGun
+	n/kPxB5jMUQAZNHhZyozlrSgJNKhIEu2yCR4KgaD3KbPY3dXVY9rk5/3HwzInHsKM0snfQv0emcL0
+	gYvsOk/C93YQ0onKvkCLGKOMgB4xMUVLhHeTYDS9KeVjGNG7hm/lgiFiCcRkhJoc9FnqX4km3Kv93
+	12E+BtH8M7qiPhdkUuxqc4VtZ6O2W7nh2YQAAMM8NYW5/I1w+FrHtanUjnJW2bKrTiG0vVqK6LeXL
+	xm1XX6SQ==;
+Received: from [50.53.43.113] (helo=bombadil.infradead.org)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb6D5-0000000Af0f-1mnD;
+	Wed, 09 Dec 2026 01:11:07 +0000
+From: Randy Dunlap <rdunlap@infradead.org>
+To: linux-kernel@vger.kernel.org
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org,
+	Doug Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 3/4] scsi: sg: add blkpg.h header
+Date: Tue,  8 Dec 2026 17:11:03 -0800
+Message-ID: <20261209011104.2861034-4-rdunlap@infradead.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209011104.2861034-1-rdunlap@infradead.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -62,25 +80,30 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207115852.49249-1-senozhatsky@chromium.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 08:58:37PM +0900, Sergey Senozhatsky wrote:
-> This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-> Pixel 6 fragmentation numbers [2].
-> 
-> Removing the shrinker avoids mid-swap compaction stalls, but without
-> any automatic compaction we risk regressing memory footprint on systems
-> that do not run a userspace compaction daemon, and on systems that do
-> proactive swap-out without hitting memory pressure (no shrinker
-> triggers).
-> 
-> Replace shrinker callbacks (now removed) with deferred threshold-based
-> compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-> configure or disable it).
+In preparation for moving block IO controls from fs.h to blkpg.h,
+add the blkpg.h header file to prevent build errors.
 
-It's unfortunate that we don't have sysfs knobs for zsmalloc to set this
-tunable there instead of doing it in zram/zswap.
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+---
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
 
-Should this be the first one? :)
+ drivers/scsi/sg.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+--- linux-next-20261207.orig/drivers/scsi/sg.c
++++ linux-next-20261207/drivers/scsi/sg.c
+@@ -41,6 +41,7 @@ static int sg_version_num = 30536;	/* 2
+ #include <linux/idr.h>
+ #include <linux/seq_file.h>
+ #include <linux/blkdev.h>
++#include <linux/blkpg.h>
+ #include <linux/delay.h>
+ #include <linux/blktrace_api.h>
+ #include <linux/mutex.h>
