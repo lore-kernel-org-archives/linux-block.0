@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797296;
-	b=ac9UOQ9H3pkg+gUhB9Jt2VQXUAZ9B/cGkW8HNYFQTNKnEuRFvsvS2/4da8EbiTC10031
-	 qargKtbUXQPPTdqoY1S/iDNei1qJhk5cKYeeoJFEglhD8HBP1Devr0e6tDy/gO/rGP7w8
-	 EzL1s1XUY0RPem2bMqsPKWO96uh/u+As75SJ5slr8KO99AyHUc77GF7t8mk3GlVQUUjs5
-	 Whc8aVcbVGw4aMTer/b313IJnEgR/aMi20uNpJcEZx4Q64p521SlaBIyeNtAP6UhggCp8
-	 efEKZ/4v6MIHSLfQ0RdRb3fTCNsYoqUtLouFYn8v8OeB5d+4uy5Olk6RfUWGVoEQbCQ==
+	t=1796798771;
+	b=UKz+51CgkQfCU147PrQkO4EC7CNBKZtEPXSx19tSzCMpigDUJobRYVuzKZ4bY3I20FZK
+	 zDAXW8LDlyaJ27bh0hapLL6RmI4MWSwi+3gR19iGKWd2/TmJWfxc2PVvVjNMJjTKg3j3b
+	 +E/+UqUBodMlCeOdqnXaD27r5er2D6LHLR9OhWxiyUWIdCgwGYMaj5Y2/RUsZ9yQHDwiT
+	 2TEVVzAOj2GVGoL9QZHWmMBwP1tjrubP7ZzgjE8adn0Crzg+m2zvYLinz2v9eSDtDIDdS
+	 Z2zA1AG2/WWpNWDzS58k/nr1IjvfQVy9INxuFM89DwZBtZ1G3bVIz4tUnJ+UvSloedQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797296;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+V464ULNjAZkKMDXmVzJGazrj2Vg91MvgsVq92zPhYM=;
-	b=xK3sc11V3wPZZ0iiZNGB/MIpyJMJY+7U63SmNuudWz4xYAFCSP++N4SWu41f5ZwfjzUo
-	 CYcYMUQvJzkFb/Ne4WVtjy7m4Tjw3xTcKMeb8C1f15sKTN7UXhNKrE4FHoFiwg41/hzN+
-	 2OcpTQATzT38jFx8diF1NjmFUfm5W11wlD4oFkIVLmIaMOvYXWp7+MvtFYf9G3zD01aGh
-	 sghndyMqTpiD+/lKrDcusVQ7n7vj6EVq4YMxi8oWupfuE3Y871Y8pObU1LQaBVPtqNT4C
-	 FZ9RCEC2hFErQjO9aigHTuOVEdAc5oU8llUCB4ORdLNASLTpDtoGlA0vMRiPn3ilBMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
+	b=X4xu3z1BvXUkJJgeKhfCo0A+IMOYFlhu/Mi+rvdMfd0mFoMrJsP75SEpdI0aATz8ayAT
+	 ri3Ht7/x7iAt1iLgaHRAkHzDR4YV3YkT59tr64LF41xPWK7mXYuOX51JceUb3kbKiv/EI
+	 9kwC+Nq69xF7JuxCzUHA9evSmLSlFw7FB5X5ZKaMPcTh4wz8bwPs+eCu0/L7q3LdtkiPF
+	 m2G2cYkK0T2F3eIH3v/IctJinkpMvDMK4fxy4b1FyehDTjb6eWiyzSLg38pST8NkPGGkf
+	 tViGOhKPXX32Mf/W8EeC+vzSjtbvc34NkelDpbhULEi8jcDFPqYJavOLq8ka7EOtfjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="YS/JgZr3";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TUD+DeB8;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418DD606A31D
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 06:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 418DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5D6606A31D
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 06:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YS/JgZr3
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0Jgq1887171;
-	Wed, 9 Dec 2026 06:21:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=+V464U
-	LNjAZkKMDXmVzJGazrj2Vg91MvgsVq92zPhYM=; b=YS/JgZr3+XQslg01UwRRms
-	qQ0sfsomLuOjwPLSkeXmPQP4DXcdDscn7gJB4VDFxAgVJgRBqJWuw82sUKPwN5sQ
-	+fXjevKwnlrW81CXRjw8oEJLg1NueqafQwHooG/5MIz9+hRugPTOEI9am4eMWvsr
-	mLOHZgIFAqLHfuOqEQa3pMG4EK/+Yjmw5cQjQjO1665FkNVQEtjYjE/q6NGc4eIE
-	cGDBQxi7p2pCJc+4rJ0EfXGJ8C/8dWhX2gpOu/AIeNqWKfZZ8EuZn3iCZe5G0XjR
-	TeGJzbshAE6tFACyB50ua/dhGtVVBNoBdza0EWdB4BOgClcxdWTLZ8vOk6wlYnhg
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qepbd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:21:20 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B956Yhc292250;
-	Wed, 9 Dec 2026 06:21:20 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j685v0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 06:21:20 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B96LJxR29229648
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 06:21:19 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2162B58055;
-	Wed,  9 Dec 2026 06:21:19 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BACFE5803F;
-	Wed,  9 Dec 2026 06:21:15 +0000 (GMT)
-Received: from [9.61.101.134] (unknown [9.61.101.134])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 06:21:15 +0000 (GMT)
-Message-ID: <5e18fe79-72c9-4de7-a7e4-32ee0d1ab709@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:51:13 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TUD+DeB8
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso963068b3a.1
+        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796798770; x=1797403570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
+        b=TUD+DeB8t51sKb8R2UpDiJPrDP54XI80B+Gsa7FpHptZH8bqxj93fq7FROO6qIRgbl
+         UyNH57gy1+EMsZnQIWPQYj8tvCrTSESd5y8PqzGCmJW8Zeg9/7/EAY9uPtUBh4B6JsP5
+         AYnfkyhtAMzWxc/Pb54Pc87/gXW7z8Q3ZawDY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796798770; x=1797403570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
+        b=dEDkt6ZzoGkW3j8MuHbLDn1SoSkmCtLxfZZXxpZCXk9OKhGy8hP6Z3ynkVpOih1Sl7
+         pN0FCtgR+Z99BCAp/+idXYUxDesvsjKMp9Ly2aY7vesQDZs2VPw3s2UoO9/GcwbsjM6X
+         0mwEeWLpwOKQGZRrgGMMey7ekk2oykw+0LYfRZmKRBWQlVshn56cDLhcp9bEIHpgyvXh
+         I6LwV4jctcDPbrFJQcTyrEWAcBpTnnE2J+vACSgbii9WsjvAm5NVnhbw4oBgI2qCqNvJ
+         UJ/Ucpyi2ZEIFaHfTZRXnsKtGGeXs4lg68pz2C2ObOkVVQcNdabjYq6pFuN/EFESMwHG
+         U9kw==
+X-Forwarded-Encrypted: i=1; AL+hErE6tU+6+hMd9GwM3/mfnNGGgUA+2FU8g4gB5TLOrHX/E6UKKX2FAP578uxskeDohIFWf8wtsGsE2jpHkg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5axA0MdaD98RV7o2yzXcBN31/UIMBHdj9Kn2ddZegbbDMYKEC
+	8rRE4dNcIIHDg9Ij//52w9/CGr3lI5b9zYLzm4WYDCJdN4xla2xBWbR23qaeYSYdbQ==
+X-Gm-Gg: AZFdTZfCpMfiCT4q6c7L4WLikm5rLuPu92Qawqa84EgvnSe2QV+e8xwz+Zt9vfgn5Di
+	N0Y428QEQNWki6KT8KmYmw3kcaWROoA72B2eVznYoMiOP3uVIVmPV5isKraohfK7T9Ybhr8VMN1
+	13WcHix8wnrRwY3Yh+XBqoK93TwXM/fNTdvqS4Vwz1PxjUO5mE1agKrW/wQ+kwoEXNMdf9z3jiP
+	PyW0zzAddZWIdCxCCTcJ0oQPJv7AWwBMhIrhBsVasa4YjveG6FkmaDDmVzoeSJAn6S8x42eupZA
+	WZ6xxwazaliHqjW8XPxCDIOyjtV/BdPr80d3P0JhTqSw22uALtf7TPGzxQLNO766AmYPLUJNpdX
+	Fa6VpvgXgBlPr6CBW8t9EU4QGRcIz/+DeGvyg3T9Wm/yI5LAZMXvjLaPiJfsWIsEo/g4O5IZHJ6
+	fKfN17uJuVKAKJuZ6MMNeZApx37jU6VuQoqJw4mcVd6m++ulvmjdvYlgK/U8nYnH4N9Sx2Ow0Tm
+	4dW8gYuPKJsJPNIJtg5aT0qbj4Nhq8HWMCV5Tkp6JeNlABsa8SqI2bv7zZ8BzedSmCrcUVHFJng
+	Az0gv9AsrwTuPBRRIDSMz4R1yaodJHoDS+NfHUYoIRu4sdZR+xwdvswZEt0514TsoT49RJXrfzl
+	LuHfP4BmGjip2WaLd
+X-Received: by 2002:a17:90b:2cc6:b0:3a6:e159:a229 with SMTP id 98e67ed59e1d1-3b84c0c97f7mr4207515a91.49.1796798770428;
+        Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5cc0sm9035575ad.38.2026.12.08.22.46.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	Xueyuan Chen <xueyuan.chen@vivo.com>,
+	Nanzhe Zhao <nzzhao@126.com>,
+	Chris Wiseman <chriswiseman@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: [RFC PATCH v4 0/5] zsmalloc: replace shrinker with deferred compaction
+Date: Wed,  9 Dec 2026 15:45:37 +0900
+Message-ID: <20261209064551.1637354-1-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -86,118 +106,46 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] block: add context annotations for
- update_nr_hwq_lock
-To: Bart Van Assche <bvanassche@acm.org>, axboe@kernel.dk, hch@lst.de,
-        kbusch@kernel.org, hare@kernel.org, mt4022@columbia.edu,
-        mkhalfella@purestorage.com, josef@toxicpanda.com,
-        tom.leiming@gmail.com, gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org
-References: <20261208072646.3132859-6-nilay@linux.ibm.com>
- <20261208072646.3132859-10-nilay@linux.ibm.com>
- <5fd3ce1a-27a8-40be-bd76-38b0f62e3b02@acm.org>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <5fd3ce1a-27a8-40be-bd76-38b0f62e3b02@acm.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: mc-fmxDBIhw7hsACveOqKc-C_Cwz_sJL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfXwIloyOflvPRC
- waDly45eahEZEcHel4da7PDiFv65dIWk5239bO+noJtF2+lA5VOq/P4WlCKOVHCZ18JA+bgcZUr
- IL65Ucl2z1yl2b90yPgm4Z/7J54LFOo46hJl3PLE9Dnt5ZAsDDNLSNkMnXe5IMrPSwLw5n8Sl41
- qCDKf0Hc8fLSgZb7TVJujJ/MP5HGhJ9R7q5Uef1IyBs4HRARNExp9ExmgR/8MYKqSbWKwv+o7uk
- GsXnypGxngffnOStKlAjFRSClAT2jsk/lUFGf6mhwhklOiRBuHSnS8sIMokWOpqqkIm81jGqhOo
- 8C86/DvmyIzQlCq3hvYR9+7K1cLOz4xlnjmaCb9wmHD7y9p3p6+UYnxUPzT3YTo5bLzGHPEcg0s
- 4qvgIbFmQHpMoC9BQacsIbvH/wKbY5s6yuHolCzCUA7e7yBlZ+urJ1PnOl7+vBn9MLDMERLSuJZ
- dp7cdT/zC0pMos9TSsA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyMCBTYWx0ZWRfXzezeJ0HpXSvq
- HG5ecDlckH9FkV47lXsZOHNc/jfP0WeDfvSQO1esqAyFvCiuZgzTEb3cAHMXBTBWOfnZ2pJZEBC
- JH/4N7/t9oAze8acMqdLJPGkMMQCKu4=
-X-Proofpoint-GUID: MZNXIFiSgx60P3J5dK8nQWAu7fxM4tHb
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b18f361 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=bz8gn-yFZm2ef_OTX_QA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090020
 
-On 12/8/26 11:28 PM, Bart Van Assche wrote:
-> On 12/7/26 11:26 PM, Nilay Shroff wrote:
->> +static void blk_mq_elv_switch_back(struct blk_mq_tag_set *set,
->> +        struct request_queue *q, struct xarray *elv_tbl)
->> +    __must_hold(&set->update_nr_hwq_lock)
->>   {
->>       struct elv_change_ctx *ctx = xa_load(elv_tbl, q->id);
->> +    lockdep_assert_held_write(&q->tag_set->update_nr_hwq_lock);
->> +
->>       if (WARN_ON_ONCE(!ctx))
->>           return;
-> 
-> I prefer not to add a lockdep_assert_held_write() statement here because
-> it is redundant since there is already a __must_hold() annotation on the
-> function.
-> 
+This is a follow-up to Chris's shrinker removal patch [1] and Barry's
+Pixel 6 fragmentation numbers [2].
 
-I understand your point. However, __must_hold() provides compile-time
-validation through context annotations, whereas lockdep_assert_held_write()
-performs runtime validation through lockdep.
+Removing the shrinker avoids mid-swap compaction stalls, but without
+any automatic compaction we risk regressing memory footprint on systems
+that do not run a userspace compaction daemon, and on systems that do
+proactive swap-out without hitting memory pressure (no shrinker
+triggers).
 
-I think retaining the lockdep assertion would still add value for kernels
-built with compilers that do not support context annotations, as the locking
-requirement would continue to be verified at runtime in those configurations.
+Replace shrinker callbacks (now removed) with deferred threshold-based
+compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
+configure or disable it).
 
->>   static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
->>                               int nr_hw_queues)
->> +    __must_hold(&set->update_nr_hwq_lock)
->>       __must_hold(&set->tag_list_lock)
->>   {
->>       struct request_queue *q;
->> @@ -5189,6 +5196,7 @@ static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
->>       struct blk_mq_tags **new_tags;
->>       bool queues_frozen = false;
->> +    lockdep_assert_held_write(&set->update_nr_hwq_lock);
->>       lockdep_assert_held(&set->tag_list_lock);
-> 
-> Same comment here - the two lockdep_assert_held() statements above
-> duplicate the __must_hold() annotations and hence should be left out.
-> 
->>   static int elevator_change_done(struct request_queue *q,
->>                   struct elv_change_ctx *ctx)
->> +    __must_hold_shared(&q->tag_set->update_nr_hwq_lock)
->>   {
->>       int ret = 0;
->> +    lockdep_assert_held(&q->tag_set->update_nr_hwq_lock);
-> 
-> There is a mismatch between __must_hold_shared() and lockdep_assert_held(): __must_hold_shared() checks for a reader lock
-> while lockdep_assert_held() checks whether either a reader lock or a
-> writer lock is held.
-> 
+Link: https://lore.kernel.org/linux-kernel/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com [1]
+Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [2]
 
-elevator_change_done(), it is called from different code paths, where
-update_nr_hwq_lock is acquired in either shared or exclusive mode. I
-used __must_hold_shared() because an exclusive lock holder also satisfies
-a shared lock requirement, allowing the context analyzer to validate
-calls from both locking contexts.
+v3 -> v4:
+-- addressed Sashiko's review comments
+-- what's still under consideration is zsmalloc threshold sysfs knob,
+   routing it through zram sysfs knob for the time being
 
-Similarly, as you mentioned, lockdep_assert_held() checks whether the
-lock is held in either shared or exclusive mode. Therefore, I think using
-lockdep_assert_held() here is appropriate and consistent with the intended
-locking requirements.
+Chris Wiseman (1):
+  mm/zsmalloc: remove shrinker
 
-> Otherwise this patch looks good to me.
-> 
+Sergey Senozhatsky (4):
+  zsmalloc: introduce lockless zs_class_can_compact()
+  zsmalloc: add deferred threshold compaction
+  zram: add compact_threshold sysfs attribute
+  zsmalloc: back off deferred compaction on no-op runs
 
-Thanks,
---Nilay
+ Documentation/ABI/testing/sysfs-block-zram  |   9 +
+ Documentation/admin-guide/blockdev/zram.rst |   2 +
+ drivers/block/zram/zram_drv.c               |  39 +++++
+ drivers/block/zram/zram_drv.h               |   1 +
+ include/linux/zsmalloc.h                    |   3 +
+ mm/zsmalloc.c                               | 173 +++++++++++++-------
+ 6 files changed, 172 insertions(+), 55 deletions(-)
+
+--
+2.56.1.987.g2ec0ab4260-goog
 
