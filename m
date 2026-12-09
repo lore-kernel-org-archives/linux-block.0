@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830323;
-	b=OmcmBJMnkAeX6n4/Uxq95ZmnRBIunJT6jVpZfA/Ls5GWkLEb9GLMqJQU+FcpBWkpZCOT
-	 S1rX0SwvkpaZcSdbBXkVoUdZQOAbIwQ4xwlD8l9AhuJkxyuL6+lfBAumqriG5doYbZeN6
-	 IgtaIa35hxN8Y38cG5g2J7iGXDoI5pZE/id/iXpJ1Xc3QUOkkdoWXuCwxsCdH2DOecSrB
-	 yuiF90wFbrUtSiqxv0Ic8Ct8MyrJnaRpC7cTurtHNsUXiUGgcYf4OCpO1YTvbc84bHVLM
-	 QLkVN5m+wRgTZZqflW0XOMak08+ocjGG3r5W3cpsnPUXoiKbqW2QQCy2FiIrCiLtDMw==
+	t=1796834314;
+	b=fBW5bvut3IsYhYUvQFGVNLz7e+iQ2tZDYp2hUTE11aJcxP8pZKOEHPSNsf5QtPfcdWhH
+	 ktElXYEL5z/7akZtoeEjdAvs9V5plF5/jU3wGO/OJ7BqFL+RuAldc3HP43q6M4FlJ86vJ
+	 jE0DcomV7aUL5AcKWjNTb21kxvqH4kaqdhVZEEBcmDJonGms7dXdL1DhZCpLj2pDF4vKw
+	 xzWP/gWJAvZrVbY6a0YurvenXpompgVUiUD9Tjmeo/Vw2zkIEffvn4PWPFJDB4eArxdu1
+	 SI7n34GUNMqx/YpboXTobAF4QNoWgzSNZJkXid9XnsaP8XqKETfwUfRw0lO0Kt2kwVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830323;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=t+BbduaTKG5lb9GuGekC0PeL4C1MZOuABtVUKYdAAvI=;
-	b=b62hqWEhbztlZSnDN1ZpnrdcjATbkDT5BhiV6ZESoidZdIUsFNXBTA+GEV6nzPZlOsuP
-	 yS8d45PBBIctZCKrgZI9YO8pzWl0T23bT/Z3BpG/9WEqnI94gwuqwJPu6uui2D9SYtzXt
-	 USplTW8CiwR1osa0U3IelJvFLeCXdyp0oANCcGKQMEse4kePSg4QfNtI4gBhaOAbYkvIl
-	 H3XBFYU96QYFJ2PEpQqeO8gvSDbHgo/ts37hJTLpzkg2DBVKFpgHgBViYxBkH5gHO2u+F
-	 BVWwa9cDNPyJd3imx1ZfTmd7gGeq/HN/9By194Iv37vpL0yXFRPbKlKtqMda492dGvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+	b=Cj85NMM/KH2vtHrhZUnBCiOB5ATSiF6Jjo46JV09RLPaP+I+Yb+gGoi2EQCZX7U0QfcT
+	 OUXEOH5CCnxUg9fjyVvuhji1EMKDnTGZDOQRq5mWDxhImvg1OMbzGxxXI3VxtDNTdv6uh
+	 4fMf6FLvgXxB3m0hfNoZe7CFi4f+FP9e63YClacHPWeRw8WDiLisVSoY0L81q5VAjSKD3
+	 s19kZzrOckgDSUJm3JR9dZXQnE8twlK6MCT+E9bwVMwlcaNGPAWH2iEOSA5mWJzKQd6H3
+	 A08+Or2zj88XHDRcyUccOsnzD8bslo8q6bHhWETFtCmJt2ntTkvQW8IKaFy9MmkWUzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWbIHw+y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDt+xNws;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C61606A31D;
-	Wed,  9 Dec 2026 15:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BF2606A336
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 16:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76BF2606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWbIHw+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0521F00A1A;
-	Wed,  9 Dec 2026 15:31:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830322;
-	bh=t+BbduaTKG5lb9GuGekC0PeL4C1MZOuABtVUKYdAAvI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nWbIHw+y8UCznctqFYgri3vyg7IovA8cO5MJOV/ZVtZfOpWvxpp/hdmDZJOn3a07p
-	 SN92TA7ACBJ1+6CAwu7Nbf0VDzNId6LjakEiOUW1IUkxtjasBmqOcq+RWjImiQO0Cb
-	 Sg6QH/dS0mlaf/YxlIsmhtqFTFd3uHeBi3zkCmfynbwL02qFWisUC3+otDqsWuflN9
-	 hgXQv2KdJvb13G2uhTDwRLK7g0UKSlSCO1PNVo72rVeugY/ufcqzFsI7z23Wl83jAg
-	 6sqzq3ewTUiQGkZdzYTcCLwLsUCV8pOvuI5xbsWwHURN8tmTuMRRq36FEaiF3pJZNz
-	 Dc+NrigHXLqMw==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Wed, 09 Dec 2026 16:30:01 +0100
-Subject: [PATCH v23 5/5] rust: Add `OwnableIntoShared` and
- `OwnableTryFromShared`
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDt+xNws
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b55745994eso18193a91.0
+        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 08:38:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796834313; x=1797439113; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+        b=FDt+xNwsTQs21/8r0jHM+AVdVeV0dDsfBa5s6/6iOakDUsw8YtgoxZH1VT4w2eoN+f
+         dvwdWchfbaGClCLh7Ih71qI9ZajPfdCg7v2zBvkKI6eu45DUfbm4NRyoiMa1T5zdxJt4
+         uPLMJVMxHFvDlx0qXDIBSf+pa55HNGVpnIZGa+TmMzjlaWskAFeXt4YrXDyOKa0K4pf9
+         NT/7cyUVwFRUYKONGbWqtwhLNQDmTGAaCSqUx4aK8RucabHS5OF1AgWJwmXxGY+aCqBm
+         BsPugQSJjWkq8NDFrqGB5DVgQxRQ+2io7kyGncRZ1FV/gsul84R8zHyBDZdi7GakOWqF
+         XA5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834313; x=1797439113;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+        b=GMIfqed/QGebbCd8fTzIjg7YwqyfGJ7s9CNdmaPZYj6VVuRwK9OgSYZbm/kvywispt
+         sxjLQsyOgU6MZjnWSXa5ZKs7bQBWYhGamVEO9kTnEf5oJoWDKhXouui/9OsgMLG3abPT
+         jm1y0Iif5mqDNBhicMmrHW4AN1ZhSL3JKOPTJqiZh67EKqR1x3sCI8i3bUplqzEhDWK3
+         Wl8uj2QslW6QtyjPRd1aVcrkizYQzoRaW5IcHx61cz6x/Z+5jW7fZORaikCSl9aXWPDD
+         MJx95ZovsidYZYy/GJgaLvaDSC2RgNXWQhpxQEV6Tka89QdHIRf8XTs5VIPOLYFCWOgS
+         zs6g==
+X-Forwarded-Encrypted: i=1; AL+hErEvQWUNkNUL+HJjEkRRCraxAmj17MJ3uwS0ZC4bN4ZkbLQBzHIDad4QLfpUXhf0UVi6bSPPJBG5tY3V9g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uExAQFGU54UPa6/Sw4rFTXwLt+HHUc7awwqFtUzF4r7gRXV78vj
+	MuKHIg90jfPny2ygm3Fh0uzuVoBDQP0G0DZEejc1eBM5VoNUvz372iOnMzRHgTiB5TTGHkXoLRG
+	CQFFai8HrqgDQ8cFGJI0+Zg==
+X-Received: from pjeq23.prod.google.com ([2002:a17:90a:657:b0:3b8:4a7b:e778])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3a4f:b0:3a8:786a:cfed with SMTP id 98e67ed59e1d1-3b89d046060mr7854a91.37.1796834312451;
+ Wed, 09 Dec 2026 08:38:32 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:38:20 +0000
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,355 +75,282 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-unique-ref-v23-5-e0aaf7edc1b5@kernel.org>
-References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
-In-Reply-To: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Lyude Paul <lyude@redhat.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
- Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
- Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- driver-core@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
- linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
- linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, 
- Oliver Mangold <oliver.mangold@pm.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12222;
- i=a.hindborg@kernel.org; h=from:subject:message-id;
- bh=CJPlVup+wXFlZux+6UF9dHQeiAWMV0kD7Yy4wZ4y724=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGXQWG7QPODvCY1OEvqOmZHmsw0zHGKSqb+pFx
- uQ/iNQEzMSJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxl0FgAKCRD6UCkIqsW9
- 0JbxD/0V6mSjT4HFUiLhqRvuKRo4f4bfDa+275usk9d7o3mYbqp2Nk967Uh5dwmkHheS6//HIZr
- 0mdZGwm0n3lcvYjGyEdxF70g30S1ImtOLuLjEjxcjk7FArvcIJB3eRoC84NjiamK6Gva/C2+0gq
- 331xpQqb3UJmugNX8hGjNLE5vObe3RcPYr6BgMZzycnVYA3um178Ngo7banjiPV4g2VKjeV3lql
- r/3APVhNZsbKRzKM1oruO0OhIN16DFSU9NRoGda+oXsLvXns9Ttnlwn6sUb9u3TA6NeGWtuXtQf
- bpcsSZj+NAASRNsALVA8ABvJTCTm8hB2k5JF13hNbkiJoZo0GBv4ZlyzFfVimhCS45hMB2uFkvs
- N2XsAbN8VLmaMVrpewR4uA2VKisjwDxKeDy1yJEgFRb7KtAMPZyyX2+K0dr8Q4+xxQGy387ygpT
- M0iLO2RxzS0T61TQKwWGVdDuHtc0wMxD1hUZzju0ImQ3tk5atytBDEKg6wZT2SUWGazhNMRAMLR
- 6mX07WmKMUS/Hsvu6is4O7m9kOWzI1TIkA8DlAh83qAj+RdSdCBNWt58Qoh8QzGnkAUZM4Pc4h1
- 5oJ/QhV5XnbC8i3Uby4pCBCqrwirBkubnw4PV6HmA0pIxxCmc7MxhlBoGV62mwnoGJk7XR1hGIR
- C8wYyRymMX0Xd0Q==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209163830.476066-1-jthoughton@google.com>
+Subject: [PATCH v3 0/9] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
+	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Oliver Mangold <oliver.mangold@pm.me>
+Hi everyone,
 
-Types implementing these traits can safely convert between an `ARef<T>`
-and an `Owned<T>`.
+This series comes out of a set of bugs that were found in KVM where the
+kernel can sometimes write to a random process's user memory[1]. Sean's
+KVM fixes for those have since been merged, e.g. commit 2520694e6048
+("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+They are still required with this series, as they also handle the case
+where the VM is destroyed from another process, which this series can't
+detect.
 
-`OwnableIntoShared` provides the infallible conversion from `Owned<T>`
-to `ARef<T>`. `OwnableTryFromShared` provides the fallible conversion
-from `ARef<T>` back to `Owned<T>`, which succeeds only when no `Owned<T>`
-exists for the object and the requirements for creating one are
-satisfied. For a type that does not allow other references to exist
-together with an `Owned<T>`, this means that the `ARef<T>` must be the
-only reference to the object.
+We hit one of the KVM bugs in production, and it was challenging to
+debug. This series makes such bugs, where the kernel is doing uaccess
+without an mm, much more obvious.
 
-The two conversions are provided by separate traits because they have
-different conditions for existing. Some types can never become unique
-again after having been shared, and such types can implement
-`OwnableIntoShared` only.
+The beginning of this series includes fixes for similar bugs found
+through static analysis with Claude Opus 5.5.
 
-This is useful for types which generally are accessed through an `ARef`
-but have methods which can only safely be called when the reference is
-unique, like e.g. `block::mq::Request::end_ok()`.
+v3 changes where the check lives back to how v1 had it.
 
-Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-[ Andreas: Fix formatting, update documentation, fix error handling in
-  examples. Split `OwnableRefCounted` into two traits. ]
-Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
----
- rust/kernel/owned.rs     | 169 ++++++++++++++++++++++++++++++++++++++++++++++-
- rust/kernel/sync/aref.rs |  18 ++++-
- rust/kernel/types.rs     |   2 +
- 3 files changed, 185 insertions(+), 4 deletions(-)
+ - The check is back in the user copy helpers (copy_{to,from}_user(),
+   the unchecked __copy_*_user*() accessors, the iov_iter copies,
+   strncpy_from_user() and so on), which do a whole copy anyway. That's
+   where the KVM bugs were.
 
-diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
-index bfc52bc7f645..6584ed4c28c3 100644
---- a/rust/kernel/owned.rs
-+++ b/rust/kernel/owned.rs
-@@ -15,7 +15,13 @@
-     ptr::NonNull, //
- };
- 
--use kernel::types::ForeignOwnable;
-+use kernel::{
-+    sync::aref::ARef,
-+    types::{
-+        ForeignOwnable,
-+        RefCounted, //
-+    },
-+};
- 
- /// Types that specify their own way of performing allocation and destruction. Typically, this trait
- /// is implemented on types from the C side.
-@@ -28,7 +34,9 @@
- ///
- /// Note: The underlying object is not required to provide internal reference counting, because it
- /// represents a unique, owned reference. If reference counting (on the Rust side) is required,
--/// [`RefCounted`](crate::types::RefCounted) should be implemented.
-+/// [`RefCounted`] should be implemented. [`OwnableIntoShared`] should be implemented if conversion
-+/// from unique to shared (reference counted) ownership is needed, and [`OwnableTryFromShared`] if
-+/// conversion from shared back to unique ownership is needed.
- ///
- /// # Access model
- ///
-@@ -329,3 +337,160 @@ unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a>
-         unsafe { Pin::new_unchecked(inner) }
-     }
- }
-+
-+/// A trait for types that support converting a unique reference [`Owned<Self>`] into a shared
-+/// reference [`ARef<Self>`].
-+///
-+/// The conversion consumes the [`Owned`], so it cannot fail. Implementing this trait does not make
-+/// the opposite conversion available. Types that can become unique again after having been shared
-+/// can implement [`OwnableTryFromShared`] in addition.
-+///
-+/// # Examples
-+///
-+/// A minimal example implementation of [`OwnableIntoShared`], [`OwnableTryFromShared`],
-+/// [`Ownable`] and its usage with [`ARef`] and [`Owned`] looks like this:
-+///
-+/// ```
-+/// # #![expect(clippy::disallowed_names)]
-+/// # use core::ptr::NonNull;
-+/// # use kernel::alloc::{flags, kbox::KBox, AllocError};
-+/// # use kernel::sync::aref::{ARef, RefCounted};
-+/// # use kernel::sync::atomic::Acquire;
-+/// # use kernel::sync::Refcount;
-+/// # use kernel::types::{Owned, Ownable, OwnableIntoShared, OwnableTryFromShared};
-+/// // An internally refcounted struct for demonstration purposes.
-+/// //
-+/// // # Invariants
-+/// //
-+/// // - `refcount` counts the live references to the object, so the object is valid while
-+/// //   `refcount` is non-zero.
-+/// // - `Foo` does not allow other references to exist together with an `Owned<Foo>`: while an
-+/// //   `Owned<Foo>` exists, `refcount` is 1 and no `ARef<Foo>` exists.
-+/// struct Foo {
-+///     refcount: Refcount,
-+/// }
-+///
-+/// impl Foo {
-+///     fn new() -> Result<Owned<Self>> {
-+///         // We are just using a `KBox` here to handle the actual allocation, as our `Foo` is
-+///         // not actually a C-allocated object.
-+///         // INVARIANT: We initialize `refcount` to 1, counting the reference held by the
-+///         // returned `Owned<Foo>`. No `ARef<Foo>` exists for the new object.
-+///         let result = KBox::new(
-+///             Foo {
-+///                 refcount: Refcount::new(1),
-+///             },
-+///             flags::GFP_KERNEL,
-+///         )?;
-+///         let result = KBox::into_non_null(result);
-+///         // SAFETY:
-+///         //  - We just allocated the `Self`, thus it is valid until the refcount drops to zero.
-+///         //  - No other pointer to the allocation exists, so this is the only `Owned<Foo>` and
-+///         //    no other reference to the `Foo` exists. Thus access through the `Owned<Foo>` is
-+///         //    sound, and it can be used from any thread that `Foo` can be used from.
-+///         //  - The `Foo` is not moved until it is freed in `dec_ref`.
-+///         Ok(unsafe { Owned::from_raw(result) })
-+///     }
-+/// }
-+///
-+/// // SAFETY: We increment and decrement the refcount each time the respective function is
-+/// // called, and only free the `Foo` when the refcount reaches zero.
-+/// unsafe impl RefCounted for Foo {
-+///     fn inc_ref(&self) {
-+///         self.refcount.inc();
-+///     }
-+///
-+///     unsafe fn dec_ref(this: NonNull<Self>) {
-+///         // SAFETY: By requirement on calling this function, the refcount is non-zero,
-+///         // implying the underlying object is valid.
-+///         let refcount = unsafe { &this.as_ref().refcount };
-+///         if refcount.dec_and_test() {
-+///             // SAFETY: The refcount reached zero, so by requirement on calling this function
-+///             // no reference to the object remains and it will no longer be used. We can
-+///             // reclaim the allocation by passing ownership back to the [`KBox`], which frees
-+///             // the `Foo` when dropped.
-+///             drop(unsafe { KBox::from_raw(this.as_ptr()) });
-+///         }
-+///     }
-+/// }
-+///
-+/// impl OwnableIntoShared for Foo {
-+///     fn into_shared(this: Owned<Self>) -> ARef<Self> {
-+///         // SAFETY: By the type invariants of `Foo`, an `Owned<Foo>` holds the only reference
-+///         // (refcount 1). We consume the `Owned<Foo>` and transfer the reference to the new
-+///         // `ARef`.
-+///         unsafe { ARef::from_raw(Owned::into_raw(this)) }
-+///     }
-+/// }
-+///
-+/// impl OwnableTryFromShared for Foo {
-+///     fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>> {
-+///         // `this` is a live reference, so the refcount cannot drop below 1, and it can only
-+///         // grow through an existing reference. Thus observing 1 means that `this` is the only
-+///         // reference to the object. The `Acquire` ordering synchronizes with the release
-+///         // decrements of references dropped on other threads.
-+///         if this.refcount.as_atomic().load(Acquire) == 1 {
-+///             // SAFETY: The `Foo` is valid and `this` holds the only reference to it, so we
-+///             // can transfer this last reference to the returned `Owned<Foo>`. No other
-+///             // reference to the `Foo` exists, so this is the only `Owned<Foo>` and access
-+///             // through it is sound. The `Foo` is not moved until it is freed in `dec_ref`.
-+///             // INVARIANT: `refcount` is 1 and we consumed the only `ARef<Foo>`.
-+///             Ok(unsafe { Owned::from_raw(ARef::into_raw(this)) })
-+///         } else {
-+///             Err(this)
-+///         }
-+///     }
-+/// }
-+///
-+/// impl Ownable for Foo {
-+///     unsafe fn release(this: NonNull<Self>) {
-+///         // SAFETY: Using `dec_ref()` from [`RefCounted`] to release is okay, as the refcount is
-+///         // always 1 for an [`Owned<Foo>`].
-+///         unsafe { Foo::dec_ref(this) };
-+///     }
-+/// }
-+///
-+/// let foo = Foo::new()?;
-+/// let foo = ARef::from(foo);
-+/// {
-+///     let bar = foo.clone();
-+///     assert!(Owned::try_from(bar).is_err());
-+/// }
-+/// assert!(Owned::try_from(foo).is_ok());
-+/// # Ok::<(), Error>(())
-+/// ```
-+pub trait OwnableIntoShared: RefCounted + Ownable + Sized {
-+    /// Converts the [`Owned`] into an [`ARef`].
-+    fn into_shared(this: Owned<Self>) -> ARef<Self>;
-+}
-+
-+/// A trait for types that support converting a shared reference [`ARef<Self>`] back into a unique
-+/// reference [`Owned<Self>`].
-+///
-+/// The conversion can only succeed when no [`Owned`] exists for the object, and when the
-+/// requirements for creating one are satisfied, so it is fallible. For a type that does not allow
-+/// other references to exist together with an [`Owned`], this means that the [`ARef`] must be the
-+/// only reference to the object. See the *Access model* section of [`Ownable`].
-+///
-+/// Not all types that implement [`OwnableIntoShared`] are able to become unique again after having
-+/// been shared, so this capability is provided by a separate trait.
-+///
-+/// # Examples
-+///
-+/// See the example for [`OwnableIntoShared`].
-+pub trait OwnableTryFromShared: RefCounted + Ownable + Sized {
-+    /// Checks if the [`ARef`] can be converted to an [`Owned`] and converts it if that is the case.
-+    /// Otherwise it returns again an [`ARef`] to the same underlying object.
-+    fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>>;
-+}
-+
-+impl<T: OwnableTryFromShared> TryFrom<ARef<T>> for Owned<T> {
-+    type Error = ARef<T>;
-+    /// Tries to convert the [`ARef`] to an [`Owned`] by calling
-+    /// [`try_from_shared()`](OwnableTryFromShared::try_from_shared). In case the conversion is not
-+    /// possible, it returns again an [`ARef`] to the same underlying object.
-+    #[inline]
-+    fn try_from(b: ARef<T>) -> Result<Owned<T>, Self::Error> {
-+        T::try_from_shared(b)
-+    }
-+}
-diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
-index 6bc58aae38ed..7598eed69e35 100644
---- a/rust/kernel/sync/aref.rs
-+++ b/rust/kernel/sync/aref.rs
-@@ -26,7 +26,11 @@
- 
- use crate::{
-     prelude::*,
--    types::ForeignOwnable, //
-+    types::{
-+        ForeignOwnable,
-+        OwnableIntoShared,
-+        Owned, //
-+    },
- };
- 
- /// Types that are internally reference counted.
-@@ -40,7 +44,10 @@
- /// Note: Implementing this trait allows types to be wrapped in an [`ARef<Self>`]. It requires an
- /// internal reference count and provides only shared references. If unique references are required
- /// [`Ownable`](crate::types::Ownable) should be implemented which allows types to be wrapped in an
--/// [`Owned<Self>`](crate::types::Owned).
-+/// [`Owned<Self>`](crate::types::Owned). Implementing the trait [`OwnableIntoShared`] allows to
-+/// convert a unique reference into a shared one (i.e. [`Owned<Self>`](crate::types::Owned) into
-+/// [`ARef<Self>`]), and implementing
-+/// [`OwnableTryFromShared`](crate::types::OwnableTryFromShared) allows to convert back.
- ///
- /// # Safety
- ///
-@@ -193,6 +200,13 @@ fn from(b: &T) -> Self {
-     }
- }
- 
-+impl<T: OwnableIntoShared> From<Owned<T>> for ARef<T> {
-+    #[inline]
-+    fn from(b: Owned<T>) -> Self {
-+        T::into_shared(b)
-+    }
-+}
-+
- impl<T: RefCounted> Drop for ARef<T> {
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that the `ARef` owns the reference we're about to
-diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
-index f97b8ab6dad5..8905dd1c6c4e 100644
---- a/rust/kernel/types.rs
-+++ b/rust/kernel/types.rs
-@@ -21,6 +21,8 @@
- pub use crate::{
-     owned::{
-         Ownable,
-+        OwnableIntoShared,
-+        OwnableTryFromShared,
-         Owned, //
-     },
-     sync::aref::{
+ - The user nofault helpers (copy_{from,to}_user_nofault(),
+   strncpy_from_user_nofault() and strnlen_user_nofault()) will fail
+   without an mm, but they won't WARN.
 
+The access_ok() and masked user access checks from v2 (originally
+suggested by Arnd[2]) have been dropped: they add overhead to hot paths
+like get_user() and break branchless masked access (Christophe, David
+Laight), and some callers (e.g. drivers/perf/arm_brbe.c) legitimately
+use access_ok() purely as an address-range check without an mm.
+
+== Introduction ==
+
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm(), e.g. when the last
+reference to a file is dropped at exit and its release handler runs
+from exit_task_work(). For example, KVM's nVMX code could write to guest
+memory while a vCPU was being freed during VM destruction[1], and other
+drivers may have similar bugs.
+
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
+
+== Fixes ==
+
+Patches 1-5 fix or prepare places that would access user memory without
+an mm, or that would otherwise trigger the new warning:
+
+ - Patch 1 makes xtensa and nios2 implement 8-byte __get_user() and
+   __put_user() with raw_copy_{from,to}_user(), so that the generic
+   kernel nofault accessors, which use them on kernel addresses, don't
+   hit the new check.
+
+ - Patch 2 fixes btrfs's io_uring encoded read completion, which copies
+   to the submitter's user memory even when io_uring runs it canceled
+   from a kworker, e.g. after the submitter exited. (The equivalent
+   scsi_bsg fix from v1 has been merged.)
+
+ - Patch 3 makes the sleepable BPF user copy helpers fail when
+   current->mm is NULL, e.g. for bpf_wq callbacks or lsm.s programs
+   running from kernel threads or exiting tasks.
+
+ - Patches 4 and 5 make stack_trace_save_user() (ftrace's
+   userstacktrace option) and get_perf_callchain() (bpf_get_task_stack()
+   on the current task) use is_user_task(), so that they don't unwind
+   the user stack of PID 1 before exec, usermode helpers before exec,
+   or tasks that have gone through exit_mm().
+
+== The New WARN ==
+
+The rest of the series makes user accesses WARN_ON_ONCE() and refuse the
+access when current->mm is NULL, except through the user nofault
+helpers:
+
+ - Patch 6 makes the user nofault helpers fail quietly when current->mm
+   is NULL, before they call into the uaccess helpers. Many of their
+   callers, e.g. BPF's probe_read_user*() and bprintf helpers, probe
+   events, event filters, synthetic events and powerpc's BHRB decoding,
+   can run in any context, where a missing mm isn't a kernel bug. The
+   few callers that always run with an mm (e.g. btrfs's tree search
+   ioctl, or reading the PC after an exception taken from user mode)
+   lose the warning, but can't realistically see a NULL mm.
+
+ - Patch 7 adds the check where the user copy helpers already call
+   should_fail_usercopy(): copy_{to,from}_user() on all architectures,
+   including with masked user access, the unchecked
+   __copy_{to,from}_user() and __copy_to_user_inatomic(), the
+   user-backed iov_iter copies and strncpy_from_user(). It also adds it
+   to __copy_from_user_inatomic(). The unchecked accessors rely on an
+   access_ok() done beforehand, possibly from a different context, which
+   is the path KVM's guest memory accessors took. I'm preparing a
+   separate series that removes these accessors, as Arnd suggested; I've
+   uploaded a draft here[3].
+
+ - Patch 8 adds the check to strnlen_user(), check_zeroed_user() and
+   the iov_iter routines that call into architecture-specific copy
+   helpers.
+
+ - Patch 9 moves the WARN_ON_ONCE() out of line into a single __cold
+   helper, uaccess_warn_without_mm(), while keeping the current->mm
+   check inline. On architectures that inline user copies, this saves
+   44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on loongarch
+   (and costs +25 B on x86_64). Full numbers are in patch 9; with it,
+   the series grows vmlinux by +919 B (+0.002%) on x86_64 (defconfig +
+   KVM) and +24,601 B (+0.057%) on arm64 (defconfig).
+
+What's not covered: paths implemented entirely by architectures, e.g.
+get_user(), put_user(), clear_user(), and direct users of
+user_access_begin() or masked/scoped user access.
+
+The check also cannot catch a valid mm that isn't the one the caller
+expects, e.g. when a file's release or ioctl handlers run in a
+different process than the one that created it. Code that keeps user
+addresses belonging to a specific mm still has to compare current->mm
+against that mm itself, as KVM now does[1].
+
+== Performance ==
+
+I measured the overhead of the new check with syscall microbenchmarks on
+a two-socket Haswell server (Xeon E5-2696 v3, PTI enabled). I compared
+v7.4-rc5 with and without v2 of this series, which checked in
+access_ok() and the masked paths unconditionally. v3 checks strictly
+less.
+Each benchmark runs in a tight loop pinned to one CPU, 10 times. The
+numbers are the median kernel-mode cycles and instructions per
+operation, from perf stat -e cycles:k,instructions:k:
+
+                                  v7.4-rc5            + v2
+  benchmark                     cycles  insns    cycles    insns
+  getppid() (no user access)      1293    266     -0.9%       +0
+  read(/dev/zero, 1B)             1434    501     -1.0%       +5
+  read(/dev/zero, 64B)            1442    509     -1.4%       +5
+  pipe write + read, 8B           3165   1627     -1.2%       +8
+  fstat()                         1547    705     +1.7%       +3
+  uname()                         1439    484     +0.6%       +3
+  getrusage()                     1928   1283     -0.5%       +3
+  rt_sigaction()                  1348    492     +0.7%       +7
+  poll(), 64 fds                  6816   8000     +1.1%      +11
+  readv(/dev/zero), 16 x 8B       1913   1921     +1.7%     +100
+  signal delivery + sigreturn     7038   4329     -0.2%      +21
+  pipe ping-pong, 2 tasks/CPU    14634  12985     -0.2%      +19
+
+The check adds about 3-5 instructions per user access (loading
+current->mm, testing it and a branch that isn't taken), so the
+readv() case, which makes 16+ small user accesses, adds about 100. I
+couldn't measure any change in cycles: the deltas range from -1.4% to
++1.7%, with no consistent sign, and are within the run-to-run spread
+(0.3-5%). Wall time didn't change measurably either.
+
+For comparison, I also measured making the x86 lazy TLB mode eager,
+i.e. making enter_lazy_tlb() switch to init_mm, so that a task without
+an mm couldn't reach any user mapping at all. I tested it with and
+without an exception for the idle task, and counted system-wide so
+that work done in the idle task and in kernel threads is included:
+
+                                  v7.4-rc5        eager       eager,
+  benchmark                     cycles  insns                idle lazy
+  pipe ping-pong, 2 CPUs         28814  18794    +5.8%/+408   0.0%/+26
+  1us nanosleep() loop           13775   8616   +10.0%/+244   +3.5%/+51
+
+Each time a CPU goes idle and wakes up, the eager switch costs about
+200 instructions and 900-1400 cycles, even though with PTI the CR3
+write on kernel entry is already paid. Keeping the idle task lazy
+recovers almost all of that. Switching to and from a kworker costs a
+similar amount per switch, but that was too small to resolve with a
+schedule_on_each_cpu() benchmark (under 1% of the ~180k cycles per
+operation). Without PTI, the eager switch would cost relatively more.
+
+== Testing ==
+
+Build-tested on x86_64 (defconfig + KVM, defconfig without
+IA32_EMULATION, and allnoconfig), i386 (defconfig), arm64 (defconfig and
+allnoconfig), riscv (defconfig), powerpc (ppc64_defconfig with KVM HV),
+arm (multi_v7_defconfig), s390 (defconfig) and loongarch (defconfig).
+
+As in v1, I have a reproducer only for the bug that patch 3 fixes: a
+bpf_wq callback calling bpf_copy_from_user(), which triggers the new
+warning without the patch, and fails with -EFAULT with it. I ran it on
+v1; the code in patch 3 hasn't changed since. The other fixes are only
+build-tested. Let me know if you'd like to see reproducers for them.
+
+I fuzzed v2 with syzkaller on x86_64 (syzbot's upstream KASAN config,
+nested VMX enabled) for about 11 days in total, before and after
+rebasing onto v7.4-rc5 (over 80 million programs). syzkaller didn't
+trigger the new warning, i.e. it didn't find any other path that
+accesses user memory without an mm, despite the check being in
+access_ok(). v3 checks a subset of the paths v2 checked, with the
+nofault callers' mm checks moved into the nofault helpers themselves.
+
+== Changes in v3 ==
+
+ - Make the user nofault helpers fail quietly without an mm again, as in
+   v1, instead of checking for an mm in their callers that can run in
+   any context (Alexei, Arnd, Steve).
+ - Move the check back to the user copy helpers (as in v1, except
+   __scoped_user_access_begin() is no longer checked), rather than in
+   access_ok() and the masked user access paths. Checking in access_ok()
+   impacts hot paths and breaks branchless masked access (Christophe,
+   David Laight), and some callers (e.g. drivers/perf/arm_brbe.c)
+   legitimately use access_ok() as a pure range check without an mm.
+ - Pick up some Reviewed-bys from Arnd (thank you!).
+ - Add Cc: stable@vger.kernel.org to patches 2 (btrfs) and 3 (BPF).
+ - Bring back the out-of-line warning patch from v1 (patch 9), which
+   saves 7-44 KB on architectures that inline user copies (arm, arm64,
+   s390, loongarch).
+
+v2: https://lore.kernel.org/linux-mm/20261202023920.595207-1-jthoughton@google.com/
+v1: https://lore.kernel.org/linux-mm/20261026215226.3713941-1-jthoughton@google.com/
+
+Please let me know what you think. Thank you!
+
+[1] https://lore.kernel.org/kvm/20261001202234.3794060-1-seanjc@google.com
+[2] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.fastmail.com/
+[3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+
+James Houghton (9):
+  xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+  btrfs: Don't copy encoded read data to user memory when canceled
+  bpf: Fail sleepable user copy helpers when current->mm is NULL
+  stacktrace: Don't unwind the user stack without an mm
+  perf/core: Don't unwind the user stack without an mm
+  uaccess: Fail user nofault helpers quietly when current->mm is NULL
+  uaccess: Refuse and warn on user copies when current->mm is NULL
+  uaccess: Refuse and warn on more user accesses without an mm
+  uaccess: Move the NULL mm warning out of line
+
+ arch/nios2/include/asm/uaccess.h  |  2 +-
+ arch/xtensa/include/asm/uaccess.h |  4 +--
+ fs/btrfs/ioctl.c                  | 10 +++++++
+ include/linux/uaccess.h           | 47 +++++++++++++++++++++++++++----
+ kernel/bpf/helpers.c              | 11 ++++++--
+ kernel/events/callchain.c         | 12 +++++---
+ kernel/stacktrace.c               |  8 ++++--
+ kernel/trace/bpf_trace.c          |  4 +++
+ lib/iov_iter.c                    | 12 ++++++--
+ lib/strncpy_from_user.c           |  2 +-
+ lib/strnlen_user.c                |  3 ++
+ lib/usercopy.c                    |  9 ++++++
+ mm/maccess.c                      | 35 +++++++++++++++++++++++
+ 13 files changed, 140 insertions(+), 19 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.54.0
-
+2.56.1.987.g2ec0ab4260-goog
 
