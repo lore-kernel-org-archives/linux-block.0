@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791714;
-	b=ONmzK/W6RQagmKIYVnBAdR1htzDnzMQEC4dzTYlbjQZ2KoI7yz0xNogMi49VvuSiEUQf
-	 z+ndW72VhQBYN8x8L3vqltngRu3GtCbOdiN7JjtwzTFv+vI18HI/qq3ARwtprBa2qiyeG
-	 WQK+8HEJehfgVyJDRwvarzJ0dhxN5ktKHfCWALCHjFFHBP6qq29UYtmmHTPOahCzC2F0V
-	 p54eYgBKiYwmoAUYBL9ObONuhpX55X8ydkq+Iq9SywEnqyEtJazF0F2/kM8bvChKahjfU
-	 GSjbH2cidR1/YWXPhGw8XhwOacUY+LKZvPzw8yfdcuRF8MBIilQjtN3fbUfEWV1xADw==
+	t=1796791718;
+	b=ovl+cuqXJcPCPmk7CI7IFrtjA9T5/FxtNbuwyspW653oV3iQV9c8rfJTnEDfFBaQk8Ej
+	 7HpNhXwOWd5TP0MI7+pDpNFIGfS2FzKkHDOcqgU0m9t+1PJW2OdI/S2vX4FDZcNkEk4No
+	 3kctcmPWC0/fzHO7jYv1ugl8IKN4wiPU3r4R0ZRrKH9aGKOjoyN8Yi6NlwWTENf79aBjs
+	 lAko0l4cxKTHjQa4DU5zLyTIpCphTOTzYQukIfuIS/ql9tc6/MmVjAQ7fbYmOUiyCFUlo
+	 2xUnawQ3YyWdDmMk/DBh+vIzSgqbrARpIG767Bkm/ssxLwrlKEPOr+lO8C4gjViGMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U6ao8Pkfi74djfllWFvFbxZYr3pHDLJcUzfj8GDuC/k=;
-	b=FHeHNNFDt5l9lXexGG0NwsOlJYxSA/+XNfeqkf8cvJ1sZwHNfvmkbhvKDIul0Aczkq0l
-	 nQVMppfLJbCQ5Eo/bmIJvP1lxFc4t05MuFOOPkIoElw70kAYcfS9StYW7ExMZjLQoay0B
-	 OvM1pMWglX7kPnDSAS3X7CpCKrcN9m1BGHCUvjvFufl8+Fnw4KAEZ/zIaKNvQUWz95etC
-	 XeuG//X5BK7gKd+pKLF0CoNOaQTK8FerEMdU8oEswimS908Nz4482DDOGbL4iwlRpL4ZJ
-	 yJMBywIE79Eu0b1Sxm+RoTzgtj1ASf42Ih2ytTx1RT8yVj1L2RPMCtCSeoewU18O7Aw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yWNQx4VY6we3/R8iHZJyFBjyPYbTBzNlgx/SfiFGcoA=;
+	b=yX9t/E5yi7XysaycUAM5CTMU45agUkUqau3sN/m4R2+ScDQS8GDGx7DWYRzTqnMue1oF
+	 Ur/VGC9rKOAzKURin6GYjjtI9Uznu71Qb56ACxil52B+V9ux467rnshjJqYd2R7jUpVV3
+	 k8At+zSydCIxaWtYPdkuDc3Ln4FburugknItyc4rQMGjshmidVDxIsptgj2RKOkFnxaHL
+	 6Cy/fsYwUO5mp2+WqTu8zn0xLD3n1ILUO8U3s6gI5P33YQ4orocR4HTLKhbLtz8f2ELzi
+	 NyWfGQHTfBSvV0NcyQjCWUSOI1r5dQ2FNTbhwyFgZHQll87mQUYF4peStehJa85/8mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdqfdEzR;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tr8UppI+;
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A9A606A31D
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 04:48:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A9A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8CD606A32D
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 04:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8CD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdqfdEzR
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-716c0217635so782681eaf.0
-        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 20:48:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tr8UppI+
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so303162fac.3
+        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 20:48:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796791713; x=1797396513; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U6ao8Pkfi74djfllWFvFbxZYr3pHDLJcUzfj8GDuC/k=;
-        b=VdqfdEzRhw614w64CwJhVKjv+6I7QJnJOx+tassUfOLa2Qe0AAVIRvfGYjlRi/QQIv
-         G+u6lK35nF5wmdG6LnVordH65jN1tA7V/LqW9wGEKl6np8V4NGOqeomH40M8pWynrW9Y
-         n5ZobZm/Is0yd8dXg9Q+F06U45zd395eqhkWgaWRrpszGrmsQwcrs1pHmtZUYlZgcp/2
-         ORdIQMPRxA1HIUe2rGrdmCMVGsu/KVeFnR0pk85P+xquRMZjxoiYEWJwnPG1o6HXCXhA
-         6CyVBpBuUCjWHGHVQFMPcPzCUO+20SLySURbfVjP5Fy81eTHBizglpSQIgXg6k3A3CDs
-         PvvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791713; x=1797396513;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796791717; x=1797396517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U6ao8Pkfi74djfllWFvFbxZYr3pHDLJcUzfj8GDuC/k=;
-        b=u+AbmwPShQB8y5Uww54BeWDdojfcBvZLSHa2/9GW/zLrZ4HPSpDmKnueY8Pp6FHq7v
-         AnXrFzLmr/AXZfCXQp5tQYtXYt9sgUX2w04YmnTPIbjkBuLrFXdIU1X3bRCNiLNAlqlT
-         au/tXiL7Q4eTzftSgHKvJzsZJKSGsa7oWmgqRzcvDXj5DmrvJfQp5ojZ7RZK97rRMnLh
-         mOc44Zwl3aDO/ONGlUzoKBjEWY9qRwgOsRZsQ4vEn+GmCqh1RJFnUwvMxhYGjF9zZ/9t
-         cA3x/GNPUPm01RZuNLUyH8p4emvxpv1ZFvh5jdpJb9ZCtANK0cEBQwqT7leq07Xao5BZ
-         C3zA==
-X-Forwarded-Encrypted: i=1; AL+hErHVbmXAttDu5CVOTJQhNgPiv5atlA/GzzvWXXeS+spvfFVxOR6yVT9/4JFcazy5ZVSHeoPlqfcYzejfcQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HOl6CaHQDf787lTYWT7CQ+MtPKJFbLCRrwkwZF7SAa04xfZ6H
-	AIhM9VAr2BirfjT7eC5vObi5qj9FoL53vG63y+fBXJFFDp8BAG2ZTFjZ
-X-Gm-Gg: AZFdTZe95472SWafyojJx5W1/4VEUSMIP28CsFWG4GUNSoioL+tsd+o2n2BE4q/y7LD
-	K4D7v+7RCOicaF9OYDU5hjuko1513WOaNuLCfMszoQVNVqHgIyntV3ZlqfTJ+h0kR5jXwaMFn40
-	6JgBfP+lQ90bju96dZS7f/o50sjppUF36TsKB2eDs48t8VPntDbusGToeUiOvo8Yc+14oV7ZxBZ
-	5TIRzcSdT4xsg4AQM/Dgep43IVcsx34MCIW2zE01VcGl1J66w0seKv2yq03yjyksPiOAqkA6P74
-	EsUPcbCUKh4u+DiGUckCsqKdmuQgwPSyQR4+7pDtL+3ZmBz7VouYBw8uEQmn9j9cW+4V0YOGXzx
-	0uyitTx/2QEsuzXDzlXQmS0Fs11RAEWv0TIeZe7QLitCmk7ftfoGRdmEx1uEete2EYmh8RnzHDz
-	JhynIvo6RHVSWXcV4E8UEyHY1gSlHStVBJ/ktMTzvj1kotdrK0wEGozjo+6zc7YGWyCv9zfoAFH
-	3Sd4l3Cnk2fJj+9n9XlGXARTJXt2qYbzJ0mbR9NavwUy2bc2EOLbcLQFYEetgJBBPH19KlOOvFW
-	+DMF66aX51ggykfgxuse7NbVSKjsLIfJfBwgBDAUqQw9Y+iwgk+adIN2sIoTE4NgQt9tOik6tso
-	bCokVzjSvJuUaJVsGUg8B/QRLoUY18g6+5hc8w0ksUbF4cq6+jr8v/fqvmg==
-X-Received: by 2002:a05:6820:2907:b0:6f5:a844:b12 with SMTP id 006d021491bc7-71c1b0b712amr3015075eaf.57.1796791713342;
-        Tue, 08 Dec 2026 20:48:33 -0800 (PST)
+        bh=yWNQx4VY6we3/R8iHZJyFBjyPYbTBzNlgx/SfiFGcoA=;
+        b=tr8UppI+PP8HDJfih4ByPM7Y419ovcu1LvPIjhXWTKg1P5xYaLa19s41MmkharC7dy
+         QXiLyLbbcxS0Zs3yArlhZle03BHJsVpg8q3W+iqS4nrrlKYXMxuTwDogzgNyHN/vlxpp
+         YavhyizmZusf4lTnKF+f02NMezunE+hj0dCaG7TC7wbLAdeERrTQ+hH6DCm4yBIUK8JE
+         PhiX1zk4YC8p5M57+TVpfFqi6fE1r3IOqZm+uA3I/P0i6pNAsEYr3MllxiVeHMb9+uYD
+         fhubyoX9ksM0WCC5iOycddkv9pbjutXKKIKnnmxJ/4kQQLevwCQmkUndsIrzJiiPwj63
+         vrtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796791717; x=1797396517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yWNQx4VY6we3/R8iHZJyFBjyPYbTBzNlgx/SfiFGcoA=;
+        b=Dczqov0/pvZU8Q5ZNy+Rr3b7mqYBdS2a01vpZ141nkCDvx32FzGWIsMpEQ/zBrzrBz
+         6YAHxIHDblSXdTwAL3WZeuejuGtCwfkdaYc5Pq2J8IVtDRAfKVYb5O15qT/hQZgEp+2M
+         D2l8SZEzb/Qz0QLso77Q/IiuNeu/znOnMZyGP/v5n33ggJLGZ1krkNj/mVqhIuU3BFgp
+         GQn5vMpCiJJk3a5Tnj74gM9zBETa5PUPlOfqsPym4RRYVgA6kSStCB3/dqdsHOogvtbc
+         sqG2WQAt58+di2ffFbBmuPc+xtCfzvvoh4QrK63ifrUXEFDP5u+ApmIMEHLxAQlm9Ib/
+         OyXw==
+X-Forwarded-Encrypted: i=1; AL+hErF8PtUhAx1I1KgZ/wTObJJG/bUE3T38fVaiSxdFIbhBpjnv0H/7B5ROlrVo+SLCXjG1z0bU8bOZoUVkPQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp12j5tEhttvJXbPDv3LDujRqLjqnhlqCpQ1wN3xkoG71fJjei
+	WlHWe4QrcvcwaVky3sSyvtxtjvGE7DmRKf94Oe63up6xZqxGeKDEZS6z
+X-Gm-Gg: AZFdTZeIZ6XSoqCs94Pvrx6Wp7OHKyTCbxX9AtK04fQbn9f/hg3dI0WI9Og4TrcrkTN
+	eYTpiERzmtxc6ztNFoFeCdHSp85cONU9S/kr0qmP75xBHM6W5PwSYicfdABhZ1yKOwXqcFJ8IWN
+	z+ilmcaGvXJIDH2XKWkHRN3ug8NkxVLGl/jAkNN0eSO7NAAWQ7jijuYI7mX1NkSMZkeL9nOgKc4
+	26mGmg/RolLdjyVSG0o1nNNlSEI9NeJORSy1iV2XWfaqnA+kyfmCciZueFV17TqVIKMD9bgqe/p
+	wAEGHeHkcoMRrI3eljoiOjmhakqN+GKgoqhm9iCGffeWjU/DWktJYk59FXfgkAjTVyZV6rAZYHN
+	aMj207hvM3Nc0W+g68wn80liLX+XLFQ7wJ8im0R7+fo8H+Qzhkyeae57mOz+xiEyqCZjVrYlbkH
+	zx8XLAPyq9CPLuCLvNA2COwPFmfmEwn/stC0/ZNyQ88y5zqXmIvl35p7l+z6Q1w943quytQA4hb
+	7xEEpxtMh3eFTz3ScoV3YXjlZ2ASav52sku45hINCZ+GQ74g1PLMusU8gT3BhYKKtiitNkNmE4l
+	Dlef4FymXG3wPx2dT3DOjfyXpkS4UoPn5RaKKTdYwGuvHimuHn+OcOdK7WRzlGJJFRF/3veSA4D
+	coz65xM7e16JDirjVLZsxV7pOPmCs7r1ZmexGrFD8C/8r/V7SoMtl6RLtbA==
+X-Received: by 2002:a05:6871:7509:b0:4b9:fcff:51f8 with SMTP id 586e51a60fabf-4f50d25ae8fmr912257fac.2.1796791716868;
+        Tue, 08 Dec 2026 20:48:36 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c064da7esm1266725fac.9.2026.12.08.20.48.28
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c064da7esm1266725fac.9.2026.12.08.20.48.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:48:32 -0800 (PST)
+        Tue, 08 Dec 2026 20:48:36 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>
-Cc: Ming Lei <ming.lei@clyso.com>,
+Cc: Yoav Cohen <yoav@nvidia.com>,
 	linux-block@vger.kernel.org,
 	Caleb Sander Mateos <csander@purestorage.com>,
-	Yoav Cohen <yoav@nvidia.com>,
 	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH V2 0/4] ublk: support logical block size bigger than PAGE_SIZE
-Date: Wed,  9 Dec 2026 05:48:14 +0100
-Message-ID: <20261209044821.1293652-1-tom.leiming@gmail.com>
+	linux-kselftest@vger.kernel.org,
+	Ming Lei <tom.leiming@gmail.com>
+Subject: [PATCH V2 1/4] ublk: honor rq_affinity on request completion
+Date: Wed,  9 Dec 2026 05:48:15 +0100
+Message-ID: <20261209044821.1293652-2-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209044821.1293652-1-tom.leiming@gmail.com>
+References: <20261209044821.1293652-1-tom.leiming@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,72 +104,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ming Lei <ming.lei@clyso.com>
+From: Yoav Cohen <yoav@nvidia.com>
 
-Hi Jens,
+ublk completes requests inline on the server thread, so rq_affinity has
+no effect: completion work always runs on the server's CPU instead of
+the submitter's, unlike NVMe and other drivers.
 
-The block layer has supported logical block size bigger than PAGE_SIZE
-since v6.15, up to 64K if the kernel is built with transparent hugepage,
-but ublk still rejects logical_bs_shift > PAGE_SHIFT.
+Add UBLK_F_SUPPORT_RQ_AFFINITY. If the server sets it, a request that
+completed in full is passed to blk_mq_complete_request_remote() and
+ended from ->complete(), unless rq_affinity is 0. Partial completions
+and errors still complete inline.
 
-Patches 1-2 are Yoav's "ublk: honor rq_affinity on request completion"
-V4[1], which takes feature bit 21 and hasn't landed yet. They are
-included here so that both feature flags are allocated in order. Patch 1
-is rebased over the short completion fixes and the quiesce cancel
-change, without any change to the lines it adds or removes.
+Servers that don't set the flag see no change.
 
-Patch 3 follows the block layer limit, makes sure that max_sectors
-covers both one page and one logical block, and adds the read-only
-feature flag UBLK_F_LARGE_BLOCK_SIZE so that userspace can tell if the
-limit is followed before setting parameters.
+Signed-off-by: Yoav Cohen <yoav@nvidia.com>
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://lore.kernel.org/r/20261028131829.45803-2-yoav@nvidia.com
+[ming: resolve conflict with short completion and quiesce cancel changes]
+---
+ drivers/block/ublk_drv.c      | 68 ++++++++++++++++++++++++++++-------
+ include/uapi/linux/ublk_cmd.h |  8 +++++
+ 2 files changed, 64 insertions(+), 12 deletions(-)
 
-Patch 4 covers the logical block size limits in the SET_PARAMS selftest,
-and teaches 'kublk features' about the new flag.
-
-The series is on top of "ublk: fix completion of short READ/WRITE" V4.
-
-V2:
-	- include Yoav's rq_affinity patches and move
-	  UBLK_F_LARGE_BLOCK_SIZE to bit 22, since bit 21 is used by
-	  UBLK_F_SUPPORT_RQ_AFFINITY (Caleb Sander Mateos)
-	- fold the two max_sectors checks into one in patch 3 (Caleb
-	  Sander Mateos). The PAGE_SECTORS floor can't be dropped:
-	  logical_bs_shift may be as small as 9, and then max_sectors
-	  less than PAGE_SECTORS triggers the WARN_ON_ONCE() on
-	  max_hw_sectors in blk_validate_limits()
-	- cover max_sectors smaller than one page in patch 4
-
-V1: https://lore.kernel.org/linux-block/20261208102350.744321-1-tom.leiming@gmail.com/
-
-[1] https://lore.kernel.org/linux-block/20261028131829.45803-1-yoav@nvidia.com/
-
-Thanks,
-Ming
-
-Ming Lei (2):
-  ublk: allow logical block size up to BLK_MAX_BLOCK_SIZE
-  selftests: ublk: cover logical block size limits in SET_PARAMS
-
-Yoav Cohen (2):
-  ublk: honor rq_affinity on request completion
-  selftests: ublk: add rq_affinity test
-
- drivers/block/ublk_drv.c                      | 87 +++++++++++++++----
- include/uapi/linux/ublk_cmd.h                 | 18 ++++
- tools/testing/selftests/ublk/Makefile         |  1 +
- tools/testing/selftests/ublk/kublk.c          |  7 +-
- .../testing/selftests/ublk/test_generic_19.sh | 49 +++++++++++
- .../testing/selftests/ublk/test_params_01.sh  | 27 ++++++
- 6 files changed, 173 insertions(+), 16 deletions(-)
- create mode 100755 tools/testing/selftests/ublk/test_generic_19.sh
-
-
-base-commit: 537338f3ca7edc90776bd6d48cb4b38dc3da7aee
-prerequisite-patch-id: 46482a779de204cd0fe467f09e49cffcdf10364e
-prerequisite-patch-id: 5f94901c47a7222350bcb64862a84b0f1de7b966
-prerequisite-patch-id: c94841b21d9fd1e78dd4c6a1fd8fc7a74bf8dab6
-prerequisite-patch-id: 182ae5059fed7a64089dff8ea56cc6d41a466b48
-prerequisite-patch-id: 8da03edddb06ad0bcdf478c3c9dfe6eaae0566cd
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 4902301d9277..2c592346bbad 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -90,7 +90,8 @@
+ 		| UBLK_F_BATCH_IO \
+ 		| UBLK_F_NO_AUTO_PART_SCAN \
+ 		| UBLK_F_SHMEM_ZC \
+-		| UBLK_F_IO_DESC_SIZE)
++		| UBLK_F_IO_DESC_SIZE \
++		| UBLK_F_SUPPORT_RQ_AFFINITY)
+ 
+ #define UBLK_F_ALL_RECOVERY_FLAGS (UBLK_F_USER_RECOVERY \
+ 		| UBLK_F_USER_RECOVERY_REISSUE \
+@@ -463,6 +464,11 @@ static inline bool ublk_dev_support_user_copy(const struct ublk_device *ub)
+ 	return ub->dev_info.flags & UBLK_F_USER_COPY;
+ }
+ 
++static inline bool ublk_dev_support_rq_affinity(const struct ublk_device *ub)
++{
++	return ub->dev_info.flags & UBLK_F_SUPPORT_RQ_AFFINITY;
++}
++
+ static inline bool ublk_dev_is_zoned(const struct ublk_device *ub)
+ {
+ 	return ub->dev_info.flags & UBLK_F_ZONED;
+@@ -795,7 +801,8 @@ static void ublk_setup_iod_zoned(struct ublk_queue *ubq, struct request *req)
+ #endif
+ 
+ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+-				      bool need_map, struct io_comp_batch *iob);
++				      bool need_map, bool rq_affinity,
++				      struct io_comp_batch *iob);
+ 
+ static dev_t ublk_chr_devt;
+ static const struct class ublk_chr_class = {
+@@ -1207,13 +1214,15 @@ static inline bool ublk_get_req_ref(struct ublk_io *io)
+ 	return refcount_inc_not_zero(&io->ref);
+ }
+ 
+-static inline void ublk_put_req_ref(struct ublk_io *io, struct request *req)
++static inline void ublk_put_req_ref(const struct ublk_device *ub,
++				    struct ublk_io *io, struct request *req)
+ {
+ 	if (!refcount_dec_and_test(&io->ref))
+ 		return;
+ 
+ 	/* ublk_need_map_io() and ublk_need_req_ref() are mutually exclusive */
+-	__ublk_complete_rq(req, io, false, NULL);
++	__ublk_complete_rq(req, io, false, ublk_dev_support_rq_affinity(ub),
++			   NULL);
+ }
+ 
+ static inline bool ublk_sub_req_ref(struct ublk_io *io)
+@@ -1574,8 +1583,32 @@ static void ublk_end_request(struct request *req, blk_status_t error)
+ 	local_bh_enable();
+ }
+ 
++/*
++ * Runs after blk_mq_complete_request_remote() redirected a fully successful
++ * @req to the submitting CPU. May run on a CPU other than the ublk server's,
++ * so don't touch ublk_io/ublk_queue here.
++ */
++static void ublk_end_rq(struct request *req)
++{
++	blk_mq_end_request(req, BLK_STS_OK);
++}
++
++/*
++ * Only a fully completed request is redirected: partial completion,
++ * errors and the copy-back failure cases keep completing inline.
++ * rq_affinity=0 also completes inline, even on a single hw queue.
++ */
++static inline bool ublk_complete_rq_remote(struct request *req,
++					   struct ublk_io *io, bool rq_affinity)
++{
++	return rq_affinity && io->res == blk_rq_bytes(req) &&
++	       test_bit(QUEUE_FLAG_SAME_COMP, &req->q->queue_flags) &&
++	       blk_mq_complete_request_remote(req);
++}
++
+ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+-				      bool need_map, struct io_comp_batch *iob)
++				      bool need_map, bool rq_affinity,
++				      struct io_comp_batch *iob)
+ {
+ 	blk_status_t res = BLK_STS_OK;
+ 	bool requeue;
+@@ -1641,6 +1674,9 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 		}
+ 	}
+ 
++	if (ublk_complete_rq_remote(req, io, rq_affinity))
++		return;
++
+ 	/*
+ 	 * Run bio->bi_end_io() with softirqs disabled. If the final fput
+ 	 * happens off this path, then that will prevent ublk's blkdev_release()
+@@ -1667,6 +1703,8 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 
+ 	return;
+ exit:
++	if (res == BLK_STS_OK && ublk_complete_rq_remote(req, io, rq_affinity))
++		return;
+ 	ublk_end_request(req, res);
+ }
+ 
+@@ -2402,6 +2440,7 @@ static const struct blk_mq_ops ublk_mq_ops = {
+ 	.queue_rqs      = ublk_queue_rqs,
+ 	.init_hctx	= ublk_init_hctx,
+ 	.timeout	= ublk_timeout,
++	.complete	= ublk_end_rq,
+ };
+ 
+ static const struct blk_mq_ops ublk_batch_mq_ops = {
+@@ -2410,6 +2449,7 @@ static const struct blk_mq_ops ublk_batch_mq_ops = {
+ 	.queue_rqs      = ublk_batch_queue_rqs,
+ 	.init_hctx	= ublk_init_hctx,
+ 	.timeout	= ublk_timeout,
++	.complete	= ublk_end_rq,
+ };
+ 
+ static void ublk_queue_reinit(struct ublk_device *ub, struct ublk_queue *ubq)
+@@ -2759,7 +2799,8 @@ static void __ublk_fail_req(struct ublk_device *ub, struct ublk_io *io,
+ 		blk_mq_requeue_request(req, false);
+ 	else {
+ 		io->res = -EIO;
+-		__ublk_complete_rq(req, io, ublk_dev_need_map_io(ub), NULL);
++		__ublk_complete_rq(req, io, ublk_dev_need_map_io(ub),
++				   ublk_dev_support_rq_affinity(ub), NULL);
+ 	}
+ }
+ 
+@@ -3318,7 +3359,7 @@ static void ublk_io_release(void *priv)
+ 	if (current == io->task && io->task_registered_buffers)
+ 		io->task_registered_buffers--;
+ 	else
+-		ublk_put_req_ref(io, rq);
++		ublk_put_req_ref(ubq->dev, io, rq);
+ }
+ 
+ static int ublk_register_io_buf(struct io_uring_cmd *cmd,
+@@ -3340,7 +3381,7 @@ static int ublk_register_io_buf(struct io_uring_cmd *cmd,
+ 	ret = io_buffer_register_request(cmd, req, ublk_io_release, index,
+ 					 issue_flags);
+ 	if (ret) {
+-		ublk_put_req_ref(io, req);
++		ublk_put_req_ref(ub, io, req);
+ 		return ret;
+ 	}
+ 
+@@ -3611,7 +3652,8 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
+ 		if (req_op(req) == REQ_OP_ZONE_APPEND)
+ 			req->__sector = addr;
+ 		if (compl)
+-			__ublk_complete_rq(req, io, ublk_dev_need_map_io(ub), NULL);
++			__ublk_complete_rq(req, io, ublk_dev_need_map_io(ub),
++					   ublk_dev_support_rq_affinity(ub), NULL);
+ 
+ 		/* Quiesce may have scanned this slot before this command arrived. */
+ 		if (unlikely(READ_ONCE(ubq->canceling)))
+@@ -3672,7 +3714,7 @@ static inline struct request *__ublk_check_and_get_req(struct ublk_device *ub,
+ 
+ 	return req;
+ fail_put:
+-	ublk_put_req_ref(io, req);
++	ublk_put_req_ref(ub, io, req);
+ 	return NULL;
+ }
+ 
+@@ -3963,7 +4005,9 @@ static int ublk_batch_commit_io(struct ublk_queue *ubq,
+ 	if (req_op(req) == REQ_OP_ZONE_APPEND)
+ 		req->__sector = ublk_batch_zone_lba(uc, elem);
+ 	if (compl)
+-		__ublk_complete_rq(req, io, ublk_dev_need_map_io(data->ub), data->iob);
++		__ublk_complete_rq(req, io, ublk_dev_need_map_io(data->ub),
++				   ublk_dev_support_rq_affinity(data->ub),
++				   data->iob);
+ 	return 0;
+ }
+ 
+@@ -4295,7 +4339,7 @@ ublk_user_copy(struct kiocb *iocb, struct iov_iter *iter, int dir)
+ 
+ out:
+ 	if (!on_daemon)
+-		ublk_put_req_ref(io, req);
++		ublk_put_req_ref(ub, io, req);
+ 	return ret;
+ }
+ 
+diff --git a/include/uapi/linux/ublk_cmd.h b/include/uapi/linux/ublk_cmd.h
+index 33b25dd13965..47b5fba9519c 100644
+--- a/include/uapi/linux/ublk_cmd.h
++++ b/include/uapi/linux/ublk_cmd.h
+@@ -420,6 +420,14 @@ struct ublk_shmem_buf_reg {
+ /* ublksrv_io_desc size is specified by ublksrv_ctrl_dev_info's io_desc_size */
+ #define UBLK_F_IO_DESC_SIZE (1ULL << 20)
+ 
++/*
++ * Request completion honors the block device's rq_affinity setting
++ * (/sys/block/ublkbN/queue/rq_affinity): the submitting CPU's completion
++ * work can run there instead of always on the ublk server's CPU. Without
++ * this feature, rq_affinity has no effect on ublk devices.
++ */
++#define UBLK_F_SUPPORT_RQ_AFFINITY (1ULL << 21)
++
+ /* device state */
+ #define UBLK_S_DEV_DEAD	0
+ #define UBLK_S_DEV_LIVE	1
 -- 
 2.56.1
 
