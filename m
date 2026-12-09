@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798771;
-	b=UKz+51CgkQfCU147PrQkO4EC7CNBKZtEPXSx19tSzCMpigDUJobRYVuzKZ4bY3I20FZK
-	 zDAXW8LDlyaJ27bh0hapLL6RmI4MWSwi+3gR19iGKWd2/TmJWfxc2PVvVjNMJjTKg3j3b
-	 +E/+UqUBodMlCeOdqnXaD27r5er2D6LHLR9OhWxiyUWIdCgwGYMaj5Y2/RUsZ9yQHDwiT
-	 2TEVVzAOj2GVGoL9QZHWmMBwP1tjrubP7ZzgjE8adn0Crzg+m2zvYLinz2v9eSDtDIDdS
-	 Z2zA1AG2/WWpNWDzS58k/nr1IjvfQVy9INxuFM89DwZBtZ1G3bVIz4tUnJ+UvSloedQ==
+	t=1796798775;
+	b=zYTgDepXo7ENI1Ggp5seCqsKgudo47pOhSYxparcCFCYHnJuUupK9MIL0JaMS3Fx23yj
+	 TtkZVV5359fb44xZE1/JXD3Dvs0xgka5nu3502JqwJNGNCcdo6SjEKgDm7HwceAw7qE7D
+	 VJV0qo44RPV92rCAm6dxlv6MmQkdPQGzuIxsfqlz/MtvlPGQ+DNi19RBsul2+Z3bvNgUm
+	 jVAQK1db9UrI1xAKnkpYGRUiuYOfEluZ1gwR1r499GaRmt1ndCr6y6PBJhiJLoGUvapiY
+	 hAxplVFKu0peWZkGuoctLTOBFLhTsv/ugZRQGgeZz5iLyy6KiGVlhlkaUgBHP7dB2wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
-	b=X4xu3z1BvXUkJJgeKhfCo0A+IMOYFlhu/Mi+rvdMfd0mFoMrJsP75SEpdI0aATz8ayAT
-	 ri3Ht7/x7iAt1iLgaHRAkHzDR4YV3YkT59tr64LF41xPWK7mXYuOX51JceUb3kbKiv/EI
-	 9kwC+Nq69xF7JuxCzUHA9evSmLSlFw7FB5X5ZKaMPcTh4wz8bwPs+eCu0/L7q3LdtkiPF
-	 m2G2cYkK0T2F3eIH3v/IctJinkpMvDMK4fxy4b1FyehDTjb6eWiyzSLg38pST8NkPGGkf
-	 tViGOhKPXX32Mf/W8EeC+vzSjtbvc34NkelDpbhULEi8jcDFPqYJavOLq8ka7EOtfjQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WX7EUaw8lQdy/4hN5wxcy+nl0qYdMvOzWcogvmpUpNM=;
+	b=Qph6eMriKNPQ69GeiOXpg8dm6L0871SVsekMWEptQKQsYYWSl66eOeQMG3jzTOPNR8v+
+	 Bv11GfEyAMWq+JY461qEOSXOf3YtZ77SOClbAtaH4NrH/mQ4rgASmfXTvatfGVLjqG1JE
+	 UvVQLg8bDPp3tHd1bXZL5a4rtB7z/+q4PeHtwyGyc8lnRWNzIwElAXFh0+Zd3T/5Q2Blu
+	 xhcZd2HAAv9wFOkZNV1X1rfVVy5Td/I2E6c4VfXg+teC2zOBRcBBPNOQrmslGDTZm9oNq
+	 XiWhWzbrXWDVUeEgAdmiSdqzqDqjL1c0s/XARpuP0ZGP/dVlgciqh5Y2/YuGwydY3Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TUD+DeB8;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QM2M70t4;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5D6606A31D
-	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 06:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5D6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A61606A31D
+	for <linux-block@vger.kernel.org>; Wed,  9 Dec 2026 06:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A61606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=TUD+DeB8
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso963068b3a.1
-        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QM2M70t4
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02ee04378so5472105ad.1
+        for <linux-block@vger.kernel.org>; Tue, 08 Dec 2026 22:46:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796798770; x=1797403570; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
-        b=TUD+DeB8t51sKb8R2UpDiJPrDP54XI80B+Gsa7FpHptZH8bqxj93fq7FROO6qIRgbl
-         UyNH57gy1+EMsZnQIWPQYj8tvCrTSESd5y8PqzGCmJW8Zeg9/7/EAY9uPtUBh4B6JsP5
-         AYnfkyhtAMzWxc/Pb54Pc87/gXW7z8Q3ZawDY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796798770; x=1797403570;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=chromium.org; s=google; t=1796798775; x=1797403575; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sF0Ojh1lHtZZ6yG1MDfnQ8mM9vyr978/7p1HcZjwMvs=;
-        b=dEDkt6ZzoGkW3j8MuHbLDn1SoSkmCtLxfZZXxpZCXk9OKhGy8hP6Z3ynkVpOih1Sl7
-         pN0FCtgR+Z99BCAp/+idXYUxDesvsjKMp9Ly2aY7vesQDZs2VPw3s2UoO9/GcwbsjM6X
-         0mwEeWLpwOKQGZRrgGMMey7ekk2oykw+0LYfRZmKRBWQlVshn56cDLhcp9bEIHpgyvXh
-         I6LwV4jctcDPbrFJQcTyrEWAcBpTnnE2J+vACSgbii9WsjvAm5NVnhbw4oBgI2qCqNvJ
-         UJ/Ucpyi2ZEIFaHfTZRXnsKtGGeXs4lg68pz2C2ObOkVVQcNdabjYq6pFuN/EFESMwHG
-         U9kw==
-X-Forwarded-Encrypted: i=1; AL+hErE6tU+6+hMd9GwM3/mfnNGGgUA+2FU8g4gB5TLOrHX/E6UKKX2FAP578uxskeDohIFWf8wtsGsE2jpHkg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5axA0MdaD98RV7o2yzXcBN31/UIMBHdj9Kn2ddZegbbDMYKEC
-	8rRE4dNcIIHDg9Ij//52w9/CGr3lI5b9zYLzm4WYDCJdN4xla2xBWbR23qaeYSYdbQ==
-X-Gm-Gg: AZFdTZfCpMfiCT4q6c7L4WLikm5rLuPu92Qawqa84EgvnSe2QV+e8xwz+Zt9vfgn5Di
-	N0Y428QEQNWki6KT8KmYmw3kcaWROoA72B2eVznYoMiOP3uVIVmPV5isKraohfK7T9Ybhr8VMN1
-	13WcHix8wnrRwY3Yh+XBqoK93TwXM/fNTdvqS4Vwz1PxjUO5mE1agKrW/wQ+kwoEXNMdf9z3jiP
-	PyW0zzAddZWIdCxCCTcJ0oQPJv7AWwBMhIrhBsVasa4YjveG6FkmaDDmVzoeSJAn6S8x42eupZA
-	WZ6xxwazaliHqjW8XPxCDIOyjtV/BdPr80d3P0JhTqSw22uALtf7TPGzxQLNO766AmYPLUJNpdX
-	Fa6VpvgXgBlPr6CBW8t9EU4QGRcIz/+DeGvyg3T9Wm/yI5LAZMXvjLaPiJfsWIsEo/g4O5IZHJ6
-	fKfN17uJuVKAKJuZ6MMNeZApx37jU6VuQoqJw4mcVd6m++ulvmjdvYlgK/U8nYnH4N9Sx2Ow0Tm
-	4dW8gYuPKJsJPNIJtg5aT0qbj4Nhq8HWMCV5Tkp6JeNlABsa8SqI2bv7zZ8BzedSmCrcUVHFJng
-	Az0gv9AsrwTuPBRRIDSMz4R1yaodJHoDS+NfHUYoIRu4sdZR+xwdvswZEt0514TsoT49RJXrfzl
-	LuHfP4BmGjip2WaLd
-X-Received: by 2002:a17:90b:2cc6:b0:3a6:e159:a229 with SMTP id 98e67ed59e1d1-3b84c0c97f7mr4207515a91.49.1796798770428;
-        Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+        bh=WX7EUaw8lQdy/4hN5wxcy+nl0qYdMvOzWcogvmpUpNM=;
+        b=QM2M70t4KXk+tQ8Ooqrvv42PZsHBJ0hXCPDae7r9dBaGU0+gMsRjI1+wJLBDQ5I7TB
+         Q89uuJt4KnmmKxo5tSnZ82Ein3u1bNqPQvqje8JxZRpM9nrjkhRNIggkSHa2uA5tBalp
+         Y9kmRmBBTy0kjHoKEU9wkbzdx9BYTHWP+n0iA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796798775; x=1797403575;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WX7EUaw8lQdy/4hN5wxcy+nl0qYdMvOzWcogvmpUpNM=;
+        b=02UISF78CFjJTo9pvml/OQfY95Vwb9PLqh3fn/on3a4DXGfGngTc8K+3qlXZ1qt582
+         Pw+3aWlvh/r2gkdoBCCKRUT5VCZHikGfkkBaCB7Lca03bsJDgSuQ+8zwZzGnI8mAVzLh
+         vh3jDLOPU2jL6mkn2583PWouweFy2W6uvNBdsZdw5DvaiA+4NLtq8Uoi5WC9b40JK7Qo
+         1gosUez+SDxA0frYBb5IoAaCxKpkdeUjB96FUqXzPQvaEHpCMNw4RHyxAuBEP0B7Bnxs
+         U+sWGDs3cxZzPCCsnLJDEMwmBlTRzTUbuP6KItPpkBIh44qK4Gen+pehJmaqy9prYyBf
+         dsZA==
+X-Forwarded-Encrypted: i=1; AL+hErEOn+Sw/pIVIDeU4USyvxTzc3rg/U380ZyFLARRGGZsEwb6KnYxrXirLF9yLkXj6EyTY2j/D/VM7YY9NQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4iB+pcWZ4qpGgaYLsjoFd+8yw+4HWfz/3N6tExp0M4Uep1o9M
+	jalef9obXNVL3zkPxvuRSYhLkiJQMM64BCC2IkNmjyTt2fsOuF0PTcUVzLB4abPN4Q==
+X-Gm-Gg: AZFdTZdZJqZaivs5+qvHVU/8JZ0TMgUNglnMy2nptTqF4BsmZVcWRHb2A+DxQD0qaFA
+	kNcnduw0efSed7WQYIK4VpyYXHg4b2hP5/5uQ/1BN2OVr4lePKJDiAzbOD5yDqydwzZJWmRCRrT
+	r/cJEpLgoMFqb60RDteg0PwUdqGqZsZMd2xZLdUJ/u4NbzWP5asAg5k81IiXhhhTDH+gnVGz+2g
+	ItZPveenDBrVqitHF+8QC7/UpYW3ABjD47rocUNEbhr8khAKMwCW4jd0mO7LuO2I+RHltJ1JYgy
+	tmoUVil2ZesBtzyLkatVuKK6hFlr/dtUg32m55R73YLcvRpWJcaNi9RncRtIMggbR4vX1saZD9m
+	KN2n/oo7InztGNbsKtyYeZCi14b6xsk8rfMCxNs2qdWUxpbCscbiVMXFIYUvROoVU0OHZG18IoS
+	z7wwubEXU3GU8uhqDWkZY/plvb3aFiz6G95XE5rcAyQ7C621PVTNCD6LNhM6/YdzuRohLhHGXhs
+	wG4A33yX9gflz/pejzmKq4NXeNcouYwJ0QBDdQecVDNV/Yn2yp+uiveuHfJYTkQwLQvbuGdLCJd
+	FVeY9HB1IUmbzF0IoQGjEthV42eaWzqD/pHVgQmlKYxVuJoxqB0I43N2/qifspOenhr3rKXgjHX
+	FvaT3McnbablIQ+NC
+X-Received: by 2002:a17:903:4690:b0:2f0:3123:8995 with SMTP id d9443c01a7336-2f42c418ae3mr19466825ad.22.1796798774840;
+        Tue, 08 Dec 2026 22:46:14 -0800 (PST)
 Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5cc0sm9035575ad.38.2026.12.08.22.46.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5cc0sm9035575ad.38.2026.12.08.22.46.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:46:10 -0800 (PST)
+        Tue, 08 Dec 2026 22:46:14 -0800 (PST)
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Yosry Ahmed <yosry@kernel.org>,
@@ -93,10 +94,12 @@ Cc: Brian Geffon <bgeffon@google.com>,
 	linux-block@vger.kernel.org,
 	linux-mm@kvack.org,
 	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [RFC PATCH v4 0/5] zsmalloc: replace shrinker with deferred compaction
-Date: Wed,  9 Dec 2026 15:45:37 +0900
-Message-ID: <20261209064551.1637354-1-senozhatsky@chromium.org>
+Subject: [RFC PATCH v4 1/5] mm/zsmalloc: remove shrinker
+Date: Wed,  9 Dec 2026 15:45:38 +0900
+Message-ID: <20261209064551.1637354-2-senozhatsky@chromium.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261209064551.1637354-1-senozhatsky@chromium.org>
+References: <20261209064551.1637354-1-senozhatsky@chromium.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -108,44 +111,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-Pixel 6 fragmentation numbers [2].
+From: Chris Wiseman <chriswiseman@google.com>
 
-Removing the shrinker avoids mid-swap compaction stalls, but without
-any automatic compaction we risk regressing memory footprint on systems
-that do not run a userspace compaction daemon, and on systems that do
-proactive swap-out without hitting memory pressure (no shrinker
-triggers).
+zsmalloc registers a shrinker to run automatic pool compaction under
+memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
+ignores sc->nr_to_scan and compacts every size class, taking
+write_lock(&pool->lock) and per-class locks (dropping them only when a
+destination zspage fills or pool->lock is contended).  During active
+memory pressure, swap-out allocates concurrently from the same size
+classes, so physical pages freed by mid-swap compaction are immediately
+reallocated.  Incoming swap-out refills free slots on its own, while
+shrinker compaction contends with page faults and swap-out.
 
-Replace shrinker callbacks (now removed) with deferred threshold-based
-compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-configure or disable it).
+In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
+QEMU shows that removing the shrinker eliminates mid-swap compaction
+churn without increasing active pool memory usage for either zram or
+zswap, and cuts zswap page-fault latency under active swap-out:
 
-Link: https://lore.kernel.org/linux-kernel/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com [1]
-Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com [2]
+ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
 
-v3 -> v4:
--- addressed Sashiko's review comments
--- what's still under consideration is zsmalloc threshold sysfs knob,
-   routing it through zram sysfs knob for the time being
+                                       Before      After
+  Pages compacted mid-swap              2,218          0
+  zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
+  zram mem_used_total (post-compact) 111.2 MB   110.9 MB
 
-Chris Wiseman (1):
-  mm/zsmalloc: remove shrinker
+ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
 
-Sergey Senozhatsky (4):
-  zsmalloc: introduce lockless zs_class_can_compact()
-  zsmalloc: add deferred threshold compaction
-  zram: add compact_threshold sysfs attribute
-  zsmalloc: back off deferred compaction on no-op runs
+                                       Before      After
+  Active swap-out pool size           95.9 MB    95.1 MB
+  Active swap-out p50 fault          3,262 us   2,414 us (-26%)
+  After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
 
- Documentation/ABI/testing/sysfs-block-zram  |   9 +
- Documentation/admin-guide/blockdev/zram.rst |   2 +
- drivers/block/zram/zram_drv.c               |  39 +++++
- drivers/block/zram/zram_drv.h               |   1 +
- include/linux/zsmalloc.h                    |   3 +
- mm/zsmalloc.c                               | 173 +++++++++++++-------
- 6 files changed, 172 insertions(+), 55 deletions(-)
+For zram, userspace can still trigger compaction explicitly via
+/sys/block/zram<id>/compact (zs_compact()), and mm_stat's
+pages_compacted now reflects manual compaction only.  For zswap, the
+shrinker only reduced pool size after new swap-outs stopped; as
+discussed on the RFC thread, reclaim-time compaction hurts active fault
+latency without reducing active pool size, and any proactive compaction
+interface for zswap can be evaluated separately.
 
---
+Remove the zsmalloc shrinker callbacks, registration, and header
+include.  Because zs_register_shrinker() was the only remaining reader
+of pool->name (zs_pool_stat_create() passes the name parameter directly
+to debugfs), also remove pool->name and its kstrdup()/kfree()
+allocation.
+
+On arm64 defconfig (4K pages, Clang), this shrinks struct zs_pool from
+2128 bytes (34 cachelines) to 2112 bytes (33 cachelines) via pahole and
+reduces mm/zsmalloc.o object size (scripts/bloat-o-meter):
+
+  arm64 defconfig (Clang):   30684 -> 30127 bytes (-557 bytes, -1.82%)
+  x86_64 minimal (GCC):      12584 -> 12169 bytes (-415 bytes, -3.30%)
+
+Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
+Suggested-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Suggested-by: Yosry Ahmed <yosry@kernel.org>
+Signed-off-by: Chris Wiseman <chriswiseman@google.com>
+Reviewed-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+Acked-by: Yosry Ahmed <yosry@kernel.org>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+---
+ mm/zsmalloc.c | 76 ---------------------------------------------------
+ 1 file changed, 76 deletions(-)
+
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index a1b6161fd237..e4a359fcfaa8 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
+@@ -32,7 +32,6 @@
+ #include <linux/scatterlist.h>
+ #include <linux/spinlock.h>
+ #include <linux/sprintf.h>
+-#include <linux/shrinker.h>
+ #include <linux/types.h>
+ #include <linux/debugfs.h>
+ #include <linux/zsmalloc.h>
+@@ -264,17 +263,12 @@ struct link_free {
+ static struct kmem_cache *zspage_cachep;
+ 
+ struct zs_pool {
+-	const char *name;
+-
+ 	struct size_class *size_class[ZS_SIZE_CLASSES];
+ 
+ 	atomic_long_t pages_allocated;
+ 
+ 	struct zs_pool_stats stats;
+ 
+-	/* Compact classes */
+-	struct shrinker *shrinker;
+-
+ 	struct dentry *stat_dentry;
+ #ifdef CONFIG_COMPACTION
+ 	struct work_struct free_work;
+@@ -2109,62 +2103,6 @@ void zs_pool_stats(struct zs_pool *pool, struct zs_pool_stats *stats)
+ }
+ EXPORT_SYMBOL_GPL(zs_pool_stats);
+ 
+-static unsigned long zs_shrinker_scan(struct shrinker *shrinker,
+-		struct shrink_control *sc)
+-{
+-	unsigned long pages_freed;
+-	struct zs_pool *pool = shrinker->private_data;
+-
+-	/*
+-	 * Compact classes and calculate compaction delta.
+-	 * Can run concurrently with a manually triggered
+-	 * (by user) compaction.
+-	 */
+-	pages_freed = zs_compact(pool);
+-
+-	return pages_freed ? pages_freed : SHRINK_STOP;
+-}
+-
+-static unsigned long zs_shrinker_count(struct shrinker *shrinker,
+-		struct shrink_control *sc)
+-{
+-	int i;
+-	struct size_class *class;
+-	unsigned long pages_to_free = 0;
+-	struct zs_pool *pool = shrinker->private_data;
+-
+-	for (i = ZS_SIZE_CLASSES - 1; i >= 0; i--) {
+-		class = pool->size_class[i];
+-		if (class->index != i)
+-			continue;
+-
+-		pages_to_free += zs_can_compact(class);
+-	}
+-
+-	return pages_to_free;
+-}
+-
+-static void zs_unregister_shrinker(struct zs_pool *pool)
+-{
+-	shrinker_free(pool->shrinker);
+-}
+-
+-static int zs_register_shrinker(struct zs_pool *pool)
+-{
+-	pool->shrinker = shrinker_alloc(0, "mm-zspool:%s", pool->name);
+-	if (!pool->shrinker)
+-		return -ENOMEM;
+-
+-	pool->shrinker->scan_objects = zs_shrinker_scan;
+-	pool->shrinker->count_objects = zs_shrinker_count;
+-	pool->shrinker->batch = 0;
+-	pool->shrinker->private_data = pool;
+-
+-	shrinker_register(pool->shrinker);
+-
+-	return 0;
+-}
+-
+ static int calculate_zspage_chain_size(int class_size)
+ {
+ 	int i, min_waste = INT_MAX;
+@@ -2210,10 +2148,6 @@ struct zs_pool *zs_create_pool(const char *name)
+ 	rwlock_init(&pool->lock);
+ 	atomic_set(&pool->compaction_in_progress, 0);
+ 
+-	pool->name = kstrdup(name, GFP_KERNEL);
+-	if (!pool->name)
+-		goto err;
+-
+ 	/*
+ 	 * Iterate reversely, because, size of size_class that we want to use
+ 	 * for merging should be larger or equal to current size.
+@@ -2291,14 +2225,6 @@ struct zs_pool *zs_create_pool(const char *name)
+ 	/* debug only, don't abort if it fails */
+ 	zs_pool_stat_create(pool, name);
+ 
+-	/*
+-	 * Not critical since shrinker is only used to trigger internal
+-	 * defragmentation of the pool which is pretty optional thing.  If
+-	 * registration fails we still can use the pool normally and user can
+-	 * trigger compaction manually. Thus, ignore return code.
+-	 */
+-	zs_register_shrinker(pool);
+-
+ 	return pool;
+ 
+ err:
+@@ -2311,7 +2237,6 @@ void zs_destroy_pool(struct zs_pool *pool)
+ {
+ 	int i;
+ 
+-	zs_unregister_shrinker(pool);
+ 	zs_flush_migration(pool);
+ 	zs_pool_stat_destroy(pool);
+ 
+@@ -2335,7 +2260,6 @@ void zs_destroy_pool(struct zs_pool *pool)
+ 		kfree(class);
+ 	}
+ 
+-	kfree(pool->name);
+ 	kfree(pool);
+ }
+ EXPORT_SYMBOL_GPL(zs_destroy_pool);
+-- 
 2.56.1.987.g2ec0ab4260-goog
 
