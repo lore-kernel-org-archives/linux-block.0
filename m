@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890436;
-	b=1G8AfXz1cDdteFRWa4pqE6/Tbh5Z24dZxyqI+tCpmBsaOKMwSwQSrcXxaHAi5cHwa/Xg
-	 TLHim+Z36gN71SEIkFONCvJ6AVR/lz2B59vWFpG1AI7GlcFN4FtxF/lz6hK1tQVPe0EoP
-	 dHJ9jsOQkUUGS6FjY6gnRxeUObNWvw9wTpxJR9LF4sWUhUGxrlaP1kyxIB5S6Z5IVbL54
-	 yXMrc1fpe5EzUWDVWTlqIkrvjOf+mbJJQKehvRFYzUCEt20DvuN0vL+KdyR4OR+jGo0MP
-	 3MTyTZN5AkENuFg+gAKTJ6v+8XOLDdWOzTK6JYaqhnXUkTwsV6bn8BRhIpu5RX4LAqg==
+	t=1796893511;
+	b=xUYGvthyjMTKW8MXhj09RVcaQ6Y7VEarQX1RljVNpxilxJRsreib9kbYVJjZuaVRiZlG
+	 jtOlzcPklsBX4qtrKep7JU1yP+DTjkWlYIzfSavJq/SnFBwLrRVXiVQPoSGEfMuxBoy81
+	 O+bf3b8tGRtfOxAPebqRgkHIFezpykgGQcqc4HTc1ujZ5LIX4APQga1cbrt3yyOut1eE+
+	 jCnmAW5ji/YLmM6SVGaxPwAKhQsmpC6tmROpB4ASXfONVfv7h5PUdUJ8nicqj39SMej3s
+	 PacUoSpMvAKJ0TbMtvxekg6NUyufcT4CFFk/d3xjKHkxE8daj5VP1R72AXxebH3DnLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890436;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hFZZeUocXFzBieY80Hqih+L9B0S6zDv2/a4Q3DWqqWI=;
-	b=z5GhjXaw3ZsmHnOisj4z33P9GvxPSJ0gssBFnLwMIB3dWw1qrkBIi+GrWvXPvjsp+C01
-	 X52iypnGYXxz0HYphJU/BCbjexcN1Cg9yS2umSb+0IeQttH0j+/gdMxmKWE0Mpn4vCLQn
-	 0JSou8cZRHGol4ZSLxR8I0JH1YAhocqWW5STf1cKFB1ARgi4/QAJtSJKCQXWm/jApb8Wq
-	 4HlUNYF3BB/IcHeEhg9wRNbqY0yIgaQg1Yn5MSxlbFOoK6UQ2Dp+6lcMTwFLJlz7y6/YO
-	 Hl2W0TR62bIlqd1qYJk60w1hRwZ4IvGlppHvfXwCgwrM4HVaEc7nnTpbS05VOMkRqyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893511;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3UNIU7PmwwklAlM4dGL5dpprVgVEoCVCwFnuqIm3A70=;
+	b=C2EjA3DgpeTAZzfBXhDG3pISrQMS5BSHS9nDF9KwaqkvJ1lnC1EenfSXHtLYB4JB65kl
+	 qph0xzkAVQlTLdeDTnz9gPwAkzFJDe+0ORNpMEIqNdp/JquFUV0cnfK7ElCGandSms6jE
+	 GfZBsC8St0eqiJ2jfQzEhl+r1/7UOpW8II5FjB0+8Wgl7Wqh+St+FywA5ZI2OokkelIYI
+	 aLH+KyG6iwRRtwFaXNkgKeFh2rRbxopwKXk7fNFk1ztLvXeaPf/6Mm9ep+2+XPkSU+IjG
+	 UzdV7wHbwxfsi+ubUY8GTtcm3VfMOJ5pJoyq9AuS/Ejeniy/iglILuUk5ODYigfLekw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlTwnspV;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E75606A31A
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 08:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlTwnspV
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so738334a91.0
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 00:13:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890436; x=1797495236; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hFZZeUocXFzBieY80Hqih+L9B0S6zDv2/a4Q3DWqqWI=;
-        b=vlTwnspVlfiLbukXem24gRz76M6EbJQR39oelnyZyHdmJ8PlQG2/o2/iEIKYRxWz61
-         +2kG0fYhP4O46ZYNxwbPfz4naw9CEsbTTSc5QUZGfv8fHeFMMZlXlMTmEXv1xNMScukM
-         9WD9zROFnQdGb5ayajNmZOGc8bfzV/M/mkQLf5QbS1Se8KcpE0dplWp8am9SQhHHg3cK
-         LW7ONdT0uVRVKOZno5SrXLa8MGK2c1ZQAjaT2Jg6PqgluElmKJkbj4MoIHjtlDo/vbqA
-         tXzkswVQIxYbM3sQ8s8XY6ZXVqD7eYg8anXcONBkgOuqlrWwD6cKsRGfkNJv+qJxp/u4
-         ceyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890436; x=1797495236;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hFZZeUocXFzBieY80Hqih+L9B0S6zDv2/a4Q3DWqqWI=;
-        b=yhYtT/xJyBNtNl8PySpREp5/nsenyUEzAElzOarHl/PWtpTneArZCWkWCHaGOB0Xu2
-         nV1iab2/sK6VbfutROI9COJLIstyL2L1hVBXd7NrhkBAl30fBpmk6VPIEEhStUuW2bjx
-         1jG/xBIlXaoZc8vUhqBBGAUFWhG5RYzzhs2tqj2gAjfmTFNzvb6oGbixO08U5Aefwduz
-         9uUjiM4oKY6vIrS1w+w8T77O6JhtLnLgkWYEwFJJFfye6X5yqEyTYFCZWD1VSQ1oKpDu
-         23SVKf5TiDcfzhhssC7Mjg1AmTwfABAcXhc5bAXrT82CwOULU2YHG0GXQqWaONyDzJ9Q
-         Ad3A==
-X-Forwarded-Encrypted: i=1; AL+hErF8AbKi0tkMinFY2b1mmquBw7PluzuDNBDNSky4p/mn+Ij/stzWGy58QdlohsIPpyxVksJw7y2tDQdjvQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6geygX4Br2tCARZUDKZXVUw9tXrMJJ17vIvVfArEcdpYy+ST9
-	UZjTa4KMgl3axDbKuYHrRlnSirgA9VuFA48pBP0WXSkO1O2WU2kk9LQ5
-X-Gm-Gg: AZFdTZf/P4E1DeGyNEax2pgpynx7cwIweNbi3lzZXWJCpAYnbTlH1Y/oi1rILlAUBeK
-	9C1EAk6AzokFGOMTZUPDklAT3NRItqo9hDhJxo1ogBG+SgwVGhyynjMR7xNVPuFmJ7bXR50WY0O
-	p2Y/zn7xkaHHtkYiU7WZ+T2xKIHlCcLuC9EYatRECMhVqKg5q+INJbwOE2UAZMnElg92O/T36tT
-	dJqJqehCYfdV/nSdPz9eGMPf0rBo+fAfc1SFfXeZ1MvvTIgwMNwwOB6SMzEsIO7aMMLmL+w0m8T
-	euJB8d+Kqe6IAn8saHwqT3DWc9p7P81dZBPwqkLS2R0g5BP7RverXhs5OhqAJucZA3hUu6qOGSI
-	2K6qG3m7uJBOPLQ+0zVu0z4lkb1Qj8GbksqnrXzwqWr4MxaUgpxit1RsaPRBazwjRcSe2kImi6e
-	kH/o/8OUiEdC6vMxMWlTtHaSA2/7lyH34G2+P2Q1vXziv+hGGoFDrFQtBmMUcD2/u+cB6BKmaIz
-	/nbyxPX7POTIPQiMTeK42cbUXdPInEwFDpM2PPf1yYGbTz5rFoWIMbdlTeNbxW1Pag1ULpx5Njs
-	VHq65Hq57uxpygkwruuNsi5Lf8xbjWZItijaOtRU
-X-Received: by 2002:a17:90b:390a:b0:3a0:9640:803a with SMTP id 98e67ed59e1d1-3b86f17bbd3mr5627431a91.5.1796890435821;
-        Thu, 10 Dec 2026 00:13:55 -0800 (PST)
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm2830332a91.13.2026.12.10.00.13.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:13:55 -0800 (PST)
-From: Yingjie Wang <flashhhhha@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Niklas Cassel <cassel@kernel.org>,
-	linux-block@vger.kernel.org
-Subject: Re: [PATCH 2/2] null_blk: lock zones before closing them implicitly
-Date: Thu, 10 Dec 2026 16:13:07 +0800
-Message-ID: <20261210081307.471116-1-flashhhhha@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
-References: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C43606A31A;
+	Thu, 10 Dec 2026 09:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41C43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: c9710e06f47811f19a56ed5b684f684d-20261210
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:462f3a81-2934-4147-a82e-3108476db700,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:3baa9ca942014b254d7d79a3570e2b83,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
+	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: c9710e06f47811f19a56ed5b684f684d-20261210
+X-User: wangyibo@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <wangyibo@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 363330830; Thu, 10 Dec 2026 17:05:03 +0800
+From: Wang Yibo <wangyibo@kylinos.cn>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Ming Lei <ming.lei@redhat.com>,
+	David Gow <david@davidgow.net>,
+	Keith Teeple <keithrteeple@gmail.com>,
+	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] lib/sbitmap: test that free() clears alloc_hint and ws
+Date: Thu, 10 Dec 2026 17:05:01 +0800
+Message-Id: <20261210090501.241825-1-wangyibo@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261207010704.283431-1-wangyibo@kylinos.cn>
+References: <20261207010704.283431-1-wangyibo@kylinos.cn>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -99,89 +76,158 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/10/26 11:46, Damien Le Moal wrote:
->> +	null_lock_zone(dev, zone);
->> +	spin_lock(&dev->zone_res_lock);
->> +	/*
->> +	 * Close the zone only if it is still implicitly open and if an open
->> +	 * zone resource is still needed.
->> +	 */
->> +	if (zone->cond == BLK_ZONE_COND_IMP_OPEN &&
->> +	    null_check_open(dev) == BLK_STS_AGAIN) {
-[...]
-> Hmm... your commit message rightly explains the race with writes that make a
-> zone full. So here, if the zone became full exactly between the zone_res_unlock
-> and the null_lock_zone(), this will change the full zone to closed, which is
-> incorrect. So we need to check for the FULL condition.
+sbitmap_free() and sbitmap_queue_free() clear the pointers they free,
+making repeated teardown safe.  Andrew Morton asked for the sbitmap
+KUnit suite to be updated to cover this.
 
-I think the zone->cond check above already covers this, since it is done
-after null_lock_zone(). With this patch, apart from device setup,
-zone->cond is only changed with the zone locked: in null_zone_write(), in
-the zone management functions called from null_zone_mgmt(), in
-null_set_zone_readonly_or_offline() and in null_close_imp_open_zone().
-A write that fills the zone sets BLK_ZONE_COND_FULL before releasing the
-zone lock, so if it runs in that window, the check sees FULL, the zone is
-left alone and the caller retries.
+Extend the suite to check that sbitmap_free() clears alloc_hint and that
+sbitmap_queue_free() clears ws, including a second free of each object.
+Also check the embedded sbitmap that sbitmap_free() is called on from
+sbitmap_queue_free(), and add a zero-depth case that poisons the struct
+before initialization to verify map and alloc_hint are cleared.
 
-To check this, I made a debug build with a 30 us udelay() between that
-spin_unlock() and null_lock_zone(), plus a check at power off that the
-nr_zones_* counters match the zone conditions. I ran the race tests from
-the cover letter and a new one where 6 threads issue random writes,
-resets, opens, closes and finishes to the 6 sequential zones
-(zone_max_open=2, zone_max_active=4), 20 s each, with memory_backed=0
-and 1. Of the zones selected for closing, 12438 had become FULL by the
-time they were locked (86809 EMPTY, 34601 CLOSED, 1505 EXP_OPEN). None of
-them were changed, and the counters matched the zone conditions after
-every run. With only the zone->cond check removed, the race tests with
-zone management and the random test ended with nr_zones_imp_open wrapped
-around and writes to empty zones failing.
+Use KUNIT_ASSERT_*() before each second free so that a regression stops
+the test instead of passing a stale pointer to free_percpu(), kfree() or
+kvfree().
 
-> More generally, the unlock and lock introduce a tiny time window that create a
-> race with concurrent open/close/finish/reset operations as well, so this is all
-> still very fragile.
+Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
+Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
+---
+v4:
+- Describe the SCSI error path accurately: it frees once and relies on
+  sbitmap_init_node() clearing alloc_hint on its failure path.
+- Remove the dependency note with its bare commit hash from the commit
+  message; state that the assertions guard against double-free instead.
+- Add a changelog below the --- line.
+- Check sb.map, sbq.sb.alloc_hint and sbq.sb.map around the second free.
+- Use KUNIT_EXPECT_NOT_NULL() for sbq.ws, which is a normal pointer.
+- Add a zero-depth test that poisons the struct before initialization.
+v3:
+- Remove the hardcoded commit hash from the code comment.
+v2:
+- Use KUNIT_ASSERT_*() before the second free of each object.
+---
+ lib/tests/sbitmap_kunit.c | 75 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
 
-I agree that the windows exist, but as far as I can see they can only
-make the command retry, not leave a wrong condition or counter:
+diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
+index 284dcb5..e12cf00 100644
+--- a/lib/tests/sbitmap_kunit.c
++++ b/lib/tests/sbitmap_kunit.c
+@@ -12,6 +12,7 @@
+ #include <linux/bitmap.h>
+ #include <linux/gfp.h>
+ #include <linux/sbitmap.h>
++#include <linux/string.h>
+ 
+ #include <kunit/test.h>
+ 
+@@ -45,6 +46,7 @@ static void sbitmap_test_init(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
+ 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
+ 	sbitmap_free(&sb);
++	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
+ 
+ 	/* An explicitly requested shift is honoured. */
+ 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
+@@ -68,6 +70,24 @@ static void sbitmap_test_init(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
+ }
+ 
++/*
++ * A zero depth takes an early return in sbitmap_init_node().  Poison the
++ * struct first so that leftover pointers are caught: both map and
++ * alloc_hint must be cleared before the return makes a later free safe.
++ */
++static void sbitmap_test_init_zero_depth(struct kunit *test)
++{
++	struct sbitmap sb;
++
++	memset(&sb, 0x5a, sizeof(sb));
++	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, 0, -1, GFP_KERNEL,
++						NUMA_NO_NODE, false, true), 0);
++	KUNIT_ASSERT_NULL(test, sb.map);
++	/* alloc_hint is __percpu: test it as a boolean, as above. */
++	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
++	sbitmap_free(&sb);
++}
++
+ static void sbitmap_test_calculate_shift(struct kunit *test)
+ {
+ 	/* Maps too small to spread over several words keep the default. */
+@@ -285,8 +305,61 @@ static void sbitmap_test_iterate_set(struct kunit *test)
+ 	sbitmap_free(&sb);
+ }
+ 
++static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
++{
++	struct sbitmap sb;
++
++	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
++						GFP_KERNEL, NUMA_NO_NODE,
++						false, true), 0);
++	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
++	KUNIT_EXPECT_NOT_NULL(test, sb.map);
++
++	sbitmap_free(&sb);
++
++	/*
++	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
++	 * sbitmap_test_init().  Use ASSERT before freeing again so that a
++	 * failure stops the test instead of passing a stale pointer to
++	 * free_percpu() or kvfree().
++	 */
++	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
++	KUNIT_ASSERT_NULL(test, sb.map);
++	sbitmap_free(&sb);
++	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
++	KUNIT_EXPECT_NULL(test, sb.map);
++}
++
++static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
++{
++	struct sbitmap_queue sbq;
++
++	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
++						      false, GFP_KERNEL,
++						      NUMA_NO_NODE), 0);
++	KUNIT_EXPECT_NOT_NULL(test, sbq.ws);
++	KUNIT_EXPECT_TRUE(test, sbq.sb.alloc_hint);
++	KUNIT_EXPECT_NOT_NULL(test, sbq.sb.map);
++
++	sbitmap_queue_free(&sbq);
++
++	/*
++	 * sbitmap_queue_free() also calls sbitmap_free() on the embedded
++	 * sbitmap.  Assert before freeing again so no stale pointer reaches
++	 * kfree(), free_percpu() or kvfree().
++	 */
++	KUNIT_ASSERT_NULL(test, sbq.ws);
++	KUNIT_ASSERT_FALSE(test, sbq.sb.alloc_hint);
++	KUNIT_ASSERT_NULL(test, sbq.sb.map);
++	sbitmap_queue_free(&sbq);
++	KUNIT_EXPECT_NULL(test, sbq.ws);
++	KUNIT_EXPECT_FALSE(test, sbq.sb.alloc_hint);
++	KUNIT_EXPECT_NULL(test, sbq.sb.map);
++}
++
+ static struct kunit_case sbitmap_test_cases[] = {
+ 	KUNIT_CASE(sbitmap_test_init),
++	KUNIT_CASE(sbitmap_test_init_zero_depth),
+ 	KUNIT_CASE(sbitmap_test_calculate_shift),
+ 	KUNIT_CASE(sbitmap_test_get_exhaust),
+ 	KUNIT_CASE(sbitmap_test_put_reuse),
+@@ -294,6 +367,8 @@ static struct kunit_case sbitmap_test_cases[] = {
+ 	KUNIT_CASE(sbitmap_test_resize),
+ 	KUNIT_CASE(sbitmap_test_set_clear_bit),
+ 	KUNIT_CASE(sbitmap_test_iterate_set),
++	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
++	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
+ 	{}
+ };
+ 
+-- 
+2.25.1
 
-- The selected zone: an open, close, finish, reset or write that runs in
-  the window changes the zone condition with the zone locked, so the
-  check fails and nothing is changed. If that operation freed an open
-  zone resource, null_check_open() no longer returns BLK_STS_AGAIN and
-  nothing is closed either.
-
-- The zone of the command: nothing has been changed yet when
-  null_check_zone_resources() returns BLK_STS_AGAIN, and the retry starts
-  again from null_lock_zone(), checking the write pointer and the
-  condition again. An operation that runs on that zone in the window is
-  simply ordered before the command.
-
-What this does not bound is the number of retries for one command under
-contention, as each retry only means that another command changed the
-zone state. In the runs above, no command retried more than 5 times.
-
-> I am not sure how to best remove that race though. One way this could be fixed
-> is to have an atomic counter of inflight writes for the zone so that the search
-> for an implicit close zone can skip zones that are busy with write operations
-> or any other operation. Not entirely sure that would be enough though and we
-> may also need to serialize the zone management operations with a work queue.
-
-Skipping busy zones would avoid waiting for a write, but I think it still
-needs a fallback. The busy check would have to be serialized with the
-start of each operation, otherwise a zone can become busy right after it
-is checked. And when all implicitly open zones are busy, e.g. with
-zone_max_open=1 and a write in flight to the only implicitly open zone,
-the command has to either wait for one of them, which is what this patch
-does, or fail although an implicitly open zone could be closed. A work
-queue for zone management would not cover writes, which also change
-zone conditions.
-
-So I would like to keep this approach, and in v2 add a comment stating
-that zone->cond is only changed with the zone locked, since the check
-relies on it. Would that be OK, or do you see a case that the check does
-not cover?
-
---
-Yingjie Wang
