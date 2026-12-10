@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878943;
-	b=ndUFGTILz+UZq4hmoxf3DiGwqlYmhlusnWBxZlrUltyEjQ3rBGgvW5Js9xCnKewe7QFi
-	 br3g9uEJFFToAga9uD2ryrj5pyOjyJcsXsZwg79GM2iSbq/PKhlWyriqh298nMYNZxb5c
-	 ZlxikCWhqNp/OmPVOkLLSLFJ8CbOmjtWrP1MpXjbmBDjFudd3FHgaiplPsOjd26BUP4Hw
-	 mJE/16HAYZ99KI7F5O30T8NT+FHXzTA92Ef+Q4VtLRK3P9DhusDp6OI6ZP9NhPXQWRhpK
-	 oogyanrOjcacmD80ZxbYTTUYFuVUNMMc9lkhoyNaxaagxVrUIx7pwFK718DIa3EP8FQ==
+	t=1796880744;
+	b=h6XD2xExwp0Dz+j7MR8Uw7VXWRc1ctVrhRLq39t2mHjHrNfV/DA4lPg+VZAjvDDApFsR
+	 Xlq4K7zetrsz4ejLA9pD79YBtbwGlWlo6fCVJ6fl3IPXwIlyvBnlwsXY7cAuztyWT8rdw
+	 fT40fhIo069JHFrcdO27pfezrz22kxyXKQxCGizjZrJCDZm3r0ilVXGNm2SoB/Cn5PgI+
+	 n+SdwcesXwxkIVGVf3lYMQNhbBUvNwptif5/seB9tSORB1DSwbjGG9bwlRMb9hqXOz3T/
+	 l162MPpBHGowziFLMgcYEW0BExGFGQGeJervCbWOCP/m2pzuHCYuVVeNLhcwsSPTdGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880744;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=MvN8sxsTArBspC5RtcqAgpvfaxxkEwrRywyaEpYaJXk=;
-	b=vN7toWBDI7fVF7SnknPHdxcVoaCXsHR7rDLkRSKt1sHFeL3LFn454RTWwNJK7llmIiE7
-	 Uq1tprbq1VCpSsUOLb3UeT+VQt53BTZf/Ln3B6pBktb0Fsi/mkra8RhmmNcpL+IfnSLvO
-	 QEP/vzLo76/KGjTI6TNsOe5HttnZSI/gGTmS4E8mTrNMcVOPOsWbYyBjTmDIiecZgM5Ym
-	 n3ycrv5ahhA7O1ZBRvvr2xO5w9Nzcm7J5QMmVDvQ1fZMzj7pNYCGRBUAUBL49SFNDp1ER
-	 aQc2ytmbGHqdLCgguCHFJbcdP8Na0g2SiPofqUBWy7SflRW6we8XbNpbgdJwTp6X7ug==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vUW8GNzh9p88rplQ3ga0AWvwlHWSdXPy/5AdpkOsqXo=;
+	b=4uZS7umN1goDPQQsko47HDuVa+TPzrzoKoUTvNPjCU4rbwnN3mAbrv/FRxqiDPc1tJRb
+	 1eEep9b6YERjfti/5ZDIjmHdntAZlB7mVisH1s7tqIsC6l1GRtwUyue8tC47tuKoAmPH/
+	 WWasK5gX+K7YbzXsxVCFNJrS0XISNr7ccRmZUM8D0kQVnAt6A+vBfReJqZfhzcpBkoxhx
+	 hiFJVcg9U1RDC2rlXbEJY5qStahkG4u8AOnLrS3twWMOx9jak+zojhZL6TerT9bcKAhMg
+	 Gbw7SEZQHhay7zqyOagyJWsa55QefCAcboXUuZpgIEidMlJCLXE5rGFtGJguYbo3xsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IHFGyzSe;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kV9o0Ar2;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7BFB606A31D
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 05:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7BFB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A031606A31A
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 05:32:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A031606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IHFGyzSe
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso356848a91.1
-        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 21:02:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kV9o0Ar2
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5adf7eacdso594381c88.1
+        for <linux-block@vger.kernel.org>; Wed, 09 Dec 2026 21:32:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796878942; x=1797483742; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MvN8sxsTArBspC5RtcqAgpvfaxxkEwrRywyaEpYaJXk=;
-        b=IHFGyzSeuXwgAlrrYd3ij9mjObaVkun0JtkNZHPDYlzL4W/I5c0LimwbRnBS2ecePi
-         I3foNJNcuLNZUkw0OX1++s4W0dRyiB5DuCCaLM0cf3c+dKVfSacRdKcPca4hXqlPw1qW
-         jIKbiFiFl5UnHRZrM9W22HzHu79sLv5p5pUXE=
+        d=gmail.com; s=20260707; t=1796880743; x=1797485543; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vUW8GNzh9p88rplQ3ga0AWvwlHWSdXPy/5AdpkOsqXo=;
+        b=kV9o0Ar22AxSC1AL4Qd9JyixOSXE+dRbVL3iP6iwUMDX+7Yg5+02pKL5l6YPKAY+O1
+         XVRqvbygRuPO75Km7LZtYJ4FSdji3Am996Xt6OlPzjInHnmEKBm9zpnEwmIW6rPv5+1h
+         tWVT1A3bRghS/PFFz0UsjKKDMZS/vJVUzpi19HY8+fs4XkmR30QhqC8ehXIxbyAvxzHr
+         i1OzfGfuP40sFbFtLZi8jyL5lPX0x7UrHUL8lfdRtm+npL0d0Hrjbmjh46+seDuhZVnp
+         dOwsNthxdbXUl0WLlQOV0fnoCvUBii/aJpCPt+xKeVHrVDJhaf7VUX9FQclgpzYanzGq
+         ABWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796878942; x=1797483742;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MvN8sxsTArBspC5RtcqAgpvfaxxkEwrRywyaEpYaJXk=;
-        b=Cnj7X+gHNQ9MC3o/h+ev5GkCl7rsVqabfYkVn44SNujjGGV59oHdAyMcRxgolCvJnW
-         GWNLPrW9YW7fku8oMxYJe2QfqRN9c8xjbXxgH6DNDmeJzhspYlri5Md+FwixiGlC1UVt
-         KVXS8uBnOnCqgvffqSo76AIRgl9B8+aPBfacBVQ8rWfncpzHmc7AKL8GZ0G+kJCcvdVl
-         ArvUSUcosf9beXus3xHSipi7o7kuECahVkdn+OHXvED/187Lz2gQo+FWIEYzVXv9KHW/
-         Eiw/1NKKNPLAd0Njvr0w4+gfs356f11BhSNHAEo+TV905aHGG1w73v3dS1+XYMSUylBu
-         Ms8w==
-X-Forwarded-Encrypted: i=1; AL+hErHMi1Ksjg5Z/2XOT/xz4ukY29DhSAz3jkWSnA+7nsOrnoh5gOtCVq+0JPzw3YNnb197I4dx6jQbvQmDpA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIwhP+Ye4H01h/7SHaZYpjfK30w7dCo+hNvs/qQHf6l6hFg2M3
-	4iatO9FGsy4dV02XbskZyWiCimRcIQvTA8BLk2rxLUoqDQO0YmeS9QbWIMjnUr8wsg==
-X-Gm-Gg: AZFdTZeKqw3ackHNojaToNjwpYXjTcZ1vTq2eyfe8qVHyfHzeC/6e87zWFdQKgYG925
-	7BynDlRAjSHpF5yyoeSdSl2KOi8ModRop+V6KxItQHToFPU8+kJvuockKsz4/m9fu4vHjgevsq0
-	mNVlSZMoYyLajuM27gzzFHe4vxL8vsmp+IoiddyN6T3j51RSnZUPVaeAw2WPkWIgFHrZTAuC2oy
-	kKDw/mpN6220WA7rO4kfKDEKYuXDb5icZ9TWWpch2JzYzLzioI0bS/qBgPAynb9+hCMHtHShl9H
-	9pK04MYyUuBgTDgsMdQfNJDTC62pS6EuaAAvSFyL61OGlbUT2j5jmlXzLcBQ7UzINjjJ7d2TOnV
-	gVdsF18o5KqKY4eyLn7PqOKi6Fr7CxQCSMAZ/LbgaCRJP5HjB5ciFGAex2omRPKj5y2jiSPEg1c
-	+Qn4tZEdKh6f3nYWhSaCmwLPSrJVyB/PI3lngo12vO+0H232Z9OJ4SjdHKw4dhbCgtcpaCBusE7
-	9AV50/oUUu8rseh9QXR8jTjW0gI7eBuTy3rZ5OalMfBdrZ/ezAxGItbZccXr3YR8t/PvgN8iXio
-	r4b5K+y4EkhdwDL3EzXyuENY1lSRwXqn8n/hA+iqLc4wE7nrQVr3M7MlwJYv+aczC6UyDA==
-X-Received: by 2002:a17:90b:2686:b0:3ac:928a:68ce with SMTP id 98e67ed59e1d1-3b89d01b40emr827611a91.33.1796878942187;
-        Wed, 09 Dec 2026 21:02:22 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:663e:40c4:ebf5:bc47])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d44d02csm2079896a91.14.2026.12.09.21.02.18
+        d=1e100.net; s=20260707; t=1796880743; x=1797485543;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vUW8GNzh9p88rplQ3ga0AWvwlHWSdXPy/5AdpkOsqXo=;
+        b=03dfnCgeXxreBpB5ZJboEb71QJzzt6gZGWj5hLtMMfnbN4NB75ZoZIpr4phFTnait+
+         Uiz/UK66aWguLoLUUyplS79W0j3q0knSIa1okaS7PioOP5PPEap2XsG3U/LLxtT5zH3o
+         eugvAtj02su02UoeU6o/Yk100yoJRvhJeKjsADF4ecbIf6M/hfBNJgwz+63sDUW4vWVn
+         ZDr+vb3uLHUovaLAvvvVz2M5tyABQtJePmzs+n63gnKVWps6hFmAQxDaMyyop0fBq4YC
+         tnrbQlZ3/F9vUBk7Pgjpx+NVlQTSYuoBVmwX9AMmm0SUJW5kubeq8QtBrwKwPCAjzGwz
+         KR4w==
+X-Forwarded-Encrypted: i=1; AL+hErFWhhkTmUmOmiSCDrAhLi3CqFpugPWjfQlZuqfex40bPaym9CJI8Lah8GoJHLcBmjXJ6WNgiryQked+GA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ky1eboli2FbDa/cC4TlSdTwNOpnJwcKG/YPlvjjIebTtE/IGZ
+	J0nfUaHi7sHLuBhPfsUcxkkUhBSjqfw57AM5ym/ol4Z0DteIiOVcB3VW2QoOTfzU
+X-Gm-Gg: AZFdTZf/HBBLeRxpoTAWHa38a0wd3AY51vhpLIYcOXMGnubqBkNYqxaRVx4dlDNSswP
+	0QV2LGogMIqd7vs3A3beMEXkmcU2Gwy3loW/uPkybRQ9tztKtqRRomU96DauBhooEpDzLLfnmmW
+	vR+0SXEz7GkDBNROapwbaUUJHvxL01WLV7naK1r3hO5XV0E5navQQEEycdXoFL+/fDGPfFS4EEJ
+	FlIvZZp/5jPDo2D99eFYAyzmR4gnrPXX7/vNjyJw85YlUkwllZZ218XRb9wL6NqpPRM7+vwzk2w
+	+Esm4VevIbpMWJ4yglIFUBrDWAv7FG0kMO3Y2PD54/egVQw3Fznph/qlmRvPaPtthhx0CB1LtXm
+	8igI8oFpXKvXNXMHh/YNvzJeNfXGGZmegiloeO4cEyPGibtEgddgewkfkOjYOC2REisZsezbcZz
+	LuUSi9LsVSJpI8h8t5ngp+bbVhJEqG/MNz4za/aQRffNZyyn29HI7TFeskKJl8ZzbDJ6k3uoV3U
+	KmvtE2wlyT2KB9deUe+DUCkw1ri+Jn0/hVfwxsJ91g7z1bg6L5XqHgNnNec2TLO3dP2vxYOKEur
+	DjWaZUcBY6pDbMWG0ymOc+0N9k54rlnlE84lfRM=
+X-Received: by 2002:a05:7022:b04b:10b0:1b5:dd7e:40b5 with SMTP id a92af1059eb24-1b5fe846258mr4296555c88.27.1796880743396;
+        Wed, 09 Dec 2026 21:32:23 -0800 (PST)
+Received: from amd.ban-spse ([165.204.217.251])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe65774csm17789743c88.3.2026.12.09.21.32.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:02:21 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:02:16 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Nanzhe Zhao <nzzhao.sigma@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Chris Wiseman <chriswiseman@google.com>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-mm@kvack.org, Nanzhe Zhao <nzzhao@126.com>
-Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on
- no-op runs
-Message-ID: <axoxRzLSxzHvvS8T@google.com>
-References: <20261209064551.1637354-6-senozhatsky@chromium.org>
- <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
+        Wed, 09 Dec 2026 21:32:23 -0800 (PST)
+From: Priyanka Mani <priyankamani2100@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Damien Le Moal <dlemoal@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	linux-block@vger.kernel.org,
+	Priyanka Mani <priyankamani2100@gmail.com>
+Subject: [PATCH] zloop: fix NULL pointer dereference when restoring a device
+Date: Thu, 10 Dec 2026 05:31:58 +0000
+Message-ID: <e5f0e45be33dc588cd8bb6f1bb02bd79b15775b2.1796880166.git.priyankamani2100@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,27 +97,75 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On (26/12/09 21:24), Nanzhe Zhao wrote:
-> Wasted memory (mem_used_total - compr_data_size) across 5 runs
-> (values are mean with min - max in parentheses):
-> 
-> Metric                                Baseline (shrinker)     v4 (fixed 5s)           v4 default (5s-80s)
-> ---------------------------------------------------------------------------------------------------------
-> Wasted mean (MiB)                     33.1 (28.6 - 39.5)      40.4 (35.9 - 45.7)      72.7 (61.0 - 80.7)
-> Wasted P90 (MiB)                      53.0 (44.7 - 59.3)      73.6 (65.1 - 84.1)      195.1 (138.0 - 268.5)
-> Wasted P99 (MiB)                      182.7 (104.4 - 259.6)   179.7 (169.6 - 200.6)   339.0 (272.5 - 382.8)
-> Time waste > 100 MiB (% of run time)  1.9% (0.1% - 3.7%)      2.9% (2.3% - 4.5%)      19.5% (15.9% - 21.3%)
-> Time waste > 100 MiB (seconds)        13.5s (1.1s - 25.7s)    20.7s (16.6s - 31.4s)   139.0s (114.4s - 155.2s)
+Commit bdfc6433b2d9 ("zloop: print device that had errors") prefixed the
+error messages in zloop_update_seq_zone() with the disk name, using
+zlo->disk->part0. However, zloop_update_seq_zone() is also called from
+zloop_init_zone() while adding a device, which happens before
+blk_mq_alloc_disk() sets zlo->disk.
 
-One thing to note is that what this doesn't include is:
-a) CPU / battery usage.  I can't imagine deferred compaction not being
-   better on that front.
-b) Memory wastage stats when system is not below watermarks.  Deferred
-   compaction should help here.  Wasted zsmalloc memory could have been
-   a page cache memory, for example.
+So when an existing sequential zone file is rejected while restoring a
+device, e.g. because it is larger than the zone capacity or its size is
+not aligned to the block size, printing the error message dereferences
+the NULL zlo->disk instead of failing the add operation with -EINVAL:
 
-Probably even more dimensions/metrics to consider.
+  KASAN: null-ptr-deref in range [0x0000000000000080-0x0000000000000087]
+  RIP: 0010:zloop_update_seq_zone+0x4d0/0x5e0
+  Call Trace:
+   zloop_init_zone+0x56b/0x9f0
+   zloop_ctl_add+0x92a/0x16b0
+   zloop_ctl_write+0x234/0x9c0
+   vfs_write+0x1ef/0x10f0
+   ksys_write+0xf9/0x1d0
+   do_syscall_64+0xfc/0x5f0
+
+This is easily hit by re-adding a device with a smaller zone_capacity_mb
+than the one used when its zones were written.
+
+The disk name is always "zloop<id>", so print the prefix using zlo->id,
+which is valid at any time. This keeps the messages unchanged.
+
+Fixes: bdfc6433b2d9 ("zloop: print device that had errors")
+Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
+---
+ drivers/block/zloop.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
+index 96666742523b..7bedd9268bd0 100644
+--- a/drivers/block/zloop.c
++++ b/drivers/block/zloop.c
+@@ -318,23 +318,22 @@ static int zloop_update_seq_zone(struct zloop_device *zlo, unsigned int zone_no)
+ 
+ 	ret = vfs_getattr(&zone->file->f_path, &stat, STATX_SIZE, 0);
+ 	if (ret < 0) {
+-		pr_err("%pg: Failed to get zone %u file stat (err=%d)\n",
+-		       zlo->disk->part0, zone_no, ret);
++		pr_err("zloop%u: Failed to get zone %u file stat (err=%d)\n",
++		       zlo->id, zone_no, ret);
+ 		set_bit(ZLOOP_ZONE_SEQ_ERROR, &zone->flags);
+ 		return ret;
+ 	}
+ 
+ 	file_sectors = stat.size >> SECTOR_SHIFT;
+ 	if (file_sectors > zlo->zone_capacity) {
+-		pr_err("%pg: Zone %u file too large (%llu sectors > %llu)\n",
+-		       zlo->disk->part0, zone_no, file_sectors,
+-		       zlo->zone_capacity);
++		pr_err("zloop%u: Zone %u file too large (%llu sectors > %llu)\n",
++		       zlo->id, zone_no, file_sectors, zlo->zone_capacity);
+ 		return -EINVAL;
+ 	}
+ 
+ 	if (!IS_ALIGNED(stat.size, zlo->block_size)) {
+-		pr_err("%pg: Zone %u file size (%llu) not aligned to block size %u\n",
+-		       zlo->disk->part0, zone_no, stat.size, zlo->block_size);
++		pr_err("zloop%u: Zone %u file size (%llu) not aligned to block size %u\n",
++		       zlo->id, zone_no, stat.size, zlo->block_size);
+ 		return -EINVAL;
+ 	}
+ 
+-- 
+2.43.0
+
