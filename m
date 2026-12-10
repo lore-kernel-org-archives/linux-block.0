@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796938747;
-	b=4s0noGS3pUUTsakCMSZpWTc8//ohcAMMOTGOzx14hphdZZlw6ovDxvREYxl8BRRnfuKm
-	 ao6Nz70gfCoNQa52TMrvfHDbkxfCWxzkgsG+aWGJFEZc7dJJadmv2qHilyhfdemz9lpJX
-	 vmpwtBSje94j3bUQLVwXUI4s9Cb6wmy3YTmpsCk6ianRu0WpSMekUpYg1PmbpbTMV0v10
-	 E82O84tbxxDzP6mnLhSahJXyMig3MVoNb2nsXb8QJIeJp6edDa3jCCzryNvFVnPAYgGqC
-	 0Cq/IU1526TA/T+HTT08HGvo15WevAjD4uS07dj/9Bz+Chy2RTA7fZoiTbtom7BpMbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938747;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iAg09tU3w/OSuC5TwPzGlvz9OwQKKOVVf9tWwH9Qiug=;
-	b=JoADPb5OA3U1QW1FIJdSnr4GErPtbfHwbRwCgnyy1PHQbpxmBs5JPKxjN4lJQEmRcdCg
-	 bjtQ4RAxKTtWY+lx+eOUk+oC5K4cho4SuznFJgCk4GFX2WUJjNp9dpcW89mvoUfHIUTzB
-	 AzThVdKD0hy+JTAKwDOeQYVI5Uk+E6EjqKp2KK4SilPi70+33ADRhXPLHZfVAKuRT8k3K
-	 joHz+9XYpOelUd8XAD+mesp2zH6VMCCixu3KlqIvdego4lxWri6zGm1+yuquiCQOFmeQn
-	 Y/OdyHK6j8fQm/aGqkYx7mjuYctvQsdSEA304lBroRESfmn/LyrJ2e9T8TrOtFsH69A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C671LKy2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA031606A698;
-	Thu, 10 Dec 2026 21:39:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C671LKy2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796938747;
-	b=c2OUCjbE0WHDOGuyBVheY8iALhYF6+amOON1Pa8XUP5sGuct9BRIceK5ub0KDpqt+v0q
-	 MyzGqTsEJFzzMvt5GQA0EHnNNutbQtdXqbYn7UWp3/sV6nI28lQHauTQC21J6KSFqXwC3
-	 S428lRlKgPxZetCgd4mNWer99vGMpD9mTDwpCSw8J6ifICMfXUVa5fURFeGnjD3wNh+pc
-	 PeIaw6peJNmt5ddg4plLu8v63jxtbUuQ/9YJBnNixQnX7mIEhl96bWiNeJFP/7Y3TmK0C
-	 mgCRaUB3u2vm09AtQWQ1ER0nEysdQwkGDhVjpMa22h3MSxDv8b6UwcV9BMBjR1jbWLQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796938747;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iAg09tU3w/OSuC5TwPzGlvz9OwQKKOVVf9tWwH9Qiug=;
-	b=h/BK3a/Rd990UXYOBCGlmuwv3JfDFNYkwDJWDangzVRNJlj6VnhajgTAClFybEiUBZjh
-	 81L6WumiN+OZvj3n4s4xg4if9TP6hg891gihY7hq1ytf5sGSq/vvc52obiP30mFfRh0AZ
-	 ksEb03k4z/+2mbCJOpwn2QL0TEa7/LV10wmOp9koazgW9BX2soK636nJv10SrEYRgWXoh
-	 fNYuVLNnpAhlRRvmVfShSxlUFSs0du4Jucw6zeXfizBynCmHiTFMExF/NNJdY0bbyn8ZH
-	 kMQ0yEXFH6DCr+7eR/N4lzfBpdj2VfALqtgVuXFGkjScaqdMhogkDBBpWX2mxXH1NfA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796942783;
+	b=puHuK/r8NU8b6/V1Q6eQRRyk9vVk7ruD8LsJJ/RfFoSdQx7qCEXckj/XMZRe83hAVhFT
+	 qT8xjzHUw62Uwc0sBuw8GksaQC9DucM+2qsF0GlqMfhUYMplmh5PIUaG5PdD2cSoMVU6a
+	 ts3EDgAu8QZDukuZW01aMpnEEqg9qtZW7ylL+RxnzIg+XeezPQq60q7XsUKeSaOTvn/8T
+	 zHzulMk74oB/NGuGwp3cq+JAX5Hj1emvRf3pHSrP1RY+J7wX/EXvibG9DXHMJ0UfyYAlq
+	 HfPBKmf3487MLLZ7sYLw2/cOvI0t+uLwIvaPQmGoDDIv0Tw171H7l1y0Leuw1lSKJxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+ac6sOdF630JFv3wWJ0arEoBRzfIBINroTh0x8NWvis=;
+	b=YE8dnNhxtp7+5FGPK9RqpMyox32acDLVzfcD0lNlOb2HypL+9voWefodiZbhpKLFYzZ6
+	 XjS5QypPuDs770YdgPSLo29AXStKVQdS5YHxfJfHK7P5yc02hdcnk8rw2jGIQ1jrJzY06
+	 4v/IhR0x1+PeBK0xlPG+soSDLf5UxSycHhQiXQ51sqIidby46zjxS3Ivohjkxv4FwJ21X
+	 WR8IPcYjJ4zAgAVe1Ll2fvqMe4UY1EVZalRZurYWByZVSgxj5Fj7Qb8TlMAeaOEst2FBt
+	 mSfD9e2EI6PnW7NGUQRV8W9ip/pQVQBciUNyTvd5riGAjT+uCAAQIFJqhgaqo0OG2VQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=q7hmEsLw;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 068BF1F00A12;
-	Thu, 10 Dec 2026 21:39:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938747;
-	bh=iAg09tU3w/OSuC5TwPzGlvz9OwQKKOVVf9tWwH9Qiug=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=C671LKy2BELTl7lsYnKkdVnAqo8irm6xMPMBSoV0IZfCo/rEXbA09IhBFsRO6ksaq
-	 eDSpyNSzOr3sDpl1f2Xjp5aXBI/Hdfu3/nEvckTsYcfZ97zMuGzuCQVWAu8eb7pN1P
-	 Pc8jaPUvVViOcRIDEZ62+FJecuOFX+dbAhKrbNhmN4vaLko5hFNL+2Nsp415OyH3Iz
-	 lletupuNqXaN56SkjUlpr2AsrLFYnlswMYatTD2X1txurxSj6ReJoIhLd5JRsVkWhH
-	 5Q2jsy+YlYio/TNQXv1RtoiHFYX39ZKQ/Jy09aCnBMEmenQamrZSrZIo6+98HUicEg
-	 fkgQ+sYnNejBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59DF252324;
-	Thu, 10 Dec 2026 21:39:06 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 15:39:06 -0600
-Subject: [PATCH] rbd: validate striping parameters read from the image
- header
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE44606A31A;
+	Thu, 10 Dec 2026 22:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE44606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=q7hmEsLw
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jlnqx6flFz1XMfrq;
+	Thu, 10 Dec 2026 22:46:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796942777; x=1799534778; bh=+ac6sOdF630JFv3wWJ0arEoB
+	RzfIBINroTh0x8NWvis=; b=q7hmEsLw98L5z3UIHtu81C/fOsaF0+m4q88ol8IP
+	3or9uFme7ccu+4w8nM+MVMiWKzQaKbAuOuqFDnwavKdz1PAWKOrYD069eYClcHLX
+	9kEDOC1PT9HMe1yYh/eGEycnXS7dxZ5KTjkuyc1c74rfv+3qMtFjniTWYuidCl+C
+	HIEcZULz8VS1yck+pd+kCyczyMM5AYranvx4TcT9arjYJsHy5esq3MVNaaNR2FAc
+	DZtZHhzf+2jZb+nu9H06ncHp01YMcBbxlh244ZpGrlB1upNmX/oRPEG/+43a371+
+	y4GplPM/Xk26vJbe3OYEtBcA0nyF53B+OO3qATm6aL9gxA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id wZq_UQkXYvnV; Thu, 10 Dec 2026 22:46:17 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jlnqs15jGz1XMG49;
+	Thu, 10 Dec 2026 22:46:17 +0000 (UTC)
+Message-ID: <1f56fb2e-345f-4cc6-beaa-c78eeebfbb93@acm.org>
+Date: Thu, 10 Dec 2026 14:46:16 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,87 +70,117 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-kbug-l2494-v1-1-50785e0361ce@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPobG2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MD3eyk0nTdHCMTSxNdi0QDQ8MUcyMDSwNTJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAKsrkp1uAAAA
-X-Change-ID: 20261210-kbug-l2494-8a011d720905
-To: Ilya Dryomov <idryomov@gmail.com>
-Cc: Dongsheng Yang <dongsheng.yang@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
- Jason Dillaman <dillaman@redhat.com>, ceph-devel@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796938746; l=1994;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=1JRPikGEyAjkVmohuwut0AHpPfFk5c8gq3lZFm9ItRE=;
- b=YLr2sQoFYXDqgQd8YbyyjKRr7c4IyXvB5rhKrcjmEh2kbRcV0Ib6gebEKS3RIDbFu+ahkHOoo
- buajfnOkABqDzw/vcHBDOPfOTdcgjj82ZI16R20SooDAhRY1KvQ857y
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] block: release freeze lockdep maps before the freeze
+ state can change
+To: Brahmajit Das <listout@listout.xyz>, axboe@kernel.dk
+Cc: ming.lei@redhat.com, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
+ Brahmajit Das <bdas@suse.de>
+References: <6b09fccc.15291bde.1a1328.0230.GAE@google.com>
+ <20261209011211.670741-1-listout@listout.xyz>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261209011211.670741-1-listout@listout.xyz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+On Wed, Dec 09, 2026 at 06:42:11AM +0530, Brahmajit Das wrote:
+ > Reported-by: syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com
+ > Closes: https://syzkaller.appspot.com/bug?extid=0c1cc7a4dd90af186bc8
+ > Fixes: f6661b1d0525 ("block: track queue dying state automatically 
+for modeling queue freeze lockdep")
 
-rbd_init_layout() stores the 64-bit stripe_unit and stripe_count from
-the image header in the 32-bit ceph_file_layout fields after checking
-only for zero. A stripe_count that is a multiple of 2^32 is truncated
-to 0, and so is such a stripe_unit; a stripe_unit larger than the
-object size gives zero stripes per object. The striper then divides by
-zero in ceph_calc_file_object_mapping() or ceph_get_num_objects().
+Please tell your AI coding assistant to run checkpatch before publishing
+a patch. The Signed-off-by: tag is missing and checkpatch can detect
+this.
 
-Fail the header read if stripe_count does not fit in 32 bits or
-stripe_unit is not a factor of the object size.
+Please consider adding:
 
-Found by a static analysis tool.
+Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for 
+modeling queue freeze lockdep")
 
-Fixes: b13318521776 ("rbd: allow "fancy" striping")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+since, as the commit message notes, the race for mq_freeze_disk_dead
+started there before f6661b1d0525.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): drivers/block/rbd.o; no
-  new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/block/rbd.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ > -bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
+ > +static bool blk_mq_do_unfreeze_queue(struct request_queue *q,
+ > +				     bool force_atomic, bool release_lock)
+ >  {
+ >  	bool unfreeze;
+ >
+ > @@ -222,15 +223,27 @@ bool __blk_mq_unfreeze_queue(struct 
+request_queue *q, bool force_atomic)
+ >  		wake_up_all(&q->mq_freeze_wq);
+ >  	}
+ >  	unfreeze = blk_unfreeze_check_owner(q);
+ > +	/*
+ > +	 * Release the lockdep maps before dropping mq_freeze_lock. Once the
+ > +	 * lock is dropped, the freeze depth may already be zero and a new
+ > +	 * freezer can overwrite ->mq_freeze_disk_dead and
+ > +	 * ->mq_freeze_queue_dying, which decide what has to be released.
+ > +	 */
+ > +	if (unfreeze && release_lock)
+ > +		blk_unfreeze_release_lock(q);
+ >  	mutex_unlock(&q->mq_freeze_lock);
+ >
+ >  	return unfreeze;
+ >  }
+ >
+ > +bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
+ > +{
+ > +	return blk_mq_do_unfreeze_queue(q, force_atomic, false);
+ > +}
+ > +
 
-diff --git a/drivers/block/rbd.c b/drivers/block/rbd.c
-index 54892ea50548..ce636108c68e 100644
---- a/drivers/block/rbd.c
-+++ b/drivers/block/rbd.c
-@@ -6706,6 +6706,16 @@ static int rbd_dev_v2_header_onetime(struct rbd_device *rbd_dev,
- 					       &header->stripe_count);
- 		if (ret)
- 			return ret;
-+
-+		/* zero means default, see rbd_init_layout() */
-+		if (header->stripe_unit && header->stripe_count &&
-+		    (header->stripe_unit > rbd_obj_bytes(header) ||
-+		     rbd_obj_bytes(header) % (u32)header->stripe_unit ||
-+		     header->stripe_count > U32_MAX)) {
-+			rbd_warn(rbd_dev, "invalid striping: su %llu sc %llu",
-+				 header->stripe_unit, header->stripe_count);
-+			return -EINVAL;
-+		}
- 	}
- 
- 	if (header->features & RBD_FEATURE_DATA_POOL) {
+Neither blk_mq_unfreeze_queue_nomemrestore() nor any caller of
+__blk_mq_unfreeze_queue() (blk_mq_unfreeze_queue_non_owner() and
+__del_gendisk()) uses the bool return value anymore. Both
+blk_mq_do_unfreeze_queue() and __blk_mq_unfreeze_queue() (plus its
+declaration in block/blk.h) can return void now.
 
----
-base-commit: a407f99619029b76548774af1006319f810bb345
-change-id: 20261210-kbug-l2494-8a011d720905
+ > diff --git a/block/genhd.c b/block/genhd.c
+ > index 69204d44adae..51fbc3bfbd7e 100644
+ > --- a/block/genhd.c
+ > +++ b/block/genhd.c
+ > @@ -772,13 +772,22 @@ static void __del_gendisk(struct gendisk *disk)
+ >  	 * If the disk does not own the queue, allow using passthrough requests
+ >  	 * again.  Else leave the queue frozen to fail all I/O.
+ >  	 */
+ > -	if (!test_bit(GD_OWNS_QUEUE, &disk->state))
+ > +	if (!test_bit(GD_OWNS_QUEUE, &disk->state)) {
+ > +		/*
+ > +		 * Release before unfreezing: once the queue is unfrozen, a new
+ > +		 * freezer may overwrite the state blk_unfreeze_release_lock()
+ > +		 * depends on.
+ > +		 */
+ > +		if (start_drain)
+ > +			blk_unfreeze_release_lock(q);
+ >  		__blk_mq_unfreeze_queue(q, true);
+ > -	else if (queue_is_mq(q))
+ > -		blk_mq_exit_queue(q);
+ > -
+ > -	if (start_drain)
+ > -		blk_unfreeze_release_lock(q);
+ > +	} else {
+ > +		if (queue_is_mq(q))
+ > +			blk_mq_exit_queue(q);
+ > +		/* The queue stays frozen, so the freeze state can't change. */
+ > +		if (start_drain)
+ > +			blk_unfreeze_release_lock(q);
+ > +	}
+ >  }
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
+Since blk_mq_exit_queue() does not depend on q->q_lockdep_map or
+q->io_lockdep_map (and with GD_OWNS_QUEUE set both mq_freeze_disk_dead
+and mq_freeze_queue_dying are true anyway), you can avoid duplicating
+the release check by placing `if (start_drain) 
+blk_unfreeze_release_lock(q);`
+once right before `if (!test_bit(GD_OWNS_QUEUE, &disk->state))`.
 
+Otherwise this patch looks good to me.
 
+Thanks,
+
+Bart.
