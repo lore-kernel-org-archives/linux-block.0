@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934621;
-	b=rCwy0jro7tw42Xwt1TgVbz1a7iucytAZNziHTyQlyhFpU7zWs8FHkcNheH25q60QHibF
-	 EGQx6Wldy53d0ANam+rEkueil/87Ej7DvnuX1xdIFbk3aSrpwxmeqYOJCgIQQSg2mjs6g
-	 a59+fJE3fTrh48SqkZ1tegJeQU0nUqagk5C+olBdrh1m1Og8zk4t5L7pM2LxlG5nuhTv7
-	 ALTL3QoDY2DjNp2I259XlKk+wOXsjL/llkVvgHf3TMr6HOIM5yMHf0ceNwgBhYdzEK2IE
-	 GzNUdY4w9orsVJlhiMd8W5fg9ue9Di9hivsLPJlCMSj2QyF6UNIumK9x5m2runRrW2g==
+	t=1796934623;
+	b=aCWwS/ksnP4zjvEpAKVO2tC5TeVTorBl12sb/p+zSJ9jSxZAU4Z0Vtg0AsdxbuesRfkS
+	 p4QoYuGiu3SC+ILr0FNmnjuHkdBsrtPlaKIz6YJb2/yLFeuW7eLkAn0Y65kHyeNSya/dO
+	 lcTcHjqcyJ1W5eRIy9Mk2ZEvY6NEMxhtdbZgTLJ+Q87d+shUZzl0A7KH+LxE3wBzp/W/z
+	 TQx0p+L5/F+51bY6eRUUcr6XGnyslhP4vzUNJypqOzduWu20AHZcoHmcQx+XDFgdiCC1K
+	 q75az9V+kQ3+t3jxSq5EE6eCTKKbhE/55NDPxlPj5Y88clASz7YafQtbTlODEEbnZSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934623;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=zKFJQ5toNCMW1SbzBMpDUDK/ybvsXoQoVb2qJFh0MoM=;
-	b=O3TT88timdwJj5Jsx8IcnAbj52nrE8sjMKkcfrQK/VgkrsEJShZrfVNsVrwWqhzIO+gG
-	 P9dWBqiofl0ZLRKjWx8JTLkero0GjNapJt4eAdwIDZDlu9FNpUSNEkwqJHABxrcL5nMpb
-	 KL3xXubxQfG8E0IkvyYw4YDo1r3JanHZ7cXSayxgo7u2qBY+QzIwtISx7aK1rmZKZn7JM
-	 caGIbT8q67Vsw2j8+cZlw1QNYBRRMOlJjbhcKXBVLWlTRhbHM9GCz6omyOomRP/71VtZU
-	 XLzsxdLB6TwvspO8gpSaiksxn6XicukIFqx1N+nr2Ak4c/l3Xa1y1KySazqMGqFm8wQ==
+	bh=+6Jf0EJBDeOKU20zuTS06+PB4mGf6xWhQ43QYkRjVAw=;
+	b=GOV6bC3QOzj1TOZB6ILlRa4/Ep+NlTgp+40GRuDSPv6rx/ZLbGXrJ+5kep7Dj8Q3OFe/
+	 VdZKlg0FkCJSYKEqsIAmV+5VmKFOq/pvHg1+1yjQ+bGVfVEXzjc4eoIJL/jUWZ9O/r4eh
+	 wFL90pOYjetVy4m2/lPMmfmvmuM4wL9Bx0xjOk1gqtKqUBRgJZdM8lvltx5hpyQOQwNvM
+	 O3pBpODLJrm9X0v9fRlg44/RB8Bdux3APbjfZNmAn9MhnF6RMDvPx+skh5v/N5alAt2tl
+	 2L41CTyx2ux6u9/I2IEf7R4i5IM122l3E7nIlOZZn4A+fWF8Dzo+NHNyAUZZe7lgFYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zm458Gr7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LG0H16zT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B713B606A330
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 20:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F8F606A327
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 20:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zm458Gr7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51E01F00936;
-	Thu, 10 Dec 2026 20:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LG0H16zT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A99B1F00936;
+	Thu, 10 Dec 2026 20:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934621;
-	bh=zKFJQ5toNCMW1SbzBMpDUDK/ybvsXoQoVb2qJFh0MoM=;
+	s=k20260515; t=1796934623;
+	bh=+6Jf0EJBDeOKU20zuTS06+PB4mGf6xWhQ43QYkRjVAw=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Zm458Gr7+jgPcweDXO6fl2maB2tG5jH8FF3BRt1Q2xnV4pdBBvuYoYYnq2qVvpM0Z
-	 yMwJkCq54S6s4Q97K6+0ScCMYKiyAT40OOglUTf6XwTLzMm9exl69+jlPYNJ5WSQOA
-	 1Iq6LSGun9pTesIToRIN+2xbzePV4E521LJkre/WYsV5a+oOht/qUHYzM+Mpz/F6Ni
-	 ijGVPhm4CrO1wx4ye/sE1hC9BPn7mMTooBc0hYjm82TttFTRSQOge0+pvCdFUHOevM
-	 oQmCP2pIdkejE4/0GJnKOJS8V2D+DXf4pL/nez230SkVF7fp0lKdySmgiHgKyclCu3
-	 muansNzETXvGQ==
+	b=LG0H16zTyDP9tZa2zLpREP308zU8DdMn80q5Crua9rGtps2ZQrrDv5DyfpYXNd3wp
+	 J+OeOj9JccVB41t1lt2na1zLpr0XjxgommdFjbu+CJbaoYsEp90vhwmLDzDlQBvLap
+	 4Bl+LNu0noR6NdfE3shnFkbrUMtFSpCIY0yAbPHjfvuy9LNGMqFxLKJkBoMCU6LQlN
+	 x3/Xw1Mp9UEm/MA5liKzLfd9x66Nb2rF4OSP4DYNgj5vTxq/6rljSuFzaUYTBNEBZy
+	 Nq/rIc/hOUO9VrhMiJYTLwVGG+oG+Z4lAP1aN1JUwylGp/NvzoK28jMtBIsgEW/Hem
+	 r8IbN1LDJdWiw==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, linux-block@vger.kernel.org
-Subject: Re: [PATCH] null_blk: allocate backing memory with kmalloc()
-In-Reply-To: <20261210-null_blk-kmalloc-v1-1-36f7927f6522@kernel.org>
-References: <20261210-null_blk-kmalloc-v1-1-36f7927f6522@kernel.org>
-Date: Thu, 10 Dec 2026 21:30:09 +0100
-Message-ID: <87bj6sq3ou.fsf@t14s.mail-host-address-is-not-set>
+To: Jens Axboe <axboe@kernel.dk>, Kyungchan Koh <kkc6196@fb.com>, Shaohua Li
+ <shli@fb.com>
+Cc: linux-block@vger.kernel.org
+Subject: Re: [PATCH] null_blk: do not warn when flushing the cache fails
+In-Reply-To: <20261210-null_blk-cache-flush-warn-v1-1-db091f3ed799@kernel.org>
+References: <20261210-null_blk-cache-flush-warn-v1-1-db091f3ed799@kernel.org>
+Date: Thu, 10 Dec 2026 21:01:04 +0100
+Message-ID: <87ik10q51b.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -60,35 +61,26 @@ Content-Type: text/plain
 
 Andreas Hindborg <a.hindborg@kernel.org> writes:
 
-> A memory backed null_blk device stores its data in pages that it
-> allocates directly from the page allocator with alloc_pages(). It also
-> stores the index of each page in the private field of struct page.
+> null_handle_flush() flushes the write cache until it is empty, and then
+> warns if the cache still holds pages. It also stops flushing when
+> null_make_cache_space() fails because a page in the data store cannot
+> be allocated. The cache is not empty in that case, so the warning
+> triggers.
 >
-> Drivers should not work on raw pages [1]. struct page is going to lose
-> its reference count and other fields, and code that needs metadata for
-> a page frame will have to use a proper memory descriptor.
+> A failed memory allocation is not a kernel bug, and the flush request
+> already fails with an error. The warning only adds a splat to the log,
+> and it makes a system with panic_on_warn set panic.
 >
-> null_blk does not need a page. It needs a PAGE_SIZE buffer to copy data
-> to and from. Allocate the buffer with kmalloc() and store the index in
-> struct nullb_page.
+> Only warn about a cache that is not empty when flushing succeeded.
 >
-> The buffer is always mapped, so access it directly with memcpy() instead
-> of using kmap_local_page(), memcpy_to_page() and memcpy_from_page().
-> memcpy_to_page() also flushed the data cache for the page. That is not
-> needed, as the buffer is never mapped to user space.
->
-> The memory still comes from low memory, as alloc_pages() was called
-> without __GFP_HIGHMEM. It is still not zeroed either. The bitmap in
-> struct nullb_page tracks which sectors hold data, and sectors without
-> data are read as zeroes.
->
-> Link: https://lore.kernel.org/r/410e230b-a0b7-4439-9a47-95e556e9d2d7@kernel.org [1]
+> Fixes: deb78b419dfd ("nullb: emulate cache")
 > Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 
-If you are OK with moving to kmalloc'd buffers for the backing store, I
-will send a new version of this patch. It needs slight rework after
-the xarray conversion.
+This was rendered moot by he recent xarray conversion. Sorry for the
+noise.
 
 Best regards,
 Andreas Hindborg
+
+
 
