@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905391;
-	b=o9pF8UDhOq5oAG1e3LyB/F06YddPPltMe11tdOk/kEqWozn/3TActlS8vxiAZbgsPpYd
-	 Kuen4yEwI4vLqtSCdCzEA8cwaPlyZJq8CT4my2/VtI/sXSWtAKfbGLIqfgDVWYQNQP3b9
-	 eBmIlcyFgXZeMhbwSl5jcoBD7Eh+3LZ/QtRMa/131s5ThsuzLLSU06XTVtsmG991M9LRn
-	 j0EAe/2e8q9ic2fZ+KZpezR1PpUVuT9XJ3Yc+G7W27ygjpSML2F3hvKHJBzJtj6cAnBd+
-	 k6kaBDN6WrtFDkZ1NTLlULcwEPH4Gg79/7/hdBPu2KaWG60F8ZWhZ3o5YerGUK2rklw==
+	t=1796907775;
+	b=PlbhV+Mm+egJ+pKNXUVZ3l+p0F+bKmj7JakXepolfvrVt5czG+gxmqD4GFVaRfwp1Nz2
+	 k3MMGCRExo3r1lg+CLdEypmj8u6EW1MLzMDH4UoICrbJeQjcJRDIxh1V/bmuNLiGnb+r/
+	 KdxGKovhNKSe09Db/DTFpKCVENHNYJ6ne95yIsAbIATul2t3QxFMeuy4guaappfHdKNBj
+	 QmdvLS/7huT7WyOYy7gS0qeDGhHLQU4oecSQaPrfLhcIoJgXfdQpw+hh87dcAUDN2pykY
+	 FvrvVLw6clAHEocBWqoww4q3Y3MCiOXOJB58B0ykI1kEBQ246X4Rd9TEakwC97jTTsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905391;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pk+3V76atUleYL4PvFG1xGa8X28mRJ+QBboAKvz8/hw=;
-	b=RDBR7WAh5KOHqWQeNeMMPqA3MTQ/l7z4DExWb6HTjOc7h5YW/U/XqAp5bvnaDTN6O/9D
-	 f3/wEEyUoLiREE3QvOBkGhCRymX5EOMkvIkqLJNZuq6trgYB9e0fwGRy6kc4UdBSmK33M
-	 E6RevluwIHmiuGbKB8AfzYrzQqA7KjTCT9BUx9HrXEIzvo7GLcKaM0e0fPj1ye05s0YMV
-	 YC33whFvJJNl+/fk0tESX9nKgpno93vuojics+vreYT4MHxdrk037eKGwvTn9YRtpeq4b
-	 O4Rl7wy3DZpQzPhhzoctjuxSTa8edhnyC1yT9vluRib2DyY0B6+5jG+B5KIdokHWoMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907775;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=YYIkUefn7ycP+KBH1jHMUMKBhtnpBlLEcnB5gtrt0Q0=;
+	b=In+jCtvnyzBDzUNZV5jNGYVJofYbKmmI/CLhwTZ2X2chaKknAkvd51vZPem6+rIcHPFy
+	 ug/9vyGB87CMZT6Sr8JjHubUJzNOpZ6ZUa6VUFt9M2QTtYBxhR+qqEQN3lKELTiSZpH7y
+	 r2zYpuXKD5dyzceDbjzB5L2vPQhCH3Dq/2cAoy6BvSMqcnz7h9ymQcvwl6QvnivxuTNQe
+	 jyhF4Qb2Qky8ZQ1fSc3lIDL2Aoi+CAklTU16ocMZLko6MbxyoiiDCk8bIor+iHYcnq1fB
+	 cvwcS2Yu080gcN2qyON6+29zBxIWkWyfYZ+RGcu7SynsNcSi1be5mHOWA7PRA1XamaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=EY9+Ev6T;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="hEkQhfk/";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA20606A31D
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 12:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA20606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03466606A31D
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 13:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03466606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=EY9+Ev6T
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id F2AEC240108
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 13:23:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796905384;
-	bh=pk+3V76atUleYL4PvFG1xGa8X28mRJ+QBboAKvz8/hw=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=EY9+Ev6TT2h5fwcr63RsCqO2QQGczH4kfFHFnP2EDWRZMOT2laxej1J/K5QmmIdkQ
-	 ChGZzfMfsAii3sHjk52/z7LpYZ/+AsN25aXfDSoateZSI8/yf7Pmq4IYKOH3FpPYPL
-	 NSk9p9XD9e/Au26PjP7E6tl6KmOLueN+KJjhAzwtDy+E7INt34uCiG5xuo0XXbGvPw
-	 OV3WK1MD7udYR74cIWuj3E6HMHdYa1kvQT5BhG/t1L91JBQw+FR70bk47ooWP2bHyK
-	 ccQWj/f6Go5OeE8vetI5uwfdUGhISbIryVg5jP1JhzEccMlPDPD3ylUjGbNmh7COnS
-	 sB4VhmVgT+jhQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jlX0j5Zrfz9rxS;
-	Thu, 10 Dec 2026 13:23:01 +0100 (CET)
-Date: Thu, 10 Dec 2026 12:23:04 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-CC: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
- Johnathan Chan <johnathanc@novasilicon.dev>,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
- regressions@lists.linux.dev
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_iommu/vt-d=3A_Disable_superpages_?=
- =?US-ASCII?Q?on_Haswell_when_integrated_graphics_is_enabled?=
-In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-Message-ID: <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hEkQhfk/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796907774;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YYIkUefn7ycP+KBH1jHMUMKBhtnpBlLEcnB5gtrt0Q0=;
+	b=hEkQhfk/iC+Oe5jOmET3xlL7Fmg10p5SznSNa3K4ECIZCD/10KD8NFOVA3BH99fAzx5BXc
+	nZgVJPym2C348pC9ojF7XQrpEEGYVIy8Bnl6rWESi1N1cipgz01TI7VxUekjOtmHv4+hRb
+	AZAFAvMGsWYXC7LmmB8GdeSlhlIrcH4=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-523-X-J4JX4zNWyrsHYtrRIdzg-1; Thu,
+ 10 Dec 2026 13:02:49 +0000
+X-MC-Unique: X-J4JX4zNWyrsHYtrRIdzg-1
+X-Mimecast-MFC-AGG-ID: X-J4JX4zNWyrsHYtrRIdzg_1796907768
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 672781889CA2;
+	Thu, 10 Dec 2026 13:02:47 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 502D6C08;
+	Thu, 10 Dec 2026 13:02:46 +0000 (UTC)
+Date: Thu, 10 Dec 2026 08:02:44 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] virtio_blk: restore the cache mode after a device reset
+Message-ID: <20261210130244.GA265824@shajnocz.csb>
+References: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -78,28 +82,36 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Am 09=2E12=2E2026 18:25 schrieb Laurence Oberman:
-> Hi Tobias,
->=20
-> Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
->=20
-> Nice simplification using INTEL_HSW_IDS=2E
-Dear Laurence, dear all,
+On Thu, Dec 10, 2026 at 02:32:39AM -0800, Haishuang Yan wrote:
+> Writing to cache_type changes the wce config field of the device. The
+> reset on suspend or PCI function reset reverts it, but the queue limits
+> keep the mode the user set. After "write through" is set on a device that
+> defaults to writeback, the device is back in writeback mode on resume
+> while the block layer still sends no flushes, so fsync() returns success
+> for data that may only be in the host cache.
+> 
+> Write the mode from the queue limits back to the device before the queue
+> is restarted.
+> 
+> Found by code review. Tested in QEMU with s2idle and function reset:
+> before, a write and fsync() after resume reached a writeback device with
+> no flush; after, the device is in the mode set through cache_type.
+> 
+> Fixes: cd5d503862b0 ("virtio-blk: allow toggling host cache between writeback and writethrough")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+> ---
+> Tested on arm64 (TCG) only. Hibernation was not tested.
+> 
+> The issue was found with the help of an AI coding assistant.
+> 
+>  drivers/block/virtio_blk.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 
-thanks=2E The Sashiko AI review is really cool=2E It suggested me to doubl=
-e check whether this many PCI fixups were needed, because they were expensi=
-ve=2E Knowing this simplification, I can see how some of the other quirks c=
-ould have been implemented differently, although they may have been in plac=
-e for a long time=2E
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 
-In any case V4 has passed the Sahiko AI review=2E Do we still need someone=
- else to test the patch and add their Tested-by tag?
-
-Best regards,=20
-Tobias Laas
-> Regards,
-> Laurence
