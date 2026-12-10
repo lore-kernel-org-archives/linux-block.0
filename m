@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917277;
-	b=YnCBbuE6DHsMB4U0QcuwifQ2TqsJxkPCnssxou564xb6V+cPHlneNSEvjWTicMfUicPL
-	 IkgnVOzslHpZXUFmsPR9P0yNwt4Bt9g6yt/d4iVT5DvniiVrsnAh7shWaP727ZyzcCXzm
-	 V6XZHD2TZzPBuYNYSyJQFWDlAQAB0XqWrsMs05rDlh1fJUQhG5wrFomxoSh0SfNsWBUVV
-	 B57P13TzdJpQhbmLdpwi4ntwoVj4VZBGl5nvf+i0aVOW+ZqEdCFFJWYw13hQRxcRKtfF/
-	 qeD7wfsTixKj3nxVZFXqqPVAZAR/jl8ZR565OI7zm42FqmOr77iOxj+/GZSEgyicG3w==
+	t=1796917278;
+	b=CUxhkYVg6ho28e812Sa9INsTTosxREPRVABdx6thokv2e8Ny+62y7HXDxiikxVmMC3Pl
+	 OsWN0me4mmK8Kmxl92y4Cpngo4xNSigfKRAUfIMk9j3VXgMsyhpMdXJdZ3mYY1PE11pDa
+	 EiKKVy3+4iG3bfPj/3pZKR4RBs+i8EH6OugjL0xQZsOY1+aXgrJ69wbrfbsHjHyAF3bwW
+	 OfiQZAKbYrOKaUPNZUCJD62NW2WaCnvxKqmm5ch+2cEl/0SlX9IPomQgksBXUZVvA+1lK
+	 rb945j0e14KcsfD8poPyfYlTreaMkoVqMIF/tQW4hWKSiVQ5/cwE97lBCBErXWEFD3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=9osOYyoeXWaucxhlpFNdg0rSB10psllZwoEY1KJkM9g=;
-	b=qEQq5VkpYsXNH9ha9oBZaKA63ClAcBmxx3OUOgL54MutYCRCAMnHrlW1Tt5AXF5+bjAP
-	 TmiIQZGgranjWTHlwQksGAOYEZJfreTT3jhWTZaFhUS5g0ftcWKV7kS2WOCQzKSz6epp+
-	 1YUoFPrT3aPBsIDghyFPqSj0Wmu4gtNYe9V+LfumSNFs9mr+4iRf5IZLtvDS5ie0sNDDk
-	 a0kbH9RwziAAffaZmvJEPmxOWM5kdwKwhkBGA8jUaQ2DllId8wQU5a0UyukDL3Rp7IA3T
-	 GXszh3zuMsiuTEua5v9LYYl4VAoIOoh5SwBTLkQpBjbhLo4O8/b6Qr1ZRN4rXQPmKaw==
+	bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
+	b=T0DI2x6S0AHpRozfBTYwSJNllr1yeLyk3l0ogvS5qc0Wli6195HPIkmtshkFTbdsIDpV
+	 E1f4pJKPn7+ec8suHwEEWoGUruo01HKkRI6d/slBNG0gcnxkfzq/mkvWiV2pgvE85hZSG
+	 2ycutN1oSx6ersLIDG+9FDMrMV8+kDJ4PixCH49skD4Bbi/MFSrXkVZqM7EwLqOt1qV4w
+	 t4u615jmyFxeX0lP32wMBZeVpd9rz0ctt8U7tizrTQ8XMYU75xZqbBBxzSWQK7c+z1O61
+	 WSmRz5Pr6MARDa3nAk8glNVqQT6AgCPQSAao5yDCEpTjbBZQlWcJqngO0BVAU8bPhcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VYc3DLDD;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeJevRMF;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CAE606A33B
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 15:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CAE606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA6F606A689
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 15:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA6F606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VYc3DLDD
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso4371064eec.0
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 07:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeJevRMF
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389b2887035so932151eec.1
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 07:41:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796917276; x=1797522076; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796917277; x=1797522077; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9osOYyoeXWaucxhlpFNdg0rSB10psllZwoEY1KJkM9g=;
-        b=VYc3DLDD/lu08bKNUt6yM2o8YXn9iUK4CHat0K1rGPx+jlNbVAPyFM6H33yQMNhPwC
-         UCx5j3T421PKwV+DjCrxhh8lMlgLH8Xl3ZyFufrE23i08n11sSNS0oKQyKp1xE10zPYf
-         ad9a38qPgE780EgTgCh6Loy6QkTgox1edkhoMqkdr5i7EDhzhHcBSkYZ56irjB/PfWcT
-         LpHi822nGu9YfhF04gjIZdaOTknLwDFpByHYfrUw6WU/GG7iN1dIZoFKjoKapJ7gKYZ9
-         XuTg5aAqjCTFKf7l97gD6/rq4w6ihDj+bxZNr/IGxmtNlOA+1ilZn9z5M4ZQ2gAMbjP/
-         7yXA==
+        bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
+        b=SeJevRMFJov1s6dvpb5s6e9K++WwzU2WSig4jrmTabBkFQrJUpvkeiQC4RFH8wqKFC
+         VQxj2izGLpSSQkf/zrMbh8Y1zz2o0he7c98qCFfoTJ5dnFwH15rd6vgkpkEc1JZIZUny
+         fAZxliqfSDxfhRsZ0/jpD5QEw8R4eLNTNM0ADJLX7rL0x8r8d4u3C/cvtVsSFKlNW71U
+         G6LbXKR3GoWOPWmaXm9itNOuGmow3uVpinVX9ZIfWsRLKd12zzLFn/8pUjkvg2WTJQuA
+         wqJc17Ji/EbT/2iPu6tRGeLBflf43K5ZVMtmR3kokq8+pzPq8QBB0xHFzZbNpgM6OU20
+         KcZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917276; x=1797522076;
+        d=1e100.net; s=20260707; t=1796917277; x=1797522077;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9osOYyoeXWaucxhlpFNdg0rSB10psllZwoEY1KJkM9g=;
-        b=VrAgJbNrzjsk1hISWRsXwCSCf1WSWvBpSI66AEQ8rhwylFDPBhbmhrY/7n54Vu5B7X
-         kqd59LfvfDkWriRe9glSeLsAAvKp84h7Wjtnm1bNczM/txTUN+f9mckZd+F+dUSKRAoK
-         9Xhkrs2JqZQZCQAxezdWYkCEwqsCA58Gii7MDMJiVJmSfdSbPhz+SmkQDt1I8C03SAKX
-         wel4o/pNjz8KWZMz5kOpn3qS94ZqXoBl8b+TsWuZOzSKJhldeC184i8hFb05QWcJ7UfS
-         1ahLzMRa5ueDQSFEgFApgIKO7VqTNsdQVFrGPWF+hNsOd8yvoaTcU8yrBT/0S69gEhXx
-         pUeQ==
-X-Forwarded-Encrypted: i=1; AL+hErE+/l/O9J3mg9TeLnEpT4DpOwor3Ap20BT5NNsepVgF1+ujAkPxK33InTDl+xKaYIyG6BvFC+SXdFUqUA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBnU8uhIW49WtAPpLW/fhH6UdwO1l2SsLfsZ0PR0SvZ4oB+pOH
-	j7GoKDyqONP7yA/jpDptdkq3esi4JV8j2EyjvmSLLaEMNHwZXpnikWedq3XpRpfPOKo=
-X-Gm-Gg: AZFdTZdyetDcoS1qszwAwk9Dj71Xljl/9M8UaiwsjwvrZduXLsvslTKUQQM8n0m/wS0
-	EdGWohmc4utPUulsT6cyqFNPCLzv/FopXtxrR483EC2asXNx/IYPvf0fOZllQZioQItHiVfzj+l
-	iWAeyE3HU+cPdKX+JpctUtP++rjpb4Z/+snxN+Zqc7p/V7eOojc2SY2advYEXehYgfFH5jVI6+7
-	xHY3yCBeY7kCewro8HGkFDwneSeSRKvSepK6i86KWkzUs8w4XzJaRcBPmayyzGiyaF1pQJ4LHYJ
-	NQLN6nq83bxhpRZohVvDbJswUq8DvsqiIHZwRq4ZJtc7XxTSWVtxNpt3lEEtCp/K0A+X6vFdMG0
-	Hh0wB3QuNDTm7dqhEptxN435KgC18L7eIkjG47BKjnYdMAmmg4tOL97bxhYbQsd+QJ/fpDbuQIg
-	/Bs4U0Ty8w3c3Wx4grMCImZdFPhWVv7mzBeWPcm81kZiqKatowwAJEUSsNvzhQd8T6u6iZ4swem
-	wZZk9pnnxJiv+GhH6FYsjnjjKR9b9Qa4QP+poUIY2ibsP1s6m21cTObN1aagsw5NnAxo+45Jd0/
-	8K6KhPnqb4jE5ts6pCDFZjLipZoutaxdBFzkYkhCAECsvTbofsoEEVDzuLxY+CvmpfrhlZnhRu/
-	oCoVH0HBTSUsqN/ns55jfrqD/TSUPkUh68xanFu5YP04WIAjz
-X-Received: by 2002:a05:7301:488e:b0:387:43db:4d6 with SMTP id 5a478bee46e88-389bc42a68cmr5115031eec.5.1796917275796;
-        Thu, 10 Dec 2026 07:41:15 -0800 (PST)
+        bh=dHLPabQuk08MVma7BlXSIQupOJAstNdBwuNRHKHgY4E=;
+        b=UuaNJirioTc5RbwpTtLkvrkYnfhzFj6C3hJcIkH45tHDYgHzvOk4w1H3VODgUqIA7v
+         Nx+cGQZ76zBZdURMU9LbIFH9qhf4tAfYsrnm2t7mD1BLk0+CDbzrpQFqYnRWBudBzMee
+         D8y5aleo8FxogMPEbvPcy+88HV8eqioUnqj+ek1Js2eCInwZSWdQ7hnWLo0i4beFb9e8
+         ikGAze763F3sMv8tvZyvOWuIvwxkddTbl619kksP2Wx0D0tro0vsIf+3kH72zuNs92m2
+         YPGbXMTaOr49D2VpPqNaACy0kr4/edILYpRlaBUAyzdGab2CbIobl5tv5Z2Qw7ZigASa
+         nkpg==
+X-Forwarded-Encrypted: i=1; AL+hErF0ImuP78LI2LRLZMgiJVu3C/pIh+4QSx3tK6eO9isupAJs7CyvN9yjxz+4LJxlP5N0OYyIgiB1UzSbeg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLPTGLBbJbQwCdfLChDEWWqM1kzBRqidj8Md/b0QgTezG/n2HG
+	WtLPS5AKIkjxVTtSBR8e+WYbxYHLUeI4CHCHxbs9gdmS9dmVfpTg4GLk1SuIDdrK5Xg=
+X-Gm-Gg: AZFdTZctHdWk2Z2R621Aw3mW5AmJgZNzAD21VyDa56HBRxKpqnTioSH/jEAZEh9R+bv
+	jGI05zwZgJgG2hvOqJm9trgfg1Gf7gaATcp6fR+zG+evqvxkBUjZZSNOhV+uo97gjSDVg3/ZchQ
+	DYPbW6q5Q0qJ+KvRwIDI5xmW+wXO1479xm5GAfSqziL2TzCI9RJWYxl2YwjSoo5oE5NTO6nh+xQ
+	X0s25B9c+K2n6vuyEl2m3kxl/iQK9ngo2V7JGy9XEhjFDD5Cs673oT/GNCf3aJlS2yMgMjXalY3
+	smQrzTqxeWx1S5E5MNB5IDHg7qWvG6Lhp4PxkDuvKbI6bcmXtO6kZrdWzTi7Yv2TkFZ5pH9vffs
+	J1c2SijA1UUblQTMj9O2cN+fVF9Mnby8jxjut6DHTSmkHLPRs5IJqv+gMAC/dB9+abHBWTwi6dN
+	7lwFp67I6sryMvkeRviXoo01YJ41l414KyPC1Rr8zpj3gzScyogc1oAREkpZqPH0EGtEn5bxEjk
+	tbzAS2WeiINboGHUTAAS0ywBKz57xepYrviUWulmjEcKBB53VZHes2U+3A64N/yAUBrqY5rjN1v
+	tOy8jcDXR+TltTQbU+eVJmZHvhiIosnFX0t+vUOLp/Z5oMDgyRPOVxqRogHt0fwv5LMsrRD065G
+	xSAn2AREsmAI5Xfiu80QOlBwjxHzZwB6l+ww7naBrr0/2ydQv
+X-Received: by 2002:a05:7301:f81:b0:387:4ed9:405f with SMTP id 5a478bee46e88-389bc59e477mr5732513eec.24.1796917276876;
+        Thu, 10 Dec 2026 07:41:16 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm40756459eec.3.2026.12.10.07.41.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:41:15 -0800 (PST)
+        Thu, 10 Dec 2026 07:41:16 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Damien Le Moal <dlemoal@kernel.org>, 
- Priyanka Mani <priyankamani2100@gmail.com>
-Cc: Christoph Hellwig <hch@lst.de>, 
- Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
- linux-block@vger.kernel.org
-In-Reply-To: <e5f0e45be33dc588cd8bb6f1bb02bd79b15775b2.1796880166.git.priyankamani2100@gmail.com>
-References: <e5f0e45be33dc588cd8bb6f1bb02bd79b15775b2.1796880166.git.priyankamani2100@gmail.com>
-Subject: Re: [PATCH] zloop: fix NULL pointer dereference when restoring a
- device
-Message-Id: <179691727514.31811.6133384066055668606.b4-ty@b4>
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, 
+ Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+Subject: Re: [PATCH] virtio_blk: restore the cache mode after a device
+ reset
+Message-Id: <179691727596.31811.15291118812720341325.b4-ty@b4>
 Date: Thu, 10 Dec 2026 08:41:15 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
@@ -106,24 +110,20 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Thu, 10 Dec 2026 05:31:58 +0000, Priyanka Mani wrote:
-> Commit bdfc6433b2d9 ("zloop: print device that had errors") prefixed the
-> error messages in zloop_update_seq_zone() with the disk name, using
-> zlo->disk->part0. However, zloop_update_seq_zone() is also called from
-> zloop_init_zone() while adding a device, which happens before
-> blk_mq_alloc_disk() sets zlo->disk.
-> 
-> So when an existing sequential zone file is rejected while restoring a
-> device, e.g. because it is larger than the zone capacity or its size is
-> not aligned to the block size, printing the error message dereferences
-> the NULL zlo->disk instead of failing the add operation with -EINVAL:
+On Thu, 10 Dec 2026 02:32:39 -0800, Haishuang Yan wrote:
+> Writing to cache_type changes the wce config field of the device. The
+> reset on suspend or PCI function reset reverts it, but the queue limits
+> keep the mode the user set. After "write through" is set on a device that
+> defaults to writeback, the device is back in writeback mode on resume
+> while the block layer still sends no flushes, so fsync() returns success
+> for data that may only be in the host cache.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] zloop: fix NULL pointer dereference when restoring a device
-      commit: 8ef67db2781e3722441d2a7f26dd7440365198fb
+[1/1] virtio_blk: restore the cache mode after a device reset
+      commit: fe225321b902907bc112577b33b0defd255844f2
 
 Best regards,
 -- 
