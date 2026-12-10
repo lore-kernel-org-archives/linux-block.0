@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888747;
-	b=1bEuig9TXKlfsYvRXNdOpTULmUpR9OM69QBF5MlgVLuxEEF5jlQ4S+WBOx7DTO3PTpeB
-	 G2bQUnNnsJ8abkFM/30x/U9RppPTYHKkNr3KO5Jbnl8a5wYIC0SbDEk8O34taU5CfM3+A
-	 GRVt9BPwgQ97ZSDgva0EZwZTLmLGCKmABvUZFuiojyUBHKJ+PZV5AwfJEc1vhOZyvSGhc
-	 Ij8pTy/AIq+qhhGWpnlTUdC+nYNadEPz7qf0m83rgH4MFgF3H2m9Qq7cmNIY/F0LbRwUX
-	 f7plet7hcIKMbNY6cvE2CKChb28MedhFxx5X2Bl7WJOamDikZOjT/g8R1AUE8yKeGtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888747;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:MIME-Version:Date:From:
-	 To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C6nWhbHT8XQS8FICh1eZmE/FbHhvF+wqgPO1ND7R/aQ=;
-	b=z5ReEkhOztFswdw2uM9+gGKU8KnSXMbHbeOv28fhUeAQr0EObwKIcv+rEXCHhMnzOh/J
-	 wx9QxnSoBIYl/oxvPHk4tkxAwSl9sR7VkUsEU5WpIdecCH3b66dyIVUOBsULu43+KXyde
-	 5IMO0Twh6+4AnwQFMulofoNPwt10C2MbG93ooPwppt9XdxewgqvCXstrV5cmGxA7OxDEz
-	 3GP92hjva7Vd9nw6ismfAQrs8ASznVsPy95mwVCOHwbAmWL1o59FJUTlN7GT3cttU5YBk
-	 zRxht4PDSL6EHKsmNCvwR3tPdesPx+aHFdVkPIlsiaSBxf1AU1l2H0Ns+11WjgQGgZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DhnY3Vj0;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796888965;
+	b=lHdDXqSP466tuxS93BNf5MHYPMPZ1bOkemCC+LRLI6jW4iNXbvHEtyaZ3KI3tDK8jSJL
+	 cDNbBeNKheVk5yt9OtmwvTTT7EqRqVXClj60JvWV+72AGxn+wTLexhEoW7WRFkE/zx+2H
+	 yqkKryBasIixJ8Pg6UkBe2+vfU9SIH45lkosUhnrDFQaltf7aT8XYi9v4wyxqO2RgVAxX
+	 +mn1i4onMeSIbvAJDaCOG/lmuqpZC6NTuNnJO4G2L+lYUNrv3oriWBSvQ9H3Uud0vzcqC
+	 dC2Rz+SlVJlYXtnuB3HfwgNk4cT45N5oy/bPyNj8L9RgeuvDyTC9JAEm207v1Y32V0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888965;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lx5eUd1hoD3sAf6Nx4FXzoq/7dYWALUQfrCzPPLB2DI=;
+	b=oe2YkDSuGBohVYU3qDo2XRk1ePRDkkexoEjwa0N677t9H1nTk8hFqsd+FOEGNgdqzkdO
+	 xxOEGFWMM1QEnqxGHMgnkxFfRU6gcRXBEqpTsiu7zNcwujsac0AHTktxboj2KlYfCdJv5
+	 N8LJt+yoyFtc4u6gFTnXSD3WveeAd9wxfId9dLAOuOxfkT0u3H+bDGdPc9jTsJ6ogJkWq
+	 cWyOsHOuVZTM0cbFTHyXJ/rxop0Ut/OHJHURStVYz/jEhwQFHeI0X5uL6BH7InUMOENpQ
+	 efQetPExxRXURSwgR6MsDaW3HS3J6qjmLV/WsnwQa8VChCyfimZTYQLsOKCwJ35ZzMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTI7VMM8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27205606A32E;
+	Thu, 10 Dec 2026 07:49:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTI7VMM8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796888964;
+	b=s9+xNzw1j4Tx13xVicbCVyt3Db81FPfCCzu47/zKVjHtJs9jqckxupGkYkY3fWHrIzsE
+	 b28SUZkFq3b5uUXMPq5EWPJ+htAZuevzpk3JTvYTR0wKBgpD9uqUaz6hiWycs1tiWtQDy
+	 q8I0vz249YcvSUSv+pqvV7W1zc7XO8mlahzx1xKGuOEfOxnH2Vf/HG/6wwa6Yi+ZIz8M/
+	 vct9I4a2kcfa0BK4wqTsPdmAnurLixs4cJ/i+Nal7O52aYa5yjm/bvd3Q/G2WuZCp/ZKK
+	 XpMgcl/kJWTWubBq1ZvhbXkLLPiXXI4ZUeJ2qIjVkjlN2mVb293yrmi+j5OlKWfbWjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796888964;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lx5eUd1hoD3sAf6Nx4FXzoq/7dYWALUQfrCzPPLB2DI=;
+	b=wUbVepOw0OvAKenIA8hXZ161LMnS1SXfsF0dFj0J9uwr7xVJc2vp4YWlGJzBortT7SRV
+	 iTeNEAL9krc46XPQZLzYvIG/CbhQrPFGTa0qp6TiYO+viwAQXznX1uzOe4K/pE6w5ewqY
+	 p8LynE7JblU7vsvCTgNxGZR2rq88TOATVO4ak3zuGkMmLJaH2bayqQj7Gf7yozVb2Lz58
+	 pCfszZnDF47+cVhPZxxyhR7ZTRQ+EeFOHnSKBnOpmZllP2b4Lt5mvarcvELpfVxis0Ziu
+	 pc3S2/BMl2MEcUHltTiMtyep/nP5M0n6PrpH8GfY+IAEKDfMlpTSX6+UsaPy6pg7xBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9BD606A327
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 07:45:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9BD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DhnY3Vj0
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 4C81B240108
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 08:45:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796888743;
-	bh=C6nWhbHT8XQS8FICh1eZmE/FbHhvF+wqgPO1ND7R/aQ=;
-	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=DhnY3Vj0rVTmQaKTlesZS8YODeOufS1KNFBnso6XFtAgP4HqtbAIC4Rte5VV52wKw
-	 fd+/xHorDasMRArN2TdmaV+TjZrf6xR602p6WSczonMeeuoTi6/PFFzDFF/re69qnI
-	 FLWPTXY0VRQDbfIR0EIDxBTelzvkO2ey4vl60OmDyh5Aw+R1o0orPMyaqNH2ohyRfd
-	 WXBrQ2yO/HdkREecPABYzN1lUZT01FtvDU9LoV6HeT174FnNV3QVJxQwDD7QdgBO0A
-	 SFEyaT03qqcgBIdG5gFDJBU3QBSxzoN1E5gbRwBeiPdnsc+HxmsZcCYTBI0n7zaEFM
-	 JBFxs2X0vVs3g==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jlPrg6Ny8z9rxK;
-	Thu, 10 Dec 2026 08:45:39 +0100 (CET)
+	by smtp.kernel.org (Postfix) with ESMTPS id 130711F00936;
+	Thu, 10 Dec 2026 07:49:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796888964;
+	bh=lx5eUd1hoD3sAf6Nx4FXzoq/7dYWALUQfrCzPPLB2DI=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=dTI7VMM8n+3qTk9yeiIR/zHr69n2ZKqSEXUNvI6/aCCRRBpDjLwEVqFjpI2WT5WZ5
+	 zjZ6xzttlWrt5cQnbsCUI2qfc3Wg0Q+sXcULeVFQlFrN+/rYx9k9vankCjD0hmqYMV
+	 c+5HkqDIIA6wXs8w4Upap0zy3h9fhzGTNcdKxSiDQScbj6LEzJp5XFk367x6A6/jvO
+	 gQGZwQYPQCGK+dVoPtS2GsOQem/A9a/VR9dAdSsJSIkQpl9uDzmbqd17BvZNAxnYkq
+	 j9jO8xOxv3QpAhkiBgNlUb5cOeRQOIY3uwWaeA5Gbhm+ieLKf1w542KGpgtVwoNcFU
+	 X52XrHnna4DBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 941AD51E54;
+	Thu, 10 Dec 2026 07:49:23 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Josef Bacik <josef@toxicpanda.com>, Jens Axboe <axboe@kernel.dk>
+Cc: Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
+ nbd@other.debian.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] nbd: serialize nbd_start_device() across config_lock
+ unlock
+Date: Thu, 10 Dec 2026 15:49:22 +0800
+Message-ID: <20261210074922.526-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,186 +89,135 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:45:42 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>, =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
- Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu
- <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
- <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe
- <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon
- <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
- <info@aigeus.net>, regressions@lists.linux.dev
-Subject: [PATCH v3] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
- <sashiko-outbox-256317@kernel.org>
- <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
- <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-Message-ID: <d60e17943704159e5f629243e6df682e@posteo.de>
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: quoted-printable
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888962; l=4761;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=edafk9QFro5W8Uik2CeX5aZGQ1J0zETAAgViH7yat9g=;
+ b=FOLRtTdE3QDhBWseq0p3TJKVeNAljepXVZCYGHoXI8rye0howvcEJZ5sHvLRt/rmnBsKm51oC
+ ZxpdjWM8nybDi+RS1kj0MfcnKUEN1kyKfYtw2cQt4SIg9pEM/lYJGpo
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Intel Haswell client processors have two DMAR units, one for the
-integrated graphics (dmar0) and one for all other devices (dmar1). While
-the latter supports superpages, they must be disabled when the=20
-integrated
-graphics is enabled to avoid DMAR faults. According to section 3.1 of
-volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-and 329001-007), the BIOS is required to disable superpages in this=20
-case,
-but unfortunately some implementations fail to do so.
+From: Bin Luo <luob87709@gmail.com>
 
-This can result in DMAR faults such as:
-DMAR: DRHD: handling fault status reg 3
-DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+Commit 8b428f42f3ed ("nbd: fix lockdep deadlock warning") started
+releasing nbd->config_lock around blk_mq_update_nr_hw_queues() inside
+nbd_start_device() to avoid a lockdep dependency with disk->open_mutex.
+However, none of the preconditions validated before dropping config_lock
+are protected or re-checked once config_lock is re-acquired:
 
-Before v6.13-rc1, the superpage level used was the smallest common
-denominator across all DMAR units. Since the Haswell graphics DMAR unit
-reports SLLPS =3D 0, superpages were not used when the integrated graphics
-was enabled. In this case, the BIOS exposes two DMAR units; it only
-exposes one DMAR unit when integrated graphics is disabled.
+1. Two concurrent NBD_DO_IT ioctls both observe nbd->pid == 0 before
+   dropping config_lock.  After the first caller sets nbd->pid, creates
+   the sysfs pid attribute, and spawns recv_work, the second caller
+   re-acquires config_lock, overwrites nbd->pid with its own PID, and
+   calls device_create_file(&pid_attr), triggering a sysfs_warn_dup()
+   warning ("sysfs: cannot create duplicate filename '.../nbd0/pid'")
+   and returning -EEXIST with nbd->pid corrupted (or spawning duplicate
+   recv_work workers when CONFIG_SYSFS=n).
 
-Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-changed this by determining the supported superpage level independently
-for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-mappings even though the graphics DMAR unit does not support them,
-resulting in the faults described above.
+2. While config_lock is dropped, concurrent NBD_SET_SOCK (after
+   NBD_CLEAR_SOCK resets task_setup) or NBD_SET_FLAGS can change
+   num_connections or clear NBD_FLAG_CAN_MULTI_CONN, bypassing the
+   multi-connection validation check.
 
-Various non-graphics devices can trigger these when intel_iommu=3Don,
-including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+3. For netlink-created devices (nbd_genl_connect()), a concurrent
+   disconnect while config_lock is dropped can clear NBD_RT_BOUND and
+   shut down the sockets, yet nbd_start_device() still succeeds and
+   nbd_genl_connect() sets NBD_RT_HAS_CONFIG_REF and leaks a config
+   reference.
 
-The issue is more easily triggered with commit 9b8b84879d4a ("block:
-Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-max_sectors limit from 2560 to 8192. Since a superpage mapping can be=20
-used
-for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
-=20
-problem
-on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-connected to the Intel AHCI controller due to DMAR faults.
+Introduce NBD_RT_STARTING in config->runtime_flags and set it while
+config_lock is released in nbd_start_device().  Reject concurrent
+nbd_start_device() and nbd_add_socket() calls with -EBUSY while
+NBD_RT_STARTING is set, so num_connections cannot change across the
+unlock window and the retry loop is no longer needed.  After
+re-acquiring config_lock, re-check NBD_FLAG_CAN_MULTI_CONN and abort
+with -ESHUTDOWN if a netlink-bound device was disconnected in the
+meantime.  Also clear nbd->pid on device_create_file() failure.
 
-The issue can also be reproduced with the following commands:
-echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-                                                 # v6.17-rc1
-echo 64 > /proc/sys/vm/nr_hugepages
-fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-     --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
-baio \
-     --runtime=3D30 --time_based
-
-Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-superpages early during boot with a PCI class fixup when a Haswell
-integrated graphics device is present (using INTEL_HSW_IDS from
-include/drm/intel/pciids.h ).
-
-The issue appears to be limited to Haswell client processors: earlier
-Intel Core generations do not support superpages in their IOMMUs, while
-both DMAR units support superpages starting with Broadwell.
-
-Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-
-Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
-Closes:=20
-https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-Reported-by: Aigeus <info@aigeus.net>
-Closes:=20
-https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.co=
-m
-Reported-by: Tobias Laas <tobias.laas@posteo.de>
-Closes:=20
-https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-Suggested-by: Bart Van Assche <bvanassche@acm.org>
-Suggested-by: Laurence Oberman <loberman@redhat.com>
-Link: https://askubuntu.com/q/1565093
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
-Link: https://bugs.debian.org/1112627
-Link: https://github.com/omacom/omarchy/issues/12550
-Assisted-by: LLM
-Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
-Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Cc: stable@vger.kernel.org
+Fixes: 8b428f42f3ed ("nbd: fix lockdep deadlock warning")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
-Changes in v3:
-- Minor update of the loop to only call risky_device when there is a=20
-match
-   to avoid warnings for devices where the quirk does not apply
-   (identified by Sashiko AI review)
-Changes in v2:
-- Fixed a logical error in the description identified by Sashiko AI=20
-review
-- Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-   DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-   include/drm/intel/pciids.h as suggested by Sashiko AI review
----
-  drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
-  1 file changed, 29 insertions(+)
+ drivers/block/nbd.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 5a2e705a2f2e..4121656cb269 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -23,6 +23,7 @@
-  #include <linux/syscore_ops.h>
-  #include <linux/tboot.h>
-  #include <uapi/linux/iommufd.h>
-+#include <drm/intel/pciids.h>
+diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+index b2b27f90a7ed..433bc5115647 100644
+--- a/drivers/block/nbd.c
++++ b/drivers/block/nbd.c
+@@ -85,6 +85,7 @@ struct link_dead_args {
+ #define NBD_RT_BOUND			5
+ #define NBD_RT_DISCONNECT_ON_CLOSE	6
+ #define NBD_RT_HAS_BACKEND_FILE		7
++#define NBD_RT_STARTING			8
+ 
+ #define NBD_DESTROY_ON_DISCONNECT	0
+ #define NBD_DISCONNECT_REQUESTED	1
+@@ -1287,7 +1288,7 @@ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
+ 	if (arg > INT_MAX)
+ 		return -EINVAL;
+ 
+-	if (nbd->pid) {
++	if (nbd->pid || test_bit(NBD_RT_STARTING, &config->runtime_flags)) {
+ 		dev_err(disk_to_dev(nbd->disk),
+ 			"Cannot add socket to a running device\n");
+ 		return -EBUSY;
+@@ -1514,27 +1515,34 @@ static int nbd_start_device(struct nbd_device *nbd)
+ {
+ 	struct nbd_config *config = nbd->config;
+ 	int num_connections = config->num_connections;
++	bool bound = test_bit(NBD_RT_BOUND, &config->runtime_flags);
+ 	int error = 0, i;
+ 
+-	if (nbd->pid)
++	if (nbd->pid || test_bit(NBD_RT_STARTING, &config->runtime_flags))
+ 		return -EBUSY;
+ 	if (!config->socks)
+ 		return -EINVAL;
+ 	if (num_connections > 1 &&
+ 	    !(config->flags & NBD_FLAG_CAN_MULTI_CONN)) {
+-		dev_err(disk_to_dev(nbd->disk), "server does not support multiple connections per device.\n");
++		dev_err(disk_to_dev(nbd->disk),
++			"server does not support multiple connections per device.\n");
+ 		return -EINVAL;
+ 	}
+ 
+-retry:
++	set_bit(NBD_RT_STARTING, &config->runtime_flags);
+ 	mutex_unlock(&nbd->config_lock);
+ 	blk_mq_update_nr_hw_queues(&nbd->tag_set, num_connections);
+ 	mutex_lock(&nbd->config_lock);
++	clear_bit(NBD_RT_STARTING, &config->runtime_flags);
+ 
+-	/* if another code path updated nr_hw_queues, retry until succeed */
+-	if (num_connections != config->num_connections) {
+-		num_connections = config->num_connections;
+-		goto retry;
++	if (bound && (!test_bit(NBD_RT_BOUND, &config->runtime_flags) ||
++		      nbd_disconnected(config)))
++		return -ESHUTDOWN;
++	if (num_connections > 1 &&
++	    !(config->flags & NBD_FLAG_CAN_MULTI_CONN)) {
++		dev_err(disk_to_dev(nbd->disk),
++			"server does not support multiple connections per device.\n");
++		return -EINVAL;
+ 	}
+ 
+ 	nbd->pid = task_pid_nr(current);
+@@ -1544,6 +1552,7 @@ retry:
+ 	error = device_create_file(disk_to_dev(nbd->disk), &pid_attr);
+ 	if (error) {
+ 		dev_err(disk_to_dev(nbd->disk), "device_create_file failed for pid!\n");
++		nbd->pid = 0;
+ 		return error;
+ 	}
+ 	set_bit(NBD_RT_HAS_PID_FILE, &config->runtime_flags);
+-- 
+2.43.0
 
-  #include "iommu.h"
-  #include "../dma-iommu.h"
-@@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
-0x2e30, quirk_iommu_rwbf);
-  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
-quirk_iommu_rwbf);
-  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
-quirk_iommu_rwbf);
 
-+#define INTEL_DEV_ID(_id, ...) (_id)
-+static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-+	INTEL_HSW_IDS(INTEL_DEV_ID)
-+};
-+
-+static void quirk_iommu_no_superpage(struct pci_dev *dev)
-+{
-+	int i;
-+	/*
-+	 * Haswell requires superpages to be disabled when integrated
-+	 * graphics is enabled
-+	 */
-+	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-+		    && (intel_iommu_superpage !=3D 0); i++) {
-+		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-+			if (risky_device(dev))
-+				return;
-+
-+			pci_info(dev, "Disabling IOMMU superpages\n");
-+			intel_iommu_superpage =3D 0;
-+			break;
-+		}
-+	}
-+}
-+
-+DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-+	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
-+
-  #define GGC 0x52
-  #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
-  #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
---=20
-2.47.3
+
