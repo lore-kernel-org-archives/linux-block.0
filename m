@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936695;
-	b=NS0zSSMELC+/HcrWXabuT4N2sTLH/RnDcNr9WRkjQbO19OVehTnk6biTZGTfkRIWHepB
-	 bP/oOKxzT2fjm2y/DlkcQq9FbnVtaW05H7beL80hPPnKkQBcLW1+6jKWEXeXHuigscDaG
-	 aSlqpZKiIjcLiL6iGzduryeztD1mpURPmkhQZn2M+caEf1qwKOAAc0G6OEMV2coVpQgzy
-	 OEbbzRh3omB0GEcJI8L/+rES0jly7sYHMzGRUJP61EmHX14MpjVPaECTa2fnl+W4qBWK2
-	 aIpSTS3zdrHmMsEwIVLbxBfVVlSmPxhqT97+MmIwxgRPQ/iny5OvWQps18dQudmg2Kg==
+	t=1796936699;
+	b=b/Nxh0iGlCPSuKn99b9d8E/C+XPNXXIUH9BNpDlFsRNlox9+Ts44ErjKVZSIkZULQBPC
+	 u0blcH5CD+btzPdWognqUUBgNri0GSwI3BmK63UMsdsCCgOqkaHUzfP2O2HFGoHVhBJt2
+	 2PK6Ti5m07npOC092tCnkc5Jj3fN8EuOlDp2HO/Ce2SIObUNvcoKAMJcybHzeDzrTCvRq
+	 BPKOtl+uLJjK2CvD8AB4+RPi/udZwmx7xwT+4pO9C24s9JWs7vyK91qi3IVYOi7pUpzXo
+	 h69ihVWRTHkWff8zwEkV2sgBMaJQ99B+wjcT+co/VafsugNCUrsDmvezMysGytLsFPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936699;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=SYDLz4i0yrrMY+m1Cr3os9h/p8TEbbAgLa9Dfye3acA=;
-	b=kFAOFEX8ruqScQefIXAs5gbDq5BWi9CcQI/7dkCaqtqd43euBsnsYne1d7PGQdTBpEZO
-	 dQ50JKJ0NN82m0guJ74FZNYfH2mdSRdJWQEQuBxbAcEGvYRRUQ/243oavFskRaKCrXQqV
-	 Cw62cP4YxOZIDqEwKAefLJibR9uwEYtZFiraDfMYjX6T9H39aBjtPO+iqtzatn4S8nl6B
-	 Rz+j0esbElNQLTcBk1TekZ5MPxBmeYpOrmZkSEizBB/vWrlXXx5Qp7uoxefVxj06bI2g6
-	 q9ZrYAa+Kw7W/TFT5ohKlaRhQoJR6YEthsS4jttqxW11maVI5t0hFMfSE9o+mme4iUA==
+	bh=0urAKAqEmnoyZGYmS8mBEhJYH9C3a563ly060hH5pwc=;
+	b=wLjSjooq6th7IPtf46JSbkzmUXLwCQfGqb51ujFSxNjciywqZUGH3kdjo1oiX1lkshjW
+	 YzbAgYuQTPDZDXQHLmr+d9dA9iZEyptqlIxcF+k2dhXH+NwET6/aeTj0ugL8cDb2l62+s
+	 kVRbXRhmUPt2kPimD0VszgQjMKsBN+NHcyNhIJmD2MX2j8qA/DZS9OGUyjab5TnSg4nFM
+	 nldO4xhzKlDre/D/s/5EVK143y2Faf6/i7lMSZVtl41x0bSfCk2eCJD5hHk/ZdQtZIxir
+	 SBj4Gt39kmWvuEnCxneDD7x3PVGvaH1qhynwhijbnbZbo63DOk8fPU1NSEnIa78twxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=knb2Cdr2;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RQkkf8SC;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C470606A31D;
-	Thu, 10 Dec 2026 21:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C470606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7E1606A327;
+	Thu, 10 Dec 2026 21:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7E1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=knb2Cdr2
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210445euoutp01ac42484f807855175221e31d69276396~wAGUttG162393123931euoutp018;
-	Thu, 10 Dec 2026 21:04:45 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210445euoutp01ac42484f807855175221e31d69276396~wAGUttG162393123931euoutp018
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RQkkf8SC
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210452euoutp020c77b0a2a383c9f6d1ebfe27d2213b48~wAGaugPGD2417824178euoutp02T;
+	Thu, 10 Dec 2026 21:04:52 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210452euoutp020c77b0a2a383c9f6d1ebfe27d2213b48~wAGaugPGD2417824178euoutp02T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936685;
-	bh=SYDLz4i0yrrMY+m1Cr3os9h/p8TEbbAgLa9Dfye3acA=;
+	s=mail20170921; t=1796936692;
+	bh=0urAKAqEmnoyZGYmS8mBEhJYH9C3a563ly060hH5pwc=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=knb2Cdr2UFvvVRZlXpl2bTRTGkA7lxz9lrTMFYorwxYJ/dhS8jxWThGVMDYzKe/D4
-	 IJsTcLh+iQbC2aRKvrI6sLIWB/ubOu0HbIsudI+3gUeCuXJw03WHSXMALM2waV4YUg
-	 M6h8ya7gLuRf3wVcvKdEJNCMt0+nAPSWowo4ZMYE=
+	b=RQkkf8SC0aT35DuqKWCWxQg16f6oxg0MYcrFyARaImza0sFYhiolyIQ2OruHODJIR
+	 WzhLA7spAuE/v5Hu9y/ukl+teOL2B4XQtdkQ7S5JaCkgB/sB3CgraKKkwvOtIQlqnf
+	 AWojYSpWzB0smHN0XTDgVxiwk2TfdDQJrXarQr8k=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745~wAGT2RWvy1769317693eucas1p2P;
-	Thu, 10 Dec 2026 21:04:44 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273~wAGaAstfw1822218222eucas1p1R;
+	Thu, 10 Dec 2026 21:04:51 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210442eusmtip274842d4aef3a6b1e823f4a5a738c47a9~wAGR88DfR0680006800eusmtip2E;
-	Thu, 10 Dec 2026 21:04:42 +0000 (GMT)
+	20261210210449eusmtip29619f94ffe831c8275c8dd789e40afdf~wAGYCMu4p0680006800eusmtip2F;
+	Thu, 10 Dec 2026 21:04:49 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:29 +0100
-Subject: [PATCH v4 05/18] f2fs: size the lz4hc context by the compression
- level
+Date: Thu, 10 Dec 2026 22:04:32 +0100
+Subject: [PATCH v4 08/18] lib/lz4: take upstream's rename of the local
+ variable current
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-5-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-8-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -99,52 +99,144 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1198;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8013;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=IFuAmEp6Ta/LEQ7fbeqUqTmrVP+ZbJbsbQXAX1fJbSY=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+/63Vl0Y69+qv3GPXrGO/YNGvOpbI03Ylza010A
-	9Ya8J1V6yhlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQATyV/LyHDhh+PCVXf8hSpT
-	fjm8XjLjYZyQ6Xq7vz/PF29nELsqtLiekWH2HmOd4k9sL4MvxZY/eCgjlfV6zjeLTZL/7KdMnrQ
-	ybiYfAA==
+	bh=8Y3LHNqOB/MHstJak+wLy5fkiKqTT3UsgDQ99V2RNw0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC98vOT0h1kGlzz1hJtPkgDgeqQ31pQvbPohOeH597
+	oVHkbySHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAi89YxMjzlaur0fddTtaTM
+	6VOk8FHnghbn1S9OqVWey/ipcvwaByvDP4OFb+d9cevs+cXC5O8w7dKU3gKNBPt5t63tLIMWOj4
+	x4wMA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
+X-CMS-MailID: 20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
+X-RootMTR: 20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
+X-CMS-RootMailID: 20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745@eucas1p2.samsung.com>
+	<CGME20261210210451eucas1p1cc05bf4d6b249671d581d7967ddd0273@eucas1p1.samsung.com>
 
-lz4_init_compress_ctx() allocates LZ4HC_MEM_COMPRESS bytes for any
-non-zero lz4hc level. With the vendored LZ4 library that follows in this
-series, levels 10 and up need a ~64K workspace after the state, so
-allocate lz4hc_mem_compress(level) instead. It is LZ4HC_MEM_COMPRESS at
-every level until then.
+lz4.c uses "current" as a local variable name, and the kernel defines
+current as a macro. Wherever <asm/current.h> is in scope before lz4.c,
+as it can be when the pre-boot decompressor pulls in
+lib/decompress_unlz4.c, the declarations no longer compile.
 
-The context is sized by the level as it is already sized by lz4 vs
-lz4hc: F2FS_IOC_SET_COMPRESS_OPTION, the only thing that changes an
-inode's level, refuses an inode with dirty pages or blocks.
+Take upstream commit 6f4ce6b867f6 ("lz4: rename local variable current
+to curIndex"), lz4 PR #2112 by Juhyung Park, on upstream's dev branch
+after v1.11.1, applied to upstream/lz4.c unmodified, so the build
+environment needs no workaround for it. Nothing builds upstream/ yet.
+The next re-sync to a release that has the change replaces this patch.
 
+Link: https://github.com/lz4/lz4/pull/2112
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- fs/f2fs/compress.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/lz4/upstream/lz4.c | 34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-index d0e989254ffe4b86bc20194d9e0f8137a3efb4b8..39c1bfb3619a0732306b6b30e3063121e8162b21 100644
---- a/fs/f2fs/compress.c
-+++ b/fs/f2fs/compress.c
-@@ -252,7 +252,7 @@ static int lz4_init_compress_ctx(struct compress_ctx *cc)
+diff --git a/lib/lz4/upstream/lz4.c b/lib/lz4/upstream/lz4.c
+index 2ab4a114f14143f901899c4bcd8aa18ee9ee866a..53d0c777d940b9e75e19d8c70ad9fadff3aa1c95 100644
+--- a/lib/lz4/upstream/lz4.c
++++ b/lib/lz4/upstream/lz4.c
+@@ -1123,9 +1123,9 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+             int searchMatchNb = acceleration << LZ4_skipTrigger;
+             do {
+                 U32 const h = forwardH;
+-                U32 const current = (U32)(forwardIp - base);
++                U32 const curIndex = (U32)(forwardIp - base);
+                 U32 matchIndex = LZ4_getIndexOnHash(h, cctx->hashTable, tableType);
+-                assert(matchIndex <= current);
++                assert(matchIndex <= curIndex);
+                 assert(forwardIp - base < (ptrdiff_t)(2 GB - 1));
+                 ip = forwardIp;
+                 forwardIp += step;
+@@ -1155,28 +1155,28 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                     match = base + matchIndex;
+                 }
+                 forwardH = LZ4_hashPosition(forwardIp, tableType);
+-                LZ4_putIndexOnHash(current, h, cctx->hashTable, tableType);
++                LZ4_putIndexOnHash(curIndex, h, cctx->hashTable, tableType);
  
- #ifdef CONFIG_F2FS_FS_LZ4HC
- 	if (F2FS_I(cc->inode)->i_compress_level)
--		size = LZ4HC_MEM_COMPRESS;
-+		size = lz4hc_mem_compress(F2FS_I(cc->inode)->i_compress_level);
- #endif
+-                DEBUGLOG(7, "candidate at pos=%u  (offset=%u \n", matchIndex, current - matchIndex);
++                DEBUGLOG(7, "candidate at pos=%u  (offset=%u \n", matchIndex, curIndex - matchIndex);
+                 if ((dictIssue == dictSmall) && (matchIndex < prefixIdxLimit)) { continue; }    /* match outside of valid area */
+-                assert(matchIndex < current);
++                assert(matchIndex < curIndex);
+                 /* noDict : the candidate is within input, so it is compared before checking its distance :
+                  * this order is faster (better branch prediction) */
+                 assert((dictDirective != noDict) || (match >= (const BYTE*)source));
+                 if ( (dictDirective != noDict)
+                   && ((tableType != byU16) || (LZ4_DISTANCE_MAX < LZ4_DISTANCE_ABSOLUTE_MAX))
+-                  && (matchIndex+LZ4_DISTANCE_MAX < current)) {
++                  && (matchIndex+LZ4_DISTANCE_MAX < curIndex)) {
+                     continue;
+                 } /* too far */
  
- 	cc->private = f2fs_vmalloc(F2FS_I_SB(cc->inode), size);
+                 if (LZ4_read32(match) == LZ4_read32(ip)) {
+                     if ( (dictDirective == noDict)
+                       && ((tableType != byU16) || (LZ4_DISTANCE_MAX < LZ4_DISTANCE_ABSOLUTE_MAX))
+-                      && (matchIndex+LZ4_DISTANCE_MAX < current)) {
++                      && (matchIndex+LZ4_DISTANCE_MAX < curIndex)) {
+                         continue;
+                     } /* too far */
+-                    assert((current - matchIndex) <= LZ4_DISTANCE_MAX);  /* match now expected within distance */
+-                    if (maybe_extMem) offset = current - matchIndex;
++                    assert((curIndex - matchIndex) <= LZ4_DISTANCE_MAX);  /* match now expected within distance */
++                    if (maybe_extMem) offset = curIndex - matchIndex;
+                     if (dictDirective == usingExtDict)   /* lowLimit : only needed once a match is found */
+                         lowLimit = (matchIndex < startIndex) ? dictionary : (const BYTE*)source;
+                     break;   /* match found */
+@@ -1344,11 +1344,11 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+         } else {   /* byU32, byU16 */
+ 
+             U32 const h = LZ4_hashPosition(ip, tableType);
+-            U32 const current = (U32)(ip-base);
++            U32 const curIndex = (U32)(ip-base);
+             U32 const hPrev = LZ4_hashPosition(ip-1, tableType);
+             U32 prevIndex = LZ4_getIndexOnHash(hPrev, cctx->hashTable, tableType);
+             U32 matchIndex;
+-            LZ4_putIndexOnHash(current-1, hPrev, cctx->hashTable, tableType);
++            LZ4_putIndexOnHash(curIndex-1, hPrev, cctx->hashTable, tableType);
+             if ((dictDirective == usingDictCtx) && (prevIndex < startIndex)) {
+                 /* no occurrence in the current context : try the dictionary */
+                 prevIndex = LZ4_getIndexOnHash(hPrev, dictCtx->hashTable, byU32) + dictDelta;
+@@ -1359,7 +1359,7 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                 U32 const ctxIndex = ((usedTable && (prevIndex < startIndex)) ? startIndex : prevIndex) + 1;
+                 int const inDict = (dictDirective == usingExtDict || dictDirective == usingDictCtx) && (ctxIndex < startIndex);
+                 if ( ((dictIssue==dictSmall) ? (ctxIndex >= prefixIdxLimit) : 1)
+-                  && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (ctxIndex+LZ4_DISTANCE_MAX >= current))
++                  && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (ctxIndex+LZ4_DISTANCE_MAX >= curIndex))
+                   && (!inDict || (ctxIndex + 8 <= startIndex))   /* the 8 compared bytes are within the dictionary */
+                   && LZ4_match8(inDict ? dictBase + (ctxIndex - dictDelta) : base + ctxIndex, ip) ) {
+                     matchIndex = ctxIndex;
+@@ -1369,7 +1369,7 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                         matchIndex = LZ4_getIndexOnHash(h, dictCtx->hashTable, byU32) + dictDelta;
+                 }
+             }
+-            assert(matchIndex < current);
++            assert(matchIndex < curIndex);
+             if (dictDirective == usingExtDict) {   /* select without branch */
+                 ptrdiff_t const relIdx = (ptrdiff_t)matchIndex - (ptrdiff_t)startIndex;   /* < 0 : within dictionary */
+                 match = ((relIdx < 0) ? dictEnd : (const BYTE*)source) + relIdx;
+@@ -1381,14 +1381,14 @@ LZ4_FORCE_INLINE int LZ4_compress_generic_validated(
+                 if (dictDirective == usingDictCtx)
+                     lowLimit = (const BYTE*)source;   /* required for match length counter */
+             }
+-            LZ4_putIndexOnHash(current, h, cctx->hashTable, tableType);
+-            assert(matchIndex < current);
++            LZ4_putIndexOnHash(curIndex, h, cctx->hashTable, tableType);
++            assert(matchIndex < curIndex);
+             if ( ((dictIssue==dictSmall) ? (matchIndex >= prefixIdxLimit) : 1)
+-              && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (matchIndex+LZ4_DISTANCE_MAX >= current))
++              && (((tableType==byU16) && (LZ4_DISTANCE_MAX == LZ4_DISTANCE_ABSOLUTE_MAX)) ? 1 : (matchIndex+LZ4_DISTANCE_MAX >= curIndex))
+               && (LZ4_read32(match) == LZ4_read32(ip)) ) {
+                 token=op++;
+                 *token=0;
+-                if (maybe_extMem) offset = current - matchIndex;
++                if (maybe_extMem) offset = curIndex - matchIndex;
+                 if (dictDirective == usingExtDict)
+                     lowLimit = (matchIndex < startIndex) ? dictionary : (const BYTE*)source;   /* required for match length counter */
+                 DEBUGLOG(6, "seq.start:%i, literals=%u, match.start:%i",
 
 -- 
 2.34.1
