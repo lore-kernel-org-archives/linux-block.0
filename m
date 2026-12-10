@@ -1,59 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918400;
-	b=IY1NZygOydbEdSX56KoPAsiPvZcxlr340JDemUTEOVP+SKv8P9w9zp6MOtKES4Mvx5UD
-	 qZBYk91Wgwmbv+OJIlyMD572yzgHmRtsW5ZJ8lDeHPqBNKae2ng7ukhcwWm0dD11/BnQ/
-	 xd0HPVyDQIWugF+SVVyt9fKjL1srBPhdA1u6R/J99v9uMmmSUvGqldj4/UKHoJz9in80n
-	 POwixSAS9ZlzXmRep5OqBAXSczzBGE2e5wM0SwG6r+4y796fSw/0FpyuHf6O2AgjdDl26
-	 VwpRa1sCy2W4pyrUMLCwMPD/Ck6ALq6me7fp/L4thdjk6m1XkAwEL/b+y2eaAN2f+Qg==
+	t=1796918670;
+	b=yQ7nVSi2IBcmIgcn15DClXE3RyDmjKFN7lrXARrbv5UgPV67o11GSKknVhWOniXA0gff
+	 gvotBdZsVxi3qkJfevyMuiVhvl1T0IMnix/1QJQYsXKNwKcfaUz0DCH5u7WSTot1JQovD
+	 /ZGCE2AH+mjHp8OiPQ+R5IZXpI2/kz/6BQU3QNiJ1ieDFOYCiRilcV8Ijq/s26nLo1Z2n
+	 +1KJlpEEKPUPHQBL0hxumlmloiADjKHzBQy6zdrI4Vt83n+iiqWrvtvZF/TWGclbMbl8L
+	 lh8PZSkT77RdXDA2146KLtQj2JSIVIVzHpWvnvF189qk3EmdtZUrUYkUOkiOWc3lsnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918400;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sgrDq6nq6e/5d1IJkiZ9H4Zt6Nr6aoJSATn2tzqtLe8=;
-	b=WMDUiDUNaRWwtGxek5zA6dALOu5+GqVXfYMAen3nz0U3CKw0vmUO1xfX+dUNxHNDsKPi
-	 Qs0iCsrLlsu9DnSZSVXxwepreZyF2Z7UxDOYDsnBjNqVphd4IRVqC4xqREc7mePdTEufP
-	 tgsUkyZpNIuxxXqB4IQbfns0OTPaqCvdvpdGIN0yn+HQqhoP/DEM1FwKZsoL/N+u8X5Gf
-	 FOx/XguTRGFgLZNpRFndPq9+KFs0dxgIsAlZdITM4jusetvY2hjy6VHw3r1ElP+OpON3K
-	 2YM+92U9Y1xbljRXWum/pXh9MIDDalo4HEJo+zDYNaUsj/t3rwwkEFqOhXiTcp/TIzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918670;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WLHgLyD0dYMFYkjsWp/uIuc1KvS/U3p924IwuNcTioM=;
+	b=mkuj/Tvb+sGc4XaPqZspcOZ4td5aQtna20vKaP8v9+VCwolMBwxENOGy4eaoplEC8RLy
+	 0z2f4f3l6xXuVwFwwRkwifMkX7KIdddZBbbQcNpSiNueMXtyYH+OZInldBorgIRnrNbzz
+	 0wOLOMIZutgrxPl302NUvQD4CV0YOXIxJ67GuqjcKNUIrzSuQju3IUJPndG1LCiE0riTh
+	 s+ekBSTxKFqwdjESCtsFxp0+x1AXyVS7l9E+uegJwXtMSWz6Wab/fCPV6BxVSK2N+iUUR
+	 pYvCNyGwlVOefZFTNpolSdSuNSjuFe7njP1+UlEZpSk8kPfgm76EkmfrAe6B/SpQk3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDz6aZcU;
-	arc=none smtp.remote-ip=95.215.58.155
-Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVy8kDmZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FA3606A31D
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 15:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE57606A31A
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 16:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDz6aZcU
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1+hEV+j9iQeU1bjWThxMqGBMr5Lnz0BAFRf+q/hMdyE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796918397; v=1; x=1797523197;
- b=pDz6aZcUJ1BMNw0KrfMyqxOOdJ/92a9OGJGaTX91NF87mQoGDijYpP2Q8JRP4tWTdkNfDZ+4
- nHrIfsNxsFphxG4cYqW2UCDJ3u5WFzaVJtDwaBoZMFf5yViwrSFygwlWa/QMd0wpg4gzBeAhZL3
- NsGrnBMHUSUPC8iLyRLRZeH8=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a56a615717f1bf3e;
-	Thu, 10 Dec 2026 15:59:57 +0000
-X-Mizu-Trace-ID: a56a615717f1bf3e
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 15:59:56 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: linuxsatellite@gmail.com
-CC: akpm@linux-foundation.org, axboe@kernel.dk, kerneljasonxing@gmail.com,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] relay: set buf->cpu before relay_open_buf() can fail
-In-Reply-To: <20261209.relay-buf-cpu-v1@kernel-lab>
-Message-ID: <C6929BC3-C977-4B5D-9CCC-AD03DF614BC3@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVy8kDmZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31C11F00A06;
+	Thu, 10 Dec 2026 16:04:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796918670;
+	bh=WLHgLyD0dYMFYkjsWp/uIuc1KvS/U3p924IwuNcTioM=;
+	h=From:To:Cc:Subject:Date;
+	b=BVy8kDmZbWZ49EWUFnFM20kSUkZM3tnj/ZRFharR0Dfep5jH9Yyy4mRd3ReWTB6Xj
+	 HMJtfQlmI0mhmucs0/vTxCqSKpheNUSo4x7TuoR6gKacMypauGiTrodm7arh8+Ip2a
+	 BBN64+zdEPjuq9RQ6A8VMSshWcRVBRnRKOIBJKZM10Jz57PpUS2KvDTt0iak0Qt9qK
+	 fVOg53CheSho9jiCuxEyzsytXB5rgJzWeg0kUIUhF4TjVtLx/oA2fB8mJ3zaQni8/O
+	 VrG+PCi0HCOx2Gb7Cb5Y1PtqsEDu/P9S9e6qSZms2bqPcCFUsIMg4GVozJ2fjvgKAB
+	 vrLvE4/gV+inQ==
+From: Yu Kuai <yukuai@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>,
+	Tejun Heo <tj@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>
+Cc: Yu Kuai <yukuai@fygo.io>,
+	linux-block@vger.kernel.org,
+	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Ming Lei <ming.lei@redhat.com>,
+	Tao Cui <cui.tao@linux.dev>,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Song Liu <song@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>
+Subject: [PATCH v5 0/4] blk-cgroup: store blkcg in bio before blkcg_mutex conversion
+Date: Fri, 11 Dec 2026 00:04:08 +0800
+Message-ID: <20261210160412.1005619-1-yukuai@kernel.org>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -63,94 +79,181 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 9 December 2026 20:45:46 GMT, "Björn Bärtschi"
-<linuxsatellite@gmail.com> wrote:
->relay_open_buf() only sets buf->cpu once the buffer file has been
->created. If creating the file fails, the error path calls
->relay_destroy_buf(), which clears chan->buf[buf->cpu] - with buf->cpu
->still 0 from the zeroed allocation. When this happens for CPU 1 or later
->during relay_open(), it wipes the pointer to the CPU 0 buffer that was
->already set up. The free_bufs loop in relay_open() then skips CPU 0, so
->that buffer and its file are leaked.
->
->For blktrace this leaves debugfs block/<disk>/trace0 behind after a
->failed BLKTRACESETUP, and every later setup on that disk fails with -EIO
->because "trace0" already exists, until reboot.
->
->The same error path is reached from relay_prepare_cpu() when a CPU comes
->online. There it clears the CPU 0 slot of a channel that is in use, and
->the next relay_reserve() on CPU 0 dereferences NULL. With blktrace set up
->while CPU 1 was offline, a failed allocation while onlining CPU 1 followed
->by BLKTRACESTART crashes in relay_blktrace_event():
->
->  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
->  RIP: 0010:relay_blktrace_event+0x153/0xc50
->  Call Trace:
->   trace_note
->   blk_trace_startstop
->   blk_trace_ioctl
->
->Set buf->cpu right after the buffer is allocated, so the error path only
->clears the slot of the CPU being set up, which is still empty.
->
->Tested in QEMU (2 CPUs, KASAN) with fail-nth fault injection, stepping
->through every allocation: on BLKTRACESETUP, before the change a failed
->kasprintf() for the "trace1" file name leaves trace0 behind and the next
->setup returns -EIO; on onlining CPU 1 with a channel open, the kernel
->crashes as above. After the change no file is left behind, and all
->failed CPU onlines, including those failing inside relay_open_buf(),
->followed by tracing on CPU 0 complete without a crash.
->
->Triage, the reproducers, the patch and this changelog were done with an
->AI coding assistant (Claude Opus 5.5). I reviewed the change and re-ran
->the tests above.
+From: Yu Kuai <yukuai@fygo.io>
 
-why not just do under --- ???
+This is v5 of the preparatory series for the blkcg_mutex conversion
+proposed in the related series [1]. That conversion moves queue-local
+blkg topology synchronization from q->queue_lock to q->blkcg_mutex,
+which is awkward while bios directly store queue-local blkg references.
 
->
->Fixes: 23c887522e91 ("[PATCH] Relay: add CPU hotplug support")
+Storing a blkg also ties a bio to one request_queue. A remapped bio must
+drop that reference and recreate the association for the new queue even
+when no blkcg policy needs it. Dying blkgs add another complication:
+they disappear from the per-blkcg lookup tree before all pinned bio
+references drain.
 
-/Shrug
+Patch 1 fixes disk rebind to wait until all old blkgs leave q->blkg_list
+before setting up new blkcg state, rather than only waiting for
+q->root_blkg to be cleared.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Patch 2 makes request_queue the authoritative lookup owner. A
+queue-owned rhashtable keyed by the blkcg CSS ID keeps dying blkgs
+discoverable until their references drain, while q->blkg_list remains
+available for ordered walks.
+
+Patch 3 stores and pins the queue-independent blkcg CSS in each bio.
+Queue-local blkgs are created lazily by policy users, then pinned until
+the bio changes devices or releases its cgroup state. Completion and
+accounting paths which do not create a blkg remain lookup-only.
+
+Patch 4 moves async bio punt state from blkg to blkcg, so punting alone
+does not instantiate a queue-local blkg. A temporary CSS reference
+protects enqueueing against concurrent submission and completion, and
+CSS teardown waits for the punt work before freeing the blkcg.
+
+Known limitation: lookup-only accounting still skips non-root I/O if no
+policy has instantiated a blkg. This can leave io.stat empty on an
+unconfigured device.
+
+Changes since v4:
+
+  - Rebase the series onto for-7.5/block.
+  - Add the disk-rebind fix [2] as patch 1. The three patches from v4
+    are now patches 2-4.
+
+Changes since v3:
+
+  - In patch 2, have blk_cgroup_bio_start() look up an online blkg under
+    RCU and hold a temporary reference for accounting.
+  - In patch 2, dm may restore bi_flags without restoring that reference,
+    instead of fix this problem in dm, drop the blkg pin after
+    blk-throttle for bio-based drivers. This is safe because
+    blk-throttle is the only policy and blkg is not longer needed.
+  - Add Nilay Shroff's and Christoph Hellwig's Reviewed-by to patch 3.
+
+Changes since v2:
+
+  - Rebase onto the latest for-7.4/block branch.
+  - In patch 2, release BIO_BLKG_REF after bio accounting and before
+    entering a bio-based driver's ->submit_bio(), instead of filtering
+    the flag in dm_bio_record(). Add Nilay Shroff's Reviewed-by.
+  - In patch 3, replace scoped spinlock guards with explicit
+    spin_lock()/spin_unlock(), drop the redundant teardown check, and
+    rely on zero-initialization for async_bios before publication, as
+    suggested by Nilay Shroff and Christoph Hellwig.
+
+Changes since v1:
+
+  - Rebase onto the latest block-7.3 branch.
+  - In patch 2, require every blkg rhashtable lookup to run inside an
+    explicit RCU read-side critical section. Annotate blkg_lookup_any(),
+    blkg_lookup(), and recursive wrappers with __must_hold_shared(RCU)
+    so Clang thread-safety analysis verifies the contract.
+  - In patch 2, exclude BIO_BLKG_REF from the flags saved by
+    dm_bio_record(), since restoring an ownership bit cannot recreate
+    the associated blkg reference.
+  - In patch 3, use scoped spinlock guards for async_bios and annotate
+    the list with __guarded_by().
+  - Add Nilay Shroff's Reviewed-by to patch 1.
+
+Changes since RFC v3:
+
+  - Drop the RFC prefix.
+  - Add Christoph Hellwig's Reviewed-by to patch 1.
+  - Add Tao Cui's Reviewed-by to patch 2.
+  - In patch 2, relax blkg_lookup_any()/blkg_lookup() to also allow
+    q->queue_lock as an alternative to the RCU read lock.
+
+Changes since RFC v2:
+
+  - Drop the old patch 1 and send it separately as a bugfix for 7.3 and
+    -stable, as suggested by Christoph Hellwig.
+  - Rebase onto the latest for-7.3/block branch.
+  - In the new patch 1, note that the remaining q->blkg_list walkers are
+    cgroupfs/sysfs slow paths and can move to rhashtable iteration after
+    the queue_lock-to-blkcg_mutex conversion.
+  - In the new patch 1, explain the list_empty case in blkg_release(), and
+    add an RCU lockdep assertion plus documentation that blkg_lookup_any()
+    does not acquire a reference.
+
+Changes since RFC v1:
+
+  - Add patch 1 to wait for every old blkg to leave q->blkg_list before a
+    shared request_queue is rebound, instead of treating root_blkg == NULL
+    as completion of asynchronous blkg teardown.
+  - Add patch 2 to replace the per-blkcg radix tree and lookup hint with a
+    request_queue rhashtable keyed by blkcg->css.id, as suggested by
+    Christoph Hellwig. Keep dying pinned blkgs in the hash until
+    blkg_release() so bio-owned references remain discoverable.
+  - Fold the v1 helper-only patch into patch 3, as suggested by Jan Kara
+    and Christoph Hellwig, and make bio_blkcg() naturally return NULL for
+    an unassociated bio.
+  - Rework patch 3 so blkg_lookup_create() acquires the bio-owned
+    reference, falls back to a live parent when creation or tryget fails,
+    and updates bi_blkcg when the returned blkg belongs to an ancestor.
+  - Make bio_blkg_lookup() lookup-only: it returns NULL unless BIO_BLKG_REF
+    is already set. Use bio_blkg() in the BFQ and IOCOST merge paths which
+    may need to create a blkg, while keeping blk_cgroup_bio_start() and
+    completion paths lookup-only.
+  - Move CSS online-reference handling into
+    bio_associate_blkcg_from_css(), including fallback to the root blkcg,
+    so bio_associate_blkcg() does not take a redundant reference.
+  - Keep the v1 async bio punt conversion as patch 4 and document that
+    async_bio_lock protects async_bios.
+
+Previous versions:
+  - v4: https://lore.kernel.org/r/20260920092351.2434283-1-yukuai@kernel.org
+  - v3: https://lore.kernel.org/r/20260918041744.1526924-1-yukuai@kernel.org
+  - v2: https://lore.kernel.org/r/cover.1789237876.git.yukuai@fygo.io
+  - v1: https://lore.kernel.org/r/20260823133045.970199-1-yukuai@kernel.org
+  - RFC v3:
+    https://lore.kernel.org/r/20260818070641.756747-1-yukuai@kernel.org
+  - RFC v2:
+    https://lore.kernel.org/r/20260811064744.1139446-1-yukuai@kernel.org
+  - RFC v1:
+    https://lore.kernel.org/r/20260804065313.2092022-1-yukuai@kernel.org
+
+Related series:
+  [1] RFC v2 blk-cgroup: protect blkgs with blkcg_mutex
+      https://lore.kernel.org/r/20260724123037.3004560-1-yukuai@kernel.org
+  [2] blk-cgroup: wait for old blkgs to leave queue before disk rebind
+      https://lore.kernel.org/r/20260818065823.753357-1-yukuai@kernel.org
+
+Yu Kuai (4):
+  blk-cgroup: wait for old blkgs to leave queue before disk rebind
+  blk-cgroup: use a request_queue rhashtable for blkg lookup
+  blk-cgroup: store blkcg in bio instead of blkg
+  blk-cgroup: move async bio punt state to blkcg
+
+ Documentation/admin-guide/cgroup-v2.rst |   2 +-
+ block/bfq-cgroup.c                      |  18 +-
+ block/bfq-iosched.c                     |  19 +-
+ block/bio.c                             |  25 +-
+ block/blk-cgroup-fc-appid.c             |  10 +-
+ block/blk-cgroup-rwstat.h               |   2 +-
+ block/blk-cgroup.c                      | 384 ++++++++++++++----------
+ block/blk-cgroup.h                      |  89 ++++--
+ block/blk-core.c                        |  17 +-
+ block/blk-crypto-fallback.c             |   2 +-
+ block/blk-iocost.c                      |  12 +-
+ block/blk-iolatency.c                   |  11 +-
+ block/blk-ioprio.c                      |   2 +-
+ block/blk-throttle.c                    |   3 +-
+ block/blk-throttle.h                    |   2 +-
+ drivers/md/bcache/request.c             |   2 +-
+ drivers/md/dm.c                         |   2 +-
+ drivers/md/md.c                         |   2 +-
+ fs/gfs2/lops.c                          |   3 +-
+ include/linux/bio.h                     |  26 +-
+ include/linux/blk_types.h               |   9 +-
+ include/linux/blkdev.h                  |   2 +
+ include/linux/writeback.h               |   2 +-
+ mm/page_io.c                            |  13 +-
+ 24 files changed, 407 insertions(+), 252 deletions(-)
 
 
->Signed-off-by: Björn Bärtschi <linuxsatellite@gmail.com>
->---
->Found while testing error paths of blktrace setup [1]. Both
->reproducers (fail-nth based, the second one needs CPU hotplug) are small
->C programs; they follow in a reply to this mail.
->
->[1]
->https://lore.kernel.org/all/20261203194013.1458370-1-linuxsatellite@gmail.com/
->
-> kernel/relay.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
->
->diff --git a/kernel/relay.c b/kernel/relay.c
->index 62b059ff2759..c8b6b8a9403a 100644
->--- a/kernel/relay.c
->+++ b/kernel/relay.c
->@@ -388,6 +388,7 @@ static struct rchan_buf *relay_open_buf(struct rchan *chan, unsigned int cpu)
-> 	buf = relay_create_buf(chan);
-> 	if (!buf)
-> 		return NULL;
->+	buf->cpu = cpu;
-> 
-> 	if (chan->has_base_filename) {
-> 		dentry = relay_create_buf_file(chan, buf, cpu);
->@@ -403,7 +404,6 @@ static struct rchan_buf *relay_open_buf(struct rchan *chan, unsigned int cpu)
-> 			goto free_buf;
-> 	}
-> 
->- 	buf->cpu = cpu;
->  	__relay_reset(buf, 1);
-> 
->  	if(chan->is_global) {
->
-
---- Thanks!
+base-commit: 5efde7da12992ad3b1196a9e850e0fba71fdfdda
+-- 
+2.51.0
