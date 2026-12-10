@@ -1,70 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914736;
-	b=E14kV5uSVgnh+UjO1KtEqPG4mEKPPn5cQ+7VCi/6L4IL++N11aHCfIVsnekZfsmQBiul
-	 yhQd3NRQgkWtEAES5qLrsKfnYEWSKqXNwtEup67WDwReKBIeSuSHcbwe3bypSlKJ4vX5o
-	 Bs391dihWX9I17/sVUr4dVkL5vVDbvblcR0ShkH6wJGgOreeZdsvCrahx4of+91NcdlSc
-	 la13hBzqm0OhdYBVshdpF7tufABkFWUI9JcnSke4hjC+CbII7cFPxHSIephmCDPp9gGvV
-	 G2FPz9z3zfCQ5K+ghweJUKeVVDXguAT02EtwTxaIV4r9B3u+cZ3L2YKZODOny23eEWw==
+	t=1796914910;
+	b=fyOT5PWSM8hF9hxb+ZrztBVG+Ct0Ok4g0V3l5goPt27qx2KBUU0AsCqAYjRA0UJwYnvi
+	 VMCecDfk1bR0GXADX+KGCQ0Gpx3Hh9iCHzmIIBF1Z7X+BSvV0kvmhLH2XyACsN277uKZb
+	 fAVnW+TGnatUn0YTJhxToVwu0a62aE24DK4b2FTnOXEiMJsNZ4vHeVYCNCe/Ig4NU6aMW
+	 Xe1BjJevQOVFRiGYLpBcYfG7l5ce0/sJYNMMcn6GBLhujInPYnz3/4xbwGC1DEJYd8u+T
+	 Sbhha1VUsRD7nA4UUOqQWuhb9j9fqEAe2kqf9NM9sB9XtuE2BXoiFtOmiqHJ+USWmXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914736;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Reply-To:Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KVhnztOKScQewwLT2SHRBWYHwXEbYace+2hg7iIGdjQ=;
-	b=UxRuTtpBSPN1SDTe7GoXVatfoZynVDl+4lV+7xpqQdyHMV8FERb7ne7s52AsLQ7LZQaO
-	 ss+n8+GNn0Pn80CRbpWhc8g5yCEhymoeEQPnKOYtealgt5KT8NyiHv3etYo35QoimKl8m
-	 f0boBJ93puiyQbbOsMQ3DstaxagDwsgNr0tA189Uz6wwXP+341AduJD+7bOxZWalK41vW
-	 4biEThIjfzq5XhyvdZyU5The3plqdeMnhoYfTn8aXS/eRTW8CldwbUKrbs7teluZuTPfR
-	 epnWDdgzKtiS7hFXATGs8rJ2nnMJP1JHX/+SYLY2o7lqM00r2tftNUhIylQHwwRa4wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=Z88tT/e7KHAxRtPjYfl6k30rUF1iHOWW9xww2lwz6Bw=;
+	b=MJXP2kNStEcwuldqeKOZ9SZrKp67p4uxSI9AKtNLuihKxluSTKcOPQgc3yoQ9HL1sMbG
+	 /AR+z3XaDPYwNuc0UnqRPAMy57aObqe28Tz41nHry4+RIgKHOrljW1yxt+vl0POl/jf1Z
+	 KXExxHC9Z1doj63KfB/aQSKPKFYK15d7XXE8bcSd0OFTQ20A+dG8iM/obwT98jXDbUaw6
+	 FrNpYV283hxVt/9gqtIUBZvK/URgsEZ09h/HyM/sl2Ck8PhdCQqlILrOJMQupXYTQcMXs
+	 9twYiy6DGagK9Q3ejdk0CcVeDNyRIEfEZYPcsEgwWhcCrt9rfkvm2OrlSRyhiaP4g8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="o3/6E0ll";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79AAF606A691
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 14:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79AAF606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5552751333so346851466b.3
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 06:58:55 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B2D606A334
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 15:01:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B2D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=o3/6E0ll
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1516658f8f.2
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 07:01:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796914907; x=1797519707; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z88tT/e7KHAxRtPjYfl6k30rUF1iHOWW9xww2lwz6Bw=;
+        b=o3/6E0llIYaN4ObJHKPj/lJ8ERgof19H6t9tizCem6X+SmIBvmrtl61hhin2RFEyZA
+         WH7XxoIj3tK/eu+J17rI3ypcEXFYMG7OYyIyOC6uUeCxDgqfll0KVMSVHqbQ94YHx2WL
+         WAGeOwhp7UzGaeOOj3vnjlHnWtU4ujE1Myrt2yul98FifLgIr/uCchBROdJaUSXUUh/Q
+         QAe8Pw6Zni7f7xrvMLgHpiqB9DFlVoZwIOMpT8xAMBffjn4T1Q51Af1VLLgNIc9ftx6E
+         l9YdBfKbJjSsJBaF9wWA4xCTMUwWzQBXPaoIOs8yoRLjJmV5q//tcC6ov4qkdMfi7qpl
+         gbbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914734; x=1797519534;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:reply-to:user-agent:mime-version:date:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KVhnztOKScQewwLT2SHRBWYHwXEbYace+2hg7iIGdjQ=;
-        b=j2SDYAMrlSXGsgH9pUZXji4DdgUimI7qdnmiNY+hBOBEKgwdKjcEIKOZLOXasyP3pf
-         sERcvXOvGhVkLldIHgZURbLEr7VtO2dcKHyRaTIm96MTEDxAsbGUGHf0tYRTKLYFwIRR
-         68IiVceKxMbNWoq/uUksmnONsXOgg5hjtpSYF8BcNWDN/scl13npjXBB0peTMgKcJBzp
-         ScuewGu1boS4mIl8xuTBqyRpO7nii3Xzzy/0L+Ck/67gkKlCiWzXu8N8dHuelga9i13H
-         lRT+tb52vvRbMI5AVqS+ZQTlPzsBi4bgwjGsL3EtJal+QS97q121EkQp26mZwZh42f7L
-         RT5w==
-X-Gm-Message-State: AB4q+uHfcH4tItIxmtAh/9ozafejKgLf9WieTHbAYog4PmXkfllvOIH/
-	7M+Uk4Z3iszLdR/Nho/lYnfwoeRNfIMlvPgb6XI2YVt6YZiosX2pRMXRIXuQLg==
-X-Gm-Gg: AZFdTZcykQOh0rEtwDJ4Qj4cQA1T6GNylVXnd7jPz0DQ5kjtx/aszMEM9wBPWWCcu4v
-	sVmqxm52ayYPDrj/SB9F5RULj602QI+K2fyKwbjx2WgL+mEcqLhsN2kp/hjuEopPVdoOZqs5rEG
-	xlKaGVnCwlPKoJDfjuBsDgTO63xIMomKCbgHr9uqXng5iLKsjOlQ1lnC0TL/32tMKLvCjeMh+kv
-	oXPh9W89p0gBX/af8IIx50U34I/pzTVFZ/VhxRw+U/bkdAlC9kOEbnbbbpXsM3vt/RhDR48JaJ1
-	M1Ouq2Ye8Hl/w+Ni1kaP81NYcRB/AYZVhOCnGSzth2wWAqeNPVj4qNFOaVS8NXJgExX2l8LOdBC
-	muZPS0TXW5X1joF3/IBmJX8pmEKJNhsxlYEUsEmjsHpWgPdi2N5rzT744ZHQ/ftyJD3GyfxJ6KU
-	qLGQbYb5vIbqDZEAdbXeechtjo2we4kFr9oa28mRIdRzzHu5zq7lv8EFFOinY4XXTBhQojjDZFs
-	6N2Xj0Hx+ka25b77AACdsEw+DtxJgE0k6dyewMzgbFZehxzjhcSYURPIVQcqwEMfwNjcE2M9/2D
-	YRVS/4dQkbNI8oPICZe8tcgekAvzHIOjgVSiWUp1VE95KU/vGQ==
-X-Received: by 2002:a17:906:7952:b0:c31:8cfe:9a25 with SMTP id a640c23a62f3a-c559644baf0mr491207766b.9.1796914733577;
-        Thu, 10 Dec 2026 06:58:53 -0800 (PST)
-Received: from [10.68.32.41] ([5.194.175.168])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7c19sm203568166b.34.2026.12.10.06.58.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:58:52 -0800 (PST)
-Message-ID: <304fa102-1818-4cce-a10e-87a9c385d943@linux.com>
-Date: Thu, 10 Dec 2026 18:58:50 +0400
+        d=1e100.net; s=20260707; t=1796914907; x=1797519707;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z88tT/e7KHAxRtPjYfl6k30rUF1iHOWW9xww2lwz6Bw=;
+        b=2b7r9IDclh5AHaAJWyQWIckiLvTm3B8lH5x/XuHkauYpHuaR4pElBaSesZWJWEu77C
+         +y4+4Om3XrL2qrTkc/foVZV6r9rsVLbbQbzLAHjB4eLGoMWbVF51Z2WfAHYxiaB0EuAq
+         vIcGbmzR6sdzWxX5Ulz+YQ8CTQAwXajyg6o2M69oli7MlhQX8on5tK4aK68kWo3i3w/m
+         mrEXbRw6WVBVvzNjOxRqdEuC7XBqHh8403z30x+TVQ9Q8BFEc8k1BEpDLndPS877dlcV
+         bbWEd4Jc6VXR6zHaZHV1NrmkY70D20w40b3QdAvze+2vU/qByrYrVSs+OxRhq3Mz4WEp
+         LZpQ==
+X-Forwarded-Encrypted: i=1; AL+hErERXMkRSShID/NTcFQEvLTnoF2AH3suJLuxHk0zbtSEVYUWXujpMqFqxi6lbQzDu4E9D6JlxUBVGQfrUg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlzVkwtOU3OoIUVycpcgMEKfuxmmqJb9Jb/to0iTieuoQaUJPm
+	LgNEB4QvV7EWoPFwQ73TsFyHDA3GHWteI/vwIcDc2G42WyzMkyUTxU271DYct0KS65g=
+X-Gm-Gg: AZFdTZf+nx0AiRgWd5GkhEiosrlrLcopE9MjjZP4KixB7ApI0SSSpNU88bwAHPTqK5g
+	yVZ1F/FCfncBbzT3LkzB/7fxAB9leGWVxhCf8eqQYq0imfNr+Xi2oFODau04b0v918bpTooOu2N
+	7eszkDrcKBr6IzlpGeAcBLdpPNlhVrKoLaEte9se44mONIF8gpjyLHfx56r25x5jIGl9fU7Ht8F
+	/Fdb+EOuEvHQhbyz0PxOs4SfGf67XyC5MAHNFEsxjNrCzNs1qnOAcNM4EuWnbJROejpjL77GPFQ
+	r9ZEir7aqd9pSDE613kfmy019s8FLmHFJ2uFsY6fcjCI5guQ5sikQL3QlJziyBVWsfAB3df8DYH
+	3lJjt0CH8c+tkORMI5VqrietbBU9OPICLcRlta8ybAjTQmztEeY/YHmahe7DX353/+mgl0q6iB3
+	mpEY6XLpFmutooL35HWQc1uS3i3lxQA86nXVlkCuI4nwWyTBqOtv1Jozm9ZpBueVAe5FN0Zd5iK
+	eXDi5lw/lstYSrpXZl+lCq0vDJ5tqL6I41k/nPmlj1ARymrXdnL+xtxAA9gvQ66a9gE9ZsAQInG
+	EVP4VYJdCzbPclIpm16oxPAYXdxyr85+LrkNJb07gIn7IUfluU4O1xnE5Jns0YVgBRgJ0N5+
+X-Received: by 2002:a05:6000:4517:b0:4a6:ad0e:6cd4 with SMTP id ffacd0b85a97d-4e04d625286mr8453060f8f.48.1796914907056;
+        Thu, 10 Dec 2026 07:01:47 -0800 (PST)
+Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5d60sm14620656f8f.16.2026.12.10.07.01.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:01:46 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -73,93 +87,66 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: efremov@linux.com
-Content-Language: en-US, ru-RU
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org
-From: "Denis Efremov (Oracle)" <efremov@linux.com>
-Subject: [GIT PULL] Floppy updates for 7.5
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 16:01:44 +0100
+Message-Id: <DNH56771HJG4.YXR5FS827LTF@linbit.com>
+To: "Weiming Shi" <bestswngs@gmail.com>, "Philipp Reisner"
+ <philipp.reisner@linbit.com>, "Lars Ellenberg" <lars.ellenberg@linbit.com>,
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+ "Jens Axboe" <axboe@kernel.dk>
+Cc: <drbd-dev@lists.linbit.com>, <linux-block@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <co+4618907cccdeffa@bugs.sh>, "Xiang Mei"
+ <xmei5@asu.edu>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] drbd: keep discarded packet size unsigned
+From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
+ <christoph.boehmwalder@linbit.com>
+X-Mailer: aerc 0.22.0
+References: <20260927142033.297349-2-bestswngs@gmail.com>
+In-Reply-To: <20260927142033.297349-2-bestswngs@gmail.com>
 
-Hi Jens,
+On Sun Sep 27, 2026 at 4:20 PM CEST, Weiming Shi wrote:
+> Packet lengths are decoded into an unsigned int, but
+> ignore_remaining_packet() stores pi->size in an int.  Values above
+> INT_MAX therefore become negative; min_t(int, ...) preserves the negative
+> value and drbd_recv() converts it to size_t, allowing the receive to
+> overrun the 4 KiB rbuf.
+>
+> Keep the remaining size unsigned and clamp it as an unsigned value so tha=
+t
+> each receive is bounded by DRBD_SOCKET_BUFFER_SIZE.
+>
+> A KASAN reproducer reported:
+>
+>   BUG: KASAN: slab-out-of-bounds in _copy_to_iter
+>   Write of size 32672 at addr ffff888027129000 by task drbd_r_r0/5002
+>   Call Trace:
+>    _copy_to_iter lib/iov_iter.c:197
+>    simple_copy_to_iter net/core/datagram.c:521
+>    __skb_datagram_iter net/core/datagram.c:435
+>    skb_copy_datagram_iter net/core/datagram.c:537
+>    tcp_recvmsg_locked net/ipv4/tcp.c:2846
+>    tcp_recvmsg net/ipv4/tcp.c:2949
+>    inet_recvmsg net/ipv4/af_inet.c:896
+>    sock_recvmsg net/socket.c:1159
+>    drbd_recv_short drivers/block/drbd/drbd_receiver.c:322
+>    drbd_recv drivers/block/drbd/drbd_receiver.c:331
+>    config_unknown_volume drivers/block/drbd/drbd_receiver.c:3624
+>    receive_SyncParam drivers/block/drbd/drbd_receiver.c:3671
+>    drbd_receiver drivers/block/drbd/drbd_receiver.c:5366
+>
+> Fixes: 4a76b1612f35 ("drbd: Map from (connection, volume number) to devic=
+e in the receive handlers")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+4618907cccdeffa@bugs.sh>
+> Assisted-by: LLM
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
 
-Floppy updates for the 7.5 merge window, based on your for-7.5/block branch.
+Looks correct, thanks.
 
-Please pull
+Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
 
-The following changes since commit aa7014f8d7565cfea117eac36a5de0a05eba65a4:
-
-  cdrom: fix brackets (2026-11-09 14:41:45 -0700)
-
-are available in the Git repository at:
-
-  https://github.com/evdenis/linux-floppy.git tags/floppy-for-7.5
-
-for you to fetch changes up to d4f804348d99f6b79066f593a67d585ac0fc4fd2:
-
-  floppy: fix copy_buffer() OOB access due to ignored clamped size (2026-11-24 00:19:49 +0400)
-
-----------------------------------------------------------------
-Floppy updates for 7.5
-
-Fixes for long-standing floppy bugs, a clang build fix and two
-cleanups:
-
-- Select the FDC before arming the timeout work, from Cen Zhang.
-  With a short user-configured timeout, floppy_shutdown() could act on
-  the previous controller's state or race the update of its reset flag.
-
-- Copy only the clamped size in copy_buffer(), from Kanishka De Silva.
-  Since 5.18 the memcpy_{to,from}_bvec() helpers copied the whole bvec,
-  which could run past the end of the track buffer when a transfer was
-  clipped.
-
-- Avoid unsequenced accesses to jiffies in show_floppy(), from Nathan
-  Chancellor. Recent clang warns about them with -Wunsequenced, which
-  breaks CONFIG_WERROR=y builds.
-
-- Fail the open when floppy_revalidate() fails. An interrupted
-  lock_fdc() or a failed page allocation let the open succeed without
-  the disk check.
-
-- Take floppy_lock when floppy_queue_rq() reschedules the timeout.
-  It has called __reschedule_timeout() without the lock since the
-  blk-mq conversion.
-
-- Fix the message of floppy_set_flags(), which printed the wrong flag
-  value and said "Setting" when it cleared the flag.
-
-- Remove usage_count and is_alive(). The counter has been 1 whenever a
-  disk exists since 2.6.18, so its checks never fire. is_alive()
-  reported "timeout handler died" during normal FDC handovers and could
-  not detect a real hang.
-
-Tested in QEMU with a floppy test suite (fdutils/mtools/dosfstools
-workflows, compat ioctls from 32-bit userspace, concurrent I/O and
-media changes) on KASAN and KCSAN kernels, and with Bochs' FDC model,
-with no new warnings.
-
-Signed-off-by: Denis Efremov (Oracle) <efremov@linux.com>
-
-----------------------------------------------------------------
-Cen Zhang (1):
-      floppy: select FDC before arming timeout work
-
-Denis Efremov (Oracle) (5):
-      floppy: fail the open when floppy_revalidate() fails
-      floppy: take floppy_lock when rescheduling the timeout in queue_rq
-      floppy: remove usage_count
-      floppy: remove is_alive()
-      floppy: fix the message printed by floppy_set_flags()
-
-Kanishka De Silva (1):
-      floppy: fix copy_buffer() OOB access due to ignored clamped size
-
-Nathan Chancellor (1):
-      floppy: Avoid unsequenced accesses to jiffies in show_floppy()
-
- drivers/block/floppy.c | 68 +++++++++++++-------------------------------------
- 1 file changed, 17 insertions(+), 51 deletions(-)
+Thanks,
+Christoph
