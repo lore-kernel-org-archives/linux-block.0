@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924108;
-	b=wkDs1TkYRi16OzmhGwJ4BV2gbVqQ5ZsvuPj4M8iaUfw7f2b4/sX9jwdwiqSmdSCwdzZN
-	 aJ8nvU1R6NkZ2cZhJWizReOiGV4q1gWBZxQmlQlsG7zPBg31vfGuKlSJzdSkwxHLBjxyf
-	 8gRbPhwC7Qj7uvvSTPrkOK7+TEKVuMWyZgArKVe1awO2TTmJkaT5w8mSjZpkcN2gwlgCT
-	 YM7CDRO0x+IslB48oN25xa+Ic166KaGjqbFdIEqiwSoeem6HXv5OXTHYV5jvTGKw2oZGo
-	 Jf/czhC/a7J8c2+PJ+pefQ2KNfzdPYI+A9gKTZkLIgZXdY4MPTZ6TXd85oewID9m7ag==
+	t=1796934620;
+	b=VhJ9uY1tDQz8mhEfGf7p93cEACEgFSQ2PyuuPFpPuv+52bSDYXrhDnBF26v28BfwZJks
+	 Ng5ZonB4KGzG5g253v0J0dxzV3bpPhjkyQtM7X3Zh54iD523tA98+/uMSB0QxWaZxRQIY
+	 dRLq+qdB04Upc5++NaWa628gU7nob2C5nyWrLe9/yvRfq85i9SW66DKav9MQJoqv11t4v
+	 xiR6inCQnEVLLEUVOyaIXAoYVAzBenWPfU+GeegGELY3C5whlo0xyrNwOkSverbs10h0z
+	 BJwWV0PQLuZoWAMsKnRIslE5tcKfYK/cJNe6nOx+r3YPh3PdMayfxTwig5dMnZxMZfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924108;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oSJWvBpnegIamyJCXzplXaDlnbi9WIq91uxIXGHKxKk=;
-	b=qOGmHvs9Yi99WqpZi5d5iSw5GmnWxcePZXJ5TVssnKI1PC/7JyfnQ2BAsDlXOqmtWynW
-	 OeQU4NlAJ32kH4Zw2NeP4ka/05Qv04prLkttgZ1ghJ/byZYQfESn/3PuCbPv5KV79dlCS
-	 ddBMg674oljs0t5aqZ3yL9d+uegs2vxkS4nkHM2MHOzyvBJL72dcxpl5AXeqN/g8BG+Es
-	 VcIscnaAr3app+olayuxRGmyeq1mgHH6Ca5PYrpWCvk/49XqWb3njlGOYYkXgJ5IewoFE
-	 Xoh5QfMWlEcvflJCdWfEwsqWSe0YFfQNW6Kn+YZYpdRmP1qhIzhrqh4pEJsYQzEgYZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934620;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=L/j9Jw0iTSIVIALTpGzlbrXIo3rcSVP/J4M8GADXkoE=;
+	b=OA8PQ2N+ssIXIK97wkJKyXf9TxTk49Eu4+iwjNdYSQfuugCpr2dCzgA4JsxiC+yPgek9
+	 0Nr2jKigmWDNGrQEVeUbG2G8QqWnEAU1BdR59P3b7CcCYiAoGjxQ6hH9TPzQNYnWCDun+
+	 l8+nY5o0oUDoq/aZS4JxFmzg1JT+kRvgnGtcGyjJJ+n/NsQWKWZepu8rIb9l4i8a11ccy
+	 cA+eTdWPv3flJB8bb8C+O9+13UMIdg5iTPEhfocb4BSUlGBduXR3c9u9R5/NB3rIp0GIr
+	 IoIOARXk90DV7hqoCWcQgIKsLD7fdcPdAYVLjAEvDCNLQlP5zWCOMnEeapHG6VCGlSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vWwtwbHy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRMR596R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FAD606A31A;
-	Thu, 10 Dec 2026 17:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F3FD606A31D
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 20:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vWwtwbHy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BC411F0092B;
-	Thu, 10 Dec 2026 17:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796924107;
-	bh=oSJWvBpnegIamyJCXzplXaDlnbi9WIq91uxIXGHKxKk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=vWwtwbHyD8i1oy4uWXAtcKIZmcVgTmhpZ8sWHPNiAYXIQzHvtNWRjNbFryyiSXGO1
-	 EdbgpP6VUK95L2ytXzLkgNrtK/kGhrufPUEcT/swq4RLy3YGoDsvyKvwjlI4gNu9TJ
-	 4lpkgtX3g8pwOWnquEgBmGD2ghrP7OB4sKSSfQ3M=
-Date: Thu, 10 Dec 2026 09:35:06 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: =?ISO-8859-1?Q?Bj=F6rn_B=E4rtschi?= <linuxsatellite@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Jason Xing <kerneljasonxing@gmail.com>,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] relay: set buf->cpu before relay_open_buf() can fail
-Message-Id: <20261210093506.37a6681293c713a95ab92ad2@linux-foundation.org>
-In-Reply-To: <20261209.relay-buf-cpu-v1@kernel-lab>
-References: <20261209.relay-buf-cpu-v1@kernel-lab>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRMR596R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04D9D1F00936;
+	Thu, 10 Dec 2026 20:30:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796934620;
+	bh=L/j9Jw0iTSIVIALTpGzlbrXIo3rcSVP/J4M8GADXkoE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=LRMR596RQhkgKr1IXfmdOEy2FaTWyQwu10F1RC5uzyX2AXov/MWYOXwuw8z3ycqJh
+	 ZOdpyjAO+FNnm4/9V2lZOr5B+7EobuZfv0lV3D5gyxQIQj9ucWQXLadE/iWZ+wAER0
+	 VgDu90FZ6FlyATuINjCp8bMPY7+LxDiVlTV9zLvQ0KiAC9GEFGnfLwRcp/oudBPufG
+	 s38wto6lIN3ro443FrrfhYDg73mNnXRc1FnuYm/AL5Mykg3z8TyPyculN0pmtJvBv1
+	 Um5mBI/eEKaS+QrOtCBbj0qQzi3XZZhRmLBTqRJvgjZS24GHZhuqdMsxwCj69g4iAo
+	 Rw2iNk/sQD3xw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>, Shaohua Li <shli@fb.com>, Kyungchan Koh
+ <kkc6196@fb.com>
+Cc: linux-block@vger.kernel.org
+Subject: Re: [PATCH] null_blk: unlock cache pages when flushing a batch fails
+In-Reply-To: <20261210-null_blk-cache-flush-unlock-v1-1-effbde2fd7ed@kernel.org>
+References: <20261210-null_blk-cache-flush-unlock-v1-1-effbde2fd7ed@kernel.org>
+Date: Thu, 10 Dec 2026 21:27:07 +0100
+Message-ID: <87ecboq3tw.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -55,55 +56,82 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain
 
-On Wed,  9 Dec 2026 21:45:46 +0100 Bj=F6rn B=E4rtschi <linuxsatellite@gmail=
-.com> wrote:
+Andreas Hindborg <a.hindborg@kernel.org> writes:
 
-> relay_open_buf() only sets buf->cpu once the buffer file has been
-> created. If creating the file fails, the error path calls
-> relay_destroy_buf(), which clears chan->buf[buf->cpu] - with buf->cpu
-> still 0 from the zeroed allocation. When this happens for CPU 1 or later
-> during relay_open(), it wipes the pointer to the CPU 0 buffer that was
-> already set up. The free_bufs loop in relay_open() then skips CPU 0, so
-> that buffer and its file are leaked.
->=20
-> For blktrace this leaves debugfs block/<disk>/trace0 behind after a
-> failed BLKTRACESETUP, and every later setup on that disk fails with -EIO
-> because "trace0" already exists, until reboot.
->=20
-> The same error path is reached from relay_prepare_cpu() when a CPU comes
-> online. There it clears the CPU 0 slot of a channel that is in use, and
-> the next relay_reserve() on CPU 0 dereferences NULL. With blktrace set up
-> while CPU 1 was offline, a failed allocation while onlining CPU 1 followed
-> by BLKTRACESTART crashes in relay_blktrace_event():
->=20
->   KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
->   RIP: 0010:relay_blktrace_event+0x153/0xc50
->   Call Trace:
->    trace_note
->    blk_trace_startstop
->    blk_trace_ioctl
->=20
-> Set buf->cpu right after the buffer is allocated, so the error path only
-> clears the slot of the CPU being set up, which is still empty.
+> null_make_cache_space() locks a batch of cache pages with
+> NULLB_PAGE_LOCK and then flushes them one by one with
+> null_flush_cache_page(), which unlocks the page it is passed. If
+> null_flush_cache_page() fails because the page in the data store cannot
+> be allocated, null_make_cache_space() returns without unlocking the
+> remaining pages of the batch.
+>
+> Nothing unlocks these pages later. null_make_cache_space() skips locked
+> pages, as it expects another thread to be flushing them, so the pages
+> stay in the cache. The next flush request then loops forever in
+> null_make_cache_space(), waiting for the cache to become empty. If the
+> device is removed instead, the pages are leaked, as null_free_page()
+> does not free a locked page.
+>
+> Unlock the remaining pages of the batch when flushing a page fails. Free
+> the pages that were removed from the cache while they were locked, like
+> null_flush_cache_page() does.
+>
+> Fixes: deb78b419dfd ("nullb: emulate cache")
+> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 
-Looks good, thanks.  It's almost root-only:
+This patch applies with to axboe/linux.git for-7.5/block with a minor conflict and
+is still relevant.
 
-: systemd's 70-uaccess.rules tags block devices with ID_CDROM=3D1 and their
-: SCSI generic nodes with uaccess, so the user logged in at the console
-: can open /dev/sr0 or its /dev/sg node and call BLKTRACESETUP.
+Resolve conflict like so:
 
-Plus it needs a small allocation to fail.  So I'd say that adding
-cc:stable is hard to justify.
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d3eef8d3bc46..ac922a3bd787 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1069,6 +1069,23 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page,
+        return 0;
+ }
 
-> Fixes: 23c887522e91 ("[PATCH] Relay: add CPU hotplug support")
++/*
++ * Unlock cache pages that null_make_cache_space() locked but did not flush.
++ * Free the pages that were removed from the cache while they were locked.
++ */
++static void null_unlock_cache_pages(struct nullb_page **c_pages, int nr_pages)
++{
++       int i;
++
++       for (i = 0; i < nr_pages; i++) {
++               if (!c_pages[i])
++                       continue;
++               __clear_bit(NULLB_PAGE_LOCK, c_pages[i]->bitmap);
++               if (test_bit(NULLB_PAGE_FREE, c_pages[i]->bitmap))
++                       null_free_page(c_pages[i]);
++       }
++}
++
+ static int null_make_cache_space(struct nullb *nullb, unsigned long n)
+ {
+        XA_STATE(xas, &nullb->dev->cache, 0);
+@@ -1115,8 +1132,11 @@ static int null_make_cache_space(struct nullb *nullb, unsigned long n)
+                if (c_pages[i] == NULL)
+                        continue;
+                err = null_flush_cache_page(nullb, c_pages[i], c_idx[i]);
+-               if (err)
++               if (err) {
++                       null_unlock_cache_pages(&c_pages[i + 1],
++                                               nr_pages - i - 1);
+                        return err;
++               }
+                one_round++;
+        }
+        flushed += one_round << PAGE_SHIFT;
+--
 
-I'll switch this to
 
-Fixes: 20d8b67c06fa ("relay: add buffer-only channels; useful for early log=
-ging"
-)
+Best regards,
+Andreas Hindborg
+
 
