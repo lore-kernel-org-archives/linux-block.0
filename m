@@ -1,129 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912662;
-	b=lZ31PbNeDsuu+bTZT4YtLDZ6yveqVgEfU7aKsYrXjeY4/pVriwJOvNFcD4B787wYOgfN
-	 IfWmBiVn2/g4pYianB9OxZdPu7wV23cLNG/4mE3HsPc5r66W4rciDGwdy/JSbqIS0i7tY
-	 EwjZ3fUpHhM7UCeHgysBEdX3VofNdTiVcRnzU9IjOVmoeNPZPbRLYdk0g6uHzSDnIjPiQ
-	 xjAliCQqPN+ULN3Ke8wTyJDjfSFmpX33ZH/l7q/RuGJBNHtAsK5W8FxML8cHbMC0TGnzh
-	 AQ1JR2GewMXOOdYb/UR6M2z/1zmDXmT10kgdISN2afl6w1Or9XNrIwFm6D5rJFiDU+Q==
+	t=1796913033;
+	b=UqCNGBr/pWWb8s2kpsi66/Asmb7zHdsWrGAQKUU7PrT8vUM8aArVlU5kxtYg9EbhiFaw
+	 J18uhMcKQKpmtJl16xAfZIu6y9iBR1sCe3kBdrobD/zVVq11eMfhz8MU4eTXFMJa2HaN+
+	 iZQnGhOCZQyDNnKBNIZstH4kknjoa2v/mWQ5maDF4Nj+yv007ippwagIBOc+PZSgfHhFG
+	 4x0g0WpKmXVtPUmyolfDWcsEbZipjToGZHKrDoJ/pzRA9DwlpTR4HSAkpKNCSYpzPRloo
+	 gusiVBQkyTGUhZjlDYakY01DL+d/E3aUvrT3VMjqQRIeCmd0LYq/SGqOKYwlDExzt6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912662;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-	b=dDOtL7CTTkEDu62KeBcCOxnu6fUbe/OrZo/7G18n2xDoTBiusIHaChk9rpANhUZd6MRU
-	 E3YhrAoISjs8uHsbClQF4VFEVS23eEusGNnPcJl+qv/BTJbkgPllAx/pWKpFGY8A1a9Ue
-	 Fm9+T4bFwM0CwFqFlut07DeQb5hnCkg7vZzOMxdEt0YZxjvn0aTsLkfw6MZpGZ0/dcW2I
-	 SzZkwRwPknvIGekGHR3/uM9uJsCSCz5WUEwfnen7XjgWVbFGNy2z0ifO6SRd4IFRLxTwO
-	 Z3ILqhJfHB6jTEvkOVmIGr67pbwAv5bhU6S8TU2hVjH4lTmfW+Z7OpzVlH/fhVyEXbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=55XbJI5Tfx+HIRV+Rxq12ciutCqj9buj0LJyJEtSq8U=;
+	b=bNCcxE98TAplntStQulmQvfllkDL4OCGaiUCeAtGQwfpE010DudzCLQ7eF2TPcd3Aidj
+	 X/khkdxkYqzZVlhHi1PXs+bC5d2+3HAatwKHJDRXRFv+TlOBQ8bcdHWeA5JNJG/477UEA
+	 bY7qXgWfeiB60xFLeZjv8dqxMsoZcW/X1/FaXzMYSs4hyVdvGeieOBZoID+4WxA4qQqWM
+	 8PjrLlZ7hCyHcrf8fYkbfTwyEv6EP8PtAM9GrPBh9HivirHr4/IoqFB3F3LIoiYb9anZW
+	 4EJYICiW2V7ONIu0QZ+vw6o9y3m/BM8KdPKcYZqlh44V1WOW+G2QRegh6HugOUKSvXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NWzNKwWs;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bEXlDNnT;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zUM1W18k;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC12606A31A
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 14:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2B2606A684
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 14:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD2B2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NWzNKwWs;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bEXlDNnT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796912661;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-	b=NWzNKwWsiy03K1afu3B81/bgIXMKwaf96K29wcpHtsm5vBh6SvJkLWetfEkhEHMiQQc1dr
-	C/NzNJ6oDewv3KHK+JwNBbg+P5T7Cf9Hvi9ZxWjniAEQhWCQd/7IRc5Wr3AkTE5x7s+Em4
-	8xUxAN8CQX4WkM0tP8V1Qpr2j7kkapE=
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-668-evDXfUu7N82x1QWSvzSgIQ-1; Thu, 10 Dec 2026 14:24:19 +0000
-X-MC-Unique: evDXfUu7N82x1QWSvzSgIQ-1
-X-Mimecast-MFC-AGG-ID: evDXfUu7N82x1QWSvzSgIQ_1796912659
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-53661e036a2so39154511cf.1
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 06:24:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zUM1W18k
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso4208175eec.0
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 06:30:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796912659; x=1797517459; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-        b=bEXlDNnTwVvb6LAia5SKeTfnkKo+PgissrlbiNMm77mU7x21se0POPyQiERYbI0Ggd
-         0B2X3dlq1J4K5nYUIUim/5yA5kgTfzYiAmAP2vzwpvXEU8NN+zdHtqJUqAFLy/LtL/Iz
-         6TBQ23oErG40AxO56zda1oZOlsDOaSIYeGpIw36l8frrFm/gSDkhxCX7Gbsk4jl3N6YI
-         fShDlQ2KjAwLLpwQJE8Xfzw10FGHmMjtd3ynAug1kQ2s3qfh9IB+CasizjHWjjo/l9AM
-         99/vUKVvMW+eCpS0vPV0s3AHjGnIeRpBFWMGiG19xu0H2tvKnxK2ZMnM0TiOI3l/i/pz
-         UvEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912659; x=1797517459;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1796913032; x=1797517832; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-        b=FhKIqk51Vx2FVC/28adPLbony1XDPlY75mJ4gAukbLQjhFSzlnrkmj/IfwqhOfO/vL
-         tnYKBjeo/20BcHQG/SXxgZbGz4czLdCaVMALVDlJiFlbnGeOwxJWCCH8YHWc/Vfp8ogl
-         8ZXm4B06YfExHu6TE8Vc9yoo0e+Z2tp6/l7CBiA1EHydobxQKJGmbfytF+imBNIGmvTU
-         4n6TVq032NjSev5JyZCjZFi0zXQC+EFvuaolSVC99lqdleTnMwCZshlZzTdNU2shUKot
-         vA/4EsW9uHYm9LlqdiLM3m/5SWNzQjmRqbY71SFhWVhjmkEP4PYiOBRmDhuHQP5m7oN8
-         kCGw==
-X-Gm-Message-State: APuU4Z8RqKsnqbGyXwTrCOhMrlblwl0Fmqt5HQKt467AWp3cPeSOZ6Lg
-	2v/hgN/GCAM5DIY+FPYxRHvPK3udx2QZ8ew6UNmh+sTzZlTP9VQF5aAGqoWW9dqIJHFJbcZyIjS
-	lez3aFQVmHXJwEMoT6r+WuPNYj/UDBNkXpNX5fHwuFRawTO67AH5r70+5Yzwo7ZzR
-X-Gm-Gg: AZFdTZewTQEcKgVCzDpVrGH17L3gKYOseS6IgvpR556HVleuR5Ujy57oMdegMad2key
-	gCcjCzqHc1zlQLuARcIrqCzcxJu6k2ap95siA+VRoF4YazGS7ywUcTc+GzKDsWCoqJHSYr+WvTn
-	Myhp3ajsnLy+Gobvk5Zol9KWCeP7XrxDtnuR1xnJWtZw6j52WLY+7K1N4ZJr3+vQXolKYcnyu4Z
-	7FLVFqf2YJPnuw0QH7UcLHZZedpaCsCgD55mMd6OObAGgVmLogg/a+PMbtThty0IiXeHaH/Fr1c
-	jVKSI5JbC4MMwbIG+b1reC1QEMfMfNJwikcQ3iL4mSwNabHyZprNPwdC4uFjScbr2uuzK6excTm
-	6bqQmdSou2xyYL64NNvfZ6ulcoH7GbXCzlhD6q6Yt5IJ/4lIIUp93djbYeyZVYUm5MX9bRYwgDN
-	WrxXPz5adTirnKGNeUAd0jgpXLGoi+tCrgMj7qYc+ShtDqztXbfoj+KuxouZq0FhMi8m1xxiE=
-X-Received: by 2002:a05:622a:4d93:b0:54d:812b:ac2 with SMTP id d75a77b69052e-55e7da2e746mr98043841cf.28.1796912659095;
-        Thu, 10 Dec 2026 06:24:19 -0800 (PST)
-X-Received: by 2002:a05:622a:4d93:b0:54d:812b:ac2 with SMTP id d75a77b69052e-55e7da2e746mr98042971cf.28.1796912658453;
-        Thu, 10 Dec 2026 06:24:18 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c4b5725sm48274421cf.27.2026.12.10.06.24.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:24:17 -0800 (PST)
-Message-ID: <3d51f157ee18023bc3ac79a0496bae027fcac35f.camel@redhat.com>
-Subject: Re: [PATCH v2] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-From: Laurence Oberman <loberman@redhat.com>
-To: Tobias Laas <tobias.laas@posteo.de>
-Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
- Lu	 <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu	
- <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel	
- <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe	
- <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon	
- <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
- <info@aigeus.net>, 	regressions@lists.linux.dev
-Date: Thu, 10 Dec 2026 09:24:16 -0500
-In-Reply-To: <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
-	 <sashiko-outbox-256317@kernel.org>
-	 <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
-	 <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-	 <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        bh=55XbJI5Tfx+HIRV+Rxq12ciutCqj9buj0LJyJEtSq8U=;
+        b=zUM1W18kI2x5lIZuQg3L756WHkLuM+w84jgNyuwCPhvRdpUxU807gU4a03oz8Xf3XI
+         YKPLolrOb7GmPHwRz1x9g6yZ7umJoxfUoG7+eKioxY/xjaWuGcPRnGed9qKU0ShhasGV
+         OZxouKjJIA8ZROUlfY7k0if/cyqyvO+5zc/m8otjx6fNyedxSwoZNtW6w7i1ZO3bobLG
+         qv7C1U1MQs2pvWhrm2hJWufY2sZ1Q71kk1WYX4KlSTyzcQqYmgJo3/SfqMWZYHcBLOwT
+         fM+fY2foP+wquWaanvYOiAyr3MYzM5YjQbLLiZDn+Fg3kx5ghlncN91V0fVYWQckStz5
+         N3Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796913032; x=1797517832;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=55XbJI5Tfx+HIRV+Rxq12ciutCqj9buj0LJyJEtSq8U=;
+        b=bFtEPwdDCGcUQ2XHpSEcS8NWwhLbNgTxrBA1HI1X7aX7DbXh3c4EbXqDM9fgAmyId2
+         pu9XbxlsLRY/hZiy9XJt6Do7UkZN648W7nuHm/R0QFTKo8ZZlezOL0HcuTnrCcwiu7Mh
+         Rv6lsGl0JPuu7JPA6gGEEQgtNKVlMs6VTRLYXfv0DDgnL6VA+Vjh8/zdPg+Y4hI/UUD9
+         eYEH+J4lMS5vfoz397tabvzDdAnRrAmFwIrBJ2aOtTJ51gTNBkk3H6SBlLZDOo27DRaC
+         XrGdEKgkc5shh0dC02rgnZFE+iLCjMChNsE36ztYRzlPOQsLBBto/4GMJI4xoHsQGlrw
+         Vo/A==
+X-Gm-Message-State: AB4q+uHlYWD2uPQtYZIwHz3DrWj3eS70MDwZiiG0aOi85uS8C+PiOuV7
+	pzL66KlvctlmLZWGa2YMjT+8IbrqHST2ZgzjCkw6v+/DRT2Xv9zjQ+Bv2uwe3UcZEf21hBXvwX9
+	dEA22Wkw=
+X-Gm-Gg: AZFdTZffvkWUMUNBV7AvGy/dZCTZh9Pp747nVw3uWOv6ReNBktxDRe5EFoZ+y5ZlcZa
+	u/zs37ODTtdjAnLpY04OfF5DQ/bgKNKm30wPANlsaOlbLBbYGeTNn7lhedim61BgmBVOjC5tBWp
+	gRLj4gnnoAw4+K4tY2zEIGxTxcK2pnmR4OrseE5v+XfybFZd/te45P1KmzS3fX5VEhYgKh6Yml5
+	RqOXHADs9QLWmDQ1yB7qVxvniy8AFjWQ62HL1OdOmUgztM5nIXsoir67NLby5vx2O3ydeawEKCu
+	DxnmyrAN1OvfvOWoMz0XPmxd8lG+McyEPrOx8CjqE9KjxNB4wq21bBAQg3pObX/I78GnSEnRR0b
+	poY7qYX5YP3dQVVQyj86fb4qnHRGgu8Oij4IvOiaA+BaxuWoF0LAluQ1FFdq4BGAxejkcga2Bba
+	9v4x799RFiRUo9bxgDbL+NA9rp1awC4L6FF27Ib7H+5+1nAHCoJFMMbdlBOTa4YAtgB0BNj2BhA
+	Y/sakEdI+NL8O9xCP+t+4v008b6PjNT1oksQGnMdA6peEYGyhBDJdYaOyfX2ozHPa1KWYaBvJx6
+	IzJC9Lgl5QHvoseDk8CWg1ozzXIQ896Z2MSwo7QxJdjgrQGvOeymhYR9LXBFK+78KTGXFt9x6NY
+	rxXFoxf/J1zSpZ1i7B/x/I5eXArGVuATh1iDf/Z5zoRqJwkrF
+X-Received: by 2002:a05:7300:f894:b0:387:235e:da0a with SMTP id 5a478bee46e88-389bc5b43aamr5769675eec.22.1796913031664;
+        Thu, 10 Dec 2026 06:30:31 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm39751166eec.3.2026.12.10.06.30.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 06:30:31 -0800 (PST)
+Message-ID: <45a4b5bf-a655-462e-a418-169904a50380@kernel.dk>
+Date: Thu, 10 Dec 2026 07:30:30 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -133,41 +92,48 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] null_blk: use xarray instead of radix tree for the memory
+ backing
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: linux-block@vger.kernel.org
+References: <20261210-null_blk-xarray-v1-1-5fe7f743b43c@kernel.org>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261210-null_blk-xarray-v1-1-5fe7f743b43c@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-12-10 at 12:23 +0000, Tobias Laas wrote:
-> Am 09.12.2026 18:25 schrieb Laurence Oberman:
-> > Hi Tobias,
-> >=20
-> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
-> >=20
-> > Nice simplification using INTEL_HSW_IDS.
-> Dear Laurence, dear all,
->=20
-> thanks. The Sashiko AI review is really cool. It suggested me to
-> double check whether this many PCI fixups were needed, because they
-> were expensive. Knowing this simplification, I can see how some of
-> the other quirks could have been implemented differently, although
-> they may have been in place for a long time.
->=20
-> In any case V4 has passed the Sahiko AI review. Do we still need
-> someone else to test the patch and add their Tested-by tag?
->=20
-> Best regards,=20
-> Tobias Laas
-> > Regards,
-> > Laurence
+On 12/10/26 4:59 AM, Andreas Hindborg wrote:
+> A memory backed null_blk device keeps its pages in two radix trees, one
+> for the data and one for the write cache. The radix tree API is only
+> kept for code that has not been converted to the xarray yet. Convert
+> null_blk to the xarray.
+> 
+> nullb->lock serializes all access to the two arrays. But the xarray does
+> not allow using another lock in place of its own. The xa_lock must be held
+> while an array is modified [1]. So storing and erasing a page takes the
+> xa_lock, nested inside nullb->lock. Looking up a page with xa_load() only
+> takes the RCU read lock.
+> 
+> There is no xarray equivalent of radix_tree_preload(). Instead, use the
+> xarray reservation API. Reserve the index of a new page with xa_reserve(),
+> before taking nullb->lock, so that storing the page with nullb->lock held
+> does not have to allocate memory. The store only allocates if a page was
+> erased from the index in the meantime. If that allocation fails, drop
+> nullb->lock, reserve the index again and retry.
+> 
+> An array that only holds a reserved entry is not empty for xa_empty(), and
+> as a writer holds a reservation while it waits for nullb->lock, xa_empty()
+> will return false during this time. Therefore, use xa_find() to check that
+> no page is left in the cache after a flush.
+> 
+> Use xa_extract() in place of radix_tree_gang_lookup() to collect the
+> pages to flush, and xa_for_each() followed by xa_destroy() to free the
+> pages of a device.
 
-Hi Tobias,
+Please check the 7.5 block branch.
 
-My Reviewed-by still stands for v4; the v3 change to only call
-risky_device() on a match looks good.
+-- 
+Jens Axboe
 
-An additional Tested-by is not strictly required, since your testing
-on the affected Haswell system is documented in the commit message.
-It would still be valuable if Johnathan, =C5=A0imon or Aigeus could confirm
-v4 on their systems, particularly the GPU passthrough case, as that is
-a different path from AHCI. Beyond that it is up to Lu and Joerg to
-pick it up as a fix for stable.
-
-Regards,
-Laurence
