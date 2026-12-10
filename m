@@ -1,74 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889618;
-	b=KOmB2PKM9Lguj5LfpyfMQDLk4Sm+DzJWIRhsBU9NFflYU58X44d6sCxZfZ6gpvpXnmzj
-	 AXMozzUOcZnXZQdjViwrgPwuLx8x64toyTlaCQu4K7AH0ITSCL4JJVR7NzhhAgagQ9a7b
-	 QhXeoGllx1ASjCFJ3T0uGFzREvXoRVEqL9sURzOM5m9YPF8rbtf5vNfHiX2t3gbIwENDa
-	 Zss7rfU0U27wWyjl5yZEOUcU5YCcSHx6maL/HRYXSKvq3NRGbeyCberfqBRSZwsq5piIK
-	 eDP+Uoej3pNkxyhmbYxpM/m4yCv/Ws46GxCq4BPTDVnvzGEz5fbOLR/fGkx/2B8AgxQ==
+	t=1796890436;
+	b=1G8AfXz1cDdteFRWa4pqE6/Tbh5Z24dZxyqI+tCpmBsaOKMwSwQSrcXxaHAi5cHwa/Xg
+	 TLHim+Z36gN71SEIkFONCvJ6AVR/lz2B59vWFpG1AI7GlcFN4FtxF/lz6hK1tQVPe0EoP
+	 dHJ9jsOQkUUGS6FjY6gnRxeUObNWvw9wTpxJR9LF4sWUhUGxrlaP1kyxIB5S6Z5IVbL54
+	 yXMrc1fpe5EzUWDVWTlqIkrvjOf+mbJJQKehvRFYzUCEt20DvuN0vL+KdyR4OR+jGo0MP
+	 3MTyTZN5AkENuFg+gAKTJ6v+8XOLDdWOzTK6JYaqhnXUkTwsV6bn8BRhIpu5RX4LAqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889618;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IOBtkvMzCqrgvesoYKi8YqhWOISVMw19Q0LqENXs6Ew=;
-	b=EUKrDXVrFZkqChWlofG3cLbG/d5C4yKEXO68Xc1xWVKBUgIIzXH7uh4xpv5AxaX9rH/D
-	 UQWjHZgt8i7XvOazXbvgzNZMAIjTChic+9K2KuO+blj6ZLAAXn9jUAQDL+7fcZfREe9yP
-	 AFVv31TIpj6zUjTquVa3B/NtmrFmEuvF4ecgX3z8zipsXFocxccQvqDWqrysH+6975eUu
-	 yeT84y75kbkGBMTrinc7R33UxXxFNkCHArEsfgTnZNyK+bak1yWh3wvJKFtKjBxpZqxhC
-	 KBa/R/f3dSfTMdDS3HPAaKoyVLzBbEw53gB9A3PmsEdtw0L3OHURmhI3AkFK2+Mrvjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890436;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hFZZeUocXFzBieY80Hqih+L9B0S6zDv2/a4Q3DWqqWI=;
+	b=z5GhjXaw3ZsmHnOisj4z33P9GvxPSJ0gssBFnLwMIB3dWw1qrkBIi+GrWvXPvjsp+C01
+	 X52iypnGYXxz0HYphJU/BCbjexcN1Cg9yS2umSb+0IeQttH0j+/gdMxmKWE0Mpn4vCLQn
+	 0JSou8cZRHGol4ZSLxR8I0JH1YAhocqWW5STf1cKFB1ARgi4/QAJtSJKCQXWm/jApb8Wq
+	 4HlUNYF3BB/IcHeEhg9wRNbqY0yIgaQg1Yn5MSxlbFOoK6UQ2Dp+6lcMTwFLJlz7y6/YO
+	 Hl2W0TR62bIlqd1qYJk60w1hRwZ4IvGlppHvfXwCgwrM4HVaEc7nnTpbS05VOMkRqyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=B90o3ulD;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlTwnspV;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B86606A323
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 08:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B86606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E75606A31A
+	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 08:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E75606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=B90o3ulD
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id CE7B6240105
-	for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 09:00:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796889614;
-	bh=IOBtkvMzCqrgvesoYKi8YqhWOISVMw19Q0LqENXs6Ew=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=B90o3ulDMhjUs+r89gnrRW0M+ovBS9uolgxsQbhDUsyiS+0yaa9L84J7KZnKamuoa
-	 Jmb+xuQglXhEevi1AaC79c4ayLaf5s0QKr7LJft1VJKBAx1lNHiBU/K61Y/mRlgbGR
-	 5ypXhdo0w5nohvfcgC9QYUfgO7hjGq0dfR9KRinZpjcIjs962sY81sEgs74bRTm3Ey
-	 BbIYsQrzv2yRP6UFB+nDkS81mmTzgFq9qe/6IduYrUFeUhbb4DTZjLFG9h34jrlKzI
-	 GCZLgyiF78bAW4zWjG4E1lkntvvA1BcUOJFKdJED1wPLtowXJ8DNYAYyErOBtpKTBi
-	 WHvHLM2HwnbOg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jlQ9S4QQtz9rxB;
-	Thu, 10 Dec 2026 09:00:12 +0100 (CET)
-Date: Thu, 10 Dec 2026 08:00:14 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-CC: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
- Johnathan Chan <johnathanc@novasilicon.dev>,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
- Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
- regressions@lists.linux.dev
-Subject: =?US-ASCII?Q?=5BPATCH_v4=5D_iommu/vt-d=3A_Disable_superpages_on?=
- =?US-ASCII?Q?_Haswell_when_integrated_graphics_is_enabled?=
-In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-Message-ID: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlTwnspV
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so738334a91.0
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 00:13:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796890436; x=1797495236; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hFZZeUocXFzBieY80Hqih+L9B0S6zDv2/a4Q3DWqqWI=;
+        b=vlTwnspVlfiLbukXem24gRz76M6EbJQR39oelnyZyHdmJ8PlQG2/o2/iEIKYRxWz61
+         +2kG0fYhP4O46ZYNxwbPfz4naw9CEsbTTSc5QUZGfv8fHeFMMZlXlMTmEXv1xNMScukM
+         9WD9zROFnQdGb5ayajNmZOGc8bfzV/M/mkQLf5QbS1Se8KcpE0dplWp8am9SQhHHg3cK
+         LW7ONdT0uVRVKOZno5SrXLa8MGK2c1ZQAjaT2Jg6PqgluElmKJkbj4MoIHjtlDo/vbqA
+         tXzkswVQIxYbM3sQ8s8XY6ZXVqD7eYg8anXcONBkgOuqlrWwD6cKsRGfkNJv+qJxp/u4
+         ceyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890436; x=1797495236;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hFZZeUocXFzBieY80Hqih+L9B0S6zDv2/a4Q3DWqqWI=;
+        b=yhYtT/xJyBNtNl8PySpREp5/nsenyUEzAElzOarHl/PWtpTneArZCWkWCHaGOB0Xu2
+         nV1iab2/sK6VbfutROI9COJLIstyL2L1hVBXd7NrhkBAl30fBpmk6VPIEEhStUuW2bjx
+         1jG/xBIlXaoZc8vUhqBBGAUFWhG5RYzzhs2tqj2gAjfmTFNzvb6oGbixO08U5Aefwduz
+         9uUjiM4oKY6vIrS1w+w8T77O6JhtLnLgkWYEwFJJFfye6X5yqEyTYFCZWD1VSQ1oKpDu
+         23SVKf5TiDcfzhhssC7Mjg1AmTwfABAcXhc5bAXrT82CwOULU2YHG0GXQqWaONyDzJ9Q
+         Ad3A==
+X-Forwarded-Encrypted: i=1; AL+hErF8AbKi0tkMinFY2b1mmquBw7PluzuDNBDNSky4p/mn+Ij/stzWGy58QdlohsIPpyxVksJw7y2tDQdjvQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6geygX4Br2tCARZUDKZXVUw9tXrMJJ17vIvVfArEcdpYy+ST9
+	UZjTa4KMgl3axDbKuYHrRlnSirgA9VuFA48pBP0WXSkO1O2WU2kk9LQ5
+X-Gm-Gg: AZFdTZf/P4E1DeGyNEax2pgpynx7cwIweNbi3lzZXWJCpAYnbTlH1Y/oi1rILlAUBeK
+	9C1EAk6AzokFGOMTZUPDklAT3NRItqo9hDhJxo1ogBG+SgwVGhyynjMR7xNVPuFmJ7bXR50WY0O
+	p2Y/zn7xkaHHtkYiU7WZ+T2xKIHlCcLuC9EYatRECMhVqKg5q+INJbwOE2UAZMnElg92O/T36tT
+	dJqJqehCYfdV/nSdPz9eGMPf0rBo+fAfc1SFfXeZ1MvvTIgwMNwwOB6SMzEsIO7aMMLmL+w0m8T
+	euJB8d+Kqe6IAn8saHwqT3DWc9p7P81dZBPwqkLS2R0g5BP7RverXhs5OhqAJucZA3hUu6qOGSI
+	2K6qG3m7uJBOPLQ+0zVu0z4lkb1Qj8GbksqnrXzwqWr4MxaUgpxit1RsaPRBazwjRcSe2kImi6e
+	kH/o/8OUiEdC6vMxMWlTtHaSA2/7lyH34G2+P2Q1vXziv+hGGoFDrFQtBmMUcD2/u+cB6BKmaIz
+	/nbyxPX7POTIPQiMTeK42cbUXdPInEwFDpM2PPf1yYGbTz5rFoWIMbdlTeNbxW1Pag1ULpx5Njs
+	VHq65Hq57uxpygkwruuNsi5Lf8xbjWZItijaOtRU
+X-Received: by 2002:a17:90b:390a:b0:3a0:9640:803a with SMTP id 98e67ed59e1d1-3b86f17bbd3mr5627431a91.5.1796890435821;
+        Thu, 10 Dec 2026 00:13:55 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b826sm2830332a91.13.2026.12.10.00.13.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:13:55 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	Niklas Cassel <cassel@kernel.org>,
+	linux-block@vger.kernel.org
+Subject: Re: [PATCH 2/2] null_blk: lock zones before closing them implicitly
+Date: Thu, 10 Dec 2026 16:13:07 +0800
+Message-ID: <20261210081307.471116-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
+References: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -78,159 +99,89 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Intel Haswell client processors have two DMAR units, one for the
-integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
-the latter supports superpages, they must be disabled when the integrated
-graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
-volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-and 329001-007), the BIOS is required to disable superpages in this case,
-but unfortunately some implementations fail to do so=2E
+On 12/10/26 11:46, Damien Le Moal wrote:
+>> +	null_lock_zone(dev, zone);
+>> +	spin_lock(&dev->zone_res_lock);
+>> +	/*
+>> +	 * Close the zone only if it is still implicitly open and if an open
+>> +	 * zone resource is still needed.
+>> +	 */
+>> +	if (zone->cond == BLK_ZONE_COND_IMP_OPEN &&
+>> +	    null_check_open(dev) == BLK_STS_AGAIN) {
+[...]
+> Hmm... your commit message rightly explains the race with writes that make a
+> zone full. So here, if the zone became full exactly between the zone_res_unlock
+> and the null_lock_zone(), this will change the full zone to closed, which is
+> incorrect. So we need to check for the FULL condition.
 
-This can result in DMAR faults such as:
-DMAR: DRHD: handling fault status reg 3
-DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
-0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+I think the zone->cond check above already covers this, since it is done
+after null_lock_zone(). With this patch, apart from device setup,
+zone->cond is only changed with the zone locked: in null_zone_write(), in
+the zone management functions called from null_zone_mgmt(), in
+null_set_zone_readonly_or_offline() and in null_close_imp_open_zone().
+A write that fills the zone sets BLK_ZONE_COND_FULL before releasing the
+zone lock, so if it runs in that window, the check sees FULL, the zone is
+left alone and the caller retries.
 
-Before v6=2E13-rc1, the superpage level used was the smallest common
-denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
-reports SLLPS =3D 0, superpages were not used when the integrated graphics
-was enabled=2E In this case, the BIOS exposes two DMAR units; it only
-exposes one DMAR unit when integrated graphics is disabled=2E
+To check this, I made a debug build with a 30 us udelay() between that
+spin_unlock() and null_lock_zone(), plus a check at power off that the
+nr_zones_* counters match the zone conditions. I ran the race tests from
+the cover letter and a new one where 6 threads issue random writes,
+resets, opens, closes and finishes to the 6 sequential zones
+(zone_max_open=2, zone_max_active=4), 20 s each, with memory_backed=0
+and 1. Of the zones selected for closing, 12438 had become FULL by the
+time they were locked (86809 EMPTY, 34601 CLOSED, 1505 EXP_OPEN). None of
+them were changed, and the counters matched the zone conditions after
+every run. With only the zone->cond check removed, the race tests with
+zone management and the random test ended with nr_zones_imp_open wrapped
+around and writes to empty zones failing.
 
-Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-changed this by determining the supported superpage level independently
-for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
-mappings even though the graphics DMAR unit does not support them,
-resulting in the faults described above=2E
+> More generally, the unlock and lock introduce a tiny time window that create a
+> race with concurrent open/close/finish/reset operations as well, so this is all
+> still very fragile.
 
-Various non-graphics devices can trigger these when intel_iommu=3Don,
-including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
+I agree that the windows exist, but as far as I can see they can only
+make the command retry, not leave a wrong condition or counter:
 
-The issue is more easily triggered with commit 9b8b84879d4a ("block:
-Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
-max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
-ed
-for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
- problem
-on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-connected to the Intel AHCI controller due to DMAR faults=2E
+- The selected zone: an open, close, finish, reset or write that runs in
+  the window changes the zone condition with the zone locked, so the
+  check fails and nothing is changed. If that operation freed an open
+  zone resource, null_check_open() no longer returns BLK_STS_AGAIN and
+  nothing is closed either.
 
-The issue can also be reproduced with the following commands:
-echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-                                                # v6=2E17-rc1
-echo 64 > /proc/sys/vm/nr_hugepages
-fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
-baio \
-    --runtime=3D30 --time_based
+- The zone of the command: nothing has been changed yet when
+  null_check_zone_resources() returns BLK_STS_AGAIN, and the retry starts
+  again from null_lock_zone(), checking the write pointer and the
+  condition again. An operation that runs on that zone in the window is
+  simply ordered before the command.
 
-Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-superpages early during boot with a PCI class fixup when a Haswell
-integrated graphics device is present (using INTEL_HSW_IDS from
-include/drm/intel/pciids=2Eh )=2E
+What this does not bound is the number of retries for one command under
+contention, as each retry only means that another command changed the
+zone state. In the runs above, no command retried more than 5 times.
 
-The issue appears to be limited to Haswell client processors: earlier
-Intel Core generations do not support superpages in their IOMMUs, while
-both DMAR units support superpages starting with Broadwell=2E
+> I am not sure how to best remove that race though. One way this could be fixed
+> is to have an atomic counter of inflight writes for the zone so that the search
+> for an implicit close zone can skip zones that are busy with write operations
+> or any other operation. Not entirely sure that would be enough though and we
+> may also need to serialize the zone management operations with a work queue.
 
-Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
-i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
+Skipping busy zones would avoid waiting for a write, but I think it still
+needs a fallback. The busy check would have to be serialized with the
+start of each operation, otherwise a zone can become busy right after it
+is checked. And when all implicitly open zones are busy, e.g. with
+zone_max_open=1 and a write in flight to the only implicitly open zone,
+the command has to either wait for one of them, which is what this patch
+does, or fail although an implicitly open zone could be closed. A work
+queue for zone management would not cover writes, which also change
+zone conditions.
 
-Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
-vasilicon=2Edev
-Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Reported-by: Aigeus <info@aigeus=2Enet>
-Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
-inux=2Eintel=2Ecom
-Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
-Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
-o=2Ede
-Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
-Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
-Link: https://askubuntu=2Ecom/q/1565093
-Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
-Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
-Link: https://bugs=2Edebian=2Eorg/1112627
-Link: https://github=2Ecom/omacom/omarchy/issues/12550
-Assisted-by: LLM
-Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
-Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
-Cc: stable@vger=2Ekernel=2Eorg
----
-Changes in v4:
-- Resending because my email client broke the lines incorrectly
-Changes in v3:
-- Minor update of the loop to only call risky_device when there is a match
-  to avoid warnings for devices where the quirk does not apply
-  (identified by Sashiko AI review)
-Changes in v2:
-- Fixed a logical error in the description identified by Sashiko AI review
-- Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-  DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-  include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
----
- drivers/iommu/intel/iommu=2Ec | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+So I would like to keep this approach, and in v2 add a comment stating
+that zone->cond is only changed with the zone locked, since the check
+relies on it. Would that be OK, or do you see a case that the check does
+not cover?
 
-diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
-index 5a2e705a2f2e=2E=2E4121656cb269 100644
---- a/drivers/iommu/intel/iommu=2Ec
-+++ b/drivers/iommu/intel/iommu=2Ec
-@@ -23,6 +23,7 @@
- #include <linux/syscore_ops=2Eh>
- #include <linux/tboot=2Eh>
- #include <uapi/linux/iommufd=2Eh>
-+#include <drm/intel/pciids=2Eh>
-
- #include "iommu=2Eh"
- #include "=2E=2E/dma-iommu=2Eh"
-@@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
-0, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
-
-+#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
-+static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-+	INTEL_HSW_IDS(INTEL_DEV_ID)
-+};
-+
-+static void quirk_iommu_no_superpage(struct pci_dev *dev)
-+{
-+	int i;
-+	/*
-+	 * Haswell requires superpages to be disabled when integrated
-+	 * graphics is enabled
-+	 */
-+	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-+		    && (intel_iommu_superpage !=3D 0); i++) {
-+		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-+			if (risky_device(dev))
-+				return;
-+
-+			pci_info(dev, "Disabling IOMMU superpages\n");
-+			intel_iommu_superpage =3D 0;
-+			break;
-+		}
-+	}
-+}
-+
-+DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-+	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
-+
- #define GGC 0x52
- #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
- #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
---=20
-2=2E47=2E3
-
+--
+Yingjie Wang
