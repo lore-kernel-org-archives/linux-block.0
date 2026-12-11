@@ -1,87 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007865;
-	b=e7QXNf7C1kBhsnf+ewDknYY0acozN88aZREogHois/qMHaeL30P67evDSgU4vUXN4Cxy
-	 XdTUNo+5DjVLOGuj/F7Acd2JnQXergECyZmM+xMK3+HdQfndIHGIxkMl80hkWhoT3P+Ib
-	 CPqh3zL4sqCDffSRw6kRu5NeAf8xOUOQD2TOHIKjYmnjrfOGYBOvl2VaVnROxnAdw4SxD
-	 9P11qvGEADiC2VImAO1t+5tThMeqMycEpwl+1Jm6/bPds6sMqRnBdpHwzhHO+91mOjJ7w
-	 LNCbJLJlqRNb2aihVXhLkIer+XS36FjmdRlZ492LS25NF/4SOcEBWx8sCIsnjoAcCxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007865;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797009666;
+	b=EQob/4Whbb6Tzgc/rUI4WbUVVVoVoRPFXePJV1yGWBn+1LckE7lkHE7PK2qSW147SYj0
+	 rceWi6tov1FFa6LskXp+yexe3mK/5q9HlOCev27strwAJCxC8SStEMPtOkVSPNgjhh+T4
+	 Lxct2BXazLGbkfHQq4sZrz1m93rWWXtLbPiFn1FKiR/3Xc/SfOJYo93XHfsaaQgBoWrmL
+	 RUSb1CWtu5Jht5HE2npNCmpXt21xx7TMfFOo7lZzPQcti161wEDGYno/2VegrG6+CFQUv
+	 baQoYlggrK24BwB0O4vlZ5/ZOpoXKTMFI46dASJ4/v6WiPD4tqfY5qBqKm4ZoAhG1lA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:Content-Language:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zFoYS9bZHMW7/HpzRS6bWcEr0DmqrP8ZFeLb8UwRyZo=;
-	b=M9Zg8n4ZYhLJv3E/JfrCFjEH6uEAtyaIiuYRSJ+UkbNORwQqL6cVuUtX2nwYT92yKxLj
-	 3n4Bv92oerUbkXUNRZrfBYMwo7JPjZ3Gte38G980PAlyywipAN+6eagZ4ePomRX2aff4P
-	 mf8VjCDdNHYRBqFQFOSK7SskHQOKduR02TaqAOtl3lWIs6+DmWlOXLismSITY245u+eX3
-	 D95WILLr99jt6lS9TmQLNLnc2jztym4loiyYuNURBxDcJa5xGqH5BDolBdP+ItWifLz2w
-	 8CsIiHLrJ3MvwUGIkBCogGhdcUdOwhq4li3RAB9yJsho4tbciyyMCpYpXJ9eohRQ0Lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Sz7sUQyq;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
+	b=k576VsmPcMtHn6dD4J2sQoJYxJIAHm4OivlI+P7KzarW9gwUwaC19V4rJ2bqJoQCJRJ+
+	 OojmgoH5RxFWtf3GySi9OkFF043KB2GVrK4njK0UO5TshpwdmFbnuI2O2w+u49FlXChJD
+	 TfRJavlVrcOrjqYhuePqtOYWrs27BXuqbP8LACr5PGw6dsskIw9WOvhu0zhJ9i40NWXpN
+	 LUkE6IK9Hk2vs8ETfAaKg28B7h3bkiYUfP10gHCMEML3l+/u20oGeWhkTX76IUXghmmY/
+	 7YdGwp4XE9/tynABkVlAH9b8b7YTd0qB1JMtweLErrI7HSFyM5pBE04GlX0f11uYxKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nVPyvtLZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FC5606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 16:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43C4606A32D
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 17:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43C4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Sz7sUQyq
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2af4c8d00so2250625c88.0
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:51:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nVPyvtLZ
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so206281266b.1
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 09:21:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797009664; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FG2m2FB2j5rJ1gQWhxdbXLB9+kej2KVhHxoYhZ3HGELjcsOEsZ0P3vE4JvIwQFcbqS
+         sGTW1MzUL09NzL1TF6SoA3a0XYBBJQZBVh+zh9O9DSz+oHGv/4Xs9qzYU/1TKBa+pQFu
+         5bMwZhxXFMt4OHxrGPu8Ng5qv0LIDwJohAw++3MqvR9xBKZtZrNqzAEEDZv0L9WyLsQG
+         xRQ1Z6IfNqWMsLaaQcQ+VpyvfttSvh3OXbxgam/ANg1OQiVUThyCXhjCREOU+fiGqXHd
+         e5KzPXPBv9TRRGly2zbqkT648y2QRVGZ8o3GMXdj0cwm8GRSnXzpo7gPQFHZC0+m//Iw
+         +T5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
+        fh=szV9OLevZiGdrM/eZ7jYv4XdexfkZQnloBBVz+93naU=;
+        b=XcTri5QS39d+qNlsB6OjLbfDFNfeP7e9TAdkl6Cg4wXPLFQA33+lokSjF5pj+5CR5h
+         cTjKnMm17204XNfPLpxfmtI8GfqTR8Rj5USRZpBct7ryt2B19Qnky+WUk7Jdw4QntIys
+         q50bh3dbjRikWCIR8Vi4bpHjfz1ipb9X0iMKPpsCMOegF6iiTa6Puc8l19K0l+v3ovto
+         rO1Y8tAbbgj7KWeF/Jz6hjYpOXRcBzI8dpLca82doklC9z2fi3gAcuXHyIPi6c2K6JNA
+         wB/IJ9Kf/FnPOnG9bFHy7Xrk+6+jM5HAW8Cc0A3M+zNLPWmqyklRpyCH5zTeNIuQBltu
+         zQ9g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797007864; x=1797612664; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zFoYS9bZHMW7/HpzRS6bWcEr0DmqrP8ZFeLb8UwRyZo=;
-        b=Sz7sUQyqi4QjShDMUjM8k2eBUl72+inuAIpYXaqRk7EeL4STZwlh58Rz0izNnr2wRD
-         BgkdTcqc439yZxg1a5ns7EvALShhGFWjBqMjyspiitNhM4EQgnxKaGLdiuvMAuSUOL35
-         ewZMFj2EzWj/l4Lark6kKZeNIEh8Y7GJvX16yy4lYj1CLM2f+vqQ59g+Je5MIBy/QPlU
-         szYXDNYprybhV4W8pTEaYtTrt8CtMtevzl+vhFnZKWaaV1dEe4+dxnd1KBhKI9rVcRWd
-         MRCKJ/7CFRdWa4AifT8rwQyOxjcTIzZ1KL5B+URacbKL35I9FK9Jus+hTsoJxejH8HFA
-         am7A==
+        d=google.com; s=20260707; t=1797009664; x=1797614464; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
+        b=nVPyvtLZwdidl3yU9FTvZPZSrVTx8GyReQ0r85GRohFbyfgcCQWX/6sorhOdRVBUuM
+         fHaU+lKbaM24W6AuXcMeU114WDlHGuMlWu8tep/PGyXRuC753b7ADCbLtd4zP4jpMGAr
+         UW9hyzJKxtp0FA62997qGVpxAO6vJmWWgj/zJvpShHm2E4EElRNGxNxeH/x7lwi34Zvv
+         QKZ+2ceKt/UpvaGS/RoqFiGaUaJ8J1vyyOWwYVBNJxytG8pwgV5XcEmXo+4urRFJZSQe
+         HXAbXe90/G3cOk2s9DADQLqATEMuiE7TnxGK0ASYC3/RQuOIqo85WzrIW3eza+U6zMl1
+         nn+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007864; x=1797612664;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797009664; x=1797614464;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zFoYS9bZHMW7/HpzRS6bWcEr0DmqrP8ZFeLb8UwRyZo=;
-        b=SmaemuSdIybOqkv3N5aUN/9JurTF942Jx4hkvY2c5J6D57DYf2WYSwCInKYqXZCAHM
-         0gymY4J79B8OdlcZ3zynF6x4J7DMNnRnFdD7TWmLHCF/CR6EF/sFzQlPy2Hy/XH48DPT
-         dlLIkkSvAx3oQbRe1jx5cl79PufDhjdoLf2pkHDRnl+2wKZrfdxyIkZJFWNbI2zhHYat
-         Zpr4i3VFn6zWdekRicJcWLBiA5BNpCcvPeMwOu/RRG9xuaOKpqQ2NwiM9Gsr7iLzgMu8
-         Ry1WTdAdiIrltz6LfW3gSG3vC3cD1w6rDUhPJxjrxuxerPdmKazBdXj0rQ9yeuaTorID
-         qpXw==
-X-Gm-Message-State: APuU4Z9BTOWsrtXpKuJgmq5EpYCpqLP82lqShIYpxbH0N82bITRuTE+y
-	X6t2OA+mACzig4p2ZivvqvvgpAPqgx9FZRCINzUxt7f/43g+ZcLAdQ1LHFv7gt8UOtLRrNVq8wb
-	y6BHJtH4=
-X-Gm-Gg: AZFdTZeJ8eFKqPxDB5NCdYplL4+qonjaAM+LrL02A1HHHJNqDWTlU+4WCPU2CRbDUst
-	hqJ4FYxSO4PGa4RB8SpFpnGcs6zDiy+UK9bbS4V79r20IWI5S1w1OunE4DeSuxQMSEX3h3k3OTK
-	U9z6AWjoVfYcrz7Kkld2URkhjw9WXdUsZL7afoEpwWAek28A+qvthsWqWn0kY4p7h9OsbAMlNsO
-	j6N5TDuCtiULRuR1weddmJ6+0YnvCDRyHHqG26zQWt34Yvo1gjzGYPN93a8wlCE3ewqwmMC31kY
-	jxdHeD7ZSz8z/hUYmtWOibQkxycoahVsCm95qhi18pzuC7mPVYCVYy4WuQPNZgxpj5DLT0Q/UJS
-	aS1KSbbh1qxs+FsHxsLvPVPS9OkbJVz7639COrs0woqG6qsqp+RGSel7+Mm1IoezV6wLYTx/t2R
-	WbTjUlxjEKZ9VU8O5ErhOfzxmSKc9n50xAzakprWONL8TqF4HCo/eiu/vodsjQtUaAmgsbPrkqK
-	AOusyysJGsqarBu/yxlveEEnE2UXXykw37Ru6dtdPWVEY4UaJUFLSsbFEsIMqDmzFBHSGony0+x
-	RWSZBI5iZ+nPtzrn7YmKoPvciXHl763pl7avjSQvX/qcXHp2ggGsp/e1RbocFGqh+8VvEdGFLdB
-	PCJ1DBmY2uGlzUbaes9018bG80jZkSABExqcenJpSf5jc0tJ1
-X-Received: by 2002:a05:701b:428e:20b0:1b6:b42:34eb with SMTP id a92af1059eb24-1b614da5e39mr2820892c88.20.1797007864338;
-        Fri, 11 Dec 2026 08:51:04 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c0931esm7549754c88.6.2026.12.11.08.51.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:51:03 -0800 (PST)
-Message-ID: <1c6927c6-9b95-4d48-a5d7-c994bbad4cd6@kernel.dk>
-Date: Fri, 11 Dec 2026 09:51:03 -0700
+        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
+        b=VVOu67ZUnhEMJ9sJlMU0Kt8c6l0D1BHi9n/mXguTPB7IA68PNyt1bfVhjPZaQ4SKDP
+         dvdDT7Ou7NvwaOvvEHrrMLHluZg8RtYRJd9f2BWe4xwjQ88dLpuEkqvjhGp+PnGiUJWF
+         XRYXxNB3mkcgw1X7V1rfHJmwG1gSsaygNYxP8px57K6OSYZn0Y1Vo/LSX5KycmnXFHoE
+         slndGGZwjxB6jGKkHKmFKIje+PwazeG4EgzHFSiK8zjlCS7uCJtQIOAql4AOqnCIawJL
+         hksGznlzQoG3YwzNYGiLKfi7mbxd5bJAJLh45R6PTxEa75+gZVTUt7+JaNJmO0P6ZXhU
+         MTlg==
+X-Forwarded-Encrypted: i=1; AL+hErGgk8cUoWlsLsMZ3+/zBeY6tPbY55WC3pgWQaBZRiJoC31MSCEpjXKjXRPYJEHdnkMz7LfY1qlgNd7xEA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdcITux0h8b/hyCMiwgdoMOoScg9T3fK96GSHennTCrpuQwGjz
+	hAxbJPoWooVKsAD02e66HE51Uq+gBtJwRFq8Sqtj8NjwYrUZX4XPYbFhPjEymmHz/etl4ae7jub
+	2F8l0fdim+lKqDUNgbqMAuwSX98TUlxaYNPMQHcRP
+X-Gm-Gg: AZFdTZc/4U2aXk+4gNaAGVZjZFK79GeI9Z9RNWYFf7hOJlfeLNUDLVeuKU2p3Gmbkdf
+	XEA9CY8Vz6etSsRNdKjWQT+rJnJAtD3hseO5ce/YYQvZ4kP+zco3HK9XV9/3jKUE59uT+C+8AnO
+	Q4s/NXO3grXrajkp0TaWScCbbzG3Pi6heeqww6D9zjwWbeGYgELrZNH47JwWvTg6z4jXEdTMioa
+	BI+itpw48aHNT01dvDyvHcwDt83DHfssR0b2Q86YCUsHEndIaKJ6aidut6TzLtEz+6v2FDeVwWe
+	oot3RwJH1FEd9cw94us8BvjaQtSa2vEBeUqavYb3O+JjKy2vi4Bfb9soNrRAKrDAmQQLjcTCl7P
+	Vr8BJnwXQZoYr83hRHG5t+SOo38noVRLy3ngrzqFRFk7DVQdphReSPBxHitDhU6zWbBJ73im65E
+	lSDlL1fQxQOtrq8a6co9WLcXn+qEky0SRM9pwqrvQUV2kSyuLzt/asMIOLXRazFrkHeuhjBMlru
+	17Gtpnyh6S8htjyZNS8Qwl5LS1KgCxZfA==
+X-Received: by 2002:a17:907:3f96:b0:c55:85f4:842f with SMTP id
+ a640c23a62f3a-c55d11fe36dmr222304966b.30.1797009663642; Fri, 11 Dec 2026
+ 09:21:03 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,64 +106,91 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jens Axboe <axboe@kernel.dk>
-Subject: [GIT PULL] Block fixes for 7.4-rc7
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
+ <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+ <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com> <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+ <20261211163818.108a6263@pumpkin>
+In-Reply-To: <20261211163818.108a6263@pumpkin>
+From: James Houghton <jthoughton@google.com>
+Date: Fri, 11 Dec 2026 12:20:25 -0500
+X-Gm-Features: Aa3M54qsjHjxTqzYDoAfcbGz-mGBEzhz0uwi-ren1SKLZ8ymQQYO8R77pdsZHUk
+Message-ID: <CADrL8HVhn9aTT4v9-QuAfbRbyo6M_iAqBAym0xDwUEtsrUHfSA@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	Christophe Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)" <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+On Fri, Dec 11, 2026 at 11:38=E2=80=AFAM David Laight
+<david.laight.linux@gmail.com> wrote:
+>
+> On Fri, 11 Dec 2026 10:32:26 -0500
+> James Houghton <jthoughton@google.com> wrote:
+>
+> > On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> w=
+rote:
+> > >
+> > > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
+> > > >
+> > > > If we could make "runnable without an mm" compile-time enforceable,
+> > > > then I could get behind the static analysis argument. might_sleep()=
+ is
+> > > > a useful preexisting analogue. If might_sleep() could be made
+> > > > compile-time-enforceable, then we could make the current->mm check
+> > > > compile-time-enforceable too.
+> > >
+> > > I think I'd also prefer a compile time option here, but perhaps
+> > > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+> > > turned off in distros and mostly used for debugging, while
+> > > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+> > > and by kernel/configs/hardening.config, though the default is off.
+> > >
+> > > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+> > > itself, as both the current->mm check and the object size check
+> > > deal with runtime detection of usercopy bugs that can lead
+> > > to data corruption.
+> >
+> > Putting the new check behind a Kconfig (that generally =3Dy) makes sens=
+e.
+> >
+> > CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+> > on failure (and its checks are more expensive). I think many
+> > production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+> > want the new check.
+> >
+> > So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+> > EXPERT, default y, in security/Kconfig.hardening) is probably best.
+>
+> Hiding it behind EXPERT doesn't seem right.
+> Isn't that usually used for options that are likely to break things.
 
-Here are the block fixes for this week, much more calm than last week!
-This pull request contains:
+I hid it behind EXPERT because the new option would just be an
+unnecessary extra decision for most kernel builders. It's a pretty
+obscure safety feature that kernel builders won't know if it's okay to
+disable.
 
-- NVMe fixes via Keith:
-  - Quirk for Micron 2200
-  - MAINTAINERS update for a bounced address
+But if you really feel strongly, I could remove the `if EXPERT`.
 
-- Fix a NULL pointer dereference in zloop when restoring a device with
-  a rejected zone file.
+> Can't you just make options like HARDENED_USERCOPY enable it.
 
-Please pull!
+I suppose I could make it `default HARDENED_USERCOPY || DEBUG_VM`
+instead of `default y`, but I quite strongly prefer `default y`.
 
-
-The following changes since commit 09dada7837ffd45e1622a56dad1b01c609a91d01:
-
-  block: copy BIO_ERROR_INJECTED to the split in bio_split() (2026-12-05 07:21:22 -0700)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/block-7.4-20261210
-
-for you to fetch changes up to dd8500db342b66cad6ff2becfef4325b0459d635:
-
-  Merge tag 'nvme-7.4-2026-12-10' of git://git.infradead.org/nvme into block-7.4 (2026-12-10 09:21:18 -0700)
-
-----------------------------------------------------------------
-block-7.4-20261210
-
-----------------------------------------------------------------
-Jens Axboe (1):
-      Merge tag 'nvme-7.4-2026-12-10' of git://git.infradead.org/nvme into block-7.4
-
-Keith Busch (1):
-      MAINTAINERS: remove bounced email from nvme-fc
-
-Omar Alzand (1):
-      nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for Micron 2200
-
-Priyanka Mani (1):
-      zloop: fix NULL pointer dereference when restoring a device
-
- MAINTAINERS             |  1 -
- drivers/block/zloop.c   | 13 ++++++-------
- drivers/nvme/host/pci.c |  2 ++
- 3 files changed, 8 insertions(+), 8 deletions(-)
-
--- 
-Jens Axboe
-
-
+James
