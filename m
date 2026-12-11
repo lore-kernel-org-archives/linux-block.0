@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010778;
-	b=UU7ZIlxLN+iOTco3mQZg9gaRfhpbeyc+LiCCCjhDnGBblDP6VM2UC93wkGrWph+2tpFE
-	 yzOL2W3cMaFqgI+G1cRI0dgbeM/8MQgBVwsYL51MKgiNoU9hGvotkxKComDQUGyjRLOaw
-	 7i85fa4Us7ACxTrtmyg0Zxv/sUO7UI1pRczkCxHeIsOMvhjFJLlto9x3uCOxKroMHZp0M
-	 +LU4cTfDAv07BfC/q2j3EfVG2tAqa4irb+ndI6F9IDZa1c3jQsfy7VlJEm7LwUTt006/6
-	 la6+QFHGocZxmaTSCDY/y0DkChDujnJ7PXP8KWts6QZZG2xLKTeb1NAFaV72oQwQ1Hg==
+	t=1797010858;
+	b=xl+Z/s3QTx3ueEQLTRR1X+EodjOsECJk/KT9rWSeLk2t+SpnAh/HRcVGHuWvuVNtjm7J
+	 n7K7oHpEP0yrtqn1mHgR/aI01qImgvqsXHnC2WH8zRuUQ2UpgToxOz5FN6ZoEeQnP+cGo
+	 wnhmCefb5BAkiHOpjyLKHb8tWUaS4ztJcrLxYCsWijYqVd7cOLB6mDbcF5ls/+nvTPgpI
+	 7Rc6xvbOwFiJ0Pq2vtV2lErXDEzun+h0x/cXorCbd4oJczYVBjCrv/4dmSsvtgJ0BlMbQ
+	 9BH/MZObEXyZ6Gr00dl3Mr/sAO0NU0KVeoxuP8hQCOwcjhFHqW7AdmJrCk93YnvRlxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=An2jpLze+uSbiDpJ4FMvpQbZONUprYdCyEKwr+MZGZ4=;
-	b=ErJL4/mbVcJ0Tl5h55CCzrxCs4MIsFexTS/T9q1WmYG4o4D2Ck/LorXQtEe7lTJkhEt3
-	 wDBc8IWDXcp7nJOIQ6WvEbDb9XJiyCvv8lPnFasjUeQwVgHi0rPHJAMwVeAHrLmVaT8WT
-	 c38fY5i+0HGTs/vNndrvBQwKbK1c4Cknb+1vrGyhKlFz6e/bfDzqYszRW8no79DQ+A502
-	 pkKK/siurQ+aG9ekiMytHUbTs4zilwZmKRX+HRRM6GklGaxv89SVXoze/Yd7qMdUbgCRj
-	 OTpd6BuVPLfQNEeezAM3E/wSgWUvDqePHO63WHYTeXWHx8k5cFhJKK/wGs0KoJkYTUQ==
+	bh=O86v3BmPW33Of2uFNIIWcgNBt+2NMpqdEyuyUphxyhI=;
+	b=Cz1BJXjwm2vv9ANClvhzZX4wcdlytd9RYQQro652lkePEEG2Ckof59D/rsZR+PwJgIUp
+	 bbyOcE7C++CR4rWz5wzV/oUgd7pFnxZF1zbu2kzU/ioBO95ysujKUkeJewh9+uU3tWE9k
+	 yuvGNkuyGe1l2I5ErWD1sImOAC6KwaTHOjGnXIA7GWnJPubf6CFfeuyenX3U59dVtMW3R
+	 PJTDm22kqY0F1SSpN/I1SfdLJt8rrN2JbCaOsiUMsqb2ihJziiQBPcGvEJR6qYOUDRxxV
+	 e4LNXOlRFPqFxZMjIPBlxjMesYmPodMBLGpNPCTQUyTl9u3ZlcG3C0nfqFlc+eXiKUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=IO9he+I2;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cZQtfWb0;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C35606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 17:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C35606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5013606A31A;
+	Fri, 11 Dec 2026 17:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5013606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=IO9he+I2
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cZQtfWb0
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jmGzX6qDtzlfhPS;
-	Fri, 11 Dec 2026 17:39:36 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmH150lptz1XM0nl;
+	Fri, 11 Dec 2026 17:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797010775; x=1799602776; bh=An2jpLze+uSbiDpJ4FMvpQbZ
-	ONUprYdCyEKwr+MZGZ4=; b=IO9he+I2HNvdvTgPwtfNYredgGxvTsxi13jC+gd3
-	Snc8UxnIutR7PKQyJ/MdweAh0bkOygJ5Ng6u8Oz3rJt72Kw2cIdxpH23A0DX+pvy
-	EZ9aK5arnqK5gqDtsqH+myii2tcm7TnBfG4rsKL+6oBymSC8vxajJ9cWoNrmkOIr
-	EDgb4UX/7w6h/ExNIJXiyXsbMAGt9lM6vWdMBQk0oPnobo/wZ35w2xhzSdwP3EZM
-	Gpqe3RJLAXUCeGOuCPOX5PMk8Hhl3/vnwmSZDw+xMRMHzPsn6HnYQ35eQMAXseAP
-	3Qv8O9XEKRQwxdCl/6lDiUZIxApha0mhZ6BRSlZlNUI+qA==
+	 s=mr01; t=1797010855; x=1799602856; bh=O86v3BmPW33Of2uFNIIWcgNB
+	t+2NMpqdEyuyUphxyhI=; b=cZQtfWb01G2GANLo5wZa2tRyzVpBogUDhYZhz7yu
+	j5eyME31cl4j/WFS3vHd2QYSa+K2rbwKkKainqlB6+jp+FDLLxnSEu/Zj8Xc6+Kk
+	mXzaFfKWrdYA/xF/vCiqEKHclo25/uUZVWeYkoB/8EKyDz2ZJmVyHZ+/yPwS5EHX
+	OSj6dm9kX/Fn+5IIUjeiGQGqh4rHLtp9XxXh9W2LMQWsDmIZp3WSuwFYfc6VWdeI
+	V6gs5AYBRb1XWqW3K/uTJCVK+TVB3DJO6vcF/wHQGnJvMn2Qnvhp3OdlWzqoh1zL
+	zy5PPO3cx3F6iF7Svorhbyi++4+yXHaRHGSwtCZVFx5UKg==
 X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id VN9i2gmywSnD; Fri, 11 Dec 2026 17:39:35 +0000 (UTC)
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id vaeQ2IEKeJut; Fri, 11 Dec 2026 17:40:55 +0000 (UTC)
 Received: from [IPV6:2a00:79e0:2ed2:d:84ef:7533:5981:7d5] (unknown [104.135.182.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jmGzW00bgzlfcrq;
-	Fri, 11 Dec 2026 17:39:34 +0000 (UTC)
-Message-ID: <a8e2f708-77e6-4d0f-b75f-b8ec56ebd3ca@acm.org>
-Date: Fri, 11 Dec 2026 09:39:33 -0800
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmH126clQz1XM30r;
+	Fri, 11 Dec 2026 17:40:54 +0000 (UTC)
+Message-ID: <0b09f892-0d49-4b89-985c-f328f0f7a2ec@acm.org>
+Date: Fri, 11 Dec 2026 09:40:54 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -71,21 +71,23 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] loop: retry short writes
-To: Ville Baillie <ville@vmb-tech.com>, "axboe@kernel.dk" <axboe@kernel.dk>
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
- "hch@infradead.org" <hch@infradead.org>,
- "christian@brauner.io" <christian@brauner.io>
-References: <20261209092903.806836-1-ville@vmb-tech.com>
+Subject: Re: [PATCH v2] block: release freeze lockdep maps before the freeze
+ state can change
+To: Brahmajit Das <listout@listout.xyz>, axboe@kernel.dk
+Cc: ming.lei@redhat.com, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
+ Brahmajit Das <bdas@suse.de>
+References: <1f56fb2e-345f-4cc6-beaa-c78eeebfbb93@acm.org>
+ <20261211082547.447493-1-listout@listout.xyz>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261209092903.806836-1-ville@vmb-tech.com>
+In-Reply-To: <20261211082547.447493-1-listout@listout.xyz>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 1:29 AM, Ville Baillie wrote:
-> When writing to its backing file, the loop driver does not correctly
-> handle short writes. If the backing file writes fewer bytes than
-> requested, loop can incorrectly complete the entire block request
-> successfully, resulting in silent data loss.
+On 12/11/26 12:25 AM, Brahmajit Das wrote:
+> blk_unfreeze_release_lock() decides which lockdep maps to release from
+> q->mq_freeze_disk_dead and q->mq_freeze_queue_dying. They are recorded
+> by blk_freeze_set_owner() when a freeze starts at depth zero.
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
