@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977570;
-	b=OB+MueQfbJndC6e2iVD077/IwCzBJGOpMu3Vo6Oq+a363NdlmU4cYdvt5nQfbvQrrxld
-	 pjW+cKomz3pNW7Z7Xtm/NzU6yc7nEVlaXGGaGJ9qMWyGSN6y+G91Sk18d7e/E9/AR41gc
-	 ZtC0TxxdjH95In5zq9vOcjNhR3MDa2apb6xnF9EdwPpCKIjVFVOHjgg9bapyx4kmfvkzz
-	 S0JifRCD6e20JjQxJ0wXf1NpP26kU7UdrvtiPDdCUEQ1DT3HjG3TIszIc409kn06pJSlG
-	 n+5YOa8NzuA4SME/hb+44+0XdFcSPlIRRFq/jSUeW8LP3CfUexIhl8z59uLM+W1QYAg==
+	t=1796979103;
+	b=vIb7eLWZSrd9CoD0aBJ1UyTvk2zpyOnH+cukJmexBHJPeCOsoRXiC8cgV4YgsYmwQL9C
+	 E9OEkF9IBoWgh18yYv/y4OCHtj8SfT82nAwE7mezioJSKvzNQGSlhxbFmjiykgpBTP4b2
+	 8Vg6EGFy+7SgFJQ+rPJBKhHwbEORB6fENTvDG17l5Eh1p02HvXl/sd53uWzUOjfJKglG8
+	 CLcJB5PBfWc7XkSTqDE1KlZZh0WakC/OtSvrJhy2Er1ypABXCpQGGliC8hGyRXNdG54K+
+	 wUpTQmOMuABF3VSIUIDvZRiJ6KhHZ6nlhrSVNd4p1GHiei40X3vzH/r4SgFZuVu7Zug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977570;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=vnzMW/NXRxjvox0X8xdcAWpkPVJfbiH8OEi/VEU0q/Y=;
-	b=s/y6aBJkLm8aO3GV93DHloQc8at+CWWbX+rp0FIQ9jw23NYb7G0e/h7I2OxpWo+VLKwR
-	 9uxJvIZYIdgc5ogZOTmgiVIB5dmOIlyjyT/VSyBtSZ4i1cILeS0d5UN/XnXLhKqUk1g/A
-	 bX5jW5QMl8le/FOSuwUUyb3fZuxYH0ajhz/5RhT71pgqLB1VBdFJgjx79I6aP062ZTj/o
-	 Rmk9cej/FYpYeAq+qEIKTva/1rcRjZjCQxoRtW7Hd0xeK2b31GoRho/hHPFk/NN2DbFvu
-	 mdvAbiq5sOpx6qozVtOEfg2fv/JEX3znr+p/YC+r8mpT3WgJTqTpWupLRrVWVU8LZVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979103;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WNG7o7N/ZBmCjU1Bfqwg6Jb6KxtwDrwGX13XMaPRwV8=;
+	b=Kq6KmSiRkoogoWhitiSsyzgXRL1FgAuxuQD/Jajs8CVAmWwooTiCM/lBAuItzw3ExEKV
+	 js+UlkreJbMSohlJTAvF7gM0LWep9yTpFsqEelaEKs9SV7AaX15BUQeNZT1XkGN6PFvzV
+	 Ci1vOVNwdGqdadM/tPDgu0OY9rR7w5gydbhq0ELJ4zXlfoavPltFCufyeYDFzUEig45PM
+	 cUVkg8apllMiAqptkS6xOJ4y/+5xTeROOtR43JsgbpA1Dg6WemiueUmfMAIC8MeiRD1d7
+	 2VHxxymOJ6xhlDxn3MODxMJvFiV2GhZvhC+eOwCYY8IyzuGZrnN1BVh5Vle1v1iqT7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljNdrU+T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9952606A31A;
-	Fri, 11 Dec 2026 08:26:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9952606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jm2hk6HbrzKtwg;
-	Fri, 11 Dec 2026 09:25:58 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: axboe@kernel.dk
-Cc: bvanassche@acm.org,
-	ming.lei@redhat.com,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
-	Brahmajit Das <bdas@suse.de>
-Subject: [PATCH v2] block: release freeze lockdep maps before the freeze state can change
-Date: Fri, 11 Dec 2026 13:55:47 +0530
-Message-ID: <20261211082547.447493-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1f56fb2e-345f-4cc6-beaa-c78eeebfbb93@acm.org>
-References: <1f56fb2e-345f-4cc6-beaa-c78eeebfbb93@acm.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBEE606A68A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:51:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljNdrU+T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05971F0093B;
+	Fri, 11 Dec 2026 08:51:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979103;
+	bh=WNG7o7N/ZBmCjU1Bfqwg6Jb6KxtwDrwGX13XMaPRwV8=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=ljNdrU+TKSOvGtv2jJOJSKjExseatHGVb+o2BGIF0b3S3hfaRNNEeahg3/YmNtsqU
+	 grI64yIi88eELSMDpgT0Qr5BYpqITo1vWYa027ZpMAMWREcGdYG4R8C4rFQyfUw/L4
+	 u/4D8rFlOUeJQ2PiygAqzYyxRWN/3L3RPz63dLCNWeBoE0a+1ejwKk6cJaKLsqMCaF
+	 mkS5MzM56++V9AjxhZjbjfQUpSiWjSCLbGLkIwTQebcLQaV/gDEtoc71Qqh01Nwi/l
+	 7M1shb09M0uCXLTgPEqH30LiWR13O4UbRnMAZNdkvmw0/fk4/D4Un7PgZPgPm9gxiI
+	 bXpMOhKfF0iUw==
+Message-ID: <2ba85d1c-d8cd-412c-8154-3c821f3306c5@kernel.org>
+Date: Fri, 11 Dec 2026 17:51:41 +0900
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -62,183 +51,155 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jm2hk6HbrzKtwg
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] null_blk: lock zones before closing them implicitly
+From: Damien Le Moal <dlemoal@kernel.org>
+To: Yingjie Wang <flashhhhha@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Niklas Cassel <cassel@kernel.org>,
+ linux-block@vger.kernel.org
+References: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
+ <20261210081307.471116-1-flashhhhha@gmail.com>
+ <9465519a-f852-428d-8815-e7b4cb6fe4a7@kernel.org>
+ <4c159ada-21cd-4515-9865-c806dc679d50@kernel.org>
+Content-Language: en-US
+Organization: Western Digital Research
+In-Reply-To: <4c159ada-21cd-4515-9865-c806dc679d50@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Brahmajit Das <bdas@suse.de>
+On 12/11/26 14:55, Damien Le Moal wrote:
+> On 12/11/26 14:39, Damien Le Moal wrote:
+>> On 12/10/26 17:13, Yingjie Wang wrote:
+>>> On 12/10/26 11:46, Damien Le Moal wrote:
+>>>>> +	null_lock_zone(dev, zone);
+>>>>> +	spin_lock(&dev->zone_res_lock);
+>>>>> +	/*
+>>>>> +	 * Close the zone only if it is still implicitly open and if an open
+>>>>> +	 * zone resource is still needed.
+>>>>> +	 */
+>>>>> +	if (zone->cond == BLK_ZONE_COND_IMP_OPEN &&
+>>>>> +	    null_check_open(dev) == BLK_STS_AGAIN) {
+>>> [...]
+>>>> Hmm... your commit message rightly explains the race with writes that make a
+>>>> zone full. So here, if the zone became full exactly between the zone_res_unlock
+>>>> and the null_lock_zone(), this will change the full zone to closed, which is
+>>>> incorrect. So we need to check for the FULL condition.
+>>>
+>>> I think the zone->cond check above already covers this, since it is done
+>>> after null_lock_zone(). With this patch, apart from device setup,
+>>> zone->cond is only changed with the zone locked: in null_zone_write(), in
+>>> the zone management functions called from null_zone_mgmt(), in
+>>> null_set_zone_readonly_or_offline() and in null_close_imp_open_zone().
+>>> A write that fills the zone sets BLK_ZONE_COND_FULL before releasing the
+>>> zone lock, so if it runs in that window, the check sees FULL, the zone is
+>>> left alone and the caller retries.
+>>
+>> I missed that. The entire second block under the zone lock is in fact a nop if
+>> the zone is not implicitly open anymore. true is returned and null_zone_write()
+>> or null_zone_mgmt() retries.
+>>
+>> That was hard to follow. The bool return is odd given the name of the function,
+>> null_close_imp_open_zone(), as true seems to imply the zone was implicitly
+>> closed. So to clarify, I suggest you return BLK_STS_AGAIN to force a retry,
+>> BLK_STS_ZONE_OPEN_RESOURCE for the error case, and 0 (success) if the zone was
+>> really closed.
+>>
+>> The use of this function in null_zone_mgmt() is also odd as the retry should be
+>> potentially needed only for null_open_zone(). So only that function should
+>> handle the retry.
+>>
+>> Overall, the fix is OK, but the code is now really hard to follow. Ideally, we
+>> should have the retry handled inside null_check_zone_resources(). That function
+>> is always called with the target zone lock and the resource lock held. So we can
+>> drop these locks in there and retake them.
+>>
+>> Another very simple solution not messing the code so much is to actually lock
+>> the zone we want to implicitely close in null_close_imp_open_zone() but with a
+>> trlock() instead of the regular lock: if trylock fails, we simply return
+>> BLK_STS_ZONE_OPEN_RESOURCE to signal that too many things are being attempted at
+>> the same time and that there are not enough zone resources. That is inline with
+>> what a real drive could do (the specs do not dictate that all operations should
+>> succeed if waiting could lead to an implicitly close succeeding, a drive is free
+>> to faill command immediately for lack of zone resources when it hits such
+>> condition). This I think, together with a good comment, would be the less
+>> invasive solution here.
+> 
+> Something like this completely untested solution:
+> 
+> diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
+> index b271d0a88ff2..ede22f0efa37 100644
+> --- a/drivers/block/null_blk/zoned.c
+> +++ b/drivers/block/null_blk/zoned.c
+> @@ -41,6 +41,14 @@ static inline void null_lock_zone(struct nullb_device *dev,
+>                 mutex_lock(&zone->mutex);
+>  }
+> 
+> +static inline int null_trylock_zone(struct nullb_device *dev,
+> +                                   struct nullb_zone *zone)
+> +{
+> +       if (!dev->memory_backed)
+> +               return spin_trylock_irq(&zone->spinlock);
+> +       return mutex_trylock(&zone->mutex);
+> +}
+> +
+>  static inline void null_unlock_zone(struct nullb_device *dev,
+>                                     struct nullb_zone *zone)
+>  {
+> @@ -261,7 +269,7 @@ size_t null_zone_valid_read_len(struct nullb *nullb,
+>         return (zone->wp - sector) << SECTOR_SHIFT;
+>  }
+> 
+> -static void null_close_imp_open_zone(struct nullb_device *dev)
+> +static blk_status_t null_close_imp_open_zone(struct nullb_device *dev)
+>  {
+>         struct nullb_zone *zone;
+>         unsigned int zno, i;
+> @@ -276,6 +284,9 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
+>                 if (zno >= dev->nr_zones)
+>                         zno = dev->zone_nr_conv;
+> 
+> +               if (!null_trylock_zone(dev, zone)) {
+> +                       return BLK_STS_ZONE_OPEN_RESOURCE;
 
-blk_unfreeze_release_lock() decides which lockdep maps to release from
-q->mq_freeze_disk_dead and q->mq_freeze_queue_dying. They are recorded
-by blk_freeze_set_owner() when a freeze starts at depth zero.
+s/return BLK_STS_ZONE_OPEN_RESOURCE/continue here. That would be better.
 
-blk_mq_unfreeze_queue_nomemrestore() reads them after
-__blk_mq_unfreeze_queue() has dropped mq_freeze_lock, when the freeze
-depth may already be zero. A concurrent freezer can then start a new
-freeze and overwrite both fields, so the release no longer matches the
-acquire. syzbot hit this with device-mapper: TABLE_LOAD froze the queue
-of a not yet registered disk (only q_lockdep_map is acquired), and a
-concurrent DEV_REMOVE ran blk_mark_disk_dead(), which set
-QUEUE_FLAG_DYING and started a new freeze before TABLE_LOAD released
-q_lockdep_map:
+> +
+>                 if (zone->cond == BLK_ZONE_COND_IMP_OPEN) {
+>                         dev->nr_zones_imp_open--;
+>                         if (zone->wp == zone->start) {
+> @@ -284,10 +295,14 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
+>                                 zone->cond = BLK_ZONE_COND_CLOSED;
+>                                 dev->nr_zones_closed++;
+>                         }
+> +                       null_unlock_zone(dev, zone);
+>                         dev->imp_close_zone_no = zno;
+> -                       return;
+> +                       return BLK_STS_OK;
+>                 }
+> +               null_unlock_zone(dev, zone);
+>         }
+> +
+> +       return BLK_STS_ZONE_OPEN_RESOURCE;
+>  }
+> 
+>  static blk_status_t null_check_active(struct nullb_device *dev)
+> @@ -310,10 +325,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
+>         if (dev->nr_zones_exp_open + dev->nr_zones_imp_open < dev->zone_max_open)
+>                 return BLK_STS_OK;
+> 
+> -       if (dev->nr_zones_imp_open) {
+> -               null_close_imp_open_zone(dev);
+> -               return BLK_STS_OK;
+> -       }
+> +       if (dev->nr_zones_imp_open)
+> +               return null_close_imp_open_zone(dev);
+> 
+>         return BLK_STS_ZONE_OPEN_RESOURCE;
+>  }
+> 
+> 
 
-  TABLE_LOAD                           DEV_REMOVE
-  blk_mq_freeze_queue()
-    depth 0 -> 1, queue_dying = false
-    acquire q_lockdep_map
-  blk_mq_unfreeze_queue()
-    depth 1 -> 0, owner cleared
-    mutex_unlock(mq_freeze_lock)
-                                       blk_mark_disk_dead()
-                                         set QUEUE_FLAG_DYING
-                                         depth 0 -> 1, queue_dying = true
-    blk_unfreeze_release_lock()
-      queue_dying, skip release
-  return to user space holding q_lockdep_map
 
-Release the lockdep maps in blk_mq_unfreeze_queue_nomemrestore() while
-still holding mq_freeze_lock. In del_gendisk(), release them before the
-queue can be unfrozen. With that, no caller uses the return value of
-__blk_mq_unfreeze_queue() anymore, so make it return void.
-
-The race for ->mq_freeze_disk_dead started with
-commit 6f491a8d4b92 ("block: track disk DEAD state automatically for
-modeling queue freeze lockdep"), and
-commit f6661b1d0525 ("block: track queue dying state automatically for
-modeling queue freeze lockdep") extended it to ->mq_freeze_queue_dying.
-
-Reported-by: syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0c1cc7a4dd90af186bc8
-Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for modeling queue freeze lockdep")
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-Signed-off-by: Brahmajit Das <bdas@suse.de>
----
-
-Notes:
-    This patch was prepared with AI assistance (Claude).
-    
-    Changes in v2 (Bart Van Assche):
-     - add Fixes: 6f491a8d4b92, where the race on ->mq_freeze_disk_dead began
-     - make blk_mq_do_unfreeze_queue() and __blk_mq_unfreeze_queue() return
-       void, since no caller uses the return value anymore
-     - __del_gendisk(): release the lockdep maps once, before the
-       GD_OWNS_QUEUE check, instead of in both branches
-     - fix the misplaced Signed-off-by (v1 had it below the --- line)
-    
-    v1: https://lore.kernel.org/all/20261209011211.670741-1-listout@listout.xyz/
-    
-    Testing: syzbot's reproducer did not trigger the warning locally in
-    ~47 minutes, because its device names leak after the first iterations,
-    so I used a small C program that races DM_TABLE_LOAD (empty multipath
-    table) against DM_DEV_REMOVE in a loop. To make the window reliably
-    hittable, both test kernels add msleep(20) for dm queues on the owner
-    unfreeze path: between the unfreeze and the lockdep release before this
-    patch, and after mutex_unlock() with it. With syzbot's config (v1):
-    
-     - unpatched (822ba3a89c78 + delay): "lock held when returning to user
-       space" within seconds; a debug check showed queue_dying changing
-       0->1 under the release, with the remover thread as the new freeze
-       owner, 287 times
-     - patched (+ same delay): ~16000 iterations over ~10 minutes, the race
-       path was hit at least 2313 times, no lockdep warnings, debug_locks
-       still 1
-    
-    v2 is build-tested only; the blk-mq.c change from v1 is functionally
-    the same. The del_gendisk() hunk is build-tested only; this reproducer
-    doesn't exercise a disk that doesn't own its queue.
-
- block/blk-mq.c | 22 +++++++++++++++-------
- block/blk.h    |  2 +-
- block/genhd.c  | 10 +++++++---
- 3 files changed, 23 insertions(+), 11 deletions(-)
-
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 54ccfc43c27c..54cf3cc53e30 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -208,10 +208,9 @@ void blk_mq_freeze_queue_nomemsave(struct request_queue *q)
- }
- EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_nomemsave);
- 
--bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
-+static void blk_mq_do_unfreeze_queue(struct request_queue *q,
-+				     bool force_atomic, bool release_lock)
- {
--	bool unfreeze;
--
- 	mutex_lock(&q->mq_freeze_lock);
- 	if (force_atomic)
- 		q->q_usage_counter.data->force_atomic = true;
-@@ -221,16 +220,25 @@ bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
- 		percpu_ref_resurrect(&q->q_usage_counter);
- 		wake_up_all(&q->mq_freeze_wq);
- 	}
--	unfreeze = blk_unfreeze_check_owner(q);
-+	/*
-+	 * Release the lockdep maps before dropping mq_freeze_lock. Once the
-+	 * lock is dropped, the freeze depth may already be zero and a new
-+	 * freezer can overwrite ->mq_freeze_disk_dead and
-+	 * ->mq_freeze_queue_dying, which decide what has to be released.
-+	 */
-+	if (blk_unfreeze_check_owner(q) && release_lock)
-+		blk_unfreeze_release_lock(q);
- 	mutex_unlock(&q->mq_freeze_lock);
-+}
- 
--	return unfreeze;
-+void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
-+{
-+	blk_mq_do_unfreeze_queue(q, force_atomic, false);
- }
- 
- void blk_mq_unfreeze_queue_nomemrestore(struct request_queue *q)
- {
--	if (__blk_mq_unfreeze_queue(q, false))
--		blk_unfreeze_release_lock(q);
-+	blk_mq_do_unfreeze_queue(q, false, true);
- }
- EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue_nomemrestore);
- 
-diff --git a/block/blk.h b/block/blk.h
-index 105fff157bfb..13648d348393 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -55,7 +55,7 @@ const char *blk_status_to_tag(blk_status_t status);
- bool tag_to_blk_status(const char *tag, blk_status_t *status);
- enum req_op str_to_blk_op(const char *op);
- 
--bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
-+void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
- bool blk_queue_start_drain(struct request_queue *q);
- bool __blk_freeze_queue_start(struct request_queue *q,
- 			      struct task_struct *owner);
-diff --git a/block/genhd.c b/block/genhd.c
-index 69204d44adae..e679fc4600f4 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -768,6 +768,13 @@ static void __del_gendisk(struct gendisk *disk)
- 
- 	rq_qos_exit(q);
- 
-+	/*
-+	 * Release before the queue can be unfrozen: once it is, a new freezer
-+	 * may overwrite the state blk_unfreeze_release_lock() depends on.
-+	 */
-+	if (start_drain)
-+		blk_unfreeze_release_lock(q);
-+
- 	/*
- 	 * If the disk does not own the queue, allow using passthrough requests
- 	 * again.  Else leave the queue frozen to fail all I/O.
-@@ -776,9 +783,6 @@ static void __del_gendisk(struct gendisk *disk)
- 		__blk_mq_unfreeze_queue(q, true);
- 	else if (queue_is_mq(q))
- 		blk_mq_exit_queue(q);
--
--	if (start_drain)
--		blk_unfreeze_release_lock(q);
- }
- 
- static void disable_elv_switch(struct request_queue *q)
 -- 
-2.56.1
-
+Damien Le Moal
+Western Digital Research
