@@ -1,47 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796968561;
-	b=Zqvn6V5uHhrdnQWU2JQdtmr4565lKPX39g+YmRdDiTepZCOePXHHhoTbZuDWi+zuF3l4
-	 oOnCsnJhnNjK7Jm7/X8ztyYb35XQdAl57Wf9IU2dcYPted040uMgmGFSRReOfOE7JEkYt
-	 p/CRFUBHxIRffGSUSPO4ROkEyD0VVqrvWeMgfbdiD4opixTNgKxtxOUS8GbA8k4TdiYjW
-	 hauNGMOFb8ET9va3AX2Y3Z77WeuoFfyJz1ogJr4DrisyGIUE/NcY8lw/pwsXrQePb2XF1
-	 Sgl/jiadohEnIxWVMB1OF7MbL/SEf1gDOq/NkEijW1mEGQlFZ0kOwqknRQgoUmYYvew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968561;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Uodh4CZXzYexTRqODiOsFG7wWTNeCFBZstZuR0r+kzI=;
-	b=lBjaEUe4qRJcWSsENCvNn1mxM4wAr0eV1NX4Kf9XtgJqfOhYFKtp8xfpoBCilJmhjhDQ
-	 bkiHUcR1c2jQbWZEGmQtipe8BgZKvRe7DZIEkZlmMunWU3N9ABuZl2jBCQG83ZNQDcrSb
-	 1ZxPtLFR68fA1RMjlE2lLSwKSyH+pkrFCKCulaUdpKZzV8dPpAquQHv0razRQC4OCP06m
-	 bredudmKDISV60+kW18ifHeE8pPp55X2Z218pfcGXZz7/KGhGGcSQOZi8KtSiE0pvNSsb
-	 dcK7ii9ymx92au6ygU0ta0z70OeMYAbRpooOkrmgqI1vYShWGGZ0Ew+Ap5Dq+yaXNXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6CKjDPO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796971970;
+	b=eomr+hVFYPaNQ/skUOcw/w1DRVI7V6oEEESnuntwPsRWR6p5QjmKm4eq7O4pDIqnXb8p
+	 xhdByGpZq/8G9oFTgG1fxRY7d64qiOVcCwaMemDMDk+D+nu5cwEIsTC9DJcp4Wuo6sWAS
+	 vbuMeavimPHXpNUs33laFbTQlUdigbmqGQmFd6gyhzUdlcFKEY0LV0s/uLBpGwlGKxrk0
+	 Zi36PURDki8Xr2UkGfWJ1bRppBW5XV81sfHS1g6KjI6vteQuP00feaF/bXcKPloM3cggx
+	 j6ax9aPNYamLBn5mvigc9xeG1akNtBuNgbAw836OLQ13KlQ/aqkqev6jap38ewJHolw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971970;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+	b=ENGAzHKkBIHgpyuP/8yf1UsHl6HWe+q2unIYiJFkKqb8KvBAlHHJhrOIK0CP/uOn9KiQ
+	 6CyVdcXUgGGu18JEsQhrdr23eJT3Fztmd0WM2QkQRXkLmL1w/EXMiX97QlRHqzAfckWAn
+	 VPcy8QwWJWWnD4WnwHJQYCzVzQWcs1MxCfa+Xc3YUXsrjiMHthvLWLuoc5e5uRmuyrLdu
+	 nOy+a0BnmHfPDiS6Uz4gGVt1Ye2gNGWIzvoaebF+Bt++xExDSRa9VciL2f3mYVn6AzEpH
+	 UcfQtiQYiJkx3eVuFnE6tyG/ky4xfWwq4aK9LXdYPRx88cxa0v6zmVfL4GzbVYL0vkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="dXytqNs/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="j//2yxwW";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D817B606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 05:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AB2606A31D
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 06:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3AB2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6CKjDPO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4BA1F0093B;
-	Fri, 11 Dec 2026 05:56:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796968561;
-	bh=Uodh4CZXzYexTRqODiOsFG7wWTNeCFBZstZuR0r+kzI=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=h6CKjDPOzCaCnxJOIfDVfYkK6KN3+xg6Jy5qPl4KXzBwAaNp4TX0xed9MIbOMY3aZ
-	 TY7lBag0P/r98eUftBKllR5zRLkImLJFbS2AKuIMZdUNi1R419xwrvMRdp1LQ5acgg
-	 TOpJmdbTpYjpXmhjqMAGrClw+n4Tbwwq0nGMREHT78DLIjFr9CEQ5uF9NHi2kK1qHo
-	 mXwfPWtm3198Obvic8GL1axlPOuaHI3RfIes2o7vartaLFEBqX5TFO0UKVm0FWDv4j
-	 9kUdWJn6R0CmxXBqRj0JhWO2+uP2hNMLo9UAYPsxYHbUL/oQTSBWlpoXLgrd+gBYa/
-	 eY2OgIE3Ok1fw==
-Message-ID: <4c159ada-21cd-4515-9865-c806dc679d50@kernel.org>
-Date: Fri, 11 Dec 2026 14:55:59 +0900
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dXytqNs/;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=j//2yxwW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796971969;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+	b=dXytqNs/NxxJD6trQAQeHeTMT2yLdXfcW4lBUt+YmXZZmItuYcSQpp6ir71J49k7PiJM5B
+	uRGPjEQ04a3uaqwN3e+g+CBtqzL41enUt3iYrBAlAuYTHUlMxIXVB7caK10IoXc91pw/3k
+	6JVVzTmX7RyBlUgr2BKHSTLr2j8Znfs=
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com
+ [209.85.167.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-671-rAdeTI5dNGCEK9xzLUFMqA-1; Fri, 11 Dec 2026 06:52:46 +0000
+X-MC-Unique: rAdeTI5dNGCEK9xzLUFMqA-1
+X-Mimecast-MFC-AGG-ID: rAdeTI5dNGCEK9xzLUFMqA_1796971966
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ab4f652f9bso657272b6e.0
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 22:52:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796971966; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Irxksz+NrJMFMXjTPZ6wTsDGgFnbn/UfiIxkaX3rkj55CnkXc4ESUwTFCu8VgIgb+M
+         13jAygMexHBEjJUM1KBacjeKIX4EI90BWtVkCT8UOBpd9KtYBzpk01XTidSv9U6TeU4P
+         bwLryp7dVrXi7MXulkMkjJ4sxaWOyZpm/kwlorS1i551zMM4CXChCu+OS5aEwMhMpy7E
+         PbHpZDqnb1yHPalZN1YiFuOO3/GsupiBHhJoS4ojeZU4UHZMrEaiBmznYWy9VZ9A7N1C
+         VIYh+MsVVnJzHfEnOm4iE8H01HtvPAfQKYxcE8EZzbkSKJCATGnO/w1c0FA51+WMOkBE
+         R5FQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+        fh=LDirSc22BPTzCk/KMYWhvVfidwKYCqQxwxVjx+0GWlU=;
+        b=UGo8sa1/9GFzyhYcR5Pk4tY988oGo4XcsYM9FMmwqH7L1QBuI1E+SSqdruZB3UXBIg
+         rj39qI8pNmEQDNoeLACclcaONAGRnOzPA+Woz5BSgfEFDgox/X/BITby9adYmuIRagof
+         wQbSzPWw/dXyqn8T2HSl8l51ZHdeOxErE37udsrVPyqSefpEAHUvp4ZTlXoE82d356VW
+         lhumY5GtUgBV+3L9gn4g9hwTAMl7yjG5262HF9eJcifxGxrf6DAEf5pLHA5Hj2bGfiRg
+         oyTbIurh1p9aZcbbf+6tIbFDfnLGQ8uxuZnmC8+96gfkeV3oZwApHjQON0Qaiijk+P+O
+         ln8Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796971966; x=1797576766; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+        b=j//2yxwWi4Bs/Wg/b3A2SwrARolH0HyuF5PnRE36QCuZlbO/DHAR2bXQKhktYqsUjX
+         1YdHh2fLjIiCRHU9qlHddNkiAADONFEV7NwlXyZvxhZHpUBZRojklNXNZ97AyNSknxAX
+         xkMXOfXqP9j3p8TZ57t4aGMitY1vMzmNp4qUYN1ztFkVDg0M01xqRkNG/px0PchzVROb
+         WQByoxJk8CAwxUu6GZ3YlxOuCNQi5whk4UFN2YhJ7NPUNf3OPQrbVRUDG/BC3KoDekdr
+         B5BswBWygEF8oAF0kX+4elnKlfNztnC9jafdE59ZuKAlZsiyYPyNBfBYMOskuN4VNeMa
+         gOzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796971966; x=1797576766;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+        b=A5FpjJ1s2NEkac+NKfGLBigeq1Mq6adXP4T50bS1Sj8g9Mm+t3RuINY5MtJIh64MZk
+         EiwPu+1jR65milOLcF+lEIELByuzqrxZsxURl86u4Ba0kwfbTSTS8dEszTKilKRZrmfO
+         44hvtR6kmbgcaKg5NuHlSH10jDfZkdJU+OTq5M/o7pDwn7RmyVZ2lGvLhkyuN9UlkHR/
+         VbN8ge/U6QCqOLrcsjyCJ9lhJesnJeHVnYaqvkutZqwXdVldgkSz4mJHXkPtxv3PjAGA
+         rj3tB2Oc55vOyZnsql9/pfKTMDkj0N+G7k89yTzUT8QgOzwWSuXq81KwiEunlb2fa2iP
+         NjGw==
+X-Forwarded-Encrypted: i=1; AL+hErGa6jYwU0o9lEJkio3IHr6WOOkY0j0BpXrWFoS/LB4iZOlKlz+yfMpgCe65VmFReZtHNeHV9rGu6d6YBw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vztfQu0F4Dep43e84txwwo3wQNcJZbWWUNdbDPkMudX0L9a3X
+	GdZVbyfJK3+XpK59nl90fh3McMPhYakTLz3TFwKHOVG4dkHGE7UFysqsmr3nc0EqIUTMOO8Jdlc
+	fUqZUaJikSAyX9g4CeTmOK7ty+DW0jB4Rsy2DtAQfLW5CHvOSvdQe6oUMfa6u7Sm/1NKIoeARGH
+	2qcykU9s8rd5IHVjjCUBg7wZcQeclHvAqdKWcOIhY=
+X-Gm-Gg: AZFdTZfzO5sg7qDTeiqI6jrh+zMaRXwT9RLxzrripEHvbF56Qm9/N1qcPZ/lJcKtBBH
+	4X51khEsdide3fpbnOPaM1ykQizmNs/6WCL/P4lrpaVyX5XO9YEGUx1cC6aczBg2rThQE38mGoO
+	CzBX5joF9yiD/gBI520KbdhqMgMQ6JaHKlMSiEBgPbrdfJnL6wjn50CJ5ZO5rMVSUQnYT0cVXYP
+	3P4aw5U8xo7p0GY
+X-Received: by 2002:a05:6808:6717:b0:573:4ad5:7e4d with SMTP id 5614622812f47-57fc6321094mr1806733b6e.35.1796971965748;
+        Thu, 10 Dec 2026 22:52:45 -0800 (PST)
+X-Received: by 2002:a05:6808:6717:b0:573:4ad5:7e4d with SMTP id
+ 5614622812f47-57fc6321094mr1806723b6e.35.1796971965370; Thu, 10 Dec 2026
+ 22:52:45 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,148 +125,64 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] null_blk: lock zones before closing them implicitly
-From: Damien Le Moal <dlemoal@kernel.org>
-To: Yingjie Wang <flashhhhha@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Niklas Cassel <cassel@kernel.org>,
- linux-block@vger.kernel.org
-References: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
- <20261210081307.471116-1-flashhhhha@gmail.com>
- <9465519a-f852-428d-8815-e7b4cb6fe4a7@kernel.org>
-Content-Language: en-US
-Organization: Western Digital Research
-In-Reply-To: <9465519a-f852-428d-8815-e7b4cb6fe4a7@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261125083947.263216-1-afaria@redhat.com> <20261125083947.263216-2-afaria@redhat.com>
+ <ad36d8e4-27af-4c6a-b3af-984118434797@wdc.com> <CAELaAXwH8-gn+nuD96gDSeKZMgKZjX22Q-hVywXbQL8si6S1Pw@mail.gmail.com>
+ <6c33dae1-2f63-4583-b322-bc4c4139e25c@kernel.org>
+In-Reply-To: <6c33dae1-2f63-4583-b322-bc4c4139e25c@kernel.org>
+From: Alberto Faria <afaria@redhat.com>
+Date: Fri, 11 Dec 2026 06:52:09 +0000
+X-Gm-Features: Aa3M54pEVOoyxXrZof9GfBwMhH3zS4UOYrXzh2AxfZixL1YiLqUWJ5roZ4VjbpQ
+Message-ID: <CAELaAXwVLR98E=YrpBpcgcyhb3-PGw6V7zrkJnf98sztHLR6fQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] virtio_blk: add fua write support
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>, linux-block@vger.kernel.org, 
+	virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jens Axboe <axboe@kernel.dk>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jason Wang <jasowangio@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 14:39, Damien Le Moal wrote:
-> On 12/10/26 17:13, Yingjie Wang wrote:
->> On 12/10/26 11:46, Damien Le Moal wrote:
->>>> +	null_lock_zone(dev, zone);
->>>> +	spin_lock(&dev->zone_res_lock);
->>>> +	/*
->>>> +	 * Close the zone only if it is still implicitly open and if an open
->>>> +	 * zone resource is still needed.
->>>> +	 */
->>>> +	if (zone->cond == BLK_ZONE_COND_IMP_OPEN &&
->>>> +	    null_check_open(dev) == BLK_STS_AGAIN) {
->> [...]
->>> Hmm... your commit message rightly explains the race with writes that make a
->>> zone full. So here, if the zone became full exactly between the zone_res_unlock
->>> and the null_lock_zone(), this will change the full zone to closed, which is
->>> incorrect. So we need to check for the FULL condition.
->>
->> I think the zone->cond check above already covers this, since it is done
->> after null_lock_zone(). With this patch, apart from device setup,
->> zone->cond is only changed with the zone locked: in null_zone_write(), in
->> the zone management functions called from null_zone_mgmt(), in
->> null_set_zone_readonly_or_offline() and in null_close_imp_open_zone().
->> A write that fills the zone sets BLK_ZONE_COND_FULL before releasing the
->> zone lock, so if it runs in that window, the check sees FULL, the zone is
->> left alone and the caller retries.
-> 
-> I missed that. The entire second block under the zone lock is in fact a nop if
-> the zone is not implicitly open anymore. true is returned and null_zone_write()
-> or null_zone_mgmt() retries.
-> 
-> That was hard to follow. The bool return is odd given the name of the function,
-> null_close_imp_open_zone(), as true seems to imply the zone was implicitly
-> closed. So to clarify, I suggest you return BLK_STS_AGAIN to force a retry,
-> BLK_STS_ZONE_OPEN_RESOURCE for the error case, and 0 (success) if the zone was
-> really closed.
-> 
-> The use of this function in null_zone_mgmt() is also odd as the retry should be
-> potentially needed only for null_open_zone(). So only that function should
-> handle the retry.
-> 
-> Overall, the fix is OK, but the code is now really hard to follow. Ideally, we
-> should have the retry handled inside null_check_zone_resources(). That function
-> is always called with the target zone lock and the resource lock held. So we can
-> drop these locks in there and retake them.
-> 
-> Another very simple solution not messing the code so much is to actually lock
-> the zone we want to implicitely close in null_close_imp_open_zone() but with a
-> trlock() instead of the regular lock: if trylock fails, we simply return
-> BLK_STS_ZONE_OPEN_RESOURCE to signal that too many things are being attempted at
-> the same time and that there are not enough zone resources. That is inline with
-> what a real drive could do (the specs do not dictate that all operations should
-> succeed if waiting could lead to an implicitly close succeeding, a drive is free
-> to faill command immediately for lack of zone resources when it hits such
-> condition). This I think, together with a good comment, would be the less
-> invasive solution here.
+On Wed, Nov 25, 2026 at 10:03=E2=80=AFPM Damien Le Moal <dlemoal@kernel.org=
+> wrote:
+> On 11/25/26 18:16, Alberto Faria wrote:
+> > On Wed, Nov 25, 2026 at 9:07=E2=80=AFAM Johannes Thumshirn
+> > <johannes.thumshirn@wdc.com> wrote:
+> >> On 11/25/26 9:39 AM, Alberto Faria wrote:
+> >>> +     /*
+> >>> +      * Do not advertise FUA when the device is zoned, since we
+> >>> +      * would not be able to handle it on REQ_OP_ZONE_APPEND.
+> >>> +      */
+> >>> +     if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
+> >>> +         virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA) &&
+> >>> +         !(lim.features & BLK_FEAT_ZONED))
+> >>> +             lim.features |=3D BLK_FEAT_FUA;
+> >>> +
+> >>
+> >> Can you elaborate why?
+> >
+> > The virtio spec currently only defines FUA for OUT requests, so there
+> > would be no way to pass on the REQ_FUA to the device on a zone append.
+>
+> Still very confused. What does OUT requests mean ? Is it the data transfe=
+r
+> direction (device to host)? If yes and an OUT request indicates a "read",=
+ then
+> why single out zone append? Why not all write commands?
 
-Something like this completely untested solution:
+I meant VIRTIO_BLK_T_OUT reqs as defined in the virtio spec, i.e.
+regular writes. I'll improve the comment.
 
-diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-index b271d0a88ff2..ede22f0efa37 100644
---- a/drivers/block/null_blk/zoned.c
-+++ b/drivers/block/null_blk/zoned.c
-@@ -41,6 +41,14 @@ static inline void null_lock_zone(struct nullb_device *dev,
-                mutex_lock(&zone->mutex);
- }
+Thanks,
+Alberto
 
-+static inline int null_trylock_zone(struct nullb_device *dev,
-+                                   struct nullb_zone *zone)
-+{
-+       if (!dev->memory_backed)
-+               return spin_trylock_irq(&zone->spinlock);
-+       return mutex_trylock(&zone->mutex);
-+}
-+
- static inline void null_unlock_zone(struct nullb_device *dev,
-                                    struct nullb_zone *zone)
- {
-@@ -261,7 +269,7 @@ size_t null_zone_valid_read_len(struct nullb *nullb,
-        return (zone->wp - sector) << SECTOR_SHIFT;
- }
-
--static void null_close_imp_open_zone(struct nullb_device *dev)
-+static blk_status_t null_close_imp_open_zone(struct nullb_device *dev)
- {
-        struct nullb_zone *zone;
-        unsigned int zno, i;
-@@ -276,6 +284,9 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
-                if (zno >= dev->nr_zones)
-                        zno = dev->zone_nr_conv;
-
-+               if (!null_trylock_zone(dev, zone)) {
-+                       return BLK_STS_ZONE_OPEN_RESOURCE;
-+
-                if (zone->cond == BLK_ZONE_COND_IMP_OPEN) {
-                        dev->nr_zones_imp_open--;
-                        if (zone->wp == zone->start) {
-@@ -284,10 +295,14 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
-                                zone->cond = BLK_ZONE_COND_CLOSED;
-                                dev->nr_zones_closed++;
-                        }
-+                       null_unlock_zone(dev, zone);
-                        dev->imp_close_zone_no = zno;
--                       return;
-+                       return BLK_STS_OK;
-                }
-+               null_unlock_zone(dev, zone);
-        }
-+
-+       return BLK_STS_ZONE_OPEN_RESOURCE;
- }
-
- static blk_status_t null_check_active(struct nullb_device *dev)
-@@ -310,10 +325,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
-        if (dev->nr_zones_exp_open + dev->nr_zones_imp_open < dev->zone_max_open)
-                return BLK_STS_OK;
-
--       if (dev->nr_zones_imp_open) {
--               null_close_imp_open_zone(dev);
--               return BLK_STS_OK;
--       }
-+       if (dev->nr_zones_imp_open)
-+               return null_close_imp_open_zone(dev);
-
-        return BLK_STS_ZONE_OPEN_RESOURCE;
- }
-
-
--- 
-Damien Le Moal
-Western Digital Research
+> If on the other hand this flags indicates that the command cdb is one way=
+ only
+> and cannot return data (e.g. the written location that zone append return=
+s),
+> then OK, I understand. But the comment should clarify that.
+>
+> --
+> Damien Le Moal
+> Western Digital Research
+>
