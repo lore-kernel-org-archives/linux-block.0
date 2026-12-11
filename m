@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990245;
-	b=uq23x2mwetZt+lDYU2jw6qDLeNX0mXy282HMxUFuupU9OCi9FJkEBnAH2h2L6wpQb9BB
-	 vcnHQy35fUKjkhFuc98BlBcQ3uJJm2fcNge9QkVn+4GyJqtD02Uwcmg1AtzQXqXgest/l
-	 4KWmDxLRLSFAmVHN6NUoUHs1+PyxNk91vCTlpju+lbNWK1NcOuS/xnDRkjpSRwc7bEoPz
-	 z0nXeufEERoSR7ZWsWr2rhY3yqdOiYwuPCrm9t1HKc0fdqx5nhzuRI3vJ0DBqdnwjNXyo
-	 thI51pIzRAzDrsiRC30Inz4PCggceaH91NBJPFn1dtY1uMC5UzzQs1xC7odWkz945SA==
+	t=1796990811;
+	b=x1b/kN1STYOll9hDYfL+s1FPYie0Pxja4gdMf8UkgnURhz19fqkjOz91sYMsS7/RXgsk
+	 zJT5uBGgW4mLXZqyiH5wLnsh/kxNwY87zINDccg+hghI4xwOKYyg0Lqr40YcgJqyflxPR
+	 5d13MNZgWXRTgz+mzkILeq9dbB1gVlHHLOm9YDkmI234rW0kQSN5pf/z3YKHn7Ryo+SsS
+	 gEfz5g1OZ/9Lyb62vtjaDjS04sHud807ov1joG6anAEInLP8/DHV4AgZUKAOp1AtM6gHK
+	 +W6PS1xaJYcahdqyBekReEvNT658hXxWtII558uaMpEHsZJAPg/XbY/qG6GvcbQbK8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990245;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990811;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
 	bh=GghNDjD42Be1ULEdiCTzx3vOOX2nn19cRMznBtVx/U4=;
-	b=Dwr1kAodtN2LgCskyYytf1r76RAzyR/NQdtqRaYkFcFjRqt3gdj6saN+jNuhub28Lxt6
-	 7ZG+t2BJiaPE3DO6tON1roKCxHoIkDcoARdGr7obAlfDkjbn2P80Gh/w7+Gk75wELWnlD
-	 1fwCiMxsA4TmJLqVYqCdWn/+RvJ5RW1NjzlIWuQD6kr/Ew4scmLhovFknCkRdoNOzLj17
-	 RJgl8zuseHh2SMqnHNtB9hSfKW7IO+FmqWuo1TO6W2Qu75dzT+BCIsXGPlzT5ugZW7SSA
-	 uApvb9YcqKTDLSA+Ks0duP9ilaOVMg6565+bNsntuP/MnnDu488iTDpAoe8BZ0i2zUw==
+	b=HzR05oxPhe3aJpSBqX3cpqqOzGmH7ZxRd+eHiZR7Q9niyT3FGqe8ha5BDDkJ8+lIe+2f
+	 i5P7AUU1R7ErKwa2S776z5J52y/WvWrpY9rEvhpqTS/ITMxh+pbGMA7bl9opKL1TATCJu
+	 NJRVLVtNfuUuamwRDvUl+BhG3Js6cib4tj3NnRH8+FzP6xGfpaQc2IiHUM4OhbAlRTYXa
+	 vI3ztTndbvngLqN0Usj9t+QDpEbUxkErtMcl/7M1J14lngUMy1aPMQxIanmESVeYvMTvg
+	 IfFSRaWXHQfZEm46nK1RCZDPRvjgHGCz/wX2+EHv5kC73v7DDHdmdQEZptqhav1h0NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GPU9Y4X0;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OXr4CYcL;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5531606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 11:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5531606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9711606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 12:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9711606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GPU9Y4X0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OXr4CYcL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796990241; x=1797249441;
+	s=protonmail2; t=1796990809; x=1797250009;
 	bh=GghNDjD42Be1ULEdiCTzx3vOOX2nn19cRMznBtVx/U4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	h=Date:To:From:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=GPU9Y4X0T5f1vXViV9BYtjY0f46FIb3iP6IqcN0jnOVpeaIfsx2z22XMJzghrvh6r
-	 2+b9lg3lNbUZc8YeCscWYNXUncwOk+vDefRs2khOOWrGNuNr4Ymxl/gEfQb/ZvdXdb
-	 G8auv3KdQ8YQ4rWn5+dqV1u1lkteoYTuYrs/UX2qMH/IncRDDGz490RdibM5f9qnrR
-	 lYEL2JVMSDgX5Gr+QktNNzVW03O54zYJfHeLMdhD8jO21hnRP0FqcDPxYsGdWeBB+M
-	 DlXny2gHUtOcIQvN9Vp8MjOD+aONl1FyPrg0hucKPWk/A1HpnGLJ/vhTsRQ/gfyXol
-	 kEaV4PseEFe+A==
-Date: Fri, 11 Dec 2026 09:27:04 +0000
-To: =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>
+	b=OXr4CYcLcOqH+tL8Dc+FRt+0iR4PMfYfJT8JfmA9LzEzpIhc09dH2CVIkR3xe9DKK
+	 7cEQVzNLk75adDR63c3xrXuL/qQEQtNHNpbEaSMXLdYyiztGM65+4eZhMc1mnU6cWR
+	 Ss99beZZrvw8SZlhxo1U70Xt6CAM8vO/cFVduFg4eoa8vqZVsH9nHmwEXHpFpEot6L
+	 YiCjPaPpCIKBdklJHSmwwDuuwMdBWW8wFBhyreyNLzRMwnfr6h0HE6ngtAioyku+6s
+	 3SBwNYvuRGuZYiIvorC4Uu/VVfvaNlcxUE4R7qz9YY3F7w9H5vhLIyYUYas4YpJZ5P
+	 P5WjoazpPR+jQ==
+Date: Fri, 11 Dec 2026 09:36:32 +0000
+To: linux-block@vger.kernel.org
 From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Jens Axboe <axboe@kernel.dk>, Jiri Kosina <jikos@kernel.org>, xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
 Subject: Re: [RFC PATCH 1/2] xen-blkback: make the halted-ring wait freezable
 Message-ID: <179698119360.1607380.484291333233126350@proton.me>
 In-Reply-To: <axu6PdEqHoXHDX8a@Mac.lan>
 References: <179697602708.1478284.7239849330416841768@proton.me> <179697602708.1478284.8174483922264450108@proton.me> <axu6PdEqHoXHDX8a@Mac.lan>
 Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 3dec56402e2c4d2250704a321596d3c4919a794e
+X-Pm-Message-ID: 9ed5706fdecaa34f3fa8ec42f4972e3a19e76511
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,6 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Message-ID: <20261211093632.T74IpnfnfLy3LEoknDx3tHsmkR8RUPpM_zH4AiDpMr8@z>
 
 On Fri, Dec 11, 2026 at 09:54:21AM +0100, Roger Pau Monn=C3=A9 wrote:
 > I got no cover letter I'm afraid.  Regardless, I don't think we can
