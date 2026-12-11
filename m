@@ -1,88 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000420;
-	b=iz+DMYJKIBh6Nf/Uo6QAr4Pb2Fwd3xnNj74gi8mriH2adMjqUL6FV30QkYOBGFWkcc3Z
-	 GoBWhwPYMy4c9VK0mjk6SqaLpuSmbXoRQnddj1eyEeRaqIEMNyqHPZnK+WCE1HQD/O3xA
-	 r63RwU+pc9QxuCs3dwXLoJ+orBL4XRmnUUF27Cke3z+/1RZiNSarF4mAvvONCrRZ5Vf/E
-	 qVTTtGEyXGcnc9W+KXCQqt7LLmno4FCP3rvrUggvaVU6y3Abo8cRc5yjunVPSPQBnNbYm
-	 J3vBl1MQpd+MwaS/T1/Y7iDZGLX4oHFRfsI8rri9dDFihQdCzeq8VzC1XViFD+5T+Fw==
+	t=1797000794;
+	b=NeNKCXWRgmCt8ZVf7qqqWpRbVV2pQnUDRYmAe8mmN2Enfg2HynSFXhAd6+Xzilw6FXJ0
+	 kbb9wfRZ6OLkGENjLeS1eCcwp293aikqFz9NVXPtY/KP9PxW1S4GjHeAD2UwglBW0qJwd
+	 8IVX5hPFLDcgCZg6OZLO0HhK9R+MfldGyF4vg7jL4gKrz9ZeQi/vRLH3uNK8W8eVJSqr+
+	 kIWwFwpaJW55P0nwzY7HytzvFWL3mXnkwVEPVPUzu4RCsXRPzN3dIL5uxIwIJdaUGx4jw
+	 ENvHSZ9MGanwoFZIChRXbbvPguZ9pggRsik1bM6/5KsyKOD6DJL7Tzv4Y1bFTKmjahw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kUTTE2iY30VW+WJhI8ngIwM9XIUOv1FQb7/OnM+d+C0=;
-	b=chsz8szlohyxlrIb9Ko3yx6brO6mRw2lDhhGS2OtWrfEd/xeW5vytx9ktQuwr9rsze0C
-	 X+P9U1iE7wZjEliyxaLF88y6Dn1RCJo1XqNiDJfeWYV5frcSF8vnwtpdi2lbePj4hbksQ
-	 hzZZMfRmWwApTbUnJDh9MevFuKmJwyO54hbudD6PAYtuXAFkDpQ8Fq0/do5qKGIh5cqAn
-	 XXN+/u4apw/NIg8HKKwuRkXgQimNOcC2hgRDFxmL+Xyws4PsoE1SsCox+JiYPk/O2h2Lg
-	 84kqNNcxmxGk6P3gqDh76pKeZVGHSCGB9SO4QygZ9927dfWgahFCB40mmTBQDDy5ZHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000794;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=TjQmVUnATPIwU4Qs6a1QKmstdrRz1lz/0Xtf7UC53M0=;
+	b=sli+INV7xjMtZdT+EG+/oku/FROS6yvlyr+pcq8JJnTX8UO3JXyqxoYtIbnSMjhHFMey
+	 uYbb1wwNErwcEJc04cGr1v4p5ddTJ/SciOPsNz+Chvj1wKP+LI91vtQgMwVFv/LRXNT8T
+	 a9BKTTEsSjouda4Ou7YxUYHNdMrYALHUTMgZEOtCI1CRl2puVDmn6PLfkOEDoA6gdmdtX
+	 jBwgRkGtcohyxavZdkliwXWD3jDkv7m37qgzEQr/I/eGax33nHKurnTqfM01JPYH+xAZH
+	 7m2T8IvwwmYFmo0f2ze9qWuXscJeSZmK8z8pq6Prx/RCz6FZovMxptvjtK+oI0EEfpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=kdy7QcZ6;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=G4VBLrR4;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D395E606A33A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 14:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D395E606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657B7606A680;
+	Fri, 11 Dec 2026 14:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657B7606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=kdy7QcZ6
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso750340f8f.2
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 06:46:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797000418; x=1797605218; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kUTTE2iY30VW+WJhI8ngIwM9XIUOv1FQb7/OnM+d+C0=;
-        b=kdy7QcZ6buazOxarB3Q9Eh/75PNom18MxsJIzwq6LKrMLymuLdcqab8XqQO4r9Gzem
-         QN/nudw42N+4k8w/BrOxBe/phxY3xGz76KZwkAa0Pf7lhj7i5ofrOyOprQ0nXfYQCxsw
-         XOj8hm/9T9pi7Axv9lUvwf4tgf1CbbDX45lJcpgJ5rGXc5iMpOalNCjbULmxHNJz/LxU
-         V1Xtc/HApE5MghuJgnljsTuIEURTkvKQNEfm4vA2mrPiyZVYNVcyjsSIsMPFXj/gqh6O
-         RtLAuXxoWh72XHnu5A9A7pDyKb5HWoOwSW+uu8GmzzL96tSMBUNIWH+PYMLLw0cOhx7S
-         Jx/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000418; x=1797605218;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kUTTE2iY30VW+WJhI8ngIwM9XIUOv1FQb7/OnM+d+C0=;
-        b=qXqwbsOwwmvlLZRwP3RlgFj2HKUkd9Io1G29yy4HKAHjqWqHToT/1bf4OGeqOcBpar
-         GsTEpkk4VddaB69axf7lj+nnALos2tmrLXn4AqJcREFRqhDRDy1W7BJU25qtBoBfrBMN
-         B6whoJO5O0kPRv6oeZU632pCcqHZ9xhsGNb9y4qSY42EUx20muSJTRYBL+786da//GIP
-         pMoV0yzB9jdKhDkTV95pWSJvqmPf4Jv8rBaeAOPm10IKtpQVbqI7ntu6+TVEppUUXyBS
-         iiz89P4AW6HUiOpMJweCNn/C/K6GQQS6wWHKbAoGnMmkGl5ycbgpx1aSSuBNlZE5XCsB
-         D4tA==
-X-Forwarded-Encrypted: i=1; AL+hErH36tkHer3bmKQlwBazbsQL7ecugWjwN7N6HWZgLnz1HkYVwL59YouuMlRIqik4MVy1aq5aF0bPx8/GkA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiE8czJkuwoFGFOUT+qWti4VVpunW0RpKD6JkGwVV7I/Bt5vDg
-	Qp5Vx85opab5F4TWsjgYdlvOprowabuombs/uN8C5ke0seG0jUpE5xs7t+VZ4B7I6n0=
-X-Gm-Gg: AZFdTZfG3X/ulq2dYI8wid7+qi6ZwkuCEnUlQmy0RfJZELc221NYbbBzcqDGObr6lzj
-	ulIbRsxQvxCN+AgH7aCs5YEIum/+iG0tba+bDjR12KLqGy+9wOkiZTgYmT3w1JAgxI4+0aVIA0x
-	Iw8iowZ3tFMXAZd5YhayNvyHhaGO+5dFW9sGi5dlHdHuOKY2buBvZpVcbucAOQYFA2Ab6FAXBFj
-	7K6fSc+Co+MqecnVxshXtzm+AWvB53i2lf+lblzlR/fCLglXaLDuSUTS3Emjtfs3/Ggn94g5FEm
-	UZZfbfnecG23lDzdEvJj8MAlW1WUJVzn38cvTVleAp1cBnTKALlccguiEWzB2CN3NAa0FgVPy6y
-	1yi9rTScUKuVdtvE2ocDFH3BKwrHfPR+IY3nZCE0jMxbwXiW+RM1XdOBH7XXfWhpqULxpHGxUWV
-	UyUnXByM37gSC3A3zhlaPol4O9C4HVH+1taEXqL8XoczK0obKbRaavid+JE/kaJCNeTznwce9MS
-	QVX0/ky1tpU9/R+N83SqlWRpoOuJOdUpLWNfbupvgKa6VLmfMGHE9Ys9cRrDhnMv7moFDBc9EtF
-	oizKs9bRS3ibdFVoYd0Y3kF+tzVwbCF+F33BYF/c/Jbr0np0iYT00SiiwvDYYJyJy5qTsvn8kmr
-	kgnfpun6d+NDy
-X-Received: by 2002:a05:6000:2482:b0:4aa:bcd2:c3ff with SMTP id ffacd0b85a97d-4e33e3b6b4dmr5515931f8f.31.1797000418327;
-        Fri, 11 Dec 2026 06:46:58 -0800 (PST)
-Received: from localhost.localdomain (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:46:57 -0800 (PST)
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Date: Fri, 11 Dec 2026 15:46:55 +0100
-Subject: [PATCH 5/5] drbd: reject out-of-range sizes when draining data
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=G4VBLrR4
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709e93c3f;
+	Fri, 11 Dec 2026 22:53:07 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Justin Sanders <justin@coraid.com>
+Cc: linux-block@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] aoe: initialise aoenet before publishing the char device
+Date: Fri, 11 Dec 2026 22:53:05 +0800
+Message-ID: <20261211145306.1635232-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -92,60 +55,114 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261211-b4-drbd-7-5-1-v1-5-653c98cc796f@linbit.com>
-References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
-In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
-To: Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
- Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Linmao Li <lilinmao@kylinos.cn>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
+X-HM-Tid: 0aa26597f6a503a1kunm17ecc6e9e2ab7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhpMVhpOT0JPSEtDQhlMGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=G4VBLrR4dlU0lR2gMe419qcSEyHhMbUqJ0aufAngHcV1/px0v9hSFjql/7Q8dZunuTtVWoVOEcoNl/tbQ7CcTK+HnDKVxjZRpF8d1+eZ2PzqN/KfgZujtWhMXbAcox/FPDo+Bmg8sIsqW/b4kxJ6UGavRQvV5qcDEtCqO9va7Q0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=TjQmVUnATPIwU4Qs6a1QKmstdrRz1lz/0Xtf7UC53M0=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Linmao Li <lilinmao@kylinos.cn>
+aoe_init() registers the /dev/etherd character device with aoechr_init()
+before aoenet_init() initialises the module-static transmit state in
+drivers/block/aoe/aoenet.c (skbtxq, txwq and txlock are file-scope BSS
+objects, only initialised by aoenet_init()).  register_chrdev()
+(aoechr.c:291, inside aoechr_init()) makes major 152 reachable as soon
+as it returns, so for the rest of aoe_init() a root user writing
+/dev/etherd/discover reaches aoechr_write() -> discover() ->
+aoecmd_cfg() -> aoenet_xmit(), which takes the uninitialised txlock
+(spinlock bad magic) and then calls skb_queue_tail() on the all-zero
+skbtxq: __skb_insert() writes prev->next with
+prev == skbtxq.prev == NULL and the kernel oopses with a NULL pointer
+write in skb_queue_tail().
 
-drbd_drain_block() receives the peer-provided payload size through a
-signed int argument. A wire length above INT_MAX therefore becomes
-negative. The receive loop still runs, converts the negative result of
-min_t() to an unsigned length, and may receive more than the single
-allocated page can hold.
+Trace from a v7.3 KASAN test kernel with an unmodified aoe module; a
+test module held aoe_init() at the end of aoeblk_init(), before
+aoenet_init(), while a shell wrote to /dev/etherd/discover:
 
-Commit bd910a7660d2 ("drbd: reject data replies with an out-of-range
-payload size") addressed the same issue in recv_dless_read(), but the
-error paths which discard payload data still use drbd_drain_block().
+ BUG: KASAN: null-ptr-deref in skb_queue_tail+0x58/0x90
+ Write of size 8 at addr 0000000000000000 by task sh/76
+ CPU: 1 UID: 0 PID: 76 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  skb_queue_tail+0x58/0x90
+  aoenet_xmit+0xad/0x100 [aoe]
+  aoecmd_cfg+0x323/0x420 [aoe]
+  aoechr_write+0x9d/0xd0 [aoe]
+  vfs_write+0x1b1/0x7d0
+  ksys_write+0xc9/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ Oops: Oops: 0002 [#1] SMP KASAN NOPTI
 
-Reject negative sizes before allocating and mapping the temporary page.
+Move aoenet_init() ahead of aoechr_init() and reorder the failure-path
+labels to unwind in the new order; aoe_exit() already tears aoenet down
+first, so it needs no change.
 
-Fixes: b411b3637fa7 ("The DRBD driver")
+Fixes: eb086ec59667 ("aoe: use a kernel thread for transmissions")
 Cc: stable@vger.kernel.org
-Signed-off-by: Linmao Li <lilinmao@kylinos.cn>
-Reviewed-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
-Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/block/drbd/drbd_receiver.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/block/aoe/aoemain.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index ead4ce1b0952..4869434dc73a 100644
---- a/drivers/block/drbd/drbd_receiver.c
-+++ b/drivers/block/drbd/drbd_receiver.c
-@@ -1767,6 +1767,11 @@ static int drbd_drain_block(struct drbd_peer_device *peer_device, int data_size)
- 	int err = 0;
- 	void *data;
- 
-+	if (data_size < 0) {
-+		drbd_err(peer_device, "Invalid data block size\n");
-+		return -EIO;
-+	}
-+
- 	if (!data_size)
- 		return 0;
- 
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+aoe module built from the unmodified v7.3 source: with a test module
+holding aoe_init() for 3 s at the end of aoeblk_init(), before
+aoenet_init(), a root shell writing to /dev/etherd/discover produced
+the report above in 3/3 runs; with this patch applied the same test
+gave no report in 1/1 run and the module initialised normally.
+checkpatch --strict is clean.  The aoe_init() order is unchanged on the
+torvalds tree as of 2026-12-10 (aoemain.c checked directly), where the
+patch applies.  Call-trace frames above the faulting function and the
+user-register lines are trimmed from the trace.
 
+A reproducer is available privately on request.
+
+diff --git a/drivers/block/aoe/aoemain.c b/drivers/block/aoe/aoemain.c
+index 3b21750038ee..e316631c13ea 100644
+--- a/drivers/block/aoe/aoemain.c
++++ b/drivers/block/aoe/aoemain.c
+@@ -51,15 +51,15 @@ aoe_init(void)
+ 	ret = aoedev_init();
+ 	if (ret)
+ 		goto dev_fail;
++	ret = aoenet_init();
++	if (ret)
++		goto net_fail;
+ 	ret = aoechr_init();
+ 	if (ret)
+ 		goto chr_fail;
+ 	ret = aoeblk_init();
+ 	if (ret)
+ 		goto blk_fail;
+-	ret = aoenet_init();
+-	if (ret)
+-		goto net_fail;
+ 	ret = aoecmd_init();
+ 	if (ret)
+ 		goto cmd_fail;
+@@ -76,12 +76,12 @@ aoe_init(void)
+  blkreg_fail:
+ 	aoecmd_exit();
+  cmd_fail:
+-	aoenet_exit();
+- net_fail:
+ 	aoeblk_exit();
+  blk_fail:
+ 	aoechr_exit();
+  chr_fail:
++	aoenet_exit();
++ net_fail:
+ 	aoedev_exit();
+  dev_fail:
+ 	destroy_workqueue(aoe_wq);
 -- 
-2.56.0
+2.43.0
 
