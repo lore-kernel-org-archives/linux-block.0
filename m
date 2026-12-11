@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006607;
-	b=YRLe0NASkW9/UCdRZBjKrAKd5WLZQSYG1qlMZde0D6LPhCRE4iSDbBW+su3PdKCfg2SB
-	 V2hde5QHq53ArqTxyegXrNXtXwlhmJamQGMii6CJkUDfS3ANYNr49lWg5brR6Z19QUCFw
-	 rVIjTy3hjOdbZBsgxGgTCGnhuVROjPi9KD7Aubq4qIfRfpJq+8LWD1nTR5xMGIeaiqCOF
-	 Vs2URtWLa2Vl4jIRZvdCnC9abRfuJjp5fuhWL1t6NRl2YiXRocXNcXMQ9CLgJxx7Y0BO6
-	 2wMBNysydOZtwuUUN+Ac/f/881LszS6vI4J86znuuyDMaZmD8f5YcWU7/fK9q4mIq2Q==
+	t=1797006803;
+	b=TH4BMzxbt8EznRQWjbBb0YultKGD7jMnRUvJjCJyE3IPhUSm0UIo4tk7WOR8pJaR5muH
+	 dnaxojCaNx/JkM0StH9Xb4IL0OyAKJ8cGHdV0EJQ26asaulMKaKqRpqT0w08fistjhJ3F
+	 Ni+7pSjOik/FqFZ/FFNneh9zvk7BrN95MgJnE9whqhRyoIIqSzmTg8GLaLMJpaCRCfeRu
+	 nx8c6DCGUUeP8PC5lq6AMeIFErilf8yICjGFvG9PxdOsIDqMjnmOpYctm30Izi1dasAQ6
+	 q26Q00M9l4BuORyB2mGepm1LtUzLYTmvSoFz900QuRtyssOR1Rzzv4W90pvWkTnfJmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006607;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=497K82z5kBxlyPkYXE/PmQh8MCJNIuiWM1ofDS1UZnQ=;
-	b=SpA8NZvocVl2Ao2VWA6CsebIt8MFuvpPXzoGZCqyxNmA3xOs3tMg8NS57iRQmKwSirZX
-	 fzl5QRgXAku19MgiXQwdjyca/BJJN+Sg+uQBcSppXOwtt0sCKKK41AA6AVNOyutm9ITQj
-	 aIi/Z6iTpAXoYEjq9ROCQkIb3IHVdonAMJ6XrURVj8TKTleyY69C/OvBrBoD4AdQrK/1K
-	 Q1KVLcP9JguHzoelB5bYAD0VmtM+PFWEX00r7uDCtmZqOD7Kwjt8mz4Mw1USo2o/8CFKB
-	 S45CKJXbKv/S0YMtYoCpVPWRWG9AaVOJDsLfCpL8JMC6c7H2ZrC53sl8fo3dV1jJBuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
+	b=uBCwAL6Eed2KVsY0SFcPu9KBcpDZbcZ2PsHY52J1v/Z61ec1YBMhB1fuYHCw5T99aENC
+	 gJoiL3zfqdqdw64VMsNljNBHUKpHHODzyC247rzKwVLwU0ajfyOJbx0AIHQ6XhCCnOu1c
+	 OXBXoN7El/4R31kyleOgt/+juSZDgrfEJTE3XpyQNIzN/kZ3BQoyRQFZvIoV82i6i463A
+	 uja7pyL7NBc4mgJ/2ZSIsusStzlvDB+z1R9zR7zwiLPktC/wFexY+GuhfPhN/xTQh4kor
+	 QiYBP8JFMJ1aV/37adnD6EfJoKLAG65UAcU/fL0I9c9GjuEvqv1gCARsOWkItpaR73w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=TS7P2Fve;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O3oMBGKT;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C8B0606A33C
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 16:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C8B0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D26606A329
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 16:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D26606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=TS7P2Fve
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797006594; x=1797265794;
-	bh=497K82z5kBxlyPkYXE/PmQh8MCJNIuiWM1ofDS1UZnQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=TS7P2FveDP9o+9L4drD4L7crk3mXE0/fl+wjq1XmsfxgGMJmYrYYpeteYfP/v/Xy2
-	 v/MgrcaFMxqZpjIG46jnTCosvtF87b7Q5cs7/nKlRQJKF4mtQtjUICL4j69UJdBCow
-	 brujdK7SUFIeF8DiC0amhBqq/6w0CixJEbHdNy8f+8J6sRRiPnLR1HG1Ut+Io5E+mr
-	 vdhLjXFeUrOl/Z4mhG2iZJNauLg0xBUMKX1r/nXyD3TQ/S2jLH9Xp6eCcLYX2OJbR6
-	 k6itmLbWH4HqhcrbEeqshS6Qy3WlRYkjUphRwYB1I1S3ITyRtTKzvimB/TtUr6pimS
-	 ZAwBkH5HQQoNA==
-Date: Fri, 11 Dec 2026 08:19:27 +0000
-To: =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, Jens Axboe <axboe@kernel.dk>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Jiri Kosina <jikos@kernel.org>, Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>, xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
-Subject: [RFC PATCH 0/2] xen-blkback: freezable halted ring, no idle wakeups
-Message-ID: <179697602708.1478284.7239849330416841768@proton.me>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 3517e0a35c37d73dc265d963caecccc69b754a86
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O3oMBGKT
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0481b35c9so6070415ad.0
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:33:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797006802; x=1797611602; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
+        b=O3oMBGKTuzJHURj9JA2nhahlKiFfgDVlLCcqU6dapOSxyDkQMYeUOZtwDgwWEHxpIY
+         ALH3PxfKn/p1go3xvxLSS55ZaGpXWpC4zwRZhi6rjgSH7WFy7dIBkRDqweCzwtSCsoDN
+         bOpQRIahTWTqKX18MDqOx7/OWnHtYneQXKjmVlPl6/Jk7tuUyUS2b9zRs960jU62+UST
+         S2qS1RP3xTvZVCtSVKcCpIIEx81q22/WrTHohK+dqWc4uHnOq7jJJ159jR7Dd6Fd3YaB
+         QqVocZTG4CM+enqcS/fPf8wMxVVecJs+c/zwquVS6mLFn+n73Cgeu0PgusslI1ud+kjW
+         Jzsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006802; x=1797611602;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
+        b=JTVGOHqDuftsWEhyl+ElWYsW/qgWp63Z0KRyLg7CGrBwjHcO6GwrRo03agDjoxWX9d
+         05B2Ih4Jg1WAuNL0dg8oOx1qORKF3bZlYuw402SZs+w3f2R8uaaYvr+k8RpomexQdWzp
+         RQuag/7KbvJHXX+b/De3ti8CCm1wLBhWFgYQj3bRFXDlDbUxPlvdztyPqgB8hjqqGzrY
+         o/jwSWamOwssnA/ZghH27VvFMqf+piHSZopXs6OfYX12ofLPO3SX/XbF078VKFiBuJcw
+         5Za+fYix8gHXaEpHZXVQg2VWwI1Muj/7AfHKmiqmz1JDvupupnzic+XCAgplri9dmfvX
+         vOXw==
+X-Forwarded-Encrypted: i=1; AL+hErFhtuu1gB1wtGA1Xfj4nI8C0TIWLKGU8hBeC/B9Hrkt6fqy7A+oZvdMEj4I4YU/9IKoyj/hrLs9pAZBvw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl0GQTmQgEl+NZlTTNP+XCYeyonQ/HwiMPSOXuXqprKmaIToNN
+	IyMfaIad5U7twak3luccRwhhCetxP3OVedWJceInk3l52x1goO3HSmgCpInFTGaC0/o=
+X-Gm-Gg: AZFdTZcZCibiTvhKXYwosuhSsjhZv3DtKds3+9WfTfvH+Dh6sTsc19m9pApGdMHS+Z2
+	d9PJCSXqdWyLFui2riNh+dvWGFiRwz5XGhaJcUjXZln4MLyNPFF292nVSBmNhFs4GQLRea06K1N
+	W6xUn9+cvGrqTnbg7yy6Dik4tqZbE34EkkXN84OyGj/cZpfKczkxsn3wVpHAZyuybDgv5R1aTTb
+	rLRy1R8LwdoLETY9nO/3uydN94Hg3ZF0UVU1akVZEZqBjhUqComFnWznfA4WGXenRiPVa8LmJeY
+	GXUOHH6LrqfJAi1IWlAB/AYyJyYkFGENuDdl2nuNneikULVsvkfN1aYVKToHvXyf2X8rekvT61A
+	5EDtlAXzergmg1/EACzS1F4aG+ZYY5P4WNh+YVQb5Wt4ccDr0p0myCK5avl0AitKwxG5A1CwdaJ
+	fTJrErKc2dq+pv7DtlCJUO1CYO0YT2Ku55rplozkbBoyt58xW2yHkvTIeqAtt9i5YkU5ji+FHGW
+	A5m/TofZuxpfB9Slnq/C02t+YePMRBQnnA6YNEEwCpC90UH6rYT8XwMjetmKFBIp5gMyPLjyIAM
+	Z9adY2oY1CsXqK6G68tCjoKhR3hoXHglweGc07Smzqs8zl+h5m4I8hTvNd7TTuU46VJExS3F7s5
+	OISXtnOORunhb0UjTSX/IV13tugBpzxPcKkKrI79EUErDB1RWlg==
+X-Received: by 2002:a17:902:f642:b0:2ef:e0a1:1015 with SMTP id d9443c01a7336-2f47b8fad23mr29654995ad.27.1797006802006;
+        Fri, 11 Dec 2026 08:33:22 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a4c51sm21905405ad.54.2026.12.11.08.33.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:33:21 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>, 
+ stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh, 
+ Yehyeong Lee <yhlee@isslab.korea.ac.kr>, Bin Luo <luob87709@gmail.com>, 
+ Wentao Liang <vulab@iscas.ac.cn>, Linmao Li <lilinmao@kylinos.cn>
+In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
+References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
+Subject: Re: [PATCH 0/5] DRBD fixes for 7.5
+Message-Id: <179700680085.189222.14980572971283168980.b4-ty@b4>
+Date: Fri, 11 Dec 2026 09:33:20 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -61,68 +103,39 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <20261211081927.DIf-4-PCrKhTGGe30qFWA9lvGP73NqqEWDkD85BgQNU@z>
-
-Patch 1 fixes a case where suspend cannot freeze the backend's tasks.
-A ring thread that halts after a bogus request index waits where the
-freezer cannot reach it, for as long as that guest stays connected.
-
-Patch 2 stops idle ring threads from waking up 10 times a second.
-They sleep until a request, a grant expiry or a kick.  One 100 ms
-poll for the whole backend now detects resizes.
-
-Tested on bare metal (Xeon E-2386G, Xen 4.19.6), dom0 as backend on
-Linux 6.18.64 (Qubes OS 4.3), 17 idle guests, 80 rings.  Stock and
-patched modules came from one tree and were swapped at run time, two
-alternating runs each, five 60 s windows per run.  The first two had
-guest boot I/O; mean (min-max) of the other six windows per module:
-
-                               stock               patched
-  wakeups/s per ring thread    9.621 (9.615-9.633) 0.020 (0.006-0.045)
-  dom0 context switches/s      1938 (1865-2002)    546 (522-575)
-  physical CPU idle entries/s  2892 (2737-3106)    1577 (1504-1639)
-
-Over all ten windows per module, the first row reads 10.70 and 1.00.
-It leaves out the new poll (10 wakeups/s by design).  Xen reports no
-package C-states on this CPU, so I have no power figures.
-
-Both modules also ran, once each: checksummed guest I/O, 10 attach and
-detach cycles, an HVM guest with a stubdomain, an online resize and
-parameter writes on 16 idle rings, memory pressure in dom0 and 100
-reconnects.  All checksums matched; dom0 logged no warning or oops.
-
-Patch 1: after a test frontend published an out-of-range index, "echo
-freeze > /sys/power/state" with pm_test=3Dfreezer failed after 20 s on
-the stock module (1 task refusing to freeze) and completed with patch
-1 alone and with both.  A reproducer is available to the maintainers
-on request.
-
-Not tested: a real suspend (the server has no S3), lockdep, KASAN, any
-run on mainline (only compiled there, W=3D1, x86-64; mainline's driver
-has a barrier and a device reference that 6.18.64 lacks), 32-bit,
-frontends other than Linux.
-
-I can't add a Signed-off-by to these: I'm an anonymous reporter, and the
-kernel needs a known identity. If you find them useful, please take them
-over under your own name.
-
-The patches, their changelogs and the tests were written and run with
-an AI coding assistant.
-
-faycalbaklouti (2):
-  xen-blkback: make the halted-ring wait freezable
-  xen-blkback: don't wake up idle ring threads every 100 ms
-
- drivers/block/xen-blkback/blkback.c | 178 +++++++++++++++++++++++++---
- drivers/block/xen-blkback/common.h  |   9 ++
- drivers/block/xen-blkback/xenbus.c  | 117 ++++++++++++++++--
- 3 files changed, 274 insertions(+), 30 deletions(-)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
 
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
---=20
-2.43.0
+On Fri, 11 Dec 2026 15:46:50 +0100, Christoph Böhmwalder wrote:
+> here are some old DRBD fixes from the list that were never reviewed
+> and/or applied, collected into a single series.
+> They fix the in-tree (8.4) driver and are based on for-7.5/block.
+> 
+> These will conflict with the DRBD 9 series currently in for-next.
+> In each case the resolution is to take the for-next version.
+> The next revision of the DRBD 9 series will be based on a tree
+> that contains these patches, so the conflicts will go away then.
+> 
+> [...]
+
+Applied, thanks!
+
+[1/5] drbd: keep discarded packet size unsigned
+      commit: 1346a42179b6a5528a42d34ca2c349d17a62b551
+[2/5] drbd: reject an out-of-range offset when decoding a compressed bitmap
+      commit: 7bed91d545126720275f931e53f120bafb9a3ac3
+[3/5] drbd: shut down remaining device timers on teardown
+      commit: 35e2aa7cb7d12a2c9db96c6366d980382eb50d81
+[4/5] drbd: Fix double put_ldev in receive_SyncParam on fifo_alloc failure
+      commit: d15d537e88fd5d6e1fda9d5c3acc9174c12480d9
+[5/5] drbd: reject out-of-range sizes when draining data
+      commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
+
+Best regards,
+-- 
+Jens Axboe
+
 
 
