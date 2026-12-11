@@ -1,55 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002794;
-	b=FvsSenpn2z2BnnOEQbP64H0+8O+C1ZGYEJClX0od88WNySnbH8rqIffhoCntws1SEI0P
-	 AwZglLRCXDj2KyyrwdSfFbEkn07mxaZBW0XEr4BiNWKdaC/Qx+NBkpCSzgvbohEBx3F4y
-	 aQf8CYyTm04ImIr271whJYLKBl1zDpYa0nGd9f7qTP0g6stavtxudcpTpN0SvkhZNJmyK
-	 0E0yK0XHdAXYfOzhoRX56BpfdVAvEOXl2oW9RCnUwDZIjAC5+Yvn9wb2bTCooSlsjQEpG
-	 kKIhuzL0zBQ9KPjIGdxuiGprtaxuy/lHuIxaPrwpo94pAMapPL9iiN4yycz2UgHefhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002794;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=8uXskrnQ6oEQ1GWZF4h+mKaW2S72YMErs2cL6uqnObg=;
-	b=yTCGJWqmkuIiqMyewdMEnzZQIyXucsK4t3lOLbI5ocldnmsCvAgJC1TZP6H23Cfn6YRW
-	 c7lYUDrYO5OzEwWsw3vZ+sR7wm+VDm7Mjq8Eb41e96YTcm6DIrvHl/tTSXIOiOYaQA76q
-	 Khc7l1+0VTWVSu7nrM315MEQdxQQka4bLIjQlfuidEivXx9LkUd3/vqDYyneqh3Yaw1hT
-	 P4hOIViFJ0b11MHMKs0KywIoG5LvE3foRhQT4DTuUDObTUx8PJXl8hD7PD0uZReARf3IS
-	 uxNi6jUjpsU+gIiJCr+GMWN/0hxW1Jp9St8evN102KmBi5aorTLm8tUHhbbq0L5f47Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dGqQWDkr;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797003186;
+	b=iP08RE6Q85FrfK9MbFC7cYjswk1TUM+Q7Xqjk67gZ7tkrNf2JtWFsld9exO4azeFaxkJ
+	 kmxfoJI5gMJKsHwYDh228KxL4SagGbH+xvkccUfQcwW2FHzRxbeObSuEhdOX84rqPwCWg
+	 KFTrYB+wtQ/KzAVufQqq2gSKvTfEmidiCJyKGJCmEoMmLHjFWz08m2NhnMPWXMfK8Ro5a
+	 DdJqmIAWlPjjDHCGg0CeqIpES+85zon/9RC+BKMIZxIKBfySrNRqP3tWpfVOEk5pPRLQU
+	 44CWmgWNNPcU3btblM6EaLxc5QELk/gdnF/w/KcrvY/45DUnMwDv4Dhf+r8IH2v+t1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+	b=a3I5zc2sjnxJVwiuSKSt8OVCGRTlfNL59ZB/J66/BE52r/bgqik40e32/J0FFG3PTEWO
+	 EZM7rjJGVgLgTmambA+Aj7JVRu2GXZLNKGf0RJ8U12icdKFL9/2YQXCcBXqTiMeoOPpzu
+	 YGXw9r1yeXm6hcBthbNocHlpFx0qYeEab7La5rjYboLJWdmRXbR2s8SW8CpNECYg+pp78
+	 XNqPWT27iQIYTbhtQAc1oeK9GyLwhDMHNkRncizYuMH8srPpS7WvauHs3TQcueZffpSuS
+	 pDILgK/l6EsDCg9YcQLrb/Me6JnKPqiVP0s2wDuDAH2n4uuwA7fO78JNx4HwBm1uJYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F1Blg80i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7D6606A31D
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 15:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA7D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CA7606A325
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 15:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7CA7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dGqQWDkr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=8uXskrnQ6oEQ1GWZF4h+mKaW2S72YMErs2cL6uqnObg=;
-	b=dGqQWDkrox/wPFnr+CKn35POjUyF2dAr+dOCYmskrI9+EKus9Oi6fR8Sq3g1Yu
-	TCK0vslbg1yScwWxFNvZCfHu3wtyWvHoJpU7c59bTs1lDm1BvPQfeSp8j0LtMq72
-	redyJgDMnzP3ne/JPgxYdUAhdknw/I9lBG4bd/Eq+F/SU=
-From: Forest Huang <foresthhys@163.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Christoph Hellwig <hch@infradead.org>, linux-block@vger.kernel.org
-Subject: [PATCH v2] block: validate discard_max_bytes in blk_validate_limits
-Date: Fri, 11 Dec 2026 23:25:54 +0800
-Message-ID: <179700275471.1310084.7313570491056635418@163.com>
-In-Reply-To: <axukkzkEnEISef-E@infradead.org>
-References:
- <20261209175254.845810-1-foresthhys@163.com> <axukkzkEnEISef-E@infradead.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F1Blg80i
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so1223834a12.0
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:33:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797003184; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mdgRb6WurYj5e+z9fIeMrAev5s9a2swwF8LBqINVsPEXQAFJSbMnqtYltHhC7/Ckc8
+         pNleD08o1wzVHHYw/U3ASubE/BCtNAxi1TBoFaYG36QkHRP981/+Rl1eEKFwLLjS55bh
+         zH64vabaFomBCX8VUwT3OeQcgo0ieRT7dkTrg09oUNkgydRsvkAADXdyA+DEnpjbZvvR
+         fR4NQTqFWw7RFVP1s/Z4WgE7N6HyMgXEpb8LTRb1fVqLzW5/mggBagh8embWpNWikBoe
+         WVLm8OpKQ/nUrnAy0lWtl/GUFkw5kPBFAL6OIM0RcifB0dxWvOM1odQV90PtIhVRXwb6
+         Ewlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+        fh=JndbVAY7LyudlZD9fYWsTAkgMRk/NBS7/QN4vD2EyYQ=;
+        b=ezLtJwNbzc8Rg99S2YatDsnbAxrP5QPC20iknuSrFVBRlt18PSgoh/CkUUUCr8yohC
+         o+c9izxj+S+S5KNJTLC/n/f1Heu8heMqh71DYAea6U6kuguHYNgSKRWWrdlBX/wRKe/l
+         O/AY0Xfct2HZHX9PYFo9yEiX4KOAd3M/K+DMTB+VowhIRvJvsTwYKMfd3Qa2fNddhdzt
+         TWI4nvoOd+EOdARuLYQ0ZNyEr6IUIKgZon4I6eiF2uyfb6lPJTYHNjYidNuDqdhTAuBd
+         lnAhfRNxaxuDguSSJ94+q9+kHgo4amtPCv7pQguR3N4OvJNnA1kkbzQEATu1kB/ORsuH
+         3Lzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797003184; x=1797607984; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+        b=F1Blg80iZFR8pzuqWYTeyOja/RJafKBOt/ibgM6YLtZWOc02R247H6vKj5Fk9tzEtW
+         CHTUVmTAcpMhB1XGdBPulmC+Qe9zJfZAKKd2sq3rVd35i84ZbqTVArIKpKUHUQuPYHo1
+         r/zHNMNITXaZ/RX3im7f51v8L5V/e95Z/10vYykXLsHdNVzMOraBOPFU3wnlrIPY2GGo
+         K4c0REyVy+Dg7DdEQfwqc5i+NUiZgauLZx/9kypA2dpSr/ZSZAjwp4MYPcC0m473GWzl
+         /+F6FkgBC97eA1jETPRJ/340eTF0+tgKDz2q2tPg2GBhfx9OWZD2JzZ0A5WQvOqU4zxQ
+         cbww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797003184; x=1797607984;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
+        b=gHePvAEuNUv0qzpJoBRMQJP/3JgL+i9H11eVCHuRDUSA293c3vCefJLi5HMlF91vgO
+         VKZRRblCnR5Hjwwi4ZqhU/ABUH0YgsK0gVn7080IYDqHF6gcSoIbxEVQvc3BzHNRFgUo
+         M6BwdHtObBU2PN5POhuWPGtB728jLUpl7DMGlfmh9GudKLiD2SVMsT2XCFXP1U3uIRRd
+         3c7ayDXm423hxCiDY0Sw1fmabM1JSSa8ty8MBUsZPME7D1nlu0HcRCTy+Iwr5EqyqMck
+         3/UX8JHQYMt1QIxdgWbwYykL2e9MOClZlaiYd3iJAaDipG1czWU7B1byXEg1REtPNmYB
+         e4mw==
+X-Forwarded-Encrypted: i=1; AL+hErHp3r72bvvjgLmwm+bKo6XF9kx4wucVokGyE4iFrQ8fdNGlziokvtX1mExIiYvFsHe0qCFMeQHibhjs0g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ebmukw2U15ETXcqV9n+u68uaJqcsFMNADnyvI5uIHZhs/KW/0
+	wCxoUYW0b5hMH4Ka+n/F+3dahCEJICXhVTJp8Ou+JqlPqiA+SNyQ4pu1J99u8xu5Wt5kvlXNov5
+	cAmzqP5TeKEbuswNzLCHOgbtYt7hCN3gL9pNLO3lR
+X-Gm-Gg: AZFdTZeJFnxDrDdx/bbxOGd3QhBByC3DoNn+mH9Ps9Nxl/SCfv1rhwXJcMzv41ziUBz
+	Ebt5SJnfZzxUTa0F0LgUVfx+FdYrfhwmdBbkwZTpuIDIDZH1cIETdVfhUUFcJXiQ7SBDcDo98c/
+	730swAXUtjwj4rAVFyfqbdDUiw33Kk3RdI6BMwep7ts5AbLYVJh0rqYVW6g4d+zoHPRQmLY1/kR
+	bXeNJY0qDgt3AkzoJwaY8F9LrRUKIm0JWkg+TKp9gMiuIN0xEYLFf01xcKP9P+56uq3VgcsR5//
+	bZcFxC5zFFoosooAyZEEhWqNSscHoUVpwuYTKcxhN55szQPpshRRDFDyMsGw/XYrbH0VnrGl5t4
+	3MGy+nv9VAbk89f4zg3XDewjOBxwYusbIPtCtR7Bwx0kmLM9mnETqPej/2tXlWhjlYkeX0OzKao
+	ZXE5KejzhlsM7MuhEAWEXuojJ1xjxzu0tmYp4rxem6TkRHQ5qW2vAv9Bc5MNZTygcsoItqsddSa
+	/2aegQHOH/iOal9BKjSpDEicH93FDPEtmc4lsaTki4pTsJAGNpOpILh
+X-Received: by 2002:a17:907:1a91:b0:c4d:2f6b:435 with SMTP id
+ a640c23a62f3a-c55d1145e06mr243311166b.18.1797003183654; Fri, 11 Dec 2026
+ 07:33:03 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,95 +106,95 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PigvCgDX30UCFhxraIN+LQ--.63769S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZFyUAw17KrW5Kw4ftF1fJFb_yoW5Ary3pr
-	W5Gr43tw4jqF42yw42g3W7XFyYv3yUJr4ruFWfGrZ8Aw4Skr93Wr1Sya43tryI9r93Aw4U
-	Zw40ka98CrWF9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3AwxUUUUU=
-X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC0ANnbmscFgOLLgAA3d
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
+ <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com> <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+In-Reply-To: <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+From: James Houghton <jthoughton@google.com>
+Date: Fri, 11 Dec 2026 10:32:26 -0500
+X-Gm-Features: Aa3M54rLwQmb2uP-F6HoUOIM-gJLZPjvobrJ2xVT-fVDfcC_IBYqb-kTx2tAHuE
+Message-ID: <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: David Laight <david.laight.linux@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	Christophe Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)" <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-block: validate discard_max_bytes in blk_validate_limits
+On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wrote=
+:
+>
+> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
+> >
+> > If we could make "runnable without an mm" compile-time enforceable,
+> > then I could get behind the static analysis argument. might_sleep() is
+> > a useful preexisting analogue. If might_sleep() could be made
+> > compile-time-enforceable, then we could make the current->mm check
+> > compile-time-enforceable too.
+>
+> I think I'd also prefer a compile time option here, but perhaps
+> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+> turned off in distros and mostly used for debugging, while
+> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+> and by kernel/configs/hardening.config, though the default is off.
+>
+> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+> itself, as both the current->mm check and the object size check
+> deal with runtime detection of usercopy bugs that can lead
+> to data corruption.
 
-The discard granularity need not be a power of two, but discard_max_bytes
-uses a power-of-two alignment mask.  dm-thin can report 192 KiB, so valid
-values 196608 and 393216 are rejected while the non-multiple 262144 is
-accepted.
+Putting the new check behind a Kconfig (that generally =3Dy) makes sense.
 
-Validate the user limit in blk_validate_limits(), where queue limit
-constraints are enforced.  The sysfs store now only needs to verify that the
-byte count can be represented in sectors.
+CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+on failure (and its checks are more expensive). I think many
+production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+want the new check.
 
-Fixes: 0034af036554 ("block: make /sys/block/<dev>/queue/discard_max_bytes writeable")
-Signed-off-by: Forest Huang <foresthhys@163.com>
+So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+EXPERT, default y, in security/Kconfig.hardening) is probably best.
 
----
+(To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
+which adds the current->mm check to the nofault helpers. The nofault
+helpers are meant to be callable in any context, including without an
+mm. So the check must be there.)
 
-Sorry for the overly verbose v1 commit message.
+>
+> > +static __always_inline bool uaccess_should_fail(void)
+> > +{
+> > +     return uaccess_without_mm() || should_fail_usercopy();
+> > +}
+>
+> I'm not a huge fan of mixing these two concepts here and think
+> keeping that in the caller is more readable:
+>
+> @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, u=
+nsigned long n)
+>
+>         might_fault();
+>         instrument_copy_from_user_before(to, from, n);
+> -       if (should_fail_usercopy())
+> +       if (uaccess_without_mm() || should_fail_usercopy())
+>                 return n;
+>         check_object_size(to, n, false);
+>         res =3D raw_copy_from_user(to, from, n);
 
-Changes in v2:
-- Move only the discard_granularity compatibility check to
-  blk_validate_limits().
-- Keep the byte-to-sector representability check in the sysfs store.
-- Shorten the commit message.
+I agree. I'll fix this.
 
-v1: https://lore.kernel.org/all/20261209175254.845810-1-foresthhys@163.com/
+Thanks, Arnd!
 
-Testing:
-- dm-thin with 196608-byte granularity: 196608 and 393216 are accepted,
-  and 262144 is rejected.
-- The power-of-two and 512-byte granularity controls pass.
-
-Original-bug reproducer and logs:
-https://gist.github.com/ForestHYS/d41597d14665e622b96bdf3e14831dc6
-
- block/blk-settings.c | 15 +++++++++++++++
- block/blk-sysfs.c    |  2 +-
- 2 files changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/block/blk-settings.c b/block/blk-settings.c
-index 1f5ee2453269..b35567b8849f 100644
---- a/block/blk-settings.c
-+++ b/block/blk-settings.c
-@@ -348,6 +348,7 @@ int blk_validate_limits(struct queue_limits *lim)
- 	unsigned int max_hw_sectors;
- 	unsigned int logical_block_sectors;
- 	unsigned long seg_size;
-+	u64 max_user_discard_bytes;
- 	int err;
- 
- 	/*
-@@ -450,6 +451,20 @@ int blk_validate_limits(struct queue_limits *lim)
- 	else
- 		lim->discard_granularity = 0;
- 
-+	/*
-+	 * A user-provided discard limit must be an exact multiple of the
-+	 * discard granularity.  The default UINT_MAX value is a sentinel for
-+	 * "no user limit" and is not subject to this check.
-+	 */
-+	if (lim->max_user_discard_sectors != UINT_MAX &&
-+	    lim->max_user_discard_sectors) {
-+		max_user_discard_bytes =
-+			(u64)lim->max_user_discard_sectors << SECTOR_SHIFT;
-+		if (!lim->discard_granularity ||
-+		    max_user_discard_bytes % lim->discard_granularity)
-+			return -EINVAL;
-+	}
-+
- 	if (!lim->max_discard_segments)
- 		lim->max_discard_segments = 1;
- 
-diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
-index 520972676ab4..bc4cd478e1e8 100644
---- a/block/blk-sysfs.c
-+++ b/block/blk-sysfs.c
-@@ -283,7 +283,7 @@ static int queue_max_discard_sectors_store(struct gendisk *disk,
- 	if (ret < 0)
- 		return ret;
- 
--	if (max_discard_bytes & (disk->queue->limits.discard_granularity - 1))
-+	if (!IS_ALIGNED(max_discard_bytes, SECTOR_SIZE))
- 		return -EINVAL;
- 
- 	if ((max_discard_bytes >> SECTOR_SHIFT) > UINT_MAX)
-
+James
