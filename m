@@ -1,121 +1,119 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796971970;
-	b=eomr+hVFYPaNQ/skUOcw/w1DRVI7V6oEEESnuntwPsRWR6p5QjmKm4eq7O4pDIqnXb8p
-	 xhdByGpZq/8G9oFTgG1fxRY7d64qiOVcCwaMemDMDk+D+nu5cwEIsTC9DJcp4Wuo6sWAS
-	 vbuMeavimPHXpNUs33laFbTQlUdigbmqGQmFd6gyhzUdlcFKEY0LV0s/uLBpGwlGKxrk0
-	 Zi36PURDki8Xr2UkGfWJ1bRppBW5XV81sfHS1g6KjI6vteQuP00feaF/bXcKPloM3cggx
-	 j6ax9aPNYamLBn5mvigc9xeG1akNtBuNgbAw836OLQ13KlQ/aqkqev6jap38ewJHolw==
+	t=1796972442;
+	b=uQDj64wAMnDkTP/BBEL6mrnpPJIZMpKYr460YalhvOIlljZT77lp/I7zHci3mxCytuZD
+	 dV9lQBRg791EZ0cmnw0nC/TYhq/KZJMD5vxfu63FVBpMT8J4J4I1ldn9U3OxhQGIG4zYQ
+	 njf+YxqQ7+jzBCBgky2CQwfKnCJ+1P38HJRaO9TwLFI8gi3PgfK+OtmVHuGt8dPkhT/Xy
+	 ajzzVJ4bPTrdSKPgIezjfkYyQ9DMHUgfrPMxGKcyxJRWrxOhLET4ius0bsSRzIgLwpae+
+	 RGYpcGQKwa4yOWlVxCGQPcQDXA1SGd4Nv3cgwaY5mPiTJqsM4lqDMy5PmiEjWdwL1ZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972442;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
-	b=ENGAzHKkBIHgpyuP/8yf1UsHl6HWe+q2unIYiJFkKqb8KvBAlHHJhrOIK0CP/uOn9KiQ
-	 6CyVdcXUgGGu18JEsQhrdr23eJT3Fztmd0WM2QkQRXkLmL1w/EXMiX97QlRHqzAfckWAn
-	 VPcy8QwWJWWnD4WnwHJQYCzVzQWcs1MxCfa+Xc3YUXsrjiMHthvLWLuoc5e5uRmuyrLdu
-	 nOy+a0BnmHfPDiS6Uz4gGVt1Ye2gNGWIzvoaebF+Bt++xExDSRa9VciL2f3mYVn6AzEpH
-	 UcfQtiQYiJkx3eVuFnE6tyG/ky4xfWwq4aK9LXdYPRx88cxa0v6zmVfL4GzbVYL0vkA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x8ftAYRaJoO987bHhirfIyFUpyPiAjzwZQSPxh/0Z+U=;
+	b=dbyIyUus1uYNmsYa72fOlVkqwZqxNuS0aSiX1/donLb4wO/Phv51DzoekjZsuoNhRNHf
+	 1Ec+9MxLzWWkhSGcxkhvRsrQ6u9zzLQMg8Ws0CQ0nanEaluMqwAWya6R1glCzTfoknvKb
+	 n9pgHvTXx2JrPD0FYC7So1QxBe+852xkNad7UwX/aIR5hofCTEIKBeNWJRJLV/bViDINw
+	 PR/UlOALDAJLNFh393szJPhCpr+OkG2aE4X81zgHPsq+tGw+4j8VLsROp2VFt3hAx8OpK
+	 /1oxbA3WlI4ACTxru5LdawKF0kLEhgbsrheeZBhiQg+BdMsLIi4iKsAxhuDNzUffnPQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="dXytqNs/";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="j//2yxwW";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bXckeuQL;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=H6CjCaTT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AB2606A31D
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 06:52:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3AB2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3045606A31D
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3045606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dXytqNs/;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=j//2yxwW
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bXckeuQL;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=H6CjCaTT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796971969;
+	s=mimecast20190719; t=1796972440;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
-	b=dXytqNs/NxxJD6trQAQeHeTMT2yLdXfcW4lBUt+YmXZZmItuYcSQpp6ir71J49k7PiJM5B
-	uRGPjEQ04a3uaqwN3e+g+CBtqzL41enUt3iYrBAlAuYTHUlMxIXVB7caK10IoXc91pw/3k
-	6JVVzTmX7RyBlUgr2BKHSTLr2j8Znfs=
+	bh=x8ftAYRaJoO987bHhirfIyFUpyPiAjzwZQSPxh/0Z+U=;
+	b=bXckeuQLh17t/8z4UD8yTO37pBvXX0W3TCZi9F2x3DvN88nE1/7OWUn+ZCzCYR3K2XVgB4
+	t/OqmPGqxQ302ny0Xu3/0K5aIz00CKA9jNpn13TuKhhsfMH6aMfyrSTzIZnVQ29lrxul1W
+	MjSgH1TTFgO3ogXyLj09vgRyjwWc+DA=
 Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com
  [209.85.167.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-671-rAdeTI5dNGCEK9xzLUFMqA-1; Fri, 11 Dec 2026 06:52:46 +0000
-X-MC-Unique: rAdeTI5dNGCEK9xzLUFMqA-1
-X-Mimecast-MFC-AGG-ID: rAdeTI5dNGCEK9xzLUFMqA_1796971966
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ab4f652f9bso657272b6e.0
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 22:52:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796971966; cv=none;
+ us-mta-277-FY1RVTfhO36vQeSjxd5emg-1; Fri, 11 Dec 2026 07:00:38 +0000
+X-MC-Unique: FY1RVTfhO36vQeSjxd5emg-1
+X-Mimecast-MFC-AGG-ID: FY1RVTfhO36vQeSjxd5emg_1796972438
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-574f8578e48so844104b6e.2
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 23:00:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796972438; cv=none;
         d=google.com; s=arc-20260327;
-        b=Irxksz+NrJMFMXjTPZ6wTsDGgFnbn/UfiIxkaX3rkj55CnkXc4ESUwTFCu8VgIgb+M
-         13jAygMexHBEjJUM1KBacjeKIX4EI90BWtVkCT8UOBpd9KtYBzpk01XTidSv9U6TeU4P
-         bwLryp7dVrXi7MXulkMkjJ4sxaWOyZpm/kwlorS1i551zMM4CXChCu+OS5aEwMhMpy7E
-         PbHpZDqnb1yHPalZN1YiFuOO3/GsupiBHhJoS4ojeZU4UHZMrEaiBmznYWy9VZ9A7N1C
-         VIYh+MsVVnJzHfEnOm4iE8H01HtvPAfQKYxcE8EZzbkSKJCATGnO/w1c0FA51+WMOkBE
-         R5FQ==
+        b=WkDEtWDZlkHGJVWHSJzlk4tEmwowhP/FLKfGV6ISEXlBkYb5SpaIA6Qw7CNsEGx4Xy
+         Fh5j5DAlIHXPcdJ6v2yLJ4pZlIN6ZxyKESM8AEqFKt04NPF0EMr+R80stJUtFz5YKtGv
+         vmJV8Vw2p9q6uqM9lHsB8p51t+MMl2aC2HwkOEjNq2Tpzlj6zomJMPY/CSDAzyhEIfwT
+         dJmr55uYKZhDnmrNpW222IS8JsaKwW/IxtZbxLM73S0jC9809B9npyHs0QezJzJ1+Nz1
+         8F+IzuLmSykhErbJiZZvCjozGiQVTFftwgNqbvEpZumqdKaXPBdg9CbcaJ3fMY+p8DXT
+         QSCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
-        fh=LDirSc22BPTzCk/KMYWhvVfidwKYCqQxwxVjx+0GWlU=;
-        b=UGo8sa1/9GFzyhYcR5Pk4tY988oGo4XcsYM9FMmwqH7L1QBuI1E+SSqdruZB3UXBIg
-         rj39qI8pNmEQDNoeLACclcaONAGRnOzPA+Woz5BSgfEFDgox/X/BITby9adYmuIRagof
-         wQbSzPWw/dXyqn8T2HSl8l51ZHdeOxErE37udsrVPyqSefpEAHUvp4ZTlXoE82d356VW
-         lhumY5GtUgBV+3L9gn4g9hwTAMl7yjG5262HF9eJcifxGxrf6DAEf5pLHA5Hj2bGfiRg
-         oyTbIurh1p9aZcbbf+6tIbFDfnLGQ8uxuZnmC8+96gfkeV3oZwApHjQON0Qaiijk+P+O
-         ln8Q==;
+        bh=x8ftAYRaJoO987bHhirfIyFUpyPiAjzwZQSPxh/0Z+U=;
+        fh=ib5WwmAJMefVOf8ciN09L0qZTjhL76yHBdSeaIq+eCw=;
+        b=RnJpmBaBYIXaM4daKI7UA/CBS9zWD1++nWeleW8MfxGU7YkchA7JUpX5toDY7IRiEL
+         xhgCtp9mT4eVUVVsEqMlUPAePL70RGWkSxP1zC5nfss2vuG7T3eq9SpBvGRjnoHXbAPx
+         9pp5zuP09fotYcZFvUrX5amH3qOT6TPyWjrW47Y/YfvzX4jUWE2DIXGiFL+/RhPb5zjj
+         krm36b3/P3mmL70+DXk5F+g4HMEadZA8AN7EoxYOu04tbIWz9KVgHV/Bz5+9BG8hSTLK
+         XwvIYW7X74ztZNrGwnnM+y2iAwkDjvTyCwFKJn7fdt5yHUcj6ckXYxk1Jcj6McM6FxSP
+         NMvw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796971966; x=1797576766; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796972438; x=1797577238; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
-        b=j//2yxwWi4Bs/Wg/b3A2SwrARolH0HyuF5PnRE36QCuZlbO/DHAR2bXQKhktYqsUjX
-         1YdHh2fLjIiCRHU9qlHddNkiAADONFEV7NwlXyZvxhZHpUBZRojklNXNZ97AyNSknxAX
-         xkMXOfXqP9j3p8TZ57t4aGMitY1vMzmNp4qUYN1ztFkVDg0M01xqRkNG/px0PchzVROb
-         WQByoxJk8CAwxUu6GZ3YlxOuCNQi5whk4UFN2YhJ7NPUNf3OPQrbVRUDG/BC3KoDekdr
-         B5BswBWygEF8oAF0kX+4elnKlfNztnC9jafdE59ZuKAlZsiyYPyNBfBYMOskuN4VNeMa
-         gOzw==
+        bh=x8ftAYRaJoO987bHhirfIyFUpyPiAjzwZQSPxh/0Z+U=;
+        b=H6CjCaTTmj9X6mdmdAYFcCSpuksjBv/ItVGKPafCiUR4GCYXYurCpBE6FQ2uWuTdHX
+         kSQso4h8Oe3Njde4kQL0qxaSxjsy1JHwk6iem4Izgh2C0ziqMJScSaR8cLQ3UgWgCrGP
+         3TIFTshXly68X7VphF97PQomLsx+UBbAWACcKO0bEsINl1hCJzZ9G/r7dcIi/tTbODyB
+         One9TYUNQz4MpwJkI8OJUyOkWID7A1gatuVtf90jix1708kTfBvXcJVqakbrmGNm453V
+         vPd6d+tzJNO9Gwde31mcAUWL+x9znSk3rgwbGGRrVUePbJmTLOFHzV+XKCzpHi0j+JZo
+         HEDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796971966; x=1797576766;
+        d=1e100.net; s=20260707; t=1796972438; x=1797577238;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
-        b=A5FpjJ1s2NEkac+NKfGLBigeq1Mq6adXP4T50bS1Sj8g9Mm+t3RuINY5MtJIh64MZk
-         EiwPu+1jR65milOLcF+lEIELByuzqrxZsxURl86u4Ba0kwfbTSTS8dEszTKilKRZrmfO
-         44hvtR6kmbgcaKg5NuHlSH10jDfZkdJU+OTq5M/o7pDwn7RmyVZ2lGvLhkyuN9UlkHR/
-         VbN8ge/U6QCqOLrcsjyCJ9lhJesnJeHVnYaqvkutZqwXdVldgkSz4mJHXkPtxv3PjAGA
-         rj3tB2Oc55vOyZnsql9/pfKTMDkj0N+G7k89yTzUT8QgOzwWSuXq81KwiEunlb2fa2iP
-         NjGw==
-X-Forwarded-Encrypted: i=1; AL+hErGa6jYwU0o9lEJkio3IHr6WOOkY0j0BpXrWFoS/LB4iZOlKlz+yfMpgCe65VmFReZtHNeHV9rGu6d6YBw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vztfQu0F4Dep43e84txwwo3wQNcJZbWWUNdbDPkMudX0L9a3X
-	GdZVbyfJK3+XpK59nl90fh3McMPhYakTLz3TFwKHOVG4dkHGE7UFysqsmr3nc0EqIUTMOO8Jdlc
-	fUqZUaJikSAyX9g4CeTmOK7ty+DW0jB4Rsy2DtAQfLW5CHvOSvdQe6oUMfa6u7Sm/1NKIoeARGH
-	2qcykU9s8rd5IHVjjCUBg7wZcQeclHvAqdKWcOIhY=
-X-Gm-Gg: AZFdTZfzO5sg7qDTeiqI6jrh+zMaRXwT9RLxzrripEHvbF56Qm9/N1qcPZ/lJcKtBBH
-	4X51khEsdide3fpbnOPaM1ykQizmNs/6WCL/P4lrpaVyX5XO9YEGUx1cC6aczBg2rThQE38mGoO
-	CzBX5joF9yiD/gBI520KbdhqMgMQ6JaHKlMSiEBgPbrdfJnL6wjn50CJ5ZO5rMVSUQnYT0cVXYP
-	3P4aw5U8xo7p0GY
-X-Received: by 2002:a05:6808:6717:b0:573:4ad5:7e4d with SMTP id 5614622812f47-57fc6321094mr1806733b6e.35.1796971965748;
-        Thu, 10 Dec 2026 22:52:45 -0800 (PST)
-X-Received: by 2002:a05:6808:6717:b0:573:4ad5:7e4d with SMTP id
- 5614622812f47-57fc6321094mr1806723b6e.35.1796971965370; Thu, 10 Dec 2026
- 22:52:45 -0800 (PST)
+        bh=x8ftAYRaJoO987bHhirfIyFUpyPiAjzwZQSPxh/0Z+U=;
+        b=VMvpEAxMptTmiZV18fYs1hpAuc+hFjUs4MtaTm1ZTSFz0EDar6YPRgY4eUjc7mf04W
+         h4Xffps1VinYRc6MxptFj/ta2GAZ2scprna3ENLXL5REUNyasMPRi5C+tsfehuKy8aoV
+         2P5Wgw71jojeaeyoMbD9LFNKb22Jx7p61YQQaVPg0h1YQ43dCJJpPakIVJkbcOduwU8a
+         vkRzy3WurI6NI8cfj5SAx44qO20ocA7HHYSGhTAbkZNu40V7oN9HwLvkBOFqGJVC6pGu
+         omxTUlF5oo4xcEGPwecKPVm++eMgXeBO6jlTxfsieP0sdy7HvI46cq1W7v3x1ccAPO8q
+         rX2Q==
+X-Gm-Message-State: APuU4Z/Wat5rmUfXEzJbFzj6ZvEAGpPqCedIHqBeYaeKQCYEh5EtuPtC
+	STzBKVTaNnYvXugwYnexi1yK8qCc3QWeKYohF46CPg4EeZZ24cP5SgTMVwPaNkyJ9UvJluKzX+B
+	aYxy04AyYKqlNK9XNfMV+x1POh/9hx5RfUPTb/rvza4nRCBqs8Yi0s423XOssgXorqG2bsLQgzY
+	buR94fZlvw9yiiGPJIz6DdC971YR40Vgfh9YSXjS5yn/S4x9yPxA==
+X-Gm-Gg: AZFdTZcK61xzSaa+uhtw5tAhaF5yO0tBbMOyO3d3G9HC/KU1tgfHN3FVywWfKcA0abB
+	/5dez982BRy8zf1tFXUSwMfcnb7Ym8XDrcjLdnISIXzYEL3heGp4lKJg5gT8eItjJ552YWQT4RG
+	/eP5u3x7rczfhucnvikMSMv+3+ZBxiKzUWBlRrhyEJ9BaAfuRSWk/XdrovZ1PCwaJD8FFWtVkCz
+	0L9vEDH/lGfU7mY
+X-Received: by 2002:a05:6808:19a5:b0:55c:7ce:cb77 with SMTP id 5614622812f47-57fc6310dc7mr2009994b6e.36.1796972437952;
+        Thu, 10 Dec 2026 23:00:37 -0800 (PST)
+X-Received: by 2002:a05:6808:19a5:b0:55c:7ce:cb77 with SMTP id
+ 5614622812f47-57fc6310dc7mr2009974b6e.36.1796972437470; Thu, 10 Dec 2026
+ 23:00:37 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -126,63 +124,111 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261125083947.263216-1-afaria@redhat.com> <20261125083947.263216-2-afaria@redhat.com>
- <ad36d8e4-27af-4c6a-b3af-984118434797@wdc.com> <CAELaAXwH8-gn+nuD96gDSeKZMgKZjX22Q-hVywXbQL8si6S1Pw@mail.gmail.com>
- <6c33dae1-2f63-4583-b322-bc4c4139e25c@kernel.org>
-In-Reply-To: <6c33dae1-2f63-4583-b322-bc4c4139e25c@kernel.org>
+ <axcP1YaWJJ-6UrjX@redhat.com>
+In-Reply-To: <axcP1YaWJJ-6UrjX@redhat.com>
 From: Alberto Faria <afaria@redhat.com>
-Date: Fri, 11 Dec 2026 06:52:09 +0000
-X-Gm-Features: Aa3M54pEVOoyxXrZof9GfBwMhH3zS4UOYrXzh2AxfZixL1YiLqUWJ5roZ4VjbpQ
-Message-ID: <CAELaAXwVLR98E=YrpBpcgcyhb3-PGw6V7zrkJnf98sztHLR6fQ@mail.gmail.com>
+Date: Fri, 11 Dec 2026 07:00:00 +0000
+X-Gm-Features: Aa3M54qOEAgfxIJCSugN7DQm35WrxN61pT_N7ed217iy7yWYlClR27iCxhj_NZI
+Message-ID: <CAELaAXy52=SP_gfkyRA4CFwQykuojE9VdTVszMed50uCbL5Pyw@mail.gmail.com>
 Subject: Re: [PATCH v3 1/2] virtio_blk: add fua write support
-To: Damien Le Moal <dlemoal@kernel.org>
-Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>, linux-block@vger.kernel.org, 
-	virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jens Axboe <axboe@kernel.dk>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+To: Kevin Wolf <kwolf@redhat.com>
+Cc: linux-block@vger.kernel.org, virtualization@lists.linux.dev, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jens Axboe <axboe@kernel.dk>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
 	Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
 	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jason Wang <jasowangio@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 10:03=E2=80=AFPM Damien Le Moal <dlemoal@kernel.org=
-> wrote:
-> On 11/25/26 18:16, Alberto Faria wrote:
-> > On Wed, Nov 25, 2026 at 9:07=E2=80=AFAM Johannes Thumshirn
-> > <johannes.thumshirn@wdc.com> wrote:
-> >> On 11/25/26 9:39 AM, Alberto Faria wrote:
-> >>> +     /*
-> >>> +      * Do not advertise FUA when the device is zoned, since we
-> >>> +      * would not be able to handle it on REQ_OP_ZONE_APPEND.
-> >>> +      */
-> >>> +     if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
-> >>> +         virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA) &&
-> >>> +         !(lim.features & BLK_FEAT_ZONED))
-> >>> +             lim.features |=3D BLK_FEAT_FUA;
-> >>> +
-> >>
-> >> Can you elaborate why?
+On Mon, Dec 7, 2026 at 7:58=E2=80=AFPM Kevin Wolf <kwolf@redhat.com> wrote:
+> Am 25.11.2026 um 09:39 hat Alberto Faria geschrieben:
+> > Add the new virtio-blk request FUA flag uapi definitions and
+> > corresponding virtio-blk support.
 > >
-> > The virtio spec currently only defines FUA for OUT requests, so there
-> > would be no way to pass on the REQ_FUA to the device on a zone append.
+> > Signed-off-by: Alberto Faria <afaria@redhat.com>
+> > ---
+> >  drivers/block/virtio_blk.c      | 29 +++++++++++++++++++++++++++--
+> >  include/uapi/linux/virtio_blk.h | 13 +++++++++++--
+> >  2 files changed, 38 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+> > index 2b462005cdb68..7ee2e6a6a591b 100644
+> > --- a/drivers/block/virtio_blk.c
+> > +++ b/drivers/block/virtio_blk.c
+> > @@ -248,7 +248,10 @@ static blk_status_t virtblk_setup_cmd(struct virti=
+o_device *vdev,
+> >               return BLK_STS_NOTSUPP;
+> >
+> >       /* Set fields for all request types */
+> > -     vbr->out_hdr.ioprio =3D cpu_to_virtio32(vdev, req_get_ioprio(req)=
+);
+> > +     if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS))
+> > +             vbr->out_hdr.flags =3D 0;
+> > +     else
+> > +             vbr->out_hdr.ioprio =3D cpu_to_virtio32(vdev, req_get_iop=
+rio(req));
+> >
+> >       switch (req_op(req)) {
+> >       case REQ_OP_READ:
+> > @@ -258,6 +261,11 @@ static blk_status_t virtblk_setup_cmd(struct virti=
+o_device *vdev,
+> >       case REQ_OP_WRITE:
+> >               type =3D VIRTIO_BLK_T_OUT;
+> >               sector =3D blk_rq_pos(req);
+> > +             if ((req->cmd_flags & REQ_FUA) &&
+> > +                 virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
+> > +                 virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_F=
+UA))
 >
-> Still very confused. What does OUT requests mean ? Is it the data transfe=
-r
-> direction (device to host)? If yes and an OUT request indicates a "read",=
- then
-> why single out zone append? Why not all write commands?
+> These two conditions repeat a few times. If you have to respin for some
+> other reason, maybe worth having a virtblk_has_fua(vdev).
 
-I meant VIRTIO_BLK_T_OUT reqs as defined in the virtio spec, i.e.
-regular writes. I'll improve the comment.
+Will do.
+
+> > +                     vbr->out_hdr.flags |=3D cpu_to_virtio32(vdev,
+> > +                             BIT(VIRTIO_BLK_REQ_FLAG_OUT_FUA));
+> >               break;
+> >       case REQ_OP_FLUSH:
+> >               type =3D VIRTIO_BLK_T_FLUSH;
+> > @@ -1151,10 +1159,17 @@ cache_type_store(struct device *dev, struct dev=
+ice_attribute *attr,
+> >       virtio_cwrite8(vdev, offsetof(struct virtio_blk_config, wce), i);
+> >
+> >       lim =3D queue_limits_start_update(disk->queue);
+> > +
+> >       if (virtblk_get_cache_mode(vdev))
+> >               lim.features |=3D BLK_FEAT_WRITE_CACHE;
+> >       else
+> >               lim.features &=3D ~BLK_FEAT_WRITE_CACHE;
+> > +
+> > +     if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
+> > +         virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA) &&
+> > +         !(lim.features & BLK_FEAT_ZONED))
+> > +             lim.features |=3D BLK_FEAT_FUA;
+>
+> I don't think it causes any practical problems, but in case someone else
+> knows that there is in fact one, I just want to point out that this code
+> can in theory result in the unusual configuration of advertising
+> BLK_FEAT_FUA, but not BLK_FEAT_WRITE_CACHE. The pattern in other drivers
+> I looked at suggests that they would make BLK_FEAT_FUA dependent on
+> virtblk_get_cache_mode(), too.
+
+BLK_FEAT_FUA should get dropped afterwards in
+queue_limits_commit_update_frozen() --> queue_limits_commit_update()
+--> blk_validate_limits() if BLK_FEAT_WRITE_CACHE isn't advertised:
+
+    int blk_validate_limits(struct queue_limits *lim)
+    {
+        ...
+        if (!(lim->features & BLK_FEAT_WRITE_CACHE))
+            lim->features &=3D ~BLK_FEAT_FUA;
+        ...
+    }
 
 Thanks,
 Alberto
 
-> If on the other hand this flags indicates that the command cdb is one way=
- only
-> and cannot return data (e.g. the written location that zone append return=
-s),
-> then OK, I understand. But the comment should clarify that.
 >
-> --
-> Damien Le Moal
-> Western Digital Research
+> Both of my points shouldn't lead to incorrect behaviour, so:
+>
+> Reviewed-by: Kevin Wolf <kwolf@redhat.com>
 >
