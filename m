@@ -1,99 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006803;
-	b=TH4BMzxbt8EznRQWjbBb0YultKGD7jMnRUvJjCJyE3IPhUSm0UIo4tk7WOR8pJaR5muH
-	 dnaxojCaNx/JkM0StH9Xb4IL0OyAKJ8cGHdV0EJQ26asaulMKaKqRpqT0w08fistjhJ3F
-	 Ni+7pSjOik/FqFZ/FFNneh9zvk7BrN95MgJnE9whqhRyoIIqSzmTg8GLaLMJpaCRCfeRu
-	 nx8c6DCGUUeP8PC5lq6AMeIFErilf8yICjGFvG9PxdOsIDqMjnmOpYctm30Izi1dasAQ6
-	 q26Q00M9l4BuORyB2mGepm1LtUzLYTmvSoFz900QuRtyssOR1Rzzv4W90pvWkTnfJmg==
+	t=1797007102;
+	b=M9Dy17nrcQa7mQddan4MFHSn6R/taoiKeMP1iUIny8Rwz2OMHzwFmVFycspUDlXRBVtO
+	 42oWRWY3w4Y4MsRpzZ49yHXmpn/2gNbghk0QkTiMOdhZtgtA2Lhu6GpQMQvS05R705SXM
+	 JAJ50zubn+dih5qRGQ9DzW0Ww8ee1YvHaVLgO6L6WoW2DkfuvxxG27o+l/aEfvIorQ49s
+	 I7RUuZnUWyTBMf4UnpMH+z6le/Yj1xt1JmF/fcF9q/jkj+SKz7dkFojNYpeIh0H7GsPal
+	 W2FiBtO0D8L641UVFsU+UcB8VMfOUteDwNC2B1euwCrsy/0N5hFjE8Ap5txXbRrz9cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
-	b=uBCwAL6Eed2KVsY0SFcPu9KBcpDZbcZ2PsHY52J1v/Z61ec1YBMhB1fuYHCw5T99aENC
-	 gJoiL3zfqdqdw64VMsNljNBHUKpHHODzyC247rzKwVLwU0ajfyOJbx0AIHQ6XhCCnOu1c
-	 OXBXoN7El/4R31kyleOgt/+juSZDgrfEJTE3XpyQNIzN/kZ3BQoyRQFZvIoV82i6i463A
-	 uja7pyL7NBc4mgJ/2ZSIsusStzlvDB+z1R9zR7zwiLPktC/wFexY+GuhfPhN/xTQh4kor
-	 QiYBP8JFMJ1aV/37adnD6EfJoKLAG65UAcU/fL0I9c9GjuEvqv1gCARsOWkItpaR73w==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
+	b=CL7l5ikJJHberLu1fPA/6JXuBBdXzwI4uZvj1Xaj+ky+8PjL6IQOW7RHLM9UNTuR6P3Q
+	 FGC5K8d6bojw9cNaNUaKhT2pnAiXb7y6eaWXyWwK30Mu5558lzy47x0UyOkQtOVc2cvkD
+	 OnaVQQ+R2T4Wtlqgz8N3i2A01vBrZ6CTEF/9KidyIcTEooBTW7K+Uvb86QcrYvMf9Oyha
+	 g4B+gtmuH1lOFnI7h+d+O+sJyak7RUVDe/0PN9TIXdk3xZKIVr7cnTxKkYhHBSKj4aU0p
+	 CzmUKnbG0wzG5mHD3eoXxjYjqfxk0NzG+ubo/dPjhospgqbCKy4N/rVmzpBsOckzVfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O3oMBGKT;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD86HquE;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D26606A329
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 16:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D26606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBADC606A335
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 16:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBADC606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O3oMBGKT
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0481b35c9so6070415ad.0
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:33:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD86HquE
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so10061825e9.2
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:38:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797006802; x=1797611602; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
-        b=O3oMBGKTuzJHURj9JA2nhahlKiFfgDVlLCcqU6dapOSxyDkQMYeUOZtwDgwWEHxpIY
-         ALH3PxfKn/p1go3xvxLSS55ZaGpXWpC4zwRZhi6rjgSH7WFy7dIBkRDqweCzwtSCsoDN
-         bOpQRIahTWTqKX18MDqOx7/OWnHtYneQXKjmVlPl6/Jk7tuUyUS2b9zRs960jU62+UST
-         S2qS1RP3xTvZVCtSVKcCpIIEx81q22/WrTHohK+dqWc4uHnOq7jJJ159jR7Dd6Fd3YaB
-         QqVocZTG4CM+enqcS/fPf8wMxVVecJs+c/zwquVS6mLFn+n73Cgeu0PgusslI1ud+kjW
-         Jzsg==
+        d=gmail.com; s=20260707; t=1797007100; x=1797611900; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
+        b=oD86HquEdjsyvWfR/ZhqfV8Xwv3D/vuZHuLD4aOVkyrvAwI6rU4KQ1hxTGdVNSsbGU
+         pV0QToe6KD2spgNxRvdxwjsvQjS8OciOus2VB9m/wShTTnazhXXyDPvM3Rfi5HGfF56s
+         0ybROR84jZM7F1w+xKf/WTcjWZ9TYll5Nj7Nb52xfPR6H/DY3FcHcequzD7KjFIQFJWm
+         EWXlmUJ/c7kPFCWsbMc13Lj5snrTbuo0eeUD6fg7dXMVHJfDXH3Rz0kd/pH5yI6B7dj3
+         m80RoJugnk9luYhqLDbEx5gOraoAwGBL/qET5q/YPx0udIAADq+9LBINsjEndYG/x8jZ
+         EWfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006802; x=1797611602;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797007100; x=1797611900;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NLOaYuC3pBKQ1SqXoyZr8ioAz07dQfx5UGUYeRMknzw=;
-        b=JTVGOHqDuftsWEhyl+ElWYsW/qgWp63Z0KRyLg7CGrBwjHcO6GwrRo03agDjoxWX9d
-         05B2Ih4Jg1WAuNL0dg8oOx1qORKF3bZlYuw402SZs+w3f2R8uaaYvr+k8RpomexQdWzp
-         RQuag/7KbvJHXX+b/De3ti8CCm1wLBhWFgYQj3bRFXDlDbUxPlvdztyPqgB8hjqqGzrY
-         o/jwSWamOwssnA/ZghH27VvFMqf+piHSZopXs6OfYX12ofLPO3SX/XbF078VKFiBuJcw
-         5Za+fYix8gHXaEpHZXVQg2VWwI1Muj/7AfHKmiqmz1JDvupupnzic+XCAgplri9dmfvX
-         vOXw==
-X-Forwarded-Encrypted: i=1; AL+hErFhtuu1gB1wtGA1Xfj4nI8C0TIWLKGU8hBeC/B9Hrkt6fqy7A+oZvdMEj4I4YU/9IKoyj/hrLs9pAZBvw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFl0GQTmQgEl+NZlTTNP+XCYeyonQ/HwiMPSOXuXqprKmaIToNN
-	IyMfaIad5U7twak3luccRwhhCetxP3OVedWJceInk3l52x1goO3HSmgCpInFTGaC0/o=
-X-Gm-Gg: AZFdTZcZCibiTvhKXYwosuhSsjhZv3DtKds3+9WfTfvH+Dh6sTsc19m9pApGdMHS+Z2
-	d9PJCSXqdWyLFui2riNh+dvWGFiRwz5XGhaJcUjXZln4MLyNPFF292nVSBmNhFs4GQLRea06K1N
-	W6xUn9+cvGrqTnbg7yy6Dik4tqZbE34EkkXN84OyGj/cZpfKczkxsn3wVpHAZyuybDgv5R1aTTb
-	rLRy1R8LwdoLETY9nO/3uydN94Hg3ZF0UVU1akVZEZqBjhUqComFnWznfA4WGXenRiPVa8LmJeY
-	GXUOHH6LrqfJAi1IWlAB/AYyJyYkFGENuDdl2nuNneikULVsvkfN1aYVKToHvXyf2X8rekvT61A
-	5EDtlAXzergmg1/EACzS1F4aG+ZYY5P4WNh+YVQb5Wt4ccDr0p0myCK5avl0AitKwxG5A1CwdaJ
-	fTJrErKc2dq+pv7DtlCJUO1CYO0YT2Ku55rplozkbBoyt58xW2yHkvTIeqAtt9i5YkU5ji+FHGW
-	A5m/TofZuxpfB9Slnq/C02t+YePMRBQnnA6YNEEwCpC90UH6rYT8XwMjetmKFBIp5gMyPLjyIAM
-	Z9adY2oY1CsXqK6G68tCjoKhR3hoXHglweGc07Smzqs8zl+h5m4I8hTvNd7TTuU46VJExS3F7s5
-	OISXtnOORunhb0UjTSX/IV13tugBpzxPcKkKrI79EUErDB1RWlg==
-X-Received: by 2002:a17:902:f642:b0:2ef:e0a1:1015 with SMTP id d9443c01a7336-2f47b8fad23mr29654995ad.27.1797006802006;
-        Fri, 11 Dec 2026 08:33:22 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a4c51sm21905405ad.54.2026.12.11.08.33.20
+        bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
+        b=lMGtZt2KDmFnlXtc9vr9LQiONaNaFzigAA/KwFksULVoCM+3cAYBThNyYi2JWT1g/E
+         rHUiapHu+wHvqHZfLNXYoBR6npMSVQo2F7T7iJ/UuD3TWH4nHpbqm9Ppyv7CqDaFfnm6
+         Ileeh1eelE4f6MAbnT/s00WwIhVUBU/8B2eQfBSmJ49J75So+ZTlvXZLpbxAqbfrN7Ky
+         LYQZh3xTPiwQXYmiD742DvKkDzkSroSYapNt6P257qCwyjTJy89tbWbfhuLPj6bknJLM
+         58/xF2/ydUwdnZae858NCYWAZU2ifbZ411XwLql/UrEaQ8Le1A3dXQRMlS9DmAimKfS8
+         /CEw==
+X-Forwarded-Encrypted: i=1; AL+hErHI6/wjtgFitfx0h385nZsreBIL1W+b6aNmR7A6JEutPAmvSRsxNiV/2F5nT7kYXZhEN7dd9mjTzlMX9A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jNbQ3mFLsLa3vVAdMsn+EgyAGfijbLS3Fn5uAdVnpEBB/hCS1
+	sWyKekS2nNDJoELTEGtJ+lffV8ul6YzHvnTKsh6VMQVYe7OLh4cmHnOi
+X-Gm-Gg: AZFdTZcMSF65QbkxO82eHf9EkPeptWC16JYy8bxylwgFa0wEPrpcGxBXvckwBwEcX2N
+	VcQV59LUp0S67dloYjGtVsXYiw9Muen4CEXMIGwTIrSCrwMQjpsyddKquuIW9sUOBT1QhP+jeqn
+	l3w0ACpNQKwfnoAjBynSz07RYe0bdtfYw9DuybDUH2ECtovpPT6QjIiEEuhBDw0141uRPv7kQu3
+	uqiPrSTAoYZwHKZlmMwBEHRaj3sz2tNhZXTAwaR5LTOPPlzTM270PHGF0KWQnZEkg77ze0HIAaJ
+	exdXDVsYPwDtW53MV7VxlZB7CG7OYGRoCoAVk6ge4FuvVsyQiL4crU22FK5sEPhkcbV/BnImG3K
+	A5SKE+ZVx+gdy4/+hcC/tT9ZOG51TISxMcos1oegzfV4eyEV1A2ZGasGDn+A3QORdHVo2PC2//g
+	Qwh8Q8ps0HjYxrtew0XRQ8jsMhekBB+W7hBddD8gXT7VqJwbdNPWW3UH4STMQSzJ/msiFMPU4JM
+	ZM55TbpS+MPEVCL/zvVmAJktpmH8H8NLk3syQLHG1N32MPak73l99V6BBkX7I/pdJ2MczRmuKJo
+	nWrAWVdWBA/QEbW+sDy+h+mxhKNCKhQEdjOGjB3Ov/YM128ePXucaNFBnv6zbK5rhg==
+X-Received: by 2002:a05:600c:3f18:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bc279a1a21mr56619805e9.1.1797007100279;
+        Fri, 11 Dec 2026 08:38:20 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm49102275e9.11.2026.12.11.08.38.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:33:21 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, 
- =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>, 
- stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh, 
- Yehyeong Lee <yhlee@isslab.korea.ac.kr>, Bin Luo <luob87709@gmail.com>, 
- Wentao Liang <vulab@iscas.ac.cn>, Linmao Li <lilinmao@kylinos.cn>
-In-Reply-To: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
-References: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
-Subject: Re: [PATCH 0/5] DRBD fixes for 7.5
-Message-Id: <179700680085.189222.14980572971283168980.b4-ty@b4>
-Date: Fri, 11 Dec 2026 09:33:20 -0700
+        Fri, 11 Dec 2026 08:38:19 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:38:18 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Andrew Morton
+ <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, Christophe
+ Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)"
+ <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
+ <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
+ <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung
+ Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Masami
+ Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+Message-ID: <20261211163818.108a6263@pumpkin>
+In-Reply-To: <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+	<20261209163830.476066-8-jthoughton@google.com>
+	<20261210100636.08ecfdc4@pumpkin>
+	<CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+	<a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+	<CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -103,39 +122,79 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, 11 Dec 2026 10:32:26 -0500
+James Houghton <jthoughton@google.com> wrote:
 
-On Fri, 11 Dec 2026 15:46:50 +0100, Christoph Böhmwalder wrote:
-> here are some old DRBD fixes from the list that were never reviewed
-> and/or applied, collected into a single series.
-> They fix the in-tree (8.4) driver and are based on for-7.5/block.
-> 
-> These will conflict with the DRBD 9 series currently in for-next.
-> In each case the resolution is to take the for-next version.
-> The next revision of the DRBD 9 series will be based on a tree
-> that contains these patches, so the conflicts will go away then.
-> 
-> [...]
+> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wro=
+te:
+> >
+> > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote: =20
+> > >
+> > > If we could make "runnable without an mm" compile-time enforceable,
+> > > then I could get behind the static analysis argument. might_sleep() is
+> > > a useful preexisting analogue. If might_sleep() could be made
+> > > compile-time-enforceable, then we could make the current->mm check
+> > > compile-time-enforceable too. =20
+> >
+> > I think I'd also prefer a compile time option here, but perhaps
+> > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+> > turned off in distros and mostly used for debugging, while
+> > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+> > and by kernel/configs/hardening.config, though the default is off.
+> >
+> > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+> > itself, as both the current->mm check and the object size check
+> > deal with runtime detection of usercopy bugs that can lead
+> > to data corruption. =20
+>=20
+> Putting the new check behind a Kconfig (that generally =3Dy) makes sense.
+>=20
+> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+> on failure (and its checks are more expensive). I think many
+> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+> want the new check.
+>=20
+> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+> EXPERT, default y, in security/Kconfig.hardening) is probably best.
 
-Applied, thanks!
+Hiding it behind EXPERT doesn't seem right.
+Isn't that usually used for options that are likely to break things.
+Can't you just make options like HARDENED_USERCOPY enable it.
 
-[1/5] drbd: keep discarded packet size unsigned
-      commit: 1346a42179b6a5528a42d34ca2c349d17a62b551
-[2/5] drbd: reject an out-of-range offset when decoding a compressed bitmap
-      commit: 7bed91d545126720275f931e53f120bafb9a3ac3
-[3/5] drbd: shut down remaining device timers on teardown
-      commit: 35e2aa7cb7d12a2c9db96c6366d980382eb50d81
-[4/5] drbd: Fix double put_ldev in receive_SyncParam on fifo_alloc failure
-      commit: d15d537e88fd5d6e1fda9d5c3acc9174c12480d9
-[5/5] drbd: reject out-of-range sizes when draining data
-      commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
+David
 
-Best regards,
--- 
-Jens Axboe
-
-
+>=20
+> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
+> which adds the current->mm check to the nofault helpers. The nofault
+> helpers are meant to be callable in any context, including without an
+> mm. So the check must be there.)
+>=20
+> > =20
+> > > +static __always_inline bool uaccess_should_fail(void)
+> > > +{
+> > > +     return uaccess_without_mm() || should_fail_usercopy();
+> > > +} =20
+> >
+> > I'm not a huge fan of mixing these two concepts here and think
+> > keeping that in the caller is more readable:
+> >
+> > @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from,=
+ unsigned long n)
+> >
+> >         might_fault();
+> >         instrument_copy_from_user_before(to, from, n);
+> > -       if (should_fail_usercopy())
+> > +       if (uaccess_without_mm() || should_fail_usercopy())
+> >                 return n;
+> >         check_object_size(to, n, false);
+> >         res =3D raw_copy_from_user(to, from, n); =20
+>=20
+> I agree. I'll fix this.
+>=20
+> Thanks, Arnd!
+>=20
+> James
 
