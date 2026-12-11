@@ -1,111 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986824;
-	b=PqbJ8ayODDeRAzSLLHunCC0m4BqRCx9P6+PACSpGtx7kDL3Q3VHRfnfgwgyGX+e1bAkz
-	 bK5W770tnZeOdUXq2h7wIzfrkP2JOpk8xWYIgvy59sCP3YUzU+h1j+JPh2bMkYByT4rdu
-	 7GZfgc9K27UAGjIE0VYVPFFSY4O+zbjXCBKbLPF/5hOd/zPlPiWAhDCYV7WB7gR5p9ggL
-	 p1fe5Gk5pwvf2VkPjPhsVns+sjMbfm/9hoICMua2mwmpdu2MP9XfjUhvU1PhuPsH1uKF4
-	 WZUPDqCAEdahKQc53OqrhOb7CpaZlcW1DJbOgtC/3dl8Y0XGpGFWii6Yy6ZokTcnbdQ==
+	t=1796988351;
+	b=MBJAS1hSOCEv4mp82lP09285mfb/1fRfsGnUHstAg+5bLwkSG9mk599Ij0Gycd2iMegm
+	 UagVWIsquYYXcqSgDUMQ7xac5+OzpidGfUmG8lwU7KZSIYnUdNigMgAQ5E/06bBv4IkNp
+	 NtZjX1iFTBVJkthlHQXBGV5aFQf41h5ua8e3fqp1bb8cCXd2LRi0/ttrWJaamBWhpOvO2
+	 Fm38YaLZHR0ZvbBzdV+jMhfBSfS7y2pGxk1gvX/flqbEbmCo4035Kal7pYw11d5XVoPeA
+	 p4QN2C0QSyYZ0a4Z93UoCP+9gWwdEzW2WA8TDVQzF9J0nfyn8kSCoZqXNNwafbKcUOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986824;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=x7kn2VyK6YSJ+BwM4GHFuQKD3iur3TQmnT3wXmXwbKg=;
-	b=21WwneKDRm60GWkD+dqJvCaUN0bZKeXYDjui52ED5fKIxvZIhxwQeT0eyucr8wtnTqHg
-	 BA3+RnXGBsMeF1BZVBnpuoZNAYE1LMMIHlwTLabfkoJOuJid72zCyiqKfsbhyQVJAxW8o
-	 3PAeQSGuKM+TtT89b/+ww2HfbjhJQReNYhKGc5wlj6fkwUg5PVpb8W5Sqg4vJGrUdxisR
-	 myZkbs6Yrbxi5kpirkFWcQvEQQiCfqvkn8HLSggGfZjYD0wTq7F9y/1pChPLYBLiwnCVm
-	 jxdSum9TTOX6Ag3GTYDbligXEDHBN++t/ZzSt6fJBq/zqg9GSZts06deBSL1tjRND5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q9ts792LwwEIbFgN0YCsOY0cj1Nz/XeJACVNf6YXq/I=;
+	b=fefhgE2XxZgEEDHzHs/ztNm0Scjbwf0L9lxfWyua/u/A0Fl2t5cnXlexrM6dRunBu/O3
+	 VuqerTHWQr/EGnCTM1TJHOqoLXT3i8THGXMslh3OMH43OJSYmgOyz9zzVpIiiJ54zrsDl
+	 /1DtZVKWgkm40gLlDUToQs4Ad+QIZbEQM7mZXaLeNMVf67hl/s5IEnOMDlQuh6s+jlvZh
+	 oj3ow6Eyi4zpXLR/OQ450ZXOxEOiJTdSwZuqFWMRDWZQAmS8f+/cvKydqoKNZOFMkMAlB
+	 HmCXkcYgOqanhjzSchCRDfnd9qa3MDvKo+GnHEEJdinfAnNUaQy9/j0E57ftQBE9CaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q479Wgzw;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nxMUbCGb;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ+I3mRl;
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86115606A336
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 11:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86115606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E6D606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 11:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E6D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q479Wgzw;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nxMUbCGb
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 986ED14002B2
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 06:00:22 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 06:00:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796986806;
-	 x=1797073206; bh=x7kn2VyK6YSJ+BwM4GHFuQKD3iur3TQmnT3wXmXwbKg=; b=
-	q479WgzwdWMxHYT5S3bK5ZB3OLr84XJ57q5iGKRncQwkC7D8j0mBjsdKHEaYL4RD
-	bUKFh/mGaWbL3q+ulh/JB2ZXYukG9INWxd8iwYju9PyFh8c5qcjZHvZ2pfTrz4UH
-	ppUlewFz0GS8iAoWrGZb+EViirlA4ezUlfG+9MMKUODRAx4THmk7oazK3pV1IcKH
-	7219DeP10p05MJjB7H6OaTCN2mMVO9CrrtJOAdf1G+w1dEt5gNYdpTnquqZuQvII
-	GEvdC491wAOHY07qDS6vvNTHE0aNtKZdaP8UmxcY5sIG5LycYR8kF3/iR1GEXcPE
-	m9bBQxo2fyo907+8OfVdTw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796986806; x=
-	1797073206; bh=x7kn2VyK6YSJ+BwM4GHFuQKD3iur3TQmnT3wXmXwbKg=; b=n
-	xMUbCGbgR5Z6coE9+ogXhpbz625LfY2AMbKk18rbz8MOARUrORm1tyRjGVDyNxq/
-	Y6rvOa98uwIinGhFPORLKzn+U37TG++qKxOPGsaG4E94sInP85GIAut1vC5F+ZBP
-	k1vYfnvDelgNCgmqyuTVLc9f0BjqDpKv87r2Gk22QGTaN9/4EL/11faZSHeUcPzV
-	0W+zc0DDJGbn74U7Bsvfr9PWjpX65ccVr2i0HSSFOf6MlWNb+ylgKXcOmz41Q2kO
-	HV7HM70JvpLuVznrhhQme+ASVYR4DK4DFCQYdVKLhwXgO5aoWNuq3zmQp+oXPqz3
-	/tCWF20iopXqs1FDo1rug==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796986806; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWJsb2NrQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:eMfIQNbkj6mQ8VmXFNOUlttijYdOe9HnXrB8VTIRpFYfJQK
-	g4zWtYT82O87wKK8O9CzTDjCQrOomI8JXK/+KQtQ6At9CsdTks2u/k+iMOU+lBeB
-	dYrlQ6adn9heywR0NSGmFmihVOgSIFSRsT8vJES2nioSNmBjjI0OixCBN9dKmB5T
-	Wzvo2YxdKv2D90lwC1mz/5f7SwZCSIrAK4JbFp2+k6N97OkpodYePjF1L5vW+FPP
-	KOyWkbQtlpE66vviONJJB5imCptRrf5O7ui+ZZwa4WBkW1avPebjGK/LcQWskxxW
-	VRCUd5vc8/QQtg4/pGh3fsl7iWWIrV9NYIrk0SQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:HgnNjHIgnn7w2hLBjaOzGapP3A3bqcUz3hBFNUviBGQ=:dLqbeHy476D87dRcXUxcY2u87+BGoCto+UGMQgxJ79k=;
-X-ME-Sender: <xms:q9cbaxFOt3MN9QW0ZbPSeo139ZMzeun6gDMWZrCb8HLoAyPED_qkJQ>
-    <xme:q9cbaxJXaobwqvQrrgYjHdKsEHKLxqnG4CHwWc5o4AJSgewOdtrvnb_ngxOykkA5U
-    NrrovAIw5VXTZYVoPd7EArUs_YVJty5cipXh9J4nCEee2Tba7HL07te>
-X-ME-Proxy-Cause: dmFkZTFFBKqqCh46POjBpUBDvAtGAUTokep40M2+knabB68jqFw0Eg2rK/nSlPPzT+Mi7a
-    xul3FfL6OxvTIb2QjclTRLtFo44ftwL5Mdb1Sr4v7uIupyc6/XaUHLsGny/GOV/oX23NkT
-    JRm/Do+YnnqkiwsImY9A2l0tVKSrI+utTflhi73e+FaHNEybKo9zKJqG1NcFsezORS1aHT
-    GHtSWUPpbT1xmzC4+XkuYkCGP8p2QeMQj6UOiPK/iIAnAdQBEkmu20ssOmCES+coWbBBc7
-    R1Uw10DUVrFe8aAIRp7lTcaEEUHRdnvWFhugpfQjmXEcpyDkBkL/agjIL9Z5QSdLkHwBSi
-    5HkwkfV1L36rphbsIfdhOkRMIHkIz0ZhRb3p6zxtoGvM8hGFb71Z0cSdXkBeRvSp64wkXJ
-    WeJC3z9P1DZ/IZrYFkx4XzFw6fuQQyNxlbZdpZMzU7iru2DQjfJQPYR2EGNQUP+8qDJDe7
-    3yAWmOF8MnmvSD1EASSrhsXFZpuo+Oqez0dM7MwwMs+wBeo4Mpgy0EKTZe5EaecNI/lCCQ
-    zrZ0+hWpI4A3K4GLAX2jdvJ93Warwk0daoLZxAEAuiVw5smwishaqBqZzP2hbaiDKMWN4t
-    3objEfdQSWpKEHBScaX9ZbCHkfiyaPohwINCXJPn38vNFQ57kfVYWQ8geTEA
-X-ME-Proxy: <xmx:sNcbaxnD8uXWBOf3GjgHqruT9BqCTwUBdz4nERdRaST67qCt5qPrmA>
-    <xmx:sNcba_-J1V-FVAAlCIwV4Ui58moL7xPiO6LTC0x31MIqN6G8P3W6ow>
-    <xmx:sNcba1FtOyXawVK5NMreOd4Qcf4UDKKRPKdmjLuM3BrWWrrStUHQUg>
-    <xmx:sNcba2LQUlJBp3HQB0m-Opyn5mpR5WoPCvF_JUGk16h9LlLA-IsWcA>
-    <xmx:ttcba8a5vLf6CeueoyTpQFrOIKPjYmrblZZ2UweCfjoyUMlEryopXTB6>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 2481332A00A0; Fri, 11 Dec 2026 05:59:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ+I3mRl
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce13044ebbcso215710a12.1
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 03:25:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796988350; x=1797593150; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q9ts792LwwEIbFgN0YCsOY0cj1Nz/XeJACVNf6YXq/I=;
+        b=ZQ+I3mRlVjO9lXFUIRYUBmV/ObLmIRKkmwOXZVmardxKKzgOwOjCWnYyQDY2XS6HP4
+         XufBXuAcG4alTpBzdK8fThpAGt1Hj1zIDlW/xMk3ZChpC9rYAQT47Wzn0m4QjeeSzqdR
+         N3e0bRERCdv++7YUWfVU8yKa/HdC7g25Mk5QfbPhIJg9ul5o/P+67W4LYzSB0fAQteDz
+         PAR/bX0BB4HfnZBW0btMBwvyhI7nCKcXTWtFBe+MA1R26ArE2ZI9DLrKsRXzY7R0X0Ao
+         RnvSj0oRx9ACV5D/m6uYH1XUrTY1xn3Kvnlt8Qox9Ds3K6FFTdbpDpaTGDi94oDBZGtZ
+         Ec+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796988350; x=1797593150;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q9ts792LwwEIbFgN0YCsOY0cj1Nz/XeJACVNf6YXq/I=;
+        b=N/pxb6fS0Um65XwhrIoHKMJpgKWUbiP0SAsNL7ylpKql+/1kf8ix13YV8TgEUs9oCN
+         M9TwYY2tVgL7QeRGx8Fwmq0U+9CEMHozvpefRn+e2yzuIFDK5IpokKRTJdhebnqqbPoS
+         yMBHOuzUjUTzrU11+Tehi4Pn+Y3RmfaL57FSCxadvoIoLiyx+2DxsjaEfFINyZr5Jd6H
+         V8GgNUrTJsIocZl53PgdHt7wIco3d+SSkCX8SfiNIYvEsSPb05B8NEl5Gpc9B6yG19I+
+         vrmyYTyulecpPR4QHL55SOaqyK5kBabaU+WkDvKJdHipWhnzINljy0x4GG3YnFRNBOyu
+         HwAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGetqGCW3gQGvX7n0ZMAlpSB4geZLxg4SIYvT/Qv3lBHghZ+pQeM7W4f/eNgfl81oYoT1vOE+ZdUiW4RQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CB8uJSuHq3CtOVi5cTq7CJCgg6Q5Pac9l1DIp3OTMEmLzEQpD
+	3KmCV8qcKtTI+3XVg7008pljcPTZCXJSfgfgdB4ymeobDlzZYj0+MJbETnzqwI6pBfM+eQ==
+X-Gm-Gg: AZFdTZfKZfO0+nY0LhJt3fvRIvsxzzrgtziO7Ju45ES9HSQTCND7JHvXK0FgpmwEKCt
+	B6oP6Fm9pqQx+O2v46GdmTaL1VOH7RWAs4T8kaB/0H4QeEfpNuDj3kSVo0hefIfLe0K9pUnGpAi
+	8ro9I1sch1jAaqV0/y6e6OBEMjYAr7As9Aug29uJkbzIo24QNRZgvafVsoF4T01mh4vcoiJ6OYl
+	zAUd7PUU8cl1izig2wFhNNLsqOKXBoFbB9YoHoqh0rqhMMM6rJw333CaAqCaivt2KYKphGsasOW
+	8qb7lX17d1CqKvccbFFY2g04ohwy4P3m84ZU8Hw5wdXGuQU8vOdvl//Gh0e0dS27WgzLhEDST8C
+	bVhdOoND1Qx8dce/rE+8/u7xlfCDKVWinUYh7339H9pJCSrbHNGX4BDT1bRJFjk5jjL8sGjzi6P
+	B/UsNda7OBFs7locvETAOwb++cFnL/wfbS9nwKCgw1CuZr+gnGDW4UUUgA+S4vFcmbXFItiZ16D
+	LE7bdsc6KxbcgNffqgZxqHTXIQaHuRSSMIkkRh3+g6esdTz+YibBsEttLPZE255hEx1H5bw2044
+	QaSuc2mK4WHVLWMYBaNEcJDsbRkf/BbnatYE9CLU
+X-Received: by 2002:a05:6a21:9190:b0:3fa:43b:3b8e with SMTP id adf61e73a8af0-41f32a95a75mr2714237637.57.1796988350265;
+        Fri, 11 Dec 2026 03:25:50 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c708d7sm1313031a12.12.2026.12.11.03.25.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:25:49 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	linux-block@vger.kernel.org
+Subject: [PATCH v2 0/2] null_blk: fix zone resource accounting with zone limits
+Date: Fri, 11 Dec 2026 19:25:43 +0800
+Message-ID: <20261211112545.962922-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -115,82 +95,101 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3GrfuC-YVK7
-Date: Fri, 11 Dec 2026 11:59:23 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>,
- "David Laight" <david.laight.linux@gmail.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
-In-Reply-To: 
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com>
- <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
- NULL
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
->
-> If we could make "runnable without an mm" compile-time enforceable,
-> then I could get behind the static analysis argument. might_sleep() is
-> a useful preexisting analogue. If might_sleep() could be made
-> compile-time-enforceable, then we could make the current->mm check
-> compile-time-enforceable too.
+When zone_max_open or zone_max_active is set, null_blk counts the
+implicitly open, explicitly open and closed zones of a zoned device. These
+patches fix two ways in which the counters stop matching the zone
+conditions. Once they do, writes to empty zones can keep failing with
+BLK_STS_ZONE_ACTIVE_RESOURCE until the device is removed.
 
-I think I'd also prefer a compile time option here, but perhaps
-one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
-turned off in distros and mostly used for debugging, while
-CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
-and by kernel/configs/hardening.config, though the default is off.
+Patch 1 resets the counters when the device is powered on again.
 
-I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
-itself, as both the current->mm check and the object size check
-deal with runtime detection of usercopy bugs that can lead
-to data corruption.
+Patch 2 fixes a race in the implicit closing of zones:
+null_close_imp_open_zone() changes the condition of a zone without
+holding that zone's lock. It now tries to lock the zone it closes and
+skips the zones it cannot lock. If no implicitly open zone can be closed,
+the command now fails with BLK_STS_ZONE_OPEN_RESOURCE instead of
+exceeding the open zone limit, so patch 2 should not be applied without
+patch 1.
 
-> +static __always_inline bool uaccess_should_fail(void)
-> +{
-> +	return uaccess_without_mm() || should_fail_usercopy();
-> +}
- 
-I'm not a huge fan of mixing these two concepts here and think
-keeping that in the caller is more readable:
+Changes in v2:
+- Patch 2: as suggested by Damien, try to lock the zone to close in
+  null_close_imp_open_zone() and fail the command if no implicitly open
+  zone can be closed, instead of unlocking the zone of the command and
+  retrying. Zones that cannot be locked are skipped rather than failing
+  on the first one, since reads also lock zones. The zone of the command
+  is skipped as it is already locked. spin_trylock() is used instead of
+  spin_trylock_irq(), as interrupts are already disabled by the lock of
+  the zone of the command.
+- Patch 1: added Reviewed-by tags.
+- Rebased on block for-next.
 
-@@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- 
- 	might_fault();
- 	instrument_copy_from_user_before(to, from, n);
--	if (should_fail_usercopy())
-+	if (uaccess_without_mm() || should_fail_usercopy())
- 		return n;
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
+v1: https://lore.kernel.org/linux-block/20261209112945.125012-1-flashhhhha@gmail.com/
+
+Tested on block for-next (88c23284f79), x86_64 QEMU with 4 vCPUs,
+KCSAN and PROVE_LOCKING, for both memory_backed=0 and memory_backed=1.
+The devices have 8 zones of 1 MiB, 2 of them conventional:
+
+- Power cycle (zone_max_open=1, zone_max_active=2): write zones 2 and 3,
+  power off and on, write zones 2 and 3 again. Without the patches, both
+  writes fail with -EOVERFLOW. With the patches, both succeed.
+
+- Race (zone_max_open=1, zone_max_active=2, 20 s): one thread resets
+  zone 2 and writes 4 KiB and then the rest of the zone, while another
+  resets zone 3 and writes 4 KiB to it, implicitly closing zone 2. Then
+  all zones are reset and zones 2 and 3 are written again.
+  - Without the patches: during the run, 8902 (memory_backed=1) and
+    142152 (memory_backed=0) writes fail with -EOVERFLOW. After the
+    reset, the write to zone 3 still fails with -EOVERFLOW.
+  - With the patches: no write fails with -EOVERFLOW, and after the
+    reset zone 2 is CLOSED and zone 3 implicitly open, as expected.
+    Writes that need to close the other zone while it is being written
+    now fail with -ETOOMANYREFS: 7877 of 9628 writes with
+    memory_backed=1 and 3829 of 298867 with memory_backed=0 (none with
+    v1, which waited for the lock of the other zone).
+  The same test with a third thread opening and closing zone 5 also
+  passes with the patches.
+
+- Random (zone_max_open=2, zone_max_active=4, 20 s): 6 threads issue
+  random writes, resets, opens, closes and finishes to the 6 sequential
+  zones. Then all zones are reset and 4 zones are written. Without the
+  patches, the writes to the third and fourth zones fail with
+  -EOVERFLOW. With the patches, they succeed.
+
+- Single-threaded checks of implicit zone close from writes and from
+  open and finish commands, and of the open limit with an explicitly
+  open zone. These give the same results with and without the patches.
+
+- KCSAN, 60 s of a similar race with no active limit (memory_backed=1),
+  followed by the race and random tests for 60 s each: without the
+  patches, KCSAN reports the race on zone->cond in
+  null_close_imp_open_zone(). With the patches, it does not. In all the
+  runs, the only null_blk report left is for the read of zone->cond for
+  trace_nullb_zone_op() at the top of null_zone_write(), which is done
+  before locking the zone and is not changed by this series.
+
+- With a debug check, not part of this series, that compares the
+  counters with the zone conditions when the zones are freed, every
+  power cycle, race and random test shows a mismatch without the
+  patches, and none with them.
+
+- !SMP with DEBUG_SPINLOCK and PROVE_LOCKING, without KCSAN: the power
+  cycle, race, random and single-threaded tests pass. Without skipping
+  the zone of the command, spin_trylock() on it triggers "BUG: spinlock
+  trylock failure on UP".
+
+No lockdep reports.
+
+Yingjie Wang (2):
+  null_blk: reset zone resource counters before device setup
+  null_blk: lock zones before closing them implicitly
+
+ drivers/block/null_blk/zoned.c | 59 +++++++++++++++++++++++++++++-----
+ 1 file changed, 51 insertions(+), 8 deletions(-)
 
 
-     Arnd
+base-commit: 88c23284f798947e5e8f3e7cbde930394a63c8e4
+-- 
+2.43.0
+
