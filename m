@@ -1,118 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979928;
-	b=ewruAWkDrnU/shEjv25ePe/d1+/MtDv+xinCvFWxYZDGVDTIg6RGuOYYITEic3BGuWsX
-	 7oI5Bu27+tC5EJc5jYNrteOibNMJcIHaUJN8Z4vvZfOghEwfxLs7Sml6aUZQzPpLBoBTp
-	 FKAYTRUIM9ui6D1r7pii/xgJ5/C2LhkRodValzmh6BwFhPw+pJUsZDiPlmDXJJ/6XLWWI
-	 H2zqQleeThjqJ4tGmw+kdV9CGnBUMInnNSrjXCICv6J8JgJ2Dqu1/DzjBdtK6JCZdZQhq
-	 yHQHAkVrsNKELruXSK5EUFZ92+nd1ybzjtGa/JFoaPQGGtjV2XubvS7LSCktza+2ZWg==
+	t=1796981515;
+	b=ChO/qT9c0Yd5J0SlchXZQJ6h8G3T/ZJfl9Bs2uB/GimhLRCtGY4t7Vq246H17z/SD0/k
+	 DIbF1QJuYORJAPYu08l6oHg7yeERO+b164UpdEk4sTd+ZGjwzWjGvitmr/6Pf4KY3tGaK
+	 GpJVtABxOB9xj/wHhG1VWuaQB42NZe5IRSxM2NYeOGFrZ9A7A2rMUMUBdV0NmTRHL06Us
+	 LXq16q3BnttOKFbeE5b0vFlPzjYM0duav5dSpoWoqrp4c+2a5C7l2RWiupS1BP2zayC90
+	 BrOkCP+SzehP0oWXdjt0P/EulzvrIi6ZjZTCvgjKwx5sE++b2wWNZS2cJP4eqhgOAyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
-	b=gt4Zm1EMUko1Gv5p2d7HhhV3ZbybCLVj7QLfQiMzbfVNFPFJNmf34qE+FFH/Oul7LVze
-	 leN2vWGvPs/Kq1rc6w+EHYcc9Fqz/V9h1zyndgK/taDuFNmz+cBdA/2DCelGnIydS/qSw
-	 muBingAItLKwEK0zSan8SBJokxa+lKJ9y7jJud2NUbDGmSBmCDdfhMlHSTvPuyIAQ58In
-	 r4RxPcRJkqd3dDsrIIgnN+NCEKYJHD9dntuFmoTpmR73mj2BmOcH/TQYrEDuD/mOeis2f
-	 hpnC7JNOpfFIxyks0oY2cw+XottGb2QcDvinvY8hBP1R0GwfHf8ChxxkQCjqxy3OqXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981515;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Buoc+nymLQXJU9UHDOV1H5WT1wUIAFMQ393s0SarZ28=;
+	b=38eqZU9iqvChkQrDJYoxnvi4+XDOK9gwMHX7JygfVpT/fyPAMma/tTsYX/7IIUTeCZJw
+	 Ns9NsWKU+3uBfTcgFfjSenhmDIqCp2LCikbyoYX5TbW6o67yj64WaZYD7trMXUsKLgAeu
+	 Mn6B1uLXceaF+FXOxtG9xK9ALI6p+1ymH3vkkI46/W+Nt0rY3o2e2pDkj8cXrC2yYDZcx
+	 RT1QmV1T7/AJQDeuWEdYjnnWphfc1M/SOCKM/xPT8xUQHPmNGQSkoCMQJg+/NBfTj5b4k
+	 sWlwma2ozgLJ7UmMRmYuNlxnfWuGfdU25DhRXOZ8Rhx58vtK9kj8nS/oR2M5GEF1/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3oY02+w;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILMbqnZ3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DCA606A680
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 09:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DCA606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ECA606A31A;
+	Fri, 11 Dec 2026 09:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3oY02+w
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b40a2025b0so13613a91.0
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 01:05:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979927; x=1797584727; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
-        b=Y3oY02+wdJqbmyfJcMia3NGRsVoT4ltDOZQS4zJgjVtAxpgc3ajN7012C8w4wGGiMO
-         C+uKlk4YYvNxv1HCTf4BZSkloGIMQUgPebHUl+kV7bBlwsPbtdCvVgIK5y8EyIlnwcfH
-         LAkgpqoey4L/zxnc5RkAusUNNIpxmlAsrA8LGZTgNMLZTN+jJGx3hPoeIiK4w1BhiMr7
-         nByQF4d953ksFxFLmTe22g8zEtoujhqcLjUEzC18tWuVPz5p+bWzla0RTbzm3cn4olox
-         w10vrHcae+ccZSvkm8MVn1NZmaHjBa4916TCLiTUmaMbLcJ+mSnuo5c+awGW2DM7vRsV
-         W+6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979927; x=1797584727;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
-        b=Ql3K+2dacyU58ZniH2W+Md6XS5WkJFng18jWInuesZZ3PyAWzi4316fmEC9YQQXqEq
-         dQrTtge/3gsOEKfdvBk4GvZRAP7wMSlrP9XqBBjw6cLq5Pw5r8CtQ6rfvjvHwqb04FOE
-         E6/2TZkeP0lffY/qJQKw1d7CgQrTEOE002MrRfNluwgES8ZFuU+6PzKj8rQdVrA5VclZ
-         uxC3lonVcQa2NsfypVWf1wL3CI+a5mYoW+I1uZNoh0YMS47g0Cs1QMB8MT0k4RNrkgZ2
-         YKpoaX/e2Va57elS4+BpayNlhxWgdoYXW4xC7zxwSX8EXtE39voZULsxuj2hmUdlUT7v
-         c6Bg==
-X-Forwarded-Encrypted: i=1; AL+hErFf6pqWPzfp0/ufgkLwGQ1f0zFJO/BxIiUGa/3sNwYYZidhsw43ccr18k7RTxCdy5uAQThsatHkTd8KaQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/6+JdAk5lbHw7fjF19V1MmcALRV/JT6M+fO+FlPuqGHcAwxs6
-	OMXr4NovFqKYqRYJxxF2rA32SOy9eQi9Q4Llo/dY13Ex/i8JwwiGkNGp
-X-Gm-Gg: AZFdTZcfkFF/4VW/vAbfYD9krJyyeEbvFM6cO9V6ql9QYzw4zi9aewnR9eXJPL7o8vO
-	EObQoo/JdeLz54pJItWsGL9V+hnj1PJIXI4Kb5XzTAtIbUmoZlSgzwSdKesxRvYv0g6u1SFOEzh
-	A2QC7xxlKfR77BiZGn3Vn1Ytb6K4qLZoQ9+41TZ3S6EYIlrytLfGh3G9BZmxf/Kdlmy2o7hpA11
-	isjNze8Sc/dDENZjYd2aZD9chest1g2EiUeE+psZKlUFmIhEBKATMgnrgO2rVX1jng+k+PGi8fC
-	kkE61jKXhLi3Xyz72UpsEpHF2RJwr7pNUiqkYRRZzXwax4BCdJ0HLaRNBG6Uw4uBc961R2CREUJ
-	q7p8hw6g+3oSgNgZrTgAt6VyyZ+XryTUnJS3wySbWQFzNZY4+51zpj4TTZtSkmScYctJDGlxhN1
-	l6StasypbLX8HjnZPc5p2iEuke6MpJInl2/fW7Lb12IhPanzwmjo40+PpxbvvEwrFeaNKJFqDH7
-	ys8/pDALCroecxqUKO2GCqBq6LzDU8XElzZNPWwBbPvfIPcZo2RD3qjh/xcV6PQw2qe4ObIBpB4
-	5F7wvepbd7HWbaMqr7upo1B1ZJy/+k4AuM5RU3CrXlh9EMln86gNd0pm4vMesJzLvjM=
-X-Received: by 2002:a17:90a:74f:b0:3b8:b72a:f171 with SMTP id 98e67ed59e1d1-3b8c2f673ddmr405698a91.16.1796979926787;
-        Fri, 11 Dec 2026 01:05:26 -0800 (PST)
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm2600469a91.15.2026.12.11.01.05.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:05:26 -0800 (PST)
-From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
-X-Google-Original-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-To: sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Chris Li <chrisl@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Ying Huang <ying.huang@intel.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
-	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
-	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
-	Nick Terrell <terrelln@fb.com>,
-	Barry Song <baohua@kernel.org>,
-	Tangquan Zheng <zhengtangquan@oppo.com>,
-	Bo Zhang <zhangbo56@xiaomi.com>
-Subject: Re: [RESEND RFC PATCH v5 2/4] zram: support compression at the granularity of multi-pages
-Date: Fri, 11 Dec 2026 17:05:13 +0800
-Message-ID: <20261211090515.771622-1-zhaonanzhe@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205023024.3718932-3-zhaonanzhe@xiaomi.com>
-References: <20261205023024.3718932-1-zhaonanzhe@xiaomi.com> <20261205023024.3718932-3-zhaonanzhe@xiaomi.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILMbqnZ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7DF1F0093B;
+	Fri, 11 Dec 2026 09:31:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981514;
+	bh=Buoc+nymLQXJU9UHDOV1H5WT1wUIAFMQ393s0SarZ28=;
+	h=From:Date:Subject:To:Cc;
+	b=ILMbqnZ3tBimXn1eKdtRYoi9JOEYSqks8taE0p6TI/a1pBG5zpDF9s8GT/JDw5f2I
+	 hta819Wq1p2btlkJjwAD6jPpfbtT1l39jmTXL4/FGJ/c+siZoQkI4JHCdwkyavV9uD
+	 srBnwshhxX1DqbKP3eijgbg8UG27oy+yf+4kdFGMTwtDMMCYf18mQ42BVYD27MUpjO
+	 PDIdisfcnhkbNdscDpjZxJ3QIw0QAIrkrbwpOq5sdBQzSwkd30opg22XA1gZ0c36NR
+	 oH/Z9e2B8BZirqe4OGIhwL7D3WnZJo6XEcQsVP0WmlViXOwz/63co0mDCBQP8/tz37
+	 tZdjCSKn2xM4g==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Fri, 11 Dec 2026 10:31:02 +0100
+Subject: [PATCH v2] null_blk: unlock cache pages when flushing a batch
+ fails
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -122,84 +53,112 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-null_blk-cache-flush-unlock-v2-1-fd9f2c9de08b@kernel.org>
+X-B4-Tracking: v=1; b=H4sIANXCG2sC/32NSwqDMBQAryJZ9xWTgmJXvUeRks+LSQ2JJEZax
+ Ls32q67HBhmVpIwWkzkWq0k4mKTDb4AO1VEGu4HBKsKE1azhrK6A5+dewg3guTSIGiXk4HsXZA
+ jqBZZxy4t540gpTBF1PZ11O/9l1MWT5TzntwNY9Mc4vvYL3T3fida/z0tFCig1kIh02WrbiNGj
+ +4c4kD6bds+g4cuMNkAAAA=
+X-Change-ID: 20261209-null_blk-cache-flush-unlock-d7e29237aa6b
+To: Jens Axboe <axboe@kernel.dk>, Shaohua Li <shli@fb.com>, 
+ Kyungchan Koh <kkc6196@fb.com>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2787; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=dQwwI8ntcPblMj1WlVcMGRK7xcCc1WoJwNr8l+Z/oRw=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrG8L8BZ/NsMQzA/unW3CL6mWDgFJgOdxkGS74i
+ qNKTez6NFWJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxvC/AAKCRD6UCkIqsW9
+ 0CC8D/0ZgNODlrNvvwrn3aFZ2dDjvt8uAnJvo7vJ2UlRuy+s9YUHTZ5oAYgrrPy/Md/WqCYe000
+ pIz2XetO7/DmbjE8Y1B+XKwDGuBpKsPnaoPLZcbKbhDDKN07Akbn8Nbv6s+QWXPGpZJhPZocVWq
+ gYVRawHSd7Yox01upMfsUpuBBZLwTkPMCQEgFLOt4U7Ea4A9wFmDLFElFHx11clXkT8bXYywFeV
+ 9jptqrYbtuY9EpJwtDxzvLP7xYMkUjJgs7EVYg8tjlhQ5wFmOv3tBIOSv4n0oD6EabsWcpfeCGN
+ jiGDCBXNH0VG6PW/nhjETArFNQcynsOaFhX74QCmFcROkGjz7th34JxM65bfTjwTrsL49zS4yYx
+ 6zNPisKdV+PIolAhSsnY/GqFJ03D4MjlbSwpHaye5StNjG9joYe9kepvs2I2ISwZyQRlJLO9RsU
+ dIVz4dP+gmBMydIQIbBzuEtW8X6hkIgulrnc4kcfVZCOATN8/MlMcGWF7JLzD5Qi+AF0vfmKwJE
+ +rS7sJUPLJrhboPF0KjXoM1kkGZMHv8Xk6SZ5hKxzBFQpltme9/xsFwEjLbvQfOGDJjdaRjecBw
+ 0X9O1GjQYUJA1O4in+xyZhTVy1PX3UgadMAp359Zz4lCN6KJjj/Uuz1E88pTV6x55NNKgG2vY4z
+ K2W0AnjdhUQ9tlQ==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Replying to the Sashiko review of this patch, which did not reach the
-list.  The quoted text below is from that review.
+null_make_cache_space() locks a batch of cache pages with
+NULLB_PAGE_LOCK and then flushes them one by one with
+null_flush_cache_page(), which unlocks the page it is passed. If
+null_flush_cache_page() fails because the page in the data store cannot
+be allocated, null_make_cache_space() returns without unlocking the
+remaining pages of the batch.
 
-> Can zram_bio_discard() free slots without holding their lock or destroy
-> live slots preceding the discard range?
-> 
-> In the prologue, if index is unaligned and the window upgrades from
-> single-page to multi-page before slot_lock(zram, head), head remains equal
-> to index while page_size becomes ZCOMP_MULTI_PAGES_SIZE, computing a wrong
-> offset and advancing index across the next window.  In the main while loop,
-> head is computed locklessly and never revalidated after slot_lock(zram,
-> head):
-> 
-> CPU0 (discard at index=2)         CPU1
-> head = zram_slot_head_index(2)
->   /* multi-page -> head = 0 */
->                                   slot_free(0)
->                                   zram_write_page(2, PAGE_SIZE)
-> slot_lock(0)
-> page_size = PAGE_SIZE
-> slot_free(2)                      zram_read_page(2)  <-- unlocked free
-> index = 0 + 1  /* moves back */
-> 
-> If the window instead upgrades from single-page to multi-page before
-> slot_lock(2), slot_free(2) frees table[0].handle without holding
-> slot_lock(0) and destroys live slots 0..1 before the discard start.
+Nothing unlocks these pages later. null_make_cache_space() skips locked
+pages, as it expects another thread to be flushing them, so the pages
+stay in the cache. The next flush request then loops forever in
+null_make_cache_space(), waiting for the cache to become empty. If the
+device is removed instead, the pages are leaked, as null_free_page()
+does not free a locked page.
 
-In the next version, I will change the locking scheme so that all slot
-operations unconditionally serialize on the naturally aligned head index:
-index & ~(ZCOMP_MULTI_PAGES_NR - 1).
+Unlock the remaining pages of the batch when flushing a page fails. Free
+the pages that were removed from the cache while they were locked, like
+null_flush_cache_page() does.
 
-But I want to clarify the scenario described above cannot occur under the
-swap subsystem.
+Fixes: deb78b419dfd ("nullb: emulate cache")
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+Changes in v2:
+- Rebased on for-7.5/block.
+- Link to v1: https://msgid.link/20261210-null_blk-cache-flush-unlock-v1-1-effbde2fd7ed@kernel.org
+---
+ drivers/block/null_blk/main.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-First, a swap discard is only scheduled when a cluster becomes completely
-empty, and setting CLUSTER_FLAG_DISCARD happens atomically under ci->lock:
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d3eef8d3bc46..ac922a3bd787 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1069,6 +1069,23 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page,
+ 	return 0;
+ }
+ 
++/*
++ * Unlock cache pages that null_make_cache_space() locked but did not flush.
++ * Free the pages that were removed from the cache while they were locked.
++ */
++static void null_unlock_cache_pages(struct nullb_page **c_pages, int nr_pages)
++{
++	int i;
++
++	for (i = 0; i < nr_pages; i++) {
++		if (!c_pages[i])
++			continue;
++		__clear_bit(NULLB_PAGE_LOCK, c_pages[i]->bitmap);
++		if (test_bit(NULLB_PAGE_FREE, c_pages[i]->bitmap))
++			null_free_page(c_pages[i]);
++	}
++}
++
+ static int null_make_cache_space(struct nullb *nullb, unsigned long n)
+ {
+ 	XA_STATE(xas, &nullb->dev->cache, 0);
+@@ -1115,8 +1132,11 @@ static int null_make_cache_space(struct nullb *nullb, unsigned long n)
+ 		if (c_pages[i] == NULL)
+ 			continue;
+ 		err = null_flush_cache_page(nullb, c_pages[i], c_idx[i]);
+-		if (err)
++		if (err) {
++			null_unlock_cache_pages(&c_pages[i + 1],
++						nr_pages - i - 1);
+ 			return err;
++		}
+ 		one_round++;
+ 	}
+ 	flushed += one_round << PAGE_SHIFT;
 
-mm/swapfile.c:
-free_cluster(si, ci) {
-    VM_BUG_ON(ci->count != 0);
-    ...
-    swap_cluster_schedule_discard(si, ci);
-}
+---
+base-commit: fe225321b902907bc112577b33b0defd255844f2
+change-id: 20261209-null_blk-cache-flush-unlock-d7e29237aa6b
 
-While discard is scheduled or running, any allocation in this cluster
-must also acquire ci->lock and is strictly rejected:
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
 
-static inline bool cluster_is_usable(struct swap_cluster_info *ci, int order)
-{
-    if (unlikely(ci->flags > CLUSTER_FLAG_USABLE))
-        return false;
-    ...
-}
 
-Under ci->lock, if allocation runs first, ci->count > 0 prevents
-free_cluster() from being called (moving the cluster to nonfull instead).
-If free_cluster() runs first, the cluster is marked DISCARD and cannot be
-allocated.  Therefore, a zram write (which requires an allocated slot)
-and a discard on the same cluster can never run concurrently.
-
-Moreover, swap discards are issued by discard_swap_cluster() in
-SWAPFILE_CLUSTER units.  The start offset is always aligned to
-SWAPFILE_CLUSTER, which is a multiple of ZCOMP_MULTI_PAGES_NR.  A
-swap-driven discard never starts at an unaligned tail slot like index=2.
-
-I understand this race sequence was constructed by treating zram as an
-arbitrary raw block device.  However, the call stacks provided were
-incomplete, and the prerequisites were omitted.  Please provide complete
-concurrent call stacks in future reviews, as kernel developers always do.
-
-Furthermore, zram is almost exclusively used as a swap backend.  In the
-next revision, we will also explicitly guard multi-page writes with
-REQ_SWAP.  Please consider the swap subsystem framework comprehensively
-when providing review comments, rather than analyzing zram in isolation as
-a generic block device or a filesystem mount target, which is rarely done
-in real-world scenarios.
-
-Thanks,
-Nanzhe
