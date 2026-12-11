@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973680;
-	b=Vs8u3HpsS3bxltsCfKwffdHCapIgIj/FRQrqq2lIKP+AW4abn0GWQtK/m/JrLqWcL5jp
-	 EO0CxRYPeI7B+vjZJsQUQwHcVlUqTnIKCSEB2OH/XvQ4ssYM28rlWfJgfFjFX6xNSQla+
-	 7hypgCr8GJ2RAaO+JhdA6AAfiwtD5Tf/klRmmFyC+yxKi0ekgPyEJ+e/jO9IeZlNBx+YM
-	 i6rb0xySTtclTionBMJCLvXYyjDMZMJv2KTEvAu12YhuCQBZMyD0Zt5q/ACeQjNV9PK6E
-	 wp02I0VjXLlVgbD7d1fO0pj/m2EMCjxf5bQikFZNmuu/oltoRpNQj2J7oFcfQ9is6tw==
+	t=1796973686;
+	b=JfF85XgJOVC9h/gWWNjaHwI5e3Rh4OrxNWBvJfK9rfDOTiFasSE7jJU/0NHIpRqJyESm
+	 m3NDGd7MotoQIMqhOOhgyZ1s+MfYXakUiy1q/a1aE24uB/AzU3u2iIgaWyIvqDZ/c5+kl
+	 gn0A3UsmNN8y6Al7VgjHC2pSUOOA4t3EEXzZ3es+SwKT1Xz9vWiNhmlCsld3lPTOrqqWo
+	 KczalXfBmQefQ9aC+DCO2hm7hqiIsR+7yug5XdY+uIh5zq3XkHNiRqeG+jFA+6rylANtD
+	 3dQRQfX/TZb9du/h+jS83emkqaGZ3RZqPH5WgWVVWmKo9SgkTuoq22gzMFmqztjXiXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973686;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R1W/+Zg8lBW5VmPFGrGM32tbk5r9TMUn4Q9CVU39SdE=;
-	b=G2g65oQPOSCwW8Jegrw6ORc+2B0QbKvrCz76ZRQvBt7ReP9HVxz1A3P8QBp10Bgtw4zs
-	 M14wFyRUVDhV6jD80YPhx5Z/y+XYzcQCDJHE5jn+gRG8CwzdqUDsainGf2zSDvEM+kj4M
-	 BFR0HbWeVBRFf9pUjIFLPheHZaMol3l5EjMa5i4+zfl32GjU5d8LfgLC9CCKzDRVN+gDw
-	 Vll13By66AFqehXj94DjogpQV/xctfWIhlSzRVTsYohaYSgIT76aSBF0EuHrCOXNtSLZn
-	 EKSYyVTiXD4xzgPaFdLOPCU9+LfkpAYw9pab58RuLZrRQMfaIx11fnlVlsoDiZo7tng==
+	bh=O10WXQkW2IUFBo7+Ke5NJushcPefhY83e64XN7VnqhI=;
+	b=W9QipPPJtg41coyAq4S7d0Pcl1CvPpEgPNK8lovnv56p9NoeGe0W7xSj+DOMRKVB8No+
+	 zPqghBgPbQH6hMM1Cfy7oVnfRkGyiqqntnYI0IAkNgiYdmw+m9OfVLpn+OUAtDB+3YpaW
+	 i6KYWX0Uv21S4xmcw2Jqxj8dGX6czjtj/Rqf31qTmqrwvZ89/1BHFQHPSR3v3lwLViWqt
+	 MVbMrMTjOsYLVkiKwB9KoDb2j5aJUKRe8GPNAynW2c9DyDWKOINPEyhiBPLX4T6+GiX/e
+	 kl0GgWQUORXXf3DWOvynAB7bQslT/qHFrVAdN+Y2B1PgxnWx3T1YstEHh6DKOZLyNfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NfEpQSrx;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHWX4FvP;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77ED606A31D
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77ED606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB48606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB48606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NfEpQSrx
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b2382bf051so283465b3a.3
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 23:21:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DHWX4FvP
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so186693b3a.0
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 23:21:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796973679; x=1797578479; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796973685; x=1797578485; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R1W/+Zg8lBW5VmPFGrGM32tbk5r9TMUn4Q9CVU39SdE=;
-        b=NfEpQSrxF3Po49BvLA9T4gaun34UtNlOzWVUZsKYz5n0MrNO4gtOQDMpklq4ASffxP
-         ju/+FxLwA7Z6GePMc+Bm2h7PHXWuH9QBfZ8xtZa6huVs7izxHa7Tes9FCQFztnLIPPHy
-         izmCUOMEphz8e1ASzHaQGF8PDBzlNKjMFoEBWHG1ktgkrGhQU5tvZDPfMkcxqqBczFwg
-         lYh71AUjfbUaMjiiit2Cj4dRrAfqhoZgIjwy49Wt5NbWotSLMwaCYGhloXNI+osEzUYc
-         TdyZXoxL4MrZ0NqMwzzKVGCfU10PBks7gXEPGUPdpV6btCv4XoEuO4e0p+gqQIOJh4h8
-         B1bA==
+        bh=O10WXQkW2IUFBo7+Ke5NJushcPefhY83e64XN7VnqhI=;
+        b=DHWX4FvPOqErn3TiWGDEg12tWIW1xa2NBsLbPZY0cUvT7qC6/5giBdoQZFp7H1YDm1
+         WlggEhGMrEiWRsLu84ujj7Zcwj/+YEJ6i9RyMTLdFEoxUnQFdUD/Bj7xjWGtHNHXwMiC
+         mk9O49y5yk4MZkrZmYmZpJVtl3/+XqOkYMJJIwceaNcWH09Oygm2ZUI5mgieGpJwxvYn
+         Lzbuyl365INnM2XNCBz4QAHLLOVz510ZtXL24UELB/351R7DZ9q+8xcNuQt6zV+TFzmq
+         i1CGaokvW3v56dQ3Qq1wOTQ6Ve6dQPYrdlwc1nnRkTPn9Q1/hFsFvL1mh/WPJBnPDTMj
+         z8yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973679; x=1797578479;
+        d=1e100.net; s=20260707; t=1796973685; x=1797578485;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R1W/+Zg8lBW5VmPFGrGM32tbk5r9TMUn4Q9CVU39SdE=;
-        b=pt5OBwSOuMHjs0BKui/SpE01gPUiTSYetBiVoP2IHh5k6T7ymLOWdS+dsiRsUoawlP
-         MV2Ltopj1UUezPHAmk61/uYu9DdZQ0dWsvCaydNxLFLaO35kYPVayxinGuW6r8EmmzDH
-         iRaf7J+gc9SIxxN5ZnUgnevd7RPLlFIn80OBG7FMZZW3c2sTdmxoEzKSSBDaZ7y4d5Ay
-         Vk+et7YSWB+q8Ic/Qv4N2vJYsHo/pDu+jUOgdfWAgkAh3gBouhKZ9xKIuGGA77iEbmL8
-         hr/JEZHWg1PkicZV+wOGo3U8rKdCmOrNRy6z/+JAy/U8CO/UTpBFDAuIgByoO7aTQQcg
-         lt8A==
-X-Forwarded-Encrypted: i=1; AL+hErHAE4TdU50o6mIgvj07XVFx7DxW/rPvql3uim8+tt48Rilxb9zRKUPupWfaZ8OigE4SjSIPEWMymKaigQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBKSrokmbc8Zps1wAPuzgTI6nJ55XCwIA1Ut3YZJcaKVg7EaEo
-	qDOBYwmB4ds49HifTecWsouitKWkcGyYyQH5zUMverdZ0I3iUQhaUday
-X-Gm-Gg: AZFdTZdLd27Ek7FtK7Ml4XlVEhgbhtfJCG54EPBjjVNQgr77sIeiZw8qZNUosHxKYPe
-	T+diTwB6ys1N+YVUDCFWvO/c1j3nZsJ1FYg/xeCT/fEqAu7nxn3k0xBa0FYaOFGAhoWoXkomQOw
-	M13c76DLryPNCQpM79AGUTcrdHxBLagX8PX6F1i8ChUUHQNO8dMhGdLeZtrKdpDb9VdUee5DL/O
-	EDW56s8aOjNcCioWhfB8DrTJo1T8Ql4CwRWbeUjwBt3KbzM8MtuNMX8Q9YlQ2z5AVOsIb/oBwAh
-	/D5bQzfvr5Mvue733WJtwjGHMFIQJYjdRh58qOOo1rXVXxgjvXUbPzAmcyGW6HtXGS+4rZuPEsJ
-	mJr+WhsI+jHVUwNeuTVzncy62SGzpq2oF8MMTjf9QvsMVlRYQY04HX4d/IIbvPTwig1jpjgxIav
-	vzzkO2NFUtwQlR6rMgsdATx6QE8CZpD3f57EVH4IrA4b9yAyqDV9IjrmQs9nzz6KLY77Uhc2/aj
-	sWdpX3AFekx0ZDAfnrbI5m2UyJXqYOWjYYG28kTm8UEosUpLy8N7u8k/E0rvGUPkObJyf9Lyiez
-	nyfHHjPseKe0Ngb0dViiikEoZGHVtMVX+ZY/WRlGHD2JkB61vQ==
-X-Received: by 2002:a05:6a00:3c94:b0:8e1:ee85:22ed with SMTP id d2e1a72fcca58-8e7c809cb45mr1888680b3a.36.1796973679090;
-        Thu, 10 Dec 2026 23:21:19 -0800 (PST)
+        bh=O10WXQkW2IUFBo7+Ke5NJushcPefhY83e64XN7VnqhI=;
+        b=i9RKH6QlO7/wwmsvOxAfWNT9l0jJwfiomv4EOOrbwbLG2QkXpDT1EuJ92Y4RDl2RYh
+         3E6AVug5gzuN9HsAyiEUJCCi0nLmR7iqCzOWx+56sK4zOZa2YYRpxTd3aOWptmihPYQl
+         KgyxEQMSspNL0hHKbW8jgpbzRVSkCHq+Qx0mCqAOMqhbqIDqgZKXM+lC7poMYXX1nBgU
+         IsENd1SLoiDmTE/x+f7AmsS7AVXRFJpNQG3ZOk/W6tdIp+TLNqAOrWOyUfRfQbumvmDX
+         ZPjs9H0PF2Usv876K9swfRppcEFF1BfItRVaeGT8cT6H3HJbVVV6seOfHnqeaEW7p4/a
+         Vg2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEy0ABfUm9YxCE+l3RRu5JQ//tGXJWbo8KtyBj/gu6sHI5n/G08gtVB5p/+iLZWGhnbudb6itoQqqss+Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjzaGh9qP9Uxuw0z/N33PjNfD+hhRjyHTyUicIlN5vVx16P0Mb
+	7PRUyh267rmrLGWI/6fLOstNLgVI+HejDPk36Xkx2Oxf5BTdYadVKQZE
+X-Gm-Gg: AZFdTZe7jGbcBIfYxkOyNclqR+t5iFvugCFJtQhp8nw1Fl3PTQlnR0PQqdmiFVVlxly
+	A4Xh7M+8JTLPoJQnC+bq+NckG47sF1f8aMsUdtTzNg246YqARp24Pp5QVNmGO5Wapl44THfy+++
+	P+0OkLflE8v81SdF+HjXedYEXWkFuNL+yS4K4U4lzCMknaPN7fmRSZpl9LE93CYnlqd0w6nkmTH
+	6KEw+Zq4Z5D9vnDpWz81lkYsEyHyImopn3qAFfOrjwAQ9l3AecYGhW64PfiffDsuRseOD6cmc3P
+	9vsKamVt+PrIxMtr/+xzKVeRZdcphC8MR/jWpU4daWXLHPMCcGNRbkSZm+TV21WdeaQ29UOaEcd
+	S8klbmQhx/UELdV+4FH7Zptz7BOKkND90khPUU3eptRvgCw5GOBDYHZg+aWfyPnI5e6RaoNNUGF
+	886hQVY/tdJeDBQI/bZ+0J7PZknE7ZxG60+/HzPJEzs+JiveRVlCdqUNbkTbA764unm+kGkH+xB
+	HL6T/WFvDysHnW9YPgJbS1D+7zyocR+LLzQR1u0CTbRO6C7Q/vgLBinoy7zMuBbxLMhHGIhDgzh
+	zNcyfRx3B3J/8lQUHracpvmXAAsqaT8ka94okdNOyOCrfJJGdgvPkrUGWRHC7qmg6C1aPCU=
+X-Received: by 2002:a05:6a00:408c:b0:8b6:5d60:8059 with SMTP id d2e1a72fcca58-8e86ec7f9e5mr375701b3a.6.1796973685202;
+        Thu, 10 Dec 2026 23:21:25 -0800 (PST)
 Received: from hongfeng.mioffice.cn ([43.224.245.240])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.21.13
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.21.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:21:18 -0800 (PST)
+        Thu, 10 Dec 2026 23:21:24 -0800 (PST)
 From: Hongfeng Chen <chenhongfeng0212@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Barry Song <baohua@kernel.org>,
@@ -102,9 +102,9 @@ Cc: Hongfeng Chen <hongfengchen@xiaomi.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
-Date: Fri, 11 Dec 2026 15:20:45 +0800
-Message-ID: <20261211072047.1868714-4-chenhongfeng0212@gmail.com>
+Subject: [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
+Date: Fri, 11 Dec 2026 15:20:46 +0800
+Message-ID: <20261211072047.1868714-5-chenhongfeng0212@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
 References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
@@ -121,171 +121,121 @@ Content-Transfer-Encoding: 8bit
 
 From: Hongfeng Chen <hongfengchen@xiaomi.com>
 
-Currently, __slot_free() updates the zram statistics for every slot
-it frees.  When a range of slots is freed together, the same counters
-are updated over and over again.
+swap_range_free() calls arch_swap_invalidate_page() for each slot.  On
+arm64 with MTE, each call takes xa_lock and walks mte_pages from the
+root.
 
-This patch lets __slot_free() accumulate the statistics in a struct
-slot_free_acct, and callers commit them with slot_free_acct_commit()
-after the whole range is freed.  The statistics are then updated only
-once per range rather than once per slot.
+Replace it with arch_swap_invalidate_range(), called once per range.
+arm64 erases the tags of the range in one walk under one xa_lock hold.
+A single slot keeps using mte_invalidate_tags().
 
 Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
 ---
- drivers/block/zram/zram_drv.c | 78 ++++++++++++++++++++++-------------
- 1 file changed, 50 insertions(+), 28 deletions(-)
+ arch/arm64/include/asm/mte.h     |  1 +
+ arch/arm64/include/asm/pgtable.h |  9 +++++++--
+ arch/arm64/mm/mteswap.c          | 15 +++++++++++++++
+ include/linux/pgtable.h          |  3 ++-
+ mm/swapfile.c                    |  6 +-----
+ 5 files changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 3413ed45fcc4..184eae3486d2 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -182,6 +182,15 @@ static void set_slot_size(struct zram *zram, unsigned long index, size_t size)
- 	zram->table[index].attr.flags = (flags << ZRAM_FLAG_SHIFT) | size;
+diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
+index ff3d78329be0..7bfd248ca100 100644
+--- a/arch/arm64/include/asm/mte.h
++++ b/arch/arm64/include/asm/mte.h
+@@ -26,6 +26,7 @@ unsigned long mte_copy_tags_to_user(void __user *to, void *from,
+ void mte_save_page_tags(const void *page_addr, void *tag_storage);
+ void mte_restore_page_tags(void *page_addr, const void *tag_storage);
+ void mte_invalidate_tags(int type, pgoff_t offset);
++void mte_invalidate_tags_range(int type, pgoff_t offset, unsigned int nr);
+ void mte_invalidate_tags_area(int type);
+ void *mte_allocate_tag_storage(void);
+ void mte_free_tag_storage(char *storage);
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index ce51c1b9be22..34a940e96287 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1498,10 +1498,15 @@ static inline pmd_t pmdp_establish(struct vm_area_struct *vma,
+ extern int arch_prepare_to_swap(struct folio *folio);
+ 
+ #define __HAVE_ARCH_SWAP_INVALIDATE
+-static inline void arch_swap_invalidate_page(int type, pgoff_t offset)
++static inline void arch_swap_invalidate_range(int type, pgoff_t offset,
++					      unsigned int nr)
+ {
+-	if (system_supports_mte())
++	if (!system_supports_mte())
++		return;
++	if (nr == 1)
+ 		mte_invalidate_tags(type, offset);
++	else
++		mte_invalidate_tags_range(type, offset, nr);
  }
  
-+/* Clear the size, every flag and ac_time; only the lock bit is kept. */
-+static void clear_slot_attr(struct zram *zram, unsigned long index)
+ static inline void arch_swap_invalidate_area(int type)
+diff --git a/arch/arm64/mm/mteswap.c b/arch/arm64/mm/mteswap.c
+index f64202b69309..3a7294d17cd2 100644
+--- a/arch/arm64/mm/mteswap.c
++++ b/arch/arm64/mm/mteswap.c
+@@ -63,6 +63,21 @@ void mte_invalidate_tags(int type, pgoff_t offset)
+ 	mte_free_tag_storage(tags);
+ }
+ 
++void mte_invalidate_tags_range(int type, pgoff_t offset, unsigned int nr)
 +{
-+	zram->table[index].__lock &= BIT(ZRAM_ENTRY_LOCK_BIT);
-+#if defined(CONFIG_ZRAM_TRACK_ENTRY_ACTIME) && BITS_PER_LONG == 32
-+	zram->table[index].attr.ac_time = 0;
-+#endif
++	swp_entry_t entry = swp_entry(type, offset);
++	void *tags;
++
++	XA_STATE(xa_state, &mte_pages, entry.val);
++
++	xa_lock(&mte_pages);
++	xas_for_each(&xa_state, tags, entry.val + nr - 1) {
++		xas_store(&xa_state, NULL);
++		mte_free_tag_storage(tags);
++	}
++	xa_unlock(&mte_pages);
 +}
 +
- static inline bool slot_allocated(struct zram *zram, unsigned long index)
+ void mte_invalidate_tags_area(int type)
  {
- 	return get_slot_size(zram, index) ||
-@@ -2088,32 +2097,45 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
- 	return true;
+ 	swp_entry_t entry = swp_entry(type, 0);
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index bc1353f03b08..6f711b5cc262 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -1456,7 +1456,8 @@ static inline int arch_prepare_to_swap(struct folio *folio)
+ #endif
+ 
+ #ifndef __HAVE_ARCH_SWAP_INVALIDATE
+-static inline void arch_swap_invalidate_page(int type, pgoff_t offset)
++static inline void arch_swap_invalidate_range(int type, pgoff_t offset,
++					      unsigned int nr)
+ {
  }
  
--static __always_inline struct zs_handle *
--__slot_free(struct zram *zram, unsigned long index)
-+/* Statistics changes owed by slots cleared with __slot_free(). */
-+struct slot_free_acct {
-+	u64 bytes;		/* compr_data_size */
-+	unsigned int pages;	/* pages_stored */
-+	unsigned int same;	/* same_pages */
-+	unsigned int huge;	/* huge_pages */
-+};
-+
-+static __always_inline void
-+slot_free_acct_commit(struct zram *zram, const struct slot_free_acct *acct)
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index fae4be6da633..e9e140f36c9e 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1385,7 +1385,6 @@ static void swap_range_alloc(struct swap_info_struct *si,
+ static void swap_range_free(struct swap_info_struct *si, unsigned long offset,
+ 			    unsigned int nr_entries)
  {
--	struct zs_handle *handle;
-+	if (acct->bytes)
-+		zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE, acct->bytes);
-+	if (acct->pages)
-+		zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, acct->pages);
-+	if (acct->same)
-+		zram_stat_sub(zram, ZRAM_STAT_SAME_PAGES, acct->same);
-+	if (acct->huge)
-+		zram_stat_sub(zram, ZRAM_STAT_HUGE_PAGES, acct->huge);
-+}
+-	unsigned long end = offset + nr_entries - 1;
+ 	void (*swap_slot_free_notify)(struct block_device *, unsigned long,
+ 				      unsigned int);
  
--#ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
--	zram->table[index].attr.ac_time = 0;
--#endif
-+static __always_inline struct zs_handle *
-+__slot_free(struct zram *zram, unsigned long index, struct slot_free_acct *acct)
-+{
-+	struct zs_handle *handle = &zram->table[index].handle;
-+	u32 flags = zram->table[index].attr.flags;
+@@ -1398,10 +1397,7 @@ static void swap_range_free(struct swap_info_struct *si, unsigned long offset,
+ 		swap_slot_free_notify = NULL;
+ 	if (swap_slot_free_notify)
+ 		swap_slot_free_notify(si->bdev, offset, nr_entries);
+-	while (offset <= end) {
+-		arch_swap_invalidate_page(si->type, offset);
+-		offset++;
+-	}
++	arch_swap_invalidate_range(si->type, offset, nr_entries);
  
--	clear_slot_flag(zram, index, ZRAM_IDLE);
--	clear_slot_flag(zram, index, ZRAM_INCOMPRESSIBLE);
--	clear_slot_flag(zram, index, ZRAM_PP_SLOT);
--	set_slot_comp_priority(zram, index, 0);
-+	clear_slot_attr(zram, index);
- 
--	if (test_slot_flag(zram, index, ZRAM_HUGE)) {
-+	if (flags & BIT(ZRAM_HUGE)) {
- 		/*
- 		 * Writeback completion decrements ->huge_pages but keeps
- 		 * ZRAM_HUGE flag for deferred decompression path.
- 		 */
--		if (!test_slot_flag(zram, index, ZRAM_WB))
--			zram_stat_sub(zram, ZRAM_STAT_HUGE_PAGES, 1);
--		clear_slot_flag(zram, index, ZRAM_HUGE);
-+		if (!(flags & BIT(ZRAM_WB)))
-+			acct->huge++;
- 	}
- 
--	if (test_slot_flag(zram, index, ZRAM_WB)) {
--		clear_slot_flag(zram, index, ZRAM_WB);
-+	if (flags & BIT(ZRAM_WB)) {
- 		zram_release_bdev_block(zram, zram->table[index].blk_idx);
- 		goto out;
- 	}
-@@ -2122,34 +2144,32 @@ __slot_free(struct zram *zram, unsigned long index)
- 	 * No memory is allocated for same element filled pages.
- 	 * Simply clear same page flag.
- 	 */
--	if (test_slot_flag(zram, index, ZRAM_SAME)) {
--		clear_slot_flag(zram, index, ZRAM_SAME);
--		zram_stat_sub(zram, ZRAM_STAT_SAME_PAGES, 1);
-+	if (flags & BIT(ZRAM_SAME)) {
-+		acct->same++;
- 		goto out;
- 	}
- 
--	handle = &zram->table[index].handle;
- 	if (!zs_handle_is_allocated(handle))
- 		return NULL;
- 
--	zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
--		      get_slot_size(zram, index));
--	zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
--	set_slot_size(zram, index, 0);
-+	acct->bytes += flags & (BIT(ZRAM_FLAG_SHIFT) - 1);
-+	acct->pages++;
- 	return handle;
- out:
--	zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
- 	zram->table[index].element = 0;
--	set_slot_size(zram, index, 0);
-+	acct->pages++;
- 	return NULL;
- }
- 
- static void slot_free(struct zram *zram, unsigned long index)
- {
--	struct zs_handle *handle = __slot_free(zram, index);
-+	struct slot_free_acct acct = {};
-+	struct zs_handle *handle;
- 
-+	handle = __slot_free(zram, index, &acct);
- 	if (handle)
- 		zs_free(zram->mem_pool, handle);
-+	slot_free_acct_commit(zram, &acct);
- }
- 
- static int read_same_filled_page(struct zram *zram, struct page *page,
-@@ -2875,6 +2895,7 @@ static noinline void zram_slot_free_range(struct zram *zram,
- 					  unsigned long offset, unsigned int nr)
- {
- 	struct zs_handle *handles[ZS_FREE_BATCH_MAX] __uninitialized;
-+	struct slot_free_acct acct = {};
- 	unsigned int i, n = 0;
- 
- 	zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, nr);
-@@ -2887,7 +2908,7 @@ static noinline void zram_slot_free_range(struct zram *zram,
- 			continue;
- 		}
- 
--		handle = __slot_free(zram, index);
-+		handle = __slot_free(zram, index, &acct);
- 		slot_unlock(zram, index);
- 		if (!handle)
- 			continue;
-@@ -2901,6 +2922,7 @@ static noinline void zram_slot_free_range(struct zram *zram,
- 		zs_free(zram->mem_pool, handles[0]);
- 	else if (n)
- 		zs_free_batch(zram->mem_pool, handles, n);
-+	slot_free_acct_commit(zram, &acct);
- }
- 
- static void zram_slot_free_notify(struct block_device *bdev,
+ 	/*
+ 	 * Make sure that try_to_unuse() observes si->inuse_pages reaching 0
 -- 
 2.55.0
 
