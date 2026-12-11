@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974717;
-	b=kqyyC3sa0TU9PqyxxcKKx6iToVik0ESEbJL4Z14gVgrReKwG/cCOPnMSnM68MI0qILGq
-	 TpT+kFL4WUb8qkRbWrL8dD7NfMp1UKLFLtynWw2sSwXrlbh7QDsYMzRe2Yn2C1TH5Ursp
-	 qzGdOAHprz39eqY4yeEBp1nOyFu+xFVXN/Q1W1wNKf215SstCcTCSIVqf2qzh77PvOqvP
-	 p3vpildUFlpSUQoZwMTozULumvnWvRikc99jPptTfHyNO8RhPw5WpMbqkBem9KJFcj8M9
-	 hf1UgyRgHWf4L4cCLpCezwdz63MSpGr8vFgnpIO3hKgds/tt2EwRSN+E1xPp1/8TOCg==
+	t=1796976069;
+	b=bJbt54ifCsP1GMzYotL36iR3kG32Cz+gP6Zd9vLQNVrGRhNPmgTT/SaFcPCEmhG4fRF3
+	 NOsHqMsQtI4NrruwDGrpZuiYGfGgLkzBpmreUYj0FqdjODmKt3BgxzcoNCIfTwwhsJh/4
+	 Gx+akgPRzP5h9l6FWh+r3zIFCcJoBhE1I2F2nFq93g43WxFNnwJFGUZojMr5qbp909DCd
+	 xFSXdVrXtitOYWcwsfgntF2y8J3DGWP5W3bJvWH3fycQpURyJPhrWlqLhKu2okx2TPXq0
+	 fbhdQweHsxNcBsbjOb8TQnFhAfI0p1TcQW0fEKSYD84QHDtaD85j9PALFjJvX4fa8kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974717;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=DkS8hGQtsK3az45LhhCe83BaOVbx3EzejKbjmjcZxwQ=;
-	b=ki4TYjALyrHL6THCP4KW2mcuQKyJ1yHvBcr/hgNu4H/AgkRTH+d/k0KAwbtlcj+K5z38
-	 oIc/hFtUqn8LbTjPLncNo0ly+mYRUbjWvhJZIRVQiCX5PzAhPjGMyuVZbqMhMRL9mHfDT
-	 fJ+YMoH3ptMJIaWC/FvuwEJUWLiPmOgM9mPkSXcyvN0u5vwbjKtOi3zxci2B4g+bSKwmw
-	 8FP+GV5Ax56BAs+sWwkyeZJYPszL7ObG/fsZje38tSjkxOIPuIhMaUNevFkl1lLVprE3l
-	 hUpAt/Wlz+Dm85pCpmDpo6OInv3sdfZ5/Mo3NVWaz0ViNgbisSBPhzDm83SWXNtdaWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796976069;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7/5j63y9tHoiOtq0q/A1ROY3eCYdC36+17YLBWkSgYw=;
+	b=iautAo4m6rxQRWuCN3Df6vNtLEusC983kaVCtM2M2aTNVet751W4EK8iQztCfTFsYaUL
+	 HvL6SmFdkV1BinXdJlGnm/87uJPVaekNw0d3UE9a4Ec5Km5jzInQydq/CgpV+pgy+1Dx4
+	 05C6+rNFnwBu4wzL89zXPKcFdJXWRexpr+ZXP8PaZIjiu3xTUnO7ne3+HNgOEbDx97WUd
+	 Lgy+6tO1zfT7ihD+byEQpZCUaA1KFuHiXihgdcFugSnuzPzczwZo1H7/eQtNshNopp2b5
+	 vSHrLM5eOyq2NcLNKUW1dUiSyE654HP2jtIMI/lDEaqmFblOTZilvXN6yxrSMCdLwSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=scst.dev;
-	spf=pass smtp.mailfrom=scst.dev;
-	dkim=pass header.d=scst.dev header.i=@scst.dev header.a=rsa-sha256 header.s=mail header.b=AwL+JXy2;
-	arc=none smtp.remote-ip=31.44.14.17
-Received: from forward501d.mail.yandex.net (forward501d.mail.yandex.net [31.44.14.17])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cwt07QF9;
+	arc=none smtp.remote-ip=109.224.244.28
+Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73387606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:38:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73387606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=scst.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scst.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7CF606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=scst.dev header.i=@scst.dev header.a=rsa-sha256 header.s=mail header.b=AwL+JXy2
-Received: from mail-nwsmtp-smtp-production-main-84 (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
-	by forward501d.mail.yandex.net (postfix) with ESMTPS id 3C6FB819AE;
-	Fri, 11 Dec 2026 10:38:26 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id OcO303MXROs0-XnCSZEj9;
-	Fri, 11 Dec 2026 10:38:25 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=scst.dev; s=mail;
-	t=1796974705; bh=DkS8hGQtsK3az45LhhCe83BaOVbx3EzejKbjmjcZxwQ=;
-	h=In-Reply-To:Cc:Date:References:To:From:Subject:Message-ID;
-	b=AwL+JXy229zyGF/fNtL14Xh257qlo2SQjZHbCFMtJ1SYo1ocBkhYb1TLUeiZ29QBm
-	 L2GFLvAQkJF/d9ZfmyQehbCYx2svMXX6ajXw0Mx6VqPwpq6ANFOUtiLYx6m1r64EUr
-	 MIhBAqyc5NWwpoBLYqPZj/F11IkH4j1VjMhs1J78=
-Authentication-Results: mail-nwsmtp-smtp-production-main-84; dkim=pass header.i=@scst.dev
-Message-ID: <6437045a-ca96-450c-a59b-0794f5267723@scst.dev>
-Date: Fri, 11 Dec 2026 10:38:24 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=cwt07QF9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796976056; x=1797235256;
+	bh=7/5j63y9tHoiOtq0q/A1ROY3eCYdC36+17YLBWkSgYw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cwt07QF9gGfaDbPZKwh/AjO3HbxHrGw7HmstwQetnaPR6LLja7USeAGUdMfZIEaTW
+	 J0kklbC4AX+oqTjStfZ3E/64P/gYNyqHkgkMQ7KllWc0KogyFtOop2WR6BMVAltwsP
+	 vJo882bGfsSsDcTCYQfo5YhF2iIpKlZuYaF41PMDxoPXCBXDHsT6yfXGv5u7sYGcR8
+	 NLO9/P7VW7z1KBWqI4VMdZIc0XnAyyquoRyHbVWKb8M4GASSxfov29j1KtdopReKVE
+	 FHoAOewNu2yED7PgvKJSUN9tVOXYT2oBlfdKvII03hryl+SAYVLLhLu62dobvWnnmr
+	 nr/usO1lzRLCA==
+Date: Fri, 11 Dec 2026 08:00:45 +0000
+To: =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>, Jens Axboe <axboe@kernel.dk>
+From: faycalbaklouti <uugzozefng@proton.me>
+Cc: Jiri Kosina <jikos@kernel.org>, Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>, xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
+Subject: [RFC PATCH 1/2] xen-blkback: make the halted-ring wait freezable
+Message-ID: <179697602708.1478284.8174483922264450108@proton.me>
+In-Reply-To: <179697602708.1478284.7239849330416841768@proton.me>
+References: <179697602708.1478284.7239849330416841768@proton.me>
+Feedback-ID: 238960084:user:proton
+X-Pm-Message-ID: 884ef7c28531430b514fda6f459888c5b7afc9de
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -57,60 +64,48 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] block: drop the claim on a rejected write open by path
-From: Gleb Chesnokov <gleb.chesnokov@scst.dev>
-To: linux-block@vger.kernel.org
-Cc: Jens Axboe <axboe@kernel.dk>, Christian Brauner <brauner@kernel.org>
-References: <b520c362-c26f-4796-847e-b982383582b0@scst.dev>
-Content-Language: en-US
-In-Reply-To: <b520c362-c26f-4796-847e-b982383582b0@scst.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Jens, Christian,
+When a frontend publishes an impossible request producer index,
+__do_block_io_op() logs "Frontend provided bogus ring requests ...
+Halting ring processing" and the ring thread then waits on shutdown_wq
+until the backend is disconnected.  The thread called set_freezable(),
+but that wait is not freezable, so the freezer can neither freeze the
+thread nor make it reach try_to_freeze(): suspend of the backend domain
+fails with "Freezing remaining freezable tasks failed ... (1 tasks
+refusing to freeze)" until the frontend reconnects or goes away.
 
-On 11/26/26 13:27, Gleb Chesnokov wrote:
-> bdev_file_open_by_path() checks whether the device is read-only after
-> bdev_file_open_by_dev() has already claimed it for the caller's holder.
-> On this error path, fput() can defer ->release() until after the caller
-> gets -EACCES. A different holder can still get -EBUSY, and the block
-> layer can still call ->mark_dead() after the caller has freed its holder
-> state. The caller receives no file with which to release the claim.
-> 
-> Use bdev_fput() to drop the claim acquired by this open before returning
-> -EACCES. The final file release can still be deferred.
-> 
-> Fixes: f3a608827d1f ("bdev: open block device as files")
-> Signed-off-by: Gleb Chesnokov <gleb.chesnokov@scst.dev>
-> ---
-> Tested in QEMU with two back-to-back opens of a read-only RAM disk from
-> the same task. The read/write open returned -EACCES on both kernels.
-> The read open with a different holder returned -EBUSY before the fix
-> and succeeded with it.
-> 
-> OpenAI Codex assisted with testing.
-> 
->  block/bdev.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/block/bdev.c b/block/bdev.c
-> index f20f91b3176e..add1a69f2f4a 100644
-> --- a/block/bdev.c
-> +++ b/block/bdev.c
-> @@ -1127,7 +1127,7 @@ struct file *bdev_file_open_by_path(const char *path, blk_mode_t mode,
->  	file = bdev_file_open_by_dev(dev, mode, holder, hops);
->  	if (!IS_ERR(file) && (mode & BLK_OPEN_WRITE)) {
->  		if (bdev_read_only(file_bdev(file))) {
-> -			fput(file);
-> +			bdev_fput(file);
->  			file = ERR_PTR(-EACCES);
->  		}
->  	}
-> 
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+Wait in a freezable state instead; kthread_stop() still ends the wait.
 
-Have you had a chance to look at this fix for bdev_file_open_by_path()? Please let me know if you’d like any changes or additional testing.
+Found in an AI-assisted review of the driver. An AI coding assistant
+wrote the patch and this text.
 
-Thanks,
-Gleb
+Fixes: a6e7af1288ee ("xen-blkback: clear PF_NOFREEZE for xen_blkif_schedule=
+()")
+---
+Not signed off: see the cover letter.
+
+ drivers/block/xen-blkback/blkback.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/block/xen-blkback/blkback.c b/drivers/block/xen-blkbac=
+k/blkback.c
+index 88526e349ce1..af980407845c 100644
+--- a/drivers/block/xen-blkback/blkback.c
++++ b/drivers/block/xen-blkback/blkback.c
+@@ -593,8 +593,8 @@ int xen_blkif_schedule(void *arg)
+ =09=09if (ret > 0)
+ =09=09=09ring->waiting_reqs =3D 1;
+ =09=09if (ret =3D=3D -EACCES)
+-=09=09=09wait_event_interruptible(ring->shutdown_wq,
+-=09=09=09=09=09=09 kthread_should_stop());
++=09=09=09wait_event_freezable(ring->shutdown_wq,
++=09=09=09=09=09     kthread_should_stop());
+=20
+ =09=09if (do_eoi && !ring->waiting_reqs) {
+ =09=09=09xen_irq_lateeoi(ring->irq, eoi_flags);
+--=20
+2.43.0
+
+
