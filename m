@@ -1,82 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000387;
-	b=Vd6lBizWSJaXRuqsNsnbeg2UCxj/zIAPKwOEfSmriUxyajNSlJzTX994HUTRCCA6fgSR
-	 2fdGk+U//GIPN0BsoMGA1K/6E2CIZOrSwj/27S9PmPIyp59GfoCYJA6oF7pGL5Zq79ZFJ
-	 WUr/cPfqCk9nVuelpJ8F2g6JgLz6YKBtyfWgZWoSf1II9SsJ/8bKPmKpxaG0wod5O7Se7
-	 EOUJN6vbiY49kVp//QWcpVPgj7v6ndWefNgG2BuwAzYMZ+SAxI+bP0og8OmRnl0eoKDC9
-	 B3plNxz9h68wsqqAYl8Zi4ym5nhXpfqGaMGp3BaZ37plGioAMsMBNPlq+odG1ygA5vg==
+	t=1797000414;
+	b=kqzdnViJnkdyGiQQBIx0X4l9sCaLzrmwS4YVc+1c1HPoH1DX2lw0UYz3U5R0PYrkZ5Ky
+	 TX+sbARb+uqHGf5W8oHaaXCPE5aMO68nZXgGRssX/tOH79n/qr4NH5m/cAEueGtbLKtXs
+	 Nn2YeXkXYlQbU+KT/KB5qLDXRqz9NyllcYKH2DBHEPCV6Je2XhsBgw550N6e2ZuVDkPa4
+	 zbG7px/7GgG+5aFM9uuBCyUWzZR+BNnHHK/Scm0HdhyTzW4j9+vRit8fEmzRDHoJF6A1H
+	 JvuiuK/C4xb6gAuTScs1DZ3tM8BXiq6CdZdWK9dspCwGrhOK2ic3MhabbhvO3ICxX3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000387;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=DcAymV7LJSIIwIDjjnF5UnHT6jz8WgDUbVB6ZT2RCz4=;
-	b=ObaXhY4IDeI2pwzN43+RCndfyUEoCP3kl78cVVw36Zgc3JIBUFbhSdCCC9pCOxtgX1X6
-	 4JQmWEUx7APE1rAZhgHAcIpw/3j38Z8QTt6qb6Q34Lsg8tdF3bT4ViLh5ERW2bigtiiFa
-	 xlTu6NmHCq0jP26KKzd/YwCScaFh+Zps724DQ6d5a1Q2ZSHIEOK/DZQwfS44EW/vubpR4
-	 nOLrrWd0mbvri6byMeqdT+Rw6U0i/STbWGjQSe2b5OPDcG9Ujjx6VV/FpOt5u8qvsR2OL
-	 aVSi589b/nc95ok8DH5HMF8IB9kVr62rqL2e86E1HdNYbcPdVCue03LX1+ti1pqjvaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=JgE1D/0XNzzCdTeMmhJTdduz1S20ysP76PVK2y+Sv7k=;
+	b=SZKrYUVWt0DdVVEs+Pp7R8MbFJWuAAE+DmeVLjWzWOOWE0BVMQoemzDccQ0uMYYIGY92
+	 laEugPayRnlQhnDrf4pl7PMTMK+w8y3XKwqM/vnhINCiyXU7mVnYONyouj12kfpQca015
+	 wSfVQBS5Vd50baVBOtWCu2oWU+iX2eU0qQmLZiQ5tMzf7TWeUO7PyZ0ubvLFYgES7XYwB
+	 ujalZ3WTeamPJrrNdzyQPl3DgWRJU2b4OTeeEtZmL9vOe9KI+WSu9JGXNhs9LP1RUTyYG
+	 9iDV98EHau7iUlWeCeiJ+28Iwc8I2aMpslB6NvvcrA6GXnFcvSZeMvNYL12xR71IeMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ghCaEpV0;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=BQ1OuPTg;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB2D606A32D
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 14:46:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB2D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78E8606A327
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 14:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E78E8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ghCaEpV0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797000385;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DcAymV7LJSIIwIDjjnF5UnHT6jz8WgDUbVB6ZT2RCz4=;
-	b=ghCaEpV0EeQogRADMoaqo2IakfVwAr4k0XWFAMWIptIpbWZG3uIMiR1734CXbLMGxS5ghp
-	TBee78PJf/J5LRm4Uq8MsQnvLlKgy2IOGlMcw8PoQULj53OUqyk/ll7nOIxhkm0lWPEfNd
-	vsPqU2JXjLgtJOnPnM+/eysY8wONXiU=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-173-c7dy3hSIPm-oexJ8E1jK4g-1; Fri,
- 11 Dec 2026 14:46:21 +0000
-X-MC-Unique: c7dy3hSIPm-oexJ8E1jK4g-1
-X-Mimecast-MFC-AGG-ID: c7dy3hSIPm-oexJ8E1jK4g_1797000380
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2C488195E932;
-	Fri, 11 Dec 2026 14:46:11 +0000 (UTC)
-Received: from redhat.com (unknown [10.44.48.48])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A90611956086;
-	Fri, 11 Dec 2026 14:46:06 +0000 (UTC)
-Date: Fri, 11 Dec 2026 15:46:04 +0100
-From: Kevin Wolf <kwolf@redhat.com>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Alberto Faria <afaria@redhat.com>, linux-block@vger.kernel.org,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jens Axboe <axboe@kernel.dk>, Paolo Bonzini <pbonzini@redhat.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	virtualization@lists.linux.dev
-Subject: Re: [PATCH v4 1/2] virtio_blk: add fua write support
-Message-ID: <axwMrN-zyFmT3WfU@redhat.com>
-References: <20261211070740.318433-1-afaria@redhat.com>
- <20261211070740.318433-2-afaria@redhat.com>
- <axujrDXX0Srp7jPS@infradead.org>
- <axvSqxORcep7KnD5@redhat.com>
- <axv4JbaYqR7zVOT3@infradead.org>
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=BQ1OuPTg
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so9454715e9.3
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 06:46:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1797000412; x=1797605212; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JgE1D/0XNzzCdTeMmhJTdduz1S20ysP76PVK2y+Sv7k=;
+        b=BQ1OuPTgIzYPaDfAUC2AhcxcMxU9h3F+/BNl3RVrUs5eYkyLJkMHrxe3zOjCHV0OSQ
+         2vGMjzG4GK1fPc8otR3ZR9v2ValmLUz2/jyg0cn5wYJIXVr9Lz7db5d1OtqrX7DZAdnN
+         181XbOjqbD8xzmHdv7gQcfWapVKilUtwHEGb3ooxL1m47/51NYEaufgpedYb9qNVwQOt
+         HnOX4j8yZYqYvfvdDzRK/gX0b/+bJzl8IJbwpRLRPkqZn6HDpoUBbkYbGg1VvUeIMhO5
+         RCrUg7Us4MayqlpkzrVNfdCF2SaJCp+m7uJF45jgg+TOqOP0OYsEmyJNOxDIUK++1LJs
+         fz0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797000412; x=1797605212;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JgE1D/0XNzzCdTeMmhJTdduz1S20ysP76PVK2y+Sv7k=;
+        b=jUBqvcaYI7ImwX9DBoNS36JBptli5A3EMheVNhtVpK61qSMqkvQXaJ0GcWpePSHNNV
+         VX5IDG84+1+L0YqMaKYVnU2VmyG4fOt+6u8U8B0Lvj/oDZ8TNXMoZObG2Qhgwv6tZWs0
+         sqqpZ5xP3aI+qKUAD5zQ6cEtfVQxsi8HCSKbJXrJPNgAyx8bmsIAF9IFcvM9AE2T0u2m
+         8YH8fe9W+gNf8Kk8XG4+TGqy1YA4Sgw50ooDe+E866knf9z7Pocp2xLQurel0Vhb7tLN
+         LPBI+d8w8PsSr6797uVZf0fG9z2/+DJYbHyyH/bnHRy2kkjjTnGNgNH+Z1oPJen9B9ha
+         YKsQ==
+X-Forwarded-Encrypted: i=1; AL+hErE7ruyRp5Y6YhSPfVQWYfos11Hd81+KeIX4FoftnAWT5UOiPKpTkWQ+1dv1SMI4YwCDmHh9VonP8QgieQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YySudZmSRjwM2dPTfdTVk8djvt9bUIZReC/kkDpJosHIU4GEP
+	wLWfnhybAA+FPoGXQajq/l0WGjkCYi3qBo7+IcmsMiTjlrKzbLU8NJiZ2ikgz/9d7Ok=
+X-Gm-Gg: AZFdTZeo2/GfclANefGZv1uHVdzjmghOcQQ3CpZXcJdgMM7zbisdHBPWfU+qhgXFFYY
+	z6DDz8dq1UlyNx/ItKzX0fhHxBAd+4aHlRMCpu/6SaaSK7Tf32rwau5SAxgwqm3hv58GCmg2AEm
+	YMPSdI+nn3h7Qxl3Bo+F4TvywKsA/UhKhdRGdixo77D6g39ybNBaogJcMRwhI37TvVQjuV5llTw
+	dWKD+JxLe59VJB7oKAqwfOzxCqLGP6TZuSCCixZCfMx8J/siSNnRkXfTehLGWZRDOXyuRGD8CW9
+	9kzJLX4U7v5Y6JbeSzuIWGQlUdsjO8+ksbfls4jA+5LGi2+iANeCsN4M+6plmh3oQUjOIqhKKL3
+	0a6161s3Du5A/5LqOMXFQzu7q9gKqeVRMVLjDSgRaJxhitj7iY+cQivTubS1PaypO2YTH7nnWVj
+	Jr2kcxw4ip/v/F+Kkw9IwlshCnx9pE9aKWV4CVSsc++Lrv3U9czmUmYsgUyqKaVWw0OVjKbW4d2
+	f2/h7XEyv+3h7IDsJmDl9L3Gfyqnp0Lr1TrRoiy0SmtTYUKCzzFI1J0OHqQAKGneq8Jjfs8etPz
+	P+8XHzIsDi1qzvHMwWxp6/wYSCWrq1GY1K9XmLkyJsPaD9KKnTs1D9hYBuP6wIbf1gpokJWAGTK
+	V4tMobcb3CLHC
+X-Received: by 2002:a05:600c:1da2:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bc277f0b4dmr62287815e9.0.1797000412307;
+        Fri, 11 Dec 2026 06:46:52 -0800 (PST)
+Received: from localhost.localdomain (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6391811f8f.12.2026.12.11.06.46.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:46:51 -0800 (PST)
+From: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Subject: [PATCH 0/5] DRBD fixes for 7.5
+Date: Fri, 11 Dec 2026 15:46:50 +0100
+Message-Id: <20261211-b4-drbd-7-5-1-v1-0-653c98cc796f@linbit.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -86,39 +92,59 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axv4JbaYqR7zVOT3@infradead.org>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avIrBtoJC27SrTInGo2FgoRhHdPW
+ r7F/y9kTsIZRvVC4luynLGCGgXrscSdUUI16FZb0tSi7zAkH7BHg4QDGeqCtc6tHmpzJd7k+X/
+ TXMoHkYsJn18AAAA=
+X-Change-ID: 20261210-b4-drbd-7-5-1-81514d6699cb
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weiming Shi <bestswngs@gmail.com>, 
+ stable@vger.kernel.org, co+4618907cccdeffa@bugs.sh, 
+ Yehyeong Lee <yhlee@isslab.korea.ac.kr>, Bin Luo <luob87709@gmail.com>, 
+ Wentao Liang <vulab@iscas.ac.cn>, Linmao Li <lilinmao@kylinos.cn>
+X-Mailer: b4 0.14.3
 
-Am 11.12.2026 um 14:18 hat Christoph Hellwig geschrieben:
-> On Fri, Dec 11, 2026 at 11:38:35AM +0100, Kevin Wolf wrote:
-> > Am 11.12.2026 um 08:18 hat Christoph Hellwig geschrieben:
-> > > On Fri, Dec 11, 2026 at 07:07:39AM +0000, Alberto Faria wrote:
-> > > > +	if (virtblk_has_fua(vdev) && !(lim.features & BLK_FEAT_ZONED))
-> > > > +		lim.features |= BLK_FEAT_FUA;
-> > > 
-> > > As mentioned last round:  please fix up the spec first to allow fua
-> > > for zoned append.  We should not support something as broken as
-> > > the current version of the spec.
-> > 
-> > Is that how you approach other hardware, too?
-> 
-> This is how I approach hardware standards yes.  And I mean that
-> literally based on my work in storage standardization.
+Hi Jens,
 
-In the process of the standardisation, that's only fair. You could have
-made that point when the spec change was under discussion. The RFC
-patches before spec finalisation have been sitting on the mailing list
-for long enough. That period is over and the spec change is done, so
-you're a bit late now.
+here are some old DRBD fixes from the list that were never reviewed
+and/or applied, collected into a single series.
+They fix the in-tree (8.4) driver and are based on for-7.5/block.
 
-The spec can be extended with a new feature (at the cost of burning
-another feature flag), that's no question, but that's a separate
-extension then. Blocking FUA support for regular writes (which is
-something real users are waiting for) on another feature that no real
-world users have asked for so far sounds like a bad idea and will only
-lead to a rushed standardisation.
+These will conflict with the DRBD 9 series currently in for-next.
+In each case the resolution is to take the for-next version.
+The next revision of the DRBD 9 series will be based on a tree
+that contains these patches, so the conflicts will go away then.
 
-Kevin
+---
+Bin Luo (1):
+      drbd: shut down remaining device timers on teardown
+
+Linmao Li (1):
+      drbd: reject out-of-range sizes when draining data
+
+Weiming Shi (1):
+      drbd: keep discarded packet size unsigned
+
+Wentao Liang (1):
+      drbd: Fix double put_ldev in receive_SyncParam on fifo_alloc failure
+
+Yehyeong Lee (1):
+      drbd: reject an out-of-range offset when decoding a compressed bitmap
+
+ drivers/block/drbd/drbd_main.c     |  2 ++
+ drivers/block/drbd/drbd_nl.c       | 10 ++++++++++
+ drivers/block/drbd/drbd_receiver.c | 25 ++++++++++++++++++-------
+ 3 files changed, 30 insertions(+), 7 deletions(-)
+---
+base-commit: 107866d58005cc114a17d67e10131c1ca3461479
+change-id: 20261210-b4-drbd-7-5-1-81514d6699cb
+
+Best regards,
+-- 
+Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 
