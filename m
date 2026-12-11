@@ -1,47 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.130.215.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979103;
-	b=vIb7eLWZSrd9CoD0aBJ1UyTvk2zpyOnH+cukJmexBHJPeCOsoRXiC8cgV4YgsYmwQL9C
-	 E9OEkF9IBoWgh18yYv/y4OCHtj8SfT82nAwE7mezioJSKvzNQGSlhxbFmjiykgpBTP4b2
-	 8Vg6EGFy+7SgFJQ+rPJBKhHwbEORB6fENTvDG17l5Eh1p02HvXl/sd53uWzUOjfJKglG8
-	 CLcJB5PBfWc7XkSTqDE1KlZZh0WakC/OtSvrJhy2Er1ypABXCpQGGliC8hGyRXNdG54K+
-	 wUpTQmOMuABF3VSIUIDvZRiJ6KhHZ6nlhrSVNd4p1GHiei40X3vzH/r4SgFZuVu7Zug==
+	t=1796979279;
+	b=wHDbA+YKB6rwNF3VPg14woEA1+Z1tA67CmC/3xD7+HhtVx9KRwLgL72qxt5S4g4Oy+1M
+	 fgMTGWZy3qi1EnBXQr0MnZwilp2Vv+s3WANu+zRWWym2LaXcZZynXOEW1uWm0hai1VpsA
+	 dZYoYqw9k8JE6kx56/ttnG+0xjfSlzyD/Sa+b0zKXyw8zyAgOBectMlw7di0Xb2qQbLJT
+	 xGiL5cfVXps6aJ7yRjdZkBVbuRj7xqF/L4Fr9LXZNsrbMpG/Yx5nfLcgM52/mYJube/GY
+	 /x0EAI2EhlS3PD1VRPPqnp5UMrjHYhunromVaZpU9LG7GXcR6mvkiJpSBgfrHnmjALA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979103;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WNG7o7N/ZBmCjU1Bfqwg6Jb6KxtwDrwGX13XMaPRwV8=;
-	b=Kq6KmSiRkoogoWhitiSsyzgXRL1FgAuxuQD/Jajs8CVAmWwooTiCM/lBAuItzw3ExEKV
-	 js+UlkreJbMSohlJTAvF7gM0LWep9yTpFsqEelaEKs9SV7AaX15BUQeNZT1XkGN6PFvzV
-	 Ci1vOVNwdGqdadM/tPDgu0OY9rR7w5gydbhq0ELJ4zXlfoavPltFCufyeYDFzUEig45PM
-	 cUVkg8apllMiAqptkS6xOJ4y/+5xTeROOtR43JsgbpA1Dg6WemiueUmfMAIC8MeiRD1d7
-	 2VHxxymOJ6xhlDxn3MODxMJvFiV2GhZvhC+eOwCYY8IyzuGZrnN1BVh5Vle1v1iqT7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979279;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rfTgcF3aeRuWdGNJNUw855+ZluJOdvc/37Me5sslXCo=;
+	b=AzwK+V9dQWwcNY3yEq9hMRVCAAPuu2Sp5qmuge8qs0FmbCszGL7IO4a2TutikIpd53yr
+	 AHiXpKYqWlsent33dsA4Ay7ZxXhSOPlb9chxFoV5tb0DbCFe8vSF2oyiyHEl1WxUWajNH
+	 Gx/dxHbEhdvRocDIcK8ZzCfRICpOCe3t5Yu3+oL/ftWpC7ltepWBnGaHJyrfYmqQt/d72
+	 QNOAbGnzI06xegf+Y5p6YkhJZlcKVTWOYOu7hE/c5xBN5y/PEdQy+V9/l1g9AcIYRDIYZ
+	 vFPBo83s/VKBaXLtxfPq2NZ8iBhuY0UFvkBEWM/RPV9C6hCAiuvP+b5wG0ujMV/QyOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljNdrU+T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=xenproject.org;
+	spf=pass smtp.mailfrom=xenproject.org;
+	dkim=pass header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=dRxgaZD1;
+	arc=none smtp.remote-ip=104.130.215.37
+Received: from mail.xenproject.org (mail.xenproject.org [104.130.215.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBEE606A68A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666F0606A693
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 08:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666F0606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenproject.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenproject.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljNdrU+T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05971F0093B;
-	Fri, 11 Dec 2026 08:51:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979103;
-	bh=WNG7o7N/ZBmCjU1Bfqwg6Jb6KxtwDrwGX13XMaPRwV8=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=ljNdrU+TKSOvGtv2jJOJSKjExseatHGVb+o2BGIF0b3S3hfaRNNEeahg3/YmNtsqU
-	 grI64yIi88eELSMDpgT0Qr5BYpqITo1vWYa027ZpMAMWREcGdYG4R8C4rFQyfUw/L4
-	 u/4D8rFlOUeJQ2PiygAqzYyxRWN/3L3RPz63dLCNWeBoE0a+1ejwKk6cJaKLsqMCaF
-	 mkS5MzM56++V9AjxhZjbjfQUpSiWjSCLbGLkIwTQebcLQaV/gDEtoc71Qqh01Nwi/l
-	 7M1shb09M0uCXLTgPEqH30LiWR13O4UbRnMAZNdkvmw0/fk4/D4Un7PgZPgPm9gxiI
-	 bXpMOhKfF0iUw==
-Message-ID: <2ba85d1c-d8cd-412c-8154-3c821f3306c5@kernel.org>
-Date: Fri, 11 Dec 2026 17:51:41 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=dRxgaZD1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=xenproject.org; s=20200302mail; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date;
+	bh=rfTgcF3aeRuWdGNJNUw855+ZluJOdvc/37Me5sslXCo=; b=dRxgaZD1ePQ0q5YWqx/cZsaYdn
+	W+Z3fGDO8YlsZSPb5on5l0hZoAHdSy5+U4abFD3fvvMCtwHZp2Yi135h6W1Wwfu3/hqr30xUhUYD8
+	jRZ9dY7fRYTmmdXOQ7oJil6aI81lBYBmNNi0unqSJnO2jYXiQQJbmLTjy9B9wy3a9Svw=;
+Received: from xenbits.xenproject.org ([104.239.192.120])
+	by mail.xenproject.org with esmtp (Exim 4.98.2)
+	(envelope-from <roger@xenproject.org>)
+	id 1xbwOY-00000007fkp-3mNc;
+	Fri, 11 Dec 2026 08:54:26 +0000
+Received: from 224.pool85-54-217.dynamic.orange.es ([85.54.217.224] helo=localhost)
+	by xenbits.xenproject.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <roger@xenproject.org>)
+	id 1xbwOY-00000001r2V-2N36;
+	Fri, 11 Dec 2026 08:54:26 +0000
+Date: Fri, 11 Dec 2026 09:54:21 +0100
+From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger@xenproject.org>
+To: faycalbaklouti <uugzozefng@proton.me>
+Cc: Jens Axboe <axboe@kernel.dk>, Jiri Kosina <jikos@kernel.org>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
+Subject: Re: [RFC PATCH 1/2] xen-blkback: make the halted-ring wait freezable
+Message-ID: <axu6PdEqHoXHDX8a@Mac.lan>
+References: <179697602708.1478284.7239849330416841768@proton.me>
+ <179697602708.1478284.8174483922264450108@proton.me>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,155 +69,30 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] null_blk: lock zones before closing them implicitly
-From: Damien Le Moal <dlemoal@kernel.org>
-To: Yingjie Wang <flashhhhha@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Niklas Cassel <cassel@kernel.org>,
- linux-block@vger.kernel.org
-References: <433a04e8-6fbb-4d5d-a273-243eb2e37222@kernel.org>
- <20261210081307.471116-1-flashhhhha@gmail.com>
- <9465519a-f852-428d-8815-e7b4cb6fe4a7@kernel.org>
- <4c159ada-21cd-4515-9865-c806dc679d50@kernel.org>
-Content-Language: en-US
-Organization: Western Digital Research
-In-Reply-To: <4c159ada-21cd-4515-9865-c806dc679d50@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179697602708.1478284.8174483922264450108@proton.me>
 
-On 12/11/26 14:55, Damien Le Moal wrote:
-> On 12/11/26 14:39, Damien Le Moal wrote:
->> On 12/10/26 17:13, Yingjie Wang wrote:
->>> On 12/10/26 11:46, Damien Le Moal wrote:
->>>>> +	null_lock_zone(dev, zone);
->>>>> +	spin_lock(&dev->zone_res_lock);
->>>>> +	/*
->>>>> +	 * Close the zone only if it is still implicitly open and if an open
->>>>> +	 * zone resource is still needed.
->>>>> +	 */
->>>>> +	if (zone->cond == BLK_ZONE_COND_IMP_OPEN &&
->>>>> +	    null_check_open(dev) == BLK_STS_AGAIN) {
->>> [...]
->>>> Hmm... your commit message rightly explains the race with writes that make a
->>>> zone full. So here, if the zone became full exactly between the zone_res_unlock
->>>> and the null_lock_zone(), this will change the full zone to closed, which is
->>>> incorrect. So we need to check for the FULL condition.
->>>
->>> I think the zone->cond check above already covers this, since it is done
->>> after null_lock_zone(). With this patch, apart from device setup,
->>> zone->cond is only changed with the zone locked: in null_zone_write(), in
->>> the zone management functions called from null_zone_mgmt(), in
->>> null_set_zone_readonly_or_offline() and in null_close_imp_open_zone().
->>> A write that fills the zone sets BLK_ZONE_COND_FULL before releasing the
->>> zone lock, so if it runs in that window, the check sees FULL, the zone is
->>> left alone and the caller retries.
->>
->> I missed that. The entire second block under the zone lock is in fact a nop if
->> the zone is not implicitly open anymore. true is returned and null_zone_write()
->> or null_zone_mgmt() retries.
->>
->> That was hard to follow. The bool return is odd given the name of the function,
->> null_close_imp_open_zone(), as true seems to imply the zone was implicitly
->> closed. So to clarify, I suggest you return BLK_STS_AGAIN to force a retry,
->> BLK_STS_ZONE_OPEN_RESOURCE for the error case, and 0 (success) if the zone was
->> really closed.
->>
->> The use of this function in null_zone_mgmt() is also odd as the retry should be
->> potentially needed only for null_open_zone(). So only that function should
->> handle the retry.
->>
->> Overall, the fix is OK, but the code is now really hard to follow. Ideally, we
->> should have the retry handled inside null_check_zone_resources(). That function
->> is always called with the target zone lock and the resource lock held. So we can
->> drop these locks in there and retake them.
->>
->> Another very simple solution not messing the code so much is to actually lock
->> the zone we want to implicitely close in null_close_imp_open_zone() but with a
->> trlock() instead of the regular lock: if trylock fails, we simply return
->> BLK_STS_ZONE_OPEN_RESOURCE to signal that too many things are being attempted at
->> the same time and that there are not enough zone resources. That is inline with
->> what a real drive could do (the specs do not dictate that all operations should
->> succeed if waiting could lead to an implicitly close succeeding, a drive is free
->> to faill command immediately for lack of zone resources when it hits such
->> condition). This I think, together with a good comment, would be the less
->> invasive solution here.
+On Fri, Dec 11, 2026 at 08:00:45AM +0000, faycalbaklouti wrote:
+> When a frontend publishes an impossible request producer index,
+> __do_block_io_op() logs "Frontend provided bogus ring requests ...
+> Halting ring processing" and the ring thread then waits on shutdown_wq
+> until the backend is disconnected.  The thread called set_freezable(),
+> but that wait is not freezable, so the freezer can neither freeze the
+> thread nor make it reach try_to_freeze(): suspend of the backend domain
+> fails with "Freezing remaining freezable tasks failed ... (1 tasks
+> refusing to freeze)" until the frontend reconnects or goes away.
 > 
-> Something like this completely untested solution:
+> Wait in a freezable state instead; kthread_stop() still ends the wait.
 > 
-> diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-> index b271d0a88ff2..ede22f0efa37 100644
-> --- a/drivers/block/null_blk/zoned.c
-> +++ b/drivers/block/null_blk/zoned.c
-> @@ -41,6 +41,14 @@ static inline void null_lock_zone(struct nullb_device *dev,
->                 mutex_lock(&zone->mutex);
->  }
+> Found in an AI-assisted review of the driver. An AI coding assistant
+> wrote the patch and this text.
 > 
-> +static inline int null_trylock_zone(struct nullb_device *dev,
-> +                                   struct nullb_zone *zone)
-> +{
-> +       if (!dev->memory_backed)
-> +               return spin_trylock_irq(&zone->spinlock);
-> +       return mutex_trylock(&zone->mutex);
-> +}
-> +
->  static inline void null_unlock_zone(struct nullb_device *dev,
->                                     struct nullb_zone *zone)
->  {
-> @@ -261,7 +269,7 @@ size_t null_zone_valid_read_len(struct nullb *nullb,
->         return (zone->wp - sector) << SECTOR_SHIFT;
->  }
-> 
-> -static void null_close_imp_open_zone(struct nullb_device *dev)
-> +static blk_status_t null_close_imp_open_zone(struct nullb_device *dev)
->  {
->         struct nullb_zone *zone;
->         unsigned int zno, i;
-> @@ -276,6 +284,9 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
->                 if (zno >= dev->nr_zones)
->                         zno = dev->zone_nr_conv;
-> 
-> +               if (!null_trylock_zone(dev, zone)) {
-> +                       return BLK_STS_ZONE_OPEN_RESOURCE;
+> Fixes: a6e7af1288ee ("xen-blkback: clear PF_NOFREEZE for xen_blkif_schedule()")
+> ---
+> Not signed off: see the cover letter.
 
-s/return BLK_STS_ZONE_OPEN_RESOURCE/continue here. That would be better.
+I got no cover letter I'm afraid.  Regardless, I don't think we can
+take a patch without a SoB.
 
-> +
->                 if (zone->cond == BLK_ZONE_COND_IMP_OPEN) {
->                         dev->nr_zones_imp_open--;
->                         if (zone->wp == zone->start) {
-> @@ -284,10 +295,14 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
->                                 zone->cond = BLK_ZONE_COND_CLOSED;
->                                 dev->nr_zones_closed++;
->                         }
-> +                       null_unlock_zone(dev, zone);
->                         dev->imp_close_zone_no = zno;
-> -                       return;
-> +                       return BLK_STS_OK;
->                 }
-> +               null_unlock_zone(dev, zone);
->         }
-> +
-> +       return BLK_STS_ZONE_OPEN_RESOURCE;
->  }
-> 
->  static blk_status_t null_check_active(struct nullb_device *dev)
-> @@ -310,10 +325,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
->         if (dev->nr_zones_exp_open + dev->nr_zones_imp_open < dev->zone_max_open)
->                 return BLK_STS_OK;
-> 
-> -       if (dev->nr_zones_imp_open) {
-> -               null_close_imp_open_zone(dev);
-> -               return BLK_STS_OK;
-> -       }
-> +       if (dev->nr_zones_imp_open)
-> +               return null_close_imp_open_zone(dev);
-> 
->         return BLK_STS_ZONE_OPEN_RESOURCE;
->  }
-> 
-> 
-
-
--- 
-Damien Le Moal
-Western Digital Research
+Regards, Roger.
