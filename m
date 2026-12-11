@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973661;
-	b=bHZMC69v2pZ3K/ruwArYNw0Q9tj6uBznkfQQHjYsJQHITKrHUG0RVrLJx403GzzT8p0f
-	 wOSHuaNkMJjOeUQds9C5xivHXSF8tDYRATIi6AueEH0cT4TX1HjnE7jvCEz35/fFri5QW
-	 can9PxDXbJQHqjlWois93EvAu45xk4n3cj5aNOk9W5eGqjojoBezMJ8ttX9o/a6v24oFf
-	 /QkYZSUTgyd5tRqOTmI5Oby//MiBFIYy/dja2YWhIU7MHJSUm1T9/aRBeBL8Jj1GNz+le
-	 Or8kOlXMXWnCgWmnz9F32kAS5C8vAIevPZhW9xqmMlJ2b+gNSVc55wv1XlCd2j4REag==
+	t=1796973667;
+	b=SVB/NLwhqkxc+Jy2O/nfKc6eVUbN1cjaZG+QvIDXxAlns4KHN0gro4ZA0X46hejIJzFC
+	 x2CJdLCown4mlym4zTeAIKD6FhGYOwLwdWSR7LL440YecL+0LHszzMwFITWMQjnFC6W/B
+	 XCs/JUsqzKQB5tsX0Ky8ps9VcrSZH7TLCalYhLSl7KZVObNSGjOcG9FZt02ievgEyXM2s
+	 WGMedCqJ3GJgbE2LApflGQ36hjCuNwlpAeAIGQC9VQUumFkajLrtul1aIocFwhnR8Payf
+	 hE1N8mVfzBfF4vsYPhFXkPAa58A8yipv+h9bMK6dYzN2pH7msFnwjYlxZ2TS8/rxOLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973667;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/8vdbKfkEiSP+bl+11bxxtrHDNg4nUewcU1r/oTY+lE=;
-	b=EXx2hj6VKgm/OHwrAszCOHOG+ypIpPufMIwIEKSlMJw/lRQZwC+zDQ60WdlvK+ASKKXl
-	 WL7QNF4zCtzUSW2hlwokvE4R0ely45k6GOgseqQsCh5Lf34f5p7u+XyVS3ipmrTriqNoP
-	 oYAdSm1Y9O47YcG3paonkrTSrGcC4+PWiYtoGppi+QlImPUUTJ9cArZpNHcfvDZNXZGNE
-	 BeNnFonnMlSJ+qgb6Xn6naCiFLjn2vK77dJV0sGCW0DblpvOfOJoczM30lVZ0fq2AVgzB
-	 olM7fGUbSHWxLQl9Kp/V3dEDCmg5+/ljwgHNrp5QLc0Mtg4eXJNSGyyn75JAt2jvN+g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VWUDEg5kT/tlzOSspbdwlVoXEd6c9DKSS5nqbf5C3Mo=;
+	b=4Cqaz6yFrEPcS3YDA/QPdFZM6S0fW7uf9CGWmEB9X2CmIdn5tP/G1bN4bV5Dhc1v9lj9
+	 Eh33C8BvSL5cIkPZV3ySGBfoYlVwgN8xZCkMCkVrgQntv7QrAg9JESZlUf9RSwPxSpDJe
+	 Qt+V9GqcAAQsRe2iPXGKUpcqT/7SzO7XpSjtr1ylzzGt4C+yMxafbcz0nz7bPl5pyO1Lt
+	 dxLM40fbCmSelUVo8uQp0Z6aGTk+I9Hf9/VsdCp3zueUrirYkhGV81arkYj56LWN7EMef
+	 dbopetr6v0W8y2A/mQjxIwzprlb0kbGMmiPY63hcnRotW1vdyR4tUwA05k6Es2kQdiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j02lPBIR;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Db1ikXW4;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEAE606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEAE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D42606A325
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:21:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D42606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j02lPBIR
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e07f81c279so303204b3a.1
-        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 23:21:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Db1ikXW4
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso317639a91.2
+        for <linux-block@vger.kernel.org>; Thu, 10 Dec 2026 23:21:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796973660; x=1797578460; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/8vdbKfkEiSP+bl+11bxxtrHDNg4nUewcU1r/oTY+lE=;
-        b=j02lPBIRGSiEWOtyyZ+c/J29bLF6c5TwmdLr3TA841HSo14YYRDGcl6g2S2pHCbCN5
-         hqIyTF4t0pzn7iPN711lRxgswDSoVm7Nnnz/ueAnMXMdRBHfELf/OmswFik4giSZDvjn
-         f9x2tUtne8Mv+tRrNDSjIGSQB+1iptkayV1J4+UPog2QFVU/fWb9WRhuWxzdrduCby63
-         VRykZFs/rZVHyPNSDSzFdUI9sQ5tyiZehnf7ncU9fVSMYSCVRYQr2t+DdFeMCaCffECa
-         aQJIXgYUqotopVc2STycLuoEaI4utj35kOiBevvEW5L6VVaMwoSWxQSPQNIR12ILu23r
-         XSGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973660; x=1797578460;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796973667; x=1797578467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/8vdbKfkEiSP+bl+11bxxtrHDNg4nUewcU1r/oTY+lE=;
-        b=zMLS9aietwKVeJCHCsxkGbNoLX9FB7s+bdxMcQ6/Et3xk+KJHOcNRNKmpA1KbHoF1K
-         B2TwFalHiO1I27uxM+4buUsJ6S3LscvWY1PCzUMaKp3wtUNJDgRdvgnqPVOod1hJJ3QD
-         9MoChYdBfZuoJxVdR9+m64C7TT2ntO7q7uKyvP0t0t6eTOMhOxpy8vAY4JithBrq9120
-         SDk1V1dQXWENO/15y4M/Bz4A21qcFAaoSP4Kp400T+lZFB9nrFrO9ch+ljLrN0PVcxTG
-         rkogQxYkCMfCd/9cJcxGY0cwyj6zVPnahpOTsB3R6XeyAePfZf3IocKBBYOdjnQR32Ga
-         r+nQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvgTnbTCcODujklHmD45ZirZbBo/oWWiyx+Obe9W7VoaEFsh3+DQToNta6fnwYv4GQYkyzJSzPYjzp9A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUYLS1LF8fCmgUPhHvx/sI8Vat8TKQNVsItrQ5Z5UQuOjv+BXL
-	BAsRhNkrOzfkwloA1l4C7X79vMhUpmms6woLHmD5CjVoApHgKdtLAko7
-X-Gm-Gg: AZFdTZeQ2wO+eji0ydoJygKl1yYh+gY0Nv3Bv5fqerILaVpWD1uD6v3c18j+59YQ+ex
-	wDSLi9uuG6SFAZUKf+13xhS4rUJd5FuaCsuzRjd69Q67a/wLGdSEDrNyAslf72XhP40HjRTNzSN
-	PkG1EBcFMSujocHvs/Gzdgg2cavlJdD1IFSJ5UELsxQ5QxjdbcAbZ0ww9T5JXBJPmehwuyDyEqj
-	yOA1WFtuDaRSZ7sy7F5Ay5HjvO/btu0DuJxl4zAv3P0c7OeB+IFJgzOQQ396nG7vv1qGU3e7fL+
-	ZHPC6M79hC90fXUYiRzatv5JHrwJkyK8a5mPLbsu+prkgfWwiu99zJ9Bh9Ti75066PyoBgUjBm+
-	qLQ7pBjd9wK47C32ZkRRdUkvnvChfbdBXvLw8andYFWwar76j4uTsjbnVfQU9cR8VvyGheZ5/BU
-	t1t9Q6PEPz4Qek0vsDyW1xUOZemJCiyOt5M5f6yV0LpX+aV5OkqWkAu3x7vIfbd2j5KE4O9cQ3m
-	y2mWOhY0cE/zasYCpFng8tAqe7QdZLOpM64m4aZ2FVm09ZB/vuwF/Sc3r8hi64FlFLTEnOoItXk
-	oneEzI50fTweAo88xX3qimpr8d9iUo95wsEa+a4iQJt1pxJ3Pg==
-X-Received: by 2002:a05:6a00:94d3:b0:8e2:a5ee:b3b8 with SMTP id d2e1a72fcca58-8e7c7f9cec8mr1978853b3a.22.1796973660154;
-        Thu, 10 Dec 2026 23:21:00 -0800 (PST)
+        bh=VWUDEg5kT/tlzOSspbdwlVoXEd6c9DKSS5nqbf5C3Mo=;
+        b=Db1ikXW4x5AV7RtldLJZ9TVqqnQTNX5Y6oVDUN2kP1/zlfYM7TQQGvo7EAVHKqwFsx
+         EY2OQDX9M+fjbBqYO18nvMnDdJC3xhkR/26CbNUwTqZWj4uMEB1Kyrvd0B5ZY5QY7ia2
+         iNKjD+AwLDw2OJVz0hznoaetwEgasDp44Djpjgt9EbAaEe17QtLZQGvYsX20Ozhh6tYF
+         MR+uCUCblFgEBzEzb7Pwy2Hy5B0lY6NoZ7xtQET+EgpTwoyfA/GBaapTJcj5vyfY+IkI
+         DA8lLf3O3LdRydZ+pm5stpR25RClxG1Wg8VzaymNSuwen7bVjjp/nIawxtitquDC0Wlx
+         1Aqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796973667; x=1797578467;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VWUDEg5kT/tlzOSspbdwlVoXEd6c9DKSS5nqbf5C3Mo=;
+        b=B37pedR+CRn2wfJV4ymA1DxFfai1quARqQjatOkkC/cieBC8O6lcpClqcNufRcvHZE
+         uS5GIDpu8SAmm87fO9cYrXgs6/smJWzf3uJVl5+xMgieCHHW2YO+uCCDKKN1YeIIzoW9
+         GGND831t4p2UUQuKTkeUSBqSRnj4sLUWQ8/EVVKGBmFemSpokqk0vC97gISm2QBVqHBU
+         MrBz2u5YVoCqn8d1SrNZ4T3Dd0JsiV3h2kVGJ8+I9j4m68V3uMidZPG2DNYKHlqqgoES
+         RXjRfPcSh3vGp2ic4AW7C1pxbfZj7YkpqDAM+zvuDWu2npa1kJCD3gQXutMWxjoRYS+h
+         wWGQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6QrqfJdCIfpAPRrQ9PhMDVtvzG2y3iIatm9X6sWKEB3z34HUXUL7aSe3FGg3v8skF/Sd6p9CV1/05Mw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGsxMX3aw5uI3LhhySq93ol/xnHaj/gaEvjpEvkqB3+GbQSJUh
+	wr502TfO/JNlPZGqUZwspE2Oxip7O+hufnmMbnc5ibfF603Hbt0MxMnn
+X-Gm-Gg: AZFdTZdlqGmZ/0h6vCAD+Eo5BPhSbPFygsQwwHm9Q1/DbT3Mt576MheuUIvwP/gD6xs
+	UuLBpmJRuTDiMvdjHbOElZ3HDgiHp+g7oOwLmxGN+zyMJDP6yKVR8hWhxx2WIvaA3BXcBph0YfV
+	tKFu2atUAVbMpcXY8doxNJi7vxSmalYzIOikEyGB97Q+q0FMfjuqUFz3G/aqZEMvt1iAs4Os1mt
+	DXgXcWcnpm11XdgQ13BqVmZbA54tcRECAkdLYFQPEl9sZzMp2UU0ewBMB/s0u8tHuD9MEse8HAl
+	5m5hVuD0LGmXy5WFpLPMKzDYlCtR/bU527CdpKoGlNwClZwp0+wDmzpWPkqlFir88Z+VbJr1LHn
+	OyTAeGspY95TuvGebNfIf12lXWmNKQH3Gq3pHQ6lR9uP02Tv32YBXTC/GxD97yF5AUpr3Zl4wqI
+	LAKEyFQ7OthBWT6IpeIDT3T0wT3whgLgTYaGvVKcarctcVOsHePAQYk33jIfKTQVZkI1aAoziPe
+	aq2GBdd1bSboF9RHd5c1qYgzmdG3ShnnMMqzW4LHtmZ9u4FkHxCE6rZBQCVmf+FsFGclEJrguVZ
+	G+ZFep0DINpSNWd2sbmO2IkRbg6GTNRBZXTkGuWT/i/5uTFIqQ==
+X-Received: by 2002:a17:90b:1805:b0:3b4:22d:e078 with SMTP id 98e67ed59e1d1-3b8ba1c66b0mr1517934a91.1.1796973666371;
+        Thu, 10 Dec 2026 23:21:06 -0800 (PST)
 Received: from hongfeng.mioffice.cn ([43.224.245.240])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.20.54
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.21.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:20:59 -0800 (PST)
+        Thu, 10 Dec 2026 23:21:05 -0800 (PST)
 From: Hongfeng Chen <chenhongfeng0212@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Barry Song <baohua@kernel.org>,
@@ -101,10 +102,12 @@ Cc: Hongfeng Chen <hongfengchen@xiaomi.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
-Date: Fri, 11 Dec 2026 15:20:42 +0800
-Message-ID: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
+Subject: [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+Date: Fri, 11 Dec 2026 15:20:43 +0800
+Message-ID: <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -118,206 +121,188 @@ Content-Transfer-Encoding: 8bit
 
 From: Hongfeng Chen <hongfengchen@xiaomi.com>
 
-Freeing swap entries is expensive when unmapping a VMA that holds many of
-them. swap_range_free() already has the freed slots as one contiguous
-range, but it notifies zram one slot at a time, and zram calls zs_free()
-for each slot. Every zs_free() takes the class lock, frees an emptied
-zspage on its own, and updates pool->pages_allocated, and zram updates
-its statistics per slot as well.
+When munmap() unmaps the swapped-out pages, their swap slots are freed
+as contiguous ranges:
 
-This series frees a range of slots together, so the unmapping path does
-less work.
+  zap_nonpresent_ptes()                /* contiguous swap PTEs */
+    swap_put_entries_direct()          /* contiguous slots */
+      swap_put_entries_cluster()       /* contiguous slots, one cluster */
+        __swap_cluster_free_entries()  /* contiguous freeable slots */
+          swap_range_free()            /* (offset, nr) */
 
-Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
-handles in one call, frees the emptied zspages after the last class
-lock is dropped, and updates pool->pages_allocated once.
+swap_range_free() then notifies zram one slot at a time, and zram
+calls zs_free() for each slot.  Each zs_free() that empties a zspage
+frees it and updates pool->pages_allocated on its own.
 
-Patch2 passes the freed slot range to swap_slot_free_notify(), and zram
-frees the handles of the range with zs_free_batch().
+Add zs_free_batch() to free up to ZS_FREE_BATCH_MAX (64) handles in one
+call.  Empty zspages are freed together after the last class lock is
+dropped, with one pool->pages_allocated update.
 
-Patch3 makes zram update its statistics once per range instead of once
-per slot.
+Move freeing one object into __zs_free_one(), shared by zs_free() and
+zs_free_batch().
 
-Patch4 does the same for the MTE tags on arm64: swap_range_free() erases
-the tags of a range in one walk instead of one xa_erase() per slot.
+Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+---
+ include/linux/zsmalloc.h |  4 ++
+ mm/zsmalloc.c            | 96 ++++++++++++++++++++++++++++++++++------
+ 2 files changed, 87 insertions(+), 13 deletions(-)
 
-Using the following microbenchmark:
-
-#include <signal.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <time.h>
-#include <unistd.h>
-
-#ifndef MADV_PAGEOUT
-#define MADV_PAGEOUT 21
-#endif
-
-static void die(const char *what)
-{
-	perror(what);
-	exit(1);
-}
-
-static double now_ms(void)
-{
-	struct timespec ts;
-
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
-}
-
-/* About 2.8:1 under lzo-rle, objects in 16 size classes. */
-static void fill_data(char *p, size_t bytes)
-{
-	size_t i, k, n;
-
-	memset(p, 0, bytes);
-	for (i = 0; i < bytes; i += 4096) {
-		long *q = (long *)(p + i);
-
-		n = 106 + i / 4096 % 16 * 8;
-		for (k = 0; k < n; k++)
-			q[k] = k * 8 * 2654435761UL;
-	}
-}
-
-int main(int argc, char **argv)
-{
-	size_t bytes = (argc > 1 ? strtoul(argv[1], NULL, 10) : 256) << 20;
-	volatile char *p;
-	double t0, t1;
-	size_t i, pages, holes = 0;
-
-	p = mmap(NULL, bytes, PROT_READ | PROT_WRITE,
-		 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	if (p == MAP_FAILED)
-		die("mmap");
-	fill_data((char *)p, bytes);
-	if (madvise((void *)p, bytes, MADV_PAGEOUT))
-		die("madvise");
-
-	if (argc > 2) {
-		pages = 1UL << strtoul(argv[2], NULL, 10);
-		/* fault in one page after every 2^order pages */
-		for (i = pages * 4096; i < bytes; i += (pages + 1) * 4096) {
-			p[i] = 1;
-			holes++;
-		}
-	}
-
-	raise(SIGSTOP);	/* ready */
-	t0 = now_ms();
-	munmap((void *)p, bytes);
-	t1 = now_ms();
-	printf("%.6f %.6f %.6f holes=%zu runs=%zu\n", t0, t1, t1 - t0,
-	       holes, holes + 1);
-	return 0;
-}
-
-Performance results:
-
-ROCK 5B+ (RK3588: 4x Cortex-A55 at 1.8GHz, 4x Cortex-A76 at 2.4GHz,
-performance governor), single process munmap of 256MB on A55:
-
-  times in ms, speedups over base
-                Base     Patch1+2       Patch1+2+3
-                time    time speedup    time speedup
-  order 0     177.84  177.85   1.00x  177.45   1.00x
-  order 2     108.14  100.20   1.08x   96.00   1.13x
-  order 4      68.97   55.34   1.25x   49.47   1.39x
-  order 6      54.34   39.47   1.38x   33.57   1.62x
-  full         47.92   33.53   1.43x   27.63   1.73x
-
-1-4 process munmap of 256MB each on A55:
-
-  times in ms, speedups over base
-                Base     Patch1+2       Patch1+2+3
-  mode          time    time speedup    time speedup
-  1p           47.53   33.52   1.42x   27.30   1.74x
-  2p           64.52   47.57   1.36x   41.53   1.55x
-  3p           80.22   61.48   1.30x   55.29   1.45x
-  4p           95.92   76.39   1.26x   69.69   1.38x
-
-Same machine, single process munmap of 256MB on A76:
-
-  times in ms, speedups over base
-                Base     Patch1+2       Patch1+2+3
-                time    time speedup    time speedup
-  order 0      57.39   55.97   1.03x   57.22   1.00x
-  order 2      39.59   37.57   1.05x   33.48   1.18x
-  order 4      29.87   25.76   1.16x   21.09   1.42x
-  order 6      25.08   19.95   1.26x   15.30   1.64x
-  full         23.24   17.94   1.30x   13.05   1.78x
-
-1-4 process munmap of 256MB each on A76:
-
-  times in ms, speedups over base
-                Base     Patch1+2       Patch1+2+3
-  mode          time    time speedup    time speedup
-  1p           23.05   17.95   1.28x   13.00   1.77x
-  2p           28.18   23.00   1.23x   18.17   1.55x
-  3p           33.92   28.49   1.19x   23.93   1.42x
-  4p           40.15   34.69   1.16x   29.87   1.34x
-
-x86 (Intel Core i7-14700HX, P-cores locked at 2.1GHz with turbo off),
-single process munmap of 256MB:
-
-  times in ms, speedups over base
-                Base     Patch1+2       Patch1+2+3
-                time    time speedup    time speedup
-  order 0      16.32   16.29   1.00x   16.26   1.00x
-  order 2      13.46   12.21   1.10x   12.25   1.10x
-  order 4      11.72   10.42   1.12x   10.55   1.11x
-  order 6      10.87    9.58   1.13x    9.54   1.14x
-  full         10.36    8.79   1.18x    8.84   1.17x
-
-1-4 process munmap of 256MB each:
-
-  times in ms, speedups over base
-                Base     Patch1+2       Patch1+2+3
-  mode          time    time speedup    time speedup
-  1p           10.34    8.78   1.18x    8.83   1.17x
-  2p           18.05   15.09   1.20x   15.18   1.19x
-  3p           24.50   21.96   1.12x   22.12   1.11x
-  4p           30.42   27.80   1.09x   28.09   1.08x
-
-The speedup drops with more processes because they contend on the
-zsmalloc class locks.
-
-I do not have a device with MTE, so patch 4 was measured in QEMU (TCG,
-virt with mte=on) by counting the kernel instructions of a single
-process munmap of 256MB:
-
-  PROT_MTE, kernel instructions in millions
-               P1-3  Patch1-4  change
-  order 0    108.90    108.50   -0.4%
-  order 2     91.96     86.65   -5.8%
-  order 4     79.45     70.75  -11.0%
-  order 6     75.45     65.21  -13.6%
-  full        74.26     63.86  -14.0%
-
-Hongfeng Chen (4):
-  mm/zsmalloc: add zs_free_batch()
-  mm/swap, zram: pass the freed slot range to swap_slot_free_notify()
-  zram: batch statistics updates when freeing slots
-  mm/swap, arm64/mte: add arch_swap_invalidate_range()
-
- arch/arm64/include/asm/mte.h     |   1 +
- arch/arm64/include/asm/pgtable.h |   9 ++-
- arch/arm64/mm/mteswap.c          |  15 ++++
- drivers/block/zram/zram_drv.c    | 124 ++++++++++++++++++++++++-------
- include/linux/blkdev.h           |   3 +-
- include/linux/pgtable.h          |   3 +-
- include/linux/zsmalloc.h         |   4 +
- mm/swapfile.c                    |  13 ++--
- mm/zsmalloc.c                    |  96 ++++++++++++++++++++----
- 9 files changed, 216 insertions(+), 52 deletions(-)
-
-
-base-commit: 12a7412dbd244ebc4324469c231cf0153513c009
+diff --git a/include/linux/zsmalloc.h b/include/linux/zsmalloc.h
+index 8971eef333ba..6441f4b7dd9d 100644
+--- a/include/linux/zsmalloc.h
++++ b/include/linux/zsmalloc.h
+@@ -55,6 +55,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle);
+ void zs_rebind_handle(struct zs_pool *pool, struct zs_handle *dst,
+ 		      struct zs_handle *src);
+ 
++#define ZS_FREE_BATCH_MAX	64
++void zs_free_batch(struct zs_pool *pool, struct zs_handle **handles,
++		  unsigned int nr);
++
+ size_t zs_huge_class_size(struct zs_pool *pool);
+ 
+ unsigned long zs_get_total_pages(struct zs_pool *pool);
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index f263bd2b8d46..d85bc8fc0ffe 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
+@@ -44,6 +44,7 @@
+ #include <linux/zsmalloc.h>
+ #include <linux/fs.h>
+ #include <linux/folio_batch.h>
++#include <linux/prefetch.h>
+ #include <linux/workqueue.h>
+ #include "zpdesc.h"
+ 
+@@ -1460,16 +1461,13 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
+ }
+ #endif
+ 
+-void zs_free(struct zs_pool *pool, struct zs_handle *handle)
++static __always_inline struct zspage *
++__zs_free_one(struct zs_pool *pool, struct zs_handle *handle,
++	      struct size_class **classp)
+ {
+-	struct zspage *zspage;
+-	unsigned long obj;
++	struct zspage *zspage, *empty = NULL;
+ 	struct size_class *class;
+-	int fullness;
+-	struct zspage *zspage_to_free = NULL;
+-
+-	if (!zs_handle_is_allocated(handle))
+-		return;
++	unsigned long obj;
+ 
+ 	obj_class_get_and_lock(pool, handle, &obj, &zspage, &class);
+ 
+@@ -1477,22 +1475,33 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
+ 	obj_free(class->size, obj);
+ 	record_obj(handle, 0);
+ 
+-	fullness = fix_fullness_group(class, zspage);
+-	if (fullness == ZS_INUSE_RATIO_0) {
++	if (unlikely(fix_fullness_group(class, zspage) == ZS_INUSE_RATIO_0)) {
+ 		if (trylock_zspage(zspage)) {
+ 			remove_zspage(class, zspage);
+ 			class_stat_sub(class, ZS_OBJS_ALLOCATED,
+ 				       class->objs_per_zspage);
+-			zspage_to_free = zspage;
++			empty = zspage;
+ 		} else {
+ 			kick_deferred_free(pool);
+ 		}
+ 	}
+ 
+ 	spin_unlock(&class->lock);
++	*classp = class;
++	return empty;
++}
++
++void zs_free(struct zs_pool *pool, struct zs_handle *handle)
++{
++	struct size_class *class;
++	struct zspage *empty;
++
++	if (!zs_handle_is_allocated(handle))
++		return;
+ 
+-	if (zspage_to_free) {
+-		__free_zspage_lockless(zspage_to_free);
++	empty = __zs_free_one(pool, handle, &class);
++	if (empty) {
++		__free_zspage_lockless(empty);
+ 		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
+ 	}
+ }
+@@ -1545,6 +1554,67 @@ void zs_rebind_handle(struct zs_pool *pool, struct zs_handle *dst,
+ }
+ EXPORT_SYMBOL_GPL(zs_rebind_handle);
+ 
++static void __free_zspages_lockless(struct zspage *first)
++{
++	struct zspage *zspage, *next_zspage = first;
++
++	do {
++		zspage = next_zspage;
++		next_zspage = list_next_entry(zspage, list);
++		__free_zspage_lockless(zspage);
++	} while (next_zspage != first);
++}
++
++#if ZS_OBJ_CLASS_BITS > 0
++static __always_inline void zs_prefetch_obj(struct zs_pool *pool,
++					    const struct zs_handle *handle)
++{
++	unsigned long obj = handle_to_obj(handle);
++	struct size_class *class = pool->size_class[obj_to_class_idx(obj)];
++	struct zpdesc *zpdesc;
++	unsigned int idx;
++
++	obj_to_location(obj, &zpdesc, &idx);
++	prefetch(zpdesc);
++	prefetchw(page_address(zpdesc_page(zpdesc)) +
++		  offset_in_page(class->size * idx));
++}
++#else
++static inline void zs_prefetch_obj(struct zs_pool *pool,
++				   const struct zs_handle *handle) { }
++#endif
++
++void zs_free_batch(struct zs_pool *pool, struct zs_handle **handles,
++		   unsigned int nr)
++{
++	struct zspage *empty = NULL, *zspage;
++	unsigned long freed_pages = 0;
++	struct size_class *class;
++	unsigned int i;
++
++	VM_BUG_ON(!nr || nr > ZS_FREE_BATCH_MAX);
++
++	zs_prefetch_obj(pool, handles[0]);
++	for (i = 0; i < nr; i++) {
++		if (i + 1 < nr)
++			zs_prefetch_obj(pool, handles[i + 1]);
++		zspage = __zs_free_one(pool, handles[i], &class);
++		if (!zspage)
++			continue;
++		if (empty)
++			list_add_tail(&zspage->list, &empty->list);
++		else
++			empty = zspage;
++		freed_pages += class->pages_per_zspage;
++	}
++
++	if (empty)
++		__free_zspages_lockless(empty);
++	if (freed_pages)
++		atomic_long_sub(freed_pages, &pool->pages_allocated);
++}
++EXPORT_SYMBOL_GPL(zs_free_batch);
++
+ static void zs_object_copy(struct size_class *class, unsigned long dst,
+ 				unsigned long src)
+ {
 -- 
 2.55.0
 
