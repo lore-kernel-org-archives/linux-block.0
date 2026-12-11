@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.130.215.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984233;
-	b=jhF7nevcoHxPFaYCwEZNdfEwwgxhGFlwJ8VANA+eFbqNWghXWrLcpYOrbImkiNZWvTOX
-	 g2raFeIixrc1JDH5VOz3RgPCco06qrzMb1E6+VcCjq9nYcw27OaiWi/Qlo1tlhIIoPb3I
-	 QLdC3UhNbHwsZ/l9Aq/1ven5O9QbDb/oEeaUW0C84yYKUd/HJbvPO1lmE2Ig/v39QhPgj
-	 V6LnhgJeFOJlEnqYD8cYFz4oCiCQMocpmHckqgVkRciSaXXfd88xk63elXJUVr80DMQmG
-	 7UNd7Sj5k6pU1IVxf5iWDPf9VdhAyFFv7xMJ3qXhAPLJn/k+ZPzJCWGZECXlez85wmQ==
+	t=1796984545;
+	b=V6HsXJM6Mi5AP1a7TNj6dVGeFhhJPL9v665K3XuHsYk77dajvyeBPW5+c3BrJzN7eYyL
+	 eaM2BH4QLRXplnUF9G+bDPKLiEAaZKDYQj9dLL7JX1hFm/kO7TZkAXgAOb0DOUU0rErzc
+	 5lr5xOIvPUXzbRMa+9hqMvT8RV+UgSQexhXirPMvD1NdEqCBHbhhzccCh3ZzWwd5rUA7h
+	 dsU+Oml0hCyjJrmPiJeAHHMCeOVJq04blHSuRw3aetCdNIRqya/5EIdMD+zrnvLCIHERs
+	 ZK63naHgFT76My7UBSnaftZaJ/UrHZZ8uh820Xa0SgReOaTHWExabnK7AO9/3FcozYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984233;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7ixlv9sny03TJI/1zDzTKl5QrkzCr8GibyUcFVWiEJc=;
-	b=pW9jCUwxK5kLFkiP4hLvNbAE3UszrJYpylFg6u0JWBkx60MsazV7yvR9EHADlZ2eVhtU
-	 vngHw708egDX/f+L9kLyhm38D7wwNdAHvqsULrmKQh9bgcmwvxiYC78e5PiHKlR5ReSZk
-	 SJL/o1SfS4McBcyYnecOgSaAvbzGqk5La5qtKiqRWaLLLPFo9DgBHAQ2xsXz4YL4r8xPV
-	 QgbP6vkfHylakMdGA9WtQjmZgO/SK6LZJwPsECWkWfy13jg+/2Mve55BLZz9TXM6o4M+D
-	 zT0w/VzLMqrwEPwJUTR3bics0aSK5taHlifTHHlIy8QCpPtz4IN2IBnMTedhlau8vLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984545;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=WbnbpodUJ0Tf+W4aA411TW2+Yy+yVORZRMo+Yf12qBY=;
+	b=DhMmZSWPai0+UIafsdhklxEx7flYmdkxLy0EAQkT52bUnRQSSFORlnQthIUZPg4v2+UK
+	 H3FBkBrIKJuqb5d8qJHYnQY7/DCKRiEAHDXD6nV4aEm2q4iUv4Y4STNu4YbwNoFhmSokk
+	 mLotFTaHjjTWxZYwkj4wSXg2YN5ANdhkXgLA+GHQvM8H0G9ncciQeyZkHHTdHTP1YJDlY
+	 CmfPl7KN6GoMWL2MUhiEWiynTWp1iPZ8Ds/r0lo6bzt2DMubLPDW3xzw9WqvtEOnbFtRP
+	 AEFGnQt0LHhQtqxfqb6u1WTd+WtPesmQArFYj1zRt4TzK9NfknBYeryYzoDU44I5N6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=nOfWNLAJ;
-	arc=none smtp.remote-ip=109.224.244.28
-Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
+	dmarc=pass header.from=xenproject.org;
+	spf=pass smtp.mailfrom=xenproject.org;
+	dkim=pass header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=aOrTTI2x;
+	arc=none smtp.remote-ip=104.130.215.37
+Received: from mail.xenproject.org (mail.xenproject.org [104.130.215.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B136360A2608
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 10:17:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B136360A2608
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D87606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 10:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D87606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenproject.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenproject.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=nOfWNLAJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796984228; x=1797243428;
-	bh=7ixlv9sny03TJI/1zDzTKl5QrkzCr8GibyUcFVWiEJc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=nOfWNLAJ/XdToZgM02+O0oEavgJkD42JfU1qC4ODw9vqK3HQNO5Yno4LrPangb/l9
-	 L1G/tkDWYLlL4Mtv83C42YY0eNAjx2mTxOIGtux+6Pxxg4iuYjimZSHxVPIXXNa2yo
-	 OIm7a4PFonwlFPple6tmUto4OqmRUz/dAn2GE/X+0J45f8lDTWoA2N6MkgjFeI1IcN
-	 0j+hwhycGcqh8KFq+HFby05QCoF0DU5j0MN8B/u8jmyKWl+ZAjKowI3yAnU+MHxF2M
-	 iTyZTZKEr8BKyxTDiQCsMucNvPo7d4XJhOdDzBxPFbFHomFnBA4KTcRV5zKOxSuEXn
-	 sMAgg6YYdCuaQ==
-Date: Fri, 11 Dec 2026 09:47:02 +0000
-To: =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>
-From: faycalbaklouti <uugzozefng@proton.me>
-Cc: Jens Axboe <axboe@kernel.dk>, Jiri Kosina <jikos@kernel.org>, xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=xenproject.org header.i=@xenproject.org header.a=rsa-sha256 header.s=20200302mail header.b=aOrTTI2x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=xenproject.org; s=20200302mail; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date;
+	bh=WbnbpodUJ0Tf+W4aA411TW2+Yy+yVORZRMo+Yf12qBY=; b=aOrTTI2xKzYufNYZhJ4A7ruZ9k
+	UwMDHWm6W2DUovnGjEdBhcdF84qm20pCkt0UA5DlnddRiIxQJXGpu6hWgNp2UBlb5+kPHlghiANf4
+	XCA9u+EdS1Aejz+eGkaVFBiOo8XBILR2zm8rHXTXNOuRNv08AVjuZoAal4Xdp3phOLGU=;
+Received: from xenbits.xenproject.org ([104.239.192.120])
+	by mail.xenproject.org with esmtp (Exim 4.98.2)
+	(envelope-from <roger@xenproject.org>)
+	id 1xbxlf-00000007hrG-2OvL;
+	Fri, 11 Dec 2026 10:22:23 +0000
+Received: from 224.pool85-54-217.dynamic.orange.es ([85.54.217.224] helo=localhost)
+	by xenbits.xenproject.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <roger@xenproject.org>)
+	id 1xbxlf-00000003iNp-15g3;
+	Fri, 11 Dec 2026 10:22:23 +0000
+Date: Fri, 11 Dec 2026 11:22:16 +0100
+From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger@xenproject.org>
+To: faycalbaklouti <uugzozefng@proton.me>
+Cc: Jens Axboe <axboe@kernel.dk>, Jiri Kosina <jikos@kernel.org>,
+	xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
 Subject: Re: [RFC PATCH 1/2] xen-blkback: make the halted-ring wait freezable
-Message-ID: <179698241464.1622666.104092949738764528@proton.me>
-In-Reply-To: <axu6PdEqHoXHDX8a@Mac.lan>
-References: <179697602708.1478284.7239849330416841768@proton.me> <179697602708.1478284.8174483922264450108@proton.me> <axu6PdEqHoXHDX8a@Mac.lan>
-Feedback-ID: 238960084:user:proton
-X-Pm-Message-ID: 83d31fe5825efa345fb3380edb222bb22767eaa6
+Message-ID: <axvO2BEsWzTcaOfb@Mac.lan>
+References: <179697602708.1478284.7239849330416841768@proton.me>
+ <179697602708.1478284.8174483922264450108@proton.me>
+ <axu6PdEqHoXHDX8a@Mac.lan>
+ <179698241464.1622666.104092949738764528@proton.me>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -65,23 +71,22 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179698241464.1622666.104092949738764528@proton.me>
 
-On Fri, Dec 11, 2026 at 09:54:21AM +0100, Roger Pau Monn=C3=A9 wrote:
-> I got no cover letter I'm afraid.  Regardless, I don't think we can
-> take a patch without a SoB.
+On Fri, Dec 11, 2026 at 09:47:02AM +0000, faycalbaklouti wrote:
+> On Fri, Dec 11, 2026 at 09:54:21AM +0100, Roger Pau Monné wrote:
+> > I got no cover letter I'm afraid.  Regardless, I don't think we can
+> > take a patch without a SoB.
+> 
+> My mail provider keeps holding the cover letter back, sorry. Its main
+> point is the one you raise: I'm an anonymous reporter and can't give a
+> Signed-off-by, since the kernel needs a known identity. If the patches
+> look useful to someone, please take them over under your own name.
 
-My mail provider keeps holding the cover letter back, sorry. Its main
-point is the one you raise: I'm an anonymous reporter and can't give a
-Signed-off-by, since the kernel needs a known identity. If the patches
-look useful to someone, please take them over under your own name.
+I'm not a lawyer, but I'm afraid I don't feel comfortable taking your
+patches under my name.  If someone else thinks they can to that please
+go ahead.
 
-On bare metal with 80 idle rings, patch 2 cut wakeups per ring thread
-from 9.6 to 0.02 per second, plus one 100 ms resize poll for the whole
-backend. The full cover letter, with the tests and what wasn't tested,
-is here:
-https://github.com/faycalbaklouti/qubes-os-performance-review/blob/4dadb15b=
-9baa/patches/platform-linux-xen-blkback-series-v3-0of2-cover-letter.txt
-
-This mail was written with an AI coding assistant.
-
+Thanks, Roger.
