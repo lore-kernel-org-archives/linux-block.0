@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988357;
-	b=ExrUQY7UtXDgeYv7gePSvPCa5Xt2xSUdw73FUihbmn7tIRQvX3aOLtKaegN7nxwbMQS+
-	 WkD+Ijjle8I5+HdQbBDaFPFiL57TnJwOusAOub/9Ei1QD8FkVyw/Ogd5K8feYa/QuH8pc
-	 r+yWDVez4r48b4xDj1+qd2VA6mrNLI3uyaKMHBCJ5BWZb0XwfPz7TytkF0qXa9Rl3nk48
-	 pHlHtGRQ4JSCBxSL/BzJq+qMEVhrFtPqCxSy50nvdlH8pDThJVBmVfjop0FcX2LKnAAw0
-	 9Kmp+sydR6KpoWoNkTam0O50zZUNYzry+RWul00V29qSUF/NmblbF74zRv4/nhzkBEw==
+	t=1796990245;
+	b=uq23x2mwetZt+lDYU2jw6qDLeNX0mXy282HMxUFuupU9OCi9FJkEBnAH2h2L6wpQb9BB
+	 vcnHQy35fUKjkhFuc98BlBcQ3uJJm2fcNge9QkVn+4GyJqtD02Uwcmg1AtzQXqXgest/l
+	 4KWmDxLRLSFAmVHN6NUoUHs1+PyxNk91vCTlpju+lbNWK1NcOuS/xnDRkjpSRwc7bEoPz
+	 z0nXeufEERoSR7ZWsWr2rhY3yqdOiYwuPCrm9t1HKc0fdqx5nhzuRI3vJ0DBqdnwjNXyo
+	 thI51pIzRAzDrsiRC30Inz4PCggceaH91NBJPFn1dtY1uMC5UzzQs1xC7odWkz945SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zxwZrO5QrHhrE4CHo3ELV4tit978hxria7EqBnD/j0M=;
-	b=f0hdCZeDNg3ttRZp6rPiBHCnEu2HDL1TqNxJ6zmM0e+9lOIcxYgHiDYj8+xmGg8NP3AE
-	 QqB8jK0EwhipQM9nCpUcl7sH24WBBAhFqhbAELV/JJdv0DOpTrwjByxKPrZzVnmBFBLDo
-	 QGk/SdOQiJdc/K3bpByVYbNAYWulcgl3CY3k4pTqoJeFIIOPDstYvxUiKI4426iJzKUu3
-	 4pPxZS/3Iq3XA22TifsRerdKby3MkJCop9JMJZhliqZKg73dsLrJN4nBsskOJSSXHKCVk
-	 Q9oZ9sIKEHWpLU6bmCwghi3Ar4H8d/6cWaznJreKAl+rhczTRJ1KZq0nMKHbA5Mxibw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990245;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GghNDjD42Be1ULEdiCTzx3vOOX2nn19cRMznBtVx/U4=;
+	b=Dwr1kAodtN2LgCskyYytf1r76RAzyR/NQdtqRaYkFcFjRqt3gdj6saN+jNuhub28Lxt6
+	 7ZG+t2BJiaPE3DO6tON1roKCxHoIkDcoARdGr7obAlfDkjbn2P80Gh/w7+Gk75wELWnlD
+	 1fwCiMxsA4TmJLqVYqCdWn/+RvJ5RW1NjzlIWuQD6kr/Ew4scmLhovFknCkRdoNOzLj17
+	 RJgl8zuseHh2SMqnHNtB9hSfKW7IO+FmqWuo1TO6W2Qu75dzT+BCIsXGPlzT5ugZW7SSA
+	 uApvb9YcqKTDLSA+Ks0duP9ilaOVMg6565+bNsntuP/MnnDu488iTDpAoe8BZ0i2zUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOJ13S8S;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GPU9Y4X0;
+	arc=none smtp.remote-ip=79.135.106.99
+Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B2C606A31A
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 11:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5531606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 11:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5531606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOJ13S8S
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f45440bab6so2076805ad.0
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 03:25:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796988356; x=1797593156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zxwZrO5QrHhrE4CHo3ELV4tit978hxria7EqBnD/j0M=;
-        b=UOJ13S8StZX8mcypnVVyPuH2U40pxrrCMFltZ1hiLXh4evZMa4OZuKzODedzSZ2YIY
-         s9nZiEyxZNcXARI3BsHXYrozx99Wpcn0gJscn9MpXjXi0wytjwRTLk+3K+P5vDr2ScrW
-         zfM4kkrvS/hK5KQRX686qgIDSXJfdr6X0GSG6n6GWf9AGPedBrvkJzpb6eU/ntFEaXT0
-         RMpcHujB2lGxhPcjZnLCnPFdaL6/cGN4G0IRjfTJ6lnpY34WZ0MkZw80nruiLHWIEXvO
-         FqXukOr4jKvhFnXV/s9F46BC6iHVYeWrgSPOEjZ2KeMqDcfx1T8eWNHV4g6LIHjMZ0FC
-         EbQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796988356; x=1797593156;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zxwZrO5QrHhrE4CHo3ELV4tit978hxria7EqBnD/j0M=;
-        b=bRo0xpqGEreEKoZPDIJTypPwdV1DuzJ/8WD+WW8aV7Uu1YM0OkAP7D3SmVbV/Z67GY
-         YjT29S2bTTSlC6z7Tt568bfi8Z5tO6vn0Fn0JS2H5d4cThaszxQVBOBXCO2sCtAWt9GO
-         yMdW8VsZKOjh1bjvU2z94/As2IAtFUuW8k5qhr9Tpdo1y+s0KtTjpwlzNB9aJDhCpYin
-         lqe+KPtoHrs1thIhv9rNHEnkHhctBAevBobqjnMko1UMBrPa3NapEqBSXHAs9GP3yNHJ
-         u2Y2BNCztyo+0eRjOca140NAnXebJuNSUR7kiwp7UXLwel1jqCpX4iDZ40m9D4PamW5P
-         kcPA==
-X-Forwarded-Encrypted: i=1; AL+hErHQix8N1qJ477UX5j9ZtLFdhRjxere11iGzTNydJe9YNtSBYxWWXchYvFG+DT6mCDz9ikrYWPN3Hl0CQw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ViDcgBnYhg21sp8pSwn2HdnUlnvje3Q565ajosiHaJKcomtzQ
-	wflwz/h8odH6GktZXBYjzhGLnau0qDNsVmRXgbMphnGvp95fc4EaWA1J
-X-Gm-Gg: AZFdTZdEvbutBDm6aYHWtHKYOurNIMt/bf4nqhR6ONjkvk0mUKLt4GMOi5+09RLm83z
-	GywX+joQFZY/zrp6m0Ftz1Ix+dyxlR+4CN4tWgIaX6Dce+6A+LMXvToLetcoB2M093bckRmAGLC
-	ocZmapsd0qOhGb4BVYhGVMvDKKkrIgBJKmQZ0s8J6N5MrPCyDCPhynlo6mD1lyGDOqkWCgwF95t
-	S7/cGuU6KZ34CVTes/slDxqcH0OMWbVeFVEvZo7gxWRcNwevv7eXLokCD3HylAmdYqT4BGRu7Rv
-	Ll8OX76Q1c5mqkedBbrl/bTk0PkMBqGovsDFwNQGbVP/j2MfBOfQHc7LkNkIwBK3j05NgkN450i
-	uWm9m+nuGMga1u/FN0ODU+18C+U39cPjexgnGrsM4hCM+yZ598m10xZpKuevuohUZnwGJuTvKLZ
-	cf+rpq7qv5xj5Y4jk6IbjGGTZ1KukGQMBimeXWekPNJ5k1SOIDjfAY1PzXbRS7na97lp2ajGZi9
-	bTtmJRHRQu3eCpsoZsasJ9SbX+kc8SDM3wsWv32LKHMFLGk4VR/fLuV4wL+MrDTPR627e1yUgYw
-	FWM3FQbSScOdDchKPOBLUSD2tgkLLNEMyiquD8Od
-X-Received: by 2002:a05:6a20:c903:b0:3e2:86b6:9bed with SMTP id adf61e73a8af0-41f336d172emr2482522637.57.1796988356502;
-        Fri, 11 Dec 2026 03:25:56 -0800 (PST)
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c708d7sm1313031a12.12.2026.12.11.03.25.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:25:56 -0800 (PST)
-From: Yingjie Wang <flashhhhha@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	linux-block@vger.kernel.org
-Subject: [PATCH v2 2/2] null_blk: lock zones before closing them implicitly
-Date: Fri, 11 Dec 2026 19:25:45 +0800
-Message-ID: <20261211112545.962922-3-flashhhhha@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211112545.962922-1-flashhhhha@gmail.com>
-References: <20261211112545.962922-1-flashhhhha@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GPU9Y4X0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796990241; x=1797249441;
+	bh=GghNDjD42Be1ULEdiCTzx3vOOX2nn19cRMznBtVx/U4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=GPU9Y4X0T5f1vXViV9BYtjY0f46FIb3iP6IqcN0jnOVpeaIfsx2z22XMJzghrvh6r
+	 2+b9lg3lNbUZc8YeCscWYNXUncwOk+vDefRs2khOOWrGNuNr4Ymxl/gEfQb/ZvdXdb
+	 G8auv3KdQ8YQ4rWn5+dqV1u1lkteoYTuYrs/UX2qMH/IncRDDGz490RdibM5f9qnrR
+	 lYEL2JVMSDgX5Gr+QktNNzVW03O54zYJfHeLMdhD8jO21hnRP0FqcDPxYsGdWeBB+M
+	 DlXny2gHUtOcIQvN9Vp8MjOD+aONl1FyPrg0hucKPWk/A1HpnGLJ/vhTsRQ/gfyXol
+	 kEaV4PseEFe+A==
+Date: Fri, 11 Dec 2026 09:27:04 +0000
+To: =?utf-8?Q?Roger_Pau_Monn=C3=A9?= <roger@xenproject.org>
+From: faycalbaklouti <uugzozefng@proton.me>
+Cc: Jens Axboe <axboe@kernel.dk>, Jiri Kosina <jikos@kernel.org>, xen-devel@lists.xenproject.org, linux-block@vger.kernel.org
+Subject: Re: [RFC PATCH 1/2] xen-blkback: make the halted-ring wait freezable
+Message-ID: <179698119360.1607380.484291333233126350@proton.me>
+In-Reply-To: <axu6PdEqHoXHDX8a@Mac.lan>
+References: <179697602708.1478284.7239849330416841768@proton.me> <179697602708.1478284.8174483922264450108@proton.me> <axu6PdEqHoXHDX8a@Mac.lan>
+Feedback-ID: 238960084:user:proton
+X-Pm-Message-ID: 3dec56402e2c4d2250704a321596d3c4919a794e
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -98,167 +64,71 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When a zone needs an open zone resource and the open zone limit is
-reached, null_check_open() calls null_close_imp_open_zone() to close an
-implicitly open zone. This is done with the zone of the command locked
-and with zone_res_lock held, but without locking the zone being closed,
-although the zone lock protects the condition and the write pointer of
-that zone. The zone can thus be closed while another command holding its
-lock is changing it.
+On Fri, Dec 11, 2026 at 09:54:21AM +0100, Roger Pau Monn=C3=A9 wrote:
+> I got no cover letter I'm afraid.  Regardless, I don't think we can
+> take a patch without a SoB.
 
-For example, a write to an implicitly open zone keeps the zone locked
-while it processes the data and advances the write pointer. If the zone
-is closed in the meantime, its condition becomes CLOSED and
-nr_zones_closed is incremented. If the write then fills the zone, the
-zone becomes FULL without nr_zones_closed being decremented, and the
-count stays elevated after the zone is reset. With zone_max_active set,
-writes to empty zones then fail with BLK_STS_ZONE_ACTIVE_RESOURCE.
-Similar double accounting is possible when the zone is being reset,
-finished, closed, or set read-only or offline. KCSAN reports this race on
-zone->cond (null_close_imp_open_zone() and null_zone_mgmt() are inlined):
+Sorry, my mail provider held the cover letter back. Here it is; it also
+says why there's no SoB.
 
-  BUG: KCSAN: data-race in null_check_zone_resources.isra.0 / null_process_zoned_cmd
-  write to 0xffff888009a0aa84 of 4 bytes by task 144 on cpu 2:
-   null_check_zone_resources.isra.0+0x2e4/0x350
-   null_zone_write+0x671/0x840
-   null_process_zoned_cmd+0x76/0xe50
-   null_queue_rq+0x4c5/0x780
-  read to 0xffff888009a0aa84 of 4 bytes by task 145 on cpu 3:
-   null_process_zoned_cmd+0x1e4/0xe50
-   null_queue_rq+0x4c5/0x780
+Patch 1 fixes a case where suspend cannot freeze the backend's tasks.
+A ring thread that halts after a bogus request index waits where the
+freezer cannot reach it, for as long as that guest stays connected.
 
-Fix this by locking the zone before closing it. Since that lock may be a
-mutex, and its holder may be waiting for zone_res_lock, only try to lock
-it, and skip the zones that cannot be locked, as well as the zone of the
-command, which is already locked. If no implicitly open zone can be
-closed, fail the command with BLK_STS_ZONE_OPEN_RESOURCE, as a device may
-do when it does not have enough zone resources for the commands it is
-executing, instead of exceeding the open zone limit as was done when no
-implicitly open zone was found. A write, or a zone open or finish
-operation, that needs an open zone resource can thus now fail when all
-implicitly open zones are locked by other commands.
+Patch 2 stops idle ring threads from waking up 10 times a second.
+They sleep until a request, a grant expiry or a kick.  One 100 ms
+poll for the whole backend now detects resizes.
 
-Fixes: aa1c09cb65e2 ("null_blk: Fix locking in zoned mode")
-Suggested-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
----
- drivers/block/null_blk/zoned.c | 56 +++++++++++++++++++++++++++++-----
- 1 file changed, 48 insertions(+), 8 deletions(-)
+Tested on bare metal (Xeon E-2386G, Xen 4.19.6), dom0 as backend on
+Linux 6.18.64 (Qubes OS 4.3), 17 idle guests, 80 rings.  Stock and
+patched modules came from one tree and were swapped at run time, two
+alternating runs each, five 60 s windows per run.  The first two had
+guest boot I/O; mean (min-max) of the other six windows per module:
 
-diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-index 3d78fa01c62..827f7680b9f 100644
---- a/drivers/block/null_blk/zoned.c
-+++ b/drivers/block/null_blk/zoned.c
-@@ -50,6 +50,29 @@ static inline void null_unlock_zone(struct nullb_device *dev,
- 		mutex_unlock(&zone->mutex);
- }
- 
-+/*
-+ * Lock a zone while the zone of a command is locked and zone_res_lock is held.
-+ * The holder of the zone lock may be waiting for zone_res_lock, so only try to
-+ * lock the zone. For devices that are not memory backed, interrupts are
-+ * already disabled by the lock of the zone of the command.
-+ */
-+static inline bool null_trylock_other_zone(struct nullb_device *dev,
-+					   struct nullb_zone *zone)
-+{
-+	if (!dev->memory_backed)
-+		return spin_trylock(&zone->spinlock);
-+	return mutex_trylock(&zone->mutex);
-+}
-+
-+static inline void null_unlock_other_zone(struct nullb_device *dev,
-+					  struct nullb_zone *zone)
-+{
-+	if (!dev->memory_backed)
-+		spin_unlock(&zone->spinlock);
-+	else
-+		mutex_unlock(&zone->mutex);
-+}
-+
- int null_init_zoned_dev(struct nullb_device *dev,
- 			struct queue_limits *lim)
- {
-@@ -270,7 +293,17 @@ size_t null_zone_valid_read_len(struct nullb *nullb,
- 	return (zone->wp - sector) << SECTOR_SHIFT;
- }
- 
--static void null_close_imp_open_zone(struct nullb_device *dev)
-+/*
-+ * Implicitly close an implicitly open zone to free an open zone resource for
-+ * the command on @cmd_zone. This is called with @cmd_zone locked and with
-+ * zone_res_lock held. The zone to close must be locked to change its
-+ * condition, so zones that cannot be locked immediately are skipped. If no
-+ * implicitly open zone can be closed, fail with BLK_STS_ZONE_OPEN_RESOURCE, as
-+ * a device may do when it does not have enough zone resources for the commands
-+ * it is executing.
-+ */
-+static blk_status_t null_close_imp_open_zone(struct nullb_device *dev,
-+					     struct nullb_zone *cmd_zone)
- {
- 	struct nullb_zone *zone;
- 	unsigned int zno, i;
-@@ -285,6 +318,9 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
- 		if (zno >= dev->nr_zones)
- 			zno = dev->zone_nr_conv;
- 
-+		if (zone == cmd_zone || !null_trylock_other_zone(dev, zone))
-+			continue;
-+
- 		if (zone->cond == BLK_ZONE_COND_IMP_OPEN) {
- 			dev->nr_zones_imp_open--;
- 			if (zone->wp == zone->start) {
-@@ -293,10 +329,15 @@ static void null_close_imp_open_zone(struct nullb_device *dev)
- 				zone->cond = BLK_ZONE_COND_CLOSED;
- 				dev->nr_zones_closed++;
- 			}
-+			null_unlock_other_zone(dev, zone);
- 			dev->imp_close_zone_no = zno;
--			return;
-+			return BLK_STS_OK;
- 		}
-+
-+		null_unlock_other_zone(dev, zone);
- 	}
-+
-+	return BLK_STS_ZONE_OPEN_RESOURCE;
- }
- 
- static blk_status_t null_check_active(struct nullb_device *dev)
-@@ -311,7 +352,8 @@ static blk_status_t null_check_active(struct nullb_device *dev)
- 	return BLK_STS_ZONE_ACTIVE_RESOURCE;
- }
- 
--static blk_status_t null_check_open(struct nullb_device *dev)
-+static blk_status_t null_check_open(struct nullb_device *dev,
-+				    struct nullb_zone *zone)
- {
- 	if (!dev->zone_max_open)
- 		return BLK_STS_OK;
-@@ -319,10 +361,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
- 	if (dev->nr_zones_exp_open + dev->nr_zones_imp_open < dev->zone_max_open)
- 		return BLK_STS_OK;
- 
--	if (dev->nr_zones_imp_open) {
--		null_close_imp_open_zone(dev);
--		return BLK_STS_OK;
--	}
-+	if (dev->nr_zones_imp_open)
-+		return null_close_imp_open_zone(dev, zone);
- 
- 	return BLK_STS_ZONE_OPEN_RESOURCE;
- }
-@@ -355,7 +395,7 @@ static blk_status_t null_check_zone_resources(struct nullb_device *dev,
- 			return ret;
- 		fallthrough;
- 	case BLK_ZONE_COND_CLOSED:
--		return null_check_open(dev);
-+		return null_check_open(dev, zone);
- 	default:
- 		/* Should never be called for other states */
- 		WARN_ON(1);
--- 
-2.43.0
+                               stock               patched
+  wakeups/s per ring thread    9.621 (9.615-9.633) 0.020 (0.006-0.045)
+  dom0 context switches/s      1938 (1865-2002)    546 (522-575)
+  physical CPU idle entries/s  2892 (2737-3106)    1577 (1504-1639)
+
+Over all ten windows per module, the first row reads 10.70 and 1.00.
+It leaves out the new poll (10 wakeups/s by design).  Xen reports no
+package C-states on this CPU, so I have no power figures.
+
+Both modules also ran, once each: checksummed guest I/O, 10 attach and
+detach cycles, an HVM guest with a stubdomain, an online resize and
+parameter writes on 16 idle rings, memory pressure in dom0 and 100
+reconnects.  All checksums matched; dom0 logged no warning or oops.
+
+Patch 1: after a test frontend published an out-of-range index, "echo
+freeze > /sys/power/state" with pm_test=3Dfreezer failed after 20 s on
+the stock module (1 task refusing to freeze) and completed with patch
+1 alone and with both.  A reproducer is available to the maintainers
+on request.
+
+Not tested: a real suspend (the server has no S3), lockdep, KASAN, any
+run on mainline (only compiled there, W=3D1, x86-64; mainline's driver
+has a barrier and a device reference that 6.18.64 lacks), 32-bit,
+frontends other than Linux.
+
+I can't add a Signed-off-by to these: I'm an anonymous reporter, and the
+kernel needs a known identity. If you find them useful, please take them
+over under your own name.
+
+The patches, their changelogs and the tests were written and run with
+an AI coding assistant.
+
+faycalbaklouti (2):
+  xen-blkback: make the halted-ring wait freezable
+  xen-blkback: don't wake up idle ring threads every 100 ms
+
+ drivers/block/xen-blkback/blkback.c | 178 +++++++++++++++++++++++++---
+ drivers/block/xen-blkback/common.h  |   9 ++
+ drivers/block/xen-blkback/xenbus.c  | 117 ++++++++++++++++--
+ 3 files changed, 274 insertions(+), 30 deletions(-)
+
+
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
 
