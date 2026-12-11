@@ -1,102 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797003186;
-	b=iP08RE6Q85FrfK9MbFC7cYjswk1TUM+Q7Xqjk67gZ7tkrNf2JtWFsld9exO4azeFaxkJ
-	 kmxfoJI5gMJKsHwYDh228KxL4SagGbH+xvkccUfQcwW2FHzRxbeObSuEhdOX84rqPwCWg
-	 KFTrYB+wtQ/KzAVufQqq2gSKvTfEmidiCJyKGJCmEoMmLHjFWz08m2NhnMPWXMfK8Ro5a
-	 DdJqmIAWlPjjDHCGg0CeqIpES+85zon/9RC+BKMIZxIKBfySrNRqP3tWpfVOEk5pPRLQU
-	 44CWmgWNNPcU3btblM6EaLxc5QELk/gdnF/w/KcrvY/45DUnMwDv4Dhf+r8IH2v+t1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003186;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
-	b=a3I5zc2sjnxJVwiuSKSt8OVCGRTlfNL59ZB/J66/BE52r/bgqik40e32/J0FFG3PTEWO
-	 EZM7rjJGVgLgTmambA+Aj7JVRu2GXZLNKGf0RJ8U12icdKFL9/2YQXCcBXqTiMeoOPpzu
-	 YGXw9r1yeXm6hcBthbNocHlpFx0qYeEab7La5rjYboLJWdmRXbR2s8SW8CpNECYg+pp78
-	 XNqPWT27iQIYTbhtQAc1oeK9GyLwhDMHNkRncizYuMH8srPpS7WvauHs3TQcueZffpSuS
-	 pDILgK/l6EsDCg9YcQLrb/Me6JnKPqiVP0s2wDuDAH2n4uuwA7fO78JNx4HwBm1uJYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F1Blg80i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797003223;
+	b=ewwcZrnBhlYXSlvSykz675Hwrxvd88xDAsPimKysEedmfQ0Q2ZmvoOsavQeUptUt6Xhr
+	 bWonYccOSL3S+xANIlR9QPiCvYA1ZjNR4nm86lypbbnYUeOe06fytS91pla9W6lLY0Y1D
+	 Sfpqv1HPjwE44xeFi4/ddnM3Dsj9PefKeAPtlhzIGeR7rkS/xriwItFkBmzM5YYhXjdio
+	 swgwZM+eVkKCxZzta3iPsU+EZhC7B0rz+0nHvfThG3btZ8exRX0VV837ZACvwishUESWj
+	 1DZ2xfs/Y30MoTzVrg6oVGXLIV2rvDxqml4JW69WbjDPUOxXPB+/9SnWn6nCwMeOwYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003223;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=8bkv74smeNXHuJEpk48Ba4uuUH584iPw3ROw81uGKv8=;
+	b=W5Wth/ytdRJ3hD3qfo5/8XevaMTM1AHNTi3YXb9Nnw4In4+MWngD1gz7w896492Ib5Np
+	 pekj095BpF2eENlwDHN3sXcN+mPtaUjEVBcb269olc/GjcQrLrE4D/hh+T909B30AAZRx
+	 F7Ppmb4yqnec0hNeYX8ou87Zvsf1d3WurYmtmi+cd9NogCOLzsIJ+jyA4LHu0OlrcVwrg
+	 pzwIhs+MTwS5OaP67Z4biIJHWdQTK4ozw0DSBgNwXcUsDXSf1nDvv5rOls7QAsjlcLdsS
+	 WLNtapuZdOTjCkSY27lRw3xZ0MYibPhmFmCGoz2/V2ieGm2YPg/+dG0r90OjeMgjGTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OXDFNpkF;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CA7606A325
-	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 15:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7CA7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B413606A336;
+	Fri, 11 Dec 2026 15:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B413606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F1Blg80i
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so1223834a12.0
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 07:33:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797003184; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mdgRb6WurYj5e+z9fIeMrAev5s9a2swwF8LBqINVsPEXQAFJSbMnqtYltHhC7/Ckc8
-         pNleD08o1wzVHHYw/U3ASubE/BCtNAxi1TBoFaYG36QkHRP981/+Rl1eEKFwLLjS55bh
-         zH64vabaFomBCX8VUwT3OeQcgo0ieRT7dkTrg09oUNkgydRsvkAADXdyA+DEnpjbZvvR
-         fR4NQTqFWw7RFVP1s/Z4WgE7N6HyMgXEpb8LTRb1fVqLzW5/mggBagh8embWpNWikBoe
-         WVLm8OpKQ/nUrnAy0lWtl/GUFkw5kPBFAL6OIM0RcifB0dxWvOM1odQV90PtIhVRXwb6
-         Ewlg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
-        fh=JndbVAY7LyudlZD9fYWsTAkgMRk/NBS7/QN4vD2EyYQ=;
-        b=ezLtJwNbzc8Rg99S2YatDsnbAxrP5QPC20iknuSrFVBRlt18PSgoh/CkUUUCr8yohC
-         o+c9izxj+S+S5KNJTLC/n/f1Heu8heMqh71DYAea6U6kuguHYNgSKRWWrdlBX/wRKe/l
-         O/AY0Xfct2HZHX9PYFo9yEiX4KOAd3M/K+DMTB+VowhIRvJvsTwYKMfd3Qa2fNddhdzt
-         TWI4nvoOd+EOdARuLYQ0ZNyEr6IUIKgZon4I6eiF2uyfb6lPJTYHNjYidNuDqdhTAuBd
-         lnAhfRNxaxuDguSSJ94+q9+kHgo4amtPCv7pQguR3N4OvJNnA1kkbzQEATu1kB/ORsuH
-         3Lzg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797003184; x=1797607984; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
-        b=F1Blg80iZFR8pzuqWYTeyOja/RJafKBOt/ibgM6YLtZWOc02R247H6vKj5Fk9tzEtW
-         CHTUVmTAcpMhB1XGdBPulmC+Qe9zJfZAKKd2sq3rVd35i84ZbqTVArIKpKUHUQuPYHo1
-         r/zHNMNITXaZ/RX3im7f51v8L5V/e95Z/10vYykXLsHdNVzMOraBOPFU3wnlrIPY2GGo
-         K4c0REyVy+Dg7DdEQfwqc5i+NUiZgauLZx/9kypA2dpSr/ZSZAjwp4MYPcC0m473GWzl
-         /+F6FkgBC97eA1jETPRJ/340eTF0+tgKDz2q2tPg2GBhfx9OWZD2JzZ0A5WQvOqU4zxQ
-         cbww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003184; x=1797607984;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9XlZAHyylIGN1OSfYZGOOnYteMr2vmqi7rbbwkKnrhw=;
-        b=gHePvAEuNUv0qzpJoBRMQJP/3JgL+i9H11eVCHuRDUSA293c3vCefJLi5HMlF91vgO
-         VKZRRblCnR5Hjwwi4ZqhU/ABUH0YgsK0gVn7080IYDqHF6gcSoIbxEVQvc3BzHNRFgUo
-         M6BwdHtObBU2PN5POhuWPGtB728jLUpl7DMGlfmh9GudKLiD2SVMsT2XCFXP1U3uIRRd
-         3c7ayDXm423hxCiDY0Sw1fmabM1JSSa8ty8MBUsZPME7D1nlu0HcRCTy+Iwr5EqyqMck
-         3/UX8JHQYMt1QIxdgWbwYykL2e9MOClZlaiYd3iJAaDipG1czWU7B1byXEg1REtPNmYB
-         e4mw==
-X-Forwarded-Encrypted: i=1; AL+hErHp3r72bvvjgLmwm+bKo6XF9kx4wucVokGyE4iFrQ8fdNGlziokvtX1mExIiYvFsHe0qCFMeQHibhjs0g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ebmukw2U15ETXcqV9n+u68uaJqcsFMNADnyvI5uIHZhs/KW/0
-	wCxoUYW0b5hMH4Ka+n/F+3dahCEJICXhVTJp8Ou+JqlPqiA+SNyQ4pu1J99u8xu5Wt5kvlXNov5
-	cAmzqP5TeKEbuswNzLCHOgbtYt7hCN3gL9pNLO3lR
-X-Gm-Gg: AZFdTZeJFnxDrDdx/bbxOGd3QhBByC3DoNn+mH9Ps9Nxl/SCfv1rhwXJcMzv41ziUBz
-	Ebt5SJnfZzxUTa0F0LgUVfx+FdYrfhwmdBbkwZTpuIDIDZH1cIETdVfhUUFcJXiQ7SBDcDo98c/
-	730swAXUtjwj4rAVFyfqbdDUiw33Kk3RdI6BMwep7ts5AbLYVJh0rqYVW6g4d+zoHPRQmLY1/kR
-	bXeNJY0qDgt3AkzoJwaY8F9LrRUKIm0JWkg+TKp9gMiuIN0xEYLFf01xcKP9P+56uq3VgcsR5//
-	bZcFxC5zFFoosooAyZEEhWqNSscHoUVpwuYTKcxhN55szQPpshRRDFDyMsGw/XYrbH0VnrGl5t4
-	3MGy+nv9VAbk89f4zg3XDewjOBxwYusbIPtCtR7Bwx0kmLM9mnETqPej/2tXlWhjlYkeX0OzKao
-	ZXE5KejzhlsM7MuhEAWEXuojJ1xjxzu0tmYp4rxem6TkRHQ5qW2vAv9Bc5MNZTygcsoItqsddSa
-	/2aegQHOH/iOal9BKjSpDEicH93FDPEtmc4lsaTki4pTsJAGNpOpILh
-X-Received: by 2002:a17:907:1a91:b0:c4d:2f6b:435 with SMTP id
- a640c23a62f3a-c55d1145e06mr243311166b.18.1797003183654; Fri, 11 Dec 2026
- 07:33:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OXDFNpkF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=8bkv74smeNXHuJEpk48Ba4uuUH584iPw3ROw81uGKv8=; b=OXDFNpkFyOOVI4u7HbphKeEyT2
+	C9BTTI3G0FPZup3+jSU+arCTfw9T7kOOZ8g/tco2G9D/3ra+38532rwdx1kHNdD+BXbB9hKgIuQIw
+	v7E7DOimU9XXfcqsE+qBCSH2cqPXksiE340vnnfdBjc10bd84GAnlQVegWZ2enhKuH4LLntXphQ8X
+	rW4E2mxw9pgOcmPpE1AR8lIJo3vMYX0D/2MtzhmhiK9P10uOxRVeZGT33yZ4RTeZJToq+vAfXmQSC
+	/qcYcCQC5q9l22+Ngfdc6gYztWdNrc06ZDZyPPQ9SYA2aibET2rHriqDXZ6V01PQqhbMf41Nvt/Kz
+	95uPTzZQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc2cv-00000001AqA-2tnS;
+	Fri, 11 Dec 2026 15:33:41 +0000
+Date: Fri, 11 Dec 2026 07:33:41 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Kevin Wolf <kwolf@redhat.com>
+Cc: Christoph Hellwig <hch@infradead.org>,
+	Alberto Faria <afaria@redhat.com>, linux-block@vger.kernel.org,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>, Paolo Bonzini <pbonzini@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	virtualization@lists.linux.dev
+Subject: Re: [PATCH v4 1/2] virtio_blk: add fua write support
+Message-ID: <axwX1dvKab1x1_z7@infradead.org>
+References: <20261211070740.318433-1-afaria@redhat.com>
+ <20261211070740.318433-2-afaria@redhat.com>
+ <axujrDXX0Srp7jPS@infradead.org>
+ <axvSqxORcep7KnD5@redhat.com>
+ <axv4JbaYqR7zVOT3@infradead.org>
+ <axwMrN-zyFmT3WfU@redhat.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -106,95 +75,19 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com> <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
-In-Reply-To: <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
-From: James Houghton <jthoughton@google.com>
-Date: Fri, 11 Dec 2026 10:32:26 -0500
-X-Gm-Features: Aa3M54rLwQmb2uP-F6HoUOIM-gJLZPjvobrJ2xVT-fVDfcC_IBYqb-kTx2tAHuE
-Message-ID: <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: David Laight <david.laight.linux@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	Christophe Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)" <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axwMrN-zyFmT3WfU@redhat.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wrote=
-:
->
-> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
-> >
-> > If we could make "runnable without an mm" compile-time enforceable,
-> > then I could get behind the static analysis argument. might_sleep() is
-> > a useful preexisting analogue. If might_sleep() could be made
-> > compile-time-enforceable, then we could make the current->mm check
-> > compile-time-enforceable too.
->
-> I think I'd also prefer a compile time option here, but perhaps
-> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
-> turned off in distros and mostly used for debugging, while
-> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
-> and by kernel/configs/hardening.config, though the default is off.
->
-> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
-> itself, as both the current->mm check and the object size check
-> deal with runtime detection of usercopy bugs that can lead
-> to data corruption.
+On Fri, Dec 11, 2026 at 03:46:04PM +0100, Kevin Wolf wrote:
+> In the process of the standardisation, that's only fair. You could have
+> made that point when the spec change was under discussion. The RFC
+> patches before spec finalisation have been sitting on the mailing list
+> for long enough. That period is over and the spec change is done, so
+> you're a bit late now.
 
-Putting the new check behind a Kconfig (that generally =3Dy) makes sense.
+Then let's wait for an improved v2 spec for Linux support.  This
+version of the spec is simply broken and mismatches what all three
+major specs with FUA support (SCSI, ATA, NVMe) do.
 
-CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-on failure (and its checks are more expensive). I think many
-production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-want the new check.
-
-So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-EXPERT, default y, in security/Kconfig.hardening) is probably best.
-
-(To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
-which adds the current->mm check to the nofault helpers. The nofault
-helpers are meant to be callable in any context, including without an
-mm. So the check must be there.)
-
->
-> > +static __always_inline bool uaccess_should_fail(void)
-> > +{
-> > +     return uaccess_without_mm() || should_fail_usercopy();
-> > +}
->
-> I'm not a huge fan of mixing these two concepts here and think
-> keeping that in the caller is more readable:
->
-> @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, u=
-nsigned long n)
->
->         might_fault();
->         instrument_copy_from_user_before(to, from, n);
-> -       if (should_fail_usercopy())
-> +       if (uaccess_without_mm() || should_fail_usercopy())
->                 return n;
->         check_object_size(to, n, false);
->         res =3D raw_copy_from_user(to, from, n);
-
-I agree. I'll fix this.
-
-Thanks, Arnd!
-
-James
