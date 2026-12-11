@@ -1,58 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015405;
-	b=cMD/L7zllgJP5Geey+36DQLRjLTEph6z/fg435OGcqv2PcT2GPdYPCSSQAPHfAZIIynZ
-	 kuIqyTV5WRV6HEXS0WB3yRU9cLSKZHa6g76AvGXleHnwUVz6cieYOMYJICOqO9ggYqzJ4
-	 uLq2yC8KgEgMIW368sRFCWHvXU4lDOFDgmDobhH/3fcNcPlKjH4957XPSb3q26lNd4kcu
-	 q7GuCvnR7HLimd2p8G86mYSzaUlmaihtXQN4lABdxK7sfWPhRLXqALrcvxpYUAkLuJuq1
-	 WrjJqLWsVzpQlW4M2wigcqV6oJvYKtdOtt8Bj8K/rannW50ftQVif9WUb0sjQU9HZKw==
+	t=1797023787;
+	b=QZNgnAk9//AA+9Zx62m/ek2LUoVUzoNok92oE2PYhHjzo1imoaYR4woDby/vUuE9YfTt
+	 gybwmdzZfsQuRMsW5L0QvKotB0BBuX7Kf+9lvlBct8WLx5SzeLwnA67cu7grK4bNwmK5V
+	 DHV9+N19lpkkI9nEQhNX+dNGSBb3UccqlYARbFaBWuKpdOOOAIwEyAm6d4Dnlua2Q/FYk
+	 P6EI7MtdClc7rXSDWUrz6Gxr4cJ8pP96D7s6IutI2OLchHdvgenQ3SmGIcUxFk7eIsSx4
+	 vmSKOeazPYUKQx73s/0E5eHuQOCOgnPIhspoeYANXNwmMaTmqosYJyi3ASLGzJpHfbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015405;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=3IgNRe0O+GFDm1OsDfk24CmlmpqDPBq3tIYzbGqcmLQ=;
-	b=0iCPM7HwjkOaDItku0gZn0FFlPI3pJEl1Ql+j0hcVywqIlLL+Mt4KcALXdl6D2741iqx
-	 /9shGrtj3iQaCNU2PSuGdroEA0q7hjGhhcrIXOW8A/oq6USQzbhTOEiwJPXicPGB9cwBC
-	 ybPz+mrMOgqNZv+k/U/ClYanVcQREr2MKXfUS6etu3VDIqKNrkg/irBSrG2/mGP7XH/bs
-	 J7M9hL9yvaJmgDijHrPgOWSt7q/5gqaVc4hXKWYZhyYjMwKQLsFa1Hd4HX0gQO1HKO7ZD
-	 oSHr6ZvcYJ1FWJiF+8KjZ1guYVmelBvB4lRmjciycMnsa/8D6gn6jphnSkl6RbHadWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=WDkIjErTEqZJPSwEMMmEaeJSP+7nx4tSg8KvlcfhbFs=;
+	b=uvTqra0LWtplwu2cpVv0EU3un8etkYHXCLJAuRCnYNEAbq74Co7XWeTXhxy+SOwVPlwu
+	 qiQKXpeyAznQyw96IFFj4OoZmAfpe8CsWpxhwOBCblPmH6ChZ9hEFnOdOTAWhUGBh9RY9
+	 aKpDykKBp1QX8+BEhrP8xoxYA8rcfXXLN/1UngfzR+vjJ7XpFofiqEHCKuRYe2Vh8eAxD
+	 tUPbyIEKvJG43/ivngpLjJMqAkJUJwz1XV2e6jQ8BvpwNQK2t+jTt3Mp9RGtDkG9Cvbu5
+	 zvZ9qkrcFPaIkQXsfUqaak4W8mTiapdrilP2EFJ8VWTqT9HGu5oPI6Kmm44Lxy4E3Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Wzjageqo;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EB4606A31D;
-	Fri, 11 Dec 2026 18:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EB4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jmJhL0By4zKpCp;
-	Fri, 11 Dec 2026 19:56:34 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: axboe@kernel.dk,
-	linux-block@vger.kernel.org
-Cc: bvanassche@acm.org,
-	ming.lei@redhat.com,
-	linux-kernel@vger.kernel.org,
-	syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
-	Brahmajit Das <bdas@suse.de>
-Subject: [PATCH v3] block: release freeze lockdep maps before the freeze state can change
-Date: Sat, 12 Dec 2026 00:26:23 +0530
-Message-ID: <20261211185623.994444-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1a109b2a-e5d0-45a2-bb9c-d8afde33b9c5@kernel.dk>
-References: <1a109b2a-e5d0-45a2-bb9c-d8afde33b9c5@kernel.dk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B14606A31A
+	for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 21:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Wzjageqo
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1995290c88.1
+        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 13:16:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797023786; x=1797628586; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WDkIjErTEqZJPSwEMMmEaeJSP+7nx4tSg8KvlcfhbFs=;
+        b=WzjageqoV4yfArc3EBzOp4sgQ0rhKn12N+VB/RuoRyke4IF2AqB0Y47Qyuq75K7iqa
+         8v/7OMhXRQ3/RMjzYa2jKsDV0trUSbv0QH1t/QSTg/rd8S8OLscnHfiZREsEXhVhMXiC
+         Zbj+u1TrpvfNqgjr7unQekT13Sm10XJYgIviLeoq8NwTrkZnUqBjgw676319M89K7Smr
+         HfcjFF56K2xwQJZq+lFZYT3GLF1WaUPb8uDEdHZTlyOSSInz0i3C3nRDVYLuY2JArROt
+         ZEzwfNiVihgx2tOlgTlPuMbPWB70fDUUuW3zlHGivtizLUy8pc0l/qDC/Dhq4Q06xI8z
+         whpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797023786; x=1797628586;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WDkIjErTEqZJPSwEMMmEaeJSP+7nx4tSg8KvlcfhbFs=;
+        b=U+ftj2nWHLbPwAkTM3elIA3vQ0G6qZb5nG77m7YXwq/8sZOp6H1lzPIybD53jweoos
+         arPnVZGHb4KBWGEn8VQFeZxoAOTMt7sGQpWYeFhsJc5DiIPtCLVvdCQ7a5F6cB8vwPN5
+         cEFaDyr9OJdhsyTxF7q8AWhc8QD4MED+5FXgIqARCnsYWUgqSILwxIvRJWM9Pwsfc1n2
+         HcOpHcGP6N9QUDtW3aV8Bvt8O/lbCRnLHy1i13YN1czp+s42h45qucPUnSluFWIaB4jM
+         hheDQNxwFFh9KAErAOFYftCQZ48nzndsPupZq6z7FuNsm/K+U4xvda6PATwQ8XQ3soHq
+         MYtw==
+X-Gm-Message-State: APuU4Z9tM9CfIZ4ozFG8ZVrnEXs3jdmzFW6R9gHg2P/mgps8a7FO2C+L
+	Fa5JIL/Enimx0Qg3l2k8SwZNpK/jIP6sLYJMGne56KVtv1Mhiqwm37d+QNqmDNHPSVw=
+X-Gm-Gg: AZFdTZdIz3uAMtb8UUSk+ZFGlWw5VI/vO77QQw1ccuhZHjzvE84w+UaY4hY2VHF/xN7
+	CCYte4oml2AbPDP2IwbIrvXO3ct+opZz19c8YbCPUyOJ8ozyUlQrrkA+Ns4EepFu4Jb/g99M6fG
+	jh0j/MLiyLBgJ4so41JPkQShOzw3vMRn4o5CqnnWl3744ZB+AJQR3JMojEhDjmfSfO11YkdpaGp
+	DY26sbaRVPfuT3RihyKPd9ottFT8h//5MkT84G6v5mdvUSKUX03+ibW9vm5rkQvMjGWCEEes35a
+	p7RabarcarM/iN1s9Bn7GVxjJOR65jyyhPY1h4w/zFlj26sk40lnswBYXWuPiUh5RXgCVYT+Cxe
+	SBm/PlQTBwZWK1kpk6StmwemDdbRXOD5wezv9xCzqJJpw7303DjTYif2ITrH/LCaF6iKvBVzeze
+	tqKtcdg2D6yyTAr3BzbFXqFTC3M22nrlwjlhTzjWJmDFNVuFT8n3ggMeXJSLH7ul4Qts9iwVUT1
+	45XtVZQMBpKGZa9dwUujz/EPF6F9rWPE+zmSj+iTh1dgZzJg4yiq+2HSMRm9zVT134R44EWaiE2
+	rRvrwNH+CT+rZoisEy9A/kqQET3O6YUZCAB1kRP0GV69cy0AU49g/IRQRIWjhCdjgOxXCYYWxjV
+	O7031oVQP2dec9eMz3cHyqU3SyNPdWzt2Izr1GI5cx0gw94a5
+X-Received: by 2002:a05:7023:c9dc:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1b6195bf0dcmr1755892c88.22.1797023785884;
+        Fri, 11 Dec 2026 13:16:25 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6204e5279sm874808c88.10.2026.12.11.13.16.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 13:16:22 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Ville Baillie <ville@vmb-tech.com>
+Cc: linux-block@vger.kernel.org, bvanassche@acm.org, hch@infradead.org, 
+ Christian Brauner <brauner@kernel.org>
+In-Reply-To: <20261209092903.806836-1-ville@vmb-tech.com>
+References: <20261209092903.806836-1-ville@vmb-tech.com>
+Subject: Re: [PATCH v4] loop: retry short writes
+Message-Id: <179702378023.371922.12242036433883754245.b4-ty@b4>
+Date: Fri, 11 Dec 2026 14:16:20 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -62,191 +97,31 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jmJhL0By4zKpCp
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: Brahmajit Das <bdas@suse.de>
 
-blk_unfreeze_release_lock() decides which lockdep maps to release from
-q->mq_freeze_disk_dead and q->mq_freeze_queue_dying. They are recorded
-by blk_freeze_set_owner() when a freeze starts at depth zero.
+On Wed, 09 Dec 2026 09:29:07 +0000, Ville Baillie wrote:
+> When writing to its backing file, the loop driver does not correctly
+> handle short writes. If the backing file writes fewer bytes than
+> requested, loop can incorrectly complete the entire block request
+> successfully, resulting in silent data loss.
+> 
+> Commit bc07c10a3603 ("block: loop: support DIO & AIO") introduced an
+> asynchronous completion path that did not handle short reads/writes
+> correctly.
+> 
+> [...]
 
-blk_mq_unfreeze_queue_nomemrestore() reads them after
-__blk_mq_unfreeze_queue() has dropped mq_freeze_lock, when the freeze
-depth may already be zero. A concurrent freezer can then start a new
-freeze and overwrite both fields, so the release no longer matches the
-acquire. syzbot hit this with device-mapper: TABLE_LOAD froze the queue
-of a not yet registered disk (only q_lockdep_map is acquired), and a
-concurrent DEV_REMOVE ran blk_mark_disk_dead(), which set
-QUEUE_FLAG_DYING and started a new freeze before TABLE_LOAD released
-q_lockdep_map:
+Applied, thanks!
 
-  TABLE_LOAD                           DEV_REMOVE
-  blk_mq_freeze_queue()
-    depth 0 -> 1, queue_dying = false
-    acquire q_lockdep_map
-  blk_mq_unfreeze_queue()
-    depth 1 -> 0, owner cleared
-    mutex_unlock(mq_freeze_lock)
-                                       blk_mark_disk_dead()
-                                         set QUEUE_FLAG_DYING
-                                         depth 0 -> 1, queue_dying = true
-    blk_unfreeze_release_lock()
-      queue_dying, skip release
-  return to user space holding q_lockdep_map
+[1/1] loop: retry short writes
+      commit: 59c18a860a4235e63f116fbf433b75121cf26737
 
-Release the lockdep maps in blk_mq_unfreeze_queue_nomemrestore() while
-still holding mq_freeze_lock. In del_gendisk(), release them before the
-queue can be unfrozen. With that, no caller uses the return value of
-__blk_mq_unfreeze_queue() anymore, so make it return void.
-
-The race for ->mq_freeze_disk_dead started with
-commit 6f491a8d4b92 ("block: track disk DEAD state automatically for
-modeling queue freeze lockdep"), and
-commit f6661b1d0525 ("block: track queue dying state automatically for
-modeling queue freeze lockdep") extended it to ->mq_freeze_queue_dying.
-
-Reported-by: syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0c1cc7a4dd90af186bc8
-Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for modeling queue freeze lockdep")
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-Signed-off-by: Brahmajit Das <bdas@suse.de>
----
-
-Notes:
-    This patch was prepared with AI assistance (Claude).
-    
-    Changes in v3:
-     - rebase onto for-7.5/block (v2 was based on v7.4-rc6 and didn't apply
-       because of the tag_to_blk_status() prototype change in block/blk.h);
-       no code changes
-    
-    Changes in v2 (Bart Van Assche):
-     - add Fixes: 6f491a8d4b92, where the race on ->mq_freeze_disk_dead began
-     - make blk_mq_do_unfreeze_queue() and __blk_mq_unfreeze_queue() return
-       void, since no caller uses the return value anymore
-     - __del_gendisk(): release the lockdep maps once, before the
-       GD_OWNS_QUEUE check, instead of in both branches
-     - fix the misplaced Signed-off-by (v1 had it below the --- line)
-    
-    v2: https://lore.kernel.org/all/20261211082547.447493-1-listout@listout.xyz/
-    v1: https://lore.kernel.org/all/20261209011211.670741-1-listout@listout.xyz/
-    
-    Testing: syzbot's reproducer did not trigger the warning locally in
-    ~47 minutes, because its device names leak after the first iterations,
-    so I used a small C program that races DM_TABLE_LOAD (empty multipath
-    table) against DM_DEV_REMOVE in a loop. To make the window reliably
-    hittable, both test kernels add msleep(20) for dm queues on the owner
-    unfreeze path: between the unfreeze and the lockdep release before this
-    patch, and after mutex_unlock() with it. With syzbot's config (v1):
-    
-     - unpatched (822ba3a89c78 + delay): "lock held when returning to user
-       space" within seconds; a debug check showed queue_dying changing
-       0->1 under the release, with the remover thread as the new freeze
-       owner, 287 times
-     - patched (+ same delay): ~16000 iterations over ~10 minutes, the race
-       path was hit at least 2313 times, no lockdep warnings, debug_locks
-       still 1
-    
-    v2 and v3 are build-tested only; the blk-mq.c change from v1 is
-    functionally the same. The del_gendisk() hunk is build-tested only; this
-    reproducer doesn't exercise a disk that doesn't own its queue.
-
- block/blk-mq.c | 22 +++++++++++++++-------
- block/blk.h    |  2 +-
- block/genhd.c  | 10 +++++++---
- 3 files changed, 23 insertions(+), 11 deletions(-)
-
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index b6b5012a644b..570ac53cae40 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -208,10 +208,9 @@ void blk_mq_freeze_queue_nomemsave(struct request_queue *q)
- }
- EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_nomemsave);
- 
--bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
-+static void blk_mq_do_unfreeze_queue(struct request_queue *q,
-+				     bool force_atomic, bool release_lock)
- {
--	bool unfreeze;
--
- 	mutex_lock(&q->mq_freeze_lock);
- 	if (force_atomic)
- 		q->q_usage_counter.data->force_atomic = true;
-@@ -221,16 +220,25 @@ bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
- 		percpu_ref_resurrect(&q->q_usage_counter);
- 		wake_up_all(&q->mq_freeze_wq);
- 	}
--	unfreeze = blk_unfreeze_check_owner(q);
-+	/*
-+	 * Release the lockdep maps before dropping mq_freeze_lock. Once the
-+	 * lock is dropped, the freeze depth may already be zero and a new
-+	 * freezer can overwrite ->mq_freeze_disk_dead and
-+	 * ->mq_freeze_queue_dying, which decide what has to be released.
-+	 */
-+	if (blk_unfreeze_check_owner(q) && release_lock)
-+		blk_unfreeze_release_lock(q);
- 	mutex_unlock(&q->mq_freeze_lock);
-+}
- 
--	return unfreeze;
-+void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
-+{
-+	blk_mq_do_unfreeze_queue(q, force_atomic, false);
- }
- 
- void blk_mq_unfreeze_queue_nomemrestore(struct request_queue *q)
- {
--	if (__blk_mq_unfreeze_queue(q, false))
--		blk_unfreeze_release_lock(q);
-+	blk_mq_do_unfreeze_queue(q, false, true);
- }
- EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue_nomemrestore);
- 
-diff --git a/block/blk.h b/block/blk.h
-index 851a1baf902b..8239e3f194f5 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -54,7 +54,7 @@ const char *blk_status_to_tag(blk_status_t status);
- blk_status_t tag_to_blk_status(const char *tag);
- enum req_op str_to_blk_op(const char *op);
- 
--bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
-+void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
- bool blk_queue_start_drain(struct request_queue *q);
- bool __blk_freeze_queue_start(struct request_queue *q,
- 			      struct task_struct *owner);
-diff --git a/block/genhd.c b/block/genhd.c
-index 251a5b07baff..490942020bee 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -772,6 +772,13 @@ static void __del_gendisk(struct gendisk *disk)
- 
- 	rq_qos_exit(q);
- 
-+	/*
-+	 * Release before the queue can be unfrozen: once it is, a new freezer
-+	 * may overwrite the state blk_unfreeze_release_lock() depends on.
-+	 */
-+	if (start_drain)
-+		blk_unfreeze_release_lock(q);
-+
- 	/*
- 	 * If the disk does not own the queue, allow using passthrough requests
- 	 * again.  Else leave the queue frozen to fail all I/O.
-@@ -780,9 +787,6 @@ static void __del_gendisk(struct gendisk *disk)
- 		__blk_mq_unfreeze_queue(q, true);
- 	else if (queue_is_mq(q))
- 		blk_mq_exit_queue(q);
--
--	if (start_drain)
--		blk_unfreeze_release_lock(q);
- }
- 
- static void disable_elv_switch(struct request_queue *q)
-
-base-commit: ac7f407c599c188600caccd98ea2c22233bfd7b0
+Best regards,
 -- 
-2.56.1
+Jens Axboe
+
+
 
