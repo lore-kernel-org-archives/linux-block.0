@@ -1,87 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092154;
-	b=xH6/XbjTUv1LlnUiCZjUGJVL3Ql6P6ZiaNI8KWiJDVdPjCFptyRFPtzULJ4MxkEmX4H7
-	 5YWj9ryC2ZTZCm/+XqR7z6QrvqfHVLmqRsI5e02zBWR2bKih4QXafuMLtjzCXilkY5Hgg
-	 nrVOL4NVY6JwzHzB0sFXTxvQaWb4MsbXCEOJNBFxS3Xc+QkSTcFCwkUfqL3gm601E7Bo5
-	 h039TzMKT0BR+v5O9chz0xdX8l1UQLxGDr7+r6KrWF4eJIdDe6qAh5pVZxXTM02KgDVNo
-	 HGPHdPIAUvku9VCEYmubTxi+AEawOU5qgMcNo2XyNgwbtmA6a3SsnMDgtYu5U1a2htw==
+	t=1797097195;
+	b=XXyps9+kJ66Rh+mlAeB3O3pmJfbpBXHYGda2ish/dme/+rjEhczaZHLmoPymUXMlkVwo
+	 DD0OIhsWPKyEVnPudekNJcIMg/oDQIAsjw+5zsM2xVelJ4igaiZwz2vSV7dnRhedfPSOU
+	 9cj8+fwend+u0bzuu8M0Kwu65dCXqkWnHVpooxq5zEkHpzmc9qfE+sMcuhMY8wqF7F3WQ
+	 HukDRDlFZSp1JxQ02j1rwZ/qNCJR0z1XMjQiwwFnNyxtUoDf2se/F0btCtpXEiCCUak+b
+	 +jQHvU/SGkGL8pJhVAUUOuWj4IOGrN9CJLXU8FnqnlkOGZYqqIOLkI8c6t4d4uBt0GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=brpcxwWvT6NOkQqSZ47OV34dEf3APlZOeWUAWu+dPZw=;
-	b=B//VxfHuG2qRnW/aSLYcXlv4SM2GgDwAxVu+umm5AS6axWsaEXitzMXPkrN4XXQikFcW
-	 ZzsmhXBDNvRn+lywd7S+HAHXTGO5WUAPQ5xxAdN7yXHluclFYmZJvrg0dYCYgnCfWh6an
-	 Qs7z8+AVCYzBtbNEZtKgeht5jo1r28J2kmB35aGUYzPhw/lXu0sfHCEO+2aW6c6OojBdw
-	 eLmNIXCPuQ+cuxzagbnwNcNO+kNTfwxo6bPqpWfw3fQGGoD/diXyNYm7ePlLq/Qoz50OZ
-	 UGKIYqSc8Nxp6pJ0Napj/7iJOs5Bf279xpg8BeNVpHXQJGvueSqudT/XGOCKd7fXnfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097195;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=UqqfFTDXrtgHF4iMuk1pVdelz2ZWJxxYvAT/uHWP+CU=;
+	b=HS5SltqCpGdb1b/4hRDzVyTt4tt88ZiE9cUqG18z7gLxkUnmWgV3EsPy0ffEG2Utr1YX
+	 lEEuh+PwcRzb2f/atnTIZwbawML+4Bg5S+nG0rAXN1NekPr7EKjGodaw0JDFW2QPRa2nk
+	 xZOqhnuAbSPDmsIsj99J6qM9tAq7D78143I2c6YgPBw0iKsAFsoFwbks1yFO/JBb80Z6D
+	 x2UNg5RbDzczKKCeXUIVrVx+d+ebYnBYf2iEogNueZYMP8a7vTJp5D4Y0E8ZJITpk82JG
+	 OdTlXZ6LzlUbANrlWJim9TnFtkT1eSbiWXU/NSs+EW8wa0m0kuMUh1DRoByUY5+sYkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=d65dc2PA;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=be06+IuZ;
+	arc=none smtp.remote-ip=198.54.127.77
+Received: from out-zbxj-a77.jellyfish.systems (out-zbxj-a77.jellyfish.systems [198.54.127.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E31606A31A
-	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 16:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E91606A32C
+	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 17:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E91606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=d65dc2PA
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38747f42472so2977810eec.0
-        for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 08:15:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797092152; x=1797696952; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=brpcxwWvT6NOkQqSZ47OV34dEf3APlZOeWUAWu+dPZw=;
-        b=d65dc2PAN5EA1MzWLMiFNQZApNhGA0lIiwbCUEV0JPa1Ffk0RnQSWOhAvixBvoODgF
-         CslL2wjxHczMJLBKwvOdQiovKXNhmJaIvZZuMlvhd+h0mAJleM5B8f6+9jTdf4CR9y4+
-         E4duyc5sD3tNAz/Ub9/qTb4mzBw4uC1obAlHr/lUoSW6PfjTfCC/MqXw2tsxE6AetRTk
-         c7pJAeuYX4WS4iRIKINPCWHHGWRATmBDIcNX0W92Un5SiY5heJC4cyiSmlMX3UUJyo4g
-         4+eSc3Rn3mASmQpHpPwcbgsOoQqF0nOMpNkMNcQUbSfDs6mUGDg1I3i9xAT6P1KraXBA
-         mVSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797092152; x=1797696952;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=brpcxwWvT6NOkQqSZ47OV34dEf3APlZOeWUAWu+dPZw=;
-        b=o6QqzwE8ZqUeiSdBCa6wUgE4aNJaHs6zn+pC6Wi1TFOykV3qLQd88uIoJVTSYew/uP
-         pVsr4bailrJdAA0UIlUzLtal34eacSRpKV/jDX314nIv6TVjKi9q5/SqJU4ImVR/npLm
-         8bXRW9jadZK8IURGn0dwx2jgRw2ia+kq6J/wp+8DQ7LUgyvnV2ZuqKx7d2TcUkJwXGDx
-         Qq43wxqSwUPWvZnBWW6LKjBMhdI+b3gQgVN1DJgByT0K2MIrrovX5YStib6xIMMMtH/j
-         t151gqSaveLeZzXsFV1CMNJQMcD/936K7kmK4imxMJU1xqvh6RDlF89n6TgcmLDBqM7M
-         QGhw==
-X-Gm-Message-State: AB4q+uFnTMhYXjPSD9EVqJMMdbclWF5+XZbonreTm0rhCDozH3pXJbru
-	ibj6Rb7tgqcfW7nruVLrVKgEIBUx3NdgXjH7MUqK8jb0WAkKWxRqETwRZvkzfFGYeYo=
-X-Gm-Gg: AZFdTZdw9p+b7XYNPyW5PyS9V9mQxGA94VYfrwdtG8277iepWbzsmnRA7d9nFeb9S+6
-	MW/iPvfipx6mJdlISt9LqC71rsOqoh1zwBCAUuta6t14Hnc7J9TdVg9N60y7NwrZ+ApZMKPzGQg
-	eRQc9mRx12FWbNoZlKfQceqAnpBxwdK5HXVJ5+PHAEJk04fWo1slz0nThKSBAdk1WlJ25uKZXmU
-	/wuaMi5OYaxwtyySHVEsyXkRNNKkcrmD1HrnqKJGbcX5/RCIls0IIISvj8I6HaYcz33+dC61pVz
-	OiHZpA2fNCNTibjKT6HI3bFpeR81Ff8/3pJP8d/NpgfB8lGaKmw/yFJV9WU4I3o/OWGCkQgt8nQ
-	7xTQooqVCBhtwf0VVv+kzKfNc+PvFNDd7zFQUba5bX/EwU3cyqn4jfBSh2J6A325LpOtl488WCH
-	3+p7qSC8A5mwHwkl4n5jdU1m/mPi8vyhpXxu1w8Zfz2Boq/cxPzNPhCPotryvb1VVyT1on83d9t
-	GhHpnL9YIIoXSaCKq/pEDZlZeeFnjXBRbsS3PQY31NgsC0WR7tSvioxzXIj54/yR1SvwsebkpO3
-	01VQ+HQmtPgdFe7mPOMCQmfOtnYEo1xYrUsr2cTlcRVcDZF3XKn50iuI5YvP6RU5KSqAtoO1odf
-	bdq3T04jhtKQM7TqdSpQfcTzleZ8u+b4PY0CHkSt5iTZoVdLtCNsOHmzF7R/Vq1Nsw1sCqA==
-X-Received: by 2002:a05:7300:7313:b0:367:185e:867a with SMTP id 5a478bee46e88-389fc9a0d99mr1540881eec.38.1797092151905;
-        Sat, 12 Dec 2026 08:15:51 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm8592871eec.23.2026.12.12.08.15.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 08:15:50 -0800 (PST)
-Message-ID: <87cd7c16-8c55-4289-baaf-bf9327ec8802@kernel.dk>
-Date: Sat, 12 Dec 2026 09:15:49 -0700
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=be06+IuZ
+Received: from [10.18.116.108] (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmtxF3g9Lz8sWP;
+	Sat, 12 Dec 2026 17:39:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797097187;
+	bh=UqqfFTDXrtgHF4iMuk1pVdelz2ZWJxxYvAT/uHWP+CU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=be06+IuZLv/mPnP5StMWiFXXbD5h9mf/gAr92rMviIJcLeikzYzpbXcHrHmFaixIS
+	 jp3mWsxIx/bOH6d3xPwxzkzI/i6oH5+AB2bEoaf42ff4FaaLQ1uc1VaCDXwBd88hqV
+	 V3J5dcVvgWgkVey2afGtBbIshOLSlYzRPus3lyTn69vgXpxaDzmcseNunCKAZroQWC
+	 gIqfotEGRb9dUv5LBurAPAb3i5U8D+J4nCXbese2U1cdx/lDrgN6F9UwhFKlLwvO9i
+	 ghHB7bUHFtNApmuEUU/0+A17wLY7YK+s9H3VeLP9nZ7xgYSwpDV0n3ZIzYdPoeB9dI
+	 RY/F6W7qaOk7Q==
+From: Tianyi Chen <hi@tychen.cc>
+To: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: Yu Kuai <yukuai@fygo.io>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Koutny <mkoutny@suse.com>, linux-block@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, hi@tychen.cc
+Subject: Re: blk-throttle: does io.max bound metadata writes over time?
+In-Reply-To: <20261201163652.467289-1-hi@tychen.cc>
+References: <20261201163652.467289-1-hi@tychen.cc>
+Date: Sun, 13 Dec 2026 02:39:31 +0900
+Message-ID: <179709717143.803298.3902246217040384168@tychen.cc>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,62 +69,27 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/4] block: remove RCU protection and add context
- annotation
-To: Nilay Shroff <nilay@linux.ibm.com>, bvanassche@acm.org, hch@lst.de,
- kbusch@kernel.org, hare@kernel.org, mt4022@columbia.edu,
- mkhalfella@purestorage.com, josef@toxicpanda.com, tom.leiming@gmail.com,
- gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org
-References: <20261208072646.3132859-6-nilay@linux.ibm.com>
- <6b7edf2f-215e-4090-9ece-0b6eb5c28d76@kernel.dk>
- <bf57e6c6-6a04-4b5f-b5c5-fab9fb34faf6@linux.ibm.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <bf57e6c6-6a04-4b5f-b5c5-fab9fb34faf6@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+X-Envelope-From: hi@tychen.cc
 
-On 12/12/26 6:39 AM, Nilay Shroff wrote:
-> Hi Jens,
-> 
-> On 12/12/26 2:50 AM, Jens Axboe wrote:
->> On 12/8/26 12:26 AM, Nilay Shroff wrote:
->>> Hi,
->>>
->>> This series removes RCU protection for set->tag_list, as access to
->>> the list is now serialized using set->quiesce_lock. Both list
->>> traversal and modification are protected by the appropriate locks,
->>> making RCU protection unnecessary.
->>>
->>> The series also removes the unused blk_mq_free_sched_res_batch()
->>> function and its declaration.
->>>
->>> Third patch in the series adds context annotations to struct
->>> blk_mq_tag_set and relevant functions to document the locking
->>> requirements for set->tag_list and set->quiesce_depth.
->>>
->>> And the last patch then address locking requirements for the
->>> set->update_nr_hwq_lock.
->>
->> Doesn't apply to for-7.5/block, please respin.
->>
-> 
-> The series depends on commit 495f22c5a99a ("blk-mq: take quiesce_lock
-> when removing a queue from the tag set"), which is already in mainline
-> but isn't yet present in for-7.5/block. Could you let me know if you plan
-> to rebase for-7.5/block on the latest mainline soon? I'll respin the
-> series on top of the updated branch once that is available.
+> Does io.max have a long-term rate guarantee for metadata writes?
 
-We're basically a week away from release, I'm not rebasing the tree at
-this point. And I have various merges from pull requests too. I can put
-it in a for-7.5/block-post branch that I will just rebase when Linus has
-pulled the main branch, and then send it later in the release.
+I tried one data write after a burst of fsyncs. Adding a 500 ms
+pause cut the total time from 2.01 s to 0.55 s, including the pause.
 
-Rebasing is something that can happen earlier in the series, eg
-for-7.5/block is based on -rc2, but it's beneficial to rebase on -rc3
-and I haven't done any merges from other people yet. Definitely not now.
+On v7.4-rc6 (XFS on write-back virtio), one thread created and
+fsynced 64 empty files, then did a 4 KiB O_DIRECT overwrite of a
+separate, prewritten file. Each run used a fresh cgroup with
+wiops=32 throughout.
 
--- 
-Jens Axboe
+Across three boots, pwrite() took 1.95-1.96 s right after the last
+fsync() and 1.8-1.9 ms after the sleep. In both cases io.stat showed
+64 writes after the fsyncs and 65 when pwrite() returned.
+
+It looks like tg_update_slice() resets io_disp[WRITE] once the
+slice expires with no writes queued. Is that where we expect the
+payback for those metadata writes to stop?
+
+Thanks,
+Tianyi
