@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797080268;
-	b=DoLaqUZGSVwHFucG3afW2YqQKba9ud9A//LqQhvwOTRTBQl+ZaxNoWbbrQxbjd6uwWku
-	 CromDC5OYssg+DhC14+8w6AoKLpteIobo2fqqyt+k+CYWLpOrCzeIMRZTezDtlFgxrzd5
-	 2moichnDeLaozenKGFcmg8Pb5BodqxCRyYOg+r6b4GFihHShu+nXmpLAJ/0iSm9NxAdkC
-	 xe8oZn67e4gromWm+zQKYzYAQGrPpmtf92R7Dx1IS6XKMeBxmWZZUfFiNRtsD1JwB3QjH
-	 CYcPo1RHkDEw52Hi8Z2BrughVX10wPSPgPlctHH1euoO6DSpeF/7+8TP12iTtuJCvNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080268;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=S6JeQj09rNWZeLJFUdSh3Fmx22UbYiTtmDYKbKvAc4M=;
-	b=nPjKewnplPueiUXz3vh+L1PlJILOOQst19zu9HmQK9TvALO24eR271tJc8SX9iGD9WhZ
-	 hLs1dhSa7f7ngcbac14jkX9w7lFodGxpQ20HJgqMXRqegGmNrZsIlmdwv+kPgUreRu//p
-	 6yHeFAMbtmjFMC6JWP3gGpBfxjpknXps0M+ECfoCMY+2AVDWPOZYOgXuVI27hkZfRIewI
-	 WwBdcY4nWK1EX779Nx/3EAra1SWxr5p3llG8Rpm960iGgb2SVPI3mizylrYVFEb2njMLz
-	 SVcpWwyXRB0+JKjiFGVO7naFaJ1OUf/02sa0Dtb5SvGqd4HgmFiaI0BuRallrxaRVwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6ow6Hvt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D92606A327;
-	Sat, 12 Dec 2026 12:57:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6ow6Hvt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797080268;
-	b=JRGNVnQJn6fxJyCfPzcRNlVx6oi39KNDU5jE4r3bLimt2xBMJC5ViwC5SarOl80L1bKJ
-	 vsed2CLwVpH4BWic9y63TQCNN5VNaeJyBBe+b01I5arfLM/NvsFHaKJD6ondeTts2i1/4
-	 YX1zN4q3oiGenxsX28lhGrbQHh7EHpWdgNij1TbNXmjbXKMW61F7jL04r3iz2gzHpiacI
-	 Yb0Z4XIeZ3Ily4D5xJ+y96Z5u7g7vvOYZ+K2DwXV97BRdhIXnBQqLDZQEI195Url90VZi
-	 h2LllJvXZ4ip1qpSiLB/0GIhGzSQtcdUQXaPY+F3LYJwvhrNlaL7PANZ0Q+TEz0ZKFg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797080268;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=S6JeQj09rNWZeLJFUdSh3Fmx22UbYiTtmDYKbKvAc4M=;
-	b=dWit7GGYFbcTkOTvMe0K8fpYFcG/Fc/dHtAJ0UdK20DPKYQXwbpSIT/vNVXdVfb/aC54
-	 UvCOXFurL6hOv6495SalzdJ3TdAsCcgLWYgrkd1wsI1RncC9XqUSKr2vbG2IcuaLcb7++
-	 /jhzLvXnwAUI4yrWyeeAq2Kb/t9PPGLsui42dSH3KLDHTTiNnBjGnkYNjzVaoTcQ2pz6L
-	 ghgRFDkvGJqeG6jtKYtyQR0jPziI/2O2uKFBQgug+mFbumrwGizLJDc9rmaDG6YmpufXw
-	 R8oA2025/HM3RaoPHlGV83QW+rsnw6lKNxLtxIL8gng1o3l2jqzEVF3uFz1gu9NWkUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797082791;
+	b=QrDjGW/6Qwg4knrpa0NLPJRngX+ODiAIDA/IOrUDLYoZXTH7EdostiojQiOpsC/gu0AZ
+	 A+j3Lvoxoshm55q8vU3X42BgyZLeahJnJ1QpORXpx8PajPeO7lgE4AdqY8apsc23O8V3j
+	 C1CqTkSWlk9nKt64Wo7f8b1VPDuf5FcLrVBKSjyykxpfzlVo39un1kjLS23veasa3h/kj
+	 QPcmHKwWss/j+V8tgOmL7yJ0jwG1N6SErbP2IFDCyP732q+EfKrGxvjVOggkQNYxP0ldS
+	 zwIsr78EPbSzTcZ7pCJ6XxmfNYm7/fVe7HxdvsNy06xy1K2oPs69JbkrTogN734Euvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082791;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+SioVIVq4F9K/ZPC5K6tKQVrFPomXf46mCxjI9/3guI=;
+	b=lZmPVu2oVDkAp0PqTvdCDPH0Zcg6L57K0vMjWvULu2/g64gV+E4WafFACLUxzL7mdoHR
+	 MWqY8oQSbzjyR67be0T47BRttM/eSlI7ngXUrb8fLnaY2AfDG7dnm4d2Frd+qu+zCn8wC
+	 qA/yYEt7xJ+0sLzmerxo1FEw+IVKyHI65lEYwAKFQuE1bk7hWsCrd+9I67CkLfXqh0oVm
+	 7V5AqtDZ00H/Km+yP12q/B6vb5kJIjsl+6hvn9kAFeuiTYPf1w0XOOPjffrBqg4MkXZTd
+	 LOcHk7ILzLLFehKXoaMqloGgvSU8hejnymshD5kCfNUL8OEZ5TZ6F+g5WAFfv8tEJ/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eDa7XRe5;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64B1F1F00936;
-	Sat, 12 Dec 2026 12:57:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080268;
-	bh=S6JeQj09rNWZeLJFUdSh3Fmx22UbYiTtmDYKbKvAc4M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=i6ow6HvtvzG6Ftyyn+u7Xhq+tsE+Alyhb6SP3Sdm3j7sQTQqEl5wqMluP59WWy4Z2
-	 TUQE3pE/e8S6lLUcOgAuX9F2jJDVvCmWYW55u342zZfVwiKoXmz9/UrJ/rsB2Aev+2
-	 oCFwVfw9jFQnW5C06PreUyrRmpgELlVqCO9Jm2riGeJGYm/sTfSgPZXatUti4oX9VE
-	 b8JiMD7xqG9KdDAGKR11KkktXSEsm1O937FMv1kIrVMZlrwhig3lWEiIWaaK+Mdu9A
-	 j9ELmd7352bvP/jBtWP6yJ4xQIa6Z1tBCRaFa27n50VCKWX0ODQJUBoNmnuFsAPQj6
-	 5s7qp5QgJmMIQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ED26852E63;
-	Sat, 12 Dec 2026 12:57:46 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 12:45:10 +0000
-Subject: [PATCH 6.12.y] blk-mq: set RQF_USE_SCHED when the operation is
- known
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C20606A331
+	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 13:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C20606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eDa7XRe5
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC6q6O42286494;
+	Sat, 12 Dec 2026 13:39:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=+SioVI
+	Vq4F9K/ZPC5K6tKQVrFPomXf46mCxjI9/3guI=; b=eDa7XRe5m0+huj4PP2DGKG
+	YMuX3UdwPbY6S1VXrLGTsHAjRnedEYbNNlm3/L2BW9bIL+BF1Hb8V25tpRU1YgyG
+	QWh77XutqXxT0elN5K774BBqITfoOkWEwXCk1fe5clVtWQUrUKT/0PfsndiSUKLQ
+	xgTOg98OlakSHuOk/izWqo7dqfDZohFP/HOB1rM7zVtcAfMs1SSctVUQ0CT2XIEh
+	z8RLyDmtrgpS5LaRn3pjT0aX6M1eXTOuzSLgot3SEviJP6KO9L59CMSgEjTPJhu8
+	kcztj7MFD9YZX6IyU/hHeH70qrJbhyuA+XrE4MNGEbW2LuHANQ5f/ICWgjH85t/A
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygf9h6b-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 12 Dec 2026 13:39:38 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCAPX1S1571370;
+	Sat, 12 Dec 2026 13:39:37 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jgynw9mrr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 12 Dec 2026 13:39:37 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BCDdbrj28115674
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 12 Dec 2026 13:39:37 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0D70758052;
+	Sat, 12 Dec 2026 13:39:37 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AA5C95805E;
+	Sat, 12 Dec 2026 13:39:33 +0000 (GMT)
+Received: from [9.61.177.59] (unknown [9.61.177.59])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sat, 12 Dec 2026 13:39:33 +0000 (GMT)
+Message-ID: <bf57e6c6-6a04-4b5f-b5c5-fab9fb34faf6@linux.ibm.com>
+Date: Sat, 12 Dec 2026 19:09:32 +0530
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,226 +85,79 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/4] block: remove RCU protection and add context
+ annotation
+To: Jens Axboe <axboe@kernel.dk>, bvanassche@acm.org, hch@lst.de,
+        kbusch@kernel.org, hare@kernel.org, mt4022@columbia.edu,
+        mkhalfella@purestorage.com, josef@toxicpanda.com,
+        tom.leiming@gmail.com, gjoyce@linux.ibm.com
+Cc: linux-block@vger.kernel.org
+References: <20261208072646.3132859-6-nilay@linux.ibm.com>
+ <6b7edf2f-215e-4090-9ece-0b6eb5c28d76@kernel.dk>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <6b7edf2f-215e-4090-9ece-0b6eb5c28d76@kernel.dk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com>
-X-B4-Tracking: v=1; b=H4sIANZBHWsC/0WNTQ7CIBBGr9LM2qkMizZ6FeOCoYNFG1Bojabp3
- QVduHwv388KWZKXDMdmhSRPn30MBWjXgB1NuAj6oTBopTvSpJGnW3o4LIA9E/VOsdJygFK4J3H
- +9R07QdeSbt9w/vm88FXsXJdqkk0W5GSCHavKEoY5xgmr3/8fYNs+FUT4zaEAAAA=
-X-Change-ID: 20261212-blkrqf-612-7b117f0b02e9
-To: stable@vger.kernel.org
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- linux-block@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797079510; l=7081;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=JfHBjkiXjt0RrVkMfL7XjuCi4jxl7DKz2BJavew+2g0=;
- b=1myE4UZWBUqS5KN72FNxedV2OVaby/gmy8W4zqfKFXc4XZw/fxQCKIyUmRuyp4jKnM9Z8hLV0
- 60l3/BdKLAdCBvhDuKQZG6NggNhLcYd9EWAUPD17g12I2v+xjQYQgf6
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: KSZPTeCn3MYDkPU6_2FCep7dk3GGxM2a
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1MyBTYWx0ZWRfX0Ijerf4odBVh
+ pz8IVGAi/Tnpt1RB9ZlZSjmPs16ZsroT7zaPLRimscMoLawZ8fE7unPV1bJFxACNeDe0mLf2T21
+ 3inHhSQfLUfM0HkELUeTScwc/Y6+tPg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1MyBTYWx0ZWRfX5acXZ0g47qbl
+ TwEKvhZ3fna6q2Cx0lE/eT4N/UC3NiNwlSgvX/N3ZbPNIG0ND9D/RMFtbghWIutaQtCneB9JadC
+ KYoYcw/Jb0KKa6Tw7WbXDPKUPaGCLR1Z+Z1d5f92cKJzV2BfdwQwsD+YPgqdD5J5eLyvFUa7cOZ
+ 2lHMNBPakpAQs1c1lO47Pxb7KehPEi4uuvyN2FLLYYp5636+6yGPTh9ahxoNI+qejq9t4yIQgRB
+ vjbffd9p//H/1jRzdPCnI+NmHgZ0OTuOp38rbjTUZ4ZJOYwr3SHuJKmZeDXPBNvlM7Xb/e+8Arc
+ Bn4hdZx7Mh6fO+30ZslUA7BX/jiFwZPcTV/LoR/S+9qRgKIFjvi3RG+yGCEHFS6bHKOeFJ94hs/
+ HP2IbtdIK2nRRs/F1dCyTpTqzADjt1ouV3rMxmUvQCWMGmHKMDNQpUKe6W9M7Kbs5FakGCJEzy2
+ PeGADDYbK6gdqG1jLbg==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1d4e9a cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=DjPReIM-pgwa-q7vgzQA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: KMCcooUZsvj0jR9TR8hHzMWIRE-zChZ9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120053
 
-From: Keith Busch <kbusch@kernel.org>
+Hi Jens,
 
-commit ab6c756f28c741d704a7c3e04814bfc3adf6f818 upstream.
+On 12/12/26 2:50 AM, Jens Axboe wrote:
+> On 12/8/26 12:26 AM, Nilay Shroff wrote:
+>> Hi,
+>>
+>> This series removes RCU protection for set->tag_list, as access to
+>> the list is now serialized using set->quiesce_lock. Both list
+>> traversal and modification are protected by the appropriate locks,
+>> making RCU protection unnecessary.
+>>
+>> The series also removes the unused blk_mq_free_sched_res_batch()
+>> function and its declaration.
+>>
+>> Third patch in the series adds context annotations to struct
+>> blk_mq_tag_set and relevant functions to document the locking
+>> requirements for set->tag_list and set->quiesce_depth.
+>>
+>> And the last patch then address locking requirements for the
+>> set->update_nr_hwq_lock.
+> 
+> Doesn't apply to for-7.5/block, please respin.
+> 
 
-The cached requests are allocated for one operation but can be handed
-out for another. A passthrough command has RQF_USE_SCHED cleared, so
-using those flags for a subsequent read/write bio will insert it into
-the scheduler without ->prepare_request() and frees it without
-->finish_request(). For kyber, this leaks the domain token acquired at
-dispatch and stalls the queue.
+The series depends on commit 495f22c5a99a ("blk-mq: take quiesce_lock
+when removing a queue from the tag set"), which is already in mainline
+but isn't yet present in for-7.5/block. Could you let me know if you plan
+to rebase for-7.5/block on the latest mainline soon? I'll respin the
+series on top of the updated branch once that is available.
 
-Don't set RQF_USE_SCHED based on the first operation the batch happened
-to be allocated for. Instead, set it after the request is claimed by an
-operation. Introduce a helper function, blk_mq_rq_late_init() for this,
-and absorb blk_mq_rq_time_init() since the two run together.
-
-Fixes: 4b6a5d9cea91 ("block: enable batched allocation for blk_mq_alloc_request()")
-Link: https://lore.kernel.org/linux-block/20260916151655.2588-1-15815827059@163.com/
-Reported-by: Henry Hu <huhai@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Link: https://patch.msgid.link/20260922172711.1573186-1-kbusch@meta.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ adapted to 6.12.y: keep inline depth handling and cached timestamps ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.12.y keeps its inline depth handling and cached request timestamps
-next to the change; the change itself is upstream's. It applies with
-or without the two blk-mq patches sent for 6.12.y earlier today.
-
-Tested on v6.12.121: allmodconfig W=1 builds of block/blk-mq.o and
-block/mq-deadline.o, base vs patched, no new warnings. Under QEMU/KVM,
-virtio-blk write and readback pass on both kernels with mq-deadline
-and Kyber. The mixed passthrough cache-reuse case was not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- block/blk-mq.c      | 59 +++++++++++++++++++++++++++++++++--------------------
- block/mq-deadline.c |  2 +-
- 2 files changed, 38 insertions(+), 23 deletions(-)
-
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index ff05eb1050992..81eba8b116960 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -480,16 +480,6 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
- 	WRITE_ONCE(rq->deadline, 0);
- 	req_ref_set(rq, 1);
- 
--	if (rq->rq_flags & RQF_USE_SCHED) {
--		struct elevator_queue *e = data->q->elevator;
--
--		INIT_HLIST_NODE(&rq->hash);
--		RB_CLEAR_NODE(&rq->rb_node);
--
--		if (e->type->ops.prepare_request)
--			e->type->ops.prepare_request(rq);
--	}
--
- 	return rq;
- }
- 
-@@ -526,6 +516,35 @@ __blk_mq_alloc_requests_batch(struct blk_mq_alloc_data *data)
- 	return rq_list_pop(data->cached_rqs);
- }
- 
-+static bool blk_op_bypass_sched(blk_opf_t opf)
-+{
-+	return (opf & REQ_OP_MASK) == REQ_OP_FLUSH ||
-+	       blk_op_is_passthrough(opf);
-+}
-+
-+/*
-+ * Finish initializing a request once it has been claimed for an operation.
-+ * Cached requests are allocated before that operation is known.
-+ */
-+static void blk_mq_rq_late_init(struct request *rq, u64 alloc_time_ns)
-+{
-+	struct elevator_queue *e;
-+
-+	blk_mq_rq_time_init(rq, alloc_time_ns);
-+
-+	if (!(rq->rq_flags & RQF_SCHED_TAGS) || (rq->rq_flags & RQF_RESV) ||
-+	    blk_op_bypass_sched(rq->cmd_flags))
-+		return;
-+
-+	rq->rq_flags |= RQF_USE_SCHED;
-+	INIT_HLIST_NODE(&rq->hash);
-+	RB_CLEAR_NODE(&rq->rb_node);
-+
-+	e = rq->q->elevator;
-+	if (e->type->ops.prepare_request)
-+		e->type->ops.prepare_request(rq);
-+}
-+
- static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
- {
- 	struct request_queue *q = data->q;
-@@ -555,13 +574,11 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
- 		 * Flush/passthrough requests are special and go directly to the
- 		 * dispatch list.
- 		 */
--		if ((data->cmd_flags & REQ_OP_MASK) != REQ_OP_FLUSH &&
--		    !blk_op_is_passthrough(data->cmd_flags)) {
-+		if (!blk_op_bypass_sched(data->cmd_flags)) {
- 			struct elevator_mq_ops *ops = &q->elevator->type->ops;
- 
- 			WARN_ON_ONCE(data->flags & BLK_MQ_REQ_RESERVED);
- 
--			data->rq_flags |= RQF_USE_SCHED;
- 			if (ops->limit_depth)
- 				ops->limit_depth(data->cmd_flags, data);
- 		}
-@@ -578,7 +595,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
- 	if (data->nr_tags > 1) {
- 		rq = __blk_mq_alloc_requests_batch(data);
- 		if (rq) {
--			blk_mq_rq_time_init(rq, alloc_time_ns);
-+			blk_mq_rq_late_init(rq, alloc_time_ns);
- 			return rq;
- 		}
- 		data->nr_tags = 1;
-@@ -606,7 +623,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
- 	if (!(data->rq_flags & RQF_SCHED_TAGS))
- 		blk_mq_inc_active_requests(data->hctx);
- 	rq = blk_mq_rq_ctx_init(data, blk_mq_tags_from_data(data), tag);
--	blk_mq_rq_time_init(rq, alloc_time_ns);
-+	blk_mq_rq_late_init(rq, alloc_time_ns);
- 	return rq;
- }
- 
-@@ -649,8 +666,6 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
- 		if (plug->nr_ios == 1)
- 			return NULL;
- 		rq = blk_mq_rq_cache_fill(q, plug, opf, flags);
--		if (!rq)
--			return NULL;
- 	} else {
- 		rq = rq_list_peek(&plug->cached_rqs);
- 		if (!rq || rq->q != q)
-@@ -662,11 +677,11 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
- 			return NULL;
- 
- 		rq_list_pop(&plug->cached_rqs);
--		blk_mq_rq_time_init(rq, 0);
-+		rq->cmd_flags = opf;
-+		INIT_LIST_HEAD(&rq->queuelist);
-+		blk_mq_rq_late_init(rq, 0);
- 	}
- 
--	rq->cmd_flags = opf;
--	INIT_LIST_HEAD(&rq->queuelist);
- 	return rq;
- }
- 
-@@ -767,7 +782,7 @@ struct request *blk_mq_alloc_request_hctx(struct request_queue *q,
- 	if (!(data.rq_flags & RQF_SCHED_TAGS))
- 		blk_mq_inc_active_requests(data.hctx);
- 	rq = blk_mq_rq_ctx_init(&data, blk_mq_tags_from_data(&data), tag);
--	blk_mq_rq_time_init(rq, alloc_time_ns);
-+	blk_mq_rq_late_init(rq, alloc_time_ns);
- 	rq->__data_len = 0;
- 	rq->__sector = (sector_t) -1;
- 	rq->bio = rq->biotail = NULL;
-@@ -3117,9 +3132,9 @@ void blk_mq_submit_bio(struct bio *bio)
- new_request:
- 	if (rq) {
- 		rq_qos_throttle(rq->q, bio);
--		blk_mq_rq_time_init(rq, blk_time_get_ns());
- 		rq->cmd_flags = bio->bi_opf;
- 		INIT_LIST_HEAD(&rq->queuelist);
-+		blk_mq_rq_late_init(rq, blk_time_get_ns());
- 	} else {
- 		rq = blk_mq_get_new_requests(q, plug, bio, nr_segs);
- 		if (unlikely(!rq))
-diff --git a/block/mq-deadline.c b/block/mq-deadline.c
-index 74fdc795526ef..ede4d1f77d490 100644
---- a/block/mq-deadline.c
-+++ b/block/mq-deadline.c
-@@ -730,7 +730,7 @@ static void dd_insert_requests(struct blk_mq_hw_ctx *hctx,
- 	blk_mq_free_requests(&free);
- }
- 
--/* Callback from inside blk_mq_rq_ctx_init(). */
-+/* Callback from inside blk_mq_rq_late_init(). */
- static void dd_prepare_request(struct request *rq)
- {
- 	rq->elv.priv[0] = NULL;
-
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261212-blkrqf-612-7b117f0b02e9
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+Thanks,
+--Nilay
