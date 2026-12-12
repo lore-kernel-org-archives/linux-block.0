@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105739;
-	b=qWpTEmPRN5aNub3CLxaaFFKky1d3diXU/nfqiFhxsyvVyrKhmyg/4XEjJULwt7skbwQz
-	 eixJJUYj/W+skQAyme6pA5MYKabHtlpxWnMEd8YnfIFCeoUyMiAX6s8PhgzbhlyBhy9/W
-	 72IpROKdag9q/kEBidk5OG9Vm7EPI4m7c/lfPuJ7XmLMIoVkyiQuHVGPLOapPQhyrBEQL
-	 RpuLBxkvYljVMb2YIdda/pUBG6+EYgnJh4RbdPuu53fltbmaHEORZkCuMttLuQUO61iS2
-	 EB5kPz+niTu7gBLhArsP1wC0D28fYN+OBn96Bsr+74sMC5+oQvfSanzKs/DxTx3vPwA==
+	t=1797105753;
+	b=YX+D7t9U7XVn8ciUsGCCH7Sr561Ar0Sf/DD/fF2mQJM5dnRBmgO2wEbn4144jREoHz3e
+	 xgdhlprPay5X36r61BSh+5J/v2lpmHOUUx28xzwR2nYT+oMPj63KMXic2tjn99Iyr6k7K
+	 sY0uFGZ35mqSyF+pIC8cdHh0aa8v19PP6vyDuKAD1sGBvTcB7ckuJc1p/6oovXTojx4Ma
+	 9EFNm8o0cXSjK+LecFrCp6BvZvjONkylPVDirqYvE0Q1TI3KjskVB9tfRQ8bIDKAwKyID
+	 FJRbwjUv8Swc5etAvfiRdLKAacqGgwIbbsT244QQuT89ipeptW5kCLq0HKVPuSTgE6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105753;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Vlu94KWleD1o/D/Jkm7MeoITferwjZQLpQIDrdAGJR8=;
-	b=GEiS2HK0blScJnf55HThRlBm9+f5rZhk926kIOaD+egP/+tXNd1c0BrsWxC3yaFrrICk
-	 dzk2Dty/GKL9Fq2tNaXHRofb5U/5a8dhRjKWqY6bz0iWRwshv1uLguJ7SCb1UDCezSjim
-	 uMTjdUdV9R0LdbAO2d+22L8t8Hpha5AeP1R8idzIaR6JgZzVFJ+4pgPFsG5n/+y7QI/Vf
-	 NV0iOwNJt6KVucucPmsCNlnOkzAabdg2sVMXwOvy4q1tZGewgZJ77nUrNoggJY+uQ3hXL
-	 AN1sX/KeU45ziXt2AJ32zDvJZ8IK346iumxHidwEYpUtViOmo7X8LVRdQx/UP3ORKuA==
+	bh=5eIkykiXWMEoXyk2qvJmu/3rLoBSbjK4edQdmJYy8bk=;
+	b=hBpYAivuZJCDqk/LMz8HjCa1FQh9JhG6HlKdN33siV0YuwlLyC5aQeHos+wGQ5zdy0XC
+	 lt7SHR6yvBf1ulzgljrzvg9l9V54CXISnrhzZO7WKmY4IltEwPxLxGQ8gBGZ3642xV440
+	 8psZHJZDuf1Q3CIcjG97P6Zp3xS0sBJx2doeng9haRMJGda/oENvZfrtuNB+LrqWIJh+R
+	 FpAKpZ6b6alE1gaDEbvizpijXasjYEu5E8HEUEp6e7vsWQ3q22p5saTyTNzryJVNPxzCh
+	 YUfntSYxl5HG8i39nEJrU7dB8RC6BllCEbjX8w5Pz6ypwEGUpSBKoT33tZ5/XQtZS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KY4AMOLJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFfdx9Fi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BE0606A32C;
-	Sat, 12 Dec 2026 20:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2C5606A32E;
+	Sat, 12 Dec 2026 20:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KY4AMOLJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA6B1F01562;
-	Sat, 12 Dec 2026 20:02:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFfdx9Fi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1F71F01562;
+	Sat, 12 Dec 2026 20:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105739;
-	bh=Vlu94KWleD1o/D/Jkm7MeoITferwjZQLpQIDrdAGJR8=;
+	s=k20260515; t=1797105753;
+	bh=5eIkykiXWMEoXyk2qvJmu/3rLoBSbjK4edQdmJYy8bk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KY4AMOLJJQ0xWyym3nXzb8xMErnnaeXRT6MtiVz4+uJqE3Wj6ibYtGd6TicksQvLb
-	 89TH5ojLc2sWTt40ot4LNEMZo1ii07MQ0E3HU9MwjUeJYxwBjXYt4T11AMSzct6yMJ
-	 Oj+D8blhG6HYFlqDOvMf16Umsb4cWVYoGdtt8UsLJRjnN9g1b6C/BNngrK/zKE4auV
-	 BsOKmaK7YDjgroupymJywU3eCrdyEqZg88vGdXLbfQGUSnHHq0JoTkkwY9lCPscSw5
-	 o7Y2nW9BFR3G6kyvyFnUQJYk1asj2YAi9HTo5TQ8EHxYE93X7uGsoaRxb8dwvBi3+r
-	 JQbfTjCvlpoRg==
+	b=LFfdx9Fi+PiA6DNlUZVVkvXhq3CKa5hgmNefLyuWzoTKDI0emapKm+LjHxJpKD4J/
+	 H8v+Cq34vaWfTdntkw2ofAQqhIN5Q+mydx++RrmO1Z5NQEFil1hBBmxjZAYX+l0b9M
+	 Qwp8h3pSDLxowxK5XgGK3DslvglBeL8q/nrk2yPlj09Ok2OM/x3HF1DZMTSFBF0Vq+
+	 FIBWJdg9Tn/bqOKnivdLzazTmeJLQLPgst4vBx51g+XqLglgW9fGCXneQGuoovxqOS
+	 uBU54m7JnbBBRGLkV9jX+8xQGfEY/zPZv8fkFQ7giCjPSHJ8utNkrxydycmIkHP9R1
+	 n0i8rWvNtcOIw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Ming Lei <ming.lei@redhat.com>,
+	Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
-	Josef Bacik <josef@toxicpanda.com>,
 	linux-block@vger.kernel.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y 0/2] Two blk-mq fixes for 6.12.y
-Date: Sat, 12 Dec 2026 15:01:52 -0500
-Message-ID: <2026-12-12-1-daily-reply-0008@kernel.org>
+Subject: Re: [PATCH 6.12.y] blk-mq: set RQF_USE_SCHED when the operation is known
+Date: Sat, 12 Dec 2026 15:02:05 -0500
+Message-ID: <2026-12-12-1-daily-reply-0021@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-blkmq-612-v1-0-331bc7ad0c1b@certik.com>
-References: <20261212-blkmq-612-v1-0-331bc7ad0c1b@certik.com>
+In-Reply-To: <20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com>
+References: <20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -65,10 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> These backport the fix for CVE-2026-139120 with its upstream ordering
-> prerequisite.
+> [ adapted to 6.12.y: keep inline depth handling and cached timestamps ]
 
-Queued the series for 6.12, thanks.
+This changes request timestamping on 6.12. blk_mq_rq_late_init() calls
+blk_mq_rq_time_init() before RQF_USE_SCHED is set, and on 6.12
+blk_mq_rq_time_init() only stamps start_time_ns when
+blk_mq_need_time_stamp() is true, which reads RQF_USE_SCHED. 6.12 doesn't
+have 148e6968f678 ("block: set issue time stamp based on queue state")
+and 746fc7e9d459 ("block: move issue side time stamping to blk_account_io_start()"),
+which moved the stamping in 6.13.
+
+So on a queue with an I/O scheduler and iostats=0, start_time_ns stays 0
+where 6.12 stamps it today. Kyber then records the whole uptime as
+latency and never throttles, and iocost skips its completion accounting.
+
+Could you send a v2 that calls blk_mq_rq_time_init() at the end of
+blk_mq_rq_late_init(), after the RQF_USE_SCHED block, on both paths?
 
 -- 
 Thanks,
