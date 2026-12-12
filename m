@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097195;
-	b=XXyps9+kJ66Rh+mlAeB3O3pmJfbpBXHYGda2ish/dme/+rjEhczaZHLmoPymUXMlkVwo
-	 DD0OIhsWPKyEVnPudekNJcIMg/oDQIAsjw+5zsM2xVelJ4igaiZwz2vSV7dnRhedfPSOU
-	 9cj8+fwend+u0bzuu8M0Kwu65dCXqkWnHVpooxq5zEkHpzmc9qfE+sMcuhMY8wqF7F3WQ
-	 HukDRDlFZSp1JxQ02j1rwZ/qNCJR0z1XMjQiwwFnNyxtUoDf2se/F0btCtpXEiCCUak+b
-	 +jQHvU/SGkGL8pJhVAUUOuWj4IOGrN9CJLXU8FnqnlkOGZYqqIOLkI8c6t4d4uBt0GA==
+	t=1797101819;
+	b=EWGIcfYh37XdnK/j2mhL4P83nymmlh0ZAS/6M3m/JaolzG9spAb1FzEOFdf+Ss3PT870
+	 49H9+v+F/tFY0TdBudoymNDtNQ18aywKgTAPy2npXhrCOjt4Bkom4AVIhxUGFWeaU4vcz
+	 SEhbaFnHhRU0nSLDi/P9Dnj+++QAxxLNN1yhJ/7oQPpRkAN+n9EtksXHumXM6Qyp/VsvA
+	 uerCfGq9/yVYBaHLHLuwdZf22zAdIK85JksAJM/SlnWCmD9XXbVYMrCNpFAeQTJ/qVPd4
+	 IhYNlIvgriv3SkI1TFRa4k13NGtf+0pZYqsf54lz6xCIz2aM23byQJEYueC5EkWT1Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097195;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=UqqfFTDXrtgHF4iMuk1pVdelz2ZWJxxYvAT/uHWP+CU=;
-	b=HS5SltqCpGdb1b/4hRDzVyTt4tt88ZiE9cUqG18z7gLxkUnmWgV3EsPy0ffEG2Utr1YX
-	 lEEuh+PwcRzb2f/atnTIZwbawML+4Bg5S+nG0rAXN1NekPr7EKjGodaw0JDFW2QPRa2nk
-	 xZOqhnuAbSPDmsIsj99J6qM9tAq7D78143I2c6YgPBw0iKsAFsoFwbks1yFO/JBb80Z6D
-	 x2UNg5RbDzczKKCeXUIVrVx+d+ebYnBYf2iEogNueZYMP8a7vTJp5D4Y0E8ZJITpk82JG
-	 OdTlXZ6LzlUbANrlWJim9TnFtkT1eSbiWXU/NSs+EW8wa0m0kuMUh1DRoByUY5+sYkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101819;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l98HMGe11bKShLDWSAabD8uZx72+5Y51Op4R5+71gWc=;
+	b=IM+7+pkSTq2NnRvBs7mwu6uy6E8pQerZB02rbIWQASvDuc/2VYVVLjEPVY8PPyJbYOu7
+	 q2nQoKZmNZZgYDWmnSNScK7NgKpRSBY2/XWpZKAWLpBiqo8oKzZF/+sOf8Xycg3wFaNgy
+	 Exs/hIkXD2BlThX3xs4CQIubsN5WiwKQHqnC6RhbZpd7ykltASmYMYa0UVPz66OxzWH6K
+	 Gv7htkBcbN3h1+txnAlo/ZzsFtwoj2g8qLn5yQYaD0TjrrnZP6tcycwCG71GlR8ylf28y
+	 R+HkxiCruAXFH2gt+vCnRJkFMiDwyQg5xT+E9tiupMVlXuLnDHi/Vw4A4B6i19oPr9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=be06+IuZ;
-	arc=none smtp.remote-ip=198.54.127.77
-Received: from out-zbxj-a77.jellyfish.systems (out-zbxj-a77.jellyfish.systems [198.54.127.77])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9CUGSgg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E91606A32C
-	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 17:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E91606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11892606A335
+	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 18:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=be06+IuZ
-Received: from [10.18.116.108] (unknown [151.145.76.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmtxF3g9Lz8sWP;
-	Sat, 12 Dec 2026 17:39:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797097187;
-	bh=UqqfFTDXrtgHF4iMuk1pVdelz2ZWJxxYvAT/uHWP+CU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=be06+IuZLv/mPnP5StMWiFXXbD5h9mf/gAr92rMviIJcLeikzYzpbXcHrHmFaixIS
-	 jp3mWsxIx/bOH6d3xPwxzkzI/i6oH5+AB2bEoaf42ff4FaaLQ1uc1VaCDXwBd88hqV
-	 V3J5dcVvgWgkVey2afGtBbIshOLSlYzRPus3lyTn69vgXpxaDzmcseNunCKAZroQWC
-	 gIqfotEGRb9dUv5LBurAPAb3i5U8D+J4nCXbese2U1cdx/lDrgN6F9UwhFKlLwvO9i
-	 ghHB7bUHFtNApmuEUU/0+A17wLY7YK+s9H3VeLP9nZ7xgYSwpDV0n3ZIzYdPoeB9dI
-	 RY/F6W7qaOk7Q==
-From: Tianyi Chen <hi@tychen.cc>
-To: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: Yu Kuai <yukuai@fygo.io>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Koutny <mkoutny@suse.com>, linux-block@vger.kernel.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, hi@tychen.cc
-Subject: Re: blk-throttle: does io.max bound metadata writes over time?
-In-Reply-To: <20261201163652.467289-1-hi@tychen.cc>
-References: <20261201163652.467289-1-hi@tychen.cc>
-Date: Sun, 13 Dec 2026 02:39:31 +0900
-Message-ID: <179709717143.803298.3902246217040384168@tychen.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9CUGSgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAC41F01564;
+	Sat, 12 Dec 2026 18:56:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797101818;
+	bh=l98HMGe11bKShLDWSAabD8uZx72+5Y51Op4R5+71gWc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=H9CUGSggAzsm02GFIBNOWU6eQvniJNfQJyioSrMev877HEwFKnf7edrgRNH5Fl7Cs
+	 maWIMBGd3IpgWNgFQjaxkMEhx+qauWD6ZFyL4Ov1pAmISDTFqCsDsVH1YGI3V4zcGl
+	 kWtS9a/XXnDasslKgmGXLKi0XUsxZOvC1i43H54ky92YDVwn3RK0IA+vD4oo0+o8k/
+	 U0wdQfDv4N9swFY+3GsT5bDQrlEZlBuKFnJ22rL2lN4mV7ll2troFlDFU8fzuRTHGa
+	 i/V+pflSQwdBHtRxmj7aQo7Jp5Ac84kJd0mcDeTQZ0wd9USfa/KN0zn3CHC+f5aUVN
+	 31nYcqlY4hBKg==
+Date: Sat, 12 Dec 2026 11:56:57 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: Julien <nospam.kernel@gribouille.eu>
+Cc: linux-nvme@lists.infradead.org, linux-block@vger.kernel.org,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Subject: Re: [BUG] nvme-pci: invalid CQEs (genctr mismatch) and ext4
+ corruption, then panic in blk_mq_complete_request_remote (WD SN7100,
+ 7.4-rc4)
+Message-ID: <ax2Y-elpCPhlgq94@kbusch-mbp>
+References: <179700979056.283835.5358367543506082107@gribouille.eu>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -69,27 +59,51 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Envelope-From: hi@tychen.cc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179700979056.283835.5358367543506082107@gribouille.eu>
 
-> Does io.max have a long-term rate guarantee for metadata writes?
+On Fri, Dec 11, 2026 at 06:30:44PM +0100, Julien wrote:
+> A laptop running a v7.4-rc4 based Debian kernel logged a burst of invalid
+> NVMe completions on two I/O queues, then ext4 metadata errors on the same
+> drive, and panicked about 4 seconds later in the NVMe completion
+> interrupt. This has happened once and I cannot reproduce it on demand.
+> It has not been tested on a vanilla kernel or on v7.4-rc5/rc6.
+> 
+> Kernel:   Debian 7.4~rc4-1~exp1 (v7.4-rc4 based), PREEMPT(lazy)
+>           Taint W only, from an unrelated amdgpu DC warning
+>           (dc_dmub_srv.c:1755) about 28 hours earlier.
+>           Command line includes amd_iommu=off. I/O scheduler: none.
 
-I tried one data write after a burst of fsyncs. Adding a 500 ms
-pause cut the total time from 2.01 s to 0.55 s, including the pause.
+Either:
 
-On v7.4-rc6 (XFS on write-back virtio), one thread created and
-fsynced 64 empty files, then did a 4 KiB O_DIRECT overwrite of a
-separate, prewritten file. Each run used a fresh cgroup with
-wiops=32 throughout.
+ a. The device is buggy and wrote junk into the completion queue
+ b. Some buggy software with system wide memory access scribbled on that
+    completion queue (seems unlikely as that's a hell of a coincidence)
+ c. Some other buggy device in your system DMA'd garbage into the
+    completion queue
 
-Across three boots, pwrite() took 1.95-1.96 s right after the last
-fsync() and 1.8-1.9 ms after the sleep. In both cases io.stat showed
-64 writes after the fsyncs and 65 when pwrite() returned.
+I think "a" is most likely. We generally can't do much about that unless
+we know about some vendor quirk that can let the OS fence off some
+behavior that triggers some errata. Firmware fixes are usually your best
+option there, so check if there are updates available for your hardware.
 
-It looks like tg_update_slice() resets io_disp[WRITE] once the
-slice expires with no writes queued. Is that where we expect the
-payback for those metadata writes to stop?
+Does your laptop actually have an iommu? You have the iommu option
+turned off, so if you do have one, turn it on by removing your "off"
+option and not passthrough (iommu.passthrough=0), and see if it goes
+away. That would help rule out "c". But if you can't readily reproduce,
+it may be hard to tell.
 
-Thanks,
-Tianyi
+> My reading is that the drive (or something on the completion path)
+> posted completions for command IDs that were not outstanding, the 4-bit
+> genctr check rejected most of them, and the two that happened to match
+> an idle request caused the WARN and the oops. The patch "nvme: reject
+> completions for requests that are not in flight" (Chao Shi, linux-nvme,
+> 22 May 2026), found with an emulated device, appears to cover the
+> panic part; I could not find a later revision or a merge.
+
+As for the "not in flight" patch: it was rejected. The driver can't tell
+a bogus completion from a real one, and your log shows why that matters:
+the ext4 corruption came before the crash, so junk completions were
+already being accepted as successes. Crashing is better than data
+corruption.
