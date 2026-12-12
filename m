@@ -1,81 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082791;
-	b=QrDjGW/6Qwg4knrpa0NLPJRngX+ODiAIDA/IOrUDLYoZXTH7EdostiojQiOpsC/gu0AZ
-	 A+j3Lvoxoshm55q8vU3X42BgyZLeahJnJ1QpORXpx8PajPeO7lgE4AdqY8apsc23O8V3j
-	 C1CqTkSWlk9nKt64Wo7f8b1VPDuf5FcLrVBKSjyykxpfzlVo39un1kjLS23veasa3h/kj
-	 QPcmHKwWss/j+V8tgOmL7yJ0jwG1N6SErbP2IFDCyP732q+EfKrGxvjVOggkQNYxP0ldS
-	 zwIsr78EPbSzTcZ7pCJ6XxmfNYm7/fVe7HxdvsNy06xy1K2oPs69JbkrTogN734Euvg==
+	t=1797086519;
+	b=H6YygSBbWpzCPWSF7oIDBRbAhhd2kM8nTBX7m+A+6cv6imq/QnHVOk7+MHVaELYxOBxM
+	 W//ZNn77n0sP+kq64LlKyEz1OdZ+NqNufNAF1uDtNVE2aX/wj9jFkjDesr5JHav0FUhdS
+	 wDhJRk+G79sEt6gBL4iVxch0te5d2eU3SbvuppFkewV+PfRS7IW0eG9sEIkWJXx7xKwRm
+	 gLYlmZpWbsO4Khvw3cwTTkIYpzeQLhIacL7V67oOI0Fh3I9o1wmkta3MrswJ+GALfe9tC
+	 jTXtFE+N9oBOwy6vrKZYIdJz99XXqNKVoxtnDyjn8Hy6VOdvx3HO3xxcPbwCR8wpAHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+SioVIVq4F9K/ZPC5K6tKQVrFPomXf46mCxjI9/3guI=;
-	b=lZmPVu2oVDkAp0PqTvdCDPH0Zcg6L57K0vMjWvULu2/g64gV+E4WafFACLUxzL7mdoHR
-	 MWqY8oQSbzjyR67be0T47BRttM/eSlI7ngXUrb8fLnaY2AfDG7dnm4d2Frd+qu+zCn8wC
-	 qA/yYEt7xJ+0sLzmerxo1FEw+IVKyHI65lEYwAKFQuE1bk7hWsCrd+9I67CkLfXqh0oVm
-	 7V5AqtDZ00H/Km+yP12q/B6vb5kJIjsl+6hvn9kAFeuiTYPf1w0XOOPjffrBqg4MkXZTd
-	 LOcHk7ILzLLFehKXoaMqloGgvSU8hejnymshD5kCfNUL8OEZ5TZ6F+g5WAFfv8tEJ/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
+	b=mED/CyxOTauqfd+RHt76KBBXaTv1NLzl1a3MkAVv8YgYq1vvFH4W8prcfEUJd/MxZLnt
+	 c5i7/5dht/KapJhx3y2wbLmVTwgsPVqR3nACSAD5t+sTwHvzJCMnIXrOqCafBccLpplBM
+	 4MX4opKLsjT0f3Fx4/rsMiPKW+rETillSfGM5UXdKe1uoe8LhufYjmB+arioNm0zzU06C
+	 iZAtAfUdDAItvyFpG4ZMRd1Y7Pj2S+5k9PAfY4qanKvP5r7W6YhgL5E9oZpVUrl5uzvmj
+	 rpSjqUQuAoqnacD5yZKqSw192dYZ3OIC+TXk/wtEg3dgM1UIcVf0sg21RouWHoAQFMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eDa7XRe5;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ObSdNHD/";
+	arc=none smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C20606A331
-	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 13:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C20606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA7D606A325
+	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 14:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA7D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=eDa7XRe5
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC6q6O42286494;
-	Sat, 12 Dec 2026 13:39:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=+SioVI
-	Vq4F9K/ZPC5K6tKQVrFPomXf46mCxjI9/3guI=; b=eDa7XRe5m0+huj4PP2DGKG
-	YMuX3UdwPbY6S1VXrLGTsHAjRnedEYbNNlm3/L2BW9bIL+BF1Hb8V25tpRU1YgyG
-	QWh77XutqXxT0elN5K774BBqITfoOkWEwXCk1fe5clVtWQUrUKT/0PfsndiSUKLQ
-	xgTOg98OlakSHuOk/izWqo7dqfDZohFP/HOB1rM7zVtcAfMs1SSctVUQ0CT2XIEh
-	z8RLyDmtrgpS5LaRn3pjT0aX6M1eXTOuzSLgot3SEviJP6KO9L59CMSgEjTPJhu8
-	kcztj7MFD9YZX6IyU/hHeH70qrJbhyuA+XrE4MNGEbW2LuHANQ5f/ICWgjH85t/A
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygf9h6b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sat, 12 Dec 2026 13:39:38 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCAPX1S1571370;
-	Sat, 12 Dec 2026 13:39:37 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jgynw9mrr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 12 Dec 2026 13:39:37 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BCDdbrj28115674
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sat, 12 Dec 2026 13:39:37 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0D70758052;
-	Sat, 12 Dec 2026 13:39:37 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AA5C95805E;
-	Sat, 12 Dec 2026 13:39:33 +0000 (GMT)
-Received: from [9.61.177.59] (unknown [9.61.177.59])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sat, 12 Dec 2026 13:39:33 +0000 (GMT)
-Message-ID: <bf57e6c6-6a04-4b5f-b5c5-fab9fb34faf6@linux.ibm.com>
-Date: Sat, 12 Dec 2026 19:09:32 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObSdNHD/
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f03b2e8479so594723e0c.3
+        for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 06:41:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797086517; x=1797691317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
+        b=ObSdNHD/ped1VyI360kexacuUFQYdQN9SwviKCe2aJqCHk6l+qlALQ0PpLFW4OGEuw
+         WGBU8jYy8Hd3gvUiY99IIaCaQdG/e6SvcWYG3P5RhcTiaKCV+Esk8uGbsUEFPN4uvNkR
+         NFi/mqw7xC4dfK06yBSlCSY0dQcDOhpMFn5dxW30ZAzSWpQ0QAWlTvf2zDHlK/ciEyg+
+         Arv2h8pPPKP0SCvfChtpK4pTCdG+YQszILcMdE5qVOgjajVJmxSId8oydUl73qncfHMA
+         EAb0fnu+d4HXjygMFuoecn4644pCM+gis7JhTMstEYe3FJoyvH1JUm53kVhw9sdbmL9I
+         oVcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797086517; x=1797691317;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
+        b=wXbQswZiyDMvjQ/iN+mgFC2Z26Dla+FZwf+tLvOTyRF+a4nihOB1bszzS/2YLWhdNt
+         bF8UMTzhDIm9gJefeLKOm9jHuEbd109/LZc31QEUv+Nu2CGyxUjc3yT0f/f9XytCoGQy
+         Lo2DCaS61UcmzGG+AIOifOaThnMmdpl51u1CZljASklIhMPF7oroXgug9Qs47F+1eeZf
+         n6i1PGrK4ESbZEhq61OAAOvRwP5TEVbS/36PogSeBEtfBXVszwY66Wf6ocs8IwmFGIwX
+         6r4wmrBDCgmW7oYaN0MWGu8lswYj6DjFidNHnMdA8Dc/XfN7ICaUtA5hmYwn7h6HS30z
+         Xo6w==
+X-Forwarded-Encrypted: i=1; AL+hErHBg93OWwvr+znUZoea2zFoBptgLkKiUEWnvkVv/qgduJcvABl8cK33wJRXJayYbuX4NhaRMf9RsLqzWw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0gANXDyOtNvknxXqxqzkWS/DDpFqiDJmqH5SvyTPH0lhzL5qJ
+	du2cR1wL8+XM4c9b0HEXC1qYZVe3xApVqN21PhS+44QC6n0Ra9HyUVZW
+X-Gm-Gg: AZFdTZcIlrLsHnfYUlbIZn5xB+OPjY0ZcTuzNL055+RFJ2y5E2v7cbVpYmrCDV2UMcd
+	J70ALFdY302KXAu1O1sziOPmd+i4pxgOwb7FE/0MpWhiq9Qs/5rXrJ9gRJz9WF0ODkdNwEnyCNk
+	mm5Ur7fq2L0VLqctSu/FRG3L14QdnO7UTbT0P/nSAgZDQltGvwPqXKyfEatplfH412kcsIitWkD
+	UuJaaHQ/bU31xH/1bLZ1egNPeEjLQcA1uDAfJt8ZIMb9u0+JAxwdX97RUEMAqztFP8u49+CZwQi
+	Z+2ZtUhi65GRJ3l9YNy+YoX6EbNMgD8xl4PTAcaSZgiaadqcnwu992m+kPUHrxuk+7KpDhT3Q9z
+	CtUAvHKMvwt7s9qlzPbcmwreTV3O3pX4cLIfKBKlZCNj1+DJHNCv+L1I3thFXPBpvZan6w0yKqe
+	iEhx1pXGMXdzuT74KjB+sWDFJhdCQnDDwiSqiN5Xbp8YFnbbDoz33D3WxpgspueIYx2aT22ts0M
+	J8XjWUIdnL6Vcmq8Qsn/5LmGDAnS9U2T/6bKIDHS3/1u1Insl/Z9MPjCVGsQ0ghmsGmzqr4D5Xo
+	T+cGZ3WS7Q77lop7syhbg0kDU3ltbNmN6HQ=
+X-Received: by 2002:a05:6122:3107:b0:5f0:3994:62e5 with SMTP id 71dfb90a1353d-5f18022bf5cmr768972e0c.15.1797086517611;
+        Sat, 12 Dec 2026 06:41:57 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id 71dfb90a1353d-5f17df55010sm668529e0c.12.2026.12.12.06.41.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 06:41:57 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
+Cc: "Ming Lei" <ming.lei@redhat.com>, <linux-block@vger.kernel.org>,
+ <stable@vger.kernel.org>
+Subject: [PATCH] ublk: don't return NEED_GET_DATA for shmem zero copy writes
+Date: Sat, 12 Dec 2026 08:54:07 -0500
+Message-ID: <20261212135407.39d9568643f774ff@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -85,79 +94,45 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/4] block: remove RCU protection and add context
- annotation
-To: Jens Axboe <axboe@kernel.dk>, bvanassche@acm.org, hch@lst.de,
-        kbusch@kernel.org, hare@kernel.org, mt4022@columbia.edu,
-        mkhalfella@purestorage.com, josef@toxicpanda.com,
-        tom.leiming@gmail.com, gjoyce@linux.ibm.com
-Cc: linux-block@vger.kernel.org
-References: <20261208072646.3132859-6-nilay@linux.ibm.com>
- <6b7edf2f-215e-4090-9ece-0b6eb5c28d76@kernel.dk>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <6b7edf2f-215e-4090-9ece-0b6eb5c28d76@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: KSZPTeCn3MYDkPU6_2FCep7dk3GGxM2a
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1MyBTYWx0ZWRfX0Ijerf4odBVh
- pz8IVGAi/Tnpt1RB9ZlZSjmPs16ZsroT7zaPLRimscMoLawZ8fE7unPV1bJFxACNeDe0mLf2T21
- 3inHhSQfLUfM0HkELUeTScwc/Y6+tPg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1MyBTYWx0ZWRfX5acXZ0g47qbl
- TwEKvhZ3fna6q2Cx0lE/eT4N/UC3NiNwlSgvX/N3ZbPNIG0ND9D/RMFtbghWIutaQtCneB9JadC
- KYoYcw/Jb0KKa6Tw7WbXDPKUPaGCLR1Z+Z1d5f92cKJzV2BfdwQwsD+YPgqdD5J5eLyvFUa7cOZ
- 2lHMNBPakpAQs1c1lO47Pxb7KehPEi4uuvyN2FLLYYp5636+6yGPTh9ahxoNI+qejq9t4yIQgRB
- vjbffd9p//H/1jRzdPCnI+NmHgZ0OTuOp38rbjTUZ4ZJOYwr3SHuJKmZeDXPBNvlM7Xb/e+8Arc
- Bn4hdZx7Mh6fO+30ZslUA7BX/jiFwZPcTV/LoR/S+9qRgKIFjvi3RG+yGCEHFS6bHKOeFJ94hs/
- HP2IbtdIK2nRRs/F1dCyTpTqzADjt1ouV3rMxmUvQCWMGmHKMDNQpUKe6W9M7Kbs5FakGCJEzy2
- PeGADDYbK6gdqG1jLbg==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1d4e9a cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=DjPReIM-pgwa-q7vgzQA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: KMCcooUZsvj0jR9TR8hHzMWIRE-zChZ9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120053
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Jens,
+With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, a write whose
+pages match a registered shmem buffer is still answered with
+UBLK_IO_RES_NEED_GET_DATA. ublk_get_data() then overwrites the buffer
+index and offset encoded in iod->addr with the server's buffer address,
+while UBLK_IO_F_SHMEM_ZC stays set and ublk_start_io() skips the copy.
+The server sees a zero copy write with a bogus buffer index and no data
+in its own buffer. Skip NEED_GET_DATA for shmem zero copy requests, as
+ublk_start_io() and __ublk_complete_rq() already skip the data copy for
+them.
 
-On 12/12/26 2:50 AM, Jens Axboe wrote:
-> On 12/8/26 12:26 AM, Nilay Shroff wrote:
->> Hi,
->>
->> This series removes RCU protection for set->tag_list, as access to
->> the list is now serialized using set->quiesce_lock. Both list
->> traversal and modification are protected by the appropriate locks,
->> making RCU protection unnecessary.
->>
->> The series also removes the unused blk_mq_free_sched_res_batch()
->> function and its declaration.
->>
->> Third patch in the series adds context annotations to struct
->> blk_mq_tag_set and relevant functions to document the locking
->> requirements for set->tag_list and set->quiesce_depth.
->>
->> And the last patch then address locking requirements for the
->> set->update_nr_hwq_lock.
-> 
-> Doesn't apply to for-7.5/block, please respin.
-> 
+Fixes: 4d4a512a1f87 ("ublk: add PFN-based buffer matching in I/O path")
+Cc: stable@vger.kernel.org
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
+---
+Tested in QEMU (arm64, v7.4-rc6+ and axboe/for-7.5/block) with a minimal
+ublk server and kublk (-t loop --shmem_zc -g): shmem zero copy and
+fallback writes both succeed with their data after the fix. A minimal
+reproducer is available privately to maintainers on request.
 
-The series depends on commit 495f22c5a99a ("blk-mq: take quiesce_lock
-when removing a queue from the tag set"), which is already in mainline
-but isn't yet present in for-7.5/block. Could you let me know if you plan
-to rebase for-7.5/block on the latest mainline soon? I'll respin the
-series on top of the updated branch once that is available.
+ drivers/block/ublk_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Thanks,
---Nilay
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 0699f22714f..b7ce3c7f53c 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -1812,7 +1812,8 @@ static void ublk_dispatch_req(struct ublk_queue *ubq, struct request *req)
+ 		return;
+ 	}
+ 
+-	if (ublk_need_get_data(ubq) && ublk_need_map_req(req)) {
++	if (ublk_need_get_data(ubq) && ublk_need_map_req(req) &&
++	    !ublk_iod_is_shmem_zc(ubq, req->tag)) {
+ 		/*
+ 		 * We have not handled UBLK_IO_NEED_GET_DATA command yet,
+ 		 * so immediately pass UBLK_IO_RES_NEED_GET_DATA to ublksrv
+-- 
+2.53.0
