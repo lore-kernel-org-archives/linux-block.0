@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797049069;
-	b=HD7/27BhlerhKtmqOs/8xuAc9Wy9nXH/RAk4mA06xYlxuoKTnFT5+yFW+Px35oXgtqPq
-	 VYU55gwE+VpbmWpYX/lQUMKbhf8HUqd3lvQ5FcJ3cNTWQtf1TLk7irYVy+6FATP47BTew
-	 FXW0np4WsHXooq8ALOEIeYRhFj2sF6qqkP/DDsEsgKhzV6geEfg0D7Hhl9RJSlkjc/ko3
-	 PGIu1ZKgnN+6y8WH3k5EOIXQsfOBUHS8JQsLgqT3u6Kn1MJi5xWFuA+Zgbd/89R5bJOka
-	 6EZTEhmIL+FbkqknYRQgmnBQFfm3DewwD/OnYeFflcWjlOl1X4Eoj7INyyZucGP12wQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
-	b=0oe1szfNrerbmzrMqSPeS7eNYG9zJP5/jQ21Fp4mgHJws/KEo6aAifz6wCo7B1EkSmvo
-	 ZVCvpPC77841GUuf0sMDW2rXJx/ACVF3DrEpgggqpLPprLcFnMaUEuZgRvt9WE6DmWnUy
-	 UvyYCuG5Hbu1vB/8eEvJ6AxkSaThYd8mkMETnNwsi/o3TIzx0mPHwr17tKzwsmNXNRh9e
-	 P2vM+TyT+0yDNosd7ov4z+uSatOPKsVvjm+Z+RhW5UqIbsXa2BRKO9O2GBi4nDqGnyM0d
-	 OJ9s/oZz9mTbYVUEhdlyZdtfbmxGZQLjufG8+lgMGfb20N+6q2ejvbWqcqTj6++2+ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=UOtpmyDO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797051944;
+	b=VVjuT6WlKq35x2hhfDJnSifZZK1RwWs6D/nL2J8zfxqHtJLeJivzjZmpgABgI1JN/BBN
+	 fmaaj4qxmblRkByuX2A4alJk0knuCc/soKcJYNrOmxp1fFXOIDa+OrJdPiIQnoQDi63Kh
+	 uVbJtmR3tSFIN6WSqMILZUQN8ztYG62BwsUlPtwGSZXLwSRVwGnRjNBFgnnaG2atLyv8J
+	 PaOpa/edcxv5EpWvYHb2UEl10Zvza0xONjXDjypK82+OkDv3lsSgCcsGRKdfrmdlT8550
+	 4paVF45qcYPGRdMPHFFxIDU8TCVxUbBGZCmOn98cN/U18IS3phQKfEUosK7JLVmn1Ow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051944;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=;
+	b=k8aITJcWcYLX6d9m4z2lFtVkmEkMAw0fjmwxtJnZd3m+xP7rm2M4EIfIKggY9JHIgq6a
+	 xLvZHifQpvMZBok8It3tgjyEw3SYplJvjmYyJ5IHbVGSgRTNRVl4VgyTDfujImvpENZoF
+	 YP97OBQKw8mWw6nVFu/ytzLl/7UBLV5OtRfABQvYoEi6OwaJHxcDpkzspwj2Z9AeBhNln
+	 ScqeGZ+MgrAHhp5fmJKgaIwqmKfFxsvPFoI+yI/AOaFMkAIU+x3/s7X6Cx59OtO0l1XGG
+	 nGjzPShIXo6VhrG7A3xWzxBp+zwbOkGCCS/TQEeHf2AbbAOXwrRuXrT5oWeaOih5oiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=novasilicon.dev;
+	spf=pass smtp.mailfrom=novasilicon.dev;
+	dkim=pass header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8F6606A327
-	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 04:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8F6606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76417606A31D
+	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 05:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76417606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=novasilicon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=novasilicon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=UOtpmyDO
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86320a60314so298812a34.2
-        for <linux-block@vger.kernel.org>; Fri, 11 Dec 2026 20:17:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797049067; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AvbdaFI1vg3q6iCnpceCKpn3iaKIg6b+VWKIx0A+RJRVg1kpIa7IxOhWiPxj624inD
-         T8CScssoI4UgpwEeekPUsXRYj0KjKDfErdiHph48jPdPDP6VGoYbfmRxnUwFAzKtCfXi
-         MB9LcIymBGwB9+sNOY0V1YcM4JGZD7YwVngpodVsVoGhSNs/cDuSJiVQ1bSZ0DZzzo4o
-         Okcgf8PWoOoB8VTtdtBK7+phdf69BbkeIHWSJc1kdtMv0kk3Uw8WEaQrzJtLuWHBp9qX
-         4a5ucEbge5GcPIj6fwsrAZfVji9+Cg7LaTtjoY0AznSmjSJ5nVWVsqdLFbLzfLo53uqn
-         m6fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
-        fh=wv0NvI9y+bc+yrFoEgTwIUxJtKhkPb9rTi1j+zIseo4=;
-        b=hJxyZgQQwpwWMgAEkWUwagv4D4IQDvCYse27+kdbx/uy8S8gk3wNmfUCEwlH1eCRBo
-         PqltPoiloKWdhGovkU+yf6PKQqdCtGzIsJFeRhGAVWDtvsjngeUPzjAt/4fm5UeB7z/4
-         BzfRxmd5woR4zWDTLN3ll+7ZVh7gnEzN70DrTzDTgFIjknegQC97yJJ9mCcsUZiVP7dH
-         tm/Q8FA+LrFRLvX6VEyO/2LVt5GxNwjDHmC+l5Ng4WhJn2w6vWXdT9XETj9gURf5cpe4
-         fdEzsJfgzrBc3Ck2b1ytMnjSkjOOBWnUoexoTApfbKWizmKzWe0rGH4lFFoG3atSRWmy
-         DeJg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797049067; x=1797653867; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
-        b=UOtpmyDOlvJTbQT14pnKMwTOHHx7Y0e19bEHh7sZef6BG5vQnfPQvmMCuQNs3GLu6n
-         7lA4d5ajpSUA2V/oLJj/Tau1oGmp9iBLhdYBndsy6utV0H5eQFDvaieFXAjeIralRPlQ
-         lA7aPO8l9rFozrXbXZ/6+VzjU3f9px+Cn/i0CUf7fzEJGYUH3NoI5sDXEGnkrI2534e8
-         qlRUmBuSzIrEDEJcsGWcvrYZvDaf4f7VwvKplxDJsmR3c8UZVbO0KbYXGN7BJDLay/1m
-         j/cVNWAffUiU0cnJ90hZbCg077uBxAmXtlT6ydIg2nVdFPF2QXF92/D/kOrb7fVQv9su
-         +Zuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797049067; x=1797653867;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jiKu1cVxwe8wYykVYVwN1rmNzKLIy02Ve2EdN1+OhVY=;
-        b=ae+UpInqxGMNQ79vamk35DbL46GfRgIgirIC0ZWugXils/2AT3Ys/zDv+7hgsCB768
-         BjRvOQqjYqbAPobNTRWTHxiNSE5836Nzqp9parG1TDLpxJAv6AKTymAfFg7zQ7lGqwIF
-         xvB81ukC8vk1SNQAbyCvJLAzy7hAgkkz30FPgZjqhc/w9MNzwDQS8mo6JmgsLJpJUvh4
-         hEwo6/jAisbgVHqVSMAH+MDdV/4UFt7ToCXg3Gff3Y7c5yrcACqCNDfssAzlXvwUuZF0
-         uW11wwNEqLXJBKRZsdVA4CIbMy+JABHFCrJzpGScF2gtGJcE5Ac5FrSW29NES1Uh2MjZ
-         ttfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBMdjOnlBCQteJHXJl9wtJ5zT1MMGUc7ouPPteY+Pky6a4VjD5vDA7jjsqkMnP+gHhV8NsDmdmUo0Vfg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVAxPtpcJp/pY7o1iP2QUd7RvGJ+dYv6uvvLUUeLKMXOIPRa9b
-	DiP2iMro0pzkQ9n61n+AkvIfoaIDeSfIh4fTpaiaK0dUvgBAz8W2hnLrNmxEA9D8iNHyRJgvH96
-	tgP4IHm/XUNdcKsdoYSF6f+sSApWf31p0f0r7saD7OA==
-X-Gm-Gg: AZFdTZcoROog2IcvJbC+qYqmQpu+S7EhlnxHwTOtBMAMjQXJp1KmO+iItrq/TyoDsEi
-	9iRWXUcqI1GAW8coZ+B30g0Eg6el9z9pg3fHTjtWjdxxh3Lbz88ebftstZimCtCB1GjyggKDfzF
-	E6M/bVMSK+4sc/M27FhoNMLuGIBtVSdQX6EqOUsiTrzTQtdHay6EnmnRYgyJu1Cdh23apLEHI05
-	U35tyR+nrkPLp8f7W2+WhvPDG4+7vAspv03EvHxvWOHZ6d9SI/vZ6cLJvCRWd3dHEsQyDpT40aC
-	sJgCT95PHwdThdB6sACv3bPyTJJcivFV+t9myMwKBn1rg8rrGjCmUVBhWfuy16fyqHbmNXeCfN3
-	NslgVZ6L5dv1xNa+oGAQYsb3q03rR+em/nEHV/g==
-X-Received: by 2002:a05:687c:43c1:20b0:441:21b4:c9ee with SMTP id
- 586e51a60fabf-4fda3caf41fmr1403658fac.1.1797049066918; Fri, 11 Dec 2026
- 20:17:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=novasilicon.dev header.i=@novasilicon.dev header.a=rsa-sha256 header.s=fm3 header.b=K2EHMAJQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I6+ANNjr
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailflow.stl.internal (Postfix) with ESMTP id 9E0321300F05
+	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 00:05:43 -0500 (EST)
+Received: from phl-imap-09 ([10.202.2.99])
+  by phl-compute-03.internal (MEProxy); Sat, 12 Dec 2026 00:05:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=novasilicon.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1797051940; x=1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0
+	tPeFfhVb2KE=; b=K2EHMAJQx/N/pWr6mEH1FNDVH5luJWoHofFQq2Z/NYIUZrXN
+	o1kZvlL0JEHcyL7TcikeLUWBz2TlT4000zkFo6GlUX2NLGtvYe4WWlHI5GUyFMZC
+	0L+MYNNJFIxZ2XYR8BciHpehDyV8oIfraUXZBLpR5KKEubTN6M3aoQA1nIr+PU7b
+	lqat6rGdxEGX//j1Y3M/yWjn2POHhpSKLqZH8fkhODziRjfA6psGdLHUOwfRi8fh
+	Z9pV/pSkbqm3qua+2A91DOpGTZsE2dS0x/bzJjWPAmD5wvvtqrHxAy7hvIyIL84V
+	Nu7kd0FWCEYaGOT8WBPYO5pByOZn6fPxYz0CIA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797051940; x=
+	1797059140; bh=HFMQrPtcZPysYnAk4lzZQ/AxnyPD+7U0tPeFfhVb2KE=; b=I
+	6+ANNjrf4s1tOWYDLndr9kuLZKUmVdSDFxW/F8aiIAi/ePyAeKYbZP1dWP6VGvTV
+	473OIGHn8yqnb0wqQaiFqaLpCUmEFklYgbn+fXI98HNbuvDqyK7YgW5swgxUEz+1
+	RZjbBMSUIsO+RkzR/anQ6KiYUJqFqpgkjpric0LFRgiX0vfRmdg0jEgPp+3jGtuI
+	uPi4wH5ik9GxnTWtW7qkj1JA86UXpy5YenjdZi7tLVc7KEETj8uATLaETXb5c57D
+	I0Y/sJIm8sMDSGwzVeyybvbO776++EsNZ1FWn+es1jSXzW00isJu/x2M9K7L/IPe
+	zDdALU80b2HPSXmYTy7sw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=novasilicon.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797051940; d=novasilicon.dev;
+	mf=PGpvaG5hdGhhbmNAbm92YXNpbGljb24uZGV2Pg==;
+	rt=PGxpbnV4LWJsb2NrQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:MR9Ik+u6/hgPXrqgY41VOYMNeN1WhEAp6xRMVy6tB4yq6Uy
+	tUEyet+wv66lYbB26Fdc2Kr2EWhDZnaoQrFhn2lN1k88QoQ+OI04fFN99KSobIxC
+	aKSTwPMvsVQN8YbUnYlXMMF7pWlfOCkMQ0yerc040AFe6vo7AIsS4jDAyKc5Deci
+	a1R5/bECzW9UMPI0bFJgFvPP32kPnjW4DXmlqD7hsSOn2RBL4Yk3MUQQyya8uCeA
+	yvQTrd+OnQoA9F4OYNSftN6XnaxQ9mLZI2bx5VS6iRDb2yXdjSxXbZW8U28KEqa9
+	vQ9VeYBuusdePD5a2bJiNXwtQJ1mQ+TtcQ5fUSw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uuyOWHcXqXHqQxIc4JrUsMb19HLsHFT/atxQI8/mLWQ=:o447pasGMKmNUiVCKziC23bi8760fwkFXopmYYTUkpQ=;
+X-ME-Sender: <xms:ItYcawfHQMSRlNNrGWUAghP4mVKXb3MzOnX6gJT_Eu0KKtrdyIDyZA>
+    <xme:ItYca9DbZyraFRIIXEKe7Eb2ridHdeyFHUU3x-GhU1yfRmdiIYdoCViJ83nEKCVdn
+    Dlf5le_ghCVyFm1Whct2Qtcabmg9Jzv7E8VKPbqr2Dgt8j4tXurusdDPQ>
+X-ME-Proxy-Cause: dmFkZTGFbKeUgPXddhtqRR6s4drb/+SWiKxA22B6B9BhFsK9VgK9LEYo7CvFbb4xG9hFNw
+    8JPbdTcuFPpApa3wpuTgNS3anJm27oZwkJZO64/Tn6vSoQ5iR0MeVy/rPz8NiSXS+UCXFw
+    eyCnfibt1rVIEmfggxClPZNvIS39n5qXdbiS2TsFNAi8WP6wMeQg1rLtlCYqjq5HBreN3W
+    /nOPcNJgYRGZx87J9eSygzMRS0dSZ5Q5lNsWK/vxLww/pS+lisgBXwOUjfKjY1TQwEVgU4
+    zwL5VlLzP+8igTQtq2Ut0cPE4MTz2Uqo1BQBVaDxxuepcElZjBKiCyteuAjQMAerqyVuhn
+    UJ98fAZhA6MOi723Z2iN/pJcKicZra/pmg8tdpjll7wJNog0ArqWVDqVNjAs9qodONA5VZ
+    hZr2oHuC2LPYtOPwyAqxteBMyKiZn8jtMPQugtx38UllcnCXPPMOyJNhLV/O88I1osz6us
+    BCxK35LZ98rTTgosoQId7esasboY+7j4daQ+TUh5/Y6JEJtUgUfpIGBDPJ103MBhuOWeKq
+    4iJ5x7rd4LyELsJnHxhB64RwZGGLWNSvads55nBkUrXG96ktfb3dKjNGw3rf/qPFQWHYcJ
+    /YI/wgBEDSm188iRNB3zdyGmSXkwq75lrEBVumNEDCHAKJFghV7BgYmLrn6Q
+X-ME-Proxy: <xmx:ItYcaxucyo5o_FJ8kLTRDbsP4JofAfzVw7_SEIK9X6wQz5sIVOEOvA>
+    <xmx:ItYca3oQoT1eR7BpkESd7QhfU_t_3-a5E9fohaqtueXWFSVXiWsINg>
+    <xmx:ItYca5QYkebokI-K0o6hPOb-SoZyujZkFsGZreZ5Thzdod3K_dkx7g>
+    <xmx:ItYca0Z2FZ6jyqvr-E0Pl3F6KeKiB5Q54ASRsx-RvQfqS4CTW3Vufg>
+    <xmx:JNYca5AMe_zjFSgr4nkQs9prFf-mjp7wxlr1D0C_cEiVG4qtmaWTUhEf>
+Feedback-ID: i6dae4aba:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 823523020081; Sat, 12 Dec 2026 00:05:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,164 +115,216 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-update-hw-nodes-arg-v2-1-e07646834b0c@kernel.org>
-In-Reply-To: <20261210-update-hw-nodes-arg-v2-1-e07646834b0c@kernel.org>
-From: Caleb Sander Mateos <csander@purestorage.com>
-Date: Fri, 11 Dec 2026 20:17:36 -0800
-X-Gm-Features: Aa3M54p2Z8M2XA_Hdrb4PsEoMn1q1h9RvnAdEc3swHKh9l8rh7QNjVsykrbVvLI
-Message-ID: <CADUfDZo5kdDQUQj84LVF02+v+W0Otpwhbx3emOUD6b1yAxw96g@mail.gmail.com>
-Subject: Re: [PATCH v2] block: change arg type of blk_mq_update_nr_hw_queues()
- to unsigned
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Bart Van Assche <bvanassche@acm.org>, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 12 Dec 2026 00:03:28 -0500
+From: "Johnathan Chan" <johnathanc@novasilicon.dev>
+To: "Tobias Laas" <tobias.laas@posteo.de>,
+ "Laurence Oberman" <loberman@redhat.com>
+Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Baolu Lu" <baolu.lu@linux.dev>, "Bart Van Assche" <bvanassche@acm.org>,
+ "Lu Baolu" <baolu.lu@linux.intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Joerg Roedel" <joro@8bytes.org>, "Damien Le Moal" <dlemoal@kernel.org>,
+ "Jens Axboe" <axboe@kernel.dk>, "David Woodhouse" <dwmw2@infradead.org>,
+ "Will Deacon" <will@kernel.org>, "Niklas Cassel" <cassel@kernel.org>,
+ Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Message-Id: <7b1e4a81-2273-4f6e-9b9a-4ca2ed1e3605@slotpi09m36>
+In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+ <sashiko-outbox-256317@kernel.org>
+ <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+ <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+ <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when integrated
+ graphics is enabled
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 4:22=E2=80=AFAM Andreas Hindborg <a.hindborg@kernel=
-.org> wrote:
+On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present
+
+Tested on a Gigabyte Z97X-UD3H (Core i5-4690K, Haswell GT2 iGPU
+8086:0412 enabled, 9 Series AHCI 8086:8c82, WD Blue SA510 SSD, ext4
+on LUKS/LVM) with v7.4-rc6 plus this patch, booted without sp_off.
+
+The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+superpages"). There were no DMAR faults or ATA errors with the fio
+reproducer (30 s, 15 GiB read at 511 MiB/s), a 16 GiB direct write
+in 4 MiB blocks with crc32c verify through ext4/dm-crypt, or a 4 GiB
+dd bs=3D4M conv=3Dfsync. Before, large writes on this machine caused
+fault reason 0x0c on 00:1f.2, WRITE FPDMA QUEUED host bus errors and
+root file system corruption.
+
+Tested-by: Johnathan Chan <johnathanc@novasilicon.dev>
+
+Thanks,
+Johnathan
+
+On 2026-12-10T08:00:14Z, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). Whi=
+le
+> the latter supports superpages, they must be disabled when the integra=
+ted
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this ca=
+se,
+> but unfortunately some implementations fail to do so.
 >
-> The parameter nr_hw_queues of blk_mq_update_nr_hw_queues() is a signed
-> integer, while the field nr_hw_queues of struct blk_mq_tag_set that it
-> updates is unsigned. A negative number of hardware queues has no
-> meaning.
+> This can result in DMAR faults such as:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 >
-> Change the type of the parameter to unsigned int to match the field.
-> Cascade the change to the static functions
-> __blk_mq_update_nr_hw_queues() and blk_mq_prealloc_tag_set_tags().
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS =3D 0, superpages were not used when the integrated grap=
+hics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
 >
-> This is a cleanup. It does not change behavior for any practical use
-> case. The result is the same for all values up to INT_MAX, and a
-> hardware queue count above that is not realistic.
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
 >
-> This change is motivated by upcoming changes additions to the Rust block
-> layer API. Rust has no implicit conversion between integer types, so a Ru=
-st
-> wrapper for this function that handles the queue count as u32, the type o=
-f
-> the field, needs a cast or a range check when the parameter is signed. Wi=
-th
-> an unsigned parameter, the value is passed as is.
+> Various non-graphics devices can trigger these when intel_iommu=3Don,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
 >
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the defau=
+lt
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be =
+used
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers=
+ the problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+>
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                 # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+>     --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3D=
+libaio \
+>     --runtime=3D30 --time_based
+>
+> Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present (using INTEL_HSW_IDS from
+> include/drm/intel/pciids.h ).
+>
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+>
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+>
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes:=20
+> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.=
+dev
+> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes:=20
+> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.int=
+el.com
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Closes:=20
+> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> Cc: stable@vger.kernel.org
 > ---
+> Changes in v4:
+> - Resending because my email client broke the lines incorrectly
+> Changes in v3:
+> - Minor update of the loop to only call risky_device when there is a=20
+> match
+>   to avoid warnings for devices where the quirk does not apply
+>   (identified by Sashiko AI review)
 > Changes in v2:
-> - Retitle the patch, it is a cleanup and not a fix (Jens).
-> - Reword the commit message and drop the claim that the signed type is
->   wrong (Bart, Jens).
-> - State that behavior does not change for practical use cases (Bart).
-> - Describe the Rust motivation in the commit message (Jens).
-> - Use unsigned int and %u in the fallback path of
->   __blk_mq_update_nr_hw_queues() as well.
-> - Rebase on v7.4-rc2.
-> - Link to v1: https://msgid.link/20260608-update-hw-nodes-arg-v1-1-19aba4=
-40b32e@kernel.org
+> - Fixed a logical error in the description identified by Sashiko AI=20
+> review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>   DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>   include/drm/intel/pciids.h as suggested by Sashiko AI review
 > ---
->  block/blk-mq.c         | 17 +++++++++--------
->  include/linux/blk-mq.h |  2 +-
->  2 files changed, 10 insertions(+), 9 deletions(-)
+>  drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
+>  1 file changed, 29 insertions(+)
 >
-> diff --git a/block/blk-mq.c b/block/blk-mq.c
-> index 5ae22d556540..65835caa2922 100644
-> --- a/block/blk-mq.c
-> +++ b/block/blk-mq.c
-> @@ -4857,10 +4857,10 @@ static void blk_mq_update_queue_map(struct blk_mq=
-_tag_set *set)
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..4121656cb269 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -23,6 +23,7 @@
+>  #include <linux/syscore_ops.h>
+>  #include <linux/tboot.h>
+>  #include <uapi/linux/iommufd.h>
+> +#include <drm/intel/pciids.h>
 >
->  static struct blk_mq_tags **blk_mq_prealloc_tag_set_tags(
->                                 struct blk_mq_tag_set *set,
-> -                               int new_nr_hw_queues)
-> +                               unsigned int new_nr_hw_queues)
->  {
->         struct blk_mq_tags **new_tags;
-> -       int i;
-> +       unsigned int i;
-
-Pre-existing, but looks like the while (--i >=3D set->nr_hw_queues) in
-the out_unwind path could underflow and loop forever if
-set->nr_hw_queues =3D=3D 0? while (i > set->nr_hw_queues) { --i; /* ... */
-} would seem safer.
-
-Regardless,
-Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
-
+>  #include "iommu.h"
+>  #include "../dma-iommu.h"
+> @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,=20
+> 0x2e30, quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,=20
+> quirk_iommu_rwbf);
+>  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,=20
+> quirk_iommu_rwbf);
 >
->         if (set->nr_hw_queues >=3D new_nr_hw_queues)
->                 return NULL;
-> @@ -5171,12 +5171,12 @@ static int blk_mq_elv_switch_none(struct request_=
-queue *q,
->  }
->
->  static void __blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
-> -                                                       int nr_hw_queues)
-> +                                        unsigned int nr_hw_queues)
->  {
->         struct request_queue *q;
-> -       int prev_nr_hw_queues =3D set->nr_hw_queues;
-> +       unsigned int prev_nr_hw_queues =3D set->nr_hw_queues;
->         unsigned int memflags;
-> -       int i;
-> +       unsigned int i;
->         struct xarray elv_tbl;
->         struct blk_mq_tags **new_tags;
->         bool queues_frozen =3D false;
-> @@ -5232,9 +5232,9 @@ static void __blk_mq_update_nr_hw_queues(struct blk=
-_mq_tag_set *set,
->                 __blk_mq_realloc_hw_ctxs(set, q);
->
->                 if (q->nr_hw_queues !=3D set->nr_hw_queues) {
-> -                       int i =3D prev_nr_hw_queues;
-> +                       unsigned int i =3D prev_nr_hw_queues;
->
-> -                       pr_warn("Increasing nr_hw_queues to %d fails, fal=
-lback to %d\n",
-> +                       pr_warn("Increasing nr_hw_queues to %u fails, fal=
-lback to %u\n",
->                                         nr_hw_queues, prev_nr_hw_queues);
->                         for (; i < set->nr_hw_queues; i++)
->                                 __blk_mq_free_map_and_rqs(set, i);
-> @@ -5274,7 +5274,8 @@ static void __blk_mq_update_nr_hw_queues(struct blk=
-_mq_tag_set *set,
->                 __blk_mq_free_map_and_rqs(set, i);
->  }
->
-> -void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, int nr_hw_qu=
-eues)
-> +void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set,
-> +                               unsigned int nr_hw_queues)
->  {
->         down_write(&set->update_nr_hwq_lock);
->         mutex_lock(&set->tag_list_lock);
-> diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
-> index 1a2f8d48adc4..57b113e9da43 100644
-> --- a/include/linux/blk-mq.h
-> +++ b/include/linux/blk-mq.h
-> @@ -977,7 +977,7 @@ unsigned int blk_mq_num_online_queues(unsigned int ma=
-x_queues);
->  void blk_mq_map_queues(struct blk_mq_queue_map *qmap);
->  void blk_mq_map_hw_queues(struct blk_mq_queue_map *qmap,
->                           struct device *dev, unsigned int offset);
-> -void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, int nr_hw_qu=
-eues);
-> +void blk_mq_update_nr_hw_queues(struct blk_mq_tag_set *set, unsigned int=
- nr_hw_queues);
->
->  void blk_mq_quiesce_queue_nowait(struct request_queue *q);
->
->
-> ---
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-> change-id: 20260608-update-hw-nodes-arg-940ecec0380a
->
-> Best regards,
-> --
-> Andreas Hindborg <a.hindborg@kernel.org>
->
->
+> +#define INTEL_DEV_ID(_id, ...) (_id)
+> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> +};
+> +
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +	int i;
+> +	/*
+> +	 * Haswell requires superpages to be disabled when integrated
+> +	 * graphics is enabled
+> +	 */
+> +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> +		    && (intel_iommu_superpage !=3D 0); i++) {
+> +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> +			if (risky_device(dev))
+> +				return;
+> +
+> +			pci_info(dev, "Disabling IOMMU superpages\n");
+> +			intel_iommu_superpage =3D 0;
+> +			break;
+> +		}
+> +	}
+> +}
+> +
+> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+> +
+>  #define GGC 0x52
+>  #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+>  #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+> --=20
+> 2.47.3
 >
