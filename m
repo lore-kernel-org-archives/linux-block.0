@@ -1,117 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073580;
-	b=a3ImcEt9o/V3fel/sVBIymaXfm2M4q3fY9jZjFsuWXY0krIA/NlQxp0L71CAa/6gADvS
-	 6oMiydQ6lyl1grloQRi2Q79vy1mVzydwXRdhSc7Tn5bWScM7hRi1hHtK+j8JNhynpm8hi
-	 dX1xqps5Xx0hQZh2GGBzEHpDaPtHrZhla1Dx17xObezBzDnCpt+sNjU41d3Vr9DkD3rRU
-	 IInprMRq8YyQDNqBETjI8MUJn/GPgUzNi8GcKDtswAPE0c/jpHZ8m09mmC+FpHnKfA/v1
-	 FMZKmnHb6NZFTyTcMlD5fcxZXPavUlaryWr8KC55+sQ2eSxrR1Rne1Cz21kcVumj1GQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073580;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=csW10t/ceE8ekAi8iypG4oSe8TDfuPqs/gJaM/Qs8D0=;
-	b=rOEnfUCQ3DK46ofZIkSff0dRmMWBQtj/d7S/V50kI0wIMmr12qfKMx1EF3fRXmWOzTp+
-	 l/EE8g+c1Ed7YQmU7lGXypcrsx+07k15hLTa3v654alXbQ3akHH2oTpzxSazBiTCGJwrP
-	 LiLzGjyqvODS/ffQRdJJZpRllCv8x3/cKuCC85GItgu+moXIcEob8M2ehxRI2W5wr+8gF
-	 6yAZ3r+2dO6mtCTE1lVcB1KRVXkwoy6iiqJ3YNPdtwSCV0xas5C1O+CsXiHOIrWg6rjeC
-	 JlTWcqBA4vNHqWZbf5Bifjk3+q9bsZDAg9ACRTGJ5XBsXWmr+GIs4XuNPWohKRs5p6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d/ZV4K/K";
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797080268;
+	b=DoLaqUZGSVwHFucG3afW2YqQKba9ud9A//LqQhvwOTRTBQl+ZaxNoWbbrQxbjd6uwWku
+	 CromDC5OYssg+DhC14+8w6AoKLpteIobo2fqqyt+k+CYWLpOrCzeIMRZTezDtlFgxrzd5
+	 2moichnDeLaozenKGFcmg8Pb5BodqxCRyYOg+r6b4GFihHShu+nXmpLAJ/0iSm9NxAdkC
+	 xe8oZn67e4gromWm+zQKYzYAQGrPpmtf92R7Dx1IS6XKMeBxmWZZUfFiNRtsD1JwB3QjH
+	 CYcPo1RHkDEw52Hi8Z2BrughVX10wPSPgPlctHH1euoO6DSpeF/7+8TP12iTtuJCvNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080268;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=S6JeQj09rNWZeLJFUdSh3Fmx22UbYiTtmDYKbKvAc4M=;
+	b=nPjKewnplPueiUXz3vh+L1PlJILOOQst19zu9HmQK9TvALO24eR271tJc8SX9iGD9WhZ
+	 hLs1dhSa7f7ngcbac14jkX9w7lFodGxpQ20HJgqMXRqegGmNrZsIlmdwv+kPgUreRu//p
+	 6yHeFAMbtmjFMC6JWP3gGpBfxjpknXps0M+ECfoCMY+2AVDWPOZYOgXuVI27hkZfRIewI
+	 WwBdcY4nWK1EX779Nx/3EAra1SWxr5p3llG8Rpm960iGgb2SVPI3mizylrYVFEb2njMLz
+	 SVcpWwyXRB0+JKjiFGVO7naFaJ1OUf/02sa0Dtb5SvGqd4HgmFiaI0BuRallrxaRVwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6ow6Hvt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D92606A327;
+	Sat, 12 Dec 2026 12:57:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6ow6Hvt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797080268;
+	b=JRGNVnQJn6fxJyCfPzcRNlVx6oi39KNDU5jE4r3bLimt2xBMJC5ViwC5SarOl80L1bKJ
+	 vsed2CLwVpH4BWic9y63TQCNN5VNaeJyBBe+b01I5arfLM/NvsFHaKJD6ondeTts2i1/4
+	 YX1zN4q3oiGenxsX28lhGrbQHh7EHpWdgNij1TbNXmjbXKMW61F7jL04r3iz2gzHpiacI
+	 Yb0Z4XIeZ3Ily4D5xJ+y96Z5u7g7vvOYZ+K2DwXV97BRdhIXnBQqLDZQEI195Url90VZi
+	 h2LllJvXZ4ip1qpSiLB/0GIhGzSQtcdUQXaPY+F3LYJwvhrNlaL7PANZ0Q+TEz0ZKFg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797080268;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=S6JeQj09rNWZeLJFUdSh3Fmx22UbYiTtmDYKbKvAc4M=;
+	b=dWit7GGYFbcTkOTvMe0K8fpYFcG/Fc/dHtAJ0UdK20DPKYQXwbpSIT/vNVXdVfb/aC54
+	 UvCOXFurL6hOv6495SalzdJ3TdAsCcgLWYgrkd1wsI1RncC9XqUSKr2vbG2IcuaLcb7++
+	 /jhzLvXnwAUI4yrWyeeAq2Kb/t9PPGLsui42dSH3KLDHTTiNnBjGnkYNjzVaoTcQ2pz6L
+	 ghgRFDkvGJqeG6jtKYtyQR0jPziI/2O2uKFBQgug+mFbumrwGizLJDc9rmaDG6YmpufXw
+	 R8oA2025/HM3RaoPHlGV83QW+rsnw6lKNxLtxIL8gng1o3l2jqzEVF3uFz1gu9NWkUQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B29D606A327
-	for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 11:06:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B29D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d/ZV4K/K
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso7885205ad.0
-        for <linux-block@vger.kernel.org>; Sat, 12 Dec 2026 03:06:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073580; x=1797678380; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=csW10t/ceE8ekAi8iypG4oSe8TDfuPqs/gJaM/Qs8D0=;
-        b=d/ZV4K/K4etsEmbqvWSe4Lk+mAW+WAvaCVF0juOvPsNe0df2K5UG849n2av2DOl9E8
-         jSPn1aWYu+s2xjXQokD6hYnjFLK2oAHRgeP6w31UQVq8CcaVpHp8kZ1gFSmKbA2yL+Qk
-         qaj6mbLbKIreuuOj/PhhP5Ke1my5Zhp3YivgmHwUNH2Twd9ZWucai+M6EUYa27+bMFXd
-         zeJL+RiJrvHbr6PHGU0vAlSP8cmDfDxOt2PUg0FA0A2p2u3q71hv+mjJWfeGH8XDcuUT
-         Rct+HtPnib3vOO0yFBzclCyD/XK6EYvenE9nyRXT9BEYDh2CqIH4HdPuYsV3ngrqGQlB
-         2SwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073580; x=1797678380;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=csW10t/ceE8ekAi8iypG4oSe8TDfuPqs/gJaM/Qs8D0=;
-        b=DOOLCTyde1sKZ+IaCThhWVZ/YOU3/OrKaBHrhiQO+4WrsN1exWbb7POEI2aOQcgCYE
-         a5dFBtIluBf4vt0q2nr3Ztc+huMZQLZBjh/ldu0lzkhOnQWjQbeWSh6Hoz7FiBhvGWkr
-         YPTl0fenWgMyy48TU1huAxj6nZh2mpDoQ4NiYFHQNo1XuBYKSD90W/Ollr2F6AhbO6En
-         OYswMDIlGXtG0zRga69YT7hTqqIOLOnrbbmO5IHblDcLtDkTDgR/v+OK0xJ/ihBjDIdM
-         wbxEWtQaSeZlPgVCivZhSYEkkK90d1ItyoKPGMJRouAZKh4NvLfLyKoqAigWrwY2ekvf
-         jczQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzelUlZVEUgsneUuVmgPgJ0aesZGUUKugRFv9SahhxEkC9z7wK9lg2ZVHr3L/FJdNK7D2UKeuIxROI/Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uETIZXFxhnCiDc0LDmceJlGpbFPKS34VzFc2XKew0ulG5MHQEdd
-	6rehTN9kK8VlnfK4fG8yfO4UOD7ha0VO9y6AZeQ9om7Sdm5p7d+scctp
-X-Gm-Gg: AZFdTZc3X/bWtx/oJkS+DLyiqWG/cQQXx02od59HcDi32jGyw5r3++GswcGb+C1WA3Q
-	8QzaenJC2s7qbCc29JG6nL6pmszbwpW3WbfvYrF166Sl+m00wl7Pp6iAiuo24zpn2Xvx3ia0kHS
-	OhK8RYv64JnSpDLeC8wZJG8x/ZXl8uPfn8Pirs+DBjStCihlK2ICXQeJEr3QdvaMi+aIH8/S2v4
-	W0NgVqpKbvajSP7gv4ALTIlYu7g7p+ptV5KPYVDnURsZiSjmUoO/G9B18WOvDRaHMHMUzud6c55
-	ZctuJeplwgc+bPHnsOKYZ4YabZKW80d43pQCYv4/Bnd/dapDeDTD3/Oj80YCD0DuRrHSxoow/k+
-	9UQuPfET0AQHWifzVhoSQUy+zarSitZ+LD1j40Xm9EHMIGpfZZlWgWgV+fV7pBzdJaXyrteoaui
-	uCXn2k82ZtWYDgtTd6YvoY2zpQPq+3QLPdRvtKpHBlbdrhNgAb1WrlobxqOPrMPN2BmAW2CTs8t
-	MHuRjLinUAP8DMtJ1D4W1+qB/EVrpWOTlWBmZxOHanah25TDyjzDJ7Elil/i3ZS2JGUfdWppp85
-	nPkz8J7lPtKl9Z78gEM8KH6Pxni6Nzyidv08THHJKujCwtJL8e7kG+wwU8RYrcEr8jGBv4usXa3
-	I/kjvGManCjhR
-X-Received: by 2002:a17:902:f606:b0:2ed:107a:4f5d with SMTP id d9443c01a7336-2f49f38de86mr10952905ad.1.1797073579683;
-        Sat, 12 Dec 2026 03:06:19 -0800 (PST)
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71a0esm964145ad.51.2026.12.12.03.06.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:06:19 -0800 (PST)
-From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Nanzhe Zhao <zhaonanzhe@xiaomi.com>,
-	linux-mm@kvack.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Chris Li <chrisl@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
-	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
-	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
-	Nick Terrell <terrelln@fb.com>,
-	Barry Song <baohua@kernel.org>,
-	Tangquan Zheng <zhengtangquan@oppo.com>,
-	Bo Zhang <zhangbo56@xiaomi.com>
-Subject: [RFC PATCH v6 4/4] mm: swap: allow reclaim for synchronous multi-page swapin
-Date: Sat, 12 Dec 2026 19:05:48 +0800
-Message-ID: <20261212110548.2540976-5-nzzhao.sigma@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
-References: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 64B1F1F00936;
+	Sat, 12 Dec 2026 12:57:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080268;
+	bh=S6JeQj09rNWZeLJFUdSh3Fmx22UbYiTtmDYKbKvAc4M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=i6ow6HvtvzG6Ftyyn+u7Xhq+tsE+Alyhb6SP3Sdm3j7sQTQqEl5wqMluP59WWy4Z2
+	 TUQE3pE/e8S6lLUcOgAuX9F2jJDVvCmWYW55u342zZfVwiKoXmz9/UrJ/rsB2Aev+2
+	 oCFwVfw9jFQnW5C06PreUyrRmpgELlVqCO9Jm2riGeJGYm/sTfSgPZXatUti4oX9VE
+	 b8JiMD7xqG9KdDAGKR11KkktXSEsm1O937FMv1kIrVMZlrwhig3lWEiIWaaK+Mdu9A
+	 j9ELmd7352bvP/jBtWP6yJ4xQIa6Z1tBCRaFa27n50VCKWX0ODQJUBoNmnuFsAPQj6
+	 5s7qp5QgJmMIQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ED26852E63;
+	Sat, 12 Dec 2026 12:57:46 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 12 Dec 2026 12:45:10 +0000
+Subject: [PATCH 6.12.y] blk-mq: set RQF_USE_SCHED when the operation is
+ known
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -121,50 +83,226 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com>
+X-B4-Tracking: v=1; b=H4sIANZBHWsC/0WNTQ7CIBBGr9LM2qkMizZ6FeOCoYNFG1Bojabp3
+ QVduHwv388KWZKXDMdmhSRPn30MBWjXgB1NuAj6oTBopTvSpJGnW3o4LIA9E/VOsdJygFK4J3H
+ +9R07QdeSbt9w/vm88FXsXJdqkk0W5GSCHavKEoY5xgmr3/8fYNs+FUT4zaEAAAA=
+X-Change-ID: 20261212-blkrqf-612-7b117f0b02e9
+To: stable@vger.kernel.org
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ linux-block@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797079510; l=7081;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=JfHBjkiXjt0RrVkMfL7XjuCi4jxl7DKz2BJavew+2g0=;
+ b=1myE4UZWBUqS5KN72FNxedV2OVaby/gmy8W4zqfKFXc4XZw/fxQCKIyUmRuyp4jKnM9Z8hLV0
+ 60l3/BdKLAdCBvhDuKQZG6NggNhLcYd9EWAUPD17g12I2v+xjQYQgf6
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+From: Keith Busch <kbusch@kernel.org>
 
-Synchronous swap devices such as zram complete swap I/O in the faulting
-context. With multi-page compression enabled, a block of up to
-PAGE_ALLOC_COSTLY_ORDER pages is stored and decompressed as a single
-object.
+commit ab6c756f28c741d704a7c3e04814bfc3adf6f818 upstream.
 
-For anonymous memory the swapin allocation inherits the VMA's THP gfp
-mask, which drops __GFP_RECLAIM for VMAs without MADV_HUGEPAGE.
-Under memory pressure, the allocation fails and falls back to order-0,
-requiring the entire block to be decompressed just to swap in an order-0
-page.
+The cached requests are allocated for one operation but can be handed
+out for another. A passthrough command has RQF_USE_SCHED cleared, so
+using those flags for a subsequent read/write bio will insert it into
+the scheduler without ->prepare_request() and frees it without
+->finish_request(). For kyber, this leaks the domain token acquired at
+dispatch and stalls the queue.
 
-Allow reclaim for swapin allocations up to
-PAGE_ALLOC_COSTLY_ORDER to improve the allocation success rate and avoid
-partial reads. Shmem is left unchanged because this path only handles
-anonymous memory.
+Don't set RQF_USE_SCHED based on the first operation the batch happened
+to be allocated for. Instead, set it after the request is claimed by an
+operation. Introduce a helper function, blk_mq_rq_late_init() for this,
+and absorb blk_mq_rq_time_init() since the two run together.
 
-Signed-off-by: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+Fixes: 4b6a5d9cea91 ("block: enable batched allocation for blk_mq_alloc_request()")
+Link: https://lore.kernel.org/linux-block/20260916151655.2588-1-15815827059@163.com/
+Reported-by: Henry Hu <huhai@kylinos.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20260922172711.1573186-1-kbusch@meta.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ adapted to 6.12.y: keep inline depth handling and cached timestamps ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- mm/swap_state.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+6.12.y keeps its inline depth handling and cached request timestamps
+next to the change; the change itself is upstream's. It applies with
+or without the two blk-mq patches sent for 6.12.y earlier today.
 
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 886b58bea86b..cc55089c59a9 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -462,6 +462,17 @@ static struct folio *__swap_cache_alloc(struct swap_cluster_info *ci,
- 	if (mpol || !vmf) {
- 		folio = folio_alloc_mpol(gfp, order, mpol, ilx, numa_node_id());
+Tested on v6.12.121: allmodconfig W=1 builds of block/blk-mq.o and
+block/mq-deadline.o, base vs patched, no new warnings. Under QEMU/KVM,
+virtio-blk write and readback pass on both kernels with mq-deadline
+and Kyber. The mixed passthrough cache-reuse case was not exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ block/blk-mq.c      | 59 +++++++++++++++++++++++++++++++++--------------------
+ block/mq-deadline.c |  2 +-
+ 2 files changed, 38 insertions(+), 23 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index ff05eb1050992..81eba8b116960 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -480,16 +480,6 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
+ 	WRITE_ONCE(rq->deadline, 0);
+ 	req_ref_set(rq, 1);
+ 
+-	if (rq->rq_flags & RQF_USE_SCHED) {
+-		struct elevator_queue *e = data->q->elevator;
+-
+-		INIT_HLIST_NODE(&rq->hash);
+-		RB_CLEAR_NODE(&rq->rb_node);
+-
+-		if (e->type->ops.prepare_request)
+-			e->type->ops.prepare_request(rq);
+-	}
+-
+ 	return rq;
+ }
+ 
+@@ -526,6 +516,35 @@ __blk_mq_alloc_requests_batch(struct blk_mq_alloc_data *data)
+ 	return rq_list_pop(data->cached_rqs);
+ }
+ 
++static bool blk_op_bypass_sched(blk_opf_t opf)
++{
++	return (opf & REQ_OP_MASK) == REQ_OP_FLUSH ||
++	       blk_op_is_passthrough(opf);
++}
++
++/*
++ * Finish initializing a request once it has been claimed for an operation.
++ * Cached requests are allocated before that operation is known.
++ */
++static void blk_mq_rq_late_init(struct request *rq, u64 alloc_time_ns)
++{
++	struct elevator_queue *e;
++
++	blk_mq_rq_time_init(rq, alloc_time_ns);
++
++	if (!(rq->rq_flags & RQF_SCHED_TAGS) || (rq->rq_flags & RQF_RESV) ||
++	    blk_op_bypass_sched(rq->cmd_flags))
++		return;
++
++	rq->rq_flags |= RQF_USE_SCHED;
++	INIT_HLIST_NODE(&rq->hash);
++	RB_CLEAR_NODE(&rq->rb_node);
++
++	e = rq->q->elevator;
++	if (e->type->ops.prepare_request)
++		e->type->ops.prepare_request(rq);
++}
++
+ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ {
+ 	struct request_queue *q = data->q;
+@@ -555,13 +574,11 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 		 * Flush/passthrough requests are special and go directly to the
+ 		 * dispatch list.
+ 		 */
+-		if ((data->cmd_flags & REQ_OP_MASK) != REQ_OP_FLUSH &&
+-		    !blk_op_is_passthrough(data->cmd_flags)) {
++		if (!blk_op_bypass_sched(data->cmd_flags)) {
+ 			struct elevator_mq_ops *ops = &q->elevator->type->ops;
+ 
+ 			WARN_ON_ONCE(data->flags & BLK_MQ_REQ_RESERVED);
+ 
+-			data->rq_flags |= RQF_USE_SCHED;
+ 			if (ops->limit_depth)
+ 				ops->limit_depth(data->cmd_flags, data);
+ 		}
+@@ -578,7 +595,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (data->nr_tags > 1) {
+ 		rq = __blk_mq_alloc_requests_batch(data);
+ 		if (rq) {
+-			blk_mq_rq_time_init(rq, alloc_time_ns);
++			blk_mq_rq_late_init(rq, alloc_time_ns);
+ 			return rq;
+ 		}
+ 		data->nr_tags = 1;
+@@ -606,7 +623,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (!(data->rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data->hctx);
+ 	rq = blk_mq_rq_ctx_init(data, blk_mq_tags_from_data(data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	return rq;
+ }
+ 
+@@ -649,8 +666,6 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 		if (plug->nr_ios == 1)
+ 			return NULL;
+ 		rq = blk_mq_rq_cache_fill(q, plug, opf, flags);
+-		if (!rq)
+-			return NULL;
  	} else {
-+		/*
-+		 * zsmalloc can store a compressed block in up to
-+		 * PAGE_ALLOC_COSTLY_ORDER pages.  Allow reclaim for
-+		 * those orders so the block is swapped in as a whole,
-+		 * rather than falling back to a partial read.
-+		 *
-+		 * This only applies to anonymous memory.  Shmem keeps the
-+		 * THP gfp mask and is left unchanged.
-+		 */
-+		if (order <= PAGE_ALLOC_COSTLY_ORDER)
-+			gfp |= __GFP_RECLAIM;
- 		address = round_down(vmf->address, PAGE_SIZE << order);
- 		folio = vma_alloc_folio(gfp, order, vmf->vma, address);
+ 		rq = rq_list_peek(&plug->cached_rqs);
+ 		if (!rq || rq->q != q)
+@@ -662,11 +677,11 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 			return NULL;
+ 
+ 		rq_list_pop(&plug->cached_rqs);
+-		blk_mq_rq_time_init(rq, 0);
++		rq->cmd_flags = opf;
++		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, 0);
  	}
+ 
+-	rq->cmd_flags = opf;
+-	INIT_LIST_HEAD(&rq->queuelist);
+ 	return rq;
+ }
+ 
+@@ -767,7 +782,7 @@ struct request *blk_mq_alloc_request_hctx(struct request_queue *q,
+ 	if (!(data.rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data.hctx);
+ 	rq = blk_mq_rq_ctx_init(&data, blk_mq_tags_from_data(&data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	rq->__data_len = 0;
+ 	rq->__sector = (sector_t) -1;
+ 	rq->bio = rq->biotail = NULL;
+@@ -3117,9 +3132,9 @@ void blk_mq_submit_bio(struct bio *bio)
+ new_request:
+ 	if (rq) {
+ 		rq_qos_throttle(rq->q, bio);
+-		blk_mq_rq_time_init(rq, blk_time_get_ns());
+ 		rq->cmd_flags = bio->bi_opf;
+ 		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, blk_time_get_ns());
+ 	} else {
+ 		rq = blk_mq_get_new_requests(q, plug, bio, nr_segs);
+ 		if (unlikely(!rq))
+diff --git a/block/mq-deadline.c b/block/mq-deadline.c
+index 74fdc795526ef..ede4d1f77d490 100644
+--- a/block/mq-deadline.c
++++ b/block/mq-deadline.c
+@@ -730,7 +730,7 @@ static void dd_insert_requests(struct blk_mq_hw_ctx *hctx,
+ 	blk_mq_free_requests(&free);
+ }
+ 
+-/* Callback from inside blk_mq_rq_ctx_init(). */
++/* Callback from inside blk_mq_rq_late_init(). */
+ static void dd_prepare_request(struct request *rq)
+ {
+ 	rq->elv.priv[0] = NULL;
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261212-blkrqf-612-7b117f0b02e9
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
