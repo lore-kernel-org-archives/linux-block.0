@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174309;
-	b=H71vv07KNQqhlmsKYqis5AXK37SDG5G+Wlns4xU1z/nmmu0lzpWAu0af16onYa2DKGtY
-	 YzBJ2H14xGqu8CfYnJDngAZLg7Q0rITG/D20iFr0eu07wf/fvVghCZ0f1s1xWu89ev3YJ
-	 11W3qne7BoaBgfjc6PlAXeoAbcvi6J8DMmaGj4mYFVoBdAnz3j+aLBi2Y3tk9xh1UZ9d5
-	 vGJZSlil0xIzDR5yl1yQVVH7p11ezQB3Cmw0ZTdbtdgWU0dE2ujLtD5DIH7i3xYAvVyOT
-	 Mrcv67sCRW2lWlwTl0sW0ikVXXSdc3n/izbCs8Z8PeUvXelrp6OCYq+E9lLuigsAZwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qeydwywymwsm79gprZwKF63atlqXOTvPE5A5ASVaoRE=;
-	b=djxLclhhk6LicKjBkUNgT6Z/x9JzZ4uPbY6ZUcCx2hRBmrfHH8imsdbgdO5z2cEC6HM0
-	 4uAFgnDRWpld3f2eLh4kBIemKqSMrn/mHlfaMEb3QR/zW7NoR3UdfWSwU/1rDuajzGWpX
-	 Uksyv3Zi1F/k5tG40QyHxMkc0wfKzmJByHXEpTQKEJwpqZLK7Ta7D4qLpbC6nKdGssHW6
-	 ReXAPSEhpoixResSYsGEX9v0IOSP5l5xi8cGakP/EsF49AvHPuXEiOVFLDxzKjVBB3Nbf
-	 J4r1uO9AfqIBGG3UQnVOrdDOgWjCiUyWpKVLG4nDqtuza/okox+Dtm6PoCslxD6u5kQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLwGaz46;
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797174458;
+	b=pjRz0NJWK6bOwYBchd8RhdLUkRuHaJ0oOwrh9gZ/2+/0lMNf+2mmvDxpUdz5cB0PGhc4
+	 WRwsbfYJOiORDgSiUp9mKsQiPpP40/Xp9S6Lz9rYlsm7lgJB6H8nfsC4BBHXYe0mvAzGn
+	 CU7owzLBygR6UqpCylwc574R0cpqy/YeMWrmWQqqPDYERmk4jbh8b9bW+8mwvpaENnvLv
+	 IVjfLkFkN2uSLTivUryNxBZ4vw6iOXayIKQEbcwTxLYoFt0uWGVY44gs2OFKANuhhHpDv
+	 9CBvi3BPGmqWT3hQqV7gM1qMgMTlP9/nG1wvBGh8hd8S22vSBT9MGrWXXHmbnWaWIMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174458;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MGjABfbE3Wh5JqV1qk2HpCSCji4P8Wq3IFeH+sUorik=;
+	b=t1COVlAsmVUcLXxdvPYRpSGO5dTLf81YRGCD/0HUst7I49tpp0/GOUX4ejSleT2qJmEC
+	 OVoEfGLmfvMcXN7kTT8RD4xA1UJMXHdnGJfISnBw92WoIjHxYA8cEI/6uUpTaFUAOyO2m
+	 6mUe+1s/wbynXkbDL3sHGsYCVVZr+wxbsswMbZaxt+pCKQWBsAgadTcRUSNOoTMz9EA91
+	 Y/C9/1sgpTwsgmDe2I8K6xKrI60jrxa/w3bX4OW1b5+nxgRbMJldnHgdnCxUXzOYwpnfs
+	 erU8McI2FQMSGUCX53bofui8xeolwhulyd8wiLIE+mQmbQ9m0w0dThzXHZhpnU/ssKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQFRBuv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F223606A338;
+	Sun, 13 Dec 2026 15:07:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQFRBuv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797174457;
+	b=svPpbF83N+/pOcachC9i54WM9WDTlKJaelxlx5RkhjkLdXOqHvFihQeBOPsqIiv8LVS4
+	 wzRnl9WCTXK4EMddLA8aFqUtK1Mxe7LqSwvKhgOrY+fxjqyIdMr1syAbs2hv3h6lIlPPJ
+	 WctSSLJAT7V0k8DpWAeySYFCOexcKnndeLvon+Ccp4OeY1kfr0CahgAOVFmNq9plJ4BQS
+	 wQBEPm5BDoAu4FwbQBYexPil0PBo12ZdCfZAzvb1fR8XgXoh0w9R6XjsPo3PbFWSTNwP0
+	 sI1DhlDqA5VvhYDhUM9AlH75299Gyq6G9yIBunZLyQ1bALMcXkQ0GlGOUz86irF1yBQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797174457;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=MGjABfbE3Wh5JqV1qk2HpCSCji4P8Wq3IFeH+sUorik=;
+	b=VPQK50usw/WPAgIxUxbY+wFr5VJr6pxKCxlR6bJ3TmdPvH+IKS0Fl4ESVj9I/kie6Exs
+	 6Ax2+Sr8fn/cHaVw53MO/CXRbGGZUipr1pz/FiSEKMbVl+8Wks5o32v7p9lYHSIBXFygY
+	 E76GDOhOt56rk7M3bXXR66FXRKi3g/GPUB3QoYhEbLk2Mc/QrGJy19yIuYgPu8Zw8lex9
+	 e7P+QxtdEFbTOrDjfJEGJ+uhKW5lzvRy6JvpqobVyAe5PNG05sEpGCHKjBdmMXWmTBbmU
+	 fRGynv8OSCgEknVBzbyjKc0Ler4vZg3q1SQSXkWKMVeLVRnmpU8sUB/poED7LlraR2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55681606A329
-	for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 15:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55681606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLwGaz46
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-57309bd40b1so1292143b6e.3
-        for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 07:05:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797174308; x=1797779108; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qeydwywymwsm79gprZwKF63atlqXOTvPE5A5ASVaoRE=;
-        b=wLwGaz46OOM6iL1Quf8+oN+BMekXcRUZsNhnEZ3H0GLTUKskW0ssSh2zG9+f3bgyOq
-         UtHJJOIcz9b3lkZ7Brx4U0UgQGr2PpXhxuuvz7mGQlrQfS8bOEysCSoxnq2ii1Mnqavy
-         q5SSilEU6JxotvjxEr9/vmO51BaeoxF4mPi6deDOY5OFs/pH/GoMHL0tTiJn03VPPXDM
-         82EuEFb/vtKuq96n8A3W55qu6DkDDIm2jsbo1VLeqYLB6JvN+7Mg3bMp32p4eIXtCxHp
-         uiI7vtrHjfqSMXsprmhYNcTg8eqLrnwuhWSGdNZ0wP//NKLHQOS0zEDqxDg3X04Ps2Hs
-         6qiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797174308; x=1797779108;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qeydwywymwsm79gprZwKF63atlqXOTvPE5A5ASVaoRE=;
-        b=v3f9MwfpCE7nSvI8iCG9LEwu8SxcG+ATnNsif0P1+9MK7zLdl8NlZOcxa8TO6OwsW0
-         8BTwdQadP/ib43/l0DcaGC9x3wEg4zPTsKTOcgv0izlQWi7vUHwdTgpXYfeliwN4914y
-         FHlOOeRvGLGtJmI28CiptoFaiQoOtf2MX5hYfuacNdVYVem+TaXBzNvkKR3yszOSSMXh
-         3SbCyeGTCzssI/CUbHvatjuGf7HsFRaUTpjOji+gtfealhKP9AR33tEEPXWZ5JrLTY9m
-         GBJpN1dcNBgtrzGN9UvP/SPnrTpxGnna3BFAQ2U3nqS4FP21ZTU0akvaJ2kawLwsYZfY
-         OpLQ==
-X-Forwarded-Encrypted: i=1; AL+hErEvxs8GMuBiwi+aKS/BNX+g/aRxpOUBXk9jyOryLO2M6i1i5Fw93T1nn1p+hV91Cd1pJnrPgwrYJGWCbw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LZDl5+Bvr6Uf/VFlwxPSGxnIuBr1agFAlCZo+t5hxiQH4gwDJ
-	/WiOCfVuGMKaKvhX3qbcbB3QivlNrF9clwzs4I9PPDXBBKTBMtRoe8se6JaowcWkJvygrw==
-X-Gm-Gg: AZFdTZdxRPCRQIAIozKxAwjE9bjN446NAs37jeB6UrQpXEhzJXGb9K90hRjT06gmWzM
-	LhNEVin/yNPmE6HC1RzX+sQnOLGFFUfAA6nyXz6sSOJod77qcQ2GjZOoa4CtLOL67yypFkfHSbq
-	3HpP+m74ft/RuMqOqDzoX2YStkVQRWCwYPBmgYZRuyt27Wtl0cKZakNGsFpRNXQXptrKnREWDVX
-	TcxvBLRZ7q2Cc8LqysKC868AH3VARUfKPohGn3G3E9sThBLPVZl3FyFkgixaFWpdbC+fHbzFJhL
-	7FzAZZtOApt4/KtB6SAjgyzP02L1+ql2GQGYgzLGtbFSF54y4sqMQ5aR6v/rG4VOroynOpyvykK
-	9/auYZ6R6UA24R82IrM/lVIg2zN7XTLV6NfghXjk9EcRD03sVyZ8x9SrTWWX6jrPkS28deI1VYS
-	EU0npJohJ8cFNTh3QiQdnBL0w2/jnjcNa4qlvzcffrN64EhXnba4GT3+Fhh/jkxTgdyMOh+kGYM
-	42qoTZpYaOmsFX2BCesDld/R4ICoEeVYKN6P5wERTdiqLv8F7XvbzlSfiAHDatcY57zRR+hlk80
-	EMEDqnSzYNpMqI2iPaSJVk1RlvuuRw233Dbm1k8kLHw8Pv6owCNpEDaoZ+U/sSIEnErBNWpgwKE
-	vrEGf+Fe3sYxCIyoja9AToGnzunkCoEWbu8rE3RMGizrmQJ3p+SbXs9I=
-X-Received: by 2002:a05:6808:c234:b0:57f:a59:3db5 with SMTP id 5614622812f47-57fe9a6e78amr5818269b6e.14.1797174308200;
-        Sun, 13 Dec 2026 07:05:08 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe6e2ff26sm4013333b6e.1.2026.12.13.07.04.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 07:05:07 -0800 (PST)
-Date: Sun, 13 Dec 2026 16:04:40 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: Peter Graham <petegeeg@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	linux-block@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] selftests: ublk: test shmem zero copy with
- NEED_GET_DATA
-Message-ID: <ax60CIIRVeiMUukT@fedora-laptop>
-References: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
- <20261213140605.955215aed5d442f4@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 300141F00936;
+	Sun, 13 Dec 2026 15:07:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797174457;
+	bh=MGjABfbE3Wh5JqV1qk2HpCSCji4P8Wq3IFeH+sUorik=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XtQFRBuvWgCaxY9XrTbkBzCtSZvYtkcKbtYSFx44UgXcYnRT0LizZkiPmXmpB93u0
+	 dfe5Kxkn9CF6EVBWzvGf6r/BrXicCky1VGYUjnrVaxeI+dTaZF6Tpd9rx8VHqtttvH
+	 19stAXrGXMNHiAff6RmuIe17flih6zxHDd2ejJdD5fqDHQ4K9QbyJr3k8MuQJoEjYn
+	 4srWgLhTNR9BG1tvXn7nF+i/70X8n75kN6r1JL0gSlAQ4Xjv//rcebFeVtScNgTv+f
+	 qtvItd+FkrkePoWIzSh8X5/Nmh4e3/9cnvhaGwMvmYMvOYkS7ccCmKiPgGt5fJhRVx
+	 8gL+AMj+YyRTQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B520F5351D;
+	Sun, 13 Dec 2026 15:07:36 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 13 Dec 2026 15:05:57 +0000
+Subject: [PATCH 6.12.y v2] blk-mq: set RQF_USE_SCHED when the operation is
+ known
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,34 +83,237 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213140605.955215aed5d442f4@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-blkrqf2-612-v2-1-77bef79cb63d@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFS0HmsC/02NTQ7CIBBGr9LM2qkyJF14FeMC6GDRBpRpjU3Tu
+ xd04/K9fD8rCOfAAudmhczvICHFAnRowA0m3hhDXxjoRJ0ipdGOj/zyhIXQs9ZGK63IE5TGM7M
+ Pn+/aBbpWUbvA9edltnd2U52qSWuE0WYT3VCVcOynlEas/vh3Adu2A0cArLGjAAAA
+X-Change-ID: 20261213-blkrqf2-612-fe33a31312f2
+To: stable@vger.kernel.org
+Cc: kbusch@kernel.org, axboe@kernel.dk, sashal@kernel.org, 
+ linux-block@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797174356; l=7680;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=cFKzV4UHbu1u3PDR0e8PBbvpwnukSUFOjwH8dbnuBgI=;
+ b=xY7dZpd+sWWueFZC+cdlAJcUFmP7wFu49fPK8AciXkfA2hwIjRr/AhfNuj8/5SbQaqBku8u2t
+ lfY7qTgzzWOBBOrVuTYf2DQbsou9tKmOIMKw2a80jwXlDjE3RMxxv8J
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-On Sun, Dec 13, 2026 at 09:06:05AM -0500, Peter Graham wrote:
-> +if ! _have_program fio; then
-> +	echo "SKIP: fio not available"
-> +	_cleanup_test
-> +	_show_result "$TID" "$UBLK_SKIP_CODE"
-> +fi
+From: Keith Busch <kbusch@kernel.org>
 
-The EXIT trap cleans up everything, so the skip branches can just
-'exit "$UBLK_SKIP_CODE"' after the echo, as test_shmemzc_01.sh does.
+commit ab6c756f28c741d704a7c3e04814bfc3adf6f818 upstream.
 
-> +	flags=$("${UBLK_PROG}" list -n "${dev_id}" | awk '/flags 0x/ {
-> +		for (i = 1; i <= NF; i++)
-> +			if ($i == "flags") { print $(i + 1); exit }
-> +	}')
+The cached requests are allocated for one operation but can be handed
+out for another. A passthrough command has RQF_USE_SCHED cleared, so
+using those flags for a subsequent read/write bio will insert it into
+the scheduler without ->prepare_request() and frees it without
+->finish_request(). For kyber, this leaks the domain token acquired at
+dispatch and stalls the queue.
 
-Please make it a helper in test_common.sh, next to
-_get_ublk_dev_state():
+Don't set RQF_USE_SCHED based on the first operation the batch happened
+to be allocated for. Instead, set it after the request is claimed by an
+operation. Introduce a helper function, blk_mq_rq_late_init() for this,
+and absorb blk_mq_rq_time_init() since the two run together.
 
-	_get_ublk_dev_flags() {
-		${UBLK_PROG} list -n "$1" | grep "flags" | awk '{print $9}'
-	}
+Fixes: 4b6a5d9cea91 ("block: enable batched allocation for blk_mq_alloc_request()")
+Link: https://lore.kernel.org/linux-block/20260916151655.2588-1-15815827059@163.com/
+Reported-by: Henry Hu <huhai@kylinos.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20260922172711.1573186-1-kbusch@meta.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ adapted to 6.12.y: keep inline depth; stamp after RQF_USE_SCHED ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v2:
+- Call blk_mq_rq_time_init() at the end of blk_mq_rq_late_init(),
+  after RQF_USE_SCHED is decided. On 6.12 blk_mq_need_time_stamp()
+  reads RQF_USE_SCHED, so v1 left start_time_ns at 0 on scheduler
+  queues with iostats=0 (Sasha Levin).
+- Link to v1: https://lore.kernel.org/r/20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com
 
-Otherwise looks fine. The test fails without patch 1 and passes with it
-here.
+6.12.y keeps its inline depth handling, and it still decides
+timestamping from RQF_USE_SCHED (6.13 moved that in 148e6968f678 and
+746fc7e9d459), so blk_mq_rq_time_init() runs after RQF_USE_SCHED is
+set. It applies with or without the two blk-mq patches already queued
+for 6.12.y.
 
-Thanks,
-Ming
+Tested on v6.12.121: allmodconfig W=1 builds of block/blk-mq.o and
+block/kyber-iosched.o, base vs patched, no new warnings. Under
+QEMU/KVM, a kprobe on blk_mq_end_request() shows a non-zero
+start_time_ns on every completed request with kyber and mq-deadline,
+iostats=0 and 1, as on the unpatched kernel (v1 showed 0 with
+iostats=0). virtio-blk write and readback pass in all four setups.
+The mixed passthrough cache-reuse case was not exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ block/blk-mq.c      | 58 +++++++++++++++++++++++++++++++++--------------------
+ block/mq-deadline.c |  2 +-
+ 2 files changed, 37 insertions(+), 23 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index ff05eb1050992..391abe4242d55 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -480,16 +480,6 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
+ 	WRITE_ONCE(rq->deadline, 0);
+ 	req_ref_set(rq, 1);
+ 
+-	if (rq->rq_flags & RQF_USE_SCHED) {
+-		struct elevator_queue *e = data->q->elevator;
+-
+-		INIT_HLIST_NODE(&rq->hash);
+-		RB_CLEAR_NODE(&rq->rb_node);
+-
+-		if (e->type->ops.prepare_request)
+-			e->type->ops.prepare_request(rq);
+-	}
+-
+ 	return rq;
+ }
+ 
+@@ -526,6 +516,34 @@ __blk_mq_alloc_requests_batch(struct blk_mq_alloc_data *data)
+ 	return rq_list_pop(data->cached_rqs);
+ }
+ 
++static bool blk_op_bypass_sched(blk_opf_t opf)
++{
++	return (opf & REQ_OP_MASK) == REQ_OP_FLUSH ||
++	       blk_op_is_passthrough(opf);
++}
++
++/*
++ * Finish initializing a request once it has been claimed for an operation.
++ * Cached requests are allocated before that operation is known.
++ */
++static void blk_mq_rq_late_init(struct request *rq, u64 alloc_time_ns)
++{
++	struct elevator_queue *e;
++
++	if ((rq->rq_flags & RQF_SCHED_TAGS) && !(rq->rq_flags & RQF_RESV) &&
++	    !blk_op_bypass_sched(rq->cmd_flags)) {
++		rq->rq_flags |= RQF_USE_SCHED;
++		INIT_HLIST_NODE(&rq->hash);
++		RB_CLEAR_NODE(&rq->rb_node);
++
++		e = rq->q->elevator;
++		if (e->type->ops.prepare_request)
++			e->type->ops.prepare_request(rq);
++	}
++
++	blk_mq_rq_time_init(rq, alloc_time_ns);
++}
++
+ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ {
+ 	struct request_queue *q = data->q;
+@@ -555,13 +573,11 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 		 * Flush/passthrough requests are special and go directly to the
+ 		 * dispatch list.
+ 		 */
+-		if ((data->cmd_flags & REQ_OP_MASK) != REQ_OP_FLUSH &&
+-		    !blk_op_is_passthrough(data->cmd_flags)) {
++		if (!blk_op_bypass_sched(data->cmd_flags)) {
+ 			struct elevator_mq_ops *ops = &q->elevator->type->ops;
+ 
+ 			WARN_ON_ONCE(data->flags & BLK_MQ_REQ_RESERVED);
+ 
+-			data->rq_flags |= RQF_USE_SCHED;
+ 			if (ops->limit_depth)
+ 				ops->limit_depth(data->cmd_flags, data);
+ 		}
+@@ -578,7 +594,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (data->nr_tags > 1) {
+ 		rq = __blk_mq_alloc_requests_batch(data);
+ 		if (rq) {
+-			blk_mq_rq_time_init(rq, alloc_time_ns);
++			blk_mq_rq_late_init(rq, alloc_time_ns);
+ 			return rq;
+ 		}
+ 		data->nr_tags = 1;
+@@ -606,7 +622,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (!(data->rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data->hctx);
+ 	rq = blk_mq_rq_ctx_init(data, blk_mq_tags_from_data(data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	return rq;
+ }
+ 
+@@ -649,8 +665,6 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 		if (plug->nr_ios == 1)
+ 			return NULL;
+ 		rq = blk_mq_rq_cache_fill(q, plug, opf, flags);
+-		if (!rq)
+-			return NULL;
+ 	} else {
+ 		rq = rq_list_peek(&plug->cached_rqs);
+ 		if (!rq || rq->q != q)
+@@ -662,11 +676,11 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 			return NULL;
+ 
+ 		rq_list_pop(&plug->cached_rqs);
+-		blk_mq_rq_time_init(rq, 0);
++		rq->cmd_flags = opf;
++		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, 0);
+ 	}
+ 
+-	rq->cmd_flags = opf;
+-	INIT_LIST_HEAD(&rq->queuelist);
+ 	return rq;
+ }
+ 
+@@ -767,7 +781,7 @@ struct request *blk_mq_alloc_request_hctx(struct request_queue *q,
+ 	if (!(data.rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data.hctx);
+ 	rq = blk_mq_rq_ctx_init(&data, blk_mq_tags_from_data(&data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	rq->__data_len = 0;
+ 	rq->__sector = (sector_t) -1;
+ 	rq->bio = rq->biotail = NULL;
+@@ -3117,9 +3131,9 @@ void blk_mq_submit_bio(struct bio *bio)
+ new_request:
+ 	if (rq) {
+ 		rq_qos_throttle(rq->q, bio);
+-		blk_mq_rq_time_init(rq, blk_time_get_ns());
+ 		rq->cmd_flags = bio->bi_opf;
+ 		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, blk_time_get_ns());
+ 	} else {
+ 		rq = blk_mq_get_new_requests(q, plug, bio, nr_segs);
+ 		if (unlikely(!rq))
+diff --git a/block/mq-deadline.c b/block/mq-deadline.c
+index 74fdc795526ef..ede4d1f77d490 100644
+--- a/block/mq-deadline.c
++++ b/block/mq-deadline.c
+@@ -730,7 +730,7 @@ static void dd_insert_requests(struct blk_mq_hw_ctx *hctx,
+ 	blk_mq_free_requests(&free);
+ }
+ 
+-/* Callback from inside blk_mq_rq_ctx_init(). */
++/* Callback from inside blk_mq_rq_late_init(). */
+ static void dd_prepare_request(struct request *rq)
+ {
+ 	rq->elv.priv[0] = NULL;
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261213-blkrqf2-612-fe33a31312f2
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
