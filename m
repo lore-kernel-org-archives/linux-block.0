@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163622;
-	b=E89KCkXPZri1u0FvkxZsvog5R9M/tIZQzTQrUucQDzlbtYGf1t0Zl5N74wo2khM0IAXV
-	 S1rckeiHMnD9cLERxS7R1LCpJOB3osF0rn42m8eK2ZTDlsl3BxNjk8tWs0uNrguRjsQUZ
-	 XooDHXsn9d3YZ645eOkg9JriMB5r/u/SP4o/Ichw8Fesw4wfzLE0eVQTUmUoRXU5zlCfx
-	 rveHhbrCRSnZyXskgCnKS7d+KnrwlrLE12K2QqKRK3bwrmCsQOANvoys9YF+HNt3BWv1i
-	 ewygFrWj59n9NdjWiAQlxET9O6jjGMBhJKZrk0R4yYynp/IB27ayb351MHVYSSH7/eQ==
+	t=1797170961;
+	b=KGvMPTqhdSNxXd90PqwgiEOj3SOVi4YC83HKfQBEbgRagQXQLqhhtO9YpfP9ns+7CU/V
+	 8DGt2BdnNXSpgeYPdN1RfEwQnlHumhoTYav4909GcDW3mdv/spI1s+5ZUlcOgN4zOPX1W
+	 BYJ1MqOzb51UjKE/L0BbeAmT670fImOKXXGm0TUCc9J0xQHDhSOUDPwGxjT13iZebd3He
+	 NMkfZEy6WMDcye8yznx2TG+EiJqdeXcHDSJjltOtA0G+MN8Id1d5sOkcYetoC9PySUCPX
+	 9zb+9BWQWLcfe1/gCMm1hUYZK9BtLTScDsfQESjtZYSx+vmoICXLh9Vb5S9kA21jurQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170961;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HTRqpd/9c5/dmZn6UW2aNTzixHvUQOuUwI5ET1qel0g=;
-	b=bejugDDrhAIMXH+kEiXRcvk/7IDwJq+Aad/RB5F3lq111lc5WtDwRLrCpuG0iJwQpInI
-	 n7pTnTf+l6laMuHxTKUrzrZlxYDCJ+0UcYq99o9JTxLU0LhcT9k3gEUNFg2KLtvYhSXQ+
-	 7SXJMg/vROI06ffUEE70KPGp1KW8RamOG17TLCGAHhFVtIGvYyRKHrfZVECS0QfFg622R
-	 UyG5Ttis0NWoApPjnfelccFjmZgRKFjI6q5RhOwOb7zht2b6Tk5FoS5FE4IIGVmBDJETD
-	 Z01F/MNPDD6TqLCKEHNSLcwY5oemUAK0YiHjaeAoOzHSivaBYrZP9m5S6e9UkX1OoAA==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xIRxOm2eWExviF2DRwFflLrSVaxeJw+rOIBY655Ut+Y=;
+	b=aZkuN8nmbJZZ2CBMxAtKjccJwZdPpZnr0+6igJxHbRjTT9auth3zCPbngXdAkYa9yxjH
+	 W8cQCpQeJe5ASxf1vj0mu7W7aEOC2Dhz911V7rVqqG7i+tTa6UAA8/qPZd4i0r3WT361V
+	 2LKLW8F3P0RlFgoxzB35mxck0UEn72hHvgU7iDDtlRXuaZeMxHU4Pgo4LLQFKbfBibmZY
+	 ICjo4dBvoXMx6ghMDWKcD9uzYydqiMbqKEhK938ouvyZ/27VGEw7R2sVIr1+BohKZ5GkY
+	 Rkdaij3fac6RsKsAA2a88zyG1waI6eFkwsjJRrZW0tUejrC//AfYUSjIxi5aNN9FAPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yh624BoM;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjHT49g0;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C75606A327
-	for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 12:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C75606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B0D606A329
+	for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 14:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23B0D606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yh624BoM
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71c5c210994so342653eaf.0
-        for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 04:07:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TjHT49g0
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949dcf80821so262533985a.0
+        for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 06:09:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797163620; x=1797768420; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HTRqpd/9c5/dmZn6UW2aNTzixHvUQOuUwI5ET1qel0g=;
-        b=Yh624BoMxse7KbWxzWmiIiIlYd4wkaxrl5REVsrJHhts7cMpTCe91LaD6Qq0ysnz9z
-         SEqRYOhj6tUG2SmWBJ8piv2XSDv3blO2wgBUiefQmovbIxCaic2D8Iq1uv9HMZ3cv5mB
-         Pl2fX4RQyc8U15wfUG/EPwzslDBRmF4iC89+OnfzafjzwjVrBcpe9ssap2+z7zB+SGsK
-         YddQ7ETrjAGFdXKEcEYsYPPO7EJTRtwebbu+XY3HftJRcxg5jPVNKjvipKuG0Lv4Zogd
-         W5jHp4byUZk+xGUEEupUbD5tCwgYGYRJRtbjxfrXOSL+wXORoM+BUFUeb7WmA8Bg7tyz
-         0Chg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797163620; x=1797768420;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797170960; x=1797775760; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HTRqpd/9c5/dmZn6UW2aNTzixHvUQOuUwI5ET1qel0g=;
-        b=2VsxZAXDL9mxmyXXC4jldhkGfaPIgiWZ6W9cQiQcYAicrgC/fIKi0+Jl63awZS1SRl
-         XVcZA7vzzZyCedncXXijdCEAilq8CRO3BmXj1hnWWok+uwWJab12omEHF+P2OWPWLB+W
-         GtlLGui3E4pZ19AI11vHoWTXC6qXDBKEHqjAjv0oM/cJ4k/bl8BTa44C420jiVHpWzBL
-         m2ZzQpPCpwvKAJNqPvelbqsqJxIsoOQEKw1u2HqzVAl+pBMx1GK5LI0ZBhILs77XJeCn
-         UKo5PllaWkvI6IBrTt+l55+Ty67kC/FgtU8jQSCDRDrEEIHAAr5N/HAd+fxKutAMc1Ry
-         I33Q==
-X-Forwarded-Encrypted: i=1; AL+hErFT4I1gxFdylVr44C0NCHhCDE4/90hedOiGRumFrrl2hGZETj1cnSphxMLcZM2qIdwDl6gBDtaopbx+0g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z84iieXHXD837y6FxfPpzmv5EPcXNh/jrewd14IA9JDHMTW8x4j
-	Y5qXax/gkXY9gMcrTChWJ7Q3921KU/UeA2kM9loUpsH+q5M819UyBLzhZ0WVDKFyqQO6GA==
-X-Gm-Gg: AZFdTZdznyjtLaAI+fKBuvAfOnd2Yer36XeUob8B1yYg3IfSCZslkXMHpCdp7/dLdJZ
-	MbAPodpNauJORhaMKkVUusL89V7heqL76ji1pcltX85CExUMGyirbHlVIog7rKcW2Nwa4UF+dxt
-	LBAmxbfpdAQNmHGWwj3Va2wS9qFiSY/mp3eXwscqyZ6Txtj1O7F3wkbr4Syn+1d80Lb+Lyo50aq
-	WvktF7wrnSnDXpPy6UoFg7uu9fNVfkyPd3nULr+bQ5H3uo164rUV8YnMAa1dSMG9rl6zlM/dw6G
-	vX6vbGqB8gc8f/EeYBk7xWuz8V+5D0rDvFOVDVz+IUrGv+94FZDWf5/K8CfolApk+bTiFhVd8oU
-	R/FcaKYMb1ZmKo4prsaN1KG++KKHBzPB0wGdz+bWURX/OfGSG3WOdbNThi9p8Cc0H+bcM3ehQje
-	UCq/WKxEkkrEQhl7t9d7PtqqpGsRvV23aDFAeLN3BJVNH2uKQs+lHtUnMab+ZO4eUqDJewnWtUr
-	uO+vU1/6WHnaZcDuhlWmQzPUCuebcDnAwMNyOVUVLBu5q8ZdTrIuWT53aYR9mLyiPsyQmm8guHH
-	/gbVvWqB7cDA0u2GOQGpBx2ymMfceYpalBRoV9mSt5Jgn9mQOH1LAsg+ewqqfExnkahN4jNBePy
-	wukb7KCe8TLuPgMa1qZXJcjx5UY+XidjTXX+ISClLMZKud7H7qcKiLZ0=
-X-Received: by 2002:a05:6820:1c93:b0:71c:2189:a8b with SMTP id 006d021491bc7-71c5fbef6c6mr3816598eaf.32.1797163620546;
-        Sun, 13 Dec 2026 04:07:00 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca6a5sm2819922fac.8.2026.12.13.04.06.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:07:00 -0800 (PST)
-Date: Sun, 13 Dec 2026 13:06:53 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: Peter Graham <petegeeg@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ublk: don't return NEED_GET_DATA for shmem zero copy
- writes
-Message-ID: <ax6KXbBCvkezCJIq@fedora-laptop>
-References: <20261212135407.39d9568643f774ff@gmail.com>
+        bh=xIRxOm2eWExviF2DRwFflLrSVaxeJw+rOIBY655Ut+Y=;
+        b=TjHT49g0woO4l+zbOBGkUrXNIBRqIVkp9Wg3WScuafEfLSuzf5zpoA07kYwDJw1aAr
+         VZMcow3PQ3ru0Fyw+zmvVBgfoCF2CP9yThl8ttkP4WEILAGqkKHH31GCaAudEnKSVzxU
+         CuDPSHhAQjcU7h3vU6AdX4u4wTRFUKsOdzDTBoeUI3J/WJ2bE2W7lFFd2s5gwETEVaSL
+         pZdc+2zDRTENQFgxv7QwdRvhpvTtbMPGI3KM+QGmkCVh3MsCgD7Hyt9hDYlv4StzpUbr
+         1+3FNHAKRUrGI0d0tuvIjQ8j/VCrwegzHxiDstXWAhZWWvt0pPIsIXm9O/61alfjvhl0
+         Ov5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797170960; x=1797775760;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xIRxOm2eWExviF2DRwFflLrSVaxeJw+rOIBY655Ut+Y=;
+        b=Q63kF0IaBM+FQRHF0gfjb6cS+GoppM+4frQbZOaf74JSWJl+LuYj9oPikhKcGQaSvJ
+         qLtNGloTnfsppAfWUi2VmQFwY1HOxcXKLmr3UfbgmQHYaddP8ueXQODOV9QwkDbC4g2f
+         rl9g3K4EkfKp5WD1ZiHGYsBQIgDwDbPNOth4OFWyINyQmnjdrF+eZz1Im0ndJiuqYC1M
+         widGpHnWu8qOGz6AiJTgAQNT9OleV1xFMUn4RwY+TO6SRr2injMmYJ0gP7atelKusl2e
+         2RAgJDdLkhiyeyr2jfaNxKVrt4HCX1Dqkq9S2AZQFqV9S6WCCSpXpYhxFAgmZKLqJ66d
+         ++3A==
+X-Forwarded-Encrypted: i=1; AL+hErHbH3+czE+X2F1ZBto0RBY1YFdRsk0MTZyMD0YZ6Ydq4OjgIQOjP8Cch+8GWPsFFaOEM1XZe7g7+8wVJg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Q+kuy4zuOPsx6yuGjcsPxTCA7F70BqMSal60ct05949m2Q0ik
+	jlZ5nw5navGsivf0E2htG2CsXs/ACdcjrD3Msek/mBdhPTQiQ3sPm2D3
+X-Gm-Gg: AZFdTZf9oNPj1is1zR+FXrhzp2icbJKn/rkLsD/pv6MbwRcOIKkeEnSnmg40T20Mc+2
+	/ftejqnWzb1v71kaDzgjEd40at32tBCZR1ruTabTpfAAwP8YtlsUZpaSoZAnHIG8Z/ZRwT/MjNd
+	gl80g3vfHmbCPagIfEH8gZxBah/OL20EsGo2DqKDqri6DWB4d1spQjntkRr5yP99S7bvE84ajPy
+	vsEu+e7yCEK6GqNZxK4lT3Al6SwlwwUNFvzqFMHI2+GtREWKM9WBrRY3OFkOLgm8dKO1rZa5XNw
+	+gbkbQUNLluQM+5Cxd4U/FdxtOGPfjt5HXOaY0wqnzsVRTV8QxxIzDwDFLb5LcotZXaJgURGoLN
+	rUpYNbYgrcXr7XPEXtEtrBsO35DdNo1tzL+yr4lbOIGgaafSiETQn0ylEAQcVo/5QWJh6+ZQTAG
+	qn69dHBCTf8NYt9/Ubrmutz5t3IiWd55aKw9GcDtfer4ljjXzJTx7kxFSgyzgZDo2Al2WVusrae
+	ZDjPoGdc6poi1TTjkuAQvwzf0vl27Miv8BVchN0H+0TywO2JLHpQqJjqWLRzKUlBbzOUCFNe5KV
+	UHapa6jYiy2oTdW82UN5ZT6Je0U5wISzLYE=
+X-Received: by 2002:a05:620a:3944:b0:949:5872:be1b with SMTP id af79cd13be357-94b003b1b95mr644840185a.39.1797170959878;
+        Sun, 13 Dec 2026 06:09:19 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id af79cd13be357-94c229b7133sm160444385a.4.2026.12.13.06.09.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 06:09:19 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
+Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <shuah@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, <linux-block@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: [PATCH v2 0/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy
+Date: Sun, 13 Dec 2026 09:05:24 -0500
+Message-ID: <20261213140524.2c30e5e4cc5ee07f@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -98,42 +96,44 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212135407.39d9568643f774ff@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 08:54:07AM -0500, Peter Graham wrote:
-> The server sees a zero copy write with a bogus buffer index and no data
-> in its own buffer.
+Hi Ming, Jens,
 
-Reproduced with kublk (-t loop --shmem_zc --htlb -g): every zero copy
-write fails with -EINVAL. The commit log should also say that the bogus
-index may hit a registered buffer, and then the server writes wrong
-data silently.
+With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, matching shmem
+zero-copy writes trigger UBLK_IO_RES_NEED_GET_DATA and clobber iod->addr
+while UBLK_IO_F_SHMEM_ZC stays set, failing with -EINVAL or silently
+writing wrong data if the bogus index hits a registered buffer.
 
-> -	if (ublk_need_get_data(ubq) && ublk_need_map_req(req)) {
-> +	if (ublk_need_get_data(ubq) && ublk_need_map_req(req) &&
-> +	    !ublk_iod_is_shmem_zc(ubq, req->tag)) {
+v2 (per Ming's review):
+- Clear UBLK_F_NEED_GET_DATA in ublk_ctrl_add_dev(), note silent wrong
+  data in the commit log, and document this in Documentation/block/ublk.rst.
+- Add test_shmemzc_05.sh (loop target with -g, ZC and fallback fio verify).
+- Fixes: now 08677040a911, which enabled UBLK_F_SHMEM_ZC in ADD_DEV.
 
-I'd rather not support UBLK_F_NEED_GET_DATA with UBLK_F_SHMEM_ZC at
-all. GET_DATA is kept for backwards compatibility only, and
-ublk_ctrl_add_dev() already clears it for the other zero copy modes:
+v1: https://lore.kernel.org/linux-block/20261212135407.39d9568643f774ff@gmail.com/
+Review: https://lore.kernel.org/linux-block/ax6KXbBCvkezCJIq@fedora-laptop/
 
-	if (ub->dev_info.flags & (UBLK_F_USER_COPY | UBLK_F_SUPPORT_ZERO_COPY |
-				UBLK_F_AUTO_BUF_REG | UBLK_F_SHMEM_ZC))
-		ub->dev_info.flags &= ~UBLK_F_NEED_GET_DATA;
-
-Fallback writes are then copied to the buffer passed by FETCH_REQ or
-COMMIT_AND_FETCH_REQ. Zero copy and fallback writes both pass fio
-verify here with this change.
-
-Could you send V2 that way, with a note in the UBLK_F_SHMEM_ZC section
-of Documentation/block/ublk.rst?
-
-> A minimal reproducer is available privately to maintainers on request.
-
-Please post it as a selftest if you are fine. One test_shmemzc_* case on loop target
-with '-g' and fio verify is enough.
+Tested on axboe/for-next (181ecfccae89) in arm64 QEMU with LOCKDEP:
+test_shmemzc_05.sh fails (-EINVAL) on base and passes patched
+(test_shmemzc_01/02/04 pass); standalone repro confirms silent wrong data.
 
 Thanks,
-Ming
+Peter
+
+Peter Graham (2):
+  ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy
+  selftests: ublk: test shmem zero copy with NEED_GET_DATA
+
+ Documentation/block/ublk.rst                  |   4 +
+ drivers/block/ublk_drv.c                      |   2 +-
+ tools/testing/selftests/ublk/Makefile         |   1 +
+ .../testing/selftests/ublk/test_shmemzc_05.sh | 145 ++++++++++++++++++
+ 4 files changed, 151 insertions(+), 1 deletion(-)
+ create mode 100755 tools/testing/selftests/ublk/test_shmemzc_05.sh
+
+
+base-commit: 181ecfccae89a50d97cb56ff263bc89a30507c4d
+-- 
+2.53.0
