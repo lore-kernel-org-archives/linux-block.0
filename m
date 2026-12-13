@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797184181;
-	b=vmtcKw+nWzm0UCYZUqNeJOLzzqjTEpEkRAmTSMnHWJbkFkXzF0MYBrPMm285PTwbq77d
-	 o43Ahx1olByKEp8Bu9sOm85ljmPlUJ8iL1MCRJ25JKekJCy3eaY4XJ4i+0eqCqwJtswKI
-	 cytOJ+p0wZ7W3X5/UUSwFnkdrR8xtsAe+vXy75RQK/3kx3vi2AA/FxmYePGbsUCxvStx2
-	 1DMVGxxqD7KwirnT5vPSip/QXUQWXp1upVId2pmmmuHEpiQlH5KMidq2MXudEQFD+20r5
-	 thfFyzZQG/GS+LGriUStePSC2S1yYX/ldOwO9XS7k9DaiSFnGMB7Qk0e8feM3IwkNew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184181;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ImE58MUDZws/SAIHqHaCvA8E1+A+P4+gcYuHMCAM55E=;
-	b=e/+RGfTwIEjVZL8NBS2aPxwVDchhT7DC4gHC2cvWp1Ae8nEGozN4O1FDBGpWi2/3Sk09
-	 pq1BKkjWDVxxgEjt84K+GuA5KFot+214a0xRmh5CrWkBqAbH0XrDwL0GOJ9YTYV9/2p3a
-	 tZGb5EGqrDRd4mOnSHqjw/dPVlqm5SQ5S4PyAhSpoGtrIr6di3gdQdeQMA7uG6gmgrKwz
-	 2F3IXWzTKTMKkzMQcsljfNnNZ73DEend7NMgeOqF7v92WsulyRjXRTceoIMOAliOtPBPL
-	 EpoU5n/jOUyTTAinczl8XANuwnfRO5gFhlSaJgGtFpzRgSsvd2i5XQ6OvPt3oW8dOmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jimR3ZOA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797200296;
+	b=UGgHD3NW507JqJqM8zLweZHmOdK4AWgTtp9GAZbNM/fO5OP05ACSTYIWep62eD5IhUxC
+	 8Prg38i+BQ60bZ8LEMx6a+ZtYXP/sBScTcyhkd3afRilX0rZo85mCHPJzscVT5rfVENDP
+	 QkM/Z3Y6q3XS6zDt539h1itPE+zuP5gi68FjnlrObclJ95Ss3ITn46u4mvkyW9ukPOTOQ
+	 Cmcexr9qL+MiUlwJr0e1HDRbKSTjM3vXxF4VGpRyUYWJ9rGEMCP6jpCxrxHyfY2485bMB
+	 HCbHqG2zJ1hQReW71804Itfcr/8EBv16W6zR/Mg76xshicLTkxrNSlJIT6Cnq4YCFAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200296;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GhWXoX+UPZD0FkgzQB/FI3HgjDJNA6BET1a2dHft5k4=;
+	b=muflB9I4ZO6R2A/4iceezq+GohGO1+ya0UNngWl/Jfnrrtg0MtCYDSCyxCI2vAcGI35+
+	 4XIVn1AoyAXnPB15DWxD3YTo6ivtP9ga+haxg/0k1OS9mAzthALhLSYswOaahAln7eC3A
+	 TTk3p0jcwujtmUPicIBiUK8qYwTG8chYs5JS8fUxbs/Yp+FPRlyPyL2KivSDhtQhEqadT
+	 0dmMuv49OPFxggqCmPt7BI7ZyDCZ3gRAvFeTJ1T3jtuxVSkbxGZkhu9TI8zzTocirShTC
+	 wAk5I1rEiiJK6nz9s4eDv8/i6z/GWbdG+tuDBRtMHji17KxzN0h9ggjmPG/OPJPYf1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eesu2Elp;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E24606A31D;
-	Sun, 13 Dec 2026 17:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F706606A31D
+	for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 22:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F706606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jimR3ZOA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797184181;
-	b=gtL5UWR4OkbRmQL34fGnBPaMMFqOoR9E4veU3y5LTs2StdSlTQEpNKsktH1/crIy0KGK
-	 yLErMtCZc01GRp4jePp0pOpMj43Afkkm+7MRsGxhViTS3d3dKz1xvmSineHoPasMxRaSq
-	 HbjCw9jQKdre6hNY7wjvDx8st9Hu3hreJGkuNmzgBjD+8ZCFI8mCyj4w5yykCUqbEXnHA
-	 mOlOoOQjDmMROGK3NUn6jwxc6T1XUl9FUPpyCjjROwXCU4lC5r+CPXG7CKmwG27tfv8AH
-	 r5x9/ffURJ5wm9i0RXA12V+zmadrePYBROVYIao8DrIgVeKkIflyMeHF9NvQuCZZGWg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797184181;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ImE58MUDZws/SAIHqHaCvA8E1+A+P4+gcYuHMCAM55E=;
-	b=fnis1dgfq4PRovdQtXFrycF0kipPmLXA6UnLletSfljArkJQeaOftr8irqcGkRX4yAI3
-	 bAWmvJFCXq1nlrz7lSKihNxWMxN9j3RikkqFq8gf2mhlAd/bk9GLlA2WCpa60jI4HEpaP
-	 TOecu3BZ3pw/Z9rFQRQFymdf7klXxp2X4C6Tp7INgNDMEndcRiya7EJmkga4hsG8mKcyh
-	 6TN9f669+prL+84nPYwzdl02OCiMPOOtRnB/08R1a0ZIVeE5mdX0AT6/jTl40/NVbg14/
-	 AI87/4MjNnrJW5lQHBptDx2fgGDiP6vO8ARYZQGoAj8KVu/zaLB+6ymS4POAtz2S3ww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AA8681F01563;
-	Sun, 13 Dec 2026 17:49:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797184181;
-	bh=ImE58MUDZws/SAIHqHaCvA8E1+A+P4+gcYuHMCAM55E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jimR3ZOAfz87SSLMAPj9X8kYOWGns58wZpWHvAhKUexWeIDzBL4VsnPjhDlDP2XN/
-	 nTxyyPek/6fvapnPe7PmWAQVIaRfNXVGdMxzA0onxGzSKvs19krUZD8w7vFK7H61+R
-	 ATbEEjp/dVcbU5oWE0naeWD6gb3Jb0BtIqWrPzH2v1cJ8R5Anpl70zGjXDQN6V6q+u
-	 2C7iVm+9/07zuf1ZsLgLUdOOfue3r3LgKbpYeXcPQKDzpQmtycCyi1xGGewSCFYIJJ
-	 f5JkXKawBAyRROV+bVIUOW4yT4VmjC/dSop1p9FvQkuWIIiT6+oHiZYg4ZITwuTRC8
-	 BwivZfHcPfabg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 39DFE535EB;
-	Sun, 13 Dec 2026 17:49:40 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sun, 13 Dec 2026 17:47:38 +0000
-Subject: [PATCH 6.18.y] block: unpin all pages of a bvec in
- bio_iov_iter_align_down()
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eesu2Elp
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id D8E89240029
+	for <linux-block@vger.kernel.org>; Sun, 13 Dec 2026 23:18:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1797200282;
+	bh=GhWXoX+UPZD0FkgzQB/FI3HgjDJNA6BET1a2dHft5k4=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=eesu2ElpfOMaL1SIJ3aeIGwVaTzyNzNyMnfAueEDdSnCwfXohHJZRjQALkIgvIzqn
+	 ONCIDwJ4NaVjCy42i6tiNorArlOnvKxcaamBA7gS3hkbDCJihf77e4JfRjhMcKQ0Jz
+	 f5VkHXkcUH3I78pfl12BJdeScB0LM1QfoWOgIg0CzVYCtWeJ7dX0JTijINXb5s5f7u
+	 3Wl6V01nLjMkZnlXQb/1uJ8HTWnP1T8BRg8ahMQmLLsr58H91Vy/ij2t7XDeUcAbXm
+	 jci9ILwrVwMNmBSE+d6q1ytVUtJXwIsS/WIdQVXi4xjH4fnr2Uxv/j9iPHpJOORU+U
+	 p5BOXtSaCV8qA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jnd3q59Ltz6v4D;
+	Sun, 13 Dec 2026 23:17:59 +0100 (CET)
+Date: Sun, 13 Dec 2026 22:18:01 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: David Laight <david.laight.linux@gmail.com>
+CC: Baolu Lu <baolu.lu@linux.intel.com>, Laurence Oberman <loberman@redhat.com>,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev, Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
+ Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
+ Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_iommu/vt-d=3A_Disable_superpages_?=
+ =?US-ASCII?Q?on_Haswell_when_integrated_graphics_is_enabled?=
+In-Reply-To: <20261213103130.4117b1ae@pumpkin>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com> <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com> <20261213103130.4117b1ae@pumpkin>
+Message-ID: <0F1E398F-1347-4554-B354-768F696F8FA3@posteo.de>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,142 +78,278 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-bvecpin-618-v1-1-a0a59e3054de@certik.com>
-X-B4-Tracking: v=1; b=H4sIADnaHmsC/02NSw7CMAxEr1J5jQsOJYq4SsUiH0ODUFrFpQJVv
- TsJbFjO08ybFYRzZIFzs0LmJUocUwm0a8APNt0YYygZ1EFpUnREt7CfYkJNBrkL2tCp0yo4KIs
- p8zW+vrYedEumfcPlx+Xp7uznqqpNZ4XRZZv8UJFwCvM4PrDy/d8FbNsHCfLZEqMAAAA=
-X-Change-ID: 20261213-bvecpin-618-e4d6815462db
-To: stable@vger.kernel.org
-Cc: tz2294@columbia.edu, axboe@kernel.dk, hare@kernel.org, 
- shinichiro.kawasaki@wdc.com, hch@lst.de, linux-block@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797184057; l=4466;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=mPXnHUwLye4V741B6/0dssSxj0CEgbXAMS8O8tMhOCM=;
- b=7xdonpAWJjPN4vpTiCAwef8aF+80ZcmTjjvNyTk/32JSaHKVZI/RA2Of67LnDGgULtlBVt4V9
- Tt6fkZk/O5LBFefOY0qzvO+n+BlrOkKp50s0RqB8Qdyru0Z2vk5pOO1
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Tal Zussman <tz2294@columbia.edu>
+Am 13=2E12=2E2026 11:31 schrieb David Laight:
+> On Sun, 13 Dec 2026 16:20:47 +0800
+> Baolu Lu <baolu=2Elu@linux=2Eintel=2Ecom> wrote:
+>=20
+>> On 12/10/2026 4:00 PM, Tobias Laas wrote:
+>> > Intel Haswell client processors have two DMAR units, one for the
+>> > integrated graphics (dmar0) and one for all other devices (dmar1)=2E =
+While
+>> > the latter supports superpages, they must be disabled when the integr=
+ated
+>> > graphics is enabled to avoid DMAR faults=2E According to section 3=2E=
+1 of
+>> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-0=
+06
+>> > and 329001-007), the BIOS is required to disable superpages in this c=
+ase,
+>> > but unfortunately some implementations fail to do so=2E
+>> >
+>> > This can result in DMAR faults such as:
+>> > DMAR: DRHD: handling fault status reg 3
+>> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault add=
+r
+>> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+>> >
+>> > Before v6=2E13-rc1, the superpage level used was the smallest common
+>> > denominator across all DMAR units=2E Since the Haswell graphics DMAR =
+unit
+>> > reports SLLPS =3D 0, superpages were not used when the integrated gra=
+phics
+>> > was enabled=2E In this case, the BIOS exposes two DMAR units; it only
+>> > exposes one DMAR unit when integrated graphics is disabled=2E
+>> >
+>> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+>> > changed this by determining the supported superpage level independent=
+ly
+>> > for each DMAR unit=2E So the non-graphics DMAR unit can now use super=
+page
+>> > mappings even though the graphics DMAR unit does not support them,
+>> > resulting in the faults described above=2E
+>> >
+>> > Various non-graphics devices can trigger these when intel_iommu=3Don,
+>> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM gues=
+t,
+>> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E=
+2)=2E
+>> >
+>> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
+>> > Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the de=
+fault
+>> > max_sectors limit from 2560 to 8192=2E Since a superpage mapping can =
+be used
+>> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncover=
+s the problem
+>> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA SS=
+D
+>> > connected to the Intel AHCI controller due to DMAR faults=2E
+>> >
+>> > The issue can also be reproduced with the following commands:
+>> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>> >                                                  # v6=2E17-rc1
+>> > echo 64 > /proc/sys/vm/nr_hugepages
+>> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+>> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengin=
+e=3Dlibaio \
+>> >      --runtime=3D30 --time_based
+>> >
+>> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disabl=
+e
+>> > superpages early during boot with a PCI class fixup when a Haswell
+>> > integrated graphics device is present (using INTEL_HSW_IDS from
+>> > include/drm/intel/pciids=2Eh )=2E
+>> >
+>> > The issue appears to be limited to Haswell client processors: earlier
+>> > Intel Core generations do not support superpages in their IOMMUs, whi=
+le
+>> > both DMAR units support superpages starting with Broadwell=2E
+>> >
+>> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel =
+Core
+>> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
+>> >
+>> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+>> > Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+>> > Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnatha=
+nc@novasilicon=2Edev
+>> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+>> > Reported-by: Aigeus <info@aigeus=2Enet>
+>> > Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a=
+509@linux=2Eintel=2Ecom
+>> > Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+>> > Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@=
+posteo=2Ede
+>> > Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
+>> > Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
+>> > Link: https://askubuntu=2Ecom/q/1565093
+>> > Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
+>> > Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
+>> > Link: https://bugs=2Edebian=2Eorg/1112627
+>> > Link: https://github=2Ecom/omacom/omarchy/issues/12550
+>> > Assisted-by: LLM
+>> > Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+>> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+>> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+>> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+>> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+>> > Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
+>> > Cc: stable@vger=2Ekernel=2Eorg
+>>=20
+>> I would like to express my sincere thanks to everyone who helped report=
+,
+>> test, root-cause, and ultimately put together this fix=2E Great team
+>> effort across the community!
+>>=20
+>> > ---
+>> > Changes in v4:
+>> > - Resending because my email client broke the lines incorrectly
+>> > Changes in v3:
+>> > - Minor update of the loop to only call risky_device when there is a =
+match
+>> >    to avoid warnings for devices where the quirk does not apply
+>> >    (identified by Sashiko AI review)
+>> > Changes in v2:
+>> > - Fixed a logical error in the description identified by Sashiko AI r=
+eview
+>> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>> >    include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
+>> > ---
+>> >   drivers/iommu/intel/iommu=2Ec | 29 +++++++++++++++++++++++++++++
+>> >   1 file changed, 29 insertions(+)
+>> >
+>> > diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iomm=
+u=2Ec
+>> > index 5a2e705a2f2e=2E=2E4121656cb269 100644
+>> > --- a/drivers/iommu/intel/iommu=2Ec
+>> > +++ b/drivers/iommu/intel/iommu=2Ec
+>> > @@ -23,6 +23,7 @@
+>> >   #include <linux/syscore_ops=2Eh>
+>> >   #include <linux/tboot=2Eh>
+>> >   #include <uapi/linux/iommufd=2Eh>
+>> > +#include <drm/intel/pciids=2Eh>
+>> >
+>> >   #include "iommu=2Eh"
+>> >   #include "=2E=2E/dma-iommu=2Eh"
+>> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, =
+0x2e30, quirk_iommu_rwbf);
+>> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_r=
+wbf);
+>> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_r=
+wbf);
+>> >
+>> > +#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
+>> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+>> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
+>> > +};
+>> > +
+>> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+>> > +{
+>> > +	int i;
+>> > +	/*
+>> > +	 * Haswell requires superpages to be disabled when integrated
+>> > +	 * graphics is enabled
+>> > +	 */
+>> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+>> > +		    && (intel_iommu_superpage !=3D 0); i++) {
+>> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+>> > +			if (risky_device(dev))
+>> > +				return;
+>> > +
+>> > +			pci_info(dev, "Disabling IOMMU superpages\n");
+>> > +			intel_iommu_superpage =3D 0;
+>> > +			break;
+>> > +		}
+>> > +	}
+>>=20
+>> One minor suggestion: could we return early if
+>> "intel_iommu_superpage =3D=3D 0"? For example:
+>>=20
+>> diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=
+=2Ec
+>> index 4121656cb269=2E=2E2b9e6351d56f 100644
+>> --- a/drivers/iommu/intel/iommu=2Ec
+>> +++ b/drivers/iommu/intel/iommu=2Ec
+>> @@ -4152,12 +4152,15 @@ static const unsigned short
+>> intel_haswell_igfx_dev_ids[] =3D {
+>>   static void quirk_iommu_no_superpage(struct pci_dev *dev)
+>>   {
+>>          int i;
+>> +
+>> +       if (!intel_iommu_superpage)
+>> +               return;
+>> +
+>>          /*
+>>           * Haswell requires superpages to be disabled when integrated
+>>           * graphics is enabled
+>>           */
+>> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+>> -                   && (intel_iommu_superpage !=3D 0); i++) {
+>> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) =
+{
+>>                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) =
+{
+> 	&&
+>>                          if (risky_device(dev))
+>>                                  return;
+>>=20
+>> > +}
+>> > +
+>> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+>> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+>> > +
+>> >   #define GGC 0x52
+>> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+>> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+Hi David, hi Baolu,
 
-commit b91a661514f3a3ce5add42fc1f2eb17b61eacaca upstream.
+of course I can move the early return for intel_iommu_superpage =3D=3D 0 f=
+rom the for-loop condition to a separate if statement before the loop for b=
+etter readability=2E
 
-bio_iov_iter_align_down() drops trailing bvecs with unpin_user_page(),
-but a bvec built by iov_iter_extract_bvecs() can span several pages of
-one folio, each with its own pin. All but the first pin leak.
+But before sending out a v5, I would like to understand David's comment: w=
+hat is the motivation for merging both if statements? To be honest, I don't=
+ see how this improves the code, because I would still need an extra if sta=
+tement to set intel_iommu_superpage =3D 0 when dev->device =3D=3D intel_has=
+well_igfx_dev_ids[i] && !risky_device(dev) =2E
 
-The partially trimmed bvec has the same problem. Shrinking bv_len does
-not release the pins for the pages cut off by the trim, and
-__bio_release_pages() only unpins the pages bv_len still covers at
-completion.
+For comparison, the suggested approach would look like this:
+for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
+        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i] && risky_devi=
+ce(dev))
+                return;
 
-Both issues occur only with a logical block size above PAGE_SIZE and a
-large folio backing the user buffer. On a device with a 64K logical
-block size, an O_DIRECT pwritev() from a hugetlb mapping that ends 16K
-past a block boundary leaks one huge page per call, whether the
-remainder is its own bvec or the tail of a larger one.
+        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+                pci_info(dev, "Disabling IOMMU superpages\n");
+                intel_iommu_superpage =3D 0;
+                break;
+        }
+}
 
-Unpin all pages of a dropped bvec with bvec_unpin(), and unpin the
-pages trimmed off the last bvec as well. Move bvec_unpin() up and split
-its page count into a helper so both sites share it.
+compared to the original approach
 
-Fixes: 20a0e6276edb ("block: align the bio after building it")
-Assisted-by: Claude:claude-fable-5
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Tested-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
-Link: https://patch.msgid.link/20261009-blkdev-fixes-v6-8-307939c387df@columbia.edu
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ adapted to 6.18.y: use range unpin for bvecs spanning several folios ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.18.y has no bvec_unpin() and its bio_add_folio() can merge
-contiguous pages from different folios into one bvec, so the helper
-unpins by page range with unpin_user_page_range_dirty_lock() instead
-of unpin_user_folio() on the first folio. Page arithmetic replaces
-nth_page(), which this branch lacks. The fix is already in 7.3.y as
-2bfdba4243ac.
+for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
+        if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+                if (risky_device(dev))
+                        return;
 
-Tested on v6.18.67: allmodconfig W=1 builds of block/bio.o, base vs
-patched, no new warnings. Under QEMU/KVM with a virtio-blk disk
-reporting 64K logical sectors, O_DIRECT write/read round trips at
-64K, 256K and 1M pass on both kernels with balanced GUP pin counters,
-and the gup_test PIN_BASIC_TEST and PIN_FAST_BENCHMARK cases pass.
-The hugetlb tail-trim leak itself was not reproduced.
+                pci_info(dev, "Disabling IOMMU superpages\n");
+                intel_iommu_superpage =3D 0;
+                break;
+        }
+}
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- block/bio.c | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+>> If you respin this as v5, could you also address the findings from
+>> "=2E/scripts/checkpatch=2Epl --strict"?
+Okay, if I understand correctly I should remove "Assisted-by: LLM"=2E
 
-diff --git a/block/bio.c b/block/bio.c
-index 63994b8cd8e1f..e3e3ac04877be 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1284,6 +1284,20 @@ static int __bio_iov_iter_get_pages(struct bio *bio, struct iov_iter *iter)
- 	return ret;
- }
- 
-+static unsigned int bvec_nr_pages(const struct bio_vec *bv)
-+{
-+	return ((u64)bv->bv_offset + bv->bv_len - 1) / PAGE_SIZE -
-+		bv->bv_offset / PAGE_SIZE + 1;
-+}
-+
-+static void bvec_unpin(const struct bio_vec *bv, unsigned int first,
-+		       unsigned int nr_pages)
-+{
-+	struct page *page = bv->bv_page + bv->bv_offset / PAGE_SIZE + first;
-+
-+	unpin_user_page_range_dirty_lock(page, nr_pages, false);
-+}
-+
- /*
-  * Aligns the bio size to the len_align_mask, releasing excessive bio vecs that
-  * __bio_iov_iter_get_pages may have inserted, and reverts the trimmed length
-@@ -1303,11 +1317,24 @@ static int bio_iov_iter_align_down(struct bio *bio, struct iov_iter *iter,
- 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
- 
- 		if (nbytes < bv->bv_len) {
-+			unsigned int npages, kept_pages;
-+
-+			/*
-+			 * __bio_release_pages() only unpins the pages still covered by
-+			 * the trimmed bv_len. Count the pages spanned before and after
-+			 * the trim and unpin the difference.
-+			 */
-+			npages = bvec_nr_pages(bv);
- 			bv->bv_len -= nbytes;
-+			kept_pages = bvec_nr_pages(bv);
-+			npages -= kept_pages;
-+			if (npages && bio_flagged(bio, BIO_PAGE_PINNED))
-+				bvec_unpin(bv, kept_pages, npages);
- 			break;
- 		}
- 
--		bio_release_page(bio, bv->bv_page);
-+		if (bio_flagged(bio, BIO_PAGE_PINNED))
-+			bvec_unpin(bv, 0, bvec_nr_pages(bv));
- 		bio->bi_vcnt--;
- 		nbytes -= bv->bv_len;
- 	} while (nbytes);
-
----
-base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
-change-id: 20261213-bvecpin-618-e4d6815462db
+Regarding the checkpatch=2Epl warning about a too long line in the commit =
+description: I believe this is a false positive=2E The following line is 74=
+ columns long, which is within the 75 column limit documented at https://do=
+cs=2Ekernel=2Eorg/process/submitting-patches=2Ehtml :
+for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
+ problem
+However, checkpatch=2Epl seems to count =E2=89=A5 as 3 columns, presumably=
+ because it is 3 bytes long in UTF-8 encoding=2E
 
 Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+Tobias Laas
+>>=20
+>> Thanks,
+>> baolu
+>> 
