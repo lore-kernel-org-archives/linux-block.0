@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238190;
-	b=tZrYN2TmamvU8VtfqkjDtx7s7yGwsCW1xsdSnpYBSNNq4Ix418KhhwZQAEQcNkDxBCU4
-	 0Fv5zRkjWieHlq/WTpNQXpJhq9Irob4GVb7YKEhO/HFrFORtGM1ewTbVwPp9Yl2TGIxuP
-	 csgKOVi2WhHGE6xTxT7bmACqC8Xzr0awGfxaf7Ojq0QfT6SPjaAjRVK4gZt+jW4lgI8al
-	 9+FjOR/corHxyjjGqPy/ZPQZQfMg1x9Xfbm7BPRAveMLqpc3ejV7p5VVM1Mmo43wCW2sE
-	 73VIDqzHW4uCtDvgKXoWRMzUQa7jiVSATaFvzPg/TQ9FEgz2ZTSz35R5/YaqNeAeOIw==
+	t=1797239286;
+	b=e4d8qfBIkw54CO7sQgCQv8v5hKOKKEOgT5FPSMb3Atcol7rFkG9Scej5qKQqEpGGiH+G
+	 xViW3QzH6hGm1kbRVjHdDGRjiHyMdMxhdE1GO8VvTrVi+O0RZCKypwyZrnk6IQ/JSoKVO
+	 SYRtHIqXH2BwLnePBianLJIkf1wrUNRl++9drHcO4c3EcMCQDUa1Y2WaqIZt/XS6lKq85
+	 Pa9sps1XZNtMv76/hZCKeAEGB7ylUcYW+dGT9wdwg0nWxcKh42IwRRVceVbVLDwN17z9Q
+	 yo92eINPqmXFhC5xLHpVJnQa2mbfL8oVdeX80E+u+fNnuR4l/gsfkEAKQZQoiznpvPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238190;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=QV1iuaLLT2P7O5RGeBjj1dEAYhcg/Ea81Y72AIO5m3c=;
-	b=flh8BravZAElYumWY3kNq9PvviO5VVXjG8/yHXP+yG9AbAO4fgAyT87wnMOeR4wYrkPu
-	 zYSr+6koHajJkzVyNl2YmTO2LttG3cRnUiJghErHYg6RutMeMOXeJF2N6dU2/Ra5rPulH
-	 kjZlY213l98/mbzTTb7t3BaI2o2v8fFgRgxq/E6rleO5duOtSQG/jrXdq8QYUVaoMK7wW
-	 0eh/q0FUrNu2lCZUk1Z8mFaQ3V9UUEAoD45O11LQikyMkODH0bLZSR1zdBYW6JWlE900i
-	 7ZI14JQxo4tbgCbswypO68RmShBwc5nI3+cQfe9y5uOPSx84ZLuHVR5KCUGGccPARbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kGBUCTkxccTXz25xgK8sfoNTV6MzdIH55t19+phh1rY=;
+	b=xwlavKp+VmpTDBGKBi9wdaJmVQeEEGyHEXIf++spMxsroLbO/0PJoQEUJ4F36oD01iIi
+	 iiZ2q5A04L4OvqeEb8TEbqpM/6lTJiLABAox4vk5BZqaYe/NggHvcaU0/iYHX5Y8h8+Cr
+	 RWYuC2Zy6Dzdh7yPd0V3IFHpWJnWARLXBIqtDTltsgLSeCGLxJ7N0zKSqmTF0LMp3Io/w
+	 R+W7E1FIApdvrJzZWnQ7nxt28zO4unnPqRDG9z71gkLHZM5H6gNQC10Z0s8IKkEMkfwUJ
+	 1WoPg2v5fwyF6pdObcvNyI5mOHG5Dd+TNgkMmw0Zj7Fz9FV/8m6QE9hO0CuVFHr6nIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJ2EwETC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380B7606A31D
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 08:49:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jnv4l4dtZzMls4;
-	Mon, 14 Dec 2026 09:49:43 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Deepanshu Kartikey <kartikey406@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	linux-block@vger.kernel.org,
-	nbd@other.debian.org
-Cc: Brahmajit Das <bdas@suse.de>,
-	syzbot+38cb8629e443a9be91ff@syzkaller.appspotmail.com
-Subject: [PATCH] nbd: refuse sockets whose lock cannot be reclassified
-Date: Mon, 14 Dec 2026 14:19:30 +0530
-Message-ID: <20261214084930.204893-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <6b10099c.3ba11d86.1c9c77.0033.GAE@google.com>
-References: <6b10099c.3ba11d86.1c9c77.0033.GAE@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB3E60753C0;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJ2EwETC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042081F01566;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239286;
+	bh=kGBUCTkxccTXz25xgK8sfoNTV6MzdIH55t19+phh1rY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HJ2EwETCVF/Ie6PdDAOIdkgc/PgXRl785qV+zoQjPS2HiywXzxE5Gyyt3Ehq3ldgW
+	 xWJ+6haxnzRXRkofQ5sINs62KSJdhbBmaiLTCLOUkFGCu+uF/Kbj07wsiINyKNTe3y
+	 xPj8XWsaVgVfquNnOWRHHFAkE/mJ6NHjWQYE5YWSu+5OnjywWPg11lhL3rM+FLEtiy
+	 t80socFFiIjQo8oiqUSuFDZSvZnIVp1Zwghb/SmBFbH1r/UWwuvPwsT8lb6eg1v8JY
+	 IsmxDps8PDzc40wPWQZKOdiqQvNbCVjXY0T27zMpjpOqWjv2P0JCNfx1/+ugQIWkCw
+	 pFii2wG9mmsDg==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Justin Sanders <justin@coraid.com>, linux-block@vger.kernel.org, Jens Axboe <axboe@kernel.dk>
+Subject: Re: [PATCH] aoe: initialise aoenet before publishing the char device
+Message-ID: <20261214-eccentric-nice-okapi-cdfefa@quoll>
+References: <20261211145306.1635232-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -63,126 +56,98 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jnv4l4dtZzMls4
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211145306.1635232-1-yuanfuxie@stu.pku.edu.cn>
 
-From: Brahmajit Das <bdas@suse.de>
 
-Since commit 9280e6edf656 ("nbd: don't warn when reclassifying a busy
-socket lock"), nbd_reclassify_socket() silently skips reclassification
-when sock_allow_reclassification() reports that the socket lock is held.
-NBD sockets come from a user supplied fd, so this happens whenever user
-space or softirq processing holds the lock at the moment of
-NBD_SET_SOCK or a netlink (re)connect.
+On Fri, 11 Dec 2026 22:53:05 +0800, Yuanfu Xie wrote:
+> aoe_init() registers the /dev/etherd character device with aoechr_init()
+> before aoenet_init() initialises the module-static transmit state in
+> drivers/block/aoe/aoenet.c (skbtxq, txwq and txlock are file-scope BSS
+> objects, only initialised by aoenet_init()).  register_chrdev()
+> (aoechr.c:291, inside aoechr_init()) makes major 152 reachable as soon
+> as it returns, so for the rest of aoe_init() a root user writing
+> /dev/etherd/discover reaches aoechr_write() -> discover() ->
+> aoecmd_cfg() -> aoenet_xmit(), which takes the uninitialised txlock
+> (spinlock bad magic) and then calls skb_queue_tail() on the all-zero
+> skbtxq: __skb_insert() writes prev->next with
+> prev == skbtxq.prev == NULL and the kernel oopses with a NULL pointer
+> write in skb_queue_tail().
+> 
+> Trace from a v7.3 KASAN test kernel with an unmodified aoe module; a
+> test module held aoe_init() at the end of aoeblk_init(), before
+> aoenet_init(), while a shell wrote to /dev/etherd/discover:
+> 
+>  BUG: KASAN: null-ptr-deref in skb_queue_tail+0x58/0x90
+>  Write of size 8 at addr 0000000000000000 by task sh/76
+>  CPU: 1 UID: 0 PID: 76 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   skb_queue_tail+0x58/0x90
+>   aoenet_xmit+0xad/0x100 [aoe]
+>   aoecmd_cfg+0x323/0x420 [aoe]
+>   aoechr_write+0x9d/0xd0 [aoe]
+>   vfs_write+0x1b1/0x7d0
+>   ksys_write+0xc9/0x160
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+> 
+> Move aoenet_init() ahead of aoechr_init() and reorder the failure-path
+> labels to unwind in the new order; aoe_exit() already tears aoenet down
+> first, so it needs no change.
+> 
+> Fixes: eb086ec59667 ("aoe: use a kernel thread for transmissions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/block/aoe/aoemain.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+> aoe module built from the unmodified v7.3 source: with a test module
+> holding aoe_init() for 3 s at the end of aoeblk_init(), before
+> aoenet_init(), a root shell writing to /dev/etherd/discover produced
+> the report above in 3/3 runs; with this patch applied the same test
+> gave no report in 1/1 run and the module initialised normally.
+> checkpatch --strict is clean.  The aoe_init() order is unchanged on the
+> torvalds tree as of 2026-12-10 (aoemain.c checked directly), where the
+> patch applies.  Call-trace frames above the faulting function and the
+> user-register lines are trimmed from the trace.
+> 
+> A reproducer is available privately on request.
+> 
 
-NBD then goes on to use a socket that is still in the generic
-sk_lock-AF_INET class, which is shared with every other TCP socket.
-User space sendmsg() on any TCP socket records
-sk_lock-AF_INET -> mmap_lock, while NBD records
-q_usage_counter -> cmd->lock -> tx_lock -> sk_lock-AF_INET when it
-shuts the socket down from recv_work(). With a filesystem on the NBD
-device this closes a lockdep cycle, for example through btrfs tree
-locks:
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-  WARNING: possible circular locking dependency detected
-  ...
-  -> #6 (sk_lock-AF_INET){+.+.}-{0:0}:
-         lock_sock_nested+0x41/0x100 net/core/sock.c:3909
-         inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
-         nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
-         recv_work+0x1d14/0x1e30 drivers/block/nbd.c:1030
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-This is the false positive that commit d532cddb6c60 ("nbd: Reclassify
-sockets to avoid lockdep circular dependency") set out to avoid.
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-The class of a lock that somebody else may be acquiring cannot be
-changed safely, not even with lock_set_class() while holding the socket
-lock and its spinlock: a CPU spinning on the lock is already inside
-lockdep and can observe a mismatched key and name, which triggers a
-lockdep warning of its own.
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
-Retrying until the lock looks free is no good either: it makes us
-reinitialise the lock right when it is handed to the next waiter.
+Best regards,
+Krzysztof
 
-So fail with -EBUSY instead of using a socket that lockdep cannot tell
-apart from all other sockets. This only changes behaviour with
-CONFIG_DEBUG_LOCK_ALLOC, and user space can retry.
 
-Reported-by: syzbot+38cb8629e443a9be91ff@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=38cb8629e443a9be91ff
-Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
-Signed-off-by: Brahmajit Das <bdas@suse.de>
----
- drivers/block/nbd.c | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index b2b27f90a7ed..c09a3c62fa0d 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -1242,12 +1242,20 @@ static struct socket *nbd_get_socket(struct nbd_device *nbd, unsigned long fd,
- static struct lock_class_key nbd_key[3];
- static struct lock_class_key nbd_slock_key[3];
- 
--static void nbd_reclassify_socket(struct socket *sock)
-+/*
-+ * The socket comes from a user supplied fd, so user space or softirq
-+ * processing may hold its lock while we try to reclassify it, and
-+ * reinitialising a lock that is in use is not safe.  Do not use a socket
-+ * that is left in the generic class either: lockdep would then tie the
-+ * NBD I/O path to every other socket of that family and report false
-+ * deadlocks.  Let user space retry instead.
-+ */
-+static int nbd_reclassify_socket(struct socket *sock)
- {
- 	struct sock *sk = sock->sk;
- 
- 	if (!sock_allow_reclassification(sk))
--		return;
-+		return -EBUSY;
- 
- 	switch (sk->sk_family) {
- 	case AF_INET:
-@@ -1269,9 +1277,14 @@ static void nbd_reclassify_socket(struct socket *sock)
- 					      &nbd_key[2]);
- 		break;
- 	}
-+
-+	return 0;
- }
- #else
--static inline void nbd_reclassify_socket(struct socket *sock) {}
-+static inline int nbd_reclassify_socket(struct socket *sock)
-+{
-+	return 0;
-+}
- #endif
- 
- static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
-@@ -1296,7 +1309,9 @@ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
- 	sock = nbd_get_socket(nbd, arg, &err);
- 	if (!sock)
- 		return err;
--	nbd_reclassify_socket(sock);
-+	err = nbd_reclassify_socket(sock);
-+	if (err)
-+		goto put_socket;
- 
- 	if (!netlink && !nbd->task_setup &&
- 	    !test_bit(NBD_RT_BOUND, &config->runtime_flags))
-@@ -1356,7 +1371,11 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
- 	sock = nbd_get_socket(nbd, arg, &err);
- 	if (!sock)
- 		return err;
--	nbd_reclassify_socket(sock);
-+	err = nbd_reclassify_socket(sock);
-+	if (err) {
-+		sockfd_put(sock);
-+		return err;
-+	}
- 
- 	args = kzalloc_obj(*args);
- 	if (!args) {
--- 
-2.56.1
 
