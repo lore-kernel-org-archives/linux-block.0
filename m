@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289008;
-	b=b+7SR68ScvCodfIr8SeArrXu07AszfX++ZxkGCJ7b3LuaXDgo85/nn+X/b0ODCr3c+TB
-	 5cEIJ2sqes6WitnyMG9BnL2sc0QaJt7IopL6XpGv0wheIDIGJWhnaXrclkPjlCZ+7WEpr
-	 /OiuwNhcfE5AxXiLHkRr1Z2poU1QgJ1O8+GNslfEuTmakU4eAwrl0cAax8cYa4i+/4xsv
-	 3BMOD9BW6lhaCLVUilLrLdPiSsISny2luh1rJNatq2fNBrRZUOa5i1yHobnJj42mZWXmy
-	 B6KinZ9Ow4staIW2eZ9LlK+cbvJqoYInEkF/bRUUbkxJallQSyvwrmr9p4rOqzS9+Dw==
+	t=1797289011;
+	b=plDDYM209oat+hc5GvEQKHZMlZjvD3S0aBJmGJQmkAWijUyh++MWgDkFsZCtUNrqZNxh
+	 pu38PheJcTUEu+gTM5AeoED9cSIBlIJq3MDAZZJt13SiGtQTzeAGJsjcDVrJ7emqniD8Q
+	 sMvSiDVf1DFIqK0tfU7B+VfiDQelLSiKR6kbtM2WqeXrZD0lnotlZWwO1kuNeDocOrYvk
+	 WUmK7V8GYy95QRjbG/v9or238gW4oKoWtgiCIf2FBVCKlKYpIAzGdpgAJh0DQ+XCI9erl
+	 DSfk6zoNOJvMsQvViCP9s6RQSZYc8niE/iByjcv0i/S2iB+uHOOA3aQszvzydwfyNSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289011;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3A/g2cLflmPReWfY4oT1B94HhefmEVPTqwr/g56VnQw=;
-	b=gv41GCq/Om2jSLu/bnGsVTyztHyknh6o882nn+m58azuUZRIXBAomup33NHMv9qULalD
-	 950eEEF6SOrkQYZbk6H8lEWY3YBFwOZe7uODez0p+0+HHFGfefoCQ2lP1pUp5099xVGpS
-	 IKPluqfEEOs7ufVEvKYwZu6WB2kZaXa7CiIa2YssJI6DBWHtrBsW/ibJqlytoSNLowtSy
-	 gFxhRfx7UpJqKacbBo6+o9IqDzB/Oqotb2Nd9WSFxhzwmy3/mPLdscPCUL03OUTkHIqPz
-	 Cad36HqFf+Uh42VVaMuF5EsZqyEVXSHKPhD5BwUHnyqw+lI+iMNMHuaA5pHqWsrMDXg==
+	bh=t2agdcwSiaPpy8UkJcBPM8DljwcH1jbZLQ3qUsbexdg=;
+	b=SP3Q5WyC7kAST0btiw+BWn9n36GJPrr5nIuTjrpfq0yKvqmarCLvwrVNNPfCztQ9rBvW
+	 8oGbxeBpjGLLCM2ylkfTOS5RKpZ02zlYKtWo+v6ui7q8iu2Qcz97oQbUp1mi7M8DLg7eR
+	 NGRPw9OblfH3nuo+3BhbdMFmALtEkA3VDCyrW1Day0S9CueASbemkXwk/Npvd+cMcmxHI
+	 60mOsiIL+t9J91Z1G8Nx7cxkYJNeLcjDw2z8vZNYEqLoEV87hYqyFBPcMQ6g0Cq8STk23
+	 45g8stWSNJyzcZtIfgCASf++ldURtUG6yAn1/+yfsUhShL7SWV0rzHcM+HZmhkAWViA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oS1dcvmx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCu6F9QM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF542606A31F;
-	Mon, 14 Dec 2026 22:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA007606A31D;
+	Mon, 14 Dec 2026 22:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oS1dcvmx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4101F00936;
-	Mon, 14 Dec 2026 22:56:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCu6F9QM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D598B1F01566;
+	Mon, 14 Dec 2026 22:56:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289008;
-	bh=3A/g2cLflmPReWfY4oT1B94HhefmEVPTqwr/g56VnQw=;
+	s=k20260515; t=1797289011;
+	bh=t2agdcwSiaPpy8UkJcBPM8DljwcH1jbZLQ3qUsbexdg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oS1dcvmx4WaAIff1cIY2Ixd5GRpyPhFMdRbMV1vm8S7FDKYogUOPTNfVwpK3BFdqd
-	 qjjwGGS+GJLSOCahfIvjlsMuqmKdE041xW/iMhQXxLPCxaRPQ2z5EqPqqzAfiWwj2O
-	 yLucAOLNJfRnbfNpdSgUTz6IztoDVq50yzkDJ+fyZzKOPgK9prmsYc+gkohAsDguSy
-	 n0bIe5x8+y/IB9Ja+fSxZBLktnyqAxHqMZV1QFzG465vSXg60Z+IJjagep24xiOVai
-	 3NW6D/IEXfXkw+b7cbfvRUiNrIABXxr5g9iNt4usjOTM3l0UQmgzfTtYqP5ykAfhW2
-	 XonwOGZWmKRXg==
+	b=eCu6F9QMylUs6WnZpk/leaVhcYwII2lvY9tAg6L8QLVu+ab1huT/Z844Hn1Y1vW6T
+	 LwwR/HM9KuzZ5TnjDDeBhSdCu7I7VEOFhiiboyRyTZL9nc3gHmeo988J1TeRkh6Rdz
+	 2qF1riLC+RdW7FW7+8oLKmatrd6mwIAbqktToBJTM0/Fzsmkm8qtNAlopX2De0lL/c
+	 eYFh0ZVZcyQxAm9h2jblUI6FYGR/QXzpcL2GSm8kxnj1ZBo1wMr4TMAfmH11cUFNqg
+	 dUnsEH8E8j4nsu8ZwxSvV23a5FBGf/2e5kTv6gPJTrZYGmbJJ8xc7uFOwYxYzZsTpA
+	 lYqPuJ/sxJErw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 23:56:09 +0100
-Subject: [PATCH 5/6] docs/vfs: document where flags of an open file go
+Date: Mon, 14 Dec 2026 23:56:10 +0100
+Subject: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
+Message-Id: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -66,97 +66,223 @@ Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>,
  Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3472; i=brauner@kernel.org;
- h=from:subject:message-id; bh=pa97FoaoM2MHMT5rtvs4ZPtflYOi4eNJBRTEIYT3ZUM=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQYencQIZWGIAWAeqWs5BOIvpsJ0SdjPCZtR
- EOZQ5l9Y52JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0GAAKCRCOsFbVPuyx
- LUshEADHdHVPEVwUuygU6uosd/O+ZlOv/p6L/64b/iupUUAgvhcY+WACjZ5TehCU3EtaMtii8ps
- +HE2N2aZ4winCh3dny5wQnowKLyLDf0GCjW4kGasBCgZk6ixGXXRMBgheHNwMXgY3OtBt1B2y8Q
- +oWUCstYkWUAaL1bukmjerob5OKY83xg65nJsLDLKB3eFMtywJB/hsQhcGGzhn+YAxE6fyNiFk5
- whhdqM8d+VSseO/1pLgvmJmm0dVEQ1UE2hYeA8kyjmdZTLnJ1+OaaqCYeU6aSybSAdpkzzxAEzY
- riHtI9LNL0oogQjreu3D6v3zLTpQbJPDldFzkThf6kOYtvmj4uSyASnmwxorSy4SfVbg6oLzEcj
- sM3mPCeo5Xwe+R0hkwORnwP1Eul8qYxRvV657pamXqwzVeJHTUR1d1u3ELrYpME4ijq7qzNGsez
- huNE1zUxNDQPDU1tSKJu+gmP3wy3jgR2gWoxDWIsM4PWTjSVGogRyzTkpP+qRCQOmh45D2o7K9C
- 19yfiMUXQSCHgfGWjxxEb+C4cbxOO1QQe/7H1QKx5Dh80zqAKSEzdHdqOMCRuoXCiYYYJRNk2IL
- A8gqrOnYeO2Vbvcgl+OQGlFu79Ef9/yQib8chUinohiLZ2h0MJtnWarm9t74LGcSzFAUcAe0+/h
- 8FR67IiPhucUjDA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7933; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=8+cbnZabCIpcZ4SqDAS+4nQ5YMe1fQP0itq17BM8PVE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQZvJdgEBLNIGLlMImtXMBGnXu/TulQYeTVa
+ cC4md7Wtn2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0GQAKCRCOsFbVPuyx
+ LewsEADO7z4dm+eSK2+doGSiSsoepe2bvPwGI023izX5NrGHHDHzwck3o2PrOPZzi6h6M3gMDJF
+ l74goituH2YwDco25ZxLHCg1UNzlkTVPjbTdZFeCVtBYTL5pLyfqwj4J44fAO5vxK4irTwC4t++
+ InV9jojwPr1gv3lW59qrCZoskC9SAY8fuVxATuzgdiEg7zw7cIv7GxxM9a0pa0AEWXR767Zi/7i
+ m4K/ldd2vF6Fz5d4Z3R+b+CYW+/i21uh3GUL+XXO7io7W7CcTl10kTliVOoGOH53+9S9UGwoAbf
+ P6lle5Kn/jxR+voWH+eKjMXzTHHMURrpGWinVFkTZ8t7+sm/qgDX2zbhuLtssPP3LDwASnxxOeK
+ Ck9zfmu4Ypemo56FyLBgEpzOZLOH7wOQ8AzmeRK8WT+jTbnnnL0GLaK/Nct8l5kJ4OPwiQI3cVL
+ v1WKim1R/Zz5ovZjrwTyp8HTfpBDDnEfMHdosTiL8ZpG1QDwXkTJOB8G19lePyRTxbQFwP6nxEo
+ jdsxHO1tDRohfLEzJB8e+qVBVI9oqk73SKeMpH4SfkJFbtPH8DsTGU66QQd3Kj5QuLxIO/XHVLf
+ id3CJSv5b+H2fYKzUiw2CBwPx76dIONnEzk7XHcuo7eVGuH8SD8l5o1y77Gr2gvHgttB/hwZmtE
+ MbqiuwpsVPV8Jgw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-We keep getting requests for new FMODE_* bits for flags that have a
-better home. Let's document where a new flag for an open file should go
-so that FOP_* flags, internal open flags, inode and mapping flags and
-private_data are considered first.
+FMODE_RANDOM and FMODE_NOREUSE are raised by fadvise(), f2fs and ksmbd
+and only readahead, ceph and vma_has_recency() look at them. The VFS
+doesn't care about them at all. They change after the file has been
+opened, the writers already take f_lock for them, and the same fadvise()
+calls already update f_ra.ra_pages.
 
-The examples are the requests we got this year: keeping the mappings
-of a file out of the reverse mapping, telling ->atomic_open() about the
-intent of an open, marking files that support dma-buf I/O, and the
-directory EOF handling that ended up as FOP_DIR_EOF.
+So move them into struct file_ra_state. There's no hole in there so the
+order of the most recent readahead becomes a u8 and the new flags member
+takes the other byte. A folio order always fits into a u8. Both struct
+file_ra_state and struct file keep their size. init_file() does a
+memset() of f_ra so the flags start out unset like the FMODE_* bits did.
+page_cache_sync_ra() keeps looking at the file and not at ractl->ra so
+nothing changes for callers that pass their own readahead state.
+
+This frees up FMODE_* bits 12 and 23.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/filesystems/vfs.rst | 48 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ Documentation/filesystems/vfs.rst |  3 +++
+ fs/ceph/addr.c                    |  2 +-
+ fs/f2fs/file.c                    |  2 +-
+ fs/smb/server/vfs.c               |  4 ++--
+ include/linux/fs.h                | 16 ++++++++++------
+ include/linux/mm_inline.h         |  2 +-
+ mm/fadvise.c                      |  8 ++++----
+ mm/readahead.c                    |  3 ++-
+ 8 files changed, 24 insertions(+), 16 deletions(-)
 
 diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 9ab182dbbd73..5c5df3e74cd6 100644
+index 5c5df3e74cd6..4c23d9d1006f 100644
 --- a/Documentation/filesystems/vfs.rst
 +++ b/Documentation/filesystems/vfs.rst
-@@ -1201,6 +1201,54 @@ in the filesystem eventually ends up calling the device driver open()
- method.
+@@ -1238,6 +1238,9 @@ new one go through these questions in order:
+ 5. Is the flag per open file and set or tested by the VFS?  Only then
+    does it belong in ``f_mode``.
  
++Hints about the access pattern that only the page cache looks at, like
++POSIX_FADV_RANDOM and POSIX_FADV_NOREUSE, are kept in ``f_ra``.
++
+ That leaves flags that are per open file and passed between other
+ subsystems without the VFS ever looking at them, e.g., set by a
+ filesystem and tested by io_uring.  None of the above fits those.
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 01f62683a0b2..a9bf7b814d0d 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -509,7 +509,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
+ 		struct ceph_file_info *fi = file->private_data;
  
-+Flags of an open file
-+---------------------
-+
-+There are several places to keep a flag for an open file and they serve
-+different purposes.  ``f_mode`` is a single 32 bit field that the VFS
-+tests in hot paths and we're short of FMODE_* bits.  So before adding a
-+new one go through these questions in order:
-+
-+1. Is the flag the same for every file that uses a given struct
-+   file_operations?  Then it belongs in ``fop_flags`` as a FOP_* flag.
-+   For example, FOP_DIR_EOF tells the VFS that a directory can be
-+   parked at a fixed position once it was read to its end.  Whether a
-+   file supports a feature at all can also be expressed by the
-+   presence of a method, the way ``->init_dma_buf_io_ctx()`` does for
-+   dma-buf I/O.  Anything that can change after the file was opened
-+   (O_DIRECT, the layout of the file, ...) has to be checked for each
-+   I/O anyway.
-+
-+2. Is the flag only needed while the file is opened, e.g., to tell
-+   ``->atomic_open()`` about the intent of the open?  Then pass it down
-+   with the open as a kernel internal open flag like __O_REGULAR and
-+   don't keep it around for the lifetime of the file.  The internal
-+   open flags share their bits with the O_* flags of all architectures
-+   so we're short of them as well.
-+
-+3. Is the flag a property of the inode or of the mapping rather than of
-+   the open file?  Then it belongs in the inode flags or in the flags
-+   of the address_space.  For example, keeping the mappings of a file
-+   out of the reverse mapping is a property of the mapping no matter
-+   which file it was opened through.
-+
-+4. Is the flag private to the code that provides the file operations?
-+   Then keep it in ``private_data``.
-+
-+5. Is the flag per open file and set or tested by the VFS?  Only then
-+   does it belong in ``f_mode``.
-+
-+That leaves flags that are per open file and passed between other
-+subsystems without the VFS ever looking at them, e.g., set by a
-+filesystem and tested by io_uring.  None of the above fits those.
-+Bring them up on linux-fsdevel before taking an FMODE_* bit for them.
-+
-+Flags that aren't open flags never go into ``f_flags``.  fcntl(F_GETFL)
-+returns ``f_flags`` to userspace, the values of the O_* flags are uapi
-+and differ between architectures, and fcntl(F_SETFL) changes some of
-+the bits.
-+
-+
- Directory Entry Cache (dcache)
- ==============================
+ 		priv->file_ra_pages = file->f_ra.ra_pages;
+-		priv->file_ra_disabled = file->f_mode & FMODE_RANDOM;
++		priv->file_ra_disabled = file->f_ra.flags & FILE_RA_RANDOM;
  
+ 		rw_ctx = ceph_find_rw_context(fi);
+ 		if (rw_ctx) {
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index cf095978fad4..896ac7c75426 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -5768,7 +5768,7 @@ static int f2fs_file_fadvise(struct file *filp, loff_t offset, loff_t len,
+ 		filp->f_ra.ra_pages = bdi->ra_pages *
+ 			F2FS_I_SB(inode)->seq_file_ra_mul;
+ 		spin_lock(&filp->f_lock);
+-		filp->f_mode &= ~FMODE_RANDOM;
++		filp->f_ra.flags &= ~FILE_RA_RANDOM;
+ 		spin_unlock(&filp->f_lock);
+ 		return 0;
+ 	} else if (advice == POSIX_FADV_WILLNEED && offset == 0) {
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 0c95d4668370..6a1957139b19 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -1004,11 +1004,11 @@ void ksmbd_vfs_set_fadvise(struct file *filp, __le32 option)
+ 	} else if (option & FILE_SEQUENTIAL_ONLY_LE) {
+ 		filp->f_ra.ra_pages = inode_to_bdi(mapping->host)->ra_pages * 2;
+ 		spin_lock(&filp->f_lock);
+-		filp->f_mode &= ~FMODE_RANDOM;
++		filp->f_ra.flags &= ~FILE_RA_RANDOM;
+ 		spin_unlock(&filp->f_lock);
+ 	} else if (option & FILE_RANDOM_ACCESS_LE) {
+ 		spin_lock(&filp->f_lock);
+-		filp->f_mode |= FMODE_RANDOM;
++		filp->f_ra.flags |= FILE_RA_RANDOM;
+ 		spin_unlock(&filp->f_lock);
+ 	}
+ }
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 07a260bf9293..8b8889b33dc3 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -138,10 +138,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+  */
+ #define FMODE_NOCMTIME		((__force fmode_t)(1 << 11))
+ 
+-/* Expect random access pattern */
+-#define FMODE_RANDOM		((__force fmode_t)(1 << 12))
+-
+-/* FMODE_* bit 13 */
++/* FMODE_* bits 12 to 13 */
+ 
+ /* File is opened with O_PATH; almost nothing can be done with it */
+ #define FMODE_PATH		((__force fmode_t)(1 << 14))
+@@ -164,7 +161,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+ /* File supports DIRECT IO */
+ #define	FMODE_CAN_ODIRECT	((__force fmode_t)(1 << 22))
+ 
+-#define	FMODE_NOREUSE		((__force fmode_t)(1 << 23))
++/* FMODE_* bit 23 */
+ 
+ /* File is embedded in backing_file object */
+ #define FMODE_BACKING		((__force fmode_t)(1 << 24))
+@@ -1206,6 +1203,7 @@ struct fown_struct {
+  *      the first of these pages is accessed.
+  * @ra_pages: Maximum size of a readahead request, copied from the bdi.
+  * @order: Preferred folio order used for most recent readahead.
++ * @flags: FILE_RA_* access hints, changed under file->f_lock.
+  * @mmap_miss: How many mmap accesses missed in the page cache.
+  * @prev_pos: The last byte in the most recent read request.
+  *
+@@ -1217,11 +1215,17 @@ struct file_ra_state {
+ 	unsigned int size;
+ 	unsigned int async_size;
+ 	unsigned int ra_pages;
+-	unsigned short order;
++	u8 order;
++	u8 flags;
+ 	unsigned short mmap_miss;
+ 	loff_t prev_pos;
+ };
+ 
++/* Expect random access pattern */
++#define FILE_RA_RANDOM		(1 << 0)
++/* Data will be accessed only once */
++#define FILE_RA_NOREUSE		(1 << 1)
++
+ /*
+  * Check if @index falls in the readahead windows.
+  */
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index ab69b9930893..a58566f2ef49 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -660,7 +660,7 @@ static inline bool vma_has_recency(const struct vm_area_struct *vma)
+ 	if (vma->vm_flags & (VM_SEQ_READ | VM_RAND_READ))
+ 		return false;
+ 
+-	if (vma->vm_file && (vma->vm_file->f_mode & FMODE_NOREUSE))
++	if (vma->vm_file && (vma->vm_file->f_ra.flags & FILE_RA_NOREUSE))
+ 		return false;
+ 
+ 	return true;
+diff --git a/mm/fadvise.c b/mm/fadvise.c
+index b63fe21416ff..c3b4bdcc573f 100644
+--- a/mm/fadvise.c
++++ b/mm/fadvise.c
+@@ -79,18 +79,18 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 	case POSIX_FADV_NORMAL:
+ 		file->f_ra.ra_pages = bdi->ra_pages;
+ 		spin_lock(&file->f_lock);
+-		file->f_mode &= ~(FMODE_RANDOM | FMODE_NOREUSE);
++		file->f_ra.flags &= ~(FILE_RA_RANDOM | FILE_RA_NOREUSE);
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_RANDOM:
+ 		spin_lock(&file->f_lock);
+-		file->f_mode |= FMODE_RANDOM;
++		file->f_ra.flags |= FILE_RA_RANDOM;
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_SEQUENTIAL:
+ 		file->f_ra.ra_pages = bdi->ra_pages * 2;
+ 		spin_lock(&file->f_lock);
+-		file->f_mode &= ~FMODE_RANDOM;
++		file->f_ra.flags &= ~FILE_RA_RANDOM;
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_WILLNEED:
+@@ -107,7 +107,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 		break;
+ 	case POSIX_FADV_NOREUSE:
+ 		spin_lock(&file->f_lock);
+-		file->f_mode |= FMODE_NOREUSE;
++		file->f_ra.flags |= FILE_RA_NOREUSE;
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_DONTNEED:
+diff --git a/mm/readahead.c b/mm/readahead.c
+index 6e5563290287..2621e5bd90e1 100644
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -578,7 +578,8 @@ void page_cache_sync_ra(struct readahead_control *ractl,
+ 		unsigned long req_count)
+ {
+ 	pgoff_t index = readahead_index(ractl);
+-	bool do_forced_ra = ractl->file && (ractl->file->f_mode & FMODE_RANDOM);
++	bool do_forced_ra = ractl->file &&
++			    (ractl->file->f_ra.flags & FILE_RA_RANDOM);
+ 	struct file_ra_state *ra = ractl->ra;
+ 	unsigned long max_pages, contig_count;
+ 	pgoff_t prev_index, miss;
 
 -- 
 2.53.0
