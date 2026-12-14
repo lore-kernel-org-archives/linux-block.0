@@ -1,47 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224460;
-	b=OnSAFN671Kxqw6L/ommftNI0FzOYk3LRcSlnwUrC1/tGGtu2aoX+ZLtMgFR5LqBVzi7l
-	 bPeUkejIZaxdqje2cQRTbidTxveQQ9LvnDM2yD9V3ZwY6Suq1NrrVxxa5cUJb25Aqhcnx
-	 pa8xNQr8ZhFVBQyrtKyhOLMkz4iZ6drVrm3B5k94qakMzJPYGM7gUjfUNuGDtQX4hd6Qa
-	 QrnTHyg/VYKhnWKJGJzI9E+ZjFNhsrtYIIvmEw5+YIPpsBON11peN1bRnzCKMFiIOMWVo
-	 HeKwcx8OrCstAqnLuKoZOmD9UoAkzKmTdMlwCSmpvGvdDGSAyHGWy7zXj1FM3MtFjRw==
+	t=1797227887;
+	b=0fpmDAKn67AbfZOnBfLuTZga9CiXYq7pHawefH29w/4CD+0hAdmsaV3RcocQPk1YrMEC
+	 ZoO7YHbX2RjahLHVjxgOV/KomZw+es0K6PDhnbx6VwyTBKtHbmNHw2Bh/UQlBzBOgH4AE
+	 Q3UwOKPfs3++Gq8FhSgRkJCEFndrKp6sY9IAM9mURpGQWmn59vdEVyjnDioSHhiOuof6o
+	 gBWQG05jofhF+n7NINIXX/JsEuJVpm8bTuKsnhwQAAtXE/Z0tm0dmf6fDilPj/ORvUq9/
+	 IS4DAIKL4K+LlUUTWNAAxEj1AZltaiTQBKWtKxWFqiJNXjrn7eS5XfDX6/MW7z8rgZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224460;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=44pVW8NsNoG4wjH9xz+x42OBd0mZA2T/03t2pBp2t28=;
-	b=vGCew+PBl70ZyN2epmRD+sMm6iRKjHIDypclHDpFX+yB0kSn2ce4N4NUnMGYmISFS/y1
-	 bPoGjrVW0tg2prtaBn+TAw1rEc8RjkubKLPYNEwBgZGaVUl72iXC80tWHZVQomiIxMg0b
-	 S6ArKXmeQtGAUvazkzoPkba0aMYe/L5VI0/Mt/++82kz+uLyaXfwOJ+jWNgD9Jdrv7YMy
-	 7eFboIgqOO1Lmy7/neeUB1JcU4rNTY8gT44skUxzrV1JyfbgzxPApiAseaIleuPWI7RCe
-	 zZefF/b5AB053rG0JYqyFAo7lODS8ZwQJZWk+MhOc7s8sbLRoSrm7j1lKgeoFskw2PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227887;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
+	b=3+5EyuvwmZGlTTr92OBW3thkfiK5xm/HZaq4GTo0JPwjSHL7oldhSQm7TwHYd17uJiHF
+	 fCibCOxMhPHXnK6NcK709GjZF7nH9KA2uO67bI/f4uLLTA3MXxAiWWH0m4sVga2Lq23+j
+	 dl9oq5M7h2paBEpZoW0T2if6diB/NO4x9NlWrGrpR+zQex6871UZ13ze9+t4dNtWP5EvO
+	 ut4AKGvglsd7JFRBqrGQmr0PzufcK39V94tK5+2i1mdsqmY8wg+1lhLAjlRUVAAGVAqu8
+	 HCh0aLupaZFe11aYKm3zuj/LdehUx3XOpv2tEa+ZkaRAt/ian2n8yOF/ZQkgIdEOCXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN0fATLg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D62606A31D
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 05:01:00 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A327;
+	Mon, 14 Dec 2026 05:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN0fATLg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6F81F00936;
-	Mon, 14 Dec 2026 05:00:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797224460;
-	bh=44pVW8NsNoG4wjH9xz+x42OBd0mZA2T/03t2pBp2t28=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fN0fATLgkJ9rQB2aMz6auFL51YKOf1ThYw+BHKE57Xy81ODY6TpRllAqpEajcXX+6
-	 0YumzNZXYktYackdFBXB94g+SITRa9tt372Q+a/Jw1ji3mLyeq17QUA/sWsgNK9dCt
-	 hEqlRLGHM47vX5pnDy6CCkk6T+7QoP7N8BA+PX6donpNS4JG0D7umcRIlHbfAwa/Md
-	 luBcH8xeXVOr3kNQgkMXpmAiXa+Uu6JHsmHmnSp2KrveGjNE0dQ2/I34JNrjOGj2Jb
-	 ZZ0jMYyoOvPGPTq9FAphi2h7H8t0Kvrd7QcRalhS9lEbeZkyC47jHISqOm6LdM8bue
-	 C2dvRE0MPdZxA==
-Message-ID: <79eb51b4-9800-4856-9b7a-0faebfa4fd47@kernel.org>
-Date: Mon, 14 Dec 2026 14:00:58 +0900
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.21])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6644B20B7168;
+	Sun, 13 Dec 2026 21:57:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6644B20B7168
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797227880;
+	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=LYxvpbj63m40OSnYknlBZZngIDkUQUrdmS4qD/gsPg0RBFq9VI7MpTQpbnwjnD6wO
+	 4hLzpTJ2bl6oMEgWAq4F72hx9lhEcRY9rT5GrkyYZQ/3QlwABFRPjp5u2gbyDTTCzU
+	 9Yk2AZvcts+tPFY4gEqEoAsrHpbhm+8hgPxhmKq8=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: hch@lst.de,
+	david@kernel.org,
+	axboe@kernel.dk,
+	akpm@linux-foundation.org,
+	viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de,
+	logang@deltatee.com,
+	leon@kernel.org,
+	kbusch@kernel.org,
+	ssengar@linux.microsoft.com,
+	mkp@kernel.org,
+	dlemoal@kernel.org,
+	johannes.thumshirn@wdc.com,
+	anuj20.g@samsung.com,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] iov_iter: Allow DMA-compatible device pages in bvec extraction
+Date: Mon, 14 Dec 2026 05:57:51 +0000
+Message-ID: <20261214055751.104062-1-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,107 +75,176 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] null_blk: lock zones before closing them
- implicitly
-To: Yingjie Wang <flashhhhha@gmail.com>, Jens Axboe <axboe@kernel.dk>
-Cc: Niklas Cassel <cassel@kernel.org>, linux-block@vger.kernel.org
-References: <20261211112545.962922-1-flashhhhha@gmail.com>
- <20261211112545.962922-3-flashhhhha@gmail.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261211112545.962922-3-flashhhhha@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 20:25, Yingjie Wang wrote:
-> When a zone needs an open zone resource and the open zone limit is
-> reached, null_check_open() calls null_close_imp_open_zone() to close an
-> implicitly open zone. This is done with the zone of the command locked
-> and with zone_res_lock held, but without locking the zone being closed,
-> although the zone lock protects the condition and the write pointer of
-> that zone. The zone can thus be closed while another command holding its
-> lock is changing it.
-> 
-> For example, a write to an implicitly open zone keeps the zone locked
-> while it processes the data and advances the write pointer. If the zone
-> is closed in the meantime, its condition becomes CLOSED and
-> nr_zones_closed is incremented. If the write then fills the zone, the
-> zone becomes FULL without nr_zones_closed being decremented, and the
-> count stays elevated after the zone is reset. With zone_max_active set,
-> writes to empty zones then fail with BLK_STS_ZONE_ACTIVE_RESOURCE.
-> Similar double accounting is possible when the zone is being reset,
-> finished, closed, or set read-only or offline. KCSAN reports this race on
-> zone->cond (null_close_imp_open_zone() and null_zone_mgmt() are inlined):
-> 
->   BUG: KCSAN: data-race in null_check_zone_resources.isra.0 / null_process_zoned_cmd
->   write to 0xffff888009a0aa84 of 4 bytes by task 144 on cpu 2:
->    null_check_zone_resources.isra.0+0x2e4/0x350
->    null_zone_write+0x671/0x840
->    null_process_zoned_cmd+0x76/0xe50
->    null_queue_rq+0x4c5/0x780
->   read to 0xffff888009a0aa84 of 4 bytes by task 145 on cpu 3:
->    null_process_zoned_cmd+0x1e4/0xe50
->    null_queue_rq+0x4c5/0x780
-> 
-> Fix this by locking the zone before closing it. Since that lock may be a
-> mutex, and its holder may be waiting for zone_res_lock, only try to lock
-> it, and skip the zones that cannot be locked, as well as the zone of the
-> command, which is already locked. If no implicitly open zone can be
-> closed, fail the command with BLK_STS_ZONE_OPEN_RESOURCE, as a device may
-> do when it does not have enough zone resources for the commands it is
-> executing, instead of exceeding the open zone limit as was done when no
-> implicitly open zone was found. A write, or a zone open or finish
-> operation, that needs an open zone resource can thus now fail when all
-> implicitly open zones are locked by other commands.
-> 
-> Fixes: aa1c09cb65e2 ("null_blk: Fix locking in zoned mode")
-> Suggested-by: Damien Le Moal <dlemoal@kernel.org>
-> Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
-> ---
->  drivers/block/null_blk/zoned.c | 56 +++++++++++++++++++++++++++++-----
->  1 file changed, 48 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-> index 3d78fa01c62..827f7680b9f 100644
-> --- a/drivers/block/null_blk/zoned.c
-> +++ b/drivers/block/null_blk/zoned.c
-> @@ -50,6 +50,29 @@ static inline void null_unlock_zone(struct nullb_device *dev,
->  		mutex_unlock(&zone->mutex);
->  }
->  
-> +/*
-> + * Lock a zone while the zone of a command is locked and zone_res_lock is held.
-> + * The holder of the zone lock may be waiting for zone_res_lock, so only try to
-> + * lock the zone. For devices that are not memory backed, interrupts are
-> + * already disabled by the lock of the zone of the command.
-> + */
-> +static inline bool null_trylock_other_zone(struct nullb_device *dev,
-> +					   struct nullb_zone *zone)
-> +{
-> +	if (!dev->memory_backed)
-> +		return spin_trylock(&zone->spinlock);
-> +	return mutex_trylock(&zone->mutex);
-> +}
-> +
-> +static inline void null_unlock_other_zone(struct nullb_device *dev,
-> +					  struct nullb_zone *zone)
+Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+in a single bio") made bio_add_page() reject pages from different
+dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+with compatible DMA mapping requirements.
 
-Overall, this is a lot better! Thanks for doing this.
-However, I am not a big fan of the "other_zone" naming here. That is vague/not
-descriptive.
+Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+compatible zone device pages") allows these pages in separate bvecs.
+Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+prevents physically contiguous bvecs from different pgmaps from being
+merged into one segment.
 
-Given that these functions are used only in null_close_imp_open_zone(), I would
-rename these null_trylock_imp_open_zone() and null_unlock_imp_open_zone() and
-mention in the comment that these functions are for use *only* in
-null_close_imp_open_zone(). Also mention that a zone locked with
-null_trylock_imp_open_zone() must be unlocked using null_unlock_imp_open_zone().
+But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+without checking their DMA compatibility. Direct I/O uses this helper,
+so a non-atomic request submitted as a single bio transfers only the
+data before the pgmap boundary and returns fewer bytes than requested.
 
-And with that corrected, feel free to add:
+Fix this by moving zone_device_pages_compatible() from blk.h to
+memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+zone_device_pages_dma_compatible() to make its purpose clear.
 
-Reviewed-by: Damien Le Moal <dlemoa@kernel.org>
+Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of mismatching P2P ranges")
+Cc: stable@vger.kernel.org
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+---
+Changes since v2:
+https://lore.kernel.org/all/20261203084315.3776182-1-namjain@linux.microsoft.com/
+- Correct the Fixes tag to 12da89e8844a ("block: open code bio_add_page
+  and fix handling of mismatching P2P ranges"), which introduced the
+  pgmap check in the page-extraction loop, as noted by sashiko-bot.
+- Add Christoph's Reviewed-by and David's Acked-by.
+- Rebase onto next-20261211. No code changes since v2.
 
--- 
-Damien Le Moal
-Western Digital Research
+Changes since v1:
+https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
+Address David and Christoph's comments:
+- Rename the helper to zone_device_pages_dma_compatible() and update
+  all callers.
+- Convert the comment to kernel-doc and explain DMA mapping compatibility.
+- Reword the subject and commit message around DMA compatibility, with
+  direct I/O as an example of the failure.
+Other changes:
+- Correct the kernel-doc: COHERENT pages can appear in bios and use the
+  normal DMA mapping path.
+
+ block/bio-integrity.c    |  2 +-
+ block/bio.c              |  2 +-
+ block/blk.h              | 19 -------------------
+ include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
+ lib/iov_iter.c           |  3 ++-
+ 5 files changed, 32 insertions(+), 22 deletions(-)
+
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index aaea5802ecd5d..56a01980502dd 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -231,7 +231,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
+ 	if (bip->bip_vcnt > 0) {
+ 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
+ 
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
+diff --git a/block/bio.c b/block/bio.c
+index 0bf72f7b9f4dc..42440be5b39d1 100644
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -1081,7 +1081,7 @@ int bio_add_page(struct bio *bio, struct page *page,
+ 	if (bio->bi_vcnt > 0) {
+ 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
+ 
+-		if (!zone_device_pages_compatible(bv->bv_page, page))
++		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
+ 			return 0;
+ 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
+ 		    bvec_try_merge_page(bv, page, len, offset)) {
+diff --git a/block/blk.h b/block/blk.h
+index a6bc24c83135c..6e4fa080e3453 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -141,25 +141,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
+ 	return true;
+ }
+ 
+-/*
+- * Check if two pages from potentially different zone device pgmaps can
+- * coexist as separate bvec entries in the same bio.
+- *
+- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+- * state from the first segment and applies it to all subsequent segments, so
+- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+- *
+- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+- */
+-static inline bool zone_device_pages_compatible(const struct page *a,
+-						const struct page *b)
+-{
+-	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
+-		return zone_device_pages_have_same_pgmap(a, b);
+-	return true;
+-}
+-
+ static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
+ 		struct bio_vec *bprv, unsigned int offset)
+ {
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index b5e5e626c7a59..9fe04b15ec151 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -201,6 +201,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+ 		folio_is_pci_p2pdma(page_folio(page));
+ }
+ 
++/**
++ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
++ * @a: First page
++ * @b: Second page
++ *
++ * Check whether two pages have compatible DMA mapping requirements.
++ * The block DMA iterator determines the P2PDMA mapping state from the
++ * first segment and reuses it for subsequent segments. If either page
++ * is P2PDMA, both must belong to the same pgmap.
++ *
++ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
++ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
++ * pages are not CPU-addressable and are not valid inputs to this helper.
++ *
++ * Pages from different pgmaps must still remain in separate physical
++ * segments.
++ *
++ * Return: %true if the pages have compatible DMA mapping requirements,
++ * otherwise %false.
++ */
++static inline bool zone_device_pages_dma_compatible(const struct page *a,
++						    const struct page *b)
++{
++	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
++		return zone_device_pages_have_same_pgmap(a, b);
++	return true;
++}
++
+ static inline bool folio_is_device_coherent(const struct folio *folio)
+ {
+ 	return folio_is_zone_device(folio) &&
+diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+index 0d8d279d69bb0..af174dc4b6cb2 100644
+--- a/lib/iov_iter.c
++++ b/lib/iov_iter.c
+@@ -4,6 +4,7 @@
+ #include <linux/fault-inject-usercopy.h>
+ #include <linux/uio.h>
+ #include <linux/pagemap.h>
++#include <linux/memremap.h>
+ #include <linux/highmem.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -2198,7 +2199,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
+ 		unsigned int nr_to_add;
+ 
+ 		if (*nr_vecs > 0 &&
+-		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
++		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
+ 				pages[i]))
+ 			break;
+ 
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
