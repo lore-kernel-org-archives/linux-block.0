@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248883;
-	b=5M4wGfegQDrijyV/9zKzx1CRhq3g5zeF+V5nuwB5lJ73bJFMnXmoSENz/4UEgyZhITtD
-	 J+7NVRyTlK3xmY6CaeEDg4wTBDiMska6umlps+qXn8SDe3FEEmqs6i25RLO2dI6hIUZsk
-	 ZhfZzQyh+GvvieUb+tKh16JEiqgS//+s9F7HPRXZfwbYR6HRnrkFHuepGGgiTTFVHs/49
-	 VngQwjz0Suc16IC1lnyd8k6aXkqukZInsHLWgDJaMY/PkqbapLXAKQ6RaVTEtueHgdMpU
-	 NkNvwxOL/xF62zbjCr0tlao0ugvQdQMZn5Vo5KdSlezDJEQFE8IZjfjJkqCScfq1r0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248883;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
-	b=Zt+aKoIRGWJ2hutdXXRH2GomI9IOBtTvSPZBqsUVdQ7xNj0cC8Wr453/xfCYF2Qn8ku/
-	 wA5Jv6QXCyMEVlvAXD4vvw1rR1XUc1eIgxHW91DG8cLbmN38HreQJZopPxU6CZ186glHd
-	 8AqGij90OeX5RsvCnW16WRCtXSY131jvQO3hcTyZwU7t8hKaRG33FMjlvLMUSX9EjiWfm
-	 XhcCiGj6ugg3IHj4eAAUlSRyvsakvunXb4Kl5WonVdZe68yLTEVTsbtsCCAxKsYXjFxfY
-	 MVXsy6Y15WNX87x2SPQRRhb/GUEOLU+23FNy3dpQVS4AM6GUu+td2NV1lRKNWMXXo6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797249123;
+	b=xaOWjbKcB1nIsNa6+9tagC5bzaxyrXic7222e+VeG24Tp0Zu3ACJrFUUVhJgvNhC0z34
+	 8vSdhurhMdlCSTqLSt4e61uFbcknSkArztNaEWtp2nVGwKe1Lj4o6g/eAy1SQsMFSDCwW
+	 X5ZvuGjaIblouwK6WT54SNVzS76hNa9TWpr2RtGpMr3kTW5bg8iHTDPFtA8nU61TOO+VM
+	 zIX+iew5SibQrWzIZJkPQNxm3NNCpwXgr3zeA/dBwfg/gLYSjL05myCUtH9VgGWE62zjh
+	 g/Dqb3BLLN+tgeELw5yLnBfLFGur5D5QWJYUmxWNZaou1XJOb4p4a2B1s/X1lqh8UiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
+	b=MX9qfmixvigHL2/0UZ7Nkz4Hxz6IJcTJUOR7fP9QP7WFD3U1/BJk9t9OWrOYh/fszBmy
+	 ifoIHK1zspZ6J38HUAb4ocRosZyjopu6BclMKJXVsKmfABEp/6m1g4xKCzqRr8QB7pVD+
+	 UUjLQr47FPykFPpfeJo7O6jsqfJW5yYxVP87FP0D4IvN0DMCkA9vEngoPRxp9J/XHQUTt
+	 Ph55Qfbu0IN/cimMZ00KgHmV1QpFrR/Pwm1Deqm52z+OQYXPwirosAMxyj41npfmsVYv1
+	 ZNv3r6/PvdfBY390eb1URCy9MKh3ZUPjTS6iApkpfJSUtu9NsGu8Nx+55c7H1UInDTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=co15frrG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
-	Mon, 14 Dec 2026 11:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5DC606A31D
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 11:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5DC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1A51F00936;
-	Mon, 14 Dec 2026 11:47:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248883;
-	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kh2+ch3UvUn0kHXT0W81CNZ3mmyx2LioC2vsjxIBBBue9wsftWLfHzshaAotbY0Q2
-	 X5o8NK/A5S7dvE6LOMMDQQHEETWsLnU62SM1OLwjt42wISGBPjS9sJLQ3NHZhzfeJ5
-	 1SVJuoC2KK2uQWKjyOCjcOUAupUhfaRiRwebQq3PCNrIXP/IJ8/Bel0BvvtHwbd+k0
-	 Y3RltiM5GXKtC6cijA4ubhSF8kUEeR695MPsUERjR6ByeJXHjI1dE5RJdqNQsITu3G
-	 PJNRNUkWFsbPQUsXaocOHpQeGg86lCqXEn7wjqgzGnUjECVQHzhTWOjZ86Is/u1l05
-	 WnQEJut08cZJg==
-From: Christian Brauner <brauner@kernel.org>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Huang Shijie <huangsj@hygon.cn>,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	axboe@kernel.dk,
-	gnoack@google.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	legion@kernel.org,
-	aleksa@amutable.com,
-	libaokun@linux.alibaba.com,
-	ebiggers@kernel.org,
-	djwong@kernel.org,
-	sandeen@redhat.com,
-	zhongyuan@hygon.cn,
-	fangbaoshun@hygon.cn,
-	yingzhiwei@hygon.cn,
-	wujianyong@hygon.cn,
-	shijie8@gmail.com,
-	wangfengyu@hygon.cn,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	gfs2@lists.linux.dev
-Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
-Date: Mon, 14 Dec 2026 12:47:50 +0100
-Message-ID: <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
-References: <20261201064639.811114-1-huangsj@hygon.cn> <20261201064639.811114-3-huangsj@hygon.cn> <aw6GYtXXhsLm3Eox@infradead.org> <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=co15frrG
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db0791748so2999688d50.1
+        for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 03:52:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797249122; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VQ6Za8TfgzxCOmbAupLDCakYvbHAFwaZiMrhGxko6YPoC70CuEhg167FcM7BZivmPC
+         7VO0LCqiFeApQbgc88Ql36mC9GLkc1HB1aE0gmR88IhvXW1YbZaK4TKHTgIj9o8utvqS
+         4RzM1+B/RLi5dBvsvprYJesS6E/n/BCH4H1lMGUxHKUlCeelzvuZ/47wl2N5TU45qN+V
+         V/SywjKMZnbNNdtXGDghjDptupmz6AqXJ3C8CrKaurL8y8iN0XVyOTOfBxAmhX5f5UXk
+         cKjx403TT3Rjcr2FeWVQ+goKEixZ3VTngRbICaAlg8vWoJiXKo2IWDJK2v0uePKzENYT
+         rhKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
+        fh=BmnMHGS5RXmapjB49wccRo3Gp0wYxIcTzoJsRd+rv3g=;
+        b=HwQ7hGbmHTtwbujFCrVRygGrc6SW3rgPZXx8U6muPX3R0fWIheeQ6Zdss7Ikte4pay
+         DvAf0AR0tW++BLlYc7i1W/3ivRn77bsYmKD2Q6y62mm61ZkiF42tvf4v+1Hebi94uK3e
+         xwHkDwKuaxSN7RDvEQquna26/6Gy3zlcdKxFmZk5pSDgwDDt/q8JaNKj7wR7EWcmHF7G
+         2NojnqCkZ+stDHmEBm+jGf2PIhsPmp2P2hEfZ1jKuUoZltBvxojVBd0n21PtrDi3AwjC
+         Qg0+T37yACJweGTjU57Spueen8hRNcg3uj16rvAnHsKxTca+Q9T7H4NfwcqDV+YNRdwW
+         sVuA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1797249122; x=1797853922; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
+        b=co15frrGE4acM5T4XY1Q8B3y8Sa3XH1g1gTvscE3ruoucAqHq+8xZJGT7cZCQFgePG
+         s29qt3E9375QlMv6gsaOJ3A7k9SR44QFW9qhoevAiijJov+PWWT3Xu9+pqZCARS1wkOJ
+         mJpw9aL8L9ULok61VhtdLfRrSkp6+PJqR4tiw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797249122; x=1797853922;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
+        b=jRZXr04rxKeytppcET7WAIB+h0PA2sc/NulmsVxN7Kin56Y1ykBp+cHHswdxSsWrya
+         tYIhl5LcYfUtk+I0QRf6PZqyWNZMKUdTu3VRqnFGhwHzuZPKwPjzaqvaWeQGH+gZVpez
+         zVKAeXTz4EY7iv6So6hKAQ3Hs7oLrfT/93DL81XlrnXpNHas+spcx97kZSY/J4NkVK6b
+         ogIr+fYKaJUN6QgjrQgnVeZEVhBfY3vE5CYGVdO1eHYdeNu/Ca76dqp8aG9qGlyq0+W/
+         eLZ4QQVH1HNtK0IadLsBs2RZ2Pe2h1IoFf46mTXMhyWVySQh5i9npqI6jYzk+pta9RII
+         UtFA==
+X-Forwarded-Encrypted: i=1; AL+hErHlS9JgoHX2xaMk051T2EyCrcrNdW/9oe/EGSMWeqFkJaBRCch50NctLtsgHeQMQfia9+OdUYlcM7qbpA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdLwPQEXJEQSBI1bCX3cCI2PDfpc5BSb8SMw7OEkn1TNWN12WF
+	oJ779y3jWg47PvA6NGsfiaMwXcnCYPApB+KtaTvLaGzxhHEhVjqk2emUGBblL9gBJY0nk0pKl3u
+	36GvbBTOZvm08ePjSNcfy25dNzASgpcPOo6lmlDoZLA==
+X-Gm-Gg: AZFdTZfrtnwC5yNR0hMsRrSA8MPriRlXIVse4TiyjrSHDP8uUEryKMnk6s0Q088LsTO
+	EByW1CRoRk7jtTy4/IhYFKwj8wwHlk9Sf9JOIyI+YLUSr1scG3pCc5BSXKhg1dW6lgOeOETpHFj
+	L4Cxkmw1prXbLxEh3PfZnCMCzCvd2yhkXLvb2efyeGzj67G+ip4/ZO1NKpFPP9Qk9x1cHbuuWop
+	WJQ1z+hfr6r07sbe4CHB1IiNfDa4KBj8Y0Pp62FANnbGx7j3kzudBFCOkot4PovT8OFLwWySf2v
+	lXHuH+ADD+xjZPGBTKLGMNXIylAbTQkjKh3RSXkl9Nf8TUcSRdVOzTl1iGWdOIHctQTl+9OoQ2G
+	0lXLud1ETixjB7S9w4vRMePcFCAk+WOLpbL18+zi1+W4uP78P72FawdJmxfrT8puO5/NeTdpxnF
+	b9wCR8bohPIEPBmTtPXeOxuK2lrUEGkwmRRO4Rclg9zKDFqjqpd8epgxo1TrSNPFFmFfLPbZ8Rz
+	sJBQYfD7osJV3FIdAC4oDwYGpe9YLmadRul
+X-Received: by 2002:a05:690e:4845:b0:67c:9cf:ad09 with SMTP id
+ 956f58d0204a3-68067e219b3mr1606793d50.82.1797249122231; Mon, 14 Dec 2026
+ 03:52:02 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 06:52:01 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 06:51:56 -0500
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,52 +106,34 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2236; i=brauner@kernel.org; h=from:subject:message-id; bh=XOrxF6kpHllrM8x6h6aP1z6C8/tNC+eCoOpMD//ejvg=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9doMHyz6t/EK2/pRTtQeO7T8qxggz9MmdUBE X68f/AcUKWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/XaAAKCRCOsFbVPuyx LVM1EADN2kK99RIsz/G/JnDLfHwiyKTRNsXW87xzTKTfbLZMhv9EPE/3Ee3VIkk9ekdNx1bRNtn 63RK1Veu/Y3KtcnFUMvuvwCD2oTGyqHeVUmuK1DugNzc2W4T1cd1io+PByiWslZK/KJXGduaoRL RYjOwuFbkA01JqToYjQFdf0SHRSmFeqknmvqFfSthm7XwXHLxtplikYhJIzr0aWbhPGdEqXj2Eh alQG0L3Y9yN/Hyf2s3u/+0cnSuW1bLpO9lTvxrKHtn+6dUOTn8RaM/eTey7058r9/7YeVWGQ5B5 NwtkAvKDD63UQqEBan9RVnH1etlhbZDhW20N2EpU0XbVksaYXMvs3uWz5cDFjTjk7f1gvhVtcur uM9E96I/vsAB9AEMDiJ17APPlRLpvs9PlUmq5WQ+dl0+DkW47MM10MWWSUNyAu9dN8xfxriv4vG WAKSc5GSLeTkxOtarma5zMG5n4JdidELBPoc+HUBo9YdrpgTyzz9rCMKSYOGKdZaPmxvinN33aL 50f5D0SE6IVbgOTwuM1i4raZtWdO6UvmpfGnw3eYxkROC8kw3QuT3uUoHLBbxCKc5MUdxRpwzRd hLy+KTUlXt4M6K4t0ylfFEzu2sQoXyFi8toCpU2TRaWDsYalIDGzbVPGee227masIuRTtki6zZp IOZgL1fe9T
- wGWXg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 14 Dec 2026 06:51:32 -0500
+In-Reply-To: <2026121432-anatomist-riverboat-7d7e@gregkh>
+References: <20261213-bvecpin-618-v1-1-a0a59e3054de@certik.com> <2026121432-anatomist-riverboat-7d7e@gregkh>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Mon, 14 Dec 2026 06:52:01 -0500
+X-Gm-Features: Aa3M54oc6rKldGysV5nzIpXVS-rQWGSEL7UU8kO8_qlHD9xlVJBO82cnwW-QpQs
+Message-ID: <CAFaZ9eo_xhVq22=Q5rV00R=HKhFLW46tD7H2oohtKjxF4xFP6Q@mail.gmail.com>
+Subject: Re: [PATCH 6.18.y] block: unpin all pages of a bvec in bio_iov_iter_align_down()
+To: greg@kroah.com
+Cc: stable@vger.kernel.org, tz2294@columbia.edu, axboe@kernel.dk, 
+	hare@kernel.org, shinichiro.kawasaki@wdc.com, hch@lst.de, 
+	linux-block@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 12:36:48PM +0100, Andreas Gruenbacher wrote:
-> The problem is that in some of those loops, we need a custom
-> precondition checked while the inode is locked. In the
-> for_each_inode() implementation from this posting, that precondition
-> is macro expanded. In a writeback_iter() type approach, that
-> precondition needs to go into a callback, and that is a really, really
-> bad idea we should rather avoid. A "simple" writeback_iter() interface
-> simply doesn't work here.
+On Mon, Dec 14, 2026 at 11:01:04AM +0000, Greg KH wrote:
+> This has diverged from the original a _LOT_. Why is this needed in
+> 6.18.y at all? What bug does this fix that you are hitting that you
+> can't just update to 7.3.y instead?
 
-I don't think a callback is that bad here. It's also what Jan could get behind
-on v1 (cf. [1]). That way drop_pagecache_sb() can keep skipping inodes without
-pages without a pointless __iget()/iput() roundtrip. It isn't a callback that
-does the actual work for the caller.
+Fair question. We're not hitting it. I picked it up because it's
+CVE-2026-139435 and 6.18.y has the code it fixes (20a0e6276edb went in
+for v6.18-rc1). The leak needs a logical block size above PAGE_SIZE
+with a large folio behind the buffer, and I never reproduced it here.
 
-> On top of that, we still have evict_inodes() with a
-> for_each_inode_locked() type loop with an additional precondition that
-> is checked before the inode is locked, and hook_sb_delete() with a
-> for_each_inode() type loop with the same kind of precondition. We
-> could leave those as they are, or we could complicate the iterator
-> infrastructure to make it fit those cases as well.
+That's not enough to justify a rewrite this size, so please drop it.
+I'll stop sending backports that need this much adaptation unless
+someone actually reports the bug on that branch
 
-Leave them as they are for now. They look at i_count before they take
-i_lock and Jan already said that evict_inodes() is special enough to
-leave it alone.
-
-> So what's the conclusion: that we don't really want to change things
-> at all? Or that we want to change things towards a filesystem specific
-> iterator construct as a first step towards eliminating the inodes
-> list?
-
-Neither. Let's go back to the plain iterator I sketched on v2 (cf. [2])
-that v4 implemented but without the cleanup class and without the
-flags. So it takes s_inode_list_lock, grabs a reference to the next
-eligible inode, drops the lock again and hands the inode out:
-
-	while ((inode = sb_inode_iter_next(&iter))) {
-		/* inode is referenced and unlocked */
-	}
-	sb_inode_iter_end(&iter);
-
-with the optional ->eligible() callback from above as the only extra.
-
-[1]: https://lore.kernel.org/all/wrknznlm52ffratfpdoe3otqhkgyd45vgmvtjkixrvurwpplyu@sfpz3yiwhidy
-[2]: https://lore.kernel.org/all/20261120-mitverantwortlich-drehbaren-kantholz-241300d20168@brauner
+Thanks,
+Dickson
