@@ -1,102 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797249123;
-	b=xaOWjbKcB1nIsNa6+9tagC5bzaxyrXic7222e+VeG24Tp0Zu3ACJrFUUVhJgvNhC0z34
-	 8vSdhurhMdlCSTqLSt4e61uFbcknSkArztNaEWtp2nVGwKe1Lj4o6g/eAy1SQsMFSDCwW
-	 X5ZvuGjaIblouwK6WT54SNVzS76hNa9TWpr2RtGpMr3kTW5bg8iHTDPFtA8nU61TOO+VM
-	 zIX+iew5SibQrWzIZJkPQNxm3NNCpwXgr3zeA/dBwfg/gLYSjL05myCUtH9VgGWE62zjh
-	 g/Dqb3BLLN+tgeELw5yLnBfLFGur5D5QWJYUmxWNZaou1XJOb4p4a2B1s/X1lqh8UiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
-	b=MX9qfmixvigHL2/0UZ7Nkz4Hxz6IJcTJUOR7fP9QP7WFD3U1/BJk9t9OWrOYh/fszBmy
-	 ifoIHK1zspZ6J38HUAb4ocRosZyjopu6BclMKJXVsKmfABEp/6m1g4xKCzqRr8QB7pVD+
-	 UUjLQr47FPykFPpfeJo7O6jsqfJW5yYxVP87FP0D4IvN0DMCkA9vEngoPRxp9J/XHQUTt
-	 Ph55Qfbu0IN/cimMZ00KgHmV1QpFrR/Pwm1Deqm52z+OQYXPwirosAMxyj41npfmsVYv1
-	 ZNv3r6/PvdfBY390eb1URCy9MKh3ZUPjTS6iApkpfJSUtu9NsGu8Nx+55c7H1UInDTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=co15frrG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797250892;
+	b=OdXZrdxEeI2ARx6F2FXepi8SgitaY/LTUngjwZnWmMOP6alPK9vkuIsJAkhM0+ssQNTP
+	 BHCcbmvMdkzNOVl51IkW9NH7XyPLt/VOVUrC8FVLMe1l5n58JYpaxooEl1LLyMek8QAGG
+	 Bqp7qju9G5dV2BOM8rQpFFkkVRwSvgfS50Rt3RnkCS7Ci1y7623ELY1Yq0EUWUQSx8742
+	 Kr/fmKlRTjgCnQ7d1vvS2AERWJBr92MgUc7tu9wIPRW4Y1QVoqsDpwQSJZgyBkSsKILDF
+	 4tR8HK387am0AhB5Lb/rpxylr6fPyj+kJkSXRuUCSAFoAEl9ALms9eJrq9n6TP6MRxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250892;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	b=CgbSt320L0Pc0aNAWKlZiLOHAhWfWTPqbHKT73B6pEJN1DO9P+x+hy+dVcPWxICCinPF
+	 nQHoCbY8ksN8Ad64VReiMgXfOHgJtmxtX8XCoIcV/wnc2chZuQk5ibD2QeCP6M7hFo8fV
+	 1fDJD+DfQSth6UJu/m/9YKcu17bsclHcQhCDKhhTmImabKrJIbITGYv8LB7hyd4lUeEnv
+	 eS4kKvdgzGbWAHpm6l8HJwd/9CsWobrEbUhFt5+1L09Vy6SuM4tuRjVNKDDPVCTRQfp2n
+	 fChUKXtTRPR18ZdvQVmE3Xo5zAK6tgX2nvV0+vbOoqsi0o7H5N5hZgpliQ9j6QOUojw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5DC606A31D
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 11:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A862F606A31D;
+	Mon, 14 Dec 2026 12:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=co15frrG
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db0791748so2999688d50.1
-        for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 03:52:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797249122; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VQ6Za8TfgzxCOmbAupLDCakYvbHAFwaZiMrhGxko6YPoC70CuEhg167FcM7BZivmPC
-         7VO0LCqiFeApQbgc88Ql36mC9GLkc1HB1aE0gmR88IhvXW1YbZaK4TKHTgIj9o8utvqS
-         4RzM1+B/RLi5dBvsvprYJesS6E/n/BCH4H1lMGUxHKUlCeelzvuZ/47wl2N5TU45qN+V
-         V/SywjKMZnbNNdtXGDghjDptupmz6AqXJ3C8CrKaurL8y8iN0XVyOTOfBxAmhX5f5UXk
-         cKjx403TT3Rjcr2FeWVQ+goKEixZ3VTngRbICaAlg8vWoJiXKo2IWDJK2v0uePKzENYT
-         rhKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
-        fh=BmnMHGS5RXmapjB49wccRo3Gp0wYxIcTzoJsRd+rv3g=;
-        b=HwQ7hGbmHTtwbujFCrVRygGrc6SW3rgPZXx8U6muPX3R0fWIheeQ6Zdss7Ikte4pay
-         DvAf0AR0tW++BLlYc7i1W/3ivRn77bsYmKD2Q6y62mm61ZkiF42tvf4v+1Hebi94uK3e
-         xwHkDwKuaxSN7RDvEQquna26/6Gy3zlcdKxFmZk5pSDgwDDt/q8JaNKj7wR7EWcmHF7G
-         2NojnqCkZ+stDHmEBm+jGf2PIhsPmp2P2hEfZ1jKuUoZltBvxojVBd0n21PtrDi3AwjC
-         Qg0+T37yACJweGTjU57Spueen8hRNcg3uj16rvAnHsKxTca+Q9T7H4NfwcqDV+YNRdwW
-         sVuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1797249122; x=1797853922; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
-        b=co15frrGE4acM5T4XY1Q8B3y8Sa3XH1g1gTvscE3ruoucAqHq+8xZJGT7cZCQFgePG
-         s29qt3E9375QlMv6gsaOJ3A7k9SR44QFW9qhoevAiijJov+PWWT3Xu9+pqZCARS1wkOJ
-         mJpw9aL8L9ULok61VhtdLfRrSkp6+PJqR4tiw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249122; x=1797853922;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xKCWtYyJCluCQNlL2Cx05Pn4E4yPe8KZkWaS0RHhK1Q=;
-        b=jRZXr04rxKeytppcET7WAIB+h0PA2sc/NulmsVxN7Kin56Y1ykBp+cHHswdxSsWrya
-         tYIhl5LcYfUtk+I0QRf6PZqyWNZMKUdTu3VRqnFGhwHzuZPKwPjzaqvaWeQGH+gZVpez
-         zVKAeXTz4EY7iv6So6hKAQ3Hs7oLrfT/93DL81XlrnXpNHas+spcx97kZSY/J4NkVK6b
-         ogIr+fYKaJUN6QgjrQgnVeZEVhBfY3vE5CYGVdO1eHYdeNu/Ca76dqp8aG9qGlyq0+W/
-         eLZ4QQVH1HNtK0IadLsBs2RZ2Pe2h1IoFf46mTXMhyWVySQh5i9npqI6jYzk+pta9RII
-         UtFA==
-X-Forwarded-Encrypted: i=1; AL+hErHlS9JgoHX2xaMk051T2EyCrcrNdW/9oe/EGSMWeqFkJaBRCch50NctLtsgHeQMQfia9+OdUYlcM7qbpA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdLwPQEXJEQSBI1bCX3cCI2PDfpc5BSb8SMw7OEkn1TNWN12WF
-	oJ779y3jWg47PvA6NGsfiaMwXcnCYPApB+KtaTvLaGzxhHEhVjqk2emUGBblL9gBJY0nk0pKl3u
-	36GvbBTOZvm08ePjSNcfy25dNzASgpcPOo6lmlDoZLA==
-X-Gm-Gg: AZFdTZfrtnwC5yNR0hMsRrSA8MPriRlXIVse4TiyjrSHDP8uUEryKMnk6s0Q088LsTO
-	EByW1CRoRk7jtTy4/IhYFKwj8wwHlk9Sf9JOIyI+YLUSr1scG3pCc5BSXKhg1dW6lgOeOETpHFj
-	L4Cxkmw1prXbLxEh3PfZnCMCzCvd2yhkXLvb2efyeGzj67G+ip4/ZO1NKpFPP9Qk9x1cHbuuWop
-	WJQ1z+hfr6r07sbe4CHB1IiNfDa4KBj8Y0Pp62FANnbGx7j3kzudBFCOkot4PovT8OFLwWySf2v
-	lXHuH+ADD+xjZPGBTKLGMNXIylAbTQkjKh3RSXkl9Nf8TUcSRdVOzTl1iGWdOIHctQTl+9OoQ2G
-	0lXLud1ETixjB7S9w4vRMePcFCAk+WOLpbL18+zi1+W4uP78P72FawdJmxfrT8puO5/NeTdpxnF
-	b9wCR8bohPIEPBmTtPXeOxuK2lrUEGkwmRRO4Rclg9zKDFqjqpd8epgxo1TrSNPFFmFfLPbZ8Rz
-	sJBQYfD7osJV3FIdAC4oDwYGpe9YLmadRul
-X-Received: by 2002:a05:690e:4845:b0:67c:9cf:ad09 with SMTP id
- 956f58d0204a3-68067e219b3mr1606793d50.82.1797249122231; Mon, 14 Dec 2026
- 03:52:02 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 06:52:01 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 06:51:56 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBWb4kSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C391F00936;
+	Mon, 14 Dec 2026 12:21:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250892;
+	bh=ZsjUor/faHgI2fGKlxDSc3cV8vFKjqnJcqNzXt3HTnM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aBWb4kSJuuHtIEIsfkQxSk3ES5KmQ5p+kNvNn9B9MidMI19pV2DhShMMHpNQdqPEU
+	 KjoxB2ED0Jh2aK3ys4aJw27ds44BHG0hS0mjV0a10YSRs8Cry7+3cG3dn83ouA7Z3O
+	 J31Yb5hjTZaJRy5fKEt1ADm4Pryv5B/Ry/ecuNPsTq6P9ZBO8DvdQDkb61voVOFFwC
+	 A2ElbE64CMZlQxLKM4OF29SPUzjd9Ru9Um8+CheTsY+cov2KLOO7rJcRZ8xdNUX0Be
+	 r1V8PmQSpdT/coc7+ovR6aofDcB/eMulOU5Zc5/4sTUFKIytlLLGxZDhcSrrl2DLW0
+	 w6HwZs8g0iCkA==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@lst.de>,
+	Nitesh Shetty <nj.shetty@samsung.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Dan Williams <djbw@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>,
+	Pavel Begunkov <asml.silence@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	gost.dev@samsung.com,
+	nitheshshetty@gmail.com,
+	linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	io-uring@vger.kernel.org
+Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Mon, 14 Dec 2026 13:21:16 +0100
+Message-ID: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com> <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -106,34 +91,47 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 14 Dec 2026 06:51:32 -0500
-In-Reply-To: <2026121432-anatomist-riverboat-7d7e@gregkh>
-References: <20261213-bvecpin-618-v1-1-a0a59e3054de@certik.com> <2026121432-anatomist-riverboat-7d7e@gregkh>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Mon, 14 Dec 2026 06:52:01 -0500
-X-Gm-Features: Aa3M54oc6rKldGysV5nzIpXVS-rQWGSEL7UU8kO8_qlHD9xlVJBO82cnwW-QpQs
-Message-ID: <CAFaZ9eo_xhVq22=Q5rV00R=HKhFLW46tD7H2oohtKjxF4xFP6Q@mail.gmail.com>
-Subject: Re: [PATCH 6.18.y] block: unpin all pages of a bvec in bio_iov_iter_align_down()
-To: greg@kroah.com
-Cc: stable@vger.kernel.org, tz2294@columbia.edu, axboe@kernel.dk, 
-	hare@kernel.org, shinichiro.kawasaki@wdc.com, hch@lst.de, 
-	linux-block@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1777; i=brauner@kernel.org; h=from:subject:message-id; bh=JFq/46Yu3rYZUjpMVqSJjY/UJJVdnhyTwnyMP6b7uxo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9891YE6wcFnURSdmcYAEieS+D/4lGy3Rbrp5 0oLgUPeLg+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/fPQAKCRCOsFbVPuyx LfcKD/9VJlPKbBANiWVETvK3ijhBFTQfWmG65wQ3RFCRpxooZioPhC9QSsH5PWUm4Bn5fo0Vac3 ZhH1BW/n4nqXof462plaoaY8lmFb1qR/FPiUZ3rmz+QoI6Lkzmn72Uv337eO7KIWN5N4sOdfJsZ 2j2k6dzOwSpDhtNtt9AOnJmspKjaG+L5ch+CYzbqXtkWV6dG52Q6n+td6oq2ycNOtf0mXqZg3X/ Bk5g4TyTpi8LurjrvheeYvZGRlXMqbJvmIEkyD9MlUXHe39oNIExMo+D/NOUvFEej3Yex049/ak 0IFQyQtF3fk65++mMzh3bXAR7nqSHsIo/bcaqCAub+F3k1snzaxzoWDmLPHf3mYZ8jVbHxehABn vGJ08btXmPNGABpMfVg9Rs91bF6cx74R4fnKtUrruS1pDVL5KzdO89QXw8gb+uBqbtitTOhD8hv HW+mj+5DUhtoF7z7I1epJQrxI6+DWoAIGJvChfR9tNNmgae7cmK18k8RZZvjhqcwCUuu/pdtYgh /+aZUnyxCpLuThgx7ZW0ShU6KrQzmVx5aNUPPECdHCzYdOARIcWlFecTGqlsAhWNQKZWLgnSa3E yQQmCN98J3cniNHK803teYd57MLZNsUWGZwCbwkNaRrfi6cwoKWpjm8c8KG5R4oK2fEp6Rc12KQ xELScRlum+
+ vCcMA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 11:01:04AM +0000, Greg KH wrote:
-> This has diverged from the original a _LOT_. Why is this needed in
-> 6.18.y at all? What bug does this fix that you are hitting that you
-> can't just update to 7.3.y instead?
+On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
+> A new dma_buf_io_tag() file operation returns a tag for the device a
+> file does I/O to, or 0 if it can't do dma-buf I/O.
+> One registration serves all files with the same tag.
 
-Fair question. We're not hitting it. I picked it up because it's
-CVE-2026-139435 and 6.18.y has the code it fixes (20a0e6276edb went in
-for v6.18-rc1). The leak needs a logical block size above PAGE_SIZE
-with a large folio behind the buffer, and I never reproduced it here.
+No, please stop piling on ever more file operations just for dmabuf. I
+granted one which seemingly also got merged last cycle without an
+explicit ack from any VFS people. This is annoying enough already and
+next time I'll revert this.
 
-That's not enough to justify a rewrite this size, so please drop it.
-I'll stop sending backports that need this much adaptation unless
-someone actually reports the bug on that branch
+Now you keep piling on. First taking a rare FMODE_* bit and that got
+dropped thankfully. Now a second file operation. What's up for next
+cycle? Three more file operations and a couple more FMODE_* bits?
 
-Thanks,
-Dickson
+You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
+whether the file's data is still on the device the buffer was registered
+for.
+
+But that can be answered where the bio is built? iomap knows the device
+for each extent and the block layer can simply refuse a dma-buf bio for
+a disk the buffer wasn't registered on.
+
+That was even part of the first XFS RFC. Then a registration can be
+used with any file whose I/O ends up on that disk and you don't need a
+tag at all. Why is that not a design that's acceptable?
+
+And whether a file can do dma-buf I/O at all is answered by it
+implementing ->init_dma_buf_io_ctx().
+
+So ->init_dma_buf_io_ctx() stays the one and only method. No second
+method, no FMODE bit and nothing in struct file unless there are
+convincing arguments why this doesn't work.
+
+And even then, at least have the decency to do something like:
+
+int (*dma_buf_io)(struct file *file, struct dma_buf_io_ctx *ctx,
+                  enum dma_flags_t);  /* DMA_BUF_IO_INIT, DMA_BUF_IO_CHECK */
+
+and stop bloating file operations.
