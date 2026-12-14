@@ -1,106 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270725;
-	b=G1naD3jP+k9mHytzIvJKehWY8MeLPZ2mkesZ7cIf3bLfjDxIYlW9NtOlf1NzebyJwDgc
-	 k9Ykoctq9HMn3KsH50YnvbfuGEmKixGBBUPA35RCGLL2x3g0vueIOF4vczCxlYs7k35f5
-	 u4qFXrNc/UPGFGEukwzQGRRcw036yssoBmhAQ6ByIr6lXMMvyyNvbkcqfVPvXAqcl0Qy9
-	 KJ16FKJ60CcWH9QQ8d4t/7HLihw/myurG5C0y0G5cxKIA/E0CxOIonn2Q0oab/1Haekhg
-	 nOTz7oJkusz8G/E190usGTJLJs5DYW39ip92ZwMZnX6SYfs5WpvSfD96sq0bgoNauFw==
+	t=1797270726;
+	b=SDpxHLC8h6/IJ3V709mx3mMH+09hp6mcUDjcNsQOEnlSAHXqyMDsThp6wrxv9jIh3xGn
+	 OPq9YN+VDKcKvdrmsnRg4+MzOx7qgCeKXpeY76HQLKmHKuBBk28nsyQhoNFRi47F2NRb3
+	 72sOWAMM5BSQJzQCeNPui/r3V4IteBLoRJKMI8+6eLE4ZLTW3bkxDy5MPkGjuIKs6OXgO
+	 3PIRjaF1FO73x226j4HWo1g4qTf+F8WGn21q5TXW2RYCopR4dc10kF3QKSb8ClvjLRaIv
+	 FWASbxrP8Xv5BCywGy+gfLcDBBjioTmoOiJSzrwUzHSySrpUYijP5dNFKXaoIytUcqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270725;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=A0Rs1eCpDRsYtP4jDV1vYBlrVeEVNGHsZ4srER9diWM=;
-	b=gnNFp1+8UUOlSXungtnNRx9nJji8hpIKh/dbh3/oTyLJWU0XnsUWlJxbcAuFjDYRt56p
-	 6ibWJK/jHn85T8pBhQ3P2W7IxzlP/i35fGkX3d8X+nYNZhGdbIzc0vzawaWC2kdyaGr87
-	 72J5G0L6gpm8Csy3RvGHL1e6aQb86dSwU2IsZ0yZbphqi/DNtapDeU23CR+0grClN7xQ6
-	 uxdgyMGkV6G8ADWnbrGpJLURxK/LYt3lb+uEXti7YH2PZJpFWO/URzOgf2Ugv6WxWSGUD
-	 JcOexvtP+rY1b8yhtc2+S8j2no7kHSM6+BXAfK4dF1CoEHvqeh6IKdM69u5XchyX9Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270726;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=YRN0XKTeHCef7o1Ea9VZZsyw0HU7Rakd9sbIVaMouGU=;
+	b=nJpgIL22TgSWNhZM9Bmw+tcK1AELYvzJ1NeipGZJqSGmK9b5j3lH7t9+ngHWOWdmkRMC
+	 49aEFXCrRAlwlfxztxrND0tijA5sGAFf4Q+nmh1KQt27Gh1rZSrcDZwADDsEYTrNsa/3l
+	 7sFMuVYAfL/UFdrvjp2aLUhP7/0B2MLt6T/nRnu5ZLmz0Pa7zMgkgLbwbnm/mW94awyzc
+	 6AaAvB/TGnHZAGa5i59yoOVNks5M2aaqC+t1PFTKofN8FfHZRt31RGAKzugB2QAhoB13d
+	 erg9GzuKqYbaogV7jwSGGJJ0Tyf56IRVFHhfQCoAtipvbxfOV8F4Dw4PgbNVgPL2y3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rG7jwEDI;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=W0SAKYI+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rG7jwEDI;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=W0SAKYI+;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bdyl0vhw;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AABD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695A8606A321
 	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 17:52:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AABD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 695A8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rG7jwEDI;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=W0SAKYI+;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rG7jwEDI;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=W0SAKYI+
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 157991FD7F;
-	Mon, 14 Dec 2026 17:52:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797270723; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A0Rs1eCpDRsYtP4jDV1vYBlrVeEVNGHsZ4srER9diWM=;
-	b=rG7jwEDIIgXJxKd/3fo0VcRjRzvVJ6DVdvwnz6g+oMYLFeRg3ReqMlnxkZhxPXZyGuyhwK
-	LS295zZ8KXU+MpQfidZt95r0PhbPcat8vLdaiNbFjW1XT7XPHaPoI3wYce1YRflf6uMFKd
-	2CLvCsxn8zuV6Zgq/C1Vf7jSbpzTdY4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797270723;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A0Rs1eCpDRsYtP4jDV1vYBlrVeEVNGHsZ4srER9diWM=;
-	b=W0SAKYI+AVtc9/Pu8oQRKTrdTzvcikFijxK7qzUQGwmJd+KtYxgqeSkYxRF1qQd4LGWefr
-	JqpEUveFQK34XUDQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797270723; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A0Rs1eCpDRsYtP4jDV1vYBlrVeEVNGHsZ4srER9diWM=;
-	b=rG7jwEDIIgXJxKd/3fo0VcRjRzvVJ6DVdvwnz6g+oMYLFeRg3ReqMlnxkZhxPXZyGuyhwK
-	LS295zZ8KXU+MpQfidZt95r0PhbPcat8vLdaiNbFjW1XT7XPHaPoI3wYce1YRflf6uMFKd
-	2CLvCsxn8zuV6Zgq/C1Vf7jSbpzTdY4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797270723;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A0Rs1eCpDRsYtP4jDV1vYBlrVeEVNGHsZ4srER9diWM=;
-	b=W0SAKYI+AVtc9/Pu8oQRKTrdTzvcikFijxK7qzUQGwmJd+KtYxgqeSkYxRF1qQd4LGWefr
-	JqpEUveFQK34XUDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6E4D81344F;
-	Mon, 14 Dec 2026 17:52:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3qNAAMIsIGtECQAAD6G6ig
-	(envelope-from <bdas@suse.de>); Mon, 14 Dec 2026 17:52:02 +0000
-Date: Mon, 14 Dec 2026 23:22:00 +0530
-From: Brahmajit Das <bdas@suse.de>
-To: Josef Bacik <josef@bacik.io>
-Cc: Jens Axboe <axboe@kernel.dk>, 
-	Deepanshu Kartikey <kartikey406@gmail.com>, Eric Dumazet <edumazet@kernel.org>, linux-block@vger.kernel.org, 
-	nbd@other.debian.org, syzbot+38cb8629e443a9be91ff@syzkaller.appspotmail.com
-Subject: Re: [PATCH] nbd: refuse sockets whose lock cannot be reclassified
-Message-ID: <ayAsfx-ai4JzMML5@suse.de>
-References: <6b10099c.3ba11d86.1c9c77.0033.GAE@google.com>
- <20261214084930.204893-1-listout@listout.xyz>
- <1797239854.456428ba999af512@bacik.io>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bdyl0vhw
+Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAgvB008663
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 09:52:04 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=YRN0XKTeHCef7o1Ea9VZZsyw0HU7Rakd9sbIV
+	aMouGU=; b=bdyl0vhw9zX6d5qGfC3W+vqmQK/onsrD9zvb1qGEOdEOQu4GljVX5
+	Lo3q8MqrVOdRupVj75DxngacB3xLWDXP8McSdOsUFgsKNtWI8FmEFlD2NL8qElw8
+	AnTErDvMGcKPXgK6jvX/Affq+t72wToCDKAn8f7FNCk/V1R3ZRMqSuNhue7aVES2
+	iAmyYq3ICfKGQHylZt7Qzep0+TRZ0HqguvEFSr4Zvo4wvZm+oKQaE8uoCjBi1gbx
+	Bey0XwFTPWfXrwbHDkTeC+X8CosT4PgnmSRG1DKtWhtxBzKHyW6Cg6tZv0PpRtw2
+	L81y4XK9bz5pQy8gCu7mOCFIDSll9qNQQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrshq7pv-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 09:52:04 -0800 (PST)
+Received: from twshared116698.16.frc2.facebook.com (2620:10d:c085:208::7cb7)
+ by mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 14 Dec 2026 17:52:03 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id 73DEB30AC43DD; Mon, 14 Dec 2026 09:52:00 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+CC: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <mkp@kernel.org>,
+        <joshi.k@samsung.com>, <anuj20.g@samsung.com>,
+        Keith Busch
+	<kbusch@kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH 03/11] nvme-pci: fall back to the DMA iterator for a multi-vector MPTR payload
+Date: Mon, 14 Dec 2026 09:51:44 -0800
+Message-ID: <20261214175152.2978421-4-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261214175152.2978421-1-kbusch@meta.com>
+References: <20261214175152.2978421-1-kbusch@meta.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -110,128 +81,66 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1797239854.456428ba999af512@bacik.io>
-X-Spam-Flag: NO
-X-Spam-Score: -11.80
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[38cb8629e443a9be91ff];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.dk,gmail.com,kernel.org,vger.kernel.org,other.debian.org,syzkaller.appspotmail.com];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Level: 
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MCBTYWx0ZWRfXxfP05LbNK+Un
+ /Akrmgb+Lqytt4Te39YynVf+3ASSXfAp08aqCSL/fYeERxlkPiPJ7FQIBiFm8JTqTGWdogdxbnp
+ P4+rhvHGCpg4uMc/ISX+e5m/1zKneNDB/lF/+hz7Bq6M1xM0/Nv8IGHpt4RMqpYINcYdjWMtwrN
+ F9CWS5peXTHMr09l6tbSapw4OtUXtgrCsgiEJFKLATYIT5lMQVgUz5KFCQMizhpRZnOw9za0EDM
+ 5pdGAJFmekw9lHBkvywvlIKZW9FooZF/uzJZbNiNEHy7Wx8c7eIXER5N6nrEJ4mrJPp9wourR3j
+ +2jgv1v+7C5vBGwyFfjmfJ4oRFrYflQdJQdBo4Hqs4Z4QaC02TBtp8KXOlDAMbpDAxsyT1h8cTa
+ UF9wflPgeu1dKVtPtYkkW1U30FrNhyNBZhEcZrkDfATmxsFPj2MTtWlOMbJZQKtj0ej8qnpLV6I
+ Xnu7xWESdwGZkc4T/tg==
+X-Authority-Analysis: v=2.4 cv=OesNnRTY c=1 sm=1 tr=0 ts=6b202cc4 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=GbPsI2Ihf5RTnMjR_gZv:22 a=VwQbUJbxAAAA:8 a=JgwBFJ4kb2DjPBQR328A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MCBTYWx0ZWRfX0jf+g4bQTn1g
+ /tV+15fCu3ougD6nI/8fcw8KsGyFwA/TtBwKO1a4jK95quX697nr9CT0FQBsLGiR6gyyuNqphcj
+ 8GVUqrRcQGLuzNWqSPYyfwoS/dVb1hU=
+X-Proofpoint-GUID: BJLm8Rm9s-CykTKSquDq6D4hKqcTOoGs
+X-Proofpoint-ORIG-GUID: BJLm8Rm9s-CykTKSquDq6D4hKqcTOoGs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-On Mon, Dec 14, 2026 at 10:07:44 -0500, Josef Bacik wrote:
-> On Mon, Dec 14, 2026 at 02:19:30PM +0530, Brahmajit Das wrote:
-> > So fail with -EBUSY instead of using a socket that lockdep cannot tell
-> > apart from all other sockets. This only changes behaviour with
-> > CONFIG_DEBUG_LOCK_ALLOC, and user space can retry.
-> 
-> I'd rather not have NBD_SET_SOCK fail at random because lockdep is on.  A
-> packet at the wrong time is enough, if the other end sends 64 bytes every
-> ms I get that in 5 of 3000 calls.
-> 
-> The real problem is also still there, we reinitialize the socket's spinlock
-> while somebody else can take it.  If another process reads from the socket,
-> I get "BUG: spinlock already unlocked" with and without your patch.
-> 
-> You're right about lock_set_class(), but that's only because of the name,
-> so can we keep that?  Something like
-> 
-> 	lock_sock(sk);
-> 	sk_owner_set(sk, THIS_MODULE);
-> 	lock_set_class(&sk->sk_lock.dep_map, sk->sk_lock.dep_map.name,
-> 		       &nbd_key[i], 0, _RET_IP_);
-> 	release_sock(sk);
-> 
-> That works for me, but I haven't tried it with syzbot's reproducer.  Thanks,
-> 
-> Josef
+From: Keith Busch <kbusch@kernel.org>
 
-Josef,
-does this look good?
+The single metadata pointer fast path maps only the first integrity
+vector, but a single integrity segment can span several physically
+contiguous vectors, or several bios in a request recounted for a stacked
+queue. The controller then transfers metadata beyond the DMA mapping.
+Use the coalescing DMA iterator whenever the first vector doesn't cover
+the command's metadata.
 
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index b2b27f90a7ed..ce020208f8c0 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -1240,35 +1240,39 @@ static struct socket *nbd_get_socket(struct nbd_device *nbd, unsigned long fd,
+Fixes: 3d8b5a22d4043 ("block: add support to pass user meta buffer")
+Fixes: 2c6e6a18a37b9 ("block: recompute nr_integrity_segments in blk_inse=
+rt_cloned_request")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+---
+ drivers/nvme/host/pci.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- #ifdef CONFIG_DEBUG_LOCK_ALLOC
- static struct lock_class_key nbd_key[3];
--static struct lock_class_key nbd_slock_key[3];
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 72c95342afeb1..f4a6c6105ae29 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -1602,7 +1602,10 @@ static blk_status_t nvme_pci_setup_meta_mptr(struc=
+t request *req)
+ 	struct nvme_queue *nvmeq =3D req->mq_hctx->driver_data;
+ 	struct bio_vec bv =3D rq_integrity_vec(req);
+=20
+-	if (is_pci_p2pdma_page(bv.bv_page))
++	/* the payload may span multiple vectors or bios */
++	if (is_pci_p2pdma_page(bv.bv_page) ||
++	    bv.bv_len < bio_integrity_bytes(&req->q->limits.integrity,
++					    blk_rq_sectors(req)))
+ 		return nvme_pci_setup_meta_iter(req);
+=20
+ 	iod->meta_dma =3D dma_map_bvec(nvmeq->dev->dev, &bv, rq_dma_dir(req), 0=
+);
+--=20
+2.52.1
 
- static void nbd_reclassify_socket(struct socket *sock)
- {
- 	struct sock *sk = sock->sk;
--
--	if (!sock_allow_reclassification(sk))
--		return;
-+	struct lock_class_key *key;
-+	const char *name;
 
- 	switch (sk->sk_family) {
- 	case AF_INET:
--		sock_lock_init_class_and_name(sk, "slock-AF_INET-NBD",
--					      &nbd_slock_key[0],
--					      "sk_lock-AF_INET-NBD",
--					      &nbd_key[0]);
-+		key = &nbd_key[0];
-+		name = "sk_lock-AF_INET-NBD";
- 		break;
- 	case AF_INET6:
--		sock_lock_init_class_and_name(sk, "slock-AF_INET6-NBD",
--					      &nbd_slock_key[1],
--					      "sk_lock-AF_INET6-NBD",
--					      &nbd_key[1]);
-+		key = &nbd_key[1];
-+		name = "sk_lock-AF_INET6-NBD";
- 		break;
- 	case AF_UNIX:
--		sock_lock_init_class_and_name(sk, "slock-AF_UNIX-NBD",
--					      &nbd_slock_key[2],
--					      "sk_lock-AF_UNIX-NBD",
--					      &nbd_key[2]);
-+		key = &nbd_key[2];
-+		name = "sk_lock-AF_UNIX-NBD";
- 		break;
-+	default:
-+		return;
- 	}
-+
-+	/*
-+	 * User space still has the socket and may be using it, so its lock
-+	 * must not be reinitialized.  Change the lockdep class of sk_lock
-+	 * while holding it instead.
-+	 */
-+	lock_sock(sk);
-+	sk_owner_set(sk, THIS_MODULE);
-+	lock_set_class(&sk->sk_lock.dep_map, name, key, 0, _RET_IP_);
-+	release_sock(sk);
- }
- #else
- static inline void nbd_reclassify_socket(struct socket *sock) {}
-
--- 
-Brahmajit Das
-SUSE L3
