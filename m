@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797272473;
-	b=KYKG9huf6t/cHJHewqvKfgl+WQdGDbauSB439K+WL5pTqY1PdhWD/iVeJ9AmXsXaZV/Y
-	 Rb0anZs9gMBg4TtqozrAhcaxu3oqLd+ObA8qqECO47QbFgoJGSRXtstD8Ae76ncKoCQry
-	 EISDwcHaL95Z3caojrecaWHJSlDZ7d0ZCvk0zbnPQ/vb5Jsk8+a7kiQmxnnLqrRk6T12j
-	 vF7W/jMTgNv5GCQqsVC8C4aiTjahlguijIB8Wd7cJi/OzXq3Wv0ctvOh79CEZ41+5MulS
-	 SdhlkT1m2Ilt/9tdXu+uFrdoQaiTO5Xn9TQKGwb+kRkdfqus2Bnvu8cSiN56CrUVDHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
-	b=pRhMcqcMN9WBXGKrj95F9XQI7pr1oSLmnIa3nv1DIx9z033IrFzebP0IatYeS8p20nnf
-	 pWBY9LiQm04vEOW9IO2buNJpJWqPcQjHynDiMg4NHh0Fn+krq02sJ28KvOzNsQE0+EZes
-	 2GZNL0I7mnl9VCKhw1pTxSCufTwmDmPEi5Jgww8+huonfnjP5w1UwWNdUMRC4ySQSBykO
-	 UOHshVlWXeo3ydqkhMKUwdUlDPdtJo84G+x3K2C+iBVzJktnvkLNMrqP92Z6Q8MZsBFga
-	 vjDKZrJWYc1leG6Qd5pADS7Cp9GcKDbmz40XR+2nssRO0l8DbT94Z7o9fFR66rjvoGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUGKAv+7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797274363;
+	b=pwFdVm3kCwdl1AezfioQjLMYjuW85tbmmXu03mwUs/TkTJGAnpfH0qWJmjJDvffapl6v
+	 umVmcYq9C5oxk0RQOM63nJIzPtSoXghskFouWgWwwMEkO7d8Itz9KldoiKr18Z1oLUnDX
+	 d1qPchWeWiswOTd79yplHqtbQGNdo8TGmFLSGlnwFhdqY6BxWGz+I/WMEfoZVpUIWYGmt
+	 3niwqHNjwujcSs2aWrCdDlmtIesJz7EPrlexUVgRhFpC4IVhc0QlmkFol7zQ0gVNEy1wC
+	 FZ6y2XQyW5DsAwIGso+xylQjH5BcJ4tkBWtUmOgecFXGUSwKI6ml+2T8KmabmxhnneA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274363;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=7+5vTgqh3OdnWQkCIVGQeeghp1Cx0pv0R3i1PFqEZ5I=;
+	b=0tybIlg9G/6DG+NdVX1sOezdjjo6J7KvIhSquC6KUidS+zJBAzrhssV4hV947cGZ0/IQ
+	 oDm0DPsjaH/HFx3CcWCYXGD96iZ+FxjsTxcgwKxfhxIXYCxM6B+s0i6LXkUnwL5M3Th3a
+	 z/VYuHaZ8nJ/QvPHerRECNhgYARya0VHoVl3iLOyjNM61nrvsSpNW3iTgfcrrNyNs7eYe
+	 EPyaK6J7XJS0xqZHFxJBrW8XZySIl4gS2BOAAlrLPmUTzv6rSsu0Py50QDiHJyNjgzMoK
+	 kKybfMvTetv2z6cGk4nVk5dljq3cru6awJWGJuBDOCtBzYD8iMnK1cwH9zqrh3C/u1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ECGADXTG;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9032606A32E
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 18:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9032606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6039A606A31D
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 18:52:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6039A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUGKAv+7
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4fb5d96b3so4529387b3.1
-        for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 10:21:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797272472; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qg0tLzpjaEQin43XCziPymCfSlAFSLp5OSLM4ebJQRce65sWK9OScq2i4/OXV+19Ed
-         m/ddU1kmElg3f1B4X0IAIlLzrKcf4NyYYjvzgQfCDeI9AVFcCRhAwqRPkDHwrBUSzeu7
-         zEByNRnxMH7sAvE8ZTE7eAb+4JfiAiB/SRJo0/uYRZG4qX7RXqAuy5c68/4tcT8TFzM+
-         g7OkANmy7+Jp92ps/K+0OdGJFh08fnOGNCWzUO4WkZ1nh0JYBcznofb5OgzxE3mvjClg
-         MJU4O+SLJXXT5VCKe9Vf3AIfVUfD7IrgCf4+23YWdG6HowdKZElqh/QyPSNhzYSBHZPg
-         bz9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
-        fh=XZLsIfEb+JN6ofGsMUEkBvKX/hT4U+hjGjMpwNa934Q=;
-        b=BIUg/24qNUiq5IxuKfePy6YPZeaf0mLDAKgegned3Gh12tSW9wZm2VJ4x85zEMrHp+
-         LJ45cOzDSWkRmjpjYzt8+EJsaVGgqPYb9fxj2FAoU/k7UsWNx0CKCWAqhkXkMBLHrP2O
-         l/I9ZQOlAS125QIPa1T42O2DRYooNT8mZVEHMMtkZPvOhEM7+wq9DV8NhIby6WhAZ17y
-         DYEt5nVnPwTEfM9jipXSttCwGR6+7HtJEAO9ISyaXizPyv3S1ZtRtu8YEnfoVzWg3I+i
-         Ck4ze9n1i9mRA10jqhq28Ue3b/e87Xwp3zQif8o1V18PHlNVD9zIh2hT5MKpRKuBNx8N
-         eJtA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272472; x=1797877272; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
-        b=hUGKAv+71QpG2Ix78vhW1f4W/yX8EBzYGzfepO/wINwE0o4zk5f8EnU/ONU+ypGORK
-         A4flDYDWneXDkNUfGy5G/yQzO6qqcKlS16zXC6Vax9A2PD/RgFBvqFBJrL0ukUbVSBMZ
-         fQkmV+DCgdadKdT6rYwVeD+gTmRaJUdsTzkzEb3NPs2qu+UusJ/dRX76lGVtbDJoogtG
-         y6Du4K0NZ8wU5b29J3D++YAUx0JYzSvB90L+6JtMn+DbC/GNltjpUW+uy+9sjljRY9N+
-         CtUgXiSvbXxYYUQeZn4skvAjRTtETAxsVqOxhC8ty08zxllkXwo9CrzucXuzKWJ0iTbv
-         fxww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272472; x=1797877272;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
-        b=OMhJAmwCQUBcrxP0ACEMieXL4Qeuv2/wVHJY39q/RwrXK1kPnlTYOOsLNAleIYH9SG
-         Ltj8X54nHIrtfcWtrcYjdi6sl7a3owZbu1Kt8UgMyOA2bcs5AFHaAGILDiTjIuCc/gXB
-         /i5HXJ0e7JMaXbBNwUZQZIUDkbnJRBi5dpUnXl2U/v417Fs7EAHMrPRzI3CFPHsCeWis
-         1i8tkADhMoXXFfuJjXiDck4ld/1gBhGUwFhW5KlidAdt5JG/QJore+VdL5ojAlN3cm25
-         CutnkkP6cxTa7Jiy1oawLhZgnOXvOamA9tz85ktNoLOIfQ0ZehZho7r9bQgwXqEp2P+0
-         glmw==
-X-Forwarded-Encrypted: i=1; AL+hErHjFozT48fGClQtmzVrT6Uf1lVul13M5f4Ovvlzm76/WXk0dVuIaY42oWuEsujPViqJ/U93WcUoRo5LjA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnBx/fV0LqYuf6Jwyqf/F8d7azQHItoPkljnQLDZDUWAxFQC1d
-	otxtfwlTGnxVVHiALqPOBzDQ9yVWbxq+NttuWPy7Nay02l1OmzKGrRTciPgGmny4Xhmo8JFxQT8
-	+RtZWB6fV3QPMxOnp75ljw8E2O8O5JYfRdq55Tfk=
-X-Gm-Gg: AZFdTZeXZ5NL3UHLPoHVxbvG+nt5ZdzVr8eMKcH06XDGO8sZpxsa4IxBimlk4rkTSYA
-	bEmbklR2gbhO5gl06PyOCe0VlxK8oOTNfxWlulFJSCIUrHliJ7pqO1Yhd3beUqE0UE/si2VRtCc
-	5e1TagMNu5Q0ClEgMnUFeOGM5IJVHpT2DP6Eruwp2oA9E9hYt+lUfiU+H7MJaM0wEwIDnaPD5j3
-	NW8/380wcgVpal69/+4b0gWCNuJM7AY7drsUTtiYBZ5eoY18S9fC5W2Nc2THxJhOTW0MMkWn3OY
-	rZQc6bi2UDNH3dRIe2HhDnc9BjAx1VXhMFxq5o2AOZ6JiviGqAI69/mBhFlhTDZQDUYY1Mlo6Pa
-	/ukCpigEegXYihXcxhO7Wdipjv0u5jxTxFVv9
-X-Received: by 2002:a05:690c:4d04:b0:8b3:b779:fb2c with SMTP id
- 00721157ae682-8b7a0c9ed72mr3590887b3.29.1797272471886; Mon, 14 Dec 2026
- 10:21:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ECGADXTG
+Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
+	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAO2e2027367
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 10:52:41 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=7+5vTgqh3OdnWQkCIVGQeeghp1Cx0pv0R3i1P
+	FqEZ5I=; b=ECGADXTGmrI+jN9v/fveYXZNShQB6nlQlhBX+WHjkJMqmPUTKYCI0
+	vniIzoGvL4Hb26UHJYHsQjzJYU1gFiLfCJC3R8yTE5lqxbXYQEhUxRFAetwizEMH
+	OsZekLyxbkSRernPLK3U6EUfONmHeWdzMMyPf7MsOUBvy5sGQoeOuPR/TCyW+RXS
+	cc4NXoQF+3TYakA9rbv6AHeXI3zRN5e2HSGrejwnhvRyhn1K27tHn5r0JXj4SVyX
+	AdXTMaWhiar5H8USVkpIF0QTC+2hI3irjQRC3bok7etY+CTeb6/czsrL7QpPO+hk
+	CYUtpX/0ydyJSopEfCPz89z0zsdVLsDsg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by m0089730.ppops.net (PPS) with ESMTPS id 4jh2msbe4g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 10:52:41 -0800 (PST)
+Received: from twshared116698.16.frc2.facebook.com (2620:10d:c085:108::4) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 14 Dec 2026 18:52:39 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id 2795830AC4421; Mon, 14 Dec 2026 09:52:07 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+CC: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <mkp@kernel.org>,
+        <joshi.k@samsung.com>, <anuj20.g@samsung.com>,
+        Keith Busch
+	<kbusch@kernel.org>
+Subject: [PATCH 09/11] block: cap direct I/O bios to the mappable integrity size
+Date: Mon, 14 Dec 2026 09:51:50 -0800
+Message-ID: <20261214175152.2978421-10-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261214175152.2978421-1-kbusch@meta.com>
+References: <20261214175152.2978421-1-kbusch@meta.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,78 +81,159 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <20261211230317.809355-1-lsobala1@gmail.com>
-In-Reply-To: <20261211230317.809355-1-lsobala1@gmail.com>
-From: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
-Date: Mon, 14 Dec 2026 19:20:44 +0100
-X-Gm-Features: Aa3M54oUf-VU0oOq8C3CwTkHKrXtVolXjdh_K4L8Sd43sAmW8V_6dpeBwJbEiPk
-Message-ID: <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-To: Tobias Laas <tobias.laas@posteo.de>, Baolu Lu <baolu.lu@linux.dev>
-Cc: Laurence Oberman <loberman@redhat.com>, linux-block@vger.kernel.org, 
-	linux-ide@vger.kernel.org, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev, 
-	Johnathan Chan <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?= <70sp@protonmail.com>, 
-	Thorsten Leemhuis <regressions@leemhuis.info>, Bart Van Assche <bvanassche@acm.org>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, 
-	Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
-	Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Authority-Analysis: v=2.4 cv=GuPXaU1C c=1 sm=1 tr=0 ts=6b203af9 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=855S8uPTkML1Oy45N9_h:22 a=VwQbUJbxAAAA:8 a=C4aaxh9kWjqH9WjTrtEA:9
+X-Proofpoint-GUID: 8bDDHon74ECYYzrYrz5zTqXcfVCEcXTn
+X-Proofpoint-ORIG-GUID: 8bDDHon74ECYYzrYrz5zTqXcfVCEcXTn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3NCBTYWx0ZWRfXz0kD2IPs1Ut1
+ 4yH8Jgn5+hxgXZd/wmZ6LZTzQu9bmwLyJcvcxuCFqSBuEoyH7DQ58TG1g7OHOAIDgxKk1Cd9A3+
+ ajdHbWm8QP91x+G6idPGGf0oFROzN9o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3NCBTYWx0ZWRfX8Ieg7ZhjOblC
+ pXvZcjIMsEIeuY4jOOrm++OHtHSCLB5/a+b08fVk0/sqNZ336lNzt4NDZPveZUvpHavx4+9Wh+R
+ 9hPLPK6he0j7T8KzzEWVCcrLiOtF8PAJWLimC5d9PgJgp4Tdevhjo2mILl6k6XSbEGO++jupDhQ
+ GRfwMntUatRp/Y9koJwR7e1z+YVZnC6vBa7Cy+hsk+1KUYuzZD/ktPjPp/gk3IC8HpMyWj/Me6d
+ LIsqNARF10RJpzCBOBqcj4iPpt0a5qwTp2rzSL4MxySw+E13KFIC04fxq2vTQSCDYPCJ4Fx31Md
+ n3P23qvpTlNnMZD40YLFP7630N6s26efnsZptCbWkqT+57v/U/+DJbICZMmSt0YEWa76hHqqeeZ
+ etq1iz1NPdIfpqLvQoYMFDAp2ySHvqqHSpvB49sFqFUrhYjtS0DjOX3Sca1h++ckBwX1J47Fjn8
+ rlN0BMAOF335/X39V0Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
-integrated graphics is enabled
+From: Keith Busch <kbusch@kernel.org>
 
-Hi Tobias, Baolu,
+bio_integrity_map_user() can map at most BIO_MAX_VECS pages of user
+integrity, which a large direct I/O can exceed with registered buffers
+or multi-page bvecs. Limit each bio to the data whose integrity fits.
 
-(This refers to Baolu's suggestion:
-https://lore.kernel.org/all/c42933be-35b5-4621-9981-a32dcb544230@linux.inte=
-l.com/
-)
+A capped bvec or dma-buf bio no longer consumes the whole iterator, and
+bio_iov_vecs_to_alloc() returns 0 for those, so end the submission loop
+on an empty iterator instead.
 
-Since the early return is being reworked for v5, one more case could
-go into it. Some Haswell CPUs have integrated graphics but VT-d fused
-off (e.g. i7-4700MQ). There the quirk has no effect, but as far as I can
-tell it would still log "Disabling IOMMU superpages". The same goes
-for intel_iommu=3Doff.
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+---
+ block/bio-integrity.c         | 19 +++++++++++++++++++
+ block/fops.c                  | 18 ++++++++++++++++--
+ include/linux/bio-integrity.h |  8 ++++++++
+ 3 files changed, 43 insertions(+), 2 deletions(-)
 
-iommu_detected is set before PCI enumeration, and only if there is a
-DMAR table and remapping is enabled, so this might do:
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index 20410b9176af9..d42ce58fbd13b 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -551,6 +551,25 @@ static void bio_uio_meta_to_bip(struct bio *bio, str=
+uct uio_meta *meta)
+ 	bip->app_tag =3D meta->app_tag;
+ }
+=20
++/*
++ * Largest data length whose metadata fits in what bio_integrity_map_use=
+r()
++ * can map from the current position of @meta.
++ */
++unsigned int bio_integrity_max_map_bytes(struct block_device *bdev,
++		struct uio_meta *meta)
++{
++	struct blk_integrity *bi =3D blk_get_integrity(bdev->bd_disk);
++	size_t bytes;
++
++	if (!bi || !bi->metadata_size || !iter_is_ubuf(&meta->iter))
++		return BIO_MAX_SIZE;
++
++	bytes =3D BIO_MAX_VECS * PAGE_SIZE -
++		offset_in_page(meta->iter.ubuf + meta->iter.iov_offset);
++	return min_t(u64, (u64)(bytes / bi->metadata_size) << bi->interval_exp,
++		     BIO_MAX_SIZE);
++}
++
+ int bio_integrity_map_iter(struct bio *bio, struct uio_meta *meta)
+ {
+ 	struct blk_integrity *bi =3D blk_get_integrity(bio->bi_bdev->bd_disk);
+diff --git a/block/fops.c b/block/fops.c
+index da7a7c54d9fd3..9ac63fe95e2ab 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -226,6 +226,8 @@ static ssize_t __blkdev_direct_IO(struct kiocb *iocb,=
+ struct iov_iter *iter,
+ 	blk_start_plug(&plug);
+=20
+ 	for (;;) {
++		size_t shorted =3D 0;
++
+ 		bio->bi_iter.bi_sector =3D pos >> SECTOR_SHIFT;
+ 		bio->bi_write_hint =3D file_inode(iocb->ki_filp)->i_write_hint;
+ 		bio->bi_write_stream =3D iocb->ki_write_stream;
+@@ -233,7 +235,19 @@ static ssize_t __blkdev_direct_IO(struct kiocb *iocb=
+, struct iov_iter *iter,
+ 		bio->bi_end_io =3D blkdev_bio_end_io;
+ 		bio->bi_ioprio =3D iocb->ki_ioprio;
+=20
++		/* Cap the bio so its metadata can be mapped */
++		if (iocb->ki_flags & IOCB_HAS_METADATA) {
++			size_t len =3D round_down(bio_integrity_max_map_bytes(
++					bdev, iocb->private),
++					bdev_logical_block_size(bdev));
++
++			if (iov_iter_count(iter) > len) {
++				shorted =3D iov_iter_count(iter) - len;
++				iov_iter_truncate(iter, len);
++			}
++		}
+ 		ret =3D blkdev_iov_iter_get_pages(bio, iter, bdev);
++		iov_iter_reexpand(iter, iov_iter_count(iter) + shorted);
+ 		if (unlikely(ret)) {
+ 			bio_endio_status(bio, errno_to_blk_status(ret));
+ 			break;
+@@ -270,11 +284,11 @@ static ssize_t __blkdev_direct_IO(struct kiocb *ioc=
+b, struct iov_iter *iter,
+ 		dio->size +=3D bio->bi_iter.bi_size;
+ 		pos +=3D bio->bi_iter.bi_size;
+=20
+-		nr_pages =3D bio_iov_vecs_to_alloc(iter, BIO_MAX_VECS);
+-		if (!nr_pages) {
++		if (!iov_iter_count(iter)) {
+ 			submit_bio(bio);
+ 			break;
+ 		}
++		nr_pages =3D bio_iov_vecs_to_alloc(iter, BIO_MAX_VECS);
+ 		atomic_inc(&dio->ref);
+ 		submit_bio(bio);
+ 		bio =3D bio_alloc(bdev, nr_pages, opf, GFP_KERNEL);
+diff --git a/include/linux/bio-integrity.h b/include/linux/bio-integrity.=
+h
+index 9d5b57a36dcfb..49dfbbeceeccf 100644
+--- a/include/linux/bio-integrity.h
++++ b/include/linux/bio-integrity.h
+@@ -81,6 +81,8 @@ int bio_integrity_add_page(struct bio *bio, struct page=
+ *page, unsigned int len,
+ 		unsigned int offset);
+ int bio_integrity_map_user(struct bio *bio, struct iov_iter *iter);
+ int bio_integrity_map_iter(struct bio *bio, struct uio_meta *meta);
++unsigned int bio_integrity_max_map_bytes(struct block_device *bdev,
++		struct uio_meta *meta);
+ void bio_integrity_unmap_user(struct bio *bio);
+ void bio_integrity_prep(struct bio *bio, unsigned int action);
+ void bio_integrity_advance(struct bio *bio, unsigned int bytes_done);
+@@ -104,6 +106,12 @@ static inline int bio_integrity_map_iter(struct bio =
+*bio, struct uio_meta *meta)
+ 	return -EINVAL;
+ }
+=20
++static inline unsigned int bio_integrity_max_map_bytes(struct block_devi=
+ce *bdev,
++		struct uio_meta *meta)
++{
++	return BIO_MAX_SIZE;
++}
++
+ static inline void bio_integrity_unmap_user(struct bio *bio)
+ {
+ }
+--=20
+2.52.1
 
-if (!iommu_detected || !intel_iommu_superpage)
-return;
 
-This is from reading the code (with help from an AI assistant,
-Claude); I haven't tested it on such a machine yet (but I can).
-It is only cosmetic, so feel free to skip it.
-
-Best,
-=C5=81ukasz
-
-On Sat, 12 Dec 2026 at 00:03, =C5=81ukasz Sobala <lsobala1@gmail.com> wrote=
-:
->
-> On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
-> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-> > superpages early during boot with a PCI class fixup when a Haswell
-> > integrated graphics device is present
->
-> Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2 8086:0a16,
-> Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6 plus
-> this patch, booted without sp_off. This is the AHCI case I reported in
-> https://lore.kernel.org/all/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJjB6ihbu=
-FLbxAJBQ@mail.gmail.com/
->
-> The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
-> superpages"). There were no DMAR faults or ATA errors using the fio
-> reproducer (30 s, 12 GiB read at 411 MiB/s, err=3D0) or with a 4 GB
-> write in 4 MiB blocks (dd bs=3D4M conv=3Dfsync). Before, large writes on
-> this machine caused fault reason 0x0c on 00:1f.2, ATA link resets and
-> ext4 corruption.
->
-> Tested-by: =C5=81ukasz Sobala <lsobala1@gmail.com>
->
-> Best,
-> =C5=81ukasz
