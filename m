@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271930;
-	b=WKwoiHEXHkH2jiZwbbqjH7fMCyRT8s5hjX1+N7sSX6xrTFp+Ac9qR6IerwUg4n6j7z4Q
-	 C9twshKUB3ADgILNTLHxzV7QnGQQcWrGG9K/BIwW1NCagE92OdxWhpTuANjqxjO/5wVjF
-	 I3e2CZLcNDtGkZC5blHAP56MeO5PNxpO/KNZFTbEDY4e8BOZZQD6zCk7DGHxcEYnunznC
-	 hNr55xKdoSx/tNIHwECSMqyO2S8uxXqEuN/nLfdI8h5pOvBumKWPc+naGcXmpknXhlk+g
-	 k483DcU67S4YdE8dsC5h9PWmIapsA2K+7DGk2aWYpNwfCNtwJG47ldkHIEjhNjKGfmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271930;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=cdFHMsdStJFQfdkekeJBpN/3plNz0cdps+1yBPnzyg4=;
-	b=MoYT519eLyt1hwp03iQ+tFTPBeNqVsL4Ymf7dEhJofw9o+AEVx84I3ZPOlzL1IVZmPER
-	 Uo2urMFBH2z3Q/jYHE7OP5CG/fOJNrPhkVHv+zxCYP3NHIjH1XLEuHUUYZxZx6iySM5ui
-	 LINkZY9TyRjQY5zYwvJNcOGp2JT0sRK+SSxGvz3OG1M3uDoBRX0Kb3hPNy0tBL2lKIxDd
-	 Bu03oEJxaMcdFbzWc6oAMkUxujXxnpVhVjbg6FfSL6+0VboJLCP3af9yGlZ2ivDcvywnd
-	 EKWz38cCWnHQx/2drNspRxhtcxcYyys2qvjGHRfcCoyAbQYUfxb+vnTEPwol5ibwHCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ItLaau72;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797272473;
+	b=KYKG9huf6t/cHJHewqvKfgl+WQdGDbauSB439K+WL5pTqY1PdhWD/iVeJ9AmXsXaZV/Y
+	 Rb0anZs9gMBg4TtqozrAhcaxu3oqLd+ObA8qqECO47QbFgoJGSRXtstD8Ae76ncKoCQry
+	 EISDwcHaL95Z3caojrecaWHJSlDZ7d0ZCvk0zbnPQ/vb5Jsk8+a7kiQmxnnLqrRk6T12j
+	 vF7W/jMTgNv5GCQqsVC8C4aiTjahlguijIB8Wd7cJi/OzXq3Wv0ctvOh79CEZ41+5MulS
+	 SdhlkT1m2Ilt/9tdXu+uFrdoQaiTO5Xn9TQKGwb+kRkdfqus2Bnvu8cSiN56CrUVDHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
+	b=pRhMcqcMN9WBXGKrj95F9XQI7pr1oSLmnIa3nv1DIx9z033IrFzebP0IatYeS8p20nnf
+	 pWBY9LiQm04vEOW9IO2buNJpJWqPcQjHynDiMg4NHh0Fn+krq02sJ28KvOzNsQE0+EZes
+	 2GZNL0I7mnl9VCKhw1pTxSCufTwmDmPEi5Jgww8+huonfnjP5w1UwWNdUMRC4ySQSBykO
+	 UOHshVlWXeo3ydqkhMKUwdUlDPdtJo84G+x3K2C+iBVzJktnvkLNMrqP92Z6Q8MZsBFga
+	 vjDKZrJWYc1leG6Qd5pADS7Cp9GcKDbmz40XR+2nssRO0l8DbT94Z7o9fFR66rjvoGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUGKAv+7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75C0606A31D
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 18:12:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E75C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9032606A32E
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 18:21:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9032606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ItLaau72
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9dGn2909759
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 10:12:09 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=cdFHMsdStJFQfdkekeJBpN/3plNz0cdps+1yB
-	Pnzyg4=; b=ItLaau72k2qW+wyvwTrhRI9cSeVGHNP26aWObGVaXxdFNMmUVH0HP
-	E9fT7O6unBZ9GqSXg8Bby+jFgwDJHXVDNuupDN1u24gVl8u7s3IoF+Owyg+EQn4O
-	i8fK0oFkw4aNTdqw7705+BfDHVQXT2OyyXV0LLZJ56ZzOiiJ2FASC5DtFiqnQe+C
-	2Z69K97Ya7RqVBG8PyhF3sjVFVV4vGzkfos7ZRqbmvaI3L1XmeP3jNH64TkYi0xM
-	l3vx0K2hsXeEFUqQZcBILYZ/30XqGbcGpDQ2Gc1t4XfGDHqkWH+U4RODyuXuwvFb
-	OC5FqI76ktSBn8Ea3LBRK1JrnFhMQ9c/w==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh2f231vv-13
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 10:12:09 -0800 (PST)
-Received: from twshared43513.53.prn1.facebook.com (2620:10d:c085:108::4) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 18:12:08 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id 0AB7A30AC445B; Mon, 14 Dec 2026 09:52:09 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
-CC: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <mkp@kernel.org>,
-        <joshi.k@samsung.com>, <anuj20.g@samsung.com>,
-        Keith Busch
-	<kbusch@kernel.org>
-Subject: [PATCH 10/11] block: cache the integrity segment gaps
-Date: Mon, 14 Dec 2026 09:51:51 -0800
-Message-ID: <20261214175152.2978421-11-kbusch@meta.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261214175152.2978421-1-kbusch@meta.com>
-References: <20261214175152.2978421-1-kbusch@meta.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUGKAv+7
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4fb5d96b3so4529387b3.1
+        for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 10:21:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272472; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qg0tLzpjaEQin43XCziPymCfSlAFSLp5OSLM4ebJQRce65sWK9OScq2i4/OXV+19Ed
+         m/ddU1kmElg3f1B4X0IAIlLzrKcf4NyYYjvzgQfCDeI9AVFcCRhAwqRPkDHwrBUSzeu7
+         zEByNRnxMH7sAvE8ZTE7eAb+4JfiAiB/SRJo0/uYRZG4qX7RXqAuy5c68/4tcT8TFzM+
+         g7OkANmy7+Jp92ps/K+0OdGJFh08fnOGNCWzUO4WkZ1nh0JYBcznofb5OgzxE3mvjClg
+         MJU4O+SLJXXT5VCKe9Vf3AIfVUfD7IrgCf4+23YWdG6HowdKZElqh/QyPSNhzYSBHZPg
+         bz9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
+        fh=XZLsIfEb+JN6ofGsMUEkBvKX/hT4U+hjGjMpwNa934Q=;
+        b=BIUg/24qNUiq5IxuKfePy6YPZeaf0mLDAKgegned3Gh12tSW9wZm2VJ4x85zEMrHp+
+         LJ45cOzDSWkRmjpjYzt8+EJsaVGgqPYb9fxj2FAoU/k7UsWNx0CKCWAqhkXkMBLHrP2O
+         l/I9ZQOlAS125QIPa1T42O2DRYooNT8mZVEHMMtkZPvOhEM7+wq9DV8NhIby6WhAZ17y
+         DYEt5nVnPwTEfM9jipXSttCwGR6+7HtJEAO9ISyaXizPyv3S1ZtRtu8YEnfoVzWg3I+i
+         Ck4ze9n1i9mRA10jqhq28Ue3b/e87Xwp3zQif8o1V18PHlNVD9zIh2hT5MKpRKuBNx8N
+         eJtA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797272472; x=1797877272; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
+        b=hUGKAv+71QpG2Ix78vhW1f4W/yX8EBzYGzfepO/wINwE0o4zk5f8EnU/ONU+ypGORK
+         A4flDYDWneXDkNUfGy5G/yQzO6qqcKlS16zXC6Vax9A2PD/RgFBvqFBJrL0ukUbVSBMZ
+         fQkmV+DCgdadKdT6rYwVeD+gTmRaJUdsTzkzEb3NPs2qu+UusJ/dRX76lGVtbDJoogtG
+         y6Du4K0NZ8wU5b29J3D++YAUx0JYzSvB90L+6JtMn+DbC/GNltjpUW+uy+9sjljRY9N+
+         CtUgXiSvbXxYYUQeZn4skvAjRTtETAxsVqOxhC8ty08zxllkXwo9CrzucXuzKWJ0iTbv
+         fxww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272472; x=1797877272;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EL9hTZokvKfAW0olGxUU3zgzE+y8dwRdHznc6P1aZZQ=;
+        b=OMhJAmwCQUBcrxP0ACEMieXL4Qeuv2/wVHJY39q/RwrXK1kPnlTYOOsLNAleIYH9SG
+         Ltj8X54nHIrtfcWtrcYjdi6sl7a3owZbu1Kt8UgMyOA2bcs5AFHaAGILDiTjIuCc/gXB
+         /i5HXJ0e7JMaXbBNwUZQZIUDkbnJRBi5dpUnXl2U/v417Fs7EAHMrPRzI3CFPHsCeWis
+         1i8tkADhMoXXFfuJjXiDck4ld/1gBhGUwFhW5KlidAdt5JG/QJore+VdL5ojAlN3cm25
+         CutnkkP6cxTa7Jiy1oawLhZgnOXvOamA9tz85ktNoLOIfQ0ZehZho7r9bQgwXqEp2P+0
+         glmw==
+X-Forwarded-Encrypted: i=1; AL+hErHjFozT48fGClQtmzVrT6Uf1lVul13M5f4Ovvlzm76/WXk0dVuIaY42oWuEsujPViqJ/U93WcUoRo5LjA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnBx/fV0LqYuf6Jwyqf/F8d7azQHItoPkljnQLDZDUWAxFQC1d
+	otxtfwlTGnxVVHiALqPOBzDQ9yVWbxq+NttuWPy7Nay02l1OmzKGrRTciPgGmny4Xhmo8JFxQT8
+	+RtZWB6fV3QPMxOnp75ljw8E2O8O5JYfRdq55Tfk=
+X-Gm-Gg: AZFdTZeXZ5NL3UHLPoHVxbvG+nt5ZdzVr8eMKcH06XDGO8sZpxsa4IxBimlk4rkTSYA
+	bEmbklR2gbhO5gl06PyOCe0VlxK8oOTNfxWlulFJSCIUrHliJ7pqO1Yhd3beUqE0UE/si2VRtCc
+	5e1TagMNu5Q0ClEgMnUFeOGM5IJVHpT2DP6Eruwp2oA9E9hYt+lUfiU+H7MJaM0wEwIDnaPD5j3
+	NW8/380wcgVpal69/+4b0gWCNuJM7AY7drsUTtiYBZ5eoY18S9fC5W2Nc2THxJhOTW0MMkWn3OY
+	rZQc6bi2UDNH3dRIe2HhDnc9BjAx1VXhMFxq5o2AOZ6JiviGqAI69/mBhFlhTDZQDUYY1Mlo6Pa
+	/ukCpigEegXYihXcxhO7Wdipjv0u5jxTxFVv9
+X-Received: by 2002:a05:690c:4d04:b0:8b3:b779:fb2c with SMTP id
+ 00721157ae682-8b7a0c9ed72mr3590887b3.29.1797272471886; Mon, 14 Dec 2026
+ 10:21:11 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -81,172 +104,78 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <20261211230317.809355-1-lsobala1@gmail.com>
+In-Reply-To: <20261211230317.809355-1-lsobala1@gmail.com>
+From: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>
+Date: Mon, 14 Dec 2026 19:20:44 +0100
+X-Gm-Features: Aa3M54oUf-VU0oOq8C3CwTkHKrXtVolXjdh_K4L8Sd43sAmW8V_6dpeBwJbEiPk
+Message-ID: <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+To: Tobias Laas <tobias.laas@posteo.de>, Baolu Lu <baolu.lu@linux.dev>
+Cc: Laurence Oberman <loberman@redhat.com>, linux-block@vger.kernel.org, 
+	linux-ide@vger.kernel.org, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev, 
+	Johnathan Chan <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?= <70sp@protonmail.com>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, Bart Van Assche <bvanassche@acm.org>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, 
+	Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
+	Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Proofpoint-ORIG-GUID: Bfkz9UFHRllxr_bm0OaghUA6PPbqlxgt
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfX0GoQkRWvhW7b
- Ljtiluu92h4p+ufeXVUokXEwnHiJA0nzJyBnhifPHvW7ZKmuorspMNwhhjX8g2phAw90mpVsGPx
- 2tE3Ic7ETbovPIBNhHlu8yfZkEPznAE=
-X-Authority-Analysis: v=2.4 cv=Yp6a1IYX c=1 sm=1 tr=0 ts=6b203179 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=8elwO82fXORLTBIkMd32:22 a=VwQbUJbxAAAA:8 a=RMRcVc0WXLOpq1XzU1cA:9
-X-Proofpoint-GUID: Bfkz9UFHRllxr_bm0OaghUA6PPbqlxgt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfX5gK8ylGCzVdO
- NccEgRsr6T46orVBD4Q/AnXF+ISRyjKuDGBogWfPYzTnCWxpaO7BklcMwChXkVQZLrtnTk19RUr
- XYtN0SXDqQRen6qQDOllPYohsNYJnmKQeCPK5gDVlPX6zEPryUmmojKJSTQNZZZonppJLIgGEHO
- Pj8mCt2YLd+D+/MrnZdInwQMV1MK43NObTiPAuxWJe2+dRiqk5v9Ntua8Hf9dY3YMYWx5RaCZjz
- zGS4MbCMtDYeBxmYLn+dAZOqP5kNKUlyplH0//4WWzIYaW894aLvqPGOQCnqEJBegefft0Z26N7
- 2CRPaYzDnID6hGqq8kzeaqXzUidcbMDaKBCY9WiO4OD08O3tL26MUQKsqg+beWbz2w/UjaREWtA
- d0ScHRTi+9gzoKO7c1tq+JMlJg1DujcDa3VZi/kXYnaUjonu/vOco7W3vMk8c6myHxPQvmvOfCp
- 6zHzNspn5tXvjlsk9Jw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-From: Keith Busch <kbusch@kernel.org>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+integrated graphics is enabled
 
-Record the lowest set bit of the gaps between integrity segments, and of
-the payload's end offset, while counting the segments. DMA mapping can
-use these to decide if the integrity payload may be coalesced without
-walking it again.
+Hi Tobias, Baolu,
 
-The new fields fill the rest of the hole in bio_integrity_payload, so
-the struct size doesn't change.
+(This refers to Baolu's suggestion:
+https://lore.kernel.org/all/c42933be-35b5-4621-9981-a32dcb544230@linux.inte=
+l.com/
+)
 
-Signed-off-by: Keith Busch <kbusch@kernel.org>
----
- block/bio-integrity.c         | 11 ++++++++---
- block/blk-merge.c             |  6 ------
- block/blk.h                   | 18 +++++++++++++++++-
- include/linux/bio-integrity.h |  2 ++
- 4 files changed, 27 insertions(+), 10 deletions(-)
+Since the early return is being reworked for v5, one more case could
+go into it. Some Haswell CPUs have integrated graphics but VT-d fused
+off (e.g. i7-4700MQ). There the quirk has no effect, but as far as I can
+tell it would still log "Disabling IOMMU superpages". The same goes
+for intel_iommu=3Doff.
 
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index d42ce58fbd13b..9bab78e8cb3b1 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -88,8 +88,8 @@ void bio_integrity_alloc_buf(struct bio *bio, gfp_t gfp=
-, bool zero_buffer)
- 	}
-=20
- 	bip->bip_vcnt =3D 1;
--	bip->bip_nr_segs =3D 1;
- 	bip->bip_iter.bi_size =3D len;
-+	bip_set_single_seg(bip);
- }
-=20
- void bio_integrity_free_buf(struct bio_integrity_payload *bip)
-@@ -375,14 +375,15 @@ static bool bip_new_segment(struct request_queue *q=
-, struct bio_vec *ivprv,
- }
-=20
- /*
-- * Count the integrity segments of @bip, stopping once @max_segs is exce=
-eded.
-+ * Count the integrity segments of @bip, stopping once @max_segs is exce=
-eded,
-+ * and cache the gaps between them.
-  * @bytes returns the payload length covered by the first @max_segs segm=
-ents.
-  */
- static unsigned int bip_count_segs(struct request_queue *q,
- 		struct bio_integrity_payload *bip, unsigned int max_segs,
- 		unsigned int *bytes)
- {
--	unsigned int segs =3D 0, seg_size =3D 0, len =3D 0;
-+	unsigned int segs =3D 0, seg_size =3D 0, len =3D 0, gaps =3D 0;
- 	struct bio_vec iv, ivprv;
- 	struct bvec_iter iter;
-=20
-@@ -392,11 +393,15 @@ static unsigned int bip_count_segs(struct request_q=
-ueue *q,
- 		} else {
- 			if (++segs > max_segs)
- 				break;
-+			if (segs > 1)
-+				gaps |=3D bvec_seg_gap(&ivprv, &iv);
- 			seg_size =3D iv.bv_len;
- 		}
- 		len +=3D iv.bv_len;
- 		ivprv =3D iv;
- 	}
-+	bip->bip_gap_bit =3D ffs(gaps);
-+	bip->bip_tail_bit =3D segs ? ffs(ivprv.bv_offset + ivprv.bv_len) : 0;
- 	if (bytes)
- 		*bytes =3D len;
- 	return segs;
-diff --git a/block/blk-merge.c b/block/blk-merge.c
-index 9c15601348ed1..4ca671bc9ba34 100644
---- a/block/blk-merge.c
-+++ b/block/blk-merge.c
-@@ -306,12 +306,6 @@ static bool bvec_split_segs(const struct queue_limit=
-s *lim,
- 	return len > 0 || bv->bv_len > max_len;
- }
-=20
--static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
--					struct bio_vec *bv)
--{
--	return bv->bv_offset | (bvprv->bv_offset + bvprv->bv_len);
--}
--
- static inline int bio_split_io_at_dmabuf(struct bio *bio,
- 		const struct queue_limits *lim, unsigned *segs,
- 		unsigned max_bytes, unsigned len_align_mask,
-diff --git a/block/blk.h b/block/blk.h
-index 51bfd8aeca0db..3af4fbee3d03b 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -254,6 +254,22 @@ static inline unsigned int bio_split_alignment(struc=
-t bio *bio,
- 	return lim->logical_block_size;
- }
-=20
-+static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
-+					struct bio_vec *bv)
-+{
-+	return bv->bv_offset | (bvprv->bv_offset + bvprv->bv_len);
-+}
-+
-+/* Integrity payloads in a single vector have one segment and no gaps */
-+static inline void bip_set_single_seg(struct bio_integrity_payload *bip)
-+{
-+	struct bio_vec bv =3D mp_bvec_iter_bvec(bip->bip_vec, bip->bip_iter);
-+
-+	bip->bip_nr_segs =3D 1;
-+	bip->bip_gap_bit =3D 0;
-+	bip->bip_tail_bit =3D ffs(bv.bv_offset + bv.bv_len);
-+}
-+
- #ifdef CONFIG_BLK_DEV_INTEGRITY
- void blk_flush_integrity(void);
- void bio_integrity_free(struct bio *bio);
-@@ -485,7 +501,7 @@ static inline struct bio *__bio_split_to_limits(struc=
-t bio *bio,
- 			return bio_split_rw(bio, lim, nr_segs);
- 		*nr_segs =3D 1;
- 		if (bio_integrity(bio))
--			bio_integrity(bio)->bip_nr_segs =3D 1;
-+			bip_set_single_seg(bio_integrity(bio));
- 		return bio;
- 	case REQ_OP_ZONE_APPEND:
- 		return bio_split_zone_append(bio, lim, nr_segs);
-diff --git a/include/linux/bio-integrity.h b/include/linux/bio-integrity.=
-h
-index 49dfbbeceeccf..198fc3e0e4df0 100644
---- a/include/linux/bio-integrity.h
-+++ b/include/linux/bio-integrity.h
-@@ -28,6 +28,8 @@ struct bio_integrity_payload {
- 	unsigned short		bip_flags;	/* control flags */
- 	u16			app_tag;	/* application tag value */
- 	unsigned short		bip_nr_segs;	/* cached segment count or 0 */
-+	u8			bip_gap_bit;	/* lowest bit of segment gaps */
-+	u8			bip_tail_bit;	/* lowest bit of the end offset */
-=20
- 	struct bio_vec		*bip_vec;
- };
---=20
-2.52.1
+iommu_detected is set before PCI enumeration, and only if there is a
+DMAR table and remapping is enabled, so this might do:
 
+if (!iommu_detected || !intel_iommu_superpage)
+return;
 
+This is from reading the code (with help from an AI assistant,
+Claude); I haven't tested it on such a machine yet (but I can).
+It is only cosmetic, so feel free to skip it.
+
+Best,
+=C5=81ukasz
+
+On Sat, 12 Dec 2026 at 00:03, =C5=81ukasz Sobala <lsobala1@gmail.com> wrote=
+:
+>
+> On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+> > superpages early during boot with a PCI class fixup when a Haswell
+> > integrated graphics device is present
+>
+> Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2 8086:0a16,
+> Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6 plus
+> this patch, booted without sp_off. This is the AHCI case I reported in
+> https://lore.kernel.org/all/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJjB6ihbu=
+FLbxAJBQ@mail.gmail.com/
+>
+> The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+> superpages"). There were no DMAR faults or ATA errors using the fio
+> reproducer (30 s, 12 GiB read at 411 MiB/s, err=3D0) or with a 4 GB
+> write in 4 MiB blocks (dd bs=3D4M conv=3Dfsync). Before, large writes on
+> this machine caused fault reason 0x0c on 00:1f.2, ATA link resets and
+> ext4 corruption.
+>
+> Tested-by: =C5=81ukasz Sobala <lsobala1@gmail.com>
+>
+> Best,
+> =C5=81ukasz
