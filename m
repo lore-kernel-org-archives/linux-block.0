@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288999;
-	b=RMGxqKpkHuRRnyGi5uMEmww+G5kLjQuKPidQWHCx+Nw5SU6gQ+AXb4P/hpK+EbKBWuQz
-	 yX1wyxrFG6wV+G1YGFAAoP0zDfeLbR0dUAVrGsZJWpWm6LvePYTZGfLhSVp7e5gniaHMr
-	 0POD9qaNdMHr7PFyydXi3sRvF5tkUzRwzgqIAIR5lA+Y/BClsI5DlosAtRugwlJiV/FQ+
-	 4XSghEGw5Wm+wOn3A/j6gRc4qEabeyw6CeYiCgdeOYUGh+ESI6EbjArCOpynpthlSGK81
-	 rnrQTc2ttmUxbu7h6TZOM53iNs1PhUuDMaMXtdxHRI8bjcGQaQFuQIkPv2jwBtfZD9w==
+	t=1797289005;
+	b=uqIONdJOeO8noc0BH4xefGGikPbfV85IGt3squGANSGUaBKexUobKOXlZM9YmdexWxZk
+	 41G0vDLeThBygv9TNVp59L8jZkKAgJN3tgWY7wx97OlRquiA4cNJvLoHK/OZ/EWsoYpN+
+	 anl7j/Br2QI1vcs62xKu14KUdtBQmETWbTKA5JMCBDib4WId8pptFknxdFhPHFHq9hnjl
+	 mmOG/+6xSc4iJZKPIz1FTj836TXoGSqchW3fgPyyzpq07kHqdAzH1q4eXW/BgjwDzPkaV
+	 XXGgcIu/t7tx6ivEv1ufML3e9jU3dZK+Yv/16SSOjFlXxvBlPXZUMAZeM9S2LlV4dtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289005;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=w+zpxTSy3fXP/otqZ6dtzrC8QAo07flDorm4u2ZLYtQ=;
-	b=5N9NxcfHi/l2LGSQSGe+6tpIBnXsQdn7CUP6bxOpFvkR2/l4Vl5jngsklCvlLWD1E/h9
-	 ZPPWIDw1aoiSSg5m18LwmB+NX52Jlnwdk6aSqFRwp36uGA37+x0/1pW7VA/M+pa5eOSmO
-	 IpDDe46mnw94jilDe63ic3QZr/wGly2Kr7LRWALOaRkkFhI+4ojJnOH85a4+n+BGiTOfG
-	 UB4yJB99K4h6r7zJIwgzAMlBrol5TIlcp9dozW3YcLZUSSJw9fi1E7gN3MTcMvqBjJ5wJ
-	 zNTkGd0yHd/BDWG2jn/9QV+xaj0o17+gucrvsW1Zt5MBAhSackuhCuDrbZebQdgDVWQ==
+	bh=Dugl+iZOWMh3lysclTmw4qddy4+qTClapiuBY3aHMhM=;
+	b=a8DDf/gvIW86rJFCsS+WRzd2moGeNQG4dFJDEIhxM6Zzm3WvACwH9MmbITpJMDuwid79
+	 4duutf9u4zpnNWHGs/pVPNIX7+fQzU6dYPxSXc2HMk7ivQ71w+V6Kb7FzON5E0VCocwCm
+	 HO/KZRsltdjS7Vv6qELvmVAWN5yoIcVdQq+Ce5Wkmc7oAkB+dHVeZ+SvhJYv1iSwG3vxL
+	 wWmeek4GnGMxQpA1ViEKh0uCKWIXRZkKcxN8XoG3kadWWiyzpmbCEouOOG7b28rdcBNpI
+	 5cDmw3jOfQil7cSxh5Pe4vK2QGwZOUg2rCeyOD1hIpbMR89en65BB434rr4FlxHr08Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tng1bSJ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKtaDTDX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3572606A31F;
-	Mon, 14 Dec 2026 22:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08A3606A31D;
+	Mon, 14 Dec 2026 22:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tng1bSJ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 121C41F01567;
-	Mon, 14 Dec 2026 22:56:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKtaDTDX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DE41F0156A;
+	Mon, 14 Dec 2026 22:56:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288998;
-	bh=w+zpxTSy3fXP/otqZ6dtzrC8QAo07flDorm4u2ZLYtQ=;
+	s=k20260515; t=1797289005;
+	bh=Dugl+iZOWMh3lysclTmw4qddy4+qTClapiuBY3aHMhM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Tng1bSJ7Ettz5kSAIi1UCzxu4txoehtav02q4JZhgjTfoIsldS19qWXTQFNJx7Dae
-	 m+9SlPqOH6M8aY1nEgjJd8nEXekzfOjmAlehXjbF2RAJTjytJsAehrKzcttNi6F3cH
-	 aPi6gBcmQ1DDJtXZom2nx6namCTB4ioygz0Gn8JhzvBqMzFoMnxLjJNU1lFEF9wzQJ
-	 SJy/GZiUCnDkTq/UVGgxxLA5Q6Ezzni5QR4EzPDbLW2QX0JaY94AGE/xBolqPpJAgu
-	 MpuasBCyPYCb3PxJJaRVLgWBOz8hIHVBC2HBSLpzvPLMBF64gjzt71eNfK9zFMJ+3j
-	 8dBdhDFQX+InQ==
+	b=GKtaDTDXlpE2GdLrcoMToROq3UYUqSEdmhEL2S9GWtyS22OOxFTnP3TjdNMJ3mCn2
+	 FCnPF9cM+z8I3f25miZ/isKk0JdyJMfQEXRrd8aYiAwMrNfZzrpgRNaOpqBzsFkJIU
+	 VHNgM32VeFLqD7uBaJ1tvpPL0YymQdM4faWhT5XV0ic5FsTcPDWFL6SH0XqEVqVlF+
+	 btv2fDyxqQnkYtagWdScDWtScA/skq10NGXeiXgn4KGwmxwT3kwLkiyUHUMPkpN74D
+	 HPA5UJD44iuzrAjsRPAZX3m1QpGDmw5k4J7Rr3yD8eB5eoQCtQAbT+Cfc0zcIQJOKz
+	 cphn1kKNP/0bw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 23:56:06 +0100
-Subject: [PATCH 2/6] nfs: don't use FMODE_EXEC
+Date: Mon, 14 Dec 2026 23:56:08 +0100
+Subject: [PATCH 4/6] block: move FMODE_HAS_METADATA to fop_flags
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-fmode-cleanups-v1-2-5ca8e0129dc6@kernel.org>
+Message-Id: <20261214-work-fmode-cleanups-v1-4-5ca8e0129dc6@kernel.org>
 References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -66,174 +66,131 @@ Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>,
  Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5622; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Ic1P1o+MkfJv6R5xFi53h9wbTc4I6E1fgB0wUl5/L3I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQT47kXqCgYnWVqydomhcw7A3FnF7CVOtFoi
- MhM6iNMS5qJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0EwAKCRCOsFbVPuyx
- LbNzD/9oZuoCaxiZmT+d8l+kxDompa/20GnH0cN1lmWEWEmIdePGTF0V6FeojWjh+iZVNZa5u7w
- uUpj137Tq14CoxvVSlF7Qdxd5Wp63tTKWBzfqy4o/JJjZpjsPYTNrgZz3mLwd5JpxufVLCrJRvZ
- 82HkJjpuPiI0WZeNFcsrFcpGwX7fZWmqxkAyLlVE4p1HxGUAqUhMSRprIseHjmmCGn0/kSC2CcG
- sydL5y3BOcMKwII2nQhIk8xeW6jhsa6dlmnPqUxDsfJA5RSZ4SOY+aEK9ja2kFwfLmLESePCUgA
- x/KCx9HEB4RW8IGnisNx9lFwH31RsWaMVI72D2MmleZuL74hHxsi/MGaYlmxH5UtpLEwmqMMi3S
- K0vAHLozhJwtgnRVQ4x/pTTox/6QfYgxCI1KX0amZP8h8Mjc0MDH+5PVp4pIzrYzvrTY6FK2+/b
- J9t7jgZ/OlU15WBDCKF6z1twunuHm2/SjKEJWDzjO5L1ydfFypjZYnv1nrTWkkhE2kjjK21N4S0
- XxgGpAp/zDb7bI7Vt9n4msWbJelgDuhKarxBZwH72XmsDRy9vdtREENCAlsiApMJwvkezavrLvM
- sjViqAHiBq/hNekP6paZTz787oZ9h4+jJkYoDhEi5T6E6aawZLU71CQHnUqUWF2gJXu9gLptMSf
- aNQ5EMn6mARo15w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4445; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=JaHk+Xp/kABIfoDrRYFCZCEX3h6Wx47Q0zPGrCC1f6Y=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQWs7ML/DqjuvRJV6hBzZy03waa/47g/6hlS
+ 8J90HNB1wGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0FgAKCRCOsFbVPuyx
+ LcbGD/9HrykAmE9kwnc7yUltx8loQoPmL42tcfR3lFxNAdUmRy7eDS5RdSk1WQ0jZ5tSiOya5FL
+ 0C7hUyp6QJbfLerIzjHi+GGAnytltw/niVczwt3j9x8F6p7ECNwl58gSF3fLqI1gayJYIo6txgg
+ n9+2gsY3bfcQvqBcnTOe86KGg+4WfCFPI8ReGGYcvz3zenvVcCOAWTjZgISHY5+LQjO9qazbUDu
+ is1IWTURakUlJjZTbpSGxoLO/iCT1gbzoNfVDm7qeUR0Jv9jKSJGAtccrRJ2RAHuJ3vbMT+Uagn
+ KTYgx2EH1PTZNd23gpLeKYktPfHioMH1wtmW4VCRpZeb6b2rxP1NiKUZqwJ9PwI6Uf64b/WFzBh
+ 2BZbT+ghJKpmDM4Ls2r4L4D9BMsyw+s7LF9XVKBYRLOeM765x37qzSJH7GXC1rB7nUKFZLkLcBJ
+ rL4SzsxG/gjqGRYt6AD8xm3SABMiW40P22SuE51P2MYchqpd3nwbLT8sGRuzNHHE1tNKDTf1vqr
+ vFe1f7FzJc1oBkn/ZGSCfWNv7RdJw51X3wPexuL730KcLvdo/XT7xFDLROkY+pi9m4cxK/q35mo
+ fmMSCK1sy5ptm4SgJYeuWP66TbIMmt0oa5pIt8R+wTlxYvmLADKXKMlAEvwVSajP4r1tbDGZVdq
+ 5HYFKw5vItimbHw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-FMODE_EXEC is never set in file->f_mode. The only place the bit is ever
-raised is in the open flags as __FMODE_EXEC. NFS copies it from the open
-flags into nfs_open_context->mode and tests it there. So NFS is the only
-user of FMODE_EXEC as an fmode_t value and we can't reuse the bit for
-something else as long as it does that.
+blkdev_open() raises FMODE_HAS_METADATA if the disk has an integrity
+profile and io_uring checks it before it passes IOCB_HAS_METADATA and a
+uio_meta down to ->read_iter() and ->write_iter(). What io_uring really
+needs to know is whether those methods understand IOCB_HAS_METADATA at
+all. That's a property of def_blk_fops and doesn't need to use up an
+FMODE_* bit. Move it to ->fop_flags and free up FMODE_* bit 13.
+def_blk_fops only raises FOP_HAS_METADATA with CONFIG_BLK_DEV_INTEGRITY
+so nothing changes without it.
 
-Add NFS_FMODE_EXEC for nfs_open_context->mode. It uses the same value as
-FMODE_EXEC so nothing changes. That includes the trace output. The trace
-events that print nfs_open_context->mode use a new NFS specific helper
-that knows about NFS_FMODE_EXEC and the generic helper doesn't print the
-exec bit anymore as it's never set in f_mode.
+Whether the disk has an integrity profile is now checked for each I/O.
+blkdev_read_iter() and blkdev_write_iter() fail metadata I/O for a disk
+without one with -EINVAL before doing anything else.
+bio_integrity_map_iter() would fail it too but only after we've updated
+the timestamps and invalidated the page cache.
 
-No functional changes.
+Note that a disk that gets an integrity profile after it was opened now
+accepts metadata I/O without having to be reopened. And without O_DIRECT
+io_uring now fails metadata I/O for a disk without an integrity profile
+with -EOPNOTSUPP instead of -EINVAL as it doesn't know about the disk
+anymore. That's meaningless as the I/O fails either way.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/nfs/internal.h        | 5 ++++-
- fs/nfs/nfs4proc.c        | 6 +++---
- fs/nfs/nfs4trace.h       | 2 +-
- fs/nfs/nfstrace.h        | 4 ++--
- include/linux/nfs_fs.h   | 2 ++
- include/trace/misc/fs.h  | 3 +--
- include/trace/misc/nfs.h | 7 +++++++
- 7 files changed, 20 insertions(+), 9 deletions(-)
+ block/fops.c       | 12 +++++++++---
+ include/linux/fs.h |  5 +++--
+ io_uring/rw.c      |  2 +-
+ 3 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
-index 5af6a032f145..a5fbae20b99d 100644
---- a/fs/nfs/internal.h
-+++ b/fs/nfs/internal.h
-@@ -46,7 +46,10 @@ static inline bool nfs_lookup_is_soft_revalidate(const struct dentry *dentry)
+diff --git a/block/fops.c b/block/fops.c
+index 084379778413..1fb25c873aae 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -676,8 +676,6 @@ static int blkdev_open(struct inode *inode, struct file *filp)
  
- static inline fmode_t flags_to_mode(int flags)
- {
--	fmode_t res = (__force fmode_t)flags & FMODE_EXEC;
-+	fmode_t res = 0;
+ 	if (bdev_can_atomic_write(bdev))
+ 		filp->f_mode |= FMODE_CAN_ATOMIC_WRITE;
+-	if (blk_get_integrity(bdev->bd_disk))
+-		filp->f_mode |= FMODE_HAS_METADATA;
+ 
+ 	ret = bdev_open(bdev, mode, filp->private_data, NULL, filp);
+ 	if (ret)
+@@ -756,6 +754,9 @@ static ssize_t blkdev_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	bool need_sync = false;
+ 	ssize_t ret;
+ 
++	if ((iocb->ki_flags & IOCB_HAS_METADATA) && !bdev_get_integrity(bdev))
++		return -EINVAL;
 +
-+	if (flags & __FMODE_EXEC)
-+		res |= NFS_FMODE_EXEC;
- 	if ((flags & O_ACCMODE) != O_WRONLY)
- 		res |= FMODE_READ;
- 	if ((flags & O_ACCMODE) != O_RDONLY)
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 6759fa61b9b4..d9fd7abf2925 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -1292,14 +1292,14 @@ static bool nfs4_clear_cap_atomic_open_v1(struct nfs_server *server,
+ 	if (bdev_read_only(bdev))
+ 		return -EPERM;
  
- static fmode_t _nfs4_ctx_to_accessmode(const struct nfs_open_context *ctx)
- {
--	 return ctx->mode & (FMODE_READ|FMODE_WRITE|FMODE_EXEC);
-+	return ctx->mode & (FMODE_READ|FMODE_WRITE|NFS_FMODE_EXEC);
- }
+@@ -842,6 +843,9 @@ static ssize_t blkdev_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	ssize_t ret = 0;
+ 	size_t count;
  
- static fmode_t _nfs4_ctx_to_openmode(const struct nfs_open_context *ctx)
- {
- 	fmode_t ret = ctx->mode & (FMODE_READ|FMODE_WRITE);
- 
--	return (ctx->mode & FMODE_EXEC) ? FMODE_READ | ret : ret;
-+	return (ctx->mode & NFS_FMODE_EXEC) ? FMODE_READ | ret : ret;
- }
- 
- static u32
-@@ -2702,7 +2702,7 @@ static int nfs4_opendata_access(const struct cred *cred,
- 		return 0;
- 
- 	mask = 0;
--	if (fmode & FMODE_EXEC) {
-+	if (fmode & NFS_FMODE_EXEC) {
- 		/* ONLY check for exec rights */
- 		if (S_ISDIR(state->inode->i_mode))
- 			mask = NFS4_ACCESS_LOOKUP;
-diff --git a/fs/nfs/nfs4trace.h b/fs/nfs/nfs4trace.h
-index b5c89eeef2bc..9178fac2b2f4 100644
---- a/fs/nfs/nfs4trace.h
-+++ b/fs/nfs/nfs4trace.h
-@@ -617,7 +617,7 @@ DECLARE_EVENT_CLASS(nfs4_open_event,
- 			 show_nfs4_status(__entry->error),
- 			 __entry->flags,
- 			 show_fs_fcntl_open_flags(__entry->flags),
--			 show_fs_fmode_flags(__entry->fmode),
-+			 show_nfs_fmode_flags(__entry->fmode),
- 			 MAJOR(__entry->dev), MINOR(__entry->dev),
- 			 (unsigned long long)__entry->fileid,
- 			 __entry->fhandle,
-diff --git a/fs/nfs/nfstrace.h b/fs/nfs/nfstrace.h
-index a32c76df72db..063c013cebfa 100644
---- a/fs/nfs/nfstrace.h
-+++ b/fs/nfs/nfstrace.h
-@@ -543,7 +543,7 @@ TRACE_EVENT(nfs_atomic_open_enter,
- 			"flags=0x%lx (%s) fmode=%s name=%02x:%02x:%llu/%s",
- 			__entry->flags,
- 			show_fs_fcntl_open_flags(__entry->flags),
--			show_fs_fmode_flags(__entry->fmode),
-+			show_nfs_fmode_flags(__entry->fmode),
- 			MAJOR(__entry->dev), MINOR(__entry->dev),
- 			(unsigned long long)__entry->dir,
- 			__get_str(name)
-@@ -584,7 +584,7 @@ TRACE_EVENT(nfs_atomic_open_exit,
- 			-__entry->error, show_nfs_status(__entry->error),
- 			__entry->flags,
- 			show_fs_fcntl_open_flags(__entry->flags),
--			show_fs_fmode_flags(__entry->fmode),
-+			show_nfs_fmode_flags(__entry->fmode),
- 			MAJOR(__entry->dev), MINOR(__entry->dev),
- 			(unsigned long long)__entry->dir,
- 			__get_str(name)
-diff --git a/include/linux/nfs_fs.h b/include/linux/nfs_fs.h
-index d2c716322c6f..ea352d0c26b3 100644
---- a/include/linux/nfs_fs.h
-+++ b/include/linux/nfs_fs.h
-@@ -103,6 +103,8 @@ struct nfs_open_context {
- 	struct rpc_cred __rcu *ll_cred;	/* low-level cred - use to check for expiry */
- 	struct nfs4_state *state;
- 	fmode_t mode;
-+/* Opened by execve(); private to NFS, never set in file->f_mode */
-+#define NFS_FMODE_EXEC		((__force fmode_t)(1 << 5))
- 
- 	int error;
- 	unsigned long flags;
-diff --git a/include/trace/misc/fs.h b/include/trace/misc/fs.h
-index 7ead1c61f0cb..f6860b8a9a2a 100644
---- a/include/trace/misc/fs.h
-+++ b/include/trace/misc/fs.h
-@@ -43,8 +43,7 @@
- #define show_fs_fmode_flags(x) \
- 	__print_flags(x, "|", \
- 		__fmode_flag(READ), \
--		__fmode_flag(WRITE), \
--		__fmode_flag(EXEC))
-+		__fmode_flag(WRITE))
- 
- #ifdef CONFIG_64BIT
- #define show_fs_fcntl_cmd(x) \
-diff --git a/include/trace/misc/nfs.h b/include/trace/misc/nfs.h
-index 3146813fc4fe..aa0038a35910 100644
---- a/include/trace/misc/nfs.h
-+++ b/include/trace/misc/nfs.h
-@@ -359,6 +359,13 @@ TRACE_DEFINE_ENUM(IOMODE_ANY);
- 		{ IOMODE_RW,			"RW" }, \
- 		{ IOMODE_ANY,			"ANY" })
- 
-+/* nfs_open_context::mode */
-+#define show_nfs_fmode_flags(x) \
-+	__print_flags(x, "|", \
-+		{ (__force unsigned long)FMODE_READ,		"READ" }, \
-+		{ (__force unsigned long)FMODE_WRITE,		"WRITE" }, \
-+		{ (__force unsigned long)NFS_FMODE_EXEC,	"EXEC" })
++	if ((iocb->ki_flags & IOCB_HAS_METADATA) && !bdev_get_integrity(bdev))
++		return -EINVAL;
 +
- #define show_nfs4_seq4_status(x) \
- 	__print_flags(x, "|", \
- 		{ SEQ4_STATUS_CB_PATH_DOWN,		"CB_PATH_DOWN" }, \
+ 	if (unlikely(pos + iov_iter_count(to) > size)) {
+ 		if (pos >= size)
+ 			return 0;
+@@ -1034,7 +1038,9 @@ const struct file_operations def_blk_fops = {
+ 	.splice_write	= iter_file_splice_write,
+ 	.fallocate	= blkdev_fallocate,
+ 	.uring_cmd	= blkdev_uring_cmd,
+-	.fop_flags	= FOP_BUFFER_RASYNC | FOP_DONTCACHE,
++	.fop_flags	= FOP_BUFFER_RASYNC | FOP_DONTCACHE |
++			  (IS_ENABLED(CONFIG_BLK_DEV_INTEGRITY) ?
++			   FOP_HAS_METADATA : 0),
+ 	.init_dma_buf_io_ctx = blkdev_init_dma_buf_io_ctx,
+ };
+ 
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 687c609b0086..07a260bf9293 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -141,8 +141,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+ /* Expect random access pattern */
+ #define FMODE_RANDOM		((__force fmode_t)(1 << 12))
+ 
+-/* Supports IOCB_HAS_METADATA */
+-#define FMODE_HAS_METADATA	((__force fmode_t)(1 << 13))
++/* FMODE_* bit 13 */
+ 
+ /* File is opened with O_PATH; almost nothing can be done with it */
+ #define FMODE_PATH		((__force fmode_t)(1 << 14))
+@@ -1999,6 +1998,8 @@ struct file_operations {
+ #define FOP_DIR_EOF		((__force fop_flags_t)(1 << 9))
+ /* Directory: parked at LLONG_MAX for callers that take 63-bit positions */
+ #define FOP_DIR_EOF64		((__force fop_flags_t)(1 << 10))
++/* Supports IOCB_HAS_METADATA, ->read_iter/->write_iter validate it */
++#define FOP_HAS_METADATA	((__force fop_flags_t)(1 << 11))
+ 
+ /* Wrap a directory iterator that needs exclusive inode access */
+ int wrap_directory_iterator(struct file *, struct dir_context *,
+diff --git a/io_uring/rw.c b/io_uring/rw.c
+index fc6de4e25ceb..92e02524bd43 100644
+--- a/io_uring/rw.c
++++ b/io_uring/rw.c
+@@ -881,7 +881,7 @@ static int io_rw_init_file(struct io_kiocb *req, fmode_t mode, int rw_type)
+ 	if (req->flags & REQ_F_HAS_METADATA) {
+ 		struct io_async_rw *io = req->async_data;
+ 
+-		if (!(file->f_mode & FMODE_HAS_METADATA))
++		if (!(file->f_op->fop_flags & FOP_HAS_METADATA))
+ 			return -EINVAL;
+ 
+ 		/*
 
 -- 
 2.53.0
