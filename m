@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255492;
-	b=VWw4m8lQnqLGMbebjmOs5wK44/qqrebEZ1jrZzz5jvawCc4KN3Va/RghZsqntylGAQqX
-	 5tqY0cBU0n8v/YCpPDskot3w/INm1CCVWvKdQfcvqfIBQYtPtP+oLWN5vzAOl+ADkCrLd
-	 NpvnNDJBn3zRL2h7OdcbuWFIOwnSgpGvTeJyc7JnROcVMscKOWaWDM5Wc7DHgi7YRHU/X
-	 qqnSukRLhJJa5L4rVg6IwwEZ+ugaez5XaHNFi9g5DwuCRsDbvTJ7Zs9cckJwMk/m6E3Tt
-	 0jkY84QUbuxrvWnee6kNlETpi1RA9tSHHDPa2ondAUtN7ZgAIHJmvRzCEM3tgkv+bNA==
+	t=1797257229;
+	b=C87U/QNOxJa6VsuQbgDVprcSLYngU2b+l0Ec+3jYtvpeQCgyq4oA34bqEOkw7dzXLCV9
+	 u/8r5KhfD0VqfHmiLV8uFMjnfKEDpuo9HuY+DuwDOLW1ke/mjDoO3LXVHMv2vBO9T/U/r
+	 aGQ39D48ypGDh7QarTq1PS6sP+zkexdSjohPZcPgVTM5nrgUr5Qh9w7Sl5jZc1RMbQvSy
+	 TMp4bp7MUjwzblVO/58f9k7B/pefBRh9eFT3+7ABHpIajvOVmPPHklDzglzGpLkadbwm6
+	 OJJeL6hGA5ETIbIjVS70HnflvQJhdUz09Xpnq9LCrhrFGlfzdAnKQAdkuHHTLz+lT2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255492;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9omPZQTepG6dsK/gbSFoF1FGDtXI4QJRfbr+A4DmtXk=;
-	b=W52O7/7q5+nNaVOY3xBAaYH2IscXllZGolyCSVu6u4EPtQW6BSUHEviE1K8Hlu/7MuvQ
-	 FvXWPilTrLQCMRFM9NKQ76xJqEe7K9BQe5KtEETiz9T0pj8sgvnJGkhhNgX4KmTSHZol3
-	 Tft1wNyaElWW2OHK/7FpbemE9UpwFxRRugojRm5UkdTI6jCfEGBL15y7cyEMt5FH3z+/L
-	 SRhmBcNMw1iZL4bbO1TJfD4QpMOLjQU6+dUJF8vzrqERt0oeboYlRlcvynpZWXVXI93V4
-	 VzHWbBugnyOLD3+jmL9uedBjSS9EOi02cmz/1Vs9IomPIG2HNu9OgTX/pbfr8VJWZJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hlE0PQBSrKZM4CI5doh4iG5i3J1vfiAWqZ9SsS0jJxM=;
+	b=sKLfuvTHmX03OGHDqHILgUCtmscHTcp1JIa6D19YpVpgQANTn9a0yo2A9gL9L8/GxLye
+	 Op/RGqNb0dMKG8e5spuDK507ZWdDAEjDp7Zn2gPc8FG6OeJFTLlxkuL0N3/dh+/ioEeLp
+	 CU6RYvFijthGGJa6bY06sm2ATjgNL5V/Ktb6mY8SorDtEXwoE375blMTz9UUnSR6OuRcP
+	 WzSp5HwSwBDlXhnuQDUQ2qGe8xOlBb7Ha5k1nE6LSjC8XWFLW9+PjAJkRA9YtwXc4ja4J
+	 X6jziQzZi2E/hkhnZ6hxfL+W2HtKozeRT10R2JkZX0GJqUkSDgQEBAzdGhpobZeBVzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OYSagG7S;
-	arc=none smtp.remote-ip=109.224.244.27
-Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCLgIqtF;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA7C606A32D
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 13:38:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA7C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3473606A327
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 14:07:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3473606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OYSagG7S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797255489; x=1797514689;
-	bh=9omPZQTepG6dsK/gbSFoF1FGDtXI4QJRfbr+A4DmtXk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=OYSagG7S/yPTZg38/3w02mp2rkAlYYChhb1VOmpGWSHCjQruvx4ci6Tlmp477JI19
-	 mCW9hl3fDj/YNcnSNBZnwW5bGOKVXsQBbpLQmPWSJrLGb5fAPXPqzRZAsiSf3KxxsS
-	 5VM4fUxs+lGJ8dbUOUEzF1qPYiNcZRprEa31DYvNCK5a6rISf1m3mPfkWnsMm9zxoM
-	 RVXLNxmM0m3Rl3U2D86463ItcQX49bnlos9G/DIyX9pDBwmBxhrjoXqUaQ7t06lcrh
-	 7B1cSebQdq+Y0+dmdEXmZDM4et3qzojuZzebUzDtBhUQrDynAPqmJ6z8yadJihuXzo
-	 kUwfv8C68mNSw==
-Date: Mon, 14 Dec 2026 13:38:05 +0000
-To: "axboe@kernel.dk" <axboe@kernel.dk>
-From: contectforbusiness@proton.me
-Cc: "linux-block@vger.kernel.org" <linux-block@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH 2/2] sbitmap: add KUnit tests for batch and shallow allocation
-Message-ID: <tUCDx4Ks4BgP5e9K_Csn4a6ZDuPuf6XddHzGqjyJ0HJJXkakGCu94PCV_tB1mugKXKICYNNpVYYzOiZqCoPTOBMD9L9PGiPhEhleauEpEKM=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 89960132e6b31e59057e02d54c54d1b42d6ed49c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCLgIqtF
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-89d3a4c9fe6so209301b3a.1
+        for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 06:07:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797257228; x=1797862028; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hlE0PQBSrKZM4CI5doh4iG5i3J1vfiAWqZ9SsS0jJxM=;
+        b=JCLgIqtFd6IiGl5L4COJXisbhxrwXmERMJbj5T7+mt8KrbWPtgHjlZF9lAk6Fm6nYF
+         Ql2iNE8TUXzLeP9KzV0/3m49D2G0bLFCXj/G+DcETexaFdf2ykby2yrcpON4RZ6QJnN7
+         75bpp2akIoeYIhv/2uuAt6JvjloYRLRWr3nyhXNV3m2ssNfrHLoqs0WMQ9iNrqe/faYS
+         QmnFXWZd2jxfxL5gy8pIlkweUh/oowYcx0o+2X05csn+jdQCvYUNk70R7OY0yILGVbbK
+         UXWfD+YODsx1HLQgfvVFpvGbrav1nIaLSl8++nwTuBd7dTYIUrN5y3XwAm9vQ1iesEIJ
+         KXeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797257228; x=1797862028;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hlE0PQBSrKZM4CI5doh4iG5i3J1vfiAWqZ9SsS0jJxM=;
+        b=IYLGCa76tOJoK62cqFiC2oGrS/9Bs1QS8an+JbOkjUs17pWcy8ze2xw5/DVVWp62TK
+         EKWUp6o0Nczi5hYnW91My+0N1Rz4/VcWprttzwE3dIv5jt5XittmBANSLs4GNLhvlUte
+         9DiLXA4wNqQiPWjB7loOUIo0p7D3yTOwV/ZzBMM1RY4zN2jVzsujXBWf8rPmSDM292Jl
+         7iAInRauSrmJHrAUQwJWz96mDqcIdVKvoOI/YLrUglsMe9VxDkNM9PAmM4yamNn8+79C
+         X0lY5xIb+SFbooDlJ5E9OofALdID1icopzEEitj4jpTkN89sM38h6yctZZ1n3XTQPEB1
+         tStw==
+X-Forwarded-Encrypted: i=1; AL+hErFgLwiVvkOgc4/788vrZOlqFrXOQP55aZfZVj0Ppw16uZY2NCym6FkpdPymHpgsF5r1PZgY/rMELqoEhw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5b1+T/uueaTXtvPf5ftPL4b65RDT+BqtS/+LfsIkiCcgVAf9H
+	zNEpSpg8aLMtCxmnc4SRe0m9DJgaz96qbPpJri89K7LX9lTFdjJ4Swyd
+X-Gm-Gg: AZFdTZeUulwYUpW+1RUXEcZ03G2pnKGeQCQGNguDgn4idBMfS3GNOav7ttqOdHZOuWE
+	qz4BcqMyhLGW3YFN3p8vx63EhTFkRcQS/Vk930rdN70rfx4XZvK61qVwuhoCj+l23kCuPDzd/R1
+	bSVK6ojaFKqQXPFUTS2H0as3o9byH+6ZBcsiABnkUDqZIRxf03khCc5UA/28BX9LkySe1QgdpN4
+	4L0yoi+awFv7fcZsfnvhsUYF/YBHlvmP3hK7KicBAXHeGM4Pi3uySsMhovHZK812oehyjinmz0B
+	TwGVmJcXxqzE7eCXsEnIErJeVJOcPWyT1eLObyjiTX2gCzMc6zRyaZ2dyCHmMspjtvI5zIDxXFc
+	FG5+zPSjVab3wNMMO5NANV9M7Sup+I8JL4wTPDrynZ0tX+InQgOM6pyXqus/vGBnMdnSV6AT59R
+	H8s9J3b3Spw4s5Nht8GyZ1eG+7Eq0frInXIc2kYBhc6rFjJVB2BRL3bWhUdLCkq1YOudysBng9Y
+	4XmrtyrxBPrfky+d+GZAdOLUz8wECDhh3kHaZf8j6ofi6ikRTsa1vL+y6fXG98QPo2JBpAASW/J
+	Tk55uslxZFm4Fp2a5aK/boDk1OHLfuOadXpZRjlanT6Xxx5o58wQl+FXyufFc761Im/NM4L8f6O
+	S+esrS8Ub/O3tuS8R+VpsLCRxgqBgT+AuckYHRN5gP0PU1MoKSktQwfZXbehWgXE=
+X-Received: by 2002:a17:90b:1fcf:b0:3b7:e55c:187a with SMTP id 98e67ed59e1d1-3b8dcdb783bmr9693666a91.2.1797257227792;
+        Mon, 14 Dec 2026 06:07:07 -0800 (PST)
+Received: from localhost.localdomain ([123.116.41.212])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b5ee3ebsm50387a91.10.2026.12.14.06.07.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 06:07:07 -0800 (PST)
+From: Junze Cao <caojunze424@gmail.com>
+To: nzzhao.sigma@gmail.com
+Cc: akpm@linux-foundation.org,
+	axboe@kernel.dk,
+	bala.seshasayee@linux.intel.com,
+	baohua@kernel.org,
+	chengming.zhou@linux.dev,
+	chrisl@kernel.org,
+	david@kernel.org,
+	hannes@cmpxchg.org,
+	kanchana.p.sridhar@intel.com,
+	kasong@tencent.com,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	minchan@kernel.org,
+	nphamcs@gmail.com,
+	ryan.roberts@arm.com,
+	senozhatsky@chromium.org,
+	shakeel.butt@linux.dev,
+	surenb@google.com,
+	terrelln@fb.com,
+	usama.arif@linux.dev,
+	wajdi.k.feghali@intel.com,
+	yosry@kernel.org,
+	zhangbo56@xiaomi.com,
+	zhaonanzhe@xiaomi.com,
+	zhengtangquan@oppo.com
+Subject: Re: [RFC PATCH v6 3/4] zram: backend_zstd: use multi-page size for zstd parameter setup
+Date: Mon, 14 Dec 2026 22:06:56 +0800
+Message-ID: <20261214140656.40383-1-caojunze424@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212110548.2540976-4-nzzhao.sigma@gmail.com>
+References: <20261212110548.2540976-1-nzzhao.sigma@gmail.com> <20261212110548.2540976-4-nzzhao.sigma@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -61,222 +122,109 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Add a KUnit suite covering the batch-allocation edge cases fixed bythe prec=
-eding patch and the shallow-depth distribution:
+On Sat, Dec 12, 2026 at 07:05:47PM +0800, Nanzhe Zhao wrote:
+> diff --git a/drivers/block/zram/backend_zstd.c b/drivers/block/zram/backend_zstd.c
+> index 824174815ddf..63f133fcb4b3 100644
+> --- a/drivers/block/zram/backend_zstd.c
+> +++ b/drivers/block/zram/backend_zstd.c
+> @@ -73,7 +73,7 @@ static int zstd_setup_params(struct zcomp_params *params)
+>  		return -ENOMEM;
+>  
+>  	params->drv_data = zp;
+> -	zp->cprm = zstd_get_params(params->level, PAGE_SIZE);
+> +	zp->cprm = zstd_get_params(params->level, ZCOMP_MULTI_PAGES_SIZE);
+>  
+>  	zp->custom_mem.customAlloc = zstd_custom_alloc;
+>  	zp->custom_mem.customFree = zstd_custom_free;
+> @@ -81,7 +81,7 @@ static int zstd_setup_params(struct zcomp_params *params)
+>  	if (!params->dict || !params->dict_sz)
+>  		return 0;
+>  
+> -	prm = zstd_get_cparams(params->level, PAGE_SIZE,
+> +	prm = zstd_get_cparams(params->level, ZCOMP_MULTI_PAGES_SIZE,
+>  			       params->dict_sz);
+>  	zp->cdict = zstd_create_cdict_byreference(params->dict,
+>  						  params->dict_sz,
 
-- depth=3D1 batch allocation of the only (last) bit;
-- allocating the last free bit of a full-width word;
-- allocating when every word has only its last bit free;
-- a full BITS_PER_LONG batch request (nr_tags =3D=3D BITS_PER_LONG);
-- rejection of nr_tags <=3D 0 and nr_tags > BITS_PER_LONG;
-- shallow allocation summing to the requested shallow_depth for
-=C2=A0 uneven geometries (depth=3D7/shift=3D2/shallow=3D4 and, on 64-bit,
-=C2=A0 depth=3D100/shift=3D6/shallow=3D10).
+Hi Nanzhe, Barry, and all,
 
-These are new tests in a suite that does not exist yet; the cases
-fail on the unfixed code (except the invalid-nr_tags guard, which
-already passes on x86-64) and pass with the fix.
+This is a very interesting piece of work. Nanzhe mentioned it to me a
+while ago and pointed out that the current bottleneck is L1D cache
+misses, mainly because zstd's match tables at 16 KiB far exceed the
+L1D cache capacity. Following this direction, I found that simply
+tuning zstd's parameters yields a substantial speedup. Below are my
+measurements on Pixel 6 (4-app anonymous memory corpus, 795.29 MiB):
 
-The test must be built-in (=3Dy), not a module, because
-__sbitmap_queue_get_batch() is not exported; do not add an export
-just for the test. Config fragment:
+Metric       4K (13/12)      16K (15/14)     16K tuned (13/12)
+-----------  --------------  --------------  -----------------------------
+Pageout      3.626s (1.00x)  3.039s (1.19x)  2.577s (1.41x, -15.2% vs 16K)
+Comp. Ratio  3.967           4.444           4.438 (-0.13%)
 
-CONFIG_KUNIT=3Dy
-CONFIG_SBITMAP=3Dy
-CONFIG_SBITMAP_KUNIT_TEST=3Dy
+With hashLog=13 and chainLog=12, the match tables take only 48 KiB.
+Since most platforms where zram is widely deployed have 32-64 KiB
+L1D caches, I think this could serve as a general optimization for
+16 KiB multi-page compression.
 
-Testing: on unfixed code these cases fail (pass:2 fail:5);
-with [PATCH 1/2] all pass (pass:7 fail:0) -- QEMU run
-https://github.com/thisisforlearn/kproof/actions/runs/48776777043.
+I also noticed that if the kernel sets default level=1 for multi-page
+zstd under the same parameter cap (shrinking the single hash table
+from 128 KiB to 32 KiB), pageout time drops to 2.385s (1.52x speedup
+over 4K), with compression ratio dropping by only 0.062 (4.444 -> 4.382).
 
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
+Below is a minimal diff in backend_zstd.c capping hashLog/chainLog
+and defaulting multi-page zstd to level=1 (while still respecting an
+explicitly configured level via algorithm_params):
 
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638..322618a 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -3571,6 +3571,23 @@ config GLOB_KUNIT_TEST
-
-=C2=A0 =C2=A0If unsure, say N
-
-+config SBITMAP_KUNIT_TEST
-+ tristate "KUnit test for sbitmap queue allocation" if !KUNIT_ALL_TESTS
-+ depends on KUNIT
-+ select SBITMAP
-+ default KUNIT_ALL_TESTS
-+ help
-+ =C2=A0Enable this option to test sbitmap queue allocation at runtime.
+--- a/drivers/block/zram/backend_zstd.c
++++ b/drivers/block/zram/backend_zstd.c
+@@ -10,6 +10,17 @@
+ 
+ #include "backend_zstd.h"
+ 
++#define ZRAM_ZSTD_MAX_HASH_LOG	13
++#define ZRAM_ZSTD_MAX_CHAIN_LOG	12
 +
-+ =C2=A0This test suite verifies the correctness of
-+ =C2=A0__sbitmap_queue_get_batch() and sbitmap_queue_get_shallow(),
-+ =C2=A0including edge cases for the last bit of a word, a full-word
-+ =C2=A0batch request, and uneven word depths with a shallow depth.
-+ =C2=A0The test must be built-in (=3Dy), not a module, because
-+ =C2=A0__sbitmap_queue_get_batch() is not exported.
-+
-+ =C2=A0If unsure, say N.
-+
-=C2=A0config PRANDOM_KUNIT_TEST
-=C2=A0 tristate "KUnit test for prandom" if !KUNIT_ALL_TESTS
-=C2=A0 depends on KUNIT
-diff --git a/lib/tests/Makefile b/lib/tests/Makefile
-index df0537e..294b219 100644
---- a/lib/tests/Makefile
-+++ b/lib/tests/Makefile
-@@ -47,6 +47,7 @@ obj-$(CONFIG_PRANDOM_KUNIT_TEST) +=3D random32_kunit.o
-=C2=A0obj-$(CONFIG_PRINTF_KUNIT_TEST) +=3D printf_kunit.o
-=C2=A0obj-$(CONFIG_RANDSTRUCT_KUNIT_TEST) +=3D randstruct_kunit.o
-=C2=A0obj-$(CONFIG_SCANF_KUNIT_TEST) +=3D scanf_kunit.o
-+obj-$(CONFIG_SBITMAP_KUNIT_TEST) +=3D sbitmap_kunit.o
-=C2=A0obj-$(CONFIG_SEQ_BUF_KUNIT_TEST) +=3D seq_buf_kunit.o
-=C2=A0obj-$(CONFIG_SLUB_KUNIT_TEST) +=3D slub_kunit.o
-=C2=A0obj-$(CONFIG_TEST_SORT) +=3D test_sort.o
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-new file mode 100644
-index 0000000..8f338aa
---- /dev/null
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -0,0 +1,139 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Test cases for sbitmap queue allocation.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/log2.h>
-+#include <linux/numa.h>
-+#include <linux/sbitmap.h>
-+#include <linux/slab.h>
-+
-+static void sbitmap_get_batch_depth1_last_bit(struct kunit *test)
++static void zstd_cap_cparams(zstd_compression_parameters *cparams)
 +{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset =3D 0xdead;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 1, -1, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 1, &offset), 1UL);
-+ KUNIT_EXPECT_EQ(test, offset, 0U);
-+ sbitmap_queue_free(&sbq);
++	if (cparams->hashLog > ZRAM_ZSTD_MAX_HASH_LOG)
++		cparams->hashLog = ZRAM_ZSTD_MAX_HASH_LOG;
++	if (cparams->chainLog > ZRAM_ZSTD_MAX_CHAIN_LOG)
++		cparams->chainLog = ZRAM_ZSTD_MAX_CHAIN_LOG;
 +}
 +
-+static void sbitmap_get_batch_last_bit_full_word(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG,
-+ =C2=A0 =C2=A0 =C2=A0ilog2(BITS_PER_LONG), false, GFP_KERNEL,
-+ NUMA_NO_NODE), 0);
-+ /* Only the last bit of the word is free. */
-+ sbq.sb.map[0].word =3D (1UL << (BITS_PER_LONG - 1)) - 1;
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 1, &offset), 1UL);
-+ KUNIT_EXPECT_EQ(test, offset, (unsigned int)(BITS_PER_LONG - 1));
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_last_bit_each_word(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ /* depth=3D8, shift=3D2: only bits 3 and 7 are free. */
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 8, 2, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ sbq.sb.map[0].word =3D 0x77;
-+ sbq.sb.map[1].word =3D 0x77;
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 1, &offset), 1UL);
-+ KUNIT_EXPECT_TRUE(test, offset =3D=3D 3 || offset =3D=3D 7);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_full_word(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG,
-+ =C2=A0 =C2=A0 =C2=A0ilog2(BITS_PER_LONG), false, GFP_KERNEL,
-+ NUMA_NO_NODE), 0);
-+ KUNIT_EXPECT_EQ(test,
-+ __sbitmap_queue_get_batch(&sbq, BITS_PER_LONG, &offset),
-+ ~0UL);
-+ KUNIT_EXPECT_EQ(test, offset, 0U);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_batch_invalid_nr_tags(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ unsigned int offset;
-+
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG,
-+ =C2=A0 =C2=A0 =C2=A0ilog2(BITS_PER_LONG), false, GFP_KERNEL,
-+ NUMA_NO_NODE), 0);
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, 0, &offset), 0UL);
-+ KUNIT_EXPECT_EQ(test, __sbitmap_queue_get_batch(&sbq, -1, &offset), 0UL);
-+ KUNIT_EXPECT_EQ(test,
-+ __sbitmap_queue_get_batch(&sbq, BITS_PER_LONG + 1,
-+ =C2=A0&offset),
-+ 0UL);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+static void sbitmap_get_shallow_uneven_words(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ int n =3D 0, nr;
-+
-+ /* depth=3D7, shift=3D2 (word depths 4, 3), shallow_depth=3D4. */
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 7, 2, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ sbitmap_queue_min_shallow_depth(&sbq, 4);
-+ while ((nr =3D sbitmap_queue_get_shallow(&sbq, 4)) >=3D 0 && n < 16)
-+ n++;
-+ KUNIT_EXPECT_EQ(test, n, 4);
-+ sbitmap_queue_free(&sbq);
-+}
-+
-+#if BITS_PER_LONG =3D=3D 64
-+static void sbitmap_get_shallow_uneven_words_large(struct kunit *test)
-+{
-+ struct sbitmap_queue sbq;
-+ int n =3D 0, nr;
-+
-+ /* depth=3D100, shift=3D6 (word depths 64, 36), shallow_depth=3D10. */
-+ KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, 100, 6, false,
-+ =C2=A0 =C2=A0 =C2=A0GFP_KERNEL, NUMA_NO_NODE), 0);
-+ sbitmap_queue_min_shallow_depth(&sbq, 10);
-+ while ((nr =3D sbitmap_queue_get_shallow(&sbq, 10)) >=3D 0 && n < 32)
-+ n++;
-+ KUNIT_EXPECT_EQ(test, n, 10);
-+ sbitmap_queue_free(&sbq);
-+}
-+#endif
-+
-+static struct kunit_case sbitmap_kunit_test_cases[] =3D {
-+ KUNIT_CASE(sbitmap_get_batch_depth1_last_bit),
-+ KUNIT_CASE(sbitmap_get_batch_last_bit_full_word),
-+ KUNIT_CASE(sbitmap_get_batch_last_bit_each_word),
-+ KUNIT_CASE(sbitmap_get_batch_full_word),
-+ KUNIT_CASE(sbitmap_get_batch_invalid_nr_tags),
-+ KUNIT_CASE(sbitmap_get_shallow_uneven_words),
-+#if BITS_PER_LONG =3D=3D 64
-+ KUNIT_CASE(sbitmap_get_shallow_uneven_words_large),
-+#endif
-+ {}
-+};
-+
-+static struct kunit_suite sbitmap_kunit_test_suite =3D {
-+ .name =3D "sbitmap",
-+ .test_cases =3D sbitmap_kunit_test_cases,
-+};
-+
-+kunit_test_suite(sbitmap_kunit_test_suite);
-+
-+MODULE_DESCRIPTION("Test cases for sbitmap queue allocation");
-+MODULE_LICENSE("GPL");
+ struct zstd_ctx {
+ 	void *ctx;
+ 	void *mem;
+@@ -61,7 +72,8 @@ static int zstd_setup_params(struct zcomp_params *params)
+ 	struct zstd_params *zp;
+ 
+ 	if (params->level == ZCOMP_PARAM_NOT_SET) {
+-		params->level = zstd_default_clevel();
++		params->level = IS_ENABLED(CONFIG_ZRAM_MULTI_PAGES) ?
++				1 : zstd_default_clevel();
+ 	} else if (params->level < zstd_min_clevel() ||
+ 		   params->level > zstd_max_clevel()) {
+ 		pr_err("invalid compression level %d\n", params->level);
+@@ -74,6 +86,7 @@ static int zstd_setup_params(struct zcomp_params *params)
+ 
+ 	params->drv_data = zp;
+ 	zp->cprm = zstd_get_params(params->level, ZCOMP_MULTI_PAGES_SIZE);
++	zstd_cap_cparams(&zp->cprm.cParams);
+ 
+ 	zp->custom_mem.customAlloc = zstd_custom_alloc;
+ 	zp->custom_mem.customFree = zstd_custom_free;
+@@ -83,6 +96,7 @@ static int zstd_setup_params(struct zcomp_params *params)
+ 
+ 	prm = zstd_get_cparams(params->level, ZCOMP_MULTI_PAGES_SIZE,
+ 			       params->dict_sz);
++	zstd_cap_cparams(&prm);
+ 	zp->cdict = zstd_create_cdict_byreference(params->dict,
+ 						  params->dict_sz,
+ 						  prm,
+
+Would you consider folding this into v7 (either the 13/12 cap alone,
+or together with default level=1 for multi-page)?
+
+Best regards,
+Junze Cao
