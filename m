@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248351;
-	b=0oHGM6RYKFoEZ5ocg6b93AQUuKfCJAou1GiARBMNltfBJFjYRkxS900V69AuLoKpHDQF
-	 HKmaVM3QXk9M/1de8+8Sm/eoFVWL9bhRZmbMuiULQnuKqViJuddrH+KLovwh2x9dEPXJf
-	 XJJm10FGqR7772aMylS1XmqJS3FIP0hzM3b68BayJeciJ/gJIhxh1Ku+htM2XwG3E7HZs
-	 sGuC9wR3ePbyaR0xSDIb7trXdLQ7CGCQl11vWh2/WWlQ8VCiHx2gFEGF4olKVcaB8vm5S
-	 hJIg9b/CxhsOEsSnLqSkcvdoTDq9zx2nuqGUcmgFFdiEcW6QJNKRx51giEvzSDvqU6A==
+	t=1797248883;
+	b=5M4wGfegQDrijyV/9zKzx1CRhq3g5zeF+V5nuwB5lJ73bJFMnXmoSENz/4UEgyZhITtD
+	 J+7NVRyTlK3xmY6CaeEDg4wTBDiMska6umlps+qXn8SDe3FEEmqs6i25RLO2dI6hIUZsk
+	 ZhfZzQyh+GvvieUb+tKh16JEiqgS//+s9F7HPRXZfwbYR6HRnrkFHuepGGgiTTFVHs/49
+	 VngQwjz0Suc16IC1lnyd8k6aXkqukZInsHLWgDJaMY/PkqbapLXAKQ6RaVTEtueHgdMpU
+	 NkNvwxOL/xF62zbjCr0tlao0ugvQdQMZn5Vo5KdSlezDJEQFE8IZjfjJkqCScfq1r0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248351;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=p34euMJJ2Vy6lneWIZH0trk45wQvX7sBjVbPIEJu8hc=;
-	b=aOzJ/icgV2G752c5+legtWBemeuVr2hNVM3h1om/4qyguz3z0I+2pKJ7As06hEJd78nL
-	 S6sL1wtvxcb8udDfyMiTVjdb8tRmDmEnVSZkMkLwiF+jFCmHT+1i1Kqs0bNkm83VdxY9f
-	 DKqLh3EUyWhXw5Y1iF7MyRDmdRPw0J1sLjcwQjDmxBUPuUAqaDDNHntEEy+wN6vzRDRhI
-	 Dn+IJQbVeYe/aIjl6PX7d9vc6kVC7Z9vU8Vl51y5ZmaHRv/ckxHt9/FMHaccS2M6/8/RB
-	 6q/6GW14PvY+2xM9L5Vd1yEXW1HdGY44ihNF4hL9Wp65EfFqQnIQoprUwrVDt2x/W4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248883;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
+	b=Zt+aKoIRGWJ2hutdXXRH2GomI9IOBtTvSPZBqsUVdQ7xNj0cC8Wr453/xfCYF2Qn8ku/
+	 wA5Jv6QXCyMEVlvAXD4vvw1rR1XUc1eIgxHW91DG8cLbmN38HreQJZopPxU6CZ186glHd
+	 8AqGij90OeX5RsvCnW16WRCtXSY131jvQO3hcTyZwU7t8hKaRG33FMjlvLMUSX9EjiWfm
+	 XhcCiGj6ugg3IHj4eAAUlSRyvsakvunXb4Kl5WonVdZe68yLTEVTsbtsCCAxKsYXjFxfY
+	 MVXsy6Y15WNX87x2SPQRRhb/GUEOLU+23FNy3dpQVS4AM6GUu+td2NV1lRKNWMXXo6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ROK+gZ+f;
-	arc=none smtp.remote-ip=91.218.175.53
-Received: from mta0.migadu.com (out-53.mta0.migadu.com [91.218.175.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C94606A31D
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 11:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29C94606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
+	Mon, 14 Dec 2026 11:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ROK+gZ+f
-X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZFRAnDJVKDodbcblVtVA7LpIhWgS/59LsRA3PMcxO/o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797248348; v=1; x=1797853148;
- b=ROK+gZ+fcMQe+V3hq9126kP2+ygdUjGApiPPaBP1n2/lkuwTudUkAV4j4CEpZ65OfBzUIU59
- yXffhMw3wGVcTIdhPSv8WWjUsB+ZL0PR8gQX83QxUHPVuoZE1xED0mOkyaeCIO1K02HL8xat2uV
- +uxj0K9ktKtu9/fOdeZ19a5I=
-X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 212d90d43deacc39;
-	Mon, 14 Dec 2026 11:39:08 +0000
-X-Mizu-Trace-ID: 212d90d43deacc39
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	linux-block@vger.kernel.org
-Subject: Re: [PATCH] block: keep bio slab caches after their last bio_set exits
-Date: Mon, 14 Dec 2026 06:39:03 -0500
-Message-ID: <20261214113903.704686-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
-References: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kh2+ch3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1A51F00936;
+	Mon, 14 Dec 2026 11:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248883;
+	bh=oERasN8E3sWiy5NVH4f99gp1ngWySdzS3XfbPotJMh4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Kh2+ch3UvUn0kHXT0W81CNZ3mmyx2LioC2vsjxIBBBue9wsftWLfHzshaAotbY0Q2
+	 X5o8NK/A5S7dvE6LOMMDQQHEETWsLnU62SM1OLwjt42wISGBPjS9sJLQ3NHZhzfeJ5
+	 1SVJuoC2KK2uQWKjyOCjcOUAupUhfaRiRwebQq3PCNrIXP/IJ8/Bel0BvvtHwbd+k0
+	 Y3RltiM5GXKtC6cijA4ubhSF8kUEeR695MPsUERjR6ByeJXHjI1dE5RJdqNQsITu3G
+	 PJNRNUkWFsbPQUsXaocOHpQeGg86lCqXEn7wjqgzGnUjECVQHzhTWOjZ86Is/u1l05
+	 WnQEJut08cZJg==
+From: Christian Brauner <brauner@kernel.org>
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Huang Shijie <huangsj@hygon.cn>,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	axboe@kernel.dk,
+	gnoack@google.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	legion@kernel.org,
+	aleksa@amutable.com,
+	libaokun@linux.alibaba.com,
+	ebiggers@kernel.org,
+	djwong@kernel.org,
+	sandeen@redhat.com,
+	zhongyuan@hygon.cn,
+	fangbaoshun@hygon.cn,
+	yingzhiwei@hygon.cn,
+	wujianyong@hygon.cn,
+	shijie8@gmail.com,
+	wangfengyu@hygon.cn,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	gfs2@lists.linux.dev
+Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
+Date: Mon, 14 Dec 2026 12:47:50 +0100
+Message-ID: <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
+References: <20261201064639.811114-1-huangsj@hygon.cn> <20261201064639.811114-3-huangsj@hygon.cn> <aw6GYtXXhsLm3Eox@infradead.org> <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,29 +83,52 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2236; i=brauner@kernel.org; h=from:subject:message-id; bh=XOrxF6kpHllrM8x6h6aP1z6C8/tNC+eCoOpMD//ejvg=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH9doMHyz6t/EK2/pRTtQeO7T8qxggz9MmdUBE X68f/AcUKWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/XaAAKCRCOsFbVPuyx LVM1EADN2kK99RIsz/G/JnDLfHwiyKTRNsXW87xzTKTfbLZMhv9EPE/3Ee3VIkk9ekdNx1bRNtn 63RK1Veu/Y3KtcnFUMvuvwCD2oTGyqHeVUmuK1DugNzc2W4T1cd1io+PByiWslZK/KJXGduaoRL RYjOwuFbkA01JqToYjQFdf0SHRSmFeqknmvqFfSthm7XwXHLxtplikYhJIzr0aWbhPGdEqXj2Eh alQG0L3Y9yN/Hyf2s3u/+0cnSuW1bLpO9lTvxrKHtn+6dUOTn8RaM/eTey7058r9/7YeVWGQ5B5 NwtkAvKDD63UQqEBan9RVnH1etlhbZDhW20N2EpU0XbVksaYXMvs3uWz5cDFjTjk7f1gvhVtcur uM9E96I/vsAB9AEMDiJ17APPlRLpvs9PlUmq5WQ+dl0+DkW47MM10MWWSUNyAu9dN8xfxriv4vG WAKSc5GSLeTkxOtarma5zMG5n4JdidELBPoc+HUBo9YdrpgTyzz9rCMKSYOGKdZaPmxvinN33aL 50f5D0SE6IVbgOTwuM1i4raZtWdO6UvmpfGnw3eYxkROC8kw3QuT3uUoHLBbxCKc5MUdxRpwzRd hLy+KTUlXt4M6K4t0ylfFEzu2sQoXyFi8toCpU2TRaWDsYalIDGzbVPGee227masIuRTtki6zZp IOZgL1fe9T
+ wGWXg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 06:28:49AM -0500, Qiliang Yuan wrote:
-> bio_find_or_create_slab() shares one slab cache among all bio_sets with
-> the same bio size, and bio_put_slab() destroys the cache once the last
-> of them exits. dm sizes the front pad of its bio_sets from the per-bio
-> data of the targets in a table, so creating and removing a dm-delay or
-> snapshot device usually creates and destroys a bio slab cache of its
-> own.
+On Tue, Dec 01, 2026 at 12:36:48PM +0100, Andreas Gruenbacher wrote:
+> The problem is that in some of those loops, we need a custom
+> precondition checked while the inode is locked. In the
+> for_each_inode() implementation from this posting, that precondition
+> is macro expanded. In a writeback_iter() type approach, that
+> precondition needs to go into a callback, and that is a really, really
+> bad idea we should rather avoid. A "simple" writeback_iter() interface
+> simply doesn't work here.
 
-md hits the same path. Stopping an array queues mddev_delayed_delete()
-on md_misc_wq, which exits the md bio_sets and destroys their bio slab
-cache. md_alloc() flushes md_misc_wq to wait for any previous instance
-of the device, so creating an array right after stopping one waits for
-that teardown.
+I don't think a callback is that bad here. It's also what Jan could get behind
+on v1 (cf. [1]). That way drop_pagecache_sb() can keep skipping inodes without
+pages without a pointless __iget()/iput() roundtrip. It isn't a callback that
+does the actual work for the caller.
 
-Tracing 20 create and stop cycles of a two-disk raid1 on null_blk on
-the same VM, ten of them back to back, with the ranges taken from
-bpftrace log2 histograms:
+> On top of that, we still have evict_inodes() with a
+> for_each_inode_locked() type loop with an additional precondition that
+> is checked before the inode is locked, and hook_sb_delete() with a
+> for_each_inode() type loop with the same kind of precondition. We
+> could leave those as they are, or we could complicate the iterator
+> infrastructure to make it fit those cases as well.
 
-                                   before (ms)    after (ms)
-  mddev_delayed_delete()           16-64          0.03-0.13
-  md_alloc() right after a stop    16-32          0.5-1
+Leave them as they are for now. They look at i_count before they take
+i_lock and Jan already said that evict_inodes() is special enough to
+leave it alone.
 
-Thanks,
-Qiliang
+> So what's the conclusion: that we don't really want to change things
+> at all? Or that we want to change things towards a filesystem specific
+> iterator construct as a first step towards eliminating the inodes
+> list?
+
+Neither. Let's go back to the plain iterator I sketched on v2 (cf. [2])
+that v4 implemented but without the cleanup class and without the
+flags. So it takes s_inode_list_lock, grabs a reference to the next
+eligible inode, drops the lock again and hands the inode out:
+
+	while ((inode = sb_inode_iter_next(&iter))) {
+		/* inode is referenced and unlocked */
+	}
+	sb_inode_iter_end(&iter);
+
+with the optional ->eligible() callback from above as the only extra.
+
+[1]: https://lore.kernel.org/all/wrknznlm52ffratfpdoe3otqhkgyd45vgmvtjkixrvurwpplyu@sfpz3yiwhidy
+[2]: https://lore.kernel.org/all/20261120-mitverantwortlich-drehbaren-kantholz-241300d20168@brauner
