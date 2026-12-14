@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258082;
-	b=hP5GlfZARR3mtDEih41I0HqiIZICU2RM9AQ/MJwgdEXgXO0V5h/DUnHc3mbTI6nIbhcQ
-	 qguMW9aPOC6mRm+J7JPYSDEtDESx/IDqJvD8GVrk9DEKNFa4qccUQGI1pt7mdClOT50kQ
-	 Xn8pA5VkNvNofHdFO9MDbnGahunhJMr/lGxrrGvmZ1DNp5BDcdRcwW8Nnnqn4CXGiRdbB
-	 enyKGmkEtDELvJPLupmHk6esGidf9i+rHJ/GIG5SDq3uvqP5j3bcdsDazjsGAtFxuK3IU
-	 fFYpnNQqlAB5DdQ92WMccv9iZjFwFsaW20ehS7X7CqJToof+cOE+yIIVDhzVenvN43A==
+	t=1797258543;
+	b=4mXAfftqNth59YtwNIudAe+3L+aZfSsheAuocmigCTwmVkmPS0/Jwe1OJR8foyUSJFsZ
+	 14nGLoNcthHGA092BulEv+IoxNFzwT7ibXK1z5g3ja/32uZJPd1PPRebILHn0G0PNbCTL
+	 hRdfFzXfWGiigQjcFqRzJQNkZ9KUAfyeKebmCB7pdaCsur0MuC2zNOd9Wm7eBN2ZQjTJX
+	 dFEMZzby9jgXaGfDQITtKMPi/pCU1FwcWAA6WpE5XqFm2nn0Q3DhqvykF3sfzJLzu2wFf
+	 2u03W/xnlJ2gE+6UdnThHFIi6Uoa8hEN4kKMKJZERL2KBZ7CU3xvw6lJumM8Eq2URPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258082;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-SRS-Rewrite;
-	bh=Cs+vw80mE6z367R+prvIL3EAT4LjLBIDlPnwNykHV1Q=;
-	b=JVTr8IqNtbN+JnO8lAkcWFN/tAv5Ie2H69mzpmPEBlGAlX6FC49rVLCT1NeHLZFUbiyp
-	 KRWRoQtyZMO2Dt4FuvuwgHnWW1ELNQ0raxzDCWa5TBQ9BXQSnkhHs+lNsg063dH8i1Vfz
-	 953AawHbA9Xag/5g3j7ufZHLik0GRMPyXfpEDqjjHwznDbw+fQrWw0J40hZqrdhzhwyc+
-	 AeF3tL90/5m58PXdObDyZHqEHl3pgXDEfdtEV8m7zE3NP2FbmcmdwTpYv9QBQbjAG3PHq
-	 iLqY0RbyVzCXI874KELTkFCMLGLK+JESXmg+RRXHuAhHBf0z9yByqsCA1tHhFjLK5PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258543;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
+	b=pH22MG45ggSRGvBTCydd4NmADEvJCy+oTUTUvCAtOIDqbLGS8TM0PfB1ZkPtHlKkBirW
+	 HNzDk0L1Xfr7/g5syT/xDWCgC0Te3YZZWDy8ak3MiEgr6ldO/O8JQc3akZqe6vpxJx/eU
+	 RUPsGpRO9TA3UhNk2GJjvjKsVW6rXkzy35l8744exeAHjF0s22KTXt8+EQaffJOAwirUV
+	 n4p2ZE/CMu7ni/fJSPrj6M11+0j4Sd47j1qItjZX5njd3fRYbduU6mAvOaSITpjt8kYUu
+	 rtqiALpKt7gDiDyeRzaS29yuwRY3sivM+/7/TcJ/g5zPVllvyJza3wbGv1S2qHv7rUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=lst.de;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=47a0+xyb;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3384606A327
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 14:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3384606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E353606A31D;
+	Mon, 14 Dec 2026 14:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=47a0+xyb
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=Cs+vw80mE6z367R+prvIL3EAT4LjLBIDlPnwNykHV1Q=; b=47a0+xybjd0CS8UdMLqHjFmJ84
-	y6D3JlqNBcxA6EZH3gleCaA5MHzSmdyFTXVP3VPFicwVfni9WEkfVXIvUttuTIhYRjRKmbEb+9v/F
-	KfN3oGbiQkklWVNF5jiNDPhyT/WmRc9U5U15rjOVcE7qVP9nCiWvs90k0ONF3ZfbAjJfGWc4p2CKT
-	69o+oCpfUId4xszmgiDfRqBAzJrH5hGL9DruhT4R6RbSW06ZIWZWFWv0SfAf93mTxoGTydfmc5Dkd
-	GeueVQufuK7MyVhnD7+xspBx/K55lofSI/wjw8sEnERE9hH15sjgTDyXJgyKNZ7SEhWpfz1zUOVI5
-	siMxGqug==;
-Received: from 2a02-8389-2301-9f00-31e8-efb6-e973-61ca.cable.dynamic.v6.surfer.at ([2a02:8389:2301:9f00:31e8:efb6:e973:61ca] helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6vZ-00000007oOd-0Rxe;
-	Mon, 14 Dec 2026 14:21:21 +0000
-From: Christoph Hellwig <hch@lst.de>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	linux-block@vger.kernel.org
-Subject: [PATCH 2/2] block: allow injecting flush errors
-Date: Mon, 14 Dec 2026 15:20:58 +0100
-Message-ID: <20261214142111.405613-3-hch@lst.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214142111.405613-1-hch@lst.de>
-References: <20261214142111.405613-1-hch@lst.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895F71F01565;
+	Mon, 14 Dec 2026 14:28:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797258542;
+	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=LSi31LIYlVorxe7ExEx8fiNmETEn3OGgePUcBBFiruO1dvkwDIpTelNbeFYcxA+Au
+	 j24w1CsLSMFaCEFoB2pIso6S69JVj1hHaQDdSj26j+Vx2su5Eil5lxbBB6bfp32fvT
+	 Anat3166gitcicxnZoYlAQCpQyqDctYpvpIRFoEmW7prop8/y0E/Q6CPN02M0sh0G0
+	 e2cwrOweTg4Kl81ODLSao2Q6Q3btqyYTwc0d0z9/RhhYD1lFoj67q5ow+jSY1v3s+T
+	 UUCzFHxT/OMrAJS+OZNSpmkzZ7R0xW7u8HRtG5QYnd9K4dv67AMjRfBjXBUQg5Sxhm
+	 7YXLuS0ZmvR9w==
+From: Christian Brauner <brauner@kernel.org>
+To: hch@lst.de, david@kernel.org, axboe@kernel.dk, 
+ akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
+ Naman Jain <namjain@linux.microsoft.com>
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org, 
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+Message-Id: <20261214-altglas-stock-erzfeind-2ceb222d4c2e@brauner>
+Date: Mon, 14 Dec 2026 15:28:57 +0100
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,99 +63,39 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-Add a bit of magic for the overloaded way flushes are passed through
-bios to allow injecting flush errors.
+On Thu, 03 Dec 2026 08:43:15 +0000, Naman Jain wrote:
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") made bio_add_page() reject pages from different
+> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> with compatible DMA mapping requirements.
+> 
+> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> compatible zone device pages") allows these pages in separate bvecs.
+> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> prevents physically contiguous bvecs from different pgmaps from being
+> merged into one segment.
+> 
+> [...]
 
-Signed-off-by: Christoph Hellwig <hch@lst.de>
----
- block/error-injection.c | 32 +++++++++++++++++++++-----------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-diff --git a/block/error-injection.c b/block/error-injection.c
-index 2a027aefc09e..4abd165f278e 100644
---- a/block/error-injection.c
-+++ b/block/error-injection.c
-@@ -48,11 +48,12 @@ static struct workqueue_struct *blk_error_inject_wq;
- 
- DEFINE_STATIC_KEY_FALSE(blk_error_injection_enabled);
- 
--static void blk_error_inject_fail(struct bio *bio, blk_status_t status)
-+static void blk_error_inject_fail(struct bio *bio, enum req_op op,
-+		blk_status_t status)
- {
- 	pr_info_ratelimited("%pg: injecting %s error for %s at sector %llu:%u\n",
- 			bio->bi_bdev->bd_disk->part0, blk_status_to_str(status),
--			blk_op_str(bio_op(bio)), bio->bi_iter.bi_sector,
-+			blk_op_str(op), bio->bi_iter.bi_sector,
- 			bio_sectors(bio));
- 	bio_endio_status(bio, status);
- }
-@@ -73,7 +74,7 @@ static void blk_error_inject_delay_work(struct work_struct *work)
- 	}
- 
- 	if (status != BLK_STS_OK) {
--		blk_error_inject_fail(bio, status);
-+		blk_error_inject_fail(bio, bio_op(bio), status);
- 		return;
- 	}
- 
-@@ -123,20 +124,29 @@ bool __blk_error_inject(struct bio *bio)
- 	struct blk_error_inject *inj;
- 	blk_status_t status = BLK_STS_OK;
- 	unsigned int delay_us = 0;
-+	enum req_op op = bio_op(bio);
- 	sector_t start = bio->bi_iter.bi_sector;
- 	sector_t end = bio_end_sector(bio);
- 
- 	/*
-+	 * Cache flushes masquerade as zero-sized writes with REQ_PREFLUSH and
-+	 * only get translated to REQ_OP_FLUSH by blk-mq.  Fake a similar
-+	 * translation here to allow flush error injection.  Note that this
-+	 * will not match REQ_PREFLUSH on non-empty writes, which get sequenced
-+	 * into a flush and a write by blk-mq.
-+	 *
- 	 * Zone management operations are always 0-sized, but act on the zone
- 	 * starting at bi_sector, so match them on that single sector.
- 	 * ZONE_RESET_ALL acts on the entire device and thus matches any range.
--	 *
--	 * This can't be generalized to all 0-sized bios: an empty WRITE is a
--	 * pure REQ_PREFLUSH, and a WRITE rule must not trigger for flushes.
--	 * To make that work we'd first have to use REQ_OP_FLUSH for pure
--	 * flushes at the bio level like we already do in blk-mq.
- 	 */
--	switch (bio_op(bio)) {
-+	switch (op) {
-+	case REQ_OP_WRITE:
-+		if (bio->bi_opf & REQ_PREFLUSH) {
-+			op = REQ_OP_FLUSH;
-+			start = 0;
-+			end = (sector_t)-1;
-+		}
-+		break;
- 	case REQ_OP_ZONE_RESET_ALL:
- 		start = 0;
- 		end = (sector_t)-1;
-@@ -153,7 +163,7 @@ bool __blk_error_inject(struct bio *bio)
- 
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(inj, &disk->error_injection_list, entry) {
--		if (bio_op(bio) != inj->op)
-+		if (op != inj->op)
- 			continue;
- 		if (start > inj->end || end <= inj->start)
- 			continue;
-@@ -172,7 +182,7 @@ bool __blk_error_inject(struct bio *bio)
- 	if (status == BLK_STS_OK)
- 		return false;
- 
--	blk_error_inject_fail(bio, status);
-+	blk_error_inject_fail(bio, op, status);
- 	return true;
- }
- 
--- 
-2.53.0
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
+
+[1/1] iov_iter: Allow DMA-compatible device pages in bvec extraction
+      https://git.kernel.org/vfs/vfs/c/f66bc2d09e4f
 
