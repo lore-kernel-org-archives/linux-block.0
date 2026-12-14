@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247740;
-	b=BLMBCvB7/RfWkNN4TIrIJhMrBFBAkBR/eyS00tJTlBUOUubb4sr1bQHrOQmpEJBculPu
-	 juYDUxZmfLvpSRlWBi3wW/SasRASTr81ROxIofvxooiEZh/SBKyipFregvgktyTgWqPJB
-	 aP8pWWCBUIoJ94FVd1+3kCPY6X3ycWXfVGidYT7he+NP9l8ZTCRsNAB7X5/+1g4K5PFu8
-	 SjF1YQfDNKVAeI6YYW1ZjWRIjc/8hnf/ABif/bP5Y4lrm1V+n2GI9fQU/2pdCNQRH5tvg
-	 Phl/VnaBAQec1MneR8Rbow1aoPppMariFeIZWHUKd/B8wFXKxnzvyc/v0M3DeqfywkA==
+	t=1797248351;
+	b=0oHGM6RYKFoEZ5ocg6b93AQUuKfCJAou1GiARBMNltfBJFjYRkxS900V69AuLoKpHDQF
+	 HKmaVM3QXk9M/1de8+8Sm/eoFVWL9bhRZmbMuiULQnuKqViJuddrH+KLovwh2x9dEPXJf
+	 XJJm10FGqR7772aMylS1XmqJS3FIP0hzM3b68BayJeciJ/gJIhxh1Ku+htM2XwG3E7HZs
+	 sGuC9wR3ePbyaR0xSDIb7trXdLQ7CGCQl11vWh2/WWlQ8VCiHx2gFEGF4olKVcaB8vm5S
+	 hJIg9b/CxhsOEsSnLqSkcvdoTDq9zx2nuqGUcmgFFdiEcW6QJNKRx51giEvzSDvqU6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248351;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=qR+OwLstarqTpHkR4wL/rDMqy5q4tOHMzf99hr9h3H4=;
-	b=tajB5lYAk94F2moqTtkWWaiEKb6LUjYwkaS1FnzCWjD/ycBYX42Ld3UVBzW5r4LRtEAM
-	 J1bZd0o2DxFEaV8wNZEzHCjPLyyjsLfio7dwegS9MkuFpYotGdCBCnxacIuGysyWoDbJ3
-	 bpLw5U0HWShp1vs5fCgIqBQd5N8Nf9jEYrWbEX3y8mvTkOaQEU16k5uXRxgPGHE+j8rw2
-	 llEhbX1t+voyuuLrJYohDhmmpnOKJfr4T5H1k/hxFcLOyBnf/J0twIlxAfno7X/710JcJ
-	 zfYNZISv8ewpatk6iBIpxE9jbCVM1AT3X85a9PCLml7Q78+iHPZkeA68iPfusgc3xUA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p34euMJJ2Vy6lneWIZH0trk45wQvX7sBjVbPIEJu8hc=;
+	b=aOzJ/icgV2G752c5+legtWBemeuVr2hNVM3h1om/4qyguz3z0I+2pKJ7As06hEJd78nL
+	 S6sL1wtvxcb8udDfyMiTVjdb8tRmDmEnVSZkMkLwiF+jFCmHT+1i1Kqs0bNkm83VdxY9f
+	 DKqLh3EUyWhXw5Y1iF7MyRDmdRPw0J1sLjcwQjDmxBUPuUAqaDDNHntEEy+wN6vzRDRhI
+	 Dn+IJQbVeYe/aIjl6PX7d9vc6kVC7Z9vU8Vl51y5ZmaHRv/ckxHt9/FMHaccS2M6/8/RB
+	 6q/6GW14PvY+2xM9L5Vd1yEXW1HdGY44ihNF4hL9Wp65EfFqQnIQoprUwrVDt2x/W4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RKNRvOK7;
-	arc=none smtp.remote-ip=95.215.58.43
-Received: from mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ROK+gZ+f;
+	arc=none smtp.remote-ip=91.218.175.53
+Received: from mta0.migadu.com (out-53.mta0.migadu.com [91.218.175.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C69606A695
-	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 11:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C69606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C94606A31D
+	for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 11:39:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29C94606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RKNRvOK7
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ROK+gZ+f
 X-Envelope-To: linux-block@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2Vw+FDQBInEeEMmZLcRK9GP+HjOlQS8ar4hxaFfgM34=;
+DKIM-Signature: a=rsa-sha256; bh=ZFRAnDJVKDodbcblVtVA7LpIhWgS/59LsRA3PMcxO/o=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797247736; v=1; x=1797852536;
- b=RKNRvOK7Lp3fqAbIOul3yI9/rwDpWdj7KhAxezB971p9rhcYEX8kevsE8yaWsORNQDN5bQE1
- Q5lKtpltuviMOPCj1Ha21jl0r0qRDAsCAu+NIqCoopVEdjCmkjy53SWnp3KIE7BZ2BNqDQpfH1y
- YvF9lsb41sdzFIApC97gg5kM=
+ t=1797248348; v=1; x=1797853148;
+ b=ROK+gZ+fcMQe+V3hq9126kP2+ygdUjGApiPPaBP1n2/lkuwTudUkAV4j4CEpZ65OfBzUIU59
+ yXffhMw3wGVcTIdhPSv8WWjUsB+ZL0PR8gQX83QxUHPVuoZE1xED0mOkyaeCIO1K02HL8xat2uV
+ +uxj0K9ktKtu9/fOdeZ19a5I=
 X-Envelope-To: linux-block@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b5bb27797532cb1d;
-	Mon, 14 Dec 2026 11:28:56 +0000
-X-Mizu-Trace-ID: b5bb27797532cb1d
+Received: by smtp.migadu.com with ESMTPS id 212d90d43deacc39;
+	Mon, 14 Dec 2026 11:39:08 +0000
+X-Mizu-Trace-ID: 212d90d43deacc39
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 06:28:49 -0500
-Subject: [PATCH] block: keep bio slab caches after their last bio_set exits
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	linux-block@vger.kernel.org
+Subject: Re: [PATCH] block: keep bio slab caches after their last bio_set exits
+Date: Mon, 14 Dec 2026 06:39:03 -0500
+Message-ID: <20261214113903.704686-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
+References: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,73 +66,29 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAPDSH2sC/x3MQQqEMBAF0atIr21IogSZqwyz6OiPNg4qiYgg3
- t3g8i2qLspIikyf6qKEQ7OuS4GtK+onWUawDsXkjPPW2ZYjZOegK+e/BJ6BjZtBvI+CrjeGSrg
- lRD3f6fd33w9haJl6ZAAAAA==
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-bio_find_or_create_slab() shares one slab cache among all bio_sets with
-the same bio size, and bio_put_slab() destroys the cache once the last
-of them exits. dm sizes the front pad of its bio_sets from the per-bio
-data of the targets in a table, so creating and removing a dm-delay or
-snapshot device usually creates and destroys a bio slab cache of its
-own.
+On Mon, Dec 14, 2026 at 06:28:49AM -0500, Qiliang Yuan wrote:
+> bio_find_or_create_slab() shares one slab cache among all bio_sets with
+> the same bio size, and bio_put_slab() destroys the cache once the last
+> of them exits. dm sizes the front pad of its bio_sets from the per-bio
+> data of the targets in a table, so creating and removing a dm-delay or
+> snapshot device usually creates and destroys a bio slab cache of its
+> own.
 
-The bio slab is SLAB_TYPESAFE_BY_RCU, and kmem_cache_destroy() runs
-rcu_barrier() before tearing down any cache and again after shutting
-down a SLAB_TYPESAFE_BY_RCU one. Removing such a dm device thus waits
-for several RCU barriers, with bio_slab_lock held across them.
+md hits the same path. Stopping an array queues mddev_delayed_delete()
+on md_misc_wq, which exits the md bio_sets and destroys their bio slab
+cache. md_alloc() flushes md_misc_wq to wait for any previous instance
+of the device, so creating an array right after stopping one waits for
+that teardown.
 
-Leave the cache in bio_slabs when its reference count drops to zero, so
-that the next bio_set of the same size reuses it. Only a few distinct
-sizes are in use, each costing one empty cache.
+Tracing 20 create and stop cycles of a two-disk raid1 on null_blk on
+the same VM, ten of them back to back, with the ranges taken from
+bpftrace log2 histograms:
 
-On a 32-vCPU VM, booting each kernel three times alternately, median of
-the per-boot medians of 21 create and remove cycles on a loop device,
-range of the per-boot medians in parentheses:
+                                   before (ms)    after (ms)
+  mddev_delayed_delete()           16-64          0.03-0.13
+  md_alloc() right after a stop    16-32          0.5-1
 
-  operation          before (ms)             after (ms)              change
-  dm-delay           78.03 (77.86-78.61)     46.11 (44.04-47.17)       -41%
-  LVM snapshot      296.50 (292.62-309.00)  265.80 (265.58-270.00)     -10%
-  dm-linear          45.80 (43.12-45.81)     45.28 (43.77-47.94)        -1%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- block/bio.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
-
-diff --git a/block/bio.c b/block/bio.c
-index 0bf72f7b9f4dc..8f1b583a2898b 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -154,15 +154,7 @@ static void bio_put_slab(struct bio_set *bs)
- 	WARN_ON_ONCE(bslab->slab != bs->bio_slab);
- 
- 	WARN_ON(!bslab->slab_ref);
--
--	if (--bslab->slab_ref)
--		goto out;
--
--	xa_erase(&bio_slabs, slab_size);
--
--	kmem_cache_destroy(bslab->slab);
--	kfree(bslab);
--
-+	bslab->slab_ref--;
- out:
- 	mutex_unlock(&bio_slab_lock);
- }
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-feat-bio-slab-keep-3da66fae8c00
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+Thanks,
+Qiliang
