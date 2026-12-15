@@ -1,48 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289011;
-	b=plDDYM209oat+hc5GvEQKHZMlZjvD3S0aBJmGJQmkAWijUyh++MWgDkFsZCtUNrqZNxh
-	 pu38PheJcTUEu+gTM5AeoED9cSIBlIJq3MDAZZJt13SiGtQTzeAGJsjcDVrJ7emqniD8Q
-	 sMvSiDVf1DFIqK0tfU7B+VfiDQelLSiKR6kbtM2WqeXrZD0lnotlZWwO1kuNeDocOrYvk
-	 WUmK7V8GYy95QRjbG/v9or238gW4oKoWtgiCIf2FBVCKlKYpIAzGdpgAJh0DQ+XCI9erl
-	 DSfk6zoNOJvMsQvViCP9s6RQSZYc8niE/iByjcv0i/S2iB+uHOOA3aQszvzydwfyNSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289011;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=t2agdcwSiaPpy8UkJcBPM8DljwcH1jbZLQ3qUsbexdg=;
-	b=SP3Q5WyC7kAST0btiw+BWn9n36GJPrr5nIuTjrpfq0yKvqmarCLvwrVNNPfCztQ9rBvW
-	 8oGbxeBpjGLLCM2ylkfTOS5RKpZ02zlYKtWo+v6ui7q8iu2Qcz97oQbUp1mi7M8DLg7eR
-	 NGRPw9OblfH3nuo+3BhbdMFmALtEkA3VDCyrW1Day0S9CueASbemkXwk/Npvd+cMcmxHI
-	 60mOsiIL+t9J91Z1G8Nx7cxkYJNeLcjDw2z8vZNYEqLoEV87hYqyFBPcMQ6g0Cq8STk23
-	 45g8stWSNJyzcZtIfgCASf++ldURtUG6yAn1/+yfsUhShL7SWV0rzHcM+HZmhkAWViA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCu6F9QM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797297544;
+	b=o/HBfw2Yms/HOhXMXibxlyJWs7T7myVD094jTpBL+HhWRxX70BawGxdVYDeMyglb9Cz+
+	 Mh6J3HxPn3p9sreaMvOpPV5LWHr6N/uOn/nMeykf6sXht6F9exDhvjVCUG/bRAwTtquRx
+	 PMlZfg+63sCUN1JOSxdCT5LPkSJApefklgLq+2Mfu9ZT8CAwMBajF6a1Vx2LVyQLJQKEz
+	 d2r9biEkf7dMatBw06m1fHAykhWngpdUReHuFfBRadkaXLExElW1EeKS2dflRcxySgJ/W
+	 FK5cWkCtzC7clXTfNiBrzWyXGXk8pGtpayINxHkYuA/4CSJSrhFdgqg8J95r+/iE23Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+	b=lCaNGcNbKLHGVrX+3PiMdJV1gbaeyAMQKBj8TP7Y6AKWHDaMsOA9vQliPeF+84j3Yl3C
+	 rTn2Y+u5rH3N2U/tS6sEj7t4XQmAXPmifIhMRUhHd1PAllYPTWcdaE77wiofn0Vrg+9UU
+	 6A9852UKyinOUA0wg0WZUjx86YmSBe4Qg05ze/GjfHTKFfMEt4j+zQrWgX4litXy18zf7
+	 Acpcb5IiIsEAeHNFI7VnNre84H3w2SqtcM5Nkjr9z5vS7PZzHEsUW6zISqFUdFFpUH2lb
+	 cFCvEwlcI/xWtf5NOTBBT5b7u7XPF9JNBhrjcrtUuZuYm+T5Lx2jSgSUxgjGZpXneJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oOR/DWvR";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA007606A31D;
-	Mon, 14 Dec 2026 22:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85120606A31D
+	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 01:19:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85120606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCu6F9QM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D598B1F01566;
-	Mon, 14 Dec 2026 22:56:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289011;
-	bh=t2agdcwSiaPpy8UkJcBPM8DljwcH1jbZLQ3qUsbexdg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=eCu6F9QMylUs6WnZpk/leaVhcYwII2lvY9tAg6L8QLVu+ab1huT/Z844Hn1Y1vW6T
-	 LwwR/HM9KuzZ5TnjDDeBhSdCu7I7VEOFhiiboyRyTZL9nc3gHmeo988J1TeRkh6Rdz
-	 2qF1riLC+RdW7FW7+8oLKmatrd6mwIAbqktToBJTM0/Fzsmkm8qtNAlopX2De0lL/c
-	 eYFh0ZVZcyQxAm9h2jblUI6FYGR/QXzpcL2GSm8kxnj1ZBo1wMr4TMAfmH11cUFNqg
-	 dUnsEH8E8j4nsu8ZwxSvV23a5FBGf/2e5kTv6gPJTrZYGmbJJ8xc7uFOwYxYzZsTpA
-	 lYqPuJ/sxJErw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 23:56:10 +0100
-Subject: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oOR/DWvR
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-6806c12999fso311022d50.1
+        for <linux-block@vger.kernel.org>; Mon, 14 Dec 2026 17:19:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797297543; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GE+iujYybDH3nogbnkDKDUXioAF8nMwCPm5KyEb36DWQZOlJWcjef3rMXWvcVhqvz8
+         QTZofbPIyaYtSbT7TjbcNqCgxuZ+5p+nA870kL+rC57C2vJEY0mYHOSUMUh1n/LiCkL0
+         3nI1yAaSJF7w8PGk4aH4RTs8nFlJQJQQC1yEYSr2FdvmsuLgQNUZU2ODnlRQCZ98Ye8B
+         pnDdFneWzdEOb4BrfMQzuZkAvgmxOwZRiNnv4IcBBK44M6rNV449/pqygdwTTbhkQVR0
+         JeI5071QLOS8q3bjEyCynGIzj1oQKvfVGJaQcy5Xp9SZ5sNBqOnNGYGB4WhkF26/z2qh
+         41Eg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+        fh=uR6QABP0rn3B7M9k0fzdGvvtUa4ZmKiAlmwCT2l53jg=;
+        b=LvFBPjORvSgkVttz/aH3rsKNfsPcBOip5lcXn9lLrxmCInmBz8uF8XRqJl4sdic57v
+         V6w0EvhIYarVfuYPzI8vEmNofm4bU01odhFWxHCJYuAiLtNc2OLl4Z5OGlMyYwojP+43
+         AMQPYeCW4xR2VCEn160//OMVVOtCFuNN633Qv1ZwerBSEb/FMeLM+k2lK+WBr19VKlsT
+         mJm7dLQAKP4mT2GW4I+tHaeCxO9w5tK3TPjmxMvsO80LaDMM2Re4xeBKUOTs3azFwMIA
+         eSATAV3x9BEQhGMIhTah4LBZ3WbaNq52rPWy+ZlUX/GvNBJqFNu5OQR7syKa4TTzdDjO
+         VIxQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797297543; x=1797902343; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+        b=oOR/DWvRZ6QcetQ/pmoXa1ofW/Rh2IHK5KJitF+GbMiVbgJVU1V8L7fwG1DthWee2M
+         x9i2lVuRE/ILPbtgoc9lHZR75oW/zzLFBbcwBHjjluE0wvhSxB6mEqCDDx2o3Xs/bfGl
+         yz0j04ZeMJBECZ2IVV4e8Jb1LZ3POemVDA5Lul84GP8gb1V9IXfNN+sJcrKseG9DP3ob
+         S4PucV0tdH/d87PjLMrw0mWY1BgvPfAXuseg9yXudgFcBP7qqv0whmWmrTwqujb2Xerv
+         6uxLWjsLooQ0QQ6fsTZcvCs2dRpry2aBETivVx2V+O3vHgaL0LIc8+NKC6z+sr5aJkm6
+         CJEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797297543; x=1797902343;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+        b=Srsd7wq3rOXUANJmICslhoQuAGYiGFDp6Vt5WS2vGLR//5b+F5yqaSVjJXzWYPtXWW
+         gudxHNOeRemlnwgYb+8nt4O4nv5epdRjQ0+DFtRLdNEV+0B3BpsQo2c3h9NyjhwrWI+7
+         aVRt0EoTKfg/IHi9H5/KnC+LBCmuhcuTm2g2D90fLlE8t96M+rnwly3uekYxcvwPQGqB
+         PPQrtST0vnSn1tzfLMgC/NmbcgfloOHSuMRwbXL5103Z36w1NOdclUZBzdhIaGo95e72
+         +BMdpVOC+K9+HWnfjY2SbEeQ62BuqHRfyE+N6v72AjRHn+bWPZmpmQwjqPs905ktswv0
+         5elg==
+X-Forwarded-Encrypted: i=1; AL+hErH/ZCr5GODSC1LoMya8GeppFsfThPdBh8lsuQnDDwNU++N1m1B+36gUUtW21B0Cd56UU4AlqAeqxgMgGw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWZGjrhS94sb+JsE0iI56KpZjHTOt50VN0jZyBiCOip5glzubO
+	ZyrPoJ50V9ALoFYk23oVbWj+XexwZ9BnhwbVcdwTNdI8DVk7AP4co1UFKvJZsYvmsHbN/WZZ00k
+	INQBE7BI0pqJA1Hwwt+03ahAZON9Qoq8=
+X-Gm-Gg: AZFdTZdpMFab8iy33JTqrlZCbNczr+o51MtvdwPeoZob4ssiT+geobw4kpG+8UtAuYN
+	/Z+qd7tCBRP9K8Ol7qzcu/Moo+BijwNP3Z8yw5omfulIh7kcpEqNMlVY4Hn9lQ3RyYA9R5aMQIE
+	xW22DH2+g5ktasl3BiZJ0d2Kp5nvuEEtdMu900GKlZEav5yqc0V17lcXmOmzO3gTWwzGNvIzHIZ
+	D3zOcKALPoDmhM5EMj2LqAsyvLrdmYQ4++9gLGD7XNkhqZfH9V/rUtkvKak6yx3zmBbQkJHwLuD
+	dPHTNQkLtHYv6e+TNNfpsmhYqPbLdkE6djN1C+Avk24DhuU9hngmHl5WXe62Tq5YFpP29w8fL1f
+	P5d2CigZFc+wL6t9cS1/rs1f68u5oYd93jpRb3SBBQpPNRICO8uiHAhARpA5TyvZYPztfiOM=
+X-Received: by 2002:a05:690e:400a:b0:67b:fe86:5d5e with SMTP id
+ 956f58d0204a3-68094422c63mr303938d50.89.1797297543458; Mon, 14 Dec 2026
+ 17:19:03 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -52,238 +101,30 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
-In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, 
- Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-mm@kvack.org, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7933; i=brauner@kernel.org;
- h=from:subject:message-id; bh=8+cbnZabCIpcZ4SqDAS+4nQ5YMe1fQP0itq17BM8PVE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQZvJdgEBLNIGLlMImtXMBGnXu/TulQYeTVa
- cC4md7Wtn2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0GQAKCRCOsFbVPuyx
- LewsEADO7z4dm+eSK2+doGSiSsoepe2bvPwGI023izX5NrGHHDHzwck3o2PrOPZzi6h6M3gMDJF
- l74goituH2YwDco25ZxLHCg1UNzlkTVPjbTdZFeCVtBYTL5pLyfqwj4J44fAO5vxK4irTwC4t++
- InV9jojwPr1gv3lW59qrCZoskC9SAY8fuVxATuzgdiEg7zw7cIv7GxxM9a0pa0AEWXR767Zi/7i
- m4K/ldd2vF6Fz5d4Z3R+b+CYW+/i21uh3GUL+XXO7io7W7CcTl10kTliVOoGOH53+9S9UGwoAbf
- P6lle5Kn/jxR+voWH+eKjMXzTHHMURrpGWinVFkTZ8t7+sm/qgDX2zbhuLtssPP3LDwASnxxOeK
- Ck9zfmu4Ypemo56FyLBgEpzOZLOH7wOQ8AzmeRK8WT+jTbnnnL0GLaK/Nct8l5kJ4OPwiQI3cVL
- v1WKim1R/Zz5ovZjrwTyp8HTfpBDDnEfMHdosTiL8ZpG1QDwXkTJOB8G19lePyRTxbQFwP6nxEo
- jdsxHO1tDRohfLEzJB8e+qVBVI9oqk73SKeMpH4SfkJFbtPH8DsTGU66QQd3Kj5QuLxIO/XHVLf
- id3CJSv5b+H2fYKzUiw2CBwPx76dIONnEzk7XHcuo7eVGuH8SD8l5o1y77Gr2gvHgttB/hwZmtE
- MbqiuwpsVPV8Jgw==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+From: shoshitotitigon mami <shoshitotitigonmami@gmail.com>
+Date: Mon, 14 Dec 2026 22:18:51 -0300
+X-Gm-Features: Aa3M54rEQrb-VCP5RvShGkZsv5Enjldc8SwiVDnY0v29y4xhDojQWlaFzhwAqZQ
+Message-ID: <CAHqYfx+cVa3aCougAnDDdU3nX34q7eCfzEuogYhNGd3WEwkP1g@mail.gmail.com>
+Subject: Question about reviewing a ZRAM selftests improvement
+To: minchan@kernel.org
+Cc: senozhatsky@chromium.org, linux-mm@kvack.org, linux-block@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-FMODE_RANDOM and FMODE_NOREUSE are raised by fadvise(), f2fs and ksmbd
-and only readahead, ceph and vma_has_recency() look at them. The VFS
-doesn't care about them at all. They change after the file has been
-opened, the writers already take f_lock for them, and the same fadvise()
-calls already update f_ra.ra_pages.
+Hello,
 
-So move them into struct file_ra_state. There's no hole in there so the
-order of the most recent readahead becomes a u8 and the new flags member
-takes the other byte. A folio order always fits into a u8. Both struct
-file_ra_state and struct file keep their size. init_file() does a
-memset() of f_ra so the flags start out unset like the FMODE_* bits did.
-page_cache_sync_ra() keeps looking at the file and not at ractl->ra so
-nothing changes for callers that pass their own readahead state.
+I'm a new contributor working on the Linux kernel ZRAM selftests.
 
-This frees up FMODE_* bits 12 and 23.
+I've prepared an improvement to
+tools/testing/selftests/zram/zram_lib.sh, focused on preserving device
+state when cleanup operations fail.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- Documentation/filesystems/vfs.rst |  3 +++
- fs/ceph/addr.c                    |  2 +-
- fs/f2fs/file.c                    |  2 +-
- fs/smb/server/vfs.c               |  4 ++--
- include/linux/fs.h                | 16 ++++++++++------
- include/linux/mm_inline.h         |  2 +-
- mm/fadvise.c                      |  8 ++++----
- mm/readahead.c                    |  3 ++-
- 8 files changed, 24 insertions(+), 16 deletions(-)
+I noticed there hasn't been much recent activity around this area, and
+I'd like to know whether someone is currently reviewing ZRAM selftests
+changes.
 
-diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-index 5c5df3e74cd6..4c23d9d1006f 100644
---- a/Documentation/filesystems/vfs.rst
-+++ b/Documentation/filesystems/vfs.rst
-@@ -1238,6 +1238,9 @@ new one go through these questions in order:
- 5. Is the flag per open file and set or tested by the VFS?  Only then
-    does it belong in ``f_mode``.
- 
-+Hints about the access pattern that only the page cache looks at, like
-+POSIX_FADV_RANDOM and POSIX_FADV_NOREUSE, are kept in ``f_ra``.
-+
- That leaves flags that are per open file and passed between other
- subsystems without the VFS ever looking at them, e.g., set by a
- filesystem and tested by io_uring.  None of the above fits those.
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 01f62683a0b2..a9bf7b814d0d 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -509,7 +509,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 		struct ceph_file_info *fi = file->private_data;
- 
- 		priv->file_ra_pages = file->f_ra.ra_pages;
--		priv->file_ra_disabled = file->f_mode & FMODE_RANDOM;
-+		priv->file_ra_disabled = file->f_ra.flags & FILE_RA_RANDOM;
- 
- 		rw_ctx = ceph_find_rw_context(fi);
- 		if (rw_ctx) {
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index cf095978fad4..896ac7c75426 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -5768,7 +5768,7 @@ static int f2fs_file_fadvise(struct file *filp, loff_t offset, loff_t len,
- 		filp->f_ra.ra_pages = bdi->ra_pages *
- 			F2FS_I_SB(inode)->seq_file_ra_mul;
- 		spin_lock(&filp->f_lock);
--		filp->f_mode &= ~FMODE_RANDOM;
-+		filp->f_ra.flags &= ~FILE_RA_RANDOM;
- 		spin_unlock(&filp->f_lock);
- 		return 0;
- 	} else if (advice == POSIX_FADV_WILLNEED && offset == 0) {
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 0c95d4668370..6a1957139b19 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -1004,11 +1004,11 @@ void ksmbd_vfs_set_fadvise(struct file *filp, __le32 option)
- 	} else if (option & FILE_SEQUENTIAL_ONLY_LE) {
- 		filp->f_ra.ra_pages = inode_to_bdi(mapping->host)->ra_pages * 2;
- 		spin_lock(&filp->f_lock);
--		filp->f_mode &= ~FMODE_RANDOM;
-+		filp->f_ra.flags &= ~FILE_RA_RANDOM;
- 		spin_unlock(&filp->f_lock);
- 	} else if (option & FILE_RANDOM_ACCESS_LE) {
- 		spin_lock(&filp->f_lock);
--		filp->f_mode |= FMODE_RANDOM;
-+		filp->f_ra.flags |= FILE_RA_RANDOM;
- 		spin_unlock(&filp->f_lock);
- 	}
- }
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 07a260bf9293..8b8889b33dc3 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -138,10 +138,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
-  */
- #define FMODE_NOCMTIME		((__force fmode_t)(1 << 11))
- 
--/* Expect random access pattern */
--#define FMODE_RANDOM		((__force fmode_t)(1 << 12))
--
--/* FMODE_* bit 13 */
-+/* FMODE_* bits 12 to 13 */
- 
- /* File is opened with O_PATH; almost nothing can be done with it */
- #define FMODE_PATH		((__force fmode_t)(1 << 14))
-@@ -164,7 +161,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
- /* File supports DIRECT IO */
- #define	FMODE_CAN_ODIRECT	((__force fmode_t)(1 << 22))
- 
--#define	FMODE_NOREUSE		((__force fmode_t)(1 << 23))
-+/* FMODE_* bit 23 */
- 
- /* File is embedded in backing_file object */
- #define FMODE_BACKING		((__force fmode_t)(1 << 24))
-@@ -1206,6 +1203,7 @@ struct fown_struct {
-  *      the first of these pages is accessed.
-  * @ra_pages: Maximum size of a readahead request, copied from the bdi.
-  * @order: Preferred folio order used for most recent readahead.
-+ * @flags: FILE_RA_* access hints, changed under file->f_lock.
-  * @mmap_miss: How many mmap accesses missed in the page cache.
-  * @prev_pos: The last byte in the most recent read request.
-  *
-@@ -1217,11 +1215,17 @@ struct file_ra_state {
- 	unsigned int size;
- 	unsigned int async_size;
- 	unsigned int ra_pages;
--	unsigned short order;
-+	u8 order;
-+	u8 flags;
- 	unsigned short mmap_miss;
- 	loff_t prev_pos;
- };
- 
-+/* Expect random access pattern */
-+#define FILE_RA_RANDOM		(1 << 0)
-+/* Data will be accessed only once */
-+#define FILE_RA_NOREUSE		(1 << 1)
-+
- /*
-  * Check if @index falls in the readahead windows.
-  */
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index ab69b9930893..a58566f2ef49 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -660,7 +660,7 @@ static inline bool vma_has_recency(const struct vm_area_struct *vma)
- 	if (vma->vm_flags & (VM_SEQ_READ | VM_RAND_READ))
- 		return false;
- 
--	if (vma->vm_file && (vma->vm_file->f_mode & FMODE_NOREUSE))
-+	if (vma->vm_file && (vma->vm_file->f_ra.flags & FILE_RA_NOREUSE))
- 		return false;
- 
- 	return true;
-diff --git a/mm/fadvise.c b/mm/fadvise.c
-index b63fe21416ff..c3b4bdcc573f 100644
---- a/mm/fadvise.c
-+++ b/mm/fadvise.c
-@@ -79,18 +79,18 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- 	case POSIX_FADV_NORMAL:
- 		file->f_ra.ra_pages = bdi->ra_pages;
- 		spin_lock(&file->f_lock);
--		file->f_mode &= ~(FMODE_RANDOM | FMODE_NOREUSE);
-+		file->f_ra.flags &= ~(FILE_RA_RANDOM | FILE_RA_NOREUSE);
- 		spin_unlock(&file->f_lock);
- 		break;
- 	case POSIX_FADV_RANDOM:
- 		spin_lock(&file->f_lock);
--		file->f_mode |= FMODE_RANDOM;
-+		file->f_ra.flags |= FILE_RA_RANDOM;
- 		spin_unlock(&file->f_lock);
- 		break;
- 	case POSIX_FADV_SEQUENTIAL:
- 		file->f_ra.ra_pages = bdi->ra_pages * 2;
- 		spin_lock(&file->f_lock);
--		file->f_mode &= ~FMODE_RANDOM;
-+		file->f_ra.flags &= ~FILE_RA_RANDOM;
- 		spin_unlock(&file->f_lock);
- 		break;
- 	case POSIX_FADV_WILLNEED:
-@@ -107,7 +107,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
- 		break;
- 	case POSIX_FADV_NOREUSE:
- 		spin_lock(&file->f_lock);
--		file->f_mode |= FMODE_NOREUSE;
-+		file->f_ra.flags |= FILE_RA_NOREUSE;
- 		spin_unlock(&file->f_lock);
- 		break;
- 	case POSIX_FADV_DONTNEED:
-diff --git a/mm/readahead.c b/mm/readahead.c
-index 6e5563290287..2621e5bd90e1 100644
---- a/mm/readahead.c
-+++ b/mm/readahead.c
-@@ -578,7 +578,8 @@ void page_cache_sync_ra(struct readahead_control *ractl,
- 		unsigned long req_count)
- {
- 	pgoff_t index = readahead_index(ractl);
--	bool do_forced_ra = ractl->file && (ractl->file->f_mode & FMODE_RANDOM);
-+	bool do_forced_ra = ractl->file &&
-+			    (ractl->file->f_ra.flags & FILE_RA_RANDOM);
- 	struct file_ra_state *ra = ractl->ra;
- 	unsigned long max_pages, contig_count;
- 	pgoff_t prev_index, miss;
+Could you point me to the appropriate maintainer or reviewer?
 
--- 
-2.53.0
+Thank you for your time.
 
+Best regards,
+Ciberspar
