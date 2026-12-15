@@ -1,100 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357903;
-	b=fQV2YBQ1eYruY0zWTWBREH2MYCS+CcAvO8g/tP336GGCJtQJtF6+CZoVzkF3V8E+vMRG
-	 vcZ8ez1EFZw2htgXWI632IMMHIEckTu7TbzrAiy7CiA6aKnBt10CpbX4vgAsVHLaoZwY3
-	 LEHS5tn12aH5QZi1pNKib5JmIDidUwr+PHxeIaC332j5H29xJrxXYo8RxdQ8BMaxAyU20
-	 GoknltnYsG2GwrwcIAoZHjgduAbcq+uz7LfeG9CB/gdjHSZp/Dg13JnUrt01J/qTiDnDn
-	 ZZv8PkGQj+tEaf6vE+ayQ+c+lb9TZURXLLt/+w4bk1TXKgYKhTovUWmpx6qF+FgKK4g==
+	t=1797358179;
+	b=gOyIY1VWED/azIqu4eOYw1fgMFM+tiL9YtT06ns4lzfA95zLCCKmReKJJUwqjjAA5iBo
+	 SwtzOZ1UTrMOixhqHIJvLxmh4W1l0EGhgYlubkJaq+0MJimkrk/GYyNR9cK8MKDq9/1xF
+	 YU0uaFZhfK9hwYlA+mxLrgHsd0jPDOIEHEoylI2TImSMWMvIrD4in6sbLceYDpy4/bfqV
+	 a2xUEZM/1HXHzs/0r1nh26SIhwsWmXgQrmEhBkgY4H4Z1i8LrXVAuGuSoJL54zgMzyu5B
+	 V/FCsUVRC8vZaHVZ2O0hIMv36iPabsMk1dZSFtlqZZjiMhpMLRt5o6QyxEIkO0pMVzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357903;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Pcjatc9Vtz+SrKxrnkk8SqJicLdqHyMG+o45js5f1A8=;
-	b=WResDO6rrNv0jnwRGpgblv0hlElf/rTeUpr9rJ90BlafMa5l1ODaqyStxmUYQQ9J+nmL
-	 2TUOUaGqgz0927jJR+t8sGhXluJBzPZBuk/9+e9jUUqmQVUVNACyj/cXOT+BAzKBiFm7j
-	 k99qwKuPj1HmRxaTTLuLOIiWBzcRyxxsHi64UMzCCJChDHVsrrpMvUKirM46KVR86Tzc9
-	 q3JFv2O+eIRpxREyo7Hqjs2Qreh1YLwPkO03gw6M7s6xjtbHkEkkp6Blzamuk066a5xx+
-	 aN64Q1wwSEMpufjJ+iL2NtjPRdkfz6Y614oD+GfvPBCiKkW+jNeLRyvR+OlXgZZeUOA==
+	bh=iijPgKzU+ysXSYp+1VcaD4TkZoUymk78ll5VyPHuEvU=;
+	b=4Xcnfd/8d0KFNRNR98Sj+KkHWQDzKY+a6OF1+vaUa9zW9SnGjhe7Y7lU/OsFzjRAYVLR
+	 POwMbnqXvIGvLsN3wk5grSXBBgIK5NK6GHi7JkPF5ERkSqNPFsBwffNAPdH54itryNBDf
+	 /nu4TNsPKIMo0TdBEANZ7P9Mu5BQWU2jxismolVx3Bz3H+53acLog3DdEOWJ6UJItUv/u
+	 Q8sZme20I7H/0i57J7+7+wEK3X6y6ovTHcH7ICN160hBCC5/cVlgDnhkD7UCf7IsO5XWF
+	 r40DKgD6cV+zuKNmHJTNapL9pwzPAOX5GpTtwm5zhbTlnQU8eoEdrmg6Wcn5BJ8r+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yk+V2qWQ;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=wTtKd4Sn;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236EC606A32E
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 18:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 236EC606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E5D606A31F;
+	Tue, 15 Dec 2026 18:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E5D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yk+V2qWQ
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-483c607ccb4so562094fac.0
-        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 10:05:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797357902; x=1797962702; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pcjatc9Vtz+SrKxrnkk8SqJicLdqHyMG+o45js5f1A8=;
-        b=yk+V2qWQ2bQmLn+c8nGF1CYM/gcotx6dfO/NV2CQJyZG8OVio1C2++thirX8LvzeMJ
-         ZOAMAjQkZfUi4RRfxUN4CsbvF/PsOfaupyjYn3gyKawz/Zv386KFtE0Ry3/v49jqHUym
-         cLCTL/NSQCLmAEgYg/XZxoMIklkEPeFt2TVT6ZDD2akR/LJPnypzTfNle55P3iTXe3XU
-         tCm0b1wffVrgMItpBrP2Zv2/INugb34onKWi7JWPpZNiSHv7qIkdYOTPlUdosZjCsXMD
-         dEtZQTkilxXbbrBlHjKFepPT6XqG4/iA/b1NUWHc7557OyzOcA8yz7/xBXzhNrKXH/XP
-         njNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797357902; x=1797962702;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pcjatc9Vtz+SrKxrnkk8SqJicLdqHyMG+o45js5f1A8=;
-        b=wJ8DGYQaWKPZhdEgfz3Je43GBa+G+6svnzQlmHtBMEKq2DfgBcOo0+5/ea93BeLcEq
-         KqXmHBm/3cB0EY/QtqcWIRw1ijiexaA8e+jSvpWzXUGiP3uQvyVduLDftKU0fVd0jbwx
-         UazdMt4CwBlRzGzLg1yFW/dnU0vX+4QsZEAsLHlUbkscH6U2K6sIAFvHYJSXXiduN74F
-         QmevxqJ8yjr9GV5YT69Gkmby1nq8E3aGIJvb/7chUouzvzmTn5Z0kLplDs/gS5G+/jpG
-         4Cip1K0aB4aJl3i8ZgH2T4HpVReW21lbo+kWZLKamB8m/w5i9xG+Za56cCYYTGN8DCoX
-         r5fQ==
-X-Forwarded-Encrypted: i=1; AL+hErECmlU1zl9ZBdiRghI+J/t+0Qw6JRKbCQQOvv8gm6GlHiBJlPfsgpA48BmtuLX772p2fcMkZRnXF6CF6g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFW0wkpErsOmjrwq53dWnl07aUBmhmOUbtcSAA/qTmJe/GTp1fW
-	4dc2M8pM3l6G8a0RUGsQPPDo8d6fYZuGwVOiMrYgIOj9KkJQEveOqcqh
-X-Gm-Gg: AZFdTZeJXI5+To02uGJuYe2gkyXzN0bbM8Ct/dhemvQwvVRVpO2EL8mpT+Qo8xxcuVl
-	xp81qIwP/xN79jCQ3NS2TxXkiec2hPSEwWt1cBVoMCI7PLEDGwoHfG5BiwdGVbrJU5GzGwTFIMq
-	H85v3OBqXEssT/rFXD3G+Ye3bXnW4ZHrPJNharh+MEkcNmV4XjQE1LJTkxXViTNT6JvSBV733si
-	iZrimDdPRsB4jyXL73STiilciL/lnEL7VNWfW0VBPTzfOfzXHbV9rq2oR885tJQTEeeKbOXjr/0
-	TS9+MlHw7BBLaSJforrvJT9vm7KWa3B00jooyTn5dz1Ug8yqICbUfh/7MfqWZwGAb0Eh1k4lEro
-	TPS4mU/tK5oO2SKOzoVPOBtUrHboR6Btgkv77naPH3daOm+qpMLIWB0HK02SnL3+hxkTDGZC7Yt
-	ksKq6u2WX1gz4n91FvOQaUhFuk0cH5QQtD8xTiAfyZsRVTos+prI+HCOmGlCzOgBfDcvnzELqAN
-	KdCkpALe+UAU/Lm8YVQaWlpdz/hKJfIo1qAITnmE+Xi4zpZXqaEwdQKDf00xhdgkveLO8YMR4no
-	SgdMyNb76fQzioTNgd5JyS64707FkCB85EcTwIR60xnEFTHj2O1illBUriO46Py0KzSSSUq0XYB
-	FwD5FBNpF+yC8wgDxvR6xiT6LxWbbKy2PkHVhP9cV7ffZaQq/0WvWAOuvV+F4jnRMn6ncrKA/EY
-	3wG5R/ZHLui68DbU25DQpJjmjYznGR7En/Ow==
-X-Received: by 2002:a05:6871:d216:b0:4b9:7bfe:14b6 with SMTP id 586e51a60fabf-508c2a54ff7mr353709fac.17.1797357901878;
-        Tue, 15 Dec 2026 10:05:01 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1810asm2066959fac.5.2026.12.15.10.05.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:05:01 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	virtualization@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] virtio_blk: set up the queue locks before finding the virtqueues
-Date: Tue, 15 Dec 2026 18:03:59 +0000
-Message-ID: <20261215180458.3089298-1-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=wTtKd4Sn
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jplSK6Y21z1XMYJp;
+	Tue, 15 Dec 2026 18:09:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797358176; x=1799950177; bh=iijPgKzU+ysXSYp+1VcaD4Tk
+	ZoUymk78ll5VyPHuEvU=; b=wTtKd4SnJYsFTZk68/9wh0A1BS1QU9Hd81RHA0Ae
+	CgZvSQbbjjzb+8fBAf4dMDhKjZl1azYZh+LiPbWdA5JO/CiNQVJncGvPkZxiZnum
+	59KMQX3Q6LFs6EVHhqtZgUH3gsmcMKGv2dRcScj71CQD0BMh0tPUeKYkYrXOYreR
+	KTikQOPyjSR685yBWgG7JvVI8zaqTf/40WVhN30ErougFIs5XMkVawlHu+OqLRO4
+	vjOKSAHBys/37Ew3/t74/nPyE3Fn5zt2SDT7HfpPB8ByOoCSjGWAdZLm9fJa6FRE
+	2hgIEX981l7QZhfW1RoYzU03tWkotgz8x4dOt/pEidfQTg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id XQB8JMUa3Dfc; Tue, 15 Dec 2026 18:09:36 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:e96a:9afb:b8db:9c4a] (unknown [104.135.182.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jplSJ2V3rz1XM6JF;
+	Tue, 15 Dec 2026 18:09:36 +0000 (UTC)
+Message-ID: <42d03a12-1d75-44df-8a02-1e8554d819c6@acm.org>
+Date: Tue, 15 Dec 2026 10:09:35 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,87 +70,38 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] block: partitions: avoid overflow in the end-of-disk
+ check
+To: shao.mingyin@zte.com.cn, axboe@kernel.dk, linux-block@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+References: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-init_vq() initializes each queue's lock and records its virtqueue only
-after virtio_find_vqs() returns, but the virtqueues are live inside it,
-and vblk->vqs comes from kmalloc. A device that sends a used
-notification that early (the spec forbids it before DRIVER_OK) makes
-virtblk_done() take an uninitialized spinlock and pass a garbage
-pointer to virtqueue_get_buf().
+On 12/15/26 2:46 AM, shao.mingyin@zte.com.cn wrote:
+> diff --git a/block/partitions/core.c b/block/partitions/core.c
+> index b5c59b79ca7c..ab9aa8da3b03 100644
+> --- a/block/partitions/core.c
+> +++ b/block/partitions/core.c
+> @@ -547,7 +547,7 @@ static bool blk_add_partition(struct gendisk *disk,
+>   		return true;
+>   	}
+>   
+> -	if (from + size > get_capacity(disk)) {
+> +	if (size > get_capacity(disk) - from) {
+>   		printk(KERN_WARNING
+>   		       "%s: p%d size %llu extends beyond EOD, ",
+>   		       disk->disk_name, p, (unsigned long long) size);
 
-Initialize the locks before finding the virtqueues, and let
-virtblk_done() use the virtqueue it is given.
+Since this code is modified, how about caching the get_capacity(disk)
+result instead of calling get_capacity(disk) twice? Caching the
+get_capacity(disk) result will add protection for concurrent disk
+capacity changes.
 
-Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per virtio-blk device")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped write and run this reproduction test.
+Thanks,
 
-Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
-KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
-change posts a used entry and raises the queue interrupt as soon as the
-driver enables the queue. Without this patch the guest crashes in probe
-(3/3 with one vCPU, and once more with two):
-
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000009: 0000 [#1] SMP KASAN PTI
-  RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
-  Call Trace:
-   <IRQ>
-   virtblk_done+0x199/0x2f0
-   vring_interrupt+0x204/0x560
-   ...
-   vp_modern_find_vqs+0x7f/0xd0
-   init_vq+0x425/0x8b0
-   virtblk_probe+0x464/0x1eb0
-
-Here the stale vq pointer happened to be NULL. With the patch, the
-driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
-the guest keeps running (3/3, and with two vCPUs). Without the QEMU
-change, both kernels read the disk normally. A W=1 build of the file
-shows no warnings.
-
- drivers/block/virtio_blk.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 2b462005cdb6..449aadbf854f 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -366,7 +366,7 @@ static void virtblk_done(struct virtqueue *vq)
- 	spin_lock_irqsave(&vblk->vqs[qid].lock, flags);
- 	do {
- 		virtqueue_disable_cb(vq);
--		while ((vbr = virtqueue_get_buf(vblk->vqs[qid].vq, &len)) != NULL) {
-+		while ((vbr = virtqueue_get_buf(vq, &len)) != NULL) {
- 			struct request *req = blk_mq_rq_from_pdu(vbr);
- 
- 			if (likely(!blk_should_fake_timeout(req->q)))
-@@ -1025,12 +1025,14 @@ static int init_vq(struct virtio_blk *vblk)
- 	}
- 
- 	for (i = 0; i < num_vqs - num_poll_vqs; i++) {
-+		spin_lock_init(&vblk->vqs[i].lock);
- 		vqs_info[i].callback = virtblk_done;
- 		snprintf(vblk->vqs[i].name, VQ_NAME_LEN, "req.%u", i);
- 		vqs_info[i].name = vblk->vqs[i].name;
- 	}
- 
- 	for (; i < num_vqs; i++) {
-+		spin_lock_init(&vblk->vqs[i].lock);
- 		snprintf(vblk->vqs[i].name, VQ_NAME_LEN, "req_poll.%u", i);
- 		vqs_info[i].name = vblk->vqs[i].name;
- 	}
-@@ -1065,7 +1067,6 @@ static int init_vq(struct virtio_blk *vblk)
- 			goto out;
- 		}
- 
--		spin_lock_init(&vblk->vqs[i].lock);
- 		vblk->vqs[i].vq = vqs[i];
- 	}
- 
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.56.1
-
+Bart.
