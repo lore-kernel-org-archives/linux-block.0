@@ -1,116 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797330806;
-	b=aJbob6I6MEizUzHxYfy0EcwQSK2YOjWa9zqPDcsMJzDT7/Cb+y/bYbZStSYXZoIAB7yv
-	 dTc78ruk8WnDgaW2oVIDsudDzMgpOmRRGT6HFF5SEwVNmLy3QMcbfd57MDfiOgdh8jgA5
-	 7IeZnvSJwxpYpsbVAbQm8dSdMXsJPNCW5IQcE06dqF5/bcZ+E29wl9G24Bzeef/Xoauuv
-	 MWQjQcSgsBGFKQQQta/9hW/ZGP9YzTX0GFJMWzphqPUeYQgMtKZ8sF5db4EbcZd1QJpGj
-	 DzKm5Rdydo2cvBmWd6mrmuKCaMb2mTHcQO+klVe6wVcAtzlLuygOFPzfmmF0jcGmWLQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797331239;
+	b=cyHsMZ0jvUVF8sJqEFcGL4TjzUh5lfV+AiI+PNf/tw4mCo0DbiNGMIESKnkS5/KIs/MD
+	 bMFNSbIRQJcN8eBlzGgqlfQbiJg3z/VnQLMSxOZr8vRYScXhmDWX2QhU1hp9883+4D333
+	 +U0ZBIqtmRTRZ0AHdI1LdLr4J/hZ0P4+qGwuPOd5hh+l0vLbMkfCxuTBLAsnmJhLbpKKB
+	 nqBukq+/2CFqTUkc+6TNIgQNE/gu7w1qqRKorQk0WKSkQV3DyzaFd2XhMxloef9vH43Aj
+	 R1gcCEZtwc1MjwqTpcMxRJh3jUcrNGh5kw3tuYQafLIr+kByeObeq6D68PrGQtb9XLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330806;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Dmd087bZdAOrIoSkD7SXJAxJN7NDbbmYtrtj4zmYTgw=;
-	b=irEJdGEtDcJp5AUNmDZaXK4hq4ACiA9SxCe2t4E0G8wGLh1huPPD8LFhLOKVhGs2GEvB
-	 5qYm9eyjlpx5qlYIWCkZUaooDZSfMSsNK/oxlbMB4HWffS95Jbw7fFuKCPQy08PGalUgK
-	 fjYPiHZ0IS7DIze+4GWMyYTwM4HHXhdCRbc3+uaHuf2pE0qYvh1LEQXEzUR8FubVd8NVW
-	 LTkAGP2/a21kHh2UuQNTwW9rzdPHuXWG4oh6xJA+Wi6iwCIHoM9ohoosueX4P5aFvmBt6
-	 zT4agEr89bcf1BQqX+sjfr99BCh2tp0rgNt9nltXctZGUonMS4ylKmRQVVWer2ZbZSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L04OL+vGei+17xhlDx6CM4Ow+CU5zSUPAUrppaT2nF0=;
+	b=cwIJVzLNfnSqP6MQnxhLHvY1sF/N/J2Gih0gqs3cKzLUcwYCy8epHFEcOjQK9BNi8T+k
+	 RxJfE8EkBSznX1R6EBl0/0kAg7pEo2HS8GOZ94Xu5hUIaJUS1EgcVG0p/iW2jUI01BIRh
+	 ceWWY89piPtXy1PXHMc+3WMli/hBJuDzY0SzaB2DITAu2yPcCHdxeIIGd6yHRavoWJm2D
+	 IV6fwmHT/SAouCUKhoMsipaFSckvMa/fUsKSFEG4Lh4ymabpHEYekhdDUt5azFBXhpJjs
+	 5fAs27o/qqIfXnFBvp/aFX40TuhYTCUryDQEG3+chhcXsbBSb0AeaHnRGlF3CEdkufA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=q3zlLWMp;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=M0Ge9li0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.153.141
-Received: from esa3.hgst.iphmx.com (esa3.hgst.iphmx.com [216.71.153.141])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="Ztta/d7g";
+	arc=fail smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D19606A31D
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 10:33:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D19606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90590606A31F
+	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 10:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90590606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=q3zlLWMp;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=M0Ge9li0
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797330806; x=1828866806;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Dmd087bZdAOrIoSkD7SXJAxJN7NDbbmYtrtj4zmYTgw=;
-  b=q3zlLWMpdik81VZmFlMHINeMg/8lSnZEOe6z87X24ajP06nXOXAUs42j
-   r41kaSfcrigI/uOMPZIY/SUE2FTWnSblJu0nFIJ6JwJHVI5kJG917OX2C
-   fM2ce0SM7LeBci6xTbV5oiPNt6vcf4S3c5VB8iF+PqBOzoxnmcg3hgoDb
-   OoB98HfubWS8vEUYGRoG5mZgMhjZkv9WXQw+aHVjSOmS41IxVnXP97Q74
-   O2kXgxMCXG5OUHPnbaa69NewMsyMBQaMFCBlbF7YX/zB5bi73W4sIXaFR
-   KJoQqt7T9vYIDWsYPRzF8Cwk8oQwk6dL9hpyx15zjUy8MLSNLrTEZTe+c
-   A==;
-X-CSE-ConnectionGUID: IxunGumjSxeOX8U2CRSFHg==
-X-CSE-MsgGUID: yiw2He/BQJapYcNmVejDCw==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794844800"; 
-   d="scan'208";a="163366727"
-Received: from mail-southcentralusazon11013033.outbound.protection.outlook.com (HELO SA9PR02CU001.outbound.protection.outlook.com) ([40.93.196.33])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 18:33:25 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xDwWRkBjsavJEEhOqJbGFTr89e5Vl7d1Bj0lWDQ68PmMAUXczFhfNWb808PSlDK8VeVWC+ctQI2oFDPDS35dNbgtpekggDIdwvXRNMb6W4PXCYjkTAu+6aJrdsONLNAroPH7HKL2TsTJy1jnBQ+nOM17dg83zC94EDMTGKgJvvWuQwTNBV42BQ5zABjdvkkJZpfdDniKlLY6qxpPzmQlm02ykdVms8pzste3ICaqQBPi+cQVBNAY7AkKr99dsSgVkz8KJH5uc6JI5lAeHJ+lwt20HANAKR+4GH1tapqXKWp1Dk8by/Pwfa3GVvFCE/AJi+wLlPlJNaPsBJctK+kizA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Dmd087bZdAOrIoSkD7SXJAxJN7NDbbmYtrtj4zmYTgw=;
- b=E14ZdKS8KzHaJhnK2Yg8JKGFvSCHfaf7KIgUKD7gTfU0MUvjReYCuowkLYr/+ANqyU8X96z1iaqEDB/Hxgam2duTc68oEmkSoFbTg5fBkY7VvA031aZ1egPR3aR5yAn7P6OU8U40RrWvIBvWAJ5/C39d78dCq5/xi6CLKzYJyG8WNY7cH71lVZjUyAcXXtFVZ6s7W7y+r4FU6lG1lRax98vRolGzf1ram+1r9HbdBQb9DChLzIECyhC+qYQqmo1Cbwh+18kbuEyLbgpPegzaHAiQxKe0JvVqRIC0EJETI7ptAK2n2NiQvkihFheCKXdPLqTgCwuQSN5nDK4yPvtorw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ztta/d7g
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so563467a12.0
+        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 02:40:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797331237; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iDDLbkn3xsT8x10bkKs1uHF3nVf4BsUvEC8EYwR1liBHmcnycMVBreYALFC7EPBlUq
+         J1dMLPBDEFwdF0Ira4nI4hEJX5MxpLc18AN6BpW9+CcS6nQ1JgP3lZoJ21bswW/dhtB2
+         EYD8mNAZrVNhzQMLI32OUI38U6lMh3WiuTxhq+AOB2SkmVVmhD6qxMAKiTYfUB6bXBUu
+         uIhJafQhIZlaPwcbAHalHs+69I6+nJpe3cPN7YYmdFJl7vOZPrrYdqA4HvWRziPgHYuf
+         /SsT9hR57crYlXEr5QM8b6fJw3gqy++M4cICWzSo/rGkEaDGZzj1HLYLXbS80FgMc/lc
+         ouGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=L04OL+vGei+17xhlDx6CM4Ow+CU5zSUPAUrppaT2nF0=;
+        fh=jnW0kYRuemEmjIv00AfqVaJk7VORgNFD1vP7Wi80Zx8=;
+        b=qUvx25GFnK8EvagFaIbS+vqIukIaFggkMX8krBxMIcs6OZfr5uTnARGAytj2mrK+b2
+         HIGjy0YUOryJT3ct9BBZCxWFQ6wNDI+iCI0G13ErrRUnDEBHVqR+TOO1v3y4qxV9Po4j
+         KDy3G3V9lzcNf8T0OcFmPGpvDECMCaQrFDc9X0eKnjzKA4JM+NJIzEJsoSRPpQTQC7F3
+         LgdOaV2jTAcz9cnc1TnfSUvNp1O2DJLiJBavXTU27iAD+/FxHhK9y4Ue96TpH6b6H7cY
+         TvUTQ3UUc2BWLNSNBVsd6gQEtWejlSA/aGU778kTtjBTU8d3mOQvf9nJU15bQa9osSrN
+         whXg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Dmd087bZdAOrIoSkD7SXJAxJN7NDbbmYtrtj4zmYTgw=;
- b=M0Ge9li0oLMXXTUMEWQnMzVwr70xVFaJBdRW5fJ2A7IQj0ZJAn5uEO1dyjPJiQx5iqURR0gi7gJqFR8t5sLhB98K76lxmUI6qVI7F5X33y6KfeM+W0G90O6wtnIPpJShklM138NJXwCYB30XfuqBKMkPKTBmk4DcyeXT7UYwXiI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by DS0PR04MB8599.namprd04.prod.outlook.com
- (2603:10b6:8:128::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
- 2026 10:33:21 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 10:33:20 +0000
-Date: Tue, 15 Dec 2026 19:33:14 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Cc: linux-block@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
-	Damien Le Moal <dlemoal@kernel.org>, Chaitanya Kulkarni <chaitanyak@nvidia.com>, 
-	Niklas Cassel <cassel@kernel.org>, Hannes Reinecke <hare@suse.de>
-Subject: Re: [PATCH 2/5] blktrace: add iotprio recording test
-Message-ID: <ayEXKYvUpHcAuYWm@shinmob>
-References: <20261124135016.153657-1-johannes.thumshirn@wdc.com>
- <20261124135016.153657-3-johannes.thumshirn@wdc.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124135016.153657-3-johannes.thumshirn@wdc.com>
-X-ClientProxiedBy: TY4PR01CA0106.jpnprd01.prod.outlook.com
- (2603:1096:405:378::13) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+        d=clyso.com; s=google; t=1797331237; x=1797936037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L04OL+vGei+17xhlDx6CM4Ow+CU5zSUPAUrppaT2nF0=;
+        b=Ztta/d7gqyv4fkPdbH2lAQpFaSgwvJrfb2RYzaqigR7ZSX2zfQ1agsGbnZs6DnS2Ld
+         IrlHHZtph0pRzUTlss/l+prvCgUaisQv4HovAC/CQG9VjlT34NOYdCamAlE6ElzsSR58
+         dY6qrT/LG3XkAh9JH03jR/hazK2yqc1GbMU1m1tD0mbbmMKNRUMMrzWGcrzOakR6Ni7z
+         8nTNot7XflBjpYFq1JMKdDFVViSdo5bJ6yLeFklpa9XDBKSTxQEHkKmsaw0nZWOYaVP1
+         2W388ZvbF/dm4YOZLh6ac3IKTbidyuRqyIXeGM0E2lHotfRR6UAEXgnLRF5iNEEYBe3i
+         zKhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797331237; x=1797936037;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=L04OL+vGei+17xhlDx6CM4Ow+CU5zSUPAUrppaT2nF0=;
+        b=A86BjVLrTZfrqWJBYSvreCMqKaUVd2yaP6+4FNSo1YbG/sGjOhSJAJkfK6ozRsisB1
+         AvuR36g9TO2LS0+zalrG+H0x6Zyf5+yfkyy2OGZSbTqQxYUZ9ZKadjqrWeB0j8Efx82g
+         WsumwJxNyw/T6smIRTUEgC+fFfPkrTan5EOsyqWmsUIIujlrToa+/YUYJ+GArsKBcMoG
+         gz2s0GVwWZ35FutKrTTtm543Hv/0jjyfvmuhfLif4KPY9mrCZKyAg2S/N9GvNQwUWZYv
+         Gho0LVV/mGdwek33zJu2MX2OaKjj84GyegJQjyjD7fvyM6KAMo2xPxofMp8tEBWKMzM4
+         vO6A==
+X-Gm-Message-State: AB4q+uFdrgVh+Dkuh1kpwJFNwRkd7dafAdkQ7ZU059knv22vj+VDwEbI
+	bSAgAVxfY8oJ471DHyoJjN1IsCIqWiXar9n94o5sbkvUeyPPUym8yb7k4/vR3WEdNLQZUKEcOmU
+	1pgnUMO2lTfVhebyAd1o2fEb0m6C6LmbOfMybm0WNmg==
+X-Gm-Gg: AZFdTZew4dvYd3UNtspOc9dXc2xliM6UdabMcvQ5jpvaXUfxVA3joLOmEwKKcjChWJj
+	uClSSpnCm2iSbbxwhuEGbw6qrsP0CN4z1yTvMw/9G79xVPPWQ60WEWI6R54WFetAVYgUYs2nVzH
+	uFTBSHBz04ZcoPFckj74BsCbar/lPN7OcYamMqXkWHNoXkFRIUYSxrLUtVNmogVAP8GuJG9WSRy
+	8X7xWIWZo5NrSGbzBpnmmx1TyvlmjPceL3v3FOo7Fbc2GFU/B4wiUKK6A8KD94A+eTzo8fjKAAU
+	xxSmCjvW1AwXRb/zWrFXC6ChMbmWVl0Ji6O0R2smW/MF8VvFoJl75CkAFhwH3cF14mwGFjSjAUc
+	NYysJSJZRDG5A2J1KeNVXXamZhJ1y7jU9OGItgg8xyuEZqJuGoAUfm4tUEqtal2TMsX5FXdTykZ
+	Lu0XuviZB38nZUprt0g+VE5bh2xw7twrWLmTxL/OFbWZsRGujCPtgFbZ0EBg70qx1VFFyG
+X-Received: by 2002:a05:6402:1d53:b0:6c4:a908:5c4 with SMTP id
+ 4fb4d7f45d1cf-6c4a9080f4emr4327066a12.38.1797331236713; Tue, 15 Dec 2026
+ 02:40:36 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -120,65 +103,179 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|DS0PR04MB8599:EE_
-X-MS-Office365-Filtering-Correlation-Id: b31385b1-dbf2-44c8-9c1a-08df5a96d6b9
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|19092799006|376014|23010399003|1800799024|10067099003|11063799006|56012099006|4143699003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	riX4Fza4J527q9p9MXqKOiLe4yq+8GRLrqo11dp5pfDWuFkfoIEVSX5mVHigpM5lrTJZha0BqdFiRC/lah/gB8nYQ+cVEmBva9uZ+mq8ZsMDhqmE+pkRiedm1yYPdI7Ux9JvKlx/2rpctIWAUP0YfhQNktLIS/BQbVRpTsXqVSRoluQgU8BBelyB6rVFnt+gS54UsTBlibCa+kE/teb8Hxfzdl8KxsIt3TbUtdMssNcZ5k/rFHPsQ8dDVK7/Ud2JQeepGO0DhH0xBpe6gj7dlHO7g7yfX/FRWs8uXkOBVmDGW9nGTH8IHTQacF86jU0Wump35dQ8LYsYBWcnO44R2LfoAXI0ELOup4OGJcHJPySXskxip/C6qf1MybfKpZnHhY2Tu/gz9nC7BeFqnvoNddfQzanQQfvhPadbwAFLVkpnTsQchF7Lg4Ow6kOUOkYssJsTyqNw+M39R53fyGbnlptpch7CzTGs3PdofZU+s9F93veQwOsg+7IPCHp3ItsCbacnjdyTzfOEba9vbHSkf5qQkO5aoZTJkYBKVeAW8UzwTFIapI/IDb7idEvKCJok3v+T6EIqblEW8HdssCFWgRfzI36rUmwyehNGZ6yrHZ0kRGruPxoFM2GniR+qN4OcTzHb0lJdTeZxl9io1TS4wNk6FG/UlVSumg1+ETnRcU0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(23010399003)(1800799024)(10067099003)(11063799006)(56012099006)(4143699003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?uOPQcSk8JApEbzRO4/JbEHtoaAcQA9mP4LanGLIc97hPl88QvQFzztbjMGqw?=
- =?us-ascii?Q?5oQQR+obJ0oGE93FkZB8nwJYL6Kf0QUYKcNuddu+lUvUl+ygaqe9DqakrQqb?=
- =?us-ascii?Q?J1zlgawprC7bsvW6VQkFJ4ZX6485NU634vQFNl0F4SZZGxsLgwb5O6JF5AXk?=
- =?us-ascii?Q?0DF6MNMmpRvskzhlczpHhHAfhB9UzDvtcmmb+sk1dV5rLvsOh80lzk1a+OLL?=
- =?us-ascii?Q?k7C5GtPU90VLoaGDeb1D2PYODvFvT2c32Ir/8zK/L5zKmzCVxQTjmv47sTeH?=
- =?us-ascii?Q?J0ZDl6Tcruqlw5oL/aoxOblZBnryP5kBNnfV/AJ/kF47wfgGd2EYegWUHkIx?=
- =?us-ascii?Q?7oe4es8+a0BE3FHJ8BZo0soYyyxom20c2HaJfXCwyHzsfv20Op35zD1RMsSR?=
- =?us-ascii?Q?4/wIlQXqk5IBii5z7NCF335kkw9G6qsNczU0+mW3H9hNDFQMNRT83/vW6wMt?=
- =?us-ascii?Q?fuh8Ds+qrunr8ZsO7mCw3iWAY0NwwZU9dZThrqNf4G6VS9sT5xU3Cyb4qBhP?=
- =?us-ascii?Q?hqWbqZ3m88BePvGD7DcQLK5MxUHpfFClHwRVLnEd6d1M/BqO2E25BDOI+InS?=
- =?us-ascii?Q?o/dMzse+ryKJVwHIBCzLT1hbqjSDWP93HEvZWSyJgmUMH66q8ndtrpiJLLzm?=
- =?us-ascii?Q?rjXp4KjwAU+D8o9TZ658rC4BY4rUwISE3jBQWCpnbDCJ3wwXfbw8ElcNBs/Z?=
- =?us-ascii?Q?KXFEnfYfQ/H5NFi7nhs/y+0eC4ljlqyXR/o3KpWY7VN+/OwK2E8dyH2IqHDx?=
- =?us-ascii?Q?BaEbCce01EyXU8V4MS8iclIE+elzGxF+ehoXarr3SoYRjtoXc8JY7BY7sjDT?=
- =?us-ascii?Q?HDsF0yTMy49qkQfGeTYrblGQ0y4JtW37+dCmFDy464+Cc6C0IlZlZgo4EQm8?=
- =?us-ascii?Q?cLueJY0oLO+a4ujGMc2C/h5us3CDhFR0JmqQDvHchsG0ZEB1zAqNeLbcg+/A?=
- =?us-ascii?Q?6QelpdfmbVw1vmmfP37LYCf0w7/KyoGu4U82Y96jIpTYva0b0uaAQOadkkWk?=
- =?us-ascii?Q?pbyhHIJVbl9HJTiIYT/95AGCLCq26NGyfOPNIOgROLXAbSXZuXDT2NUTTLfV?=
- =?us-ascii?Q?zlOnnFevUFMpD/+r9rlLEBkvoa2GMCG2Vgyf3A57z2qpx9fteunJ8jpa3pB6?=
- =?us-ascii?Q?yIomx3ebwKqnmNyo7JKPz1FBLqjB3x93qOFN+ICY6ovDwNMBsEu4fa3IOlwX?=
- =?us-ascii?Q?g7CIczfYxj/S3Ttc/2wkNyCPEcyztAP55KDbl9ZqlW55CdfIYZCZsln8qwHX?=
- =?us-ascii?Q?bmj6mBe+vfJBVRHT7QlozLt0ojXw4R1EkG5UlQqpV8D6jk16KWz9uL/wL/F8?=
- =?us-ascii?Q?pjVrhs5kJlRqo08jkwhb0UYNYjw52ctETIbZqA6yKz2drxmYiMAS9raI8XEZ?=
- =?us-ascii?Q?HWDnn3Xq6yzks1LuzzBZpXGr7zjgjqguJjpSKw51jjTUgzM6W74Ie2Z2fxjO?=
- =?us-ascii?Q?NrBh97v+RoMrwQkP7WxKuTzkxVp4ejIZRDladC+4pIcCOD/vU+Z+Ga/1CW3v?=
- =?us-ascii?Q?zoSAw1gaua2n68iuW9i1cLev58uoP3T5+Z7ye3Cs4bgggf5nY7PInx2m0Ifm?=
- =?us-ascii?Q?wGyKrbAFpOLFk9i2ScCLf2/NMGPjvavjtGjacamMcsf6t+rnt1L8+9+D7FfG?=
- =?us-ascii?Q?fIqJvY6ruITv66skqIDW+Va3qKqRlpXtZ17FrE9/ljlWrlKlvG4ygwQTvgvR?=
- =?us-ascii?Q?JvTxWHOHn4g7cxrTjLoxQl8zr+xdGc/ikU0INndQvA1cj78NnNR3Z2YD7mRI?=
- =?us-ascii?Q?I9Kr8wOt6RcZRXsdqNNsXdyDZj+PxI8=3D?=
-X-Exchange-RoutingPolicyChecked:
-	fHjv6hEhvdU3Qgcd1JKk1poGyuHndRgGsTYjBwUAiSreT+P6o0dc30/X+GWwn5mQFTx8w+tfLmgpNHtttjfB6BzLJrCenuRth/P9zHaYhw/p0y5UUKBX8st/SFeB/2u8Va6QAnhdcpg3FgqfQVMg/1G9DquI/pJauXE2ucGZ7k3+YCXbU/EHiJTjIVX3nALIH5QH9QkpCaIDCZq/udOfNK9YmldMlnYIQD7brMgguRxX5hJtLrUbnz2Pnim1DOu1nUng8/z/oOy6XmJehKDXU0sz6so8HDTcsfGhxPQrMuhWU81zEsolU6VvuMhcUfbEcCUdIilKAxKgbgfIerar3w==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	h2s6TbVrS1Z9FSNp52TFz0bpqVE+KKp7Pd7DqsrS6flFYwZiW8FRjleHwWLGI2sKmiFPDrwbp9n25sevKWqUZODI8d0NzINNi0uKfuaEsObLsMvd3xHeFCjqz81bBOSjfCccy7L61V6rbCRcP36/eT/XyqKqOxzkG9ewZyNEuKp+D1WAce3AQzk6LC8hU8r4KSrjnqMC2Cvg78U/IWf5ZjHZjMjI22s6AMT2s5Yuj0qouhT1nAnP5YX7+ZvvsutUbZNNaE0ZBdSl+PgBZ20SKeVYQbBNwXmWL+a9reg9EowhLunE+QpJ+T1TQlI/DxyeLUmsgjLUtbw4CFq8Ov4mC8OJw4ZsSvtNDsgN/MWdI5S3ZwibkEqfdniFryOybyP98h4H4EwZkFTKexONAfM0kY22cHORfLjhdFZekf3DxFtwpQrFMSTBPSxbnaz0N11eCS1272k/mZmW7h1eGJY9/MIO82vAyUT58bpFb7jJPN3vhg+DUc0UB2Xw8+heXVjx+0+VrEYjilO/R2paQqdhgrPTI7VQKN1MpVE2+IMWtAmJWxD8VM4h+JHcg9fIcvyFpTJuLhXtBkjxF7l39UnUFiZGzZgFsckqkwvjerimYwIxx04xS/kFAtBRwy/Pyh6G
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b31385b1-dbf2-44c8-9c1a-08df5a96d6b9
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:33:20.5245
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eoSLnHT9y8sqeST269NKEKdA5HwnaAyF1V1qij3jJ+mvjx37nZ3Z1LYcTLnJxOywlhDkabc/sgM+GXk+m9DkPuuVMOPv5BE1Z3vUWdpgn40=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR04MB8599
+From: =?UTF-8?B?RnLDqWTDqXJpYyBOYXNz?= <frederic.nass@clyso.com>
+Date: Tue, 15 Dec 2026 11:40:08 +0100
+X-Gm-Features: Aa3M54ocFDFt10FZUcY0anY74vatMp_PG7Mg6n3js2PQ863y1K-T2SIGmbNup8M
+Message-ID: <CAFgQXt9Z6DJ6mrkhDwbeu3Qaj7F2e2oDOre8cecNbDGjeBCmmQ@mail.gmail.com>
+Subject: [REGRESSION] block: lseek()+read() on one block device is serialized
+ across processes since c0e473a0d226
+To: Jens Axboe <axboe@kernel.dk>, "Darrick J. Wong" <djwong@kernel.org>
+Cc: linux-block@vger.kernel.org, regressions@lists.linux.dev, 
+	stable@vger.kernel.org, Christoph Hellwig <hch@lst.de>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Tal Zussman <tz2294@columbia.edu>, Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org, 
+	=?UTF-8?Q?Th=C3=A9ophile_Bastian?= <contact@tobast.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-I think there is a typo in the commit title: s/iotprot/ioprot/
+Hi,
+
+Since commit c0e473a0d226 ("block: fix race between set_blocksize and
+read paths"), several processes doing lseek() followed by a buffered
+read() on the same block device no longer run in parallel. On a device
+with noticeable read latency, N such processes each take about N times
+as long as one. The commit was backported to 6.1.y (311427c9384d, in
+v6.1.159), 6.6.y and 6.12.y, so it is now showing up on distribution
+kernels. It was reported by Th=C3=A9ophile Bastian on the ceph-users list,
+with random reads on an RBD device backed by a slow HDD cluster [1].
+
+#regzbot introduced: c0e473a0d226
+
+Cause, as far as I can tell
+---------------------------
+
+blkdev_read_iter() now does
+
+        inode_lock_shared(bd_inode);
+        ret =3D filemap_read(iocb, to, ret);
+        inode_unlock_shared(bd_inode);
+
+so i_rwsem is held shared for the whole buffered read, including the
+wait for the I/O. blkdev_llseek() has always taken the same lock
+exclusive:
+
+        inode_lock(bd_inode);
+        retval =3D fixed_size_llseek(file, offset, whence, i_size_read(bd_i=
+node));
+        inode_unlock(bd_inode);
+
+With several processes doing lseek()+read() on the same bdev, every
+lseek() queues as a writer behind the read in flight, and the next
+readers queue behind the waiting writers. In practice exactly one read
+is in flight at any time.
+
+Stack samples taken on 6.1.187 while 4 dd processes run (3 samples, 4
+tasks each) always show three tasks in
+
+        blkdev_llseek+0x2f/0x60
+        ksys_lseek+0x69/0xb0
+        do_syscall_64+0x5d/0xb0
+
+and one in
+
+        folio_wait_bit_common+0x13d/0x350
+        filemap_get_pages+0x60a/0x630
+        filemap_read+0xdb/0x340
+        blkdev_read_iter+0xf0/0x190
+        vfs_read+0x23f/0x310
+        ksys_read+0x6b/0xf0
+
+Reproducer (no special hardware, dm-delay over a sparse loop file)
+-------------------------------------------------------------------
+
+        truncate -s 2400M /tmp/loop.img
+        L=3D$(losetup -f --show /tmp/loop.img)
+        dmsetup create slow --table "0 $(blockdev --getsz $L) delay $L 0 10=
+0"
+        D=3D/dev/mapper/slow
+
+        loop() {
+                RANDOM=3D$1
+                for _ in $(seq 20); do
+                        dd if=3D$D bs=3D100k skip=3D$((RANDOM % 22500)) cou=
+nt=3D1 \
+                                $DDFLAGS of=3D/dev/null 2>/dev/null
+                done
+        }
+
+        time loop 1
+        time (for i in 1 2 3 4; do loop $i & done; wait)
+        DDFLAGS=3Diflag=3Ddirect; time (for i in 1 2 3 4; do loop $i & done=
+; wait)
+
+Results (wall time of each loop of 20 reads, 100 ms delay per read):
+
+        kernel                      1 loop   4 loops     4 loops, O_DIRECT
+        6.1.158 (Debian 6.1.0-41)   2.1 s    2.1 s       -
+        6.1.187 (Debian 6.1.0-53)   2.1 s    7.6-8.2 s   2.2 s
+        6.1.194 (Debian 6.1.0-58)   2.1 s    7.6-8.2 s   -
+        6.18.3                      2.1 s    7.4-7.8 s   2.1 s
+        7.4-rc7                     2.1 s    8.3 s       2.1 s
+
+Replacing lseek()+read() with pread() makes the 4 processes parallel
+again (2.1 s each on 6.1.187), with the file descriptor kept open or
+not. The same slowdown is seen on an rbd device, and the processes are
+parallel again when each one uses its own mapping of the same image,
+i.e. its own bdev inode.
+
+v7.4-rc7 (741be8d29b7e) behaves the same: 2.1 s for one process, 8.3 s
+per process with four, 17.3 s with eight.
+
+Tested change
+-------------
+
+blkdev_llseek() only passes the device size to fixed_size_llseek().
+i_size_read() is safe without i_rwsem, the size of a block device is
+updated under bd_size_lock rather than i_rwsem, and
+generic_file_llseek_size() does its own f_lock handling for SEEK_CUR.
+The lock looks like a leftover from the time block_llseek() open coded
+the f_pos update under i_mutex (before v3.11).
+
+With the lock removed (diff below, against 741be8d29b7e), time per
+process, before -> after:
+
+                    1 process      4 processes     8 processes
+        v7.4-rc7    2.1s -> 2.1s   8.3s -> 2.1s    17.3s -> 2.2s
+        v6.1.187    2.1s -> 2.1s   8.3s -> 2.1s    19.7s -> 2.2s
+
+Also checked with the change applied:
+- lseek() results on a loop device for SEEK_SET/SEEK_CUR/SEEK_END with
+  in-range and out-of-range offsets, SEEK_DATA/SEEK_HOLE, and SEEK_END
+  after growing and shrinking the device: identical before and after.
+- 90s of lseek()/read() from 8 threads plus buffered writes, racing with
+  BLKBSZSET, loop device resizes and BLKDISCARD, on a PROVE_LOCKING +
+  KASAN build of v7.4-rc7: no warning, no lockdep or KASAN report.
+- The diff applies as is to linux-6.1.y, 6.6.y, 6.12.y and 6.18.y.
+
+Not tested: blktests, xfstests, 32-bit, architectures other than x86_64.
+
+I am not a block layer developer and cannot tell whether anything else
+relies on that lock, so please take the diff as a tested suggestion
+rather than a patch submission. If it is the right fix I will gladly
+send it properly with a Signed-off-by, and I am happy to test any other
+fix instead.
+
+For transparency: the root cause analysis, the reproducer and the diff
+were prepared with the help of an AI coding assistant (Claude Code); the
+measurements were taken on lab machines, mostly KVM guests.
+
+Thanks,
+Fr=C3=A9d=C3=A9ric Nass
+
+Ceph Solutions Architect,
+Ceph Ambassador France,
+Ceph Foundation
+
+[1] https://lists.ceph.io/hyperkitty/list/ceph-users@ceph.io/thread/P3YST27=
+UQPQ7KREREY6OZUHWADOLIGFX/
+
+diff --git a/block/fops.c b/block/fops.c
+index 084379778..acc60a0b5 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -587,12 +587,8 @@ const struct address_space_operations def_blk_aops =3D=
+ {
+ static loff_t blkdev_llseek(struct file *file, loff_t offset, int whence)
+ {
+        struct inode *bd_inode =3D bdev_file_inode(file);
+-       loff_t retval;
+
+-       inode_lock(bd_inode);
+-       retval =3D fixed_size_llseek(file, offset, whence, i_size_read(bd_i=
+node));
+-       inode_unlock(bd_inode);
+-       return retval;
++       return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode=
+));
+ }
+
+ static int blkdev_fsync(struct file *filp, loff_t start, loff_t end,
