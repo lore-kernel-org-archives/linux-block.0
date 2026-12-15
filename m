@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335332;
-	b=iFJ14MGBFWAvyl3zUn5IrCxi/uqHRSqCCihi83Nw206oNKIQv+VEH6A7Di5NYJotl0YH
-	 LC/wI999oLogWszj+SzJOIpHCqaZR6DX1KSEPWhN1OwtRP4bmyZ593I1sq8mNCQR1/Sgy
-	 R88S1kKtPp9BlLXKz8VC+IM7TfoAztZ8HBo1dvhM4QxOMoYOKdaSSVY/d1Oo8qW0gHGo6
-	 wf5+sIdq2CjXdWBXSrfdgylXz83gZmLFsHiKAAWtm+UKg+19UAs4mJeAyYPOsKYbXp7n4
-	 ZW0/fM3iDKryQovd1r3Fr/gL6Cefz8jMxpnWyjudVdzibb5nERvCLJh5LHyuiwGdRtQ==
+	t=1797335345;
+	b=ZaRa3g9f7Di2pHl9IacTzUTtHGfNyqKNsYXEGbTR3vSLil7vRl49rpBj3KoquSYWkq2s
+	 mEio/XWA0IXY51rZcKSSmsFN3/Tpr4V8vEPjbX4+MywIBxok9SbdF/JqEL/AoML1Xyhpc
+	 6ibK3JeRf2LmGXO6s6iTXaJVewVytjxUadd1vwFaxKJiHiC++Pb7B8l7AXDHicdc2F1AG
+	 sfAUvG/AxZ3kh1j4o/axcT9ymj3Q6t0BFfPeqnouSz1w1q/0yjNQ3lt+j/d+ka00qyIAV
+	 jmt8TMYm/m/B0w5AIfPBQuwkAEQW9Jx1FlKB5zFmTDZiLCSxM6voeKunvS3ZV9jeOjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335345;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
-	b=qaI57p/8lrZ85Eubr5HraIDUYSh49/OIExojgRK+AIrTaR6pxuYcmQyAm4dE+FNQisPB
-	 25j5+yVlJbrbBRBJVh7woyRIiqaSz40BrV1krgAT4NMY+7VvEGtUrZOXmBETxj8gy3fv7
-	 S3VAwJJaKbPKucn+wP03Cqc783KgNcSU5DjV1Jilg9UVeNv99mP0VO9N1TmK0wegS4h2o
-	 i5idrfBxzC86+F6U62fvPWaL55xrpkf7pK4o/8UrhCKJG60aA1VIyNsVrZRwCqBiGx0o+
-	 NKLgBSeNpJrN1TPG4jek1uDr+XpkU2Ahy+xVXL+ZbQ/16Y8Y/aisUGozDyoOFi3nFhw==
+	bh=mPoWFQFxpy2EKB+o9QN/xyvNOu8Gj8dzD8Y/ILDP7JU=;
+	b=ODsLfd/G3vpVFL+YDe8xgq7hEqKvCXUHRK5X2kViF3nyMsLEKJgCo8e8UvejWfZZH/pu
+	 jwzUwYQDm3ubNdqx9C/s+iltdgVhavvP/8iyBE3zHiZl2s8+gbcxThQbYlZdiP1VIwCs7
+	 r+l6ePLimD26C6lZPqtYPxtpRaHXBCV/mt3cE3hZfTFb1xLj29cwATS20urojGeELS3SQ
+	 J4sUAABiFSyJba3aMB5Fndr3/NQjKA8q3advA79pWjn9IpViTXIR8bNS6iavHxh1W8LSm
+	 F62TqHwhf4ZOOY6bNt67JJKFUwn6VNGA08hoh9cgZ6/uBErNhCxw2DAjpf8cxEA1WnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AI7pZ1k1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="axscZn/3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20A7606A31F;
-	Tue, 15 Dec 2026 11:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF80606A31D;
+	Tue, 15 Dec 2026 11:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AI7pZ1k1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9009C1F01565;
-	Tue, 15 Dec 2026 11:48:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axscZn/3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC591F01565;
+	Tue, 15 Dec 2026 11:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335331;
-	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
+	s=k20260515; t=1797335345;
+	bh=mPoWFQFxpy2EKB+o9QN/xyvNOu8Gj8dzD8Y/ILDP7JU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AI7pZ1k1PCCMfFaSRi1aabbisEht445WKEbJI0Om0tekJIihKI0S8L6Z+FAm81S0u
-	 j5N8rk86kevKLisLzbWqt/uNmWzfVmW55aYt6z00m1B99fWA7idtWCPTfz7dAw98Xq
-	 ojui3r0zr0yDS0f/Jj9Eye4o9iQ4xMQyIFGgU2nmosQ2uDzIgL9ipUVIhjqobIHX+F
-	 T6wyfIeDlNgm0PmkiqFo8+ggvW0iLZT1RspoOgywiS7N2cNbabCS+thLf+DCcqKCB5
-	 w86BVxKg8AwTWVGmyGOvDXCFfaq4fC1kcdGwwsecaU98IuK4gMi6O7QuUIIoNzB69A
-	 JoC8LYt6sUGkA==
+	b=axscZn/3InPNk5N8T8rQAB2qioFV/VsNsFkZ+HS25OadL9orqbBs/ROxt+sVzO1ku
+	 4I0GiSLgZTlwDB7xH73z2nIqfPwM2WKUoEG51dwy/ZAedgTMlaJeYy0EmUCNZfLhm+
+	 mu3eaTdGEWkQAVSVil9VI+K2jlu8oPcJvb2f0alR7n5ffZgP+yon24puF51XAad0Ns
+	 4g9MCFPMZbbQskYyvoIMszV/L+Gril+8Q2LEaD9TVEXs7BDq+D7midaFXTgsqDYZ1g
+	 vmUIzhWfpuzm+7sczspm+XBfF+JpdH9GTkbiT9ZETmmnW0UIztMwu9PIRvLoSX3CCg
+	 NDzCzqYO8iLMA==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Tue, 15 Dec 2026 12:22:05 +0100
-Subject: [PATCH v24 1/5] rust: alloc: add `KBox::into_non_null`
+Date: Tue, 15 Dec 2026 12:22:06 +0100
+Subject: [PATCH v24 2/5] rust: types: add Ownable/Owned types
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-unique-ref-v24-1-ceae387e3f20@kernel.org>
+Message-Id: <20261215-unique-ref-v24-2-ceae387e3f20@kernel.org>
 References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
 In-Reply-To: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
 To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
@@ -101,57 +101,379 @@ Cc: Philipp Stanner <phasta@kernel.org>,
  linux-pm@vger.kernel.org, linux-pci@vger.kernel.org, 
  linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-serial@vger.kernel.org
+ linux-serial@vger.kernel.org, Asahi Lina <lina+kernel@asahilina.net>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1214; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=nnq/EApvqpnDipb7ZMMGHyUc30IDlzBw/XCY2d2nR2I=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLq3j7pXw4olR+9J0c4zW90XlsKRcPG7Ub/c
- kgMq7sxALeJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi6gAKCRD6UCkIqsW9
- 0OoXD/9m8eIJw0xarg8IRxmo10fwheQpXXQKfUnTWkhBTlDhXRvL5QWGSTWNzRyJsKu4mMsWFpM
- GuPeocyF1H9YWfpInVBAnXv1RmOYaUeUbm8ti88JUoMV2UFhKrTqonat6/zLgjnsco+Jk/Z1sZd
- agg6GDl4H3PtEyUZkC0zWK2qbHeZRZeFcIvkqC/Q8QCMshGP9t/u9nDzIgtEcM4FSvo5h9fXXIZ
- /9+ZliR0DKuBPLLdZhAxyd8KkdePO61CEt/n/T2CBq1wCJTxL5CAnGVCCyuFP8k689gmkeoiOyH
- umCw/KB+1a/W5vbZqCmbRJsmyPceb6I1G2r3LpUzJWn6fEJLntuAMoMQh8C50eyn9UVoRw2ofml
- oC9JAU2eMvzGKxK3wsyRquUvZAL81N5AcJe4O2O6K1ZQyZ59mQn7lCgXkqR4RSMgzjJ1zkfALZX
- X9mkJcy5N4XNW6Gx/Ii5YXbXhanYsWh52TS4cjguOebbW5bH5L+I+wPBtSzdceOgGUYflXBuqZW
- 1nusn9oqT0LNdUSATifE8YjbhKsaTH1XQmwwWDW+zqkuQFMUjlalT8rwX8nPZkfLGVkH1RZ1515
- 3rX7uYaG2cEqiye00cCZ0NoHFYBksIDejGj5GU73ElYpoWM7tTqTMnHd109M6Gxo2NdQGPY02I+
- DcPFD1DZQUOVZaw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=16449;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=L9rA1ehTycfuT035idQeI2bDr4wm2uno3IWF7h2Ds4Y=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLrEhH/imCemfkXmPHcGYkshn3iYbnUUBs9o
+ IsvUbhZb42JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi6wAKCRD6UCkIqsW9
+ 0H3rD/9B8svdAqHKvVVT5PkQBtjUXRrrMFq4pj1fd5TsIUizJEI1xqrYNNYMhG/OHPnguMNEIA2
+ y9xLEuWZ13fnrcFBdKtBb6EFH3gYhGtKEl+6L6D3gcNeBSboaDRiQo5+wEVya1ir/pY7jlHnZrL
+ Plx3qghx+CL/dVswvp7/G9tOR79GHULzGmiBgbUqbBh5pmC04SlrgdjclVMPCKIPWpfOhK3I2M/
+ DI3X7arr7PRBxk1jauSI8lQ6pggGJ5InAtseLnxP4xK8El24dZuBdkdX5uwdi8kYLiu+vXxyT4+
+ zUjrui8jaZlUxkJSSs1KvtQ1KheJcfrs35w2X11Vi93YZQ1gyaqUc4iwT8tI3LlOmKMa4wI8AqI
+ olu2TVPCYcqxn53AP/6zcNGI/1OMeCgUWVDAT48FegqCUyAUsvFYeEEAT7h31taEMWFVopShV0S
+ G409k3nDhjexa9xzLMXIFmbTNMM4c067Mk/Mx3Emo4HU63tcwdCdVGt0wYEIe0adfFgywEhwGjx
+ 7E7q57ZqyglS9bFL5leCYT6Tza1kvazp3UhEpZtJ8iSowhgMLyGLjzyGDT0bDet/za54bcGNgou
+ gl3SS4Ge/O4wYi664gBB7livavBR2/f6z0bo4QUsdPR1z7Caq9toVA7usILu4MROUMZ9tmDMW39
+ HevDtrIiT45RYow==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Add a method to consume a `Box<T, A>` and return a `NonNull<T>`. This
-is a convenience wrapper around `Self::into_raw` for callers that need
-a `NonNull` pointer rather than a raw pointer.
+From: Asahi Lina <lina+kernel@asahilina.net>
 
+By analogy to `AlwaysRefCounted` and `ARef`, an `Ownable` type is a
+(typically C FFI) type that *may* be owned by Rust, but need not be. Unlike
+an `ARef<T>`, an `Owned<T>` cannot be cloned. At most one `Owned<T>` exists
+for an object at any time, and the type `T` decides whether other
+references to the object may exist together with it.
+
+Conceptually, this is similar to a `KBox<T>`, except that it delegates
+resource management to the `T` instead of using a generic allocator.
+
+[ om:
+  - Split code into separate file and `pub use` it from types.rs.
+  - Make from_raw() and into_raw() public.
+  - Remove OwnableMut, and make DerefMut dependent on Unpin instead.
+  - Usage example/doctest for Ownable/Owned.
+  - Fixes to documentation and commit message.
+]
+
+Link: https://lore.kernel.org/all/20250202-rust-page-v1-1-e3170d7fe55e@asahilina.net/
+Signed-off-by: Asahi Lina <lina+kernel@asahilina.net>
+Co-developed-by: Oliver Mangold <oliver.mangold@pm.me>
+Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+[ Andreas: Updated documentation, examples, and formatting. Change safety
+  requirements, safety comments. Let `T` decide whether other references
+  may exist together with an `Owned<T>`. ]
+Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Reviewed-by: Gary Guo <gary@garyguo.net>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
 ---
- rust/kernel/alloc/kbox.rs | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ rust/kernel/lib.rs       |   1 +
+ rust/kernel/owned.rs     | 268 +++++++++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/sync/aref.rs |   5 +
+ rust/kernel/types.rs     |   5 +
+ 4 files changed, 279 insertions(+)
 
-diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
-index 2c929eb1c3d6..7e8ce3b36673 100644
---- a/rust/kernel/alloc/kbox.rs
-+++ b/rust/kernel/alloc/kbox.rs
-@@ -211,6 +211,15 @@ pub fn leak<'a>(b: Self) -> &'a mut T {
-         // which points to an initialized instance of `T`.
-         unsafe { &mut *Box::into_raw(b) }
-     }
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 1ab41129d557..fd0f9bf484e4 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -111,6 +111,7 @@
+ pub mod of;
+ #[cfg(CONFIG_PM_OPP)]
+ pub mod opp;
++pub mod owned;
+ pub mod page;
+ #[cfg(CONFIG_PCI)]
+ pub mod pci;
+diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
+new file mode 100644
+index 000000000000..ce36322ee5d2
+--- /dev/null
++++ b/rust/kernel/owned.rs
+@@ -0,0 +1,268 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+    /// Consumes the `Box<T, A>` and returns a `NonNull<T>`.
++//! Unique owned pointer types for objects with custom drop logic.
++//!
++//! These pointer types are useful for C-allocated objects which by API-contract
++//! are owned by Rust, but need to be freed through the C API.
++
++use core::{
++    mem::ManuallyDrop,
++    ops::{
++        Deref,
++        DerefMut, //
++    },
++    pin::Pin,
++    ptr::NonNull, //
++};
++
++/// Types that specify their own way of performing allocation and destruction. Typically, this trait
++/// is implemented on types from the C side.
++///
++/// Implementing this trait allows types to be referenced via the [`Owned<Self>`] pointer type.
++///  - This is useful when it is desirable to tie the lifetime of an object reference to an owned
++///    object, rather than pass around a bare reference.
++///  - [`Ownable`] types can define custom drop logic that is executed when the owned reference
++///    of type [`Owned<_>`] pointing to the object is dropped.
++///
++/// Note: The underlying object is not required to provide internal reference counting, because it
++/// represents a unique, owned reference. If reference counting (on the Rust side) is required,
++/// [`AlwaysRefCounted`](crate::sync::aref::AlwaysRefCounted) should be implemented.
++///
++/// # Access model
++///
++/// An [`Owned<Self>`] is a unique handle: at most one [`Owned<Self>`] exists for an object at any
++/// time. There are two kinds of references to the object to consider, and they are governed by
++/// different rules:
++///
++///  - References that borrow the [`Owned<Self>`]. An [`Owned<Self>`] hands out `&Self` and
++///    `Pin<&mut Self>` to safe code, and also `&mut Self` if `Self` is [`Unpin`]. These references
++///    borrow the [`Owned<Self>`], so the borrow checker ensures that they do not outlive it and
++///    that they follow the usual aliasing rules with respect to each other.
++///  - Other references. These are references to the object that do not borrow the
++///    [`Owned<Self>`], such as an `ARef<Self>`, or a `&Self` obtained from one. The borrow checker
++///    does not relate these to the [`Owned<Self>`].
++///
++/// Whether other references to an object may exist together with the [`Owned<Self>`] is decided by
++/// the implementer of this trait:
++///
++///  - A type may forbid all other references to an object for as long as an [`Owned<Self>`] to
++///    the object exists. For such a type, an [`Owned<Self>`] is the exclusive owner of the object.
++///  - A type may allow other references, such as `ARef<Self>`, to exist together with an
++///    [`Owned<Self>`]. For such a type, an [`Owned<Self>`] has exclusive access only to the parts
++///    of the object that the type reserves for it.
++///
++/// The borrow checker cannot ensure that references that borrow the [`Owned<Self>`] are sound in
++/// the presence of other references. This is the responsibility of the code that creates an
++/// [`Owned<Self>`], see [`Owned::from_raw`]. Note that a `&mut Self` must never alias another
++/// reference, so a type that is [`Unpin`] cannot allow other references to exist together with an
++/// [`Owned<Self>`].
++///
++/// A type that allows other references to exist together with an [`Owned<Self>`] must place all
++/// state that is accessible through those references inside [`Opaque`](crate::types::Opaque) or
++/// [`UnsafeCell`](core::cell::UnsafeCell). A `&Self` asserts that state outside of these wrappers
++/// is not mutated while the reference is live, so such state must not be mutated through the
++/// [`Owned<Self>`]. In addition, a `Pin<&mut Self>` handed out by an [`Owned<Self>`] may only
++/// alias other references because the compiler does not treat a mutable reference to a type that
++/// is not [`Unpin`] as unique. The intent is to express this with `UnsafePinned` instead, once it
++/// is stable.
++///
++/// Implementers should document, as a type invariant of `Self`, which other references may exist
++/// together with an [`Owned<Self>`], and why access through the [`Owned<Self>`] is sound.
++///
++/// # Examples
++///
++/// A minimal example implementation of [`Ownable`] and its usage with [`Owned`] looks like
++/// this:
++///
++/// ```
++/// # #![expect(clippy::disallowed_names)]
++/// # use core::ptr::NonNull;
++/// # use kernel::alloc::{flags, kbox::KBox};
++/// # use kernel::sync::atomic::{Atomic, Relaxed};
++/// # use kernel::types::{Owned, Ownable};
++/// // Let's count the allocations to see if freeing works.
++/// static FOO_ALLOC_COUNT: Atomic<usize> = Atomic::new(0);
++///
++/// // An exclusively owned struct for demonstration purposes.
++/// //
++/// // # Invariants
++/// //
++/// // `Foo` does not allow other references to exist together with an `Owned<Foo>`: while an
++/// // `Owned<Foo>` exists, it is the only reference to the object.
++/// struct Foo;
++///
++/// impl Foo {
++///     fn new() -> Result<Owned<Self>> {
++///         // We are just using a `KBox` here to handle the actual allocation, as our `Foo` is
++///         // not actually a C-allocated object.
++///         let result = KBox::new(
++///             Foo {},
++///             flags::GFP_KERNEL,
++///         )?;
++///         let result = KBox::into_non_null(result);
++///         // Count new allocation.
++///         FOO_ALLOC_COUNT.fetch_add(1, Relaxed);
++///         // SAFETY:
++///         //  - We just allocated the `Self`, thus it is valid until we free it in `release`.
++///         //  - No other pointer to the allocation exists, so this is the only `Owned<Foo>` and
++///         //    no other reference to the `Foo` exists. Thus access through the `Owned<Foo>` is
++///         //    sound, and it can be used from any thread that `Foo` can be used from.
++///         //  - The `Foo` is not moved until it is freed in `release`.
++///         Ok(unsafe { Owned::from_raw(result) })
++///     }
++/// }
++///
++/// impl Ownable for Foo {
++///     unsafe fn release(this: NonNull<Self>) {
++///         // SAFETY: The [`KBox<Self>`] is still alive. We can pass ownership to the [`KBox`], as
++///         // by requirement on calling this function.
++///         drop(unsafe { KBox::from_raw(this.as_ptr()) });
++///         // Count released allocation.
++///         FOO_ALLOC_COUNT.fetch_sub(1, Relaxed);
++///     }
++/// }
++///
++/// {
++///     let foo = Foo::new()?;
++///     assert!(FOO_ALLOC_COUNT.load(Relaxed) == 1);
++/// }
++/// // `foo` is out of scope now, so we expect no live allocations.
++/// assert!(FOO_ALLOC_COUNT.load(Relaxed) == 0);
++/// # Ok::<(), Error>(())
++/// ```
++pub trait Ownable {
++    /// Tear down this `Ownable`.
 +    ///
-+    /// Like [`Self::into_raw`], but returns a `NonNull`.
++    /// Implementers of `Ownable` can use this function to clean up the use of `Self`. This can
++    /// include freeing the underlying object, handing it back to the subsystem that allocated it,
++    /// or dropping a reference count.
++    ///
++    /// # Safety
++    ///
++    /// Callers must ensure that:
++    /// - `this` points to a valid `Self`.
++    /// - They hold the ownership of the `Self` pointed to by `this` that is represented by the
++    ///   unique [`Owned<Self>`], and that this ownership is transferred to the `release` method.
++    /// - `this` is not used after calling this method, as the underlying object may have been
++    ///   freed.
++    ///
++    /// `this` is pinned and implementers of this method must observe this constraint.
++    unsafe fn release(this: NonNull<Self>);
++}
++
++/// A unique owning handle to a `T`.
++///
++/// The [`Ownable`] is automatically freed or released when an instance of [`Owned`] is
++/// dropped.
++///
++/// Whether other references to the underlying `T` may exist together with an [`Owned<T>`] is
++/// decided by `T`, see the *Access model* section of [`Ownable`].
++///
++/// # Invariants
++///
++/// Until `T::release` is called:
++/// - `ptr` points to a valid `T`.
++/// - This is the only `Owned<T>` for the underlying `T`.
++/// - The `T` value is pinned.
++/// - It is sound to create a `&T` or a `Pin<&mut T>` to the underlying `T` and to hand it to safe
++///   code, for the duration of a shared or mutable borrow of this `Owned<T>` respectively. If `T`
++///   is [`Unpin`], the same applies to a `&mut T`. This holds in the presence of all the references
++///   that `T` allows to exist together with an `Owned<T>`.
++/// - If `T` is [`Send`], it is sound to use this `Owned<T>` from, and to drop it on, another thread
++///   than the one it was created on. If `T` is [`Sync`], it is sound to use shared references to
++///   this `Owned<T>` from multiple threads concurrently.
++pub struct Owned<T: Ownable> {
++    ptr: NonNull<T>,
++}
++
++impl<T: Ownable> Owned<T> {
++    /// Creates a new instance of [`Owned`].
++    ///
++    /// This function takes over ownership of the underlying object.
++    ///
++    /// # Safety
++    ///
++    /// Callers must ensure that, until `T::release` is called:
++    /// - `ptr` points to a valid instance of `T`.
++    /// - The returned `Owned<T>` is the only `Owned<T>` for the underlying `T`.
++    /// - The `T` pointed to by `ptr` is treated as pinned from this call on: unless `T: Unpin`, it
++    ///   must not be moved for the rest of its lifetime, including after the pointer is recovered
++    ///   with [`Owned::into_raw`].
++    /// - No reference to the underlying `T` exists, or is created, other than the references that
++    ///   `T` allows to exist together with an `Owned<T>`. In the presence of those references, it
++    ///   must be sound to create a `&T` or a `Pin<&mut T>` to the underlying `T` and to hand it to
++    ///   safe code, for the duration of a shared or mutable borrow of the returned `Owned<T>`
++    ///   respectively. If `T` is [`Unpin`], the same applies to a `&mut T`.
++    /// - If `T` is [`Send`], it is sound to use the returned `Owned<T>` from, and to drop it on,
++    ///   another thread than the current one. If `T` is [`Sync`], it is sound to use shared
++    ///   references to the returned `Owned<T>` from multiple threads concurrently.
 +    #[inline]
-+    pub fn into_non_null(b: Self) -> NonNull<T> {
-+        // SAFETY: `Box::into_raw` returns a valid pointer.
-+        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }
++    pub unsafe fn from_raw(ptr: NonNull<T>) -> Self {
++        // INVARIANT: The function safety requirements match the invariants of `Self`.
++        Self { ptr }
 +    }
- }
++
++    /// Consumes the [`Owned`], returning a raw pointer.
++    ///
++    /// This function does not drop the underlying `T`. When this function returns, ownership of the
++    /// underlying `T` is with the caller.
++    ///
++    /// Note that the returned pointer is pinned.
++    #[inline]
++    pub fn into_raw(me: Self) -> NonNull<T> {
++        ManuallyDrop::new(me).ptr
++    }
++
++    /// Get a pinned mutable reference to the data owned by this `Owned<T>`.
++    #[inline]
++    pub fn as_pin_mut(&mut self) -> Pin<&mut T> {
++        // SAFETY: By the type invariants, `ptr` points to a valid `T` and it is sound to create a
++        // mutable reference to the `T` for the duration of the mutable borrow of `self`, given that
++        // we only hand it out as a `Pin<&mut T>` below.
++        let unpinned = unsafe { self.ptr.as_mut() };
++
++        // SAFETY: By type invariant `T` is pinned.
++        unsafe { Pin::new_unchecked(unpinned) }
++    }
++}
++
++// SAFETY: By the type invariants, it is sound to use and drop an [`Owned<T>`] on another thread
++// when the underlying `T` is [`Send`]. For a `T` that does not allow other references to exist
++// together with an [`Owned<T>`], sending an [`Owned<T>`] is equivalent to sending the `T`.
++unsafe impl<T: Ownable + Send> Send for Owned<T> {}
++
++// SAFETY: By the type invariants, it is sound to use shared references to an [`Owned<T>`] from
++// multiple threads when the underlying `T` is [`Sync`]. A [`&Owned<T>`] only gives access to a
++// `&T`, so sending a [`&Owned<T>`] is equivalent to sending the `&T`.
++unsafe impl<T: Ownable + Sync> Sync for Owned<T> {}
++
++impl<T: Ownable> Deref for Owned<T> {
++    type Target = T;
++
++    #[inline]
++    fn deref(&self) -> &Self::Target {
++        // SAFETY: By the type invariants, `ptr` points to a valid `T` and it is sound to create a
++        // shared reference to the `T` for the duration of the borrow of `self`.
++        unsafe { self.ptr.as_ref() }
++    }
++}
++
++impl<T: Ownable + Unpin> DerefMut for Owned<T> {
++    #[inline]
++    fn deref_mut(&mut self) -> &mut Self::Target {
++        // SAFETY: By the type invariants, `ptr` points to a valid `T` and, as `T` is `Unpin`, it is
++        // sound to create a mutable reference to the `T` for the duration of the mutable borrow of
++        // `self`.
++        unsafe { self.ptr.as_mut() }
++    }
++}
++
++impl<T: Ownable> Drop for Owned<T> {
++    #[inline]
++    fn drop(&mut self) {
++        // SAFETY: By the type invariants, `ptr` points to a valid `T` and `self` is the only
++        // `Owned<T>` for it. As we are dropping `self`, we can transfer the ownership it represents
++        // to the `release` method, and we do not use `ptr` afterwards.
++        unsafe { T::release(self.ptr) };
++    }
++}
+diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
+index 9983ee085248..cffe8e83bab3 100644
+--- a/rust/kernel/sync/aref.rs
++++ b/rust/kernel/sync/aref.rs
+@@ -39,6 +39,11 @@
+ /// Rust code, the recommendation is to use [`Arc`](crate::sync::Arc) to create reference-counted
+ /// instances of a type.
+ ///
++/// Note: Implementing this trait allows types to be wrapped in an [`ARef<Self>`]. It requires an
++/// internal reference count and provides only shared references. If unique references are
++/// required, [`Ownable`](crate::types::Ownable) should be implemented, which allows types to be
++/// wrapped in an [`Owned<Self>`](crate::types::Owned).
++///
+ /// # Safety
+ ///
+ /// Implementers must ensure that increments to the reference count keep the object alive in memory
+diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
+index 132dd428c1f6..b23e1d60cdd6 100644
+--- a/rust/kernel/types.rs
++++ b/rust/kernel/types.rs
+@@ -18,6 +18,11 @@
+     ForLt, //
+ };
  
- impl<T, A> Box<MaybeUninit<T>, A>
++pub use crate::owned::{
++    Ownable,
++    Owned, //
++};
++
+ /// Used to transfer ownership to and from foreign (non-Rust) languages.
+ ///
+ /// Ownership is transferred from Rust to a foreign language by calling [`Self::into_foreign`] and
 
 -- 
 2.54.0
