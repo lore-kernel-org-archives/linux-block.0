@@ -1,82 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359817;
-	b=Z23s5Hjt4IpTCb31OWA2v54RbSQYHKyIdeDc7M0T6iH7/o0UgqVOpzw8KcfU7fSeItn0
-	 4YXN0foUMeCLHyFhYTGtVwbOqeIkkTm+Iwqh9uv/VGQtH6sigyiY2XJ6DhIs/zkc7jduy
-	 6Lahqe+MCGFte1M+q4xeh8Q0iFpCoRlX9u7nGy4wXwRG6Dmg0rFdK6imddwwfRS+xlutF
-	 SeBf3dAwX+R6eUu7gr31/rxgHiH+rBhSLMBR/p23w2eAs4MkkZVhZC1Ma9k8RpT054B9+
-	 ElwTjdrs2yN3yGV0JIfG4xTvghXSQLgLf39W2i5Z0gfz9e7o3cvX+FbJSDNCQarXubg==
+	t=1797360655;
+	b=EuIrGLF85dyzBg75ivNZhYHfCQzF05HO0sM5EryO1cqOfyXumg4OGtuvDZdAcq1UH+Uq
+	 Sd35WwlbdB4BgAn6ey24bPdEN3Kep3nMeqzXt4q7dnECAmm1Ox1UkJpEI5YObfSzaGYSg
+	 FLWHEwp1/SDV4elnCpBkVzZse6TylsuN/iEI3amo1SoY7D7rpAc93doyvwNlnDHQlCjUH
+	 lax/VrIhYE1ezbHEHXih6DM86xGx/hIsPr8gE9OGBVDQ0/0/dFBGV9f3HWysOnEa+nbSa
+	 s83F84SdVhEIRd73sXFa9VPnanpkvoZGNV97NnJBhYwH28qlDjNpNF2kr6gj2lUHSWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359817;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=NtULqQC1qbSirGgrBoWJQaxchIeDTx53crZ9BEU9ILo=;
-	b=msg3KtrSXNd4jZCH1vjpfqM+dIqAhdBLHpgErIan4fVAYUQNKaPSBHpz1TaHnytuIE2r
-	 ogC0wVkPlQ5fSVg1MK9RepW7zX/QAxWCgrN2hEERrdo5ak3fTuV6eOJClkl83LcTbV+K3
-	 DS4tXWaHkG0pw0UBxRankIDiasAA/WpwL6AmBSENAaPyGC7KXVQxXY8PmuQX4CooXXxkQ
-	 aWM8r0iAg/ldyo9yncmOc8x7kR7mrRwHxcn6JwJ3PdqiAz5hiB5mSnSzzuv04/QIUw5AU
-	 F92753FY48pmyLEqU8B7nRq8nXdpu5Rq/tyXTvOUy7UgJSfHmbFt75B5vB1yHmtkhcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360655;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZUCx5sUJHRC5hTF51N0bb+FY0xtj8an40LpaIwLJImE=;
+	b=ODAjSNpFxRnRZlBg1T8sVY2cqKFffjwX0f44K5gRxohrfP/PcA+lhd+H7h9dv3aVIvGK
+	 gWKKAPscjnILI+3dY7yhYwpjRuDsH5ec/gS8KdJmPjmawHXMJtQN+ipwtQ6mnBrHl3Kt5
+	 SLOUtfSzljYdcUD2UqW+mGT1iHqu/RK46TMuO3OjPkjJtIwGARtIfJxpvb9tiDs6FzBJz
+	 TLCwb3g4axro10Bxy2Ur+6eMt6NTsEk9YFCYb4cqXg25eBW8xKwTSgQX6h4yCmStyzFAT
+	 LiYXFZd7OdbHRbKm5r2R/DPh0SdncSb3br9e9KfHpA65WEgIPRmMV8jFj6cT4uONRng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NVPfTpk1;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="WKRu/kgX";
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B34D606A31D
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 18:36:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B34D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FF3606A31D
+	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 18:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0FF3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NVPfTpk1
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH0ZRa1148506;
-	Tue, 15 Dec 2026 18:36:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=NtULqQ
-	C1qbSirGgrBoWJQaxchIeDTx53crZ9BEU9ILo=; b=NVPfTpk1gYkHFOdDcQxx2e
-	kmin4YphQJLITQ33iGGJlADwFKaTSPNUTonjo/Z0NMbLEmAYITLZ76sfrz6p7Y9r
-	i77BVJXFQhYVRVbxGNIirf2QNJGgu4C557+F68ZCJhsIOgSVoZBeW+Ia+zsMZSaK
-	ijIbQZKzXEOHPnXGKC9mtLBSQZmJm29KoMma2NdYhy4aO0TkD0avTTvyZo1DPhT6
-	A3ahz7DspFQ+v6uO2cDfdvImzo7OGwjXf8d2zc/b/ElSgGh8WO4LOh7rCmC0slTU
-	TGtEhcgX1MyZNDrLxRGZjcKpDasmqpPTISPp5Qg1+WT3Q3h/hT1FMGP8OxcbFriA
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbgrat-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:36:29 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH52pa041458;
-	Tue, 15 Dec 2026 18:36:29 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k321ew-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:36:29 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFIZYKX30540330
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 18:35:35 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 692725805A;
-	Tue, 15 Dec 2026 18:36:28 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3143A58060;
-	Tue, 15 Dec 2026 18:36:24 +0000 (GMT)
-Received: from [9.61.180.14] (unknown [9.61.180.14])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 18:36:23 +0000 (GMT)
-Message-ID: <b62fa8d1-b5f6-4952-b6e6-38fe9bac847c@linux.ibm.com>
-Date: Wed, 16 Dec 2026 00:06:22 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WKRu/kgX
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpmMy2cBgzlfhPS;
+	Tue, 15 Dec 2026 18:50:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797360649; x=1799952650; bh=ZUCx5sUJHRC5hTF51N0bb+FY
+	0xtj8an40LpaIwLJImE=; b=WKRu/kgXho7W9p/RtPirTqahv1qzYMX5BIYJ4n2x
+	uyip1EUIlU7nAW8Qciuyzj+SSOaU/wsHSWsmfwe2qLaKQLqrIwAWWjqXpfyILDpi
+	DA/v1LG7gulLjYyBftsWqc9922WmNNSQRQGNWLKsoO5a1GtbLzrGspd0dGgZeP/u
+	vVxXKi/W0mYaFaANNkcGSiS8jJx00Uyznmis7Osdd7QVcDVwkIngxIEs1XEwMX5Q
+	Iti+0fLYBabO1g+7WfhfInd5qA1Vc7Qt5GD4VS15FC4XV8+aDDNPcNMJFLnoAEJM
+	ZbI35zign4epw1Kmtx5zagrqnyhgoT8Xu0Btuiq++0jccA==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id Lr4DUVsSXQof; Tue, 15 Dec 2026 18:50:49 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpmMs1GmyzlfhQ3;
+	Tue, 15 Dec 2026 18:50:49 +0000 (UTC)
+Message-ID: <e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org>
+Date: Tue, 15 Dec 2026 10:50:48 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -87,64 +71,149 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 3/5] nbd: publish devices atomically
-To: Yang Erkun <yangerkun@huawei.com>, axboe@kernel.dk, josef@toxicpanda.com,
-        xiubli@redhat.com, prasanna.kalever@redhat.com, ming.lei@redhat.com,
-        yukuai@fygo.io
-Cc: linux-block@vger.kernel.org, nbd@other.debian.org,
-        wangkefeng.wang@huawei.com, leijitang@huawei.com, yi.zhang@huawei.com,
-        chengzhihao1@huawei.com, houtao1@huawei.com, wozizhi@huawei.com
-References: <20261107064629.4093489-1-yangerkun@huawei.com>
- <20261107064629.4093489-4-yangerkun@huawei.com>
+Subject: Re: [BUG] KASAN: slab-use-after-free in bio_associate_blkg_from_css
+To: jiacheng <jiacheng.98@bytedance.com>, gfs2@lists.linux.dev,
+ linux-block@vger.kernel.org
+Cc: Andreas Gruenbacher <agruenba@redhat.com>, Jens Axboe <axboe@kernel.dk>,
+ Tejun Heo <tj@kernel.org>
+References: <09ee2717-ed87-49d9-8ebf-9d8c5587b13f@bytedance.com>
 Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <20261107064629.4093489-4-yangerkun@huawei.com>
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <09ee2717-ed87-49d9-8ebf-9d8c5587b13f@bytedance.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: l6Z81yOkoS9KhN4ue12JWkKOxGygxnDy
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b2188ad cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=i0EeH86SAAAA:8
- a=VnNF1IyMAAAA:8 a=U2y2Q4zRYcjV8676TcIA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3MyBTYWx0ZWRfX9+YMihVXUmxq
- 2DOE2AZhiJ5mwFTPj0zXj3wv0CgaX68jV5rAtjmPqgFAQ56fMQqvFBfbhz+bp/DiVInyRQG9voo
- L0ArO9sDV4WPXm+d6jfc+Y2hvPtetZKnjza/FYfOU+NPo9G58dIMHZmv1ObiiJAlE7CCxUuYPXO
- qAUB6huIuO4RhxnHhuD9vapWofAiC4xbAPYcl4s5XRdHlQiEnN3EA4tPb+kpTmCTxdUbIFlPyYD
- O7NIQhDbLuXw3p9wa6oqMVdeLLv1MG/o5Oob10R/D5aq9dIQDEyfk+aluYMWu9lSPjBvPzSf2UD
- 5h/QUAC8cd1nUOVB7wqmYA0ragKxNP3yqrHwSAfjN2Rk3XBIoMX6w6hClgRfUVlDZ+6frEFdJah
- WXspqDvAzVK6jTaGKVFqjESgTToI3Ea7GMXXEg+DkgP4ScZaF8MH326LegD705e8iXO0TY8Y9Rv
- h3dnyQuBia4C/fprzaw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3MyBTYWx0ZWRfX/tK4CHiJQP6A
- r2X+XTJfxXiWBRqZfDPzoj3C1dRpaxLy9XZ4CZWAnF/0m3JsBEwmEYf7S8m9b3xj8YMVKSMvg4P
- R54cV8Qiz7zdFUHBUnb3DLzwv+xaHko=
-X-Proofpoint-GUID: l6Z81yOkoS9KhN4ue12JWkKOxGygxnDy
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150073
 
-On 11/7/26 12:16 PM, Yang Erkun wrote:
-> nbd_dev_add() inserts the device into nbd_index_idr as soon as it has
-> an index, but sets nbd->refs and nbd_total_devices only after add_disk(),
-> the latter without nbd_index_mutex. With parallel_ops enabled in a later
-> patch, a status walk can then report the half-initialized device while
-> nbd_total_devices does not account for it yet, and overflow the reply
-> (-EMSGSIZE).
+On 12/14/26 11:56 PM, jiacheng wrote:
+> My understanding is that GFS2 metadata I/O can still reach an
+> old buffer_head->b_bdev after the corresponding loop block device has
+> passed the loop removal checks. The block_device object is then reclaimed
+> through the RCU/device release path. When bio_init() associates the new
+> bio with a blkcg, blkg_tryget_closest() dereferences
+> bio->bi_bdev->bd_queue and accesses the freed bdev_cache object.
 > 
-> Set nbd->refs and nbd_total_devices together under nbd_index_mutex, and
-> skip devices with a zero refcount in populate_nbd_status().  Then
-> nbd_total_devices is an upper bound on the devices status reports, and a
-> reply sized from it can't overflow.
-> 
-> Assisted-by: LLM
-> Signed-off-by: Yang Erkun<yangerkun@huawei.com>
+> Therefore, this appears to be a block_device lifetime issue exposed by
+> the interaction between GFS2 mount failure/cleanup and loop-device
+> removal, rather than an isolated blk-cgroup problem.
 
-Looks good to me:
+I do not agree. My opinion is that the root cause is in the GFS2
+filesystem. Please report this issue to the GFS2 maintainers.
 
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Thanks,
+
+Bart.
+
+The opinion of an LLM about the root cause of this issue:
+-------------------------------------------------------------------------
+This is not a race between loop_control_remove() and an active mount, nor a
+blk-cgroup bug. setup_bdev_super() holds an open bdev_file that pins
+bd_openers, BD_INODE(bdev), and bdev->bd_device.kobj, so LOOP_CTL_REMOVE 
+cannot
+free the current mount's block_device.
+
+Instead, this is a three-part bug across GFS2, mm/truncate.c, and GFS2's
+constructor-backed glock slab cache that carries a buffer_head referencing a
+previous failed mount's freed block_device into a subsequent mount:
+
+1. GFS2 accepts an unchecked on-disk block number 0xffffffffffffffff 
+((u64)-1)
+    and inserts a folio at index = ULONG_MAX:
+
+    Decompressing the GFS2 image in blkg_uaf_poc.c shows sb_bsize = 4096
+    (sb_bsize_shift = 12 == PAGE_SHIFT, so shift = 0) and journal 0 
+(inode 19,
+    height = 2) with metapointers [0x14, 0x15, 0xffffffffffffffff, 0x17, 
+0x18].
+
+    During mount, __fillup_metapath() (fs/gfs2/bmap.c) reads
+    dblock = be64_to_cpu(*ptr) (0xffffffffffffffff) without bounds 
+checking and
+    passes it to gfs2_meta_buffer() -> gfs2_meta_read() -> gfs2_getbuf()
+    (fs/gfs2/meta_io.c).
+
+    Unlike fs/buffer.c:grow_buffers() (which rejects blocks overflowing 
+loff_t
+    or exceeding MAX_LFS_FILESIZE), gfs2_getbuf() computes
+    index = blkno >> shift = ULONG_MAX ((pgoff_t)-1) and inserts a folio at
+    index = ULONG_MAX into the glock's embedded address_space
+    (gfs2_glock2aspace(gl)). map_bh(bh, sdp->sd_vfs, blkno) sets 
+BH_Mapped and
+    bh->b_bdev = bdev_1 (mount 1's loop0).
+
+    gfs2_submit_bhs() computes bi_sector = 0xffffffffffffffff * 8 =
+    0xfffffffffffffff8 (18446744073709551608), which fails end-of-device
+    validation. This leaves bh mapped (BH_Mapped set, bh->b_bdev = 
+bdev_1) and
+    not uptodate (BH_Uptodate clear). gfs2_jdesc_check() then calls
+    gfs2_consist_inode() -> gfs2_withdraw() (setting SDF_WITHDRAWN) and 
+fails
+    the mount with -EIO.
+
+2. truncate_inode_pages_final() fails to remove a folio at index == 
+ULONG_MAX
+    on 64-bit:
+
+    When mount 1 tears down the journal inode glock (n:2/13), 
+__gfs2_glock_put()
+    (fs/gfs2/glock.c) calls truncate_inode_pages_final(mapping) ->
+    truncate_inode_pages(mapping, 0) ->
+    truncate_inode_pages_range(mapping, 0, (loff_t)-1) (mm/truncate.c).
+
+    Because lend has unsigned type uoff_t and equals (uoff_t)-1, end is 
+set to
+    (pgoff_t)-1 (ULONG_MAX), and all three truncation passes miss ULONG_MAX:
+
+    - Pass 1: find_lock_entries(mapping, &index, end - 1, ...) stops at
+      ULONG_MAX - 1.
+    - Tail partial-folio lookup: __filemap_get_folio(mapping, lend >> 
+PAGE_SHIFT,
+      ...) performs an unsigned shift on uoff_t, looking up 
+0x000fffffffffffff
+      on 64-bit instead of ULONG_MAX.
+    - Pass 2: find_get_entries(mapping, &index, end - 1, ...) again stops at
+      ULONG_MAX - 1.
+
+    As a result, the folio at index == ULONG_MAX (with bh->b_bdev = 
+bdev_1) is
+    left behind in gla->mapping.i_pages.
+
+3. GFS2 skips the non-empty mapping check when withdrawn and recycles the
+    poisoned gfs2_glock_aspace across mounts:
+
+    Immediately after truncate_inode_pages_final(mapping), 
+__gfs2_glock_put()
+    runs:
+
+        if (!gfs2_withdrawn(sdp))
+            GLOCK_BUG_ON(gl, !mapping_empty(mapping));
+
+    Because gfs2_jdesc_check() set SDF_WITHDRAWN, the check is skipped. 
+gla is
+    then freed via RCU to gfs2_glock_aspace_cachep, which uses a slab
+    constructor (gfs2_init_gl_aspace_once() in fs/gfs2/main.c). Recycled 
+slab
+    objects are not re-initialized or zeroed, so gla->mapping.i_pages 
+retains
+    the leaked folio (which also stays on the LRU with stale mapping/host
+    pointers).
+
+    After mount 1 fails and releases bdev_1, loop_racer runs 
+LOOP_CTL_REMOVE ->
+    put_disk() -> device_release() -> evict() -> call_rcu(), freeing 
+bdev_1 in
+    bdev_cache, and LOOP_CTL_ADD creates a new loop0 (bdev_2).
+
+    Mount 2 allocates a struct gfs2_glock_aspace in gfs2_glock_get(), 
+receives
+    the recycled gla (which clears mapping->flags without resetting 
+i_pages),
+    and looks up blkno = 0xffffffffffffffff in gfs2_getbuf().
+    __filemap_get_folio() returns the stale folio from mount 1; 
+buffer_mapped(bh)
+    is already true, so map_bh() is skipped and bh->b_bdev still points 
+to the
+    freed bdev_1. Because !buffer_uptodate(bh), gfs2_meta_read() calls
+    gfs2_submit_bhs() -> bio_alloc(bh->b_bdev, ...) -> 
+blkg_tryget_closest(),
+    which dereferences bio->bi_bdev->bd_queue (offset 24 in struct 
+bdev_inode)
+    and triggers the KASAN slab-use-after-free in bdev_cache.
