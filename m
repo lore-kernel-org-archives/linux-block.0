@@ -1,55 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368183;
-	b=p9ef8ejkamvLmPEuw2jqshCBXArovRgng1O27ZnYITOswikWZJqFWH1Nrl9I4czLxBPl
-	 9YMgGVCwTphVb2yGi5QO4kO0F3hjeYR/mdZ28d8wQvYS9rv41IIKMjMQBmq42o3Zfgi/H
-	 STaK87Tnrgea6txa7EJiv5Ybqr7HlevXzebfAQVrYz32Smvmx6L+LqSIgo9CI+B1MY5Se
-	 gDWnYwOgzicix5pyFfvgh8tn/l3AkvSGxxDICIuyE1DywvzQhh+x7B5zjltbFtwjCJusp
-	 y3AZ0kqkb4vOsJRb9MZ+/B7D6Q0WX/Ken3fMMEy1zgF86u1/Rs3WJQ1z+CqrqW7XQbA==
+	t=1797374105;
+	b=vfY+jFIUHcQ4Y5JwOKxUlnMgw0qc0SUeZTvdqjU6zmq8WGhUWfg5R8AUJdrlsdTq08ZO
+	 8WKYpGpmnB0UDsyd/mJ0C5/R5SYt1Yk4BpXoGtda+eV8IAOEsmN3kBGsAYYY1Qyv+tuE/
+	 wHmXzAuMu09qKVBOrNEXFe6vC62BI0Ckj8h3c4LRhM+rrJbnIsZzgSdHKNZ86iL+MjUwJ
+	 gfne9yqIJ+zBtccdDggGWBdCVL3IV0hSaq/3s+PKLriNzo9Qw2lId35mkW0bQfPqrqIRS
+	 0htf1D8SWdaxXmrzX1moSMyxcf53ySX/gmgByrmhCiEViIE5az+qgKwE1n4qZ1n9Mzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368183;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CdtVB8R30OIojJwUurO8E+Jw/XrNBVuj895CoP8qO4Q=;
-	b=1J3FQDbytqqPmhCbavuc51lMPT+lBECoiYS3AcN9U34RFzE67xcJ656vc7eh/vtMoHbF
-	 4pHlQCyyjjvaEyGWBI2u9MtA35zACNKs7SlfteC23rgnzU5xv/NdZ/EWQDMkUfdXIo/Ed
-	 vxmPpDAwFCzAXHKwt+wFEAa7ewWxB4jJHZRtMakUjcfo9XwqC0roT7I67UjPniOgxXKTT
-	 oQxTJVX5t6fwSN7KR4OYjk5hhrGZZQ1uJzWW0ZxZ0znigLxWXo0GHijwtsBKydh8F+s94
-	 vL1ebxE+6DExVhAMexxTn71eIZp4AeypGnVIGTheqkslpu+sn1uN689O8xEnVsBsDAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374105;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=sw99p3xhZMCpAd8jmyoY+sdcDA9ab+t8DlZYMPA2Jms=;
+	b=LlQ9VOH5Zbfum/8FkO9LK5OCqQDXC857PiBGUiUZwRHkYA58yAyCRPcvjjMGQbYNw2fG
+	 9VV+aCva0laiXrRB7Aha0uE6B1a1oIdt0DQ6tEgKD6qUat/A2Jfu6O032gm47YSZMR9Kz
+	 9dCeZyzeTaDsAfAFOdE1taWcFVI9+zQ0l1vZXXhjYrBJI71WDy2tYSYhao/3+onJtA97a
+	 dR9AbDnm5y8EvShwjwXtsP1Wahxu6JKOgvWqtOYUKRFjeO+Dr4AWzkK0T2gjNJe8RaVUI
+	 0NW2FA8sSm+6YzKyP+Dz6cidXBbmKQXOnAo3rAQ5Du5L6yfQ49amRYyMw0g51hjQMIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJyP931W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMui3Wei;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F874606A334
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 20:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557C5606A31D;
+	Tue, 15 Dec 2026 22:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJyP931W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07C31F01569
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 20:56:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMui3Wei
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E851F00936;
+	Tue, 15 Dec 2026 22:35:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368182;
-	bh=CdtVB8R30OIojJwUurO8E+Jw/XrNBVuj895CoP8qO4Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TJyP931WsDH1UmZc6vTOpPX7XuR6CMXx4UPxxrIb+btp9LEArNUJMDwmNx54TKC8R
-	 0OtpDts7tsr0kpFhbHdJd2GaEc7DWnfQ8X2Gd1MSaJXJNWyjj6FVSIlK7sFDe1MxH3
-	 VYoUe1VF+zUkW0TtdDpO/I/qboIGa9SdbvtnRyIIu9txfxkOVRDKrRuJyzvJCXIC+p
-	 hd/2KjcOqOl8v+VzMY61GtSekN+z5ZCV5x72dCmMKex4/5x7lJfqhJgV4bwBj8tA2Q
-	 AuvAWS9O07RoTINWEcTuQTxFwy1gzQQ9I58IerwMAXaTyUkWZWwemHvuLcHrSTgcEw
-	 8M4rJB4xW+uxw==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c554563b826so252032366b.1
-        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 12:56:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHgLTB/+e7Kc4gjNhPYm4mM38snU/CUCf6GkqPoevyUTePlNcAQ1dAxGifAs6pP3YO4SIw4Edzkc0dw9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmn1MbcOKxl0pDCxlgpf0LCZAx8HPpn+y1GsIDqScOxjA5InIH
-	RBcKdwhdD7flLkdq1CkUeqArUtnnoI4nygZ6E+H4wGEsoNhfYpzzWazD7chHFpeoWgC5n98sYHN
-	2iWesfQyqk/8dzPGM9RVlP/rcF1WTduI=
-X-Received: by 2002:a17:907:3f09:b0:c52:7255:54b5 with SMTP id
- a640c23a62f3a-c56752d731bmr2221566b.9.1797368181519; Tue, 15 Dec 2026
- 12:56:21 -0800 (PST)
+	s=k20260515; t=1797374105;
+	bh=sw99p3xhZMCpAd8jmyoY+sdcDA9ab+t8DlZYMPA2Jms=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=IMui3Weilr1FBWdDHFVoPix6VVZKzIOgDU1H8DTkXy1ovTUuczRDROToiPJrwoElU
+	 nZQNlgOBWcijZvnBLafqJWfMpnvNLuDPojRgXNsXz59F13NlBc0hgZf3vNK5ojJnhi
+	 4BlD6YNklDDNjESxtNMvzzjaxC8wA2FiOBZKmNC/4oyFQbUxG8JSB3iJMioJgvvhdu
+	 nfb73QL7x3U1Y//EEntHw7XIGyGghWAZwT4m7FMXpXHFvtk39eODOH+BfeMGOXJjgr
+	 AeiE5PHKvo1B7dqdBnsRVvUW04M8QLjcDkUGmB8Zvz1SV72N5Dn5ZkZarusHQfL7UQ
+	 /JfjYroVyx6tg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id D15ABCE09D8; Tue, 15 Dec 2026 14:35:04 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:35:04 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
+	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
+	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
+ RCU-only fast path to bio_associate_blkg()
+Message-ID: <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <cover.1796614246.git.changfengnan@bytedance.com>
+ <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
+ <20261208092216.GC1809@lst.de>
+ <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+ <20261211032049.455048-1-changfengnan@bytedance.com>
+ <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+ <20261215090414.1567292-1-changfengnan@bytedance.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,126 +70,170 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
- <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com> <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
-In-Reply-To: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 15 Dec 2026 12:56:09 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zP_ukoRgA0tjAxq3zW7+wOMyHL0Lz=zjXvbGroj3oSWWQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qCWFH6qmD0HpEgs33VIUVarsZA-LPbw6SRht6kMQVwwTGr85lm_4sIcVo
-Message-ID: <CAO9r8zP_ukoRgA0tjAxq3zW7+wOMyHL0Lz=zjXvbGroj3oSWWQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
-To: Barry Song <baohua@kernel.org>
-Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215090414.1567292-1-changfengnan@bytedance.com>
 
-On Tue, Dec 15, 2026 at 12:51=E2=80=AFPM Barry Song <baohua@kernel.org> wro=
-te:
->
-> On Fri, Dec 11, 2026 at 11:55=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> w=
-rote:
-> >
-> > On Thu, Dec 10, 2026 at 11:21=E2=80=AFPM Hongfeng Chen
-> > <chenhongfeng0212@gmail.com> wrote:
-> > >
-> > > From: Hongfeng Chen <hongfengchen@xiaomi.com>
-> > >
-> > > Freeing swap entries is expensive when unmapping a VMA that holds man=
-y of
-> > > them. swap_range_free() already has the freed slots as one contiguous
-> > > range, but it notifies zram one slot at a time, and zram calls zs_fre=
-e()
-> > > for each slot. Every zs_free() takes the class lock, frees an emptied
-> > > zspage on its own, and updates pool->pages_allocated, and zram update=
-s
-> > > its statistics per slot as well.
-> > >
-> > > This series frees a range of slots together, so the unmapping path do=
-es
-> > > less work.
-> > >
-> > > Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
-> > > handles in one call, frees the emptied zspages after the last class
-> > > lock is dropped, and updates pool->pages_allocated once.
-> >
-> > Hi Hongfeng, I have an RFC series that optimizes zswap invalidations
-> > that I am getting ready to send out. It does a few optimizations (also
-> > batching) on the zswap side, followed by something very similar to
-> > zs_free_batch() on the zsmalloc side. I also try to batch class lock
-> > holding on top. I was hoping to send it out earlier this week, but
-> > life happens, I will try to send it out today or early next week.
-> >
-> > I think our series can be combined. Your patches 2-4 (and any
-> > remaining part of 1) on top of my series would basically give you the
-> > zsmalloc batching as well class lock batching.
-> >
-> > If you're interested, I can send the RFC and we can go from there,
-> > either land them on top of one another or combine into one large
-> > series. WDYT?
->
->
-> Having reviewed both patchsets, I think the following three patches
-> should go in first:
->
->   [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
->   [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
->   [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
->
-> Then, the remaining patches in Yosry's series:
->
->   [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool->l=
-ock
->   [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
->   [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution hel=
-per
->   [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
->   [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
->   [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
->   [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
->
-> and Hongfeng's series:
->
->   [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
->   [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
-> swap_slot_free_notify()
->   [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
->   [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
->
-> could be combined into a single series.
->
-> I noticed quite a bit of overlap between Yosry's patch 8/10
-> ("mm: zsmalloc: support batched object freeing") and Hongfeng's
-> patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
->
-> I think Hongfeng could use Yosry's implementation, perhaps with
-> a Co-developed-by tag for Hongfeng if appropriate.
->
-> Hongfeng's patch also includes a prefetch optimization. If it
-> does provide a measurable benefit, it should be a separate patch
-> with its own performance data.
->
-> As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
-> when freeing"), I think we still need more data from real-world
-> workloads. We could collect some data on Android to help decide
-> whether to keep this optimization in the series or drop it.
->
-> Does this approach make sense to both of you, Yosry and Hongfeng?
+On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
+> Hi Paul,
+> 
+> On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
+> > Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
+> > be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
+> > unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
+> 
+> That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
+> already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
+> be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
+> for PREEMPT_RT) looks like a low-risk, small change with a direct win
+> for server deployments that are fine with non-preemptible RCU.
 
-I am fine with whatever. I can resend the first 3 patches separately,
-and Hongfeng can take over the rest of my series if he is okay with
-it, and update tags/authorship as appropriate.
+Fair enough, and please see below for an alleged (untested) patch.
+As you say, the actual patch is straightforward, but it does increase
+RCU's Kconfig space and is also provides another way for users to mess
+up their kernel builds.
 
-I imagine patch 1 in Hongfeng's series can be dropped and any missing
-parts added separately, I share your concern about the prefetch
-optimization. I also think Hongfen will be able to get better
-measurements about whether class->lock batching makes sense or not.
+But if this change helps real users running real workloads, and the
+inlining we discuss below (which does not increase RCU's Kconfig space)
+does not suffice, we definitely need to look into this.
+
+> > I am surprised that inlining __rcu_read_unlock() would reduce icache
+> > misses.
+> 
+> I haven't compared the disassembly yet, so I'm not sure about the exact
+> cause.  One guess is that inlining only lock still leaves out-of-line
+> calls to __rcu_read_unlock(), whereas inlining both avoids calling out
+> to either function on the fast path and may also reduce some
+> caller-saved register spills/reloads around those calls.
+
+Good point on the spills/reloads.
+
+> > These numbers are again for single-CPU kernels, correct?  Do you also get
+> > system-level benefits when running your tests in SMP kernels?  Or, for
+> > that matter, are you running single-CPU kernels in performance-sensitive
+> > production environments?  If so, it might be worth working on inlining
+> > preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
+> > see below.
+> 
+> Sorry for the ambiguity -- all of the tests above were run on SMP
+> kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
+> environments are all SMP as well.  I focused on single-core runs mainly
+> because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
+> to isolate CPU-side differences with multiple cores on one drive.
+> 
+> On storage servers with multiple NVMe drives using blk-mq per-CPU queues
+> and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
+> relatively low, so a few percent of per-core CPU overhead may still
+> matter under multi-core load.  If helpful, I can also try to get
+> multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+
+Here also, the big question is "will this matter to a real workload
+that people actually run?"  Which means that we do need measurements
+from real workloads.
+
+So, do people do single-core runs of these NVMe SSD workloads in real
+life?  If not, then we need measurements from a real-world setup.
+
+> > Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
+> > unattractive in the past due to circular #include dependencies.
+> > Failed approaches taken in the past include:
+> >
+> > 1.	Compute the needed task_struct field offsets at build
+> > 	time, and supplying those offsets to __rcu_read_lock() and
+> > 	__rcu_read_unlock(), thus avoiding the problematic #include
+> > 	of include/linux/sched.h.
+> >
+> > 2.	Split sched.h into data-structure definitions and other
+> > 	definitions, allowing include/linux/rcupdate.h to pull in
+> > 	the needed task_struct field definitions without the other
+> > 	problematic definitions.
+> >
+> > 3.	Copy the needed task_struct fields to per-CPU variables, and add
+> > 	copying these fields in and out of the task_struct structure to
+> > 	the context-switch path.  In some architectures, access to
+> > 	per-CPU variables is faster than access to task_struct fields.
+> > 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
+> >
+> > 4.	Your ideas here!
+> >
+> > Thoughts?
+> 
+> I'm not very familiar with RCU internals or low-level arch details, so
+> just a few rough thoughts from looking at the current code:
+> 
+> - Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
+>   mentioned above) seems like the simplest and safest option for server
+>   workloads.
+> 
+> - For direct inlining, I noticed that include/linux/rcupdate.h already
+>   includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
+>   preempt.h with sched.h in include/linux/rcupdate.h"), and
+>   migrate_disable()/migrate_enable() also inline their fast paths while
+>   keeping the slow path out of line.  I'm not sure if there are still
+>   header dependency issues on some architectures, but if direct
+>   inlining is viable again (falling back to out-of-line under
+>   PROVE_LOCKING, etc.), perhaps wrapping the slow path
+>   rcu_read_unlock_special() in a callee-saved thunk similar to
+>   preempt_schedule_thunk could also help limit register pressure and
+>   code growth on the fast path.
+
+Ah, thank you!  I had missed that change.  This of course allows
+__rcu_read_lock() and __rcu_read_unlock() to be implemented as static
+inline functions in rcupdate.h, though non-common-case pieces of both
+functions must remain in tree_preempt.h:
+
+o	The rcu_state.gp_kthread check in __rcu_read_lock().
+
+o	The rcu_read_unlock_special() function invoked from
+	__rcu_read_unlock().
+
+A few other functions would also need to be pulled from tree_preempt.h to
+rcupdate.h, including rcu_preempt_read_enter(), rcu_preempt_read_exit(),
+and optionally rcu_preempt_depth().  (We don't care so much about
+function-call overhead in kernels built with CONFIG_PROVE_LOCKING=y.)
+
+Assuming we get (or already have) hard data justifying this change from
+real-world workloads, would you like to implement this?  Or would you
+prefer that I do so?
+
+> - As for approach #3, putting the counter in per-CPU (e.g. alongside
+>   x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
+>   though I don't know enough about the arch-specific and context-switch
+>   trade-offs to judge whether it's worth the complexity -- I'll leave
+>   that to the RCU and x86 maintainers.
+
+It would certainly need serious hard data justifying this change.
+
+							Thanx, Paul
+
+> Thanks,
+> Fengnan
+
+------------------------------------------------------------------------
+
+diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
+index b413ac69f3125..870c4bc5ad281 100644
+--- a/kernel/rcu/Kconfig
++++ b/kernel/rcu/Kconfig
+@@ -17,7 +17,7 @@ config TREE_RCU
+ 	  smaller systems.
+ 
+ config PREEMPT_RCU
+-	bool
++	bool "Force preemptible RCU" if RCU_EXPERT
+ 	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)
+ 	select TREE_RCU
+ 	help
+@@ -27,7 +27,11 @@ config PREEMPT_RCU
+ 	  is also required.  It also scales down nicely to
+ 	  smaller systems.
+ 
+-	  Select this option if you are unsure.
++	  Manual control of this Kconfig option allows users to build
++	  kernels with PREEMPT_DYNAMIC, but also with the low-cost RCU
++	  readers from !PREEMPT_RCU.
++
++	  Take the default if you are unsure.
+ 
+ config TINY_RCU
+ 	bool
