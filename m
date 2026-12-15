@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325486;
-	b=D3YcjxFRtEEkApnRmlU+01+QLTpgwbfgkO+kP3MPKEaSXLsdKQXsz0x/BXm0q4CUrilQ
-	 fTVBYJAP/UH+u/iFQSWUqenM7QN/oPFpijYRKyy16waRqLYou7Ado1SpfLs1EtU8295W9
-	 cqvyW18lAtbcLz2YWOYtmTpK1roydTYaEkXdltZekfGGUOkVPjoj5+SDD2jkjOIHWE5mQ
-	 BCzj/FCaoUC653Il3p3Syca/CfJkn6wkvHEJmyd1DYLbwgdcs/kOJUURBH84PWr/3TBIN
-	 aZdUPmNduhWCXvoMHDfxH52TxlYwWTWs0URAoDuHU1aGtETuZEZvmVGIdtUITTQM7ZQ==
+	t=1797326380;
+	b=tYjs6Io+koj31LK1cMHOCc3T/TKoQRCiJl3S0h9iAOhYOprWedq969kJEkVJIT+HSbzj
+	 NXxAeN7w2VYSTiOijuNANa2tQBmHIv2cZSIR4/3MUN9v6h/ggtoo016K+520VqNge64pp
+	 6x/Wymo9omyo1qzPy2izSCSthFGnUMEhMPkEgikWWqnutITSwhjoVsHEDznNIhvH1u0QV
+	 NK4MZ5dyfSAXfv2EGIVzC4sM3HUGkt4G01Xoo51D+I+Td1zALnZDRcbFkh9NfBoj6K/uQ
+	 2UqvM47m37aU52+V+PvQ9NRPzGGYg+TWumN/uDrrk0FbvPNu4tKkziyieDgGcs/qNHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325486;
-	h=DMARC-Filter:DKIM-Signature:Subject:X-Mailer:References:Content-Type:
-	 Content-Transfer-Encoding:To:Message-Id:Mime-Version:From:
-	 X-Original-From:X-Lms-Return-Path:Cc:Date:In-Reply-To;
-	bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
-	b=p2MW1yNELuBmjoelC8fPtFxoZ9kBtINkI97OKGB9l+0EJwbWr11lCL9ol52CyA/5yzMI
-	 iz6/QOXHpby8pZzTfqvKp2qTkrAy813f5o+w6UFO9mClknzjsuAVz6chRXybSCxSr+oDT
-	 16g1qLSMKl9EfPPTPrEJxqOVxvd9tDXfmE+k+77/PQbzeViczuKKNu7iQ8Uu7R0B/JYQk
-	 0EVb35XeUxp91t5eJkQu260egO4QBxxpmKUWfLSY+yImBufVQz+ogwYqjEyWF1U1FOV+X
-	 T2j+W4AIor680qkPeXiWYBuiOjihhaFk9qlmlsVlfTAd5ZjY7JAzVYYQ0Ao/Y7X7H9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326380;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qj3kxyZUySldSBMtFyCC7oEFs18AGlii+rpjtfaHkQ8=;
+	b=WyXUzkexelNDr4tb2NjPrkcYww7/gWaQEzhLeFrwRy82W66HAIRntYfhCi+Etk30rpUG
+	 odq4YeNn7DSq1IGRyUOipReJY2h+0Y5AnQsXyaPuvi14GA/J+14YOev9AmEBCvagaykEF
+	 Zt0EY1KMFga+4KhJdoMI5JwDNJ2LQxD3NLLMZygK6fxEBWZq9fa4tUribo0vDRRzGI6J7
+	 xlwlJoI4COvUPeRxOmOI2Crc0BoyZb8RTndOLusroB2GAruTTlIVpwXlq3+0DoYkrlS2x
+	 OOelNbg6AspJ3ACchC7xCtLPJpZ2WbFz8WDuNkytWQc0E+hMPRb4+G3eGYoxT7naVag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uIt3gXdx;
+	arc=none smtp.remote-ip=95.215.58.72
+Received: from mta1.migadu.com (out-72.mta1.migadu.com [95.215.58.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7D4606A324
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 09:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A7D4606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471B9606A31F
+	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 09:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 471B9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797325473; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
- b=XOj8NmuXfbAyIoM+8xVtuCGKyAxClNGq5qipXYiVTf8A/uzjOBmpCuu41iptCbMiCR5PjC
- eHjTKnvmcJqxys9bvm8AS21pMxFoOyOGby1V+Eqn23ry1Mj3yrKJJY6CuZRrLr6MURwB/2
- 8RhFcZhi7CuwW2LjKjm4hv94yZmINct8JhEi3aDB3BW2id9/c5MDa8kjD0gGxntedNbb8w
- 1kOBkaQ3Z/cm68VK3N7s5Fg/rSKi+1ln4k1/h5hFykeCinVIARztnWf0nTSiOzxs9Ri4Dw
- 6t+L81TCvAfZ/3CKiuQAYO9zRJmO2gHIpnn6DdeeOcpsJighCOZbJkdnwxa8vg==
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-X-Mailer: git-send-email 2.39.5
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Message-Id: <20261215090414.1567292-1-changfengnan@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uIt3gXdx
+X-Envelope-To: linux-block@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kN877HocXDUCEEd9zDGHPvOPVhtdU8tAOff2YcRp0LA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797326378; v=1; x=1797931178;
+ b=uIt3gXdxvZapKz4e64hJJgMt/6YXKfBksd6n/PU9KCsKJWKG3rRDNj4k/jBBFeNgm/R3eq3a
+ 2iF4GEFQlgCCb4KqjQGSme85wOFT85/aTNIcOXjZQ7SWtoldHhmbvX2mRogPs3nU717QfUUisET
+ Tq9F2iAASy0wpFO6vUqsaD1I=
+X-Envelope-To: linux-block@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 030b4137388a7f91;
+	Tue, 15 Dec 2026 09:19:38 +0000
+X-Mizu-Trace-ID: 030b4137388a7f91
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <efe9b37d-144a-4433-8ec5-02af1885e74b@linux.dev>
+Date: Tue, 15 Dec 2026 09:19:37 +0000
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,107 +57,112 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b21029f+9f3ec9+vger.kernel.org+changfengnan@bytedance.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Date: Tue, 15 Dec 2026 09:04:14 +0000
-In-Reply-To: <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: Hang in blkcg_init_disk()
+To: Bart Van Assche <bvanassche@acm.org>,
+ "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
+ linux-block@vger.kernel.org, tom.leiming@gmail.com
+References: <fb203299-8103-4b81-8703-9ea8a1287a54@linux.dev>
+ <e09097a3-e5b8-4045-891f-fef6872d756d@acm.org>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <e09097a3-e5b8-4045-891f-fef6872d756d@acm.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Paul,
+On 12/14/26 17:49, Bart Van Assche wrote:
 
-On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
-> Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
-> be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
-> unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
++ Ming
 
-That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-for PREEMPT_RT) looks like a low-risk, small change with a direct win
-for server deployments that are fine with non-preemptible RCU.
+> On 12/14/26 12:42 AM, John Garry wrote:
+>> I'll continue to check, but if anyone has any ideas (then let me know).
+> The opinion from an LLM about this issue is available below. The
+> patches and the reproducer that the LLM came up with have been attached
+> to this email. I have not tried to verify the LLM output.
+> 
+> If the output of the LLM is valid, how about converting the reproducer
+> into a blktests test?
+> 
 
-> I am surprised that inlining __rcu_read_unlock() would reduce icache
-> misses.
+I find it odd that it suggests that CONFIG_DM_MULTIPATH exposes the 
+issue, as I would not expect the clean scsi_debug disk to be a member of 
+an DM array.
 
-I haven't compared the disassembly yet, so I'm not sure about the exact
-cause.  One guess is that inlining only lock still leaves out-of-line
-calls to __rcu_read_unlock(), whereas inlining both avoids calling out
-to either function on the fast path and may also reduce some
-caller-saved register spills/reloads around those calls.
-
-> These numbers are again for single-CPU kernels, correct?  Do you also get
-> system-level benefits when running your tests in SMP kernels?  Or, for
-> that matter, are you running single-CPU kernels in performance-sensitive
-> production environments?  If so, it might be worth working on inlining
-> preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
-> see below.
-
-Sorry for the ambiguity -- all of the tests above were run on SMP
-kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
-environments are all SMP as well.  I focused on single-core runs mainly
-because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
-to isolate CPU-side differences with multiple cores on one drive.
-
-On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-relatively low, so a few percent of per-core CPU overhead may still
-matter under multi-core load.  If helpful, I can also try to get
-multi-core CPU-bound SMP numbers using multiple drives or null_blk.
-
-> Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
-> unattractive in the past due to circular #include dependencies.
-> Failed approaches taken in the past include:
->
-> 1.	Compute the needed task_struct field offsets at build
-> 	time, and supplying those offsets to __rcu_read_lock() and
-> 	__rcu_read_unlock(), thus avoiding the problematic #include
-> 	of include/linux/sched.h.
->
-> 2.	Split sched.h into data-structure definitions and other
-> 	definitions, allowing include/linux/rcupdate.h to pull in
-> 	the needed task_struct field definitions without the other
-> 	problematic definitions.
->
-> 3.	Copy the needed task_struct fields to per-CPU variables, and add
-> 	copying these fields in and out of the task_struct structure to
-> 	the context-switch path.  In some architectures, access to
-> 	per-CPU variables is faster than access to task_struct fields.
-> 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
->
-> 4.	Your ideas here!
->
-> Thoughts?
-
-I'm not very familiar with RCU internals or low-level arch details, so
-just a few rough thoughts from looking at the current code:
-
-- Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
-  mentioned above) seems like the simplest and safest option for server
-  workloads.
-
-- For direct inlining, I noticed that include/linux/rcupdate.h already
-  includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
-  preempt.h with sched.h in include/linux/rcupdate.h"), and
-  migrate_disable()/migrate_enable() also inline their fast paths while
-  keeping the slow path out of line.  I'm not sure if there are still
-  header dependency issues on some architectures, but if direct
-  inlining is viable again (falling back to out-of-line under
-  PROVE_LOCKING, etc.), perhaps wrapping the slow path
-  rcu_read_unlock_special() in a callee-saved thunk similar to
-  preempt_schedule_thunk could also help limit register pressure and
-  code growth on the fast path.
-
-- As for approach #3, putting the counter in per-CPU (e.g. alongside
-  x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
-  though I don't know enough about the arch-specific and context-switch
-  trade-offs to judge whether it's worth the complexity -- I'll leave
-  that to the RCU and x86 maintainers.
+But I can check further when I get a chance.
 
 Thanks,
-Fengnan
+John
+
+> 
+> -----------------------------------------------------------------------
+> 
+> The hang is caused by the unbounded wait_var_event() added to
+> blkcg_init_disk() by commit 3dbaacf6ab68 ("blk-cgroup: wait for blkcg
+> cleanup before initializing new disk"), combined with the fact that
+> blkcg state is stored on struct request_queue while blkcg_exit_disk()
+> only runs in disk_release() (since commit 1059699f87eb, "block: move
+> blkcg initialization/destroy into disk allocation/release handler").
+> 
+> For sd (and sr), struct scsi_device keeps sdp->request_queue alive
+> across unbind and bind, and sd_probe() reuses that queue via
+> blk_mq_alloc_disk_for_queue() -> __alloc_disk_node() ->
+> blkcg_init_disk().
+> 
+> When sd/unbind runs, sd_remove() calls del_gendisk() and put_disk().
+> If anything still holds a reference to the old gendisk (e.g., an open
+> fd on /dev/sda or a partition, or a kernel holder such as dm-multipath,
+> which opens the backing bdev with hops = NULL in open_table_device()
+> and links bd_holder_dir), put_disk() does not drop the refcount to 0,
+> so disk_release() -> blkcg_exit_disk() -> blkg_destroy_all() does not
+> run. As a result, q->root_blkg stays non-NULL and the old root_blkg
+> entry remains in blkcg_root.blkg_tree at slot q->id.
+> 
+> When sd/bind then runs sd_probe() -> blkcg_init_disk():
+> 
+> - On v7.0 (before 3dbaacf6ab68), blkg_create() calls
+>    radix_tree_insert() for q->id and fails with -EEXIST.
+>    __alloc_disk_node() turns that into NULL, so sd_probe() fails with
+>    -ENOMEM.
+> 
+> - On v7.3 and v7.4-rc6 (after 3dbaacf6ab68), blkcg_init_disk() blocks
+>    in:
+> 
+>        wait_var_event(&q->root_blkg, !READ_ONCE(q->root_blkg));
+> 
+>    while holding device_lock(&sdp->sdev_gendev), and hangs indefinitely
+>    until the old gendisk reference is released.
+> 
+> Testing v7.4-rc6 built with your defconfig diff in QEMU:
+> - With nothing holding /dev/sda open (including after I/O from a
+>    non-root cgroup v2), sd/unbind runs disk_release() synchronously and
+>    sd/bind succeeds immediately.
+> - With /dev/sda held open across sd/unbind, sd/bind reproduces the
+>    exact hung-task stack trace in blkcg_init_disk(), and unblocks as
+>    soon as the opener closes /dev/sda.
+> 
+> As for why this happens with your defconfig diff and not vanilla
+> x86_64_defconfig: vanilla x86_64_defconfig already enables
+> CONFIG_BLK_CGROUP and CONFIG_BLK_DEV_DM, but does not enable
+> CONFIG_DM_MULTIPATH (or CONFIG_SCSI_DH / CONFIG_TARGET_CORE). If your
+> VM runs multipathd (or another service that claims scsi_debug /dev/sda
+> via DM or TCM), dm-multipath will claim /dev/sda only with your
+> defconfig and keep the old gendisk pinned across sd/unbind. Checking
+> lsblk / dmsetup ls / lsof /dev/sda before unbind should confirm what is
+> holding the disk open.
+> 
+> The underlying block-layer issue is that commit 3dbaacf6ab68 assumes
+> disk_release() always completes shortly after del_gendisk(), which is
+> not true whenever an opener or holder keeps the old gendisk alive.
+> Because bio_associate_blkg_from_css() unconditionally dereferences
+> bdev_get_queue(bio->bi_bdev)->root_blkg on any open (even dead) bdev,
+> blkcg_exit_disk() cannot simply move to del_gendisk() without further
+> changes. (Similarly, disk_release() unconditionally clears
+> disk->queue->disk = NULL, which would also race with a rebound disk if
+> blkcg_init_disk() didn't wait.) Either blkcg lifetime needs to be
+> decoupled from gendisk release (or moved entirely onto gendisk with a
+> per-disk key instead of q->root_blkg / q->id), or rebind should fail
+> instead of sleeping uninterruptibly in blkcg_init_disk().
+> 
+> -----------------------------------------------------------------------
+
