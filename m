@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318413;
-	b=tiq81tnY89m4DBPVuEKsL3d8kd91lgv+4f+AWGCFvBcUujFBz7q0xatnjxUCxIsygNo4
-	 JrULLs7AxgzeJ/2/ciBm+kCVoe1kp6Q9mQDsfMDOB+Ssa8HCEdLaJv2w7djYWd1IwEF5Z
-	 OVl57WllKHSe0rip6rVEzdGPMutAJkFl8tqpE2ICGiD+BcqQVetTs2zoyhjHmmGkLp/mu
-	 RGCWtn4hqkZ+FlmpghMgpDOGgamRDS7WJccJA89e1tVsQj5u2RdoED3LXS38oDWJwIIK0
-	 79v9SnVo1ZnDMQOWbNQPDzuj3RwPP8peJa4Ih92A0y4pF4z/1s5N+k1qJgyX7Wi7S2w==
+	t=1797318415;
+	b=gkvLhuYjpjSt4fRn81BRy7nDapmsVH0hi9por6RHaTqhmNwFkCtOHhCEaB2vTIXiluJz
+	 NliUBNSjT5cND9aNpPzKaiZoYA2ZALkXcO7QrBMqoF2BFQRiAkpN1IDoDxaa+3qkTZkiE
+	 yr3A+/k4NBeqc9iVGTwR1lsdr7US2HmULGg+YaWnGQHrUL1v2/PF/ySRywAP07WmFdVoL
+	 MV4knae07X9yoDJy9fbo6L6Naid/z66KfgZTW0bG2yZIJ4D0UYFOHUesY23oOJ3UWaoaN
+	 +dADVpWVK/ZGjCKTuiz3ZVzmQpXqzMmqfQiCAsPDH1OIhi04e346haioIhzimGVGjLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318415;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
 	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
 	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
 	 X-Fangmail-MID-QID;
-	bh=o738OrGlV4MR2zio+ujcHZKijAkgXGX3Cq7yozehOt8=;
-	b=vIVFbid6gs3W2UPAJhyk3dOqtQVxt3KWN/Y9kF4+7vZ84rD28S0wkwaDDcjuuihr7lH/
-	 aeFokVYydDBq5KmM/2kmwa2VnBW3a0gdu7+zEetqSmZyO/ao/HT/CrTaXJ5NzamwhKsgu
-	 xbWHVvIPkzGaciPmgA+/1hBUJmh3u8TFCmHMzBACoQcw5i5saUmfjiDiIAhktiv1BQ2PC
-	 4nygGb3Wn07bSojXS/6BrmldUhOgh0fhVUuO3g6XQftS4Bub7UdRdkzhY4iwhqb8+XuKS
-	 2wUf89O7jap3I52bqIFkQHZbKG3thPFP7euXrqBT/jsayLO2Ri5byfrI9mJCNQUS7IA==
+	bh=jX62ZnwXhYXzl/nU4LIkvHZBHnUYenogNTUZgMNG0sE=;
+	b=c9HmNx8/BntkWsdQ3l3kKckLWk3JA01vhnN2DYylKArNGIN5L0EzUkdH5PSjBlbmTpV3
+	 8kgHYWER8tB/ErjeaYvoSMRNo6wQ2lrowVq8Rg6lGQSkiTamRynTigVTdcmrToZkEBVrv
+	 lXX/KfctgYkH0eJrmek6jv9wdLYweDw0e0G8t9+VSrRK2w4PfjwiXBS6Ms0YsbeWPEdgZ
+	 dphsasNS11/vUAU3cVao0LvqCmWfYjkoBMycM9/WG49OzqKEuiWpCrfXWSSnW3yULOMWU
+	 16Vcs7IkQz8CepBJNpgQaVy6HYa/F0W3Alo1/uestzQ3uq9d1skjt9EuKnNyhIRms3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=UqkNhH0P;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DhaXqKEb;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D5F606A31D;
-	Tue, 15 Dec 2026 07:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D5F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD07606A334;
+	Tue, 15 Dec 2026 07:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD07606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=UqkNhH0P
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DhaXqKEb
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpSlT0V7Wz5HKfn;
-	Tue, 15 Dec 2026 15:06:45 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpSlW3hBPz8Xrrc;
+	Tue, 15 Dec 2026 15:06:47 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797318405;
-	bh=E+8MNW5umGQlTksAQz744Aj/c8IZdN7ipY/JJFQFuag=;
+	s=z202610; t=1797318407;
+	bh=1dL9blOTsh3FMyYXJ/Qmyf/SV75ZEa2CLIKvrWYK/jM=;
 	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=UqkNhH0PRRHBZtD+Aex2MMo57C7WdCD8ID1ySRaBE/bFF9lhutV84yzMcsoFWjrp9
-	 edRhyaDzWUp+SJDJyl3pzc/6c6UcYjcryZFXTsqXpGtnWKqA0Z0b6aJDt3uzMPKM6N
-	 p99j4IzeSIMBsbOqOuVpsxb1WNA4PNYT7gm3ZjWZh+QHusI6XTtZQ7ACCqA8RGQdQi
-	 cv8IdZ05yC/6XLORb+o3Xxk2yyYBoTUWd0v0wQPSthVx9l8I03PYlacK/YukzAvvL5
-	 yX1JZ1aaIUzA0DgKlorGjRb2Ae4JX9UkKFbvxKEMhOXmgXC5z875wGNelWGX77APko
-	 avb7umOb3VYmw==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6BF76d1O090929;
-	Tue, 15 Dec 2026 15:06:39 +0800 (+08)
+	b=DhaXqKEb+e/eQBgBRBo9gWl+Gbf4YRVUDw1hSHWQuL6qNKGH9ilKLadMt/P853Py/
+	 OJTAsJflGuiq124LmB7uQJ8zYQE9cAYLkHV4maSnufVTJSjT1k6ebyhbH8MGWiw3yC
+	 NlYHS2KTb/pqMNXkKajRnwEf7SMK2QQzxkEEpyLhjtDhcv6IDzXayb3KqNEPbZ8EEl
+	 gRpIm9jzZ7aOQ8SaPnXWmPtQ6wwRhAd7VT9goRVWzOGrMnhCle5zLJ0yMCwErjHetH
+	 AASILomrwfq50PO952zF4eLbtFogQoazr8nNL2ytHOKRZZjTVpgsltfFnT551b9Isc
+	 MDNP1r71XMVRQ==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BF76aCN045144;
+	Tue, 15 Dec 2026 15:06:36 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
+Received: from mapi (xaxapp01[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Tue, 15 Dec 2026 15:06:41 +0800 (CST)
-X-Zmail-TransId: 2afc6b20e7018ed-395f3
+	Tue, 15 Dec 2026 15:06:38 +0800 (CST)
+X-Zmail-TransId: 2af96b20e6feca8-4c99b
 X-Mailer: Zmail v1.0
-Message-ID: <20261215150641083TjMdTGpzBPsy1lc5i1-Fs@zte.com.cn>
+Message-ID: <20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn>
 In-Reply-To: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
 References: 202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn
-Date: Tue, 15 Dec 2026 15:06:41 +0800 (CST)
+Date: Tue, 15 Dec 2026 15:06:38 +0800 (CST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -77,43 +77,56 @@ From: <shao.mingyin@zte.com.cn>
 To: <tom.leiming@gmail.com>, <axboe@kernel.dk>
 Cc: <linux-block@vger.kernel.org>, <shuah@kernel.org>,
         <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDIvMl0gc2VsZnRlc3RzOiB1YmxrOiBleGVyY2lzZSBjYW5jZWxsYXRpb24gZHVyaW5nIHJlY292ZXJ5?=
+Subject: =?UTF-8?B?W1BBVENIIDEvMl0gdWJsazogY2FuY2VsIGNvbW1hbmRzIGxlZnQgcGVuZGluZyBkdXJpbmcgcmVjb3Zlcnk=?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BF76d1O090929
+X-MAIL:mse-fl2.zte.com.cn 6BF76aCN045144
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Tue, 15 Dec 2026 15:06:45 +0800
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 15 Dec 2026 15:06:47 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B20E705.000/4jpSlT0V7Wz5HKfn
+X-Fangmail-MID-QID: 6B20E707.000/4jpSlW3hBPz8Xrrc
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Exercise three ways a server command can be left behind by the quiesce
-cancellation scan. Delay a direct write with the fault_inject target
-and quiesce while the request is in flight. Then submit a
-NEED_GET_DATA whose buffer cannot be mapped and a COMMIT that still
-holds a registered request buffer when quiesce starts.
+Commit b79225a8965f ("ublk: cancel commits arriving after the quiesce
+scan") handles a COMMIT_AND_FETCH_REQ that arrives after cancellation
+scans its tag. Two paths can still leave the server waiting for a
+completion and keep the device from reaching QUIESCED.
 
-Require an ABORT for every tag in the two command tests, and require
-the device to reach QUIESCED before a cleanup scan can change the
-result. Submit writes on a separate io_uring instance so the state
-assertions do not depend on the server ring retaining the block file.
+A NEED_GET_DATA command can requeue its request after mapping fails.
+That command remains active, but cancellation prevents dispatch from
+handing it another request. Separately, COMMIT can publish the next
+FETCH before a scan starts, while a registered buffer keeps the old
+request started. The scan then skips the new FETCH because it sees
+the old request's started state.
 
-The delayed COMMIT already passes after b79225a8965f. On that code the
-other two scenarios abort only three of four commands. All three pass
-with the accompanying driver change.
+Mark a COMMIT ready for cancellation once its handler is done using the
+command. Clear the flag before queuing task work for a new request in
+both non-batch dispatch paths. With dispatch quiesced, the scan can
+therefore distinguish a reference to the old request from task work
+for a new one. Keep the started-request check for other commands.
 
-Suggested-by: Ming Lei <tom.leiming@gmail.com>
+Run the same cancel check after a COMMIT or a NEED_GET_DATA mapping
+failure. Pair the command publication and cancellation checks with
+full barriers so the scan and the handler cannot both miss each
+other's state. The existing cancel lock still arbitrates completion.
+The queue also stays canceling when the quiesce idle wait fails, so a
+command that arrives after the failed wait also takes the cancellation
+path.
+
+Fixes: b465ae7b2524 ("ublk: add feature UBLK_F_QUIESCE")
 Link: https://lore.kernel.org/r/avkYMF-_bBaIfBly@fedora-laptop
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
-This is the companion selftest of the two-patch follow-up on top of
-b79225a8965f.  It was built and run on 29beb21 (next-20261204) in a
-4-vCPU QEMU/TCG guest.  unpatched is that tree with only b79225a8965f;
-patched adds the companion driver change.  Both kernels use the same
-initramfs and no kernel hook.
+This is the driver part of a two-patch follow-up on top of
+b79225a8965f, which took patch 3/4 of the original series.
+
+The scenarios were run on 29beb21 (next-20261204) in a 4-vCPU QEMU/TCG
+guest.  unpatched is that tree with only b79225a8965f; patched adds
+this patch.  Both kernels use the same initramfs, built from the
+companion selftest, and no kernel hook is used.
 
                             unpatched              patched
   delayed COMMIT            write done, QUIESCED   write done, QUIESCED
@@ -124,314 +137,136 @@ initramfs and no kernel hook.
 
 On patched both command scenarios reach QUIESCED and the held COMMIT
 write completes.  On unpatched the fourth tag in each returns no ABORT
-within the 3 s wait, so the two command tests fail there.  The test
-ran twice per kernel with the same results.  It covers these three
-arrival patterns only; concurrent buffer registration and
-unregistration, other buffer modes, and weak-memory architectures were
-not exercised.
+within the 3 s wait.  The test ran twice per kernel with the same
+results.  It covers these three arrival patterns only; concurrent
+buffer registration and unregistration, other buffer modes, and
+weak-memory architectures were not exercised.
 
- tools/testing/selftests/ublk/Makefile         |   1 +
- .../testing/selftests/ublk/test_recover_05.sh |  71 +++++++
- .../selftests/ublk/ublk_cancel_ready.c        | 176 +++++++++++++++++-
- 3 files changed, 246 insertions(+), 2 deletions(-)
- create mode 100755 tools/testing/selftests/ublk/test_recover_05.sh
+ drivers/block/ublk_drv.c | 49 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 11 deletions(-)
 
-diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index 8fc3291eaed947b67181c98a960cdc54ac90d5e7..ab0f1f3009e53c6cbece945a2b541a775a4d0622 100644
---- a/tools/testing/selftests/ublk/Makefile
-+++ b/tools/testing/selftests/ublk/Makefile
-@@ -47,6 +47,7 @@ TEST_PROGS += test_recover_01.sh
- TEST_PROGS += test_recover_02.sh
- TEST_PROGS += test_recover_03.sh
- TEST_PROGS += test_recover_04.sh
-+TEST_PROGS += test_recover_05.sh
- TEST_PROGS += test_stripe_01.sh
- TEST_PROGS += test_stripe_02.sh
- TEST_PROGS += test_stripe_03.sh
-diff --git a/tools/testing/selftests/ublk/test_recover_05.sh b/tools/testing/selftests/ublk/test_recover_05.sh
-new file mode 100755
-index 0000000000000000000000000000000000000000..8f3ca692176f817635d451afe8b8edbef60059d5
---- /dev/null
-+++ b/tools/testing/selftests/ublk/test_recover_05.sh
-@@ -0,0 +1,71 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
-+
-+ERR_CODE=0
-+CANCEL_PROG="$(_ublk_test_top_dir)/ublk_cancel_ready"
-+
-+if ! _have_feature "QUIESCE"; then
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+_prep_test "recover" "cancel commands arriving after the quiesce scan"
-+
-+late_commit()
-+{
-+	local id pid state busy i ret=255
-+
-+	id=$(_add_ublk_dev -t fault_inject -q 1 -d 2 -r 1 \
-+		--no_auto_part_scan --delay_us 3000000) || return $?
-+	# One busy tag and one idle FETCH let QUIESCE_DEV finish its scan
-+	# while fault_inject is still delaying the first I/O's COMMIT.
-+	timeout 15 dd if=/dev/zero of="/dev/ublkb$id" oflag=direct \
-+		bs=4k count=1 > "$UBLK_TMP" 2>&1 &
-+	pid=$!
-+	for ((i = 0; i < 40; i++)); do
-+		busy=$(awk '{ print $1 + $2 }' "/sys/block/ublkb$id/inflight")
-+		[ "$busy" -gt 0 ] && break
-+		kill -0 "$pid" 2>/dev/null || break
-+		sleep 0.05
-+	done
-+	if [ "$busy" -gt 0 ] && kill -0 "$pid" 2>/dev/null && \
-+		"$UBLK_PROG" quiesce -n "$id"; then
-+		if wait "$pid"; then
-+			pid=""
-+			for ((i = 0; i < 50; i++)); do
-+				state=$(_get_ublk_dev_state "$id")
-+				[ "$state" = "QUIESCED" ] && break
-+				sleep 0.1
-+			done
-+			if [ "$state" = "QUIESCED" ]; then
-+				echo "delayed COMMIT: write completed, device QUIESCED"
-+				ret=0
-+			else
-+				echo "delayed COMMIT left device $state"
-+			fi
-+		fi
-+	else
-+		echo "could not quiesce while the delayed write was in flight"
-+	fi
-+	if [ -n "$pid" ]; then
-+		kill "$pid" 2>/dev/null
-+		wait "$pid" 2>/dev/null
-+	fi
-+	[ "$ret" -eq 0 ] || cat "$UBLK_TMP"
-+	# Do not let cleanup's second cancel scan satisfy the assertion above.
-+	"$UBLK_PROG" del -n "$id" >/dev/null 2>&1
-+	return "$ret"
-+}
-+
-+late_commit || ERR_CODE=255
-+if _have_feature "NEED_GET_DATA"; then
-+	timeout 20 "$CANCEL_PROG" late_get_data || ERR_CODE=255
-+fi
-+
-+if _have_feature "ZERO_COPY"; then
-+	timeout 20 "$CANCEL_PROG" held_commit || ERR_CODE=255
-+fi
-+
-+_cleanup_test
-+_show_result "$TID" "$ERR_CODE"
-diff --git a/tools/testing/selftests/ublk/ublk_cancel_ready.c b/tools/testing/selftests/ublk/ublk_cancel_ready.c
-index 23071babc0e4c52e5ed27b90b8a1522a045065ac..8dc87e8f3c2fdbd67ced38b31fd76f86c4e976ef 100644
---- a/tools/testing/selftests/ublk/ublk_cancel_ready.c
-+++ b/tools/testing/selftests/ublk/ublk_cancel_ready.c
-@@ -236,8 +236,8 @@ static void cleanup(void)
- /* race_async_fetch sets IOSQE_ASYNC on the io commands */
- static int io_cmd_sqe_flags;
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index bfeda6dbf928961f577bdb2e436947563fed1f31..2e359414e12886b52c2fef961432a7f5a42790c6 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -185,6 +185,12 @@ struct ublk_batch_io_data {
+  */
+ #define UBLK_IO_FLAG_AUTO_BUF_REG 	0x10
  
--static void queue_io_cmd(struct io_uring *ring, __u32 op, int q, int tag,
--			 int res)
-+static struct io_uring_sqe *
-+queue_io_cmd(struct io_uring *ring, __u32 op, int q, int tag, int res)
++/*
++ * COMMIT published a command, but its old request may still hold references.
++ * Cleared before task work is queued to this command for a new request.
++ */
++#define UBLK_IO_FLAG_COMMIT_READY	0x20
++
+ /* atomic RW with ubq->cancel_lock */
+ #define UBLK_IO_FLAG_CANCELED	0x80000000
+ 
+@@ -2104,9 +2110,11 @@ static void ublk_batch_queue_cmd(struct ublk_queue *ubq, struct request *rq, boo
+ 
+ static void ublk_queue_cmd(struct ublk_queue *ubq, struct request *rq)
  {
- 	struct io_uring_sqe *sqe = get_sqe(ring);
- 	struct ublksrv_io_cmd *cmd = (struct ublksrv_io_cmd *)sqe->cmd;
-@@ -252,6 +252,7 @@ static void queue_io_cmd(struct io_uring *ring, __u32 op, int q, int tag,
- 	cmd->result = res;
- 	cmd->addr = (__u64)(uintptr_t)bufs[q][tag];
- 	io_uring_sqe_set_data64(sqe, (q << 16) | tag);
-+	return sqe;
+-	struct io_uring_cmd *cmd = ubq->ios[rq->tag].cmd;
++	struct ublk_io *io = &ubq->ios[rq->tag];
++	struct io_uring_cmd *cmd = io->cmd;
+ 	struct ublk_uring_cmd_pdu *pdu = ublk_get_uring_cmd_pdu(cmd);
+ 
++	WRITE_ONCE(io->flags, io->flags & ~UBLK_IO_FLAG_COMMIT_READY);
+ 	pdu->req = rq;
+ 	io_uring_cmd_complete_in_task(cmd, ublk_cmd_tw_cb);
+ }
+@@ -2291,6 +2299,8 @@ static void ublk_queue_rqs(struct rq_list *rqlist)
+ 			continue;
+ 		}
+ 
++		WRITE_ONCE(this_io->flags,
++			   this_io->flags & ~UBLK_IO_FLAG_COMMIT_READY);
+ 		if (io && !ublk_belong_to_same_batch(io, this_io) &&
+ 				!rq_list_empty(&submit_list))
+ 			ublk_queue_cmd_list(io, &submit_list);
+@@ -2511,7 +2521,7 @@ static void ublk_set_canceling(struct ublk_device *ub, bool canceling)
+ 
+ 	ub->canceling = canceling;
+ 	for (i = 0; i < ub->dev_info.nr_hw_queues; i++)
+-		ublk_get_queue(ub, i)->canceling = canceling;
++		WRITE_ONCE(ublk_get_queue(ub, i)->canceling, canceling);
  }
  
- struct async_arg {
-@@ -911,6 +912,175 @@ static int test_recovery(void)
- 	return ret;
- }
+ static bool ublk_check_and_reset_active_ref(struct ublk_device *ub)
+@@ -2830,14 +2840,21 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
+ 	struct ublk_io *io = &ubq->ios[tag];
+ 	struct ublk_device *ub = ubq->dev;
+ 	struct request *req;
++	unsigned int flags;
  
-+/* Exercise late publication and a committed request retaining a buffer. */
-+static int test_late_command(bool hold_buffer)
-+{
-+	const __u64 write_cookie = ~0ULL;
-+	struct __kernel_timespec ts = { .tv_sec = 3 };
-+	struct io_uring_sqe *sqe;
-+	struct io_uring_cqe *cqe;
-+	struct ublksrv_io_cmd *cmd;
-+	struct io_uring ring, writes;
-+	unsigned int aborted_tags = 0;
-+	bool ring_live = true, writes_live = false;
-+	void *buf = NULL;
-+	char path[64];
-+	int fd = -1, tag, state = -1, aborted = 0, ret = KSFT_FAIL;
-+
-+	if (add_dev(1, UBLK_F_QUIESCE | UBLK_F_USER_RECOVERY |
-+		    UBLK_F_USER_RECOVERY_REISSUE |
-+		    (hold_buffer ? UBLK_F_SUPPORT_ZERO_COPY : UBLK_F_NEED_GET_DATA)))
-+		return KSFT_FAIL;
-+	if (io_uring_queue_init(DEPTH + 4, &ring, 0))
-+		return KSFT_FAIL;
-+
-+	if (hold_buffer && io_uring_register_buffers_sparse(&ring, 1))
-+		goto out;
-+	for (tag = 0; tag < DEPTH; tag++) {
-+		sqe = queue_io_cmd(&ring, UBLK_U_IO_FETCH_REQ, 0, tag, 0);
-+		if (hold_buffer) {
-+			cmd = (struct ublksrv_io_cmd *)sqe->cmd;
-+			cmd->addr = 0;
-+		}
-+	}
-+	if (io_uring_submit(&ring) != DEPTH || start_dev())
-+		goto out;
-+
-+	snprintf(path, sizeof(path), "/dev/ublkb%d", dev_id);
-+	fd = open(path, O_RDWR | O_DIRECT);
-+	if (fd < 0 || posix_memalign(&buf, getpagesize(), 4096))
-+		goto out;
-+	memset(buf, 0, 4096);
-+	if (io_uring_queue_init(2, &writes, 0))
-+		goto out;
-+	writes_live = true;
-+	sqe = get_sqe(&writes);
-+	io_uring_prep_write(sqe, fd, buf, 4096, 0);
-+	io_uring_sqe_set_data64(sqe, write_cookie);
-+	if (io_uring_submit(&writes) != 1 ||
-+	    io_uring_wait_cqe_timeout(&ring, &cqe, &ts))
-+		goto out;
-+	if (cqe->user_data >= DEPTH ||
-+	    cqe->res != (hold_buffer ? UBLK_IO_RES_OK : UBLK_IO_RES_NEED_GET_DATA)) {
-+		fprintf(stderr, "unexpected FETCH result %d\n", cqe->res);
-+		io_uring_cqe_seen(&ring, cqe);
-+		goto out;
-+	}
-+	tag = cqe->user_data;
-+	io_uring_cqe_seen(&ring, cqe);
-+
-+	if (hold_buffer) {
-+		sqe = queue_io_cmd(&ring, UBLK_U_IO_REGISTER_IO_BUF, 0, tag, 0);
-+		cmd = (struct ublksrv_io_cmd *)sqe->cmd;
-+		cmd->addr = 0;	/* index in the sparse buffer table */
-+		if (io_uring_submit(&ring) != 1 ||
-+		    io_uring_wait_cqe_timeout(&ring, &cqe, &ts))
-+			goto out;
-+		if (cqe->res || cqe->user_data != tag) {
-+			fprintf(stderr, "buffer registration failed: %d\n", cqe->res);
-+			io_uring_cqe_seen(&ring, cqe);
-+			goto out;
-+		}
-+		io_uring_cqe_seen(&ring, cqe);
-+		sqe = queue_io_cmd(&ring, UBLK_U_IO_COMMIT_AND_FETCH_REQ, 0, tag, 4096);
-+		cmd = (struct ublksrv_io_cmd *)sqe->cmd;
-+		cmd->addr = 0;
-+		if (io_uring_submit(&ring) != 1)
-+			goto out;
-+		/* COMMIT has run, but the registered buffer keeps its write alive. */
-+		if (io_uring_peek_cqe(&writes, &cqe) != -EAGAIN) {
-+			fprintf(stderr, "write did not retain its buffer reference\n");
-+			goto out;
-+		}
-+	}
-+	/* The other tags are idle, so the control scan can finish now. */
-+	if (ublk_ctrl_quiesce_dev(ctrl(), 1000))
-+		goto out;
-+	if (!hold_buffer) {
-+		sqe = queue_io_cmd(&ring, UBLK_U_IO_NEED_GET_DATA, 0, tag, 0);
-+		cmd = (struct ublksrv_io_cmd *)sqe->cmd;
-+		/* No mapped buffer: ublk_start_io() must requeue the write. */
-+		cmd->addr = ~0ULL;
-+		if (io_uring_submit(&ring) != 1)
-+			goto out;
-+	}
-+
-+	while (aborted < DEPTH) {
-+		if (io_uring_wait_cqe_timeout(&ring, &cqe, &ts)) {
-+			fprintf(stderr, "%sonly %d/%d commands aborted\n",
-+				hold_buffer ? "held COMMIT: " : "", aborted, DEPTH);
-+			goto out;
-+		}
-+		if (cqe->user_data >= DEPTH || cqe->res != UBLK_IO_RES_ABORT) {
-+			fprintf(stderr, "unexpected completion %llu: %d\n",
-+				(unsigned long long)cqe->user_data, cqe->res);
-+			io_uring_cqe_seen(&ring, cqe);
-+			goto out;
-+		}
-+		if (aborted_tags & (1U << cqe->user_data)) {
-+			fprintf(stderr, "duplicate ABORT completion\n");
-+			io_uring_cqe_seen(&ring, cqe);
-+			goto out;
-+		}
-+		aborted_tags |= 1U << cqe->user_data;
-+		aborted++;
-+		io_uring_cqe_seen(&ring, cqe);
-+	}
-+	/* Release the server ring's file references before closing /dev/ublkcN. */
-+	io_uring_queue_exit(&ring);
-+	ring_live = false;
-+	close_cdev();
-+	for (int i = 0; i < 30; i++) {
-+		state = dev_state();
-+		if (state == UBLK_S_DEV_QUIESCED)
-+			break;
-+		usleep(100000);
-+	}
-+	if (state != UBLK_S_DEV_QUIESCED) {
-+		fprintf(stderr, "device did not quiesce after command cancellation\n");
-+		goto out;
-+	}
-+	if (hold_buffer) {
-+		if (io_uring_wait_cqe_timeout(&writes, &cqe, &ts))
-+			goto out;
-+		if (cqe->user_data != write_cookie || cqe->res != 4096) {
-+			fprintf(stderr, "committed write failed: %d\n", cqe->res);
-+			io_uring_cqe_seen(&writes, cqe);
-+			goto out;
-+		}
-+		io_uring_cqe_seen(&writes, cqe);
-+		printf("held COMMIT: %d aborts, write completed, device QUIESCED\n",
-+		       aborted);
-+	} else {
-+		printf("late NEED_GET_DATA: %d aborts, device QUIESCED\n", aborted);
-+	}
-+	ret = KSFT_PASS;
-+out:
-+	/* A second scan is cleanup only, never part of the success condition. */
-+	if (hold_buffer && ring_live)
-+		io_uring_unregister_buffers(&ring);
-+	ublk_ctrl_stop_dev(ctrl());
-+	close_cdev();
-+	if (ring_live)
-+		io_uring_queue_exit(&ring);
-+	if (writes_live)
-+		io_uring_queue_exit(&writes);
-+	if (fd >= 0)
-+		close(fd);
-+	free(buf);
-+	return ret;
-+}
-+
-+static int test_late_get_data(void)
-+{
-+	return test_late_command(false);
-+}
-+
-+static int test_held_commit(void)
-+{
-+	return test_late_command(true);
-+}
-+
- static const struct {
- 	const char *name;
- 	int (*fn)(void);
-@@ -924,6 +1094,8 @@ static const struct {
- 	{ "race_async_fetch",	test_race_async_fetch },
- 	{ "stop_attached",	test_stop_attached },
- 	{ "stop_live_restart",	test_stop_live_restart },
-+	{ "late_get_data",	test_late_get_data },
-+	{ "held_commit",		test_held_commit },
- };
+-	if (!(io->flags & UBLK_IO_FLAG_ACTIVE))
++	/* Pair with the publication barrier in ublk_ch_uring_cmd_local(). */
++	smp_mb();
++	flags = READ_ONCE(io->flags);
++	if (!(flags & UBLK_IO_FLAG_ACTIVE))
+ 		return;
+-
+ 	/*
+-	 * Don't try to cancel this command if the request is started for
+-	 * avoiding race between io_uring_cmd_done() and
+-	 * io_uring_cmd_complete_in_task().
++	 * A committed request can retain buffer references while its next
++	 * command is waiting. That request has no task work using this cmd.
++	 * Dispatch clears COMMIT_READY before queuing new task work; setting
++	 * canceling with dispatch quiesced makes that clear visible here.
++	 *
++	 * Otherwise, keep the started-request guard to avoid racing
++	 * io_uring_cmd_done() against io_uring_cmd_complete_in_task().
+ 	 *
+ 	 * Either the started request will be aborted via __ublk_abort_rq(),
+ 	 * then this uring_cmd is canceled next time, or it will be done in
+@@ -2845,7 +2862,8 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
+ 	 * that ublk_dispatch_req() is always called
+ 	 */
+ 	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
+-	if (req && blk_mq_request_started(req) && req->tag == tag)
++	if (!(flags & UBLK_IO_FLAG_COMMIT_READY) && req &&
++	    blk_mq_request_started(req) && req->tag == tag)
+ 		return;
  
- int main(int argc, char **argv)
+ 	ublk_complete_cancelled_cmd(ubq, io, issue_flags);
+@@ -3573,6 +3591,8 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
+ 		ublk_apply_io_buf(ub, io, cmd, addr, &auto_buf, &buf_idx);
+ 		if (buf_idx != UBLK_INVALID_BUF_IDX)
+ 			io_buffer_unregister(cmd, buf_idx, issue_flags);
++		/* No further access to cmd: cancellation may now complete it. */
++		WRITE_ONCE(io->flags, io->flags | UBLK_IO_FLAG_COMMIT_READY);
+ 		compl = ublk_need_complete_req(ub, io);
+ 
+ 		if (req_op(req) == REQ_OP_ZONE_APPEND)
+@@ -3580,9 +3600,6 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
+ 		if (compl)
+ 			__ublk_complete_rq(req, io, ublk_dev_need_map_io(ub), NULL);
+ 
+-		/* Quiesce may have scanned this slot before this command arrived. */
+-		if (unlikely(READ_ONCE(ubq->canceling)))
+-			ublk_complete_cancelled_cmd(ubq, io, issue_flags);
+ 		break;
+ 	}
+ 	case UBLK_IO_NEED_GET_DATA:
+@@ -3603,6 +3620,16 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
+ 	default:
+ 		goto out;
+ 	}
++	/*
++	 * Publish ACTIVE before testing canceling, paired with ublk_cancel_cmd().
++	 * This also covers NEED_GET_DATA falling back to requeue. queue_rq sees
++	 * canceling after the queue is unquiesced and aborts requeued I/O.
++	 * Keep the started-request check here: a request may have been queued
++	 * to this command before cancellation began.
++	 */
++	smp_mb();
++	if (unlikely(READ_ONCE(ubq->canceling)))
++		ublk_cancel_cmd(ubq, tag, issue_flags);
+ 	return -EIOCBQUEUED;
+ 
+  out_done:
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
 2.43.0
