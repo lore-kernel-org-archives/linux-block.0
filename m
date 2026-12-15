@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318415;
-	b=iYtbJik02BupyIn5+VjuDZxUTHWWj8GK5Lv1CAXgZGwDrvEn7U2GL6Z/xig6ijAqSXFw
-	 yysz49bPMbk+Dl9kI6BVmuzV9WE/aGNaEDI0BSjtIDaOkYAd6oq2SkSU0vN+Gge/zxI1o
-	 VyvEl3QohCLNwjDBmPybzkrdvWTemhOQ5mbU1QSVkyq67K/rYCeMOK1NaZ5hFVEa4xbhi
-	 fJhM/WVjb5IF2Dy3T62s0x5+KSWDDlWQDOmgLt/8WgEx10p0SKZ5vy8qjNArpdu1Opodj
-	 e5NEXruLU3nGOqTxCjNwkSSYqeGQm56vPCRunjK640sQRLHOQQmtqCnGeEHCLkxmiAg==
+	t=1797320577;
+	b=oIK8aD5kHm7ZEZ4ptFLnMQwij/HDAN+HttrXMVJc8clGDEsIx/vwLufxgN11JLJLXnYV
+	 rF369/RqGdFlu+sPeICvncOwVT1LTVM2sBpgWlTPLu15nIB3jkmJMttEgfoirUOk8rI3i
+	 4AK+MewBwQCf/WYPOe/UwlZUBqTibrYCimE2CJIVrGSIz/0IdT1rra3u3UbHCfI/pJMkV
+	 XHOcrknNOgEQDoCz5+mwGn7Lut8SBb9CtQQiUavbwCNgeZ2B5g9irKqEBZBD8TsIEFC3L
+	 uFzzoAXseApyoOk/ksa6C8+U1qD4mDVrbwE0xkLosnQOco+5XL8NP2CbySriBNFSpXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318415;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=KYHsKPG6vJ2bjVNV52TNg6EBtNwvgRDLJp/UNl9Bo4Q=;
-	b=3hTeCvuEn3UKKCo+/mcR16V8cY0XlpVG2GbDa8hu1hu568o2qWUrpSwHMTohjv2Mn84y
-	 d3ftLnqXO6k9XIV3HkTPasz/Hw47/H5cC55cNxp4nhcDJr96CM/arbCipgFxbxMB+21M6
-	 0YNWh0dcQ6b8aPAf187qLwEgADxTLg1qI8L4nEuMWEHE+m3juyuhH0uHf6hXsmEyw+RXE
-	 u1TxLbwyWCSVwtKyQ5oE7Qt+1xl3Gm5kKljpH/N7p8ivTwf/RbVbpCkilv1KvYGm4O3nk
-	 LeE0rRfgZs6k16Knj1O4kMkvWI4G1wQkbWTve9bfiBpYiYxWoX+OLIJ8IjCW+AAPLEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320577;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Envelope-From;
+	bh=UhtLAygR0wC9fccKXcEZiyHZz5EAlVeWk+TAxNFen8Q=;
+	b=4B/2t30c3bzvHNjLEqtuEsBbRqKfNitmFQLTdbeoqOCxAGOBYnETuW0pJXCmkLQvyG7N
+	 9SymBkYCFu7H/+WtrTdh74ND+QsZyref09Ra99ozj3womixbhFKCMZ2F6m3lbv10tLffy
+	 yvSsalZRTMMnKvyw1b3FKPOxuxyY7dRkdD3ObJyI7QVVdNN+PFMSNUU65kXfwrmHjOA+q
+	 WBMrXjAKWibZaJVCsmgrBo+X4l+NjXaU/kKgDeTtzxImPTxoAuMaAuYBoj2ro/fFLYUea
+	 yH4AAM3Tb1fvFs85ke5TTv8sLJ5enbOVpwA4OPOrGYAxKRwS6+yXkyyDbhhJZRW6+Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=LR4c6o4M;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SWNXHeGt;
+	arc=none smtp.remote-ip=63.250.43.81
+Received: from out-2uec-a81.jellyfish.systems (out-2uec-a81.jellyfish.systems [63.250.43.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40F5606A331;
-	Tue, 15 Dec 2026 07:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40F5606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DBF606A32D
+	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 07:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DBF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=LR4c6o4M
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SWNXHeGt
+Received: from [10.18.116.108] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpSlW3PMWz5HKfy;
-	Tue, 15 Dec 2026 15:06:47 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797318407;
-	bh=AAVXt3ugCBSeBKaXG5QMk3w/YxpwLqZZolSYmON8r2A=;
-	h=Date:From:To:Cc:Subject;
-	b=LR4c6o4MT2bligOOY6efpVx2+k4abgX1HMaUckdCG0DAouIGYOyrX7ZN/+WYmoKQe
-	 l7BRbfeRR449qkHHgB3P3q3Rs13+MedKc6KLgvxGbqnYryWO4Xoo/6uUApPIRuZ+J7
-	 /GsAtI75cgk6FfrSbgLcHYW9rvwwRkHNkaV2DNrJgXCsPsrJbuAWQ42RZlV+r1NNdd
-	 Td3Df8wWXXbipl8cO5Mx9KoNULd2G8LKOfbJAqPf1i7BdN2NW/jepsgoCdzjv3WvZs
-	 idzjzSQkKpW5NffTjesG7Lcy8l2cUyZqVosDKB6OwCmWu7dV07K7ZbbgDRkxgcfye7
-	 aNWvryLwOZTfg==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl2.zte.com.cn with SMTP id 6BF76YcY045055;
-	Tue, 15 Dec 2026 15:06:34 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 15 Dec 2026 15:06:36 +0800 (CST)
-X-Zmail-TransId: 2afb6b20e6fc2eb-3cfed
-X-Mailer: Zmail v1.0
-Message-ID: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
-Date: Tue, 15 Dec 2026 15:06:36 +0800 (CST)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jpTXg5J6sz2x98;
+	Tue, 15 Dec 2026 07:42:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797320549;
+	bh=UhtLAygR0wC9fccKXcEZiyHZz5EAlVeWk+TAxNFen8Q=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=SWNXHeGtbxgCeMEdsCRU3UvfRfJtq+LmChN3JM7V8Dth0uk/rwJn8HsmGOsR0LKew
+	 L7QRuG3QNSWpxoHPgWsfm1++JwfusZ08l9wnhASKSWVxxH1BFNADDNkB5PTULmxbU8
+	 dPaXZIan8rd0hpLtOc5Bc+FPnJ04PXn7nKHzfiyRnIFhCisVIjXKkdwQ10m7jOWU+o
+	 SLtwl5/G8Bu5P3ankH7I6BG0OXa0jkchAq+H30vCAO4N6LI0XtCdIbce5D/KXZQoJf
+	 yN3+UGqBSxG00U7ChbeH+YzQLgCVYGDnHYkvZidpoTWmb4hWIZlrYv4aZy3dXP6i2d
+	 I3NT6Ggqbf9Hg==
+From: Tianyi Chen <hi@tychen.cc>
+To: Josef Bacik <josef@bacik.io>
+Cc: Tejun Heo <tj@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+    Yu Kuai <yukuai@fygo.io>, Johannes Weiner <hannes@cmpxchg.org>,
+    Michal Koutny <mkoutny@suse.com>, linux-block@vger.kernel.org,
+    cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, hi@tychen.cc
+Subject: Re: blk-throttle: does io.max bound metadata writes over time?
+In-Reply-To: <1797253739.37b34fe219c12145@bacik.io>
+References: <20261201163652.467289-1-hi@tychen.cc>
+    <179709717143.803298.3902246217040384168@tychen.cc>
+    <1797253739.37b34fe219c12145@bacik.io>
+Date: Tue, 15 Dec 2026 16:42:26 +0900
+Message-ID: <179732054642.271902.17200270240599676979@tychen.cc>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -69,66 +72,18 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <tom.leiming@gmail.com>, <axboe@kernel.dk>
-Cc: <linux-block@vger.kernel.org>, <shuah@kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDAvMl0gdWJsazogY2FuY2VsIGNvbW1hbmRzIGxlZnQgcGVuZGluZyBkdXJpbmcgcmVjb3Zlcnk=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BF76YcY045055
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Tue, 15 Dec 2026 15:06:47 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B20E707.000/4jpSlW3PMWz5HKfy
+MIME-Version: 1.0
+X-Envelope-From: hi@tychen.cc
 
-b79225a8965f ("ublk: cancel commits arriving after the quiesce scan")
-fixed the COMMIT_AND_FETCH_REQ that arrives after the cancellation scan
-has passed its slot.  Two more paths can leave the server waiting for a
-completion and keep the device from reaching QUIESCED.
+> I don't think that's on purpose.  With wbps we extend the slice for as long
+> as it takes to pay off what we let through, but with wiops
+> tg_within_iops_limit() only adds 100ms or so.
 
-A NEED_GET_DATA command can requeue its request after the buffer
-mapping fails.  The command stays active, but cancellation prevents
-dispatch from handing it another request.  Separately, COMMIT can
-publish the next FETCH before a scan starts while a registered buffer
-keeps the old request started, so the scan skips the new FETCH because
-it sees the old request's started state.
+Tried wbps too. Turns out a 500 ms nap buys me about 500 ms
+with wbps, but nearly two seconds with wiops. :)
 
-Patch 1 marks a COMMIT ready for cancellation once its handler no
-longer uses the command, clears that flag before queuing task work for
-a new request in both non-batch dispatch paths, and runs the cancel
-check after COMMIT and after a NEED_GET_DATA mapping failure.  The
-started-request check is kept for other commands, and paired full
-barriers ensure the scan and the handler cannot both miss each other's
-state.
+Worth extending the wiops slice to cover the excess too?
+Happy to take a stab at it.
 
-Patch 2 adds a regression test for three arrival patterns: a delayed
-COMMIT, a late NEED_GET_DATA whose buffer cannot be mapped, and a
-COMMIT that still holds a registered request buffer when quiesce starts.
-
-The driver change applies independently; the test can be applied
-separately to observe the failure on the unpatched kernel.  Both
-kernels were built from 29beb21 (next-20261204), which contains
-b79225a8965f, and run in a 4-vCPU QEMU/TCG guest with the same
-initramfs and no kernel hook, twice per kernel.  On the unpatched
-kernel the delayed COMMIT passes but the two command scenarios abort
-3/4 commands and recover_05 fails; with the driver change all three
-scenarios pass, both stop/restart modes read 8/8, and recover_05
-passes.  Concurrent buffer registration and unregistration, other
-buffer modes, weak-memory architectures, and the quiesce error path
-were not exercised.
-
-Shao Mingyin (2):
-  ublk: cancel commands left pending during recovery
-  selftests: ublk: exercise cancellation during recovery
-
- drivers/block/ublk_drv.c                         |  49 +++++--
- tools/testing/selftests/ublk/Makefile            |   1 +
- tools/testing/selftests/ublk/test_recover_05.sh  |  71 +++++++++
- tools/testing/selftests/ublk/ublk_cancel_ready.c | 176 ++++++++++++++++++++++-
- 4 files changed, 284 insertions(+), 13 deletions(-)
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+Thanks,
+Tianyi
