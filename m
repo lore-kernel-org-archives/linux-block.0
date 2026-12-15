@@ -1,122 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797332355;
-	b=stJzqBneMhUFyE3F5bTn/c0s11epYiKnGPgCeaFR00OHn+7U6bMA69C1kBbdSxloYGls
-	 tSAlVSA8M9LRKWOK30Fri0C+h69vKDQmNp9OBIO+d/qFcMZzlFuWPZ+LRKAwkCzAxG/fM
-	 R4xBSBlQbc2vxrMt5WC/fO4WD3wuEa610JcR55nvg8yiJXS0usZ9oxRmUlQZ54pXIGnEV
-	 VHY2omTVQ1vdT5zNSAuJnFCvZmpE5+OJCKk7613wp3Tb0SZRWNqiNkdXiVHH2zagRxZm1
-	 dx2J6NfGNjVguWcTC+ohNS+SNU0f5YZgkH9UXrtxJ0+0i4jRqshyGo5jcfUwdtKIo4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332355;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wJdFG6q07AmkSPiYK5AVC1XtuoRjUlKEYlIp6Fgnjjw=;
-	b=lGtHUl0vQzh5CpXOYdYmjU9aNSlU2Ze9OU3LMG+7V/iVRaIC9/kPuCmBqb+iCBtYmRsR
-	 5ZdkjS4Ns6J3Z/qgObsdYgoB7jCVTeewMBFWU1F7hLWgzJQA6JWpTncD9IuarXFMSZEW2
-	 m/oUu61FX7Q5o8uoQADXolnv62wmHTKq7fFqRpEtfFhIDywDc5G3TP0RUeAETlN4jdXSr
-	 hfIvxQp4TLw7jR5Bg1Vkp8NXtDWSz7ySdif4MGYtmsGvjn2du7I3o21GagBF6dlnx2ELS
-	 Ee/mwTW2fVFlyHuoShpE83z4hr8YmBXJaRfFCYLEWr2m4VgbrAHwXV2kEpUCqmVftEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=L5USqQOZ;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=IAmUqJcf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
-Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797335318;
+	b=Mi76fsNbrz6SEOCwD0jJc0TUrvEuvXKtZcMrNLFxunjI5tbWkGPmLNtp/JV309I0+bMu
+	 caanFcuLrRJKlGiRyWle9BZuyZwAojI6R+lRJPfurL3pqr7gaNFY02HHFaKqPNS7aErze
+	 tzk4t5itu2wPb+zhbyHWZ7wzp3quhT9ZZ88jHfHNqWUIBEOTWeeivaedWIy3CiupDWDVn
+	 H/A0qClRu9tCRC7GTG00TbukoSn46KHM35NF+xsgo6cZUX7t06tGMlSy7TLlY3gnlWoNz
+	 te7JCwveJjQTAPwsRY0TNlpUhh9i8OSj25MhEDbdotJVZKpo33lknqL4hNMeIrd+zIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335318;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=h1HS8w0t1DlEWZmnejnfVWmD34VYAApE/4/L3cKvx+g=;
+	b=c5TM/UUWhRfPXFSyRpidGdbRze/iiYYg5AkLDmQ7zc+cWac211dtdNy9fXpLl7+kQfkV
+	 iKculNuYiFLnj7kkHD26NmZkIvWT1Xfp6Jo2qqNE2SxLUSVJhdN0BDkksbv453L4vNk1X
+	 2xdPS53xg4NOpxkGU49mwe7E752Xpg/hRIWbNNclUTX7euGMLny/ZNVRitG+H/+SEmOA9
+	 GFcX43m5vUeJ/yFtAyY8WzymvBqb0lWVKU0I3u5yJatOV+cIuWGb5aG/oGKgoGCOGeX20
+	 ktUeKt0u9uY0L8dxNKzYiL5JlAuBqzB1+92AxG/ZZ93Nf+QWaslQBoasSe7zdbOZ39A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSGk6UmT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A377606A31D
-	for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 10:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A377606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128E3606A31D;
+	Tue, 15 Dec 2026 11:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=L5USqQOZ;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=IAmUqJcf
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797332355; x=1828868355;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=Zx9Wz1DvndSjz0nGTbxhcaECdu2mZme9Spd25wAeoBE=;
-  b=L5USqQOZMYbGKv/lUFnPFT9krJZaVqrQV0AV13Tfo6GNiGBApBbPaOQ9
-   0hZ2sdUHDClu0fUF4jbFj8ALjJ4myNcgHBcZx9REMLSYfKH0SHlQcZ6Qm
-   95eIe8RQ1zm/lWhGC5FcN/5S0see3eg0SVxj9fVspN8Kezgp8al+RAci2
-   s6cs0IrRBVJfKcz/cYmvSNRjQRYHn5w8LVKHyq/ITyMSef5PJ4S7JFpZb
-   v5SS7AMUtXyjNxCDrZtvhT10MxQDOQxQ2Sr9YFTp5iF2gxBbP+9uA/TYI
-   IqnKaZZE47gr1tCbUwzRUVt7bVA8+HLhzLV7GoMWefzojWKgs9jHkgahd
-   g==;
-X-CSE-ConnectionGUID: cJ1qRLB/Sburq7ArrJt8DA==
-X-CSE-MsgGUID: GyHzAkPDQ3iPVkcSF1kDIA==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794844800"; 
-   d="scan'208";a="159134582"
-Received: from mail-southcentralusazon11013023.outbound.protection.outlook.com (HELO SA9PR02CU001.outbound.protection.outlook.com) ([40.93.196.23])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 18:59:13 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Oz7lye/5NbUny9hmAnLypo9BC/LZ6wOAbYFfCglUIATxP3IZ3y4tcE28ZDZwifq/JUihPx9ID7WsVyEN0oNh1eVx+Oeupg+/Cp4zFp9Yzxa+7oYFMHMrUWOJbGnwddmm7LR8R7426CuMSb9Iukw+9Y17Mrf9W+zILgbmy0159fP2WoyOdb+AnAFyT6JEWPfYNCGUrC70PYerksLnScpjC8oBrrDDhjH6zcYFL7sDOCbJLmNm8i+U+SVGhonONII9+O1Q6zIgv8FUAeUfQV4koaYk9rkOs6pzRSREnpwlU7Idf2uSniKWxx+8fh+JjTsn5Oc5eGjQ0HikEumi6F2wJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wJdFG6q07AmkSPiYK5AVC1XtuoRjUlKEYlIp6Fgnjjw=;
- b=WAWnwAM+ledCQWtzGQaCU0ro2Tw98vs69E3crqLCv3Ca2h7Fdhu+kDr2/zG3aU3LoRNqdL38AWll5ZC5MXahkWGxaV9u6tJVGYk8XTmwEDGjObLQmXaR7hQKm8kcwnOagaWdXdYrC/Pkx47qq0srPByiRNVcUtxMAPwE+Qg0JCIl2I3yLBwhm4OH02bOhSyfdInDnI2BvuMVZ3wxEgv4SEyyG4ijXyvJcS3u9p8E2j8E6Z5YjwMbzPKlrpYh3x5atRjtMwImVijqIJCvuRIqgizUVbTClmWceXSAcAPUzG7YfKouHnXEGLbmz5cnQ2aIyH2R5ZkUtBU1CSWUBJSZFA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wJdFG6q07AmkSPiYK5AVC1XtuoRjUlKEYlIp6Fgnjjw=;
- b=IAmUqJcfaKFnkp/O6urJRQ0HBTC5LemH2D0pjWmrCR3SkahUZpp+SV3uu/G6+/zk6UHlmqrHirvOTUjnPGyRHB9lh5xJOh0sn9tnN5OG9lSqGzLCyrnxalJplDUB9SAE46CMbxHXUPQGekmEQLPDTwd5Ycn8Pm8m3sreFGi2szg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
- by MW4PR04MB7156.namprd04.prod.outlook.com (2603:10b6:303:75::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 10:59:11 +0000
-Received: from SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
- ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 10:59:10 +0000
-Message-ID: <b842abee-785b-4264-a11b-9f38bd63a62b@wdc.com>
-Date: Tue, 15 Dec 2026 11:57:59 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH blktests 0/5] blktrace: Add tests for blktrace's ioprio
- tracing
-To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Cc: linux-block@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
- Damien Le Moal <dlemoal@kernel.org>,
- Chaitanya Kulkarni <chaitanyak@nvidia.com>, Niklas Cassel
- <cassel@kernel.org>, Hannes Reinecke <hare@suse.de>
-References: <20261124135016.153657-1-johannes.thumshirn@wdc.com>
- <ayEXdSTGCxrsXogO@shinmob>
-Content-Language: en-US
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-In-Reply-To: <ayEXdSTGCxrsXogO@shinmob>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR3P281CA0157.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:a2::13) To SA6PR04MB9447.namprd04.prod.outlook.com
- (2603:10b6:806:436::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HSGk6UmT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9B61F00936;
+	Tue, 15 Dec 2026 11:48:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797335317;
+	bh=h1HS8w0t1DlEWZmnejnfVWmD34VYAApE/4/L3cKvx+g=;
+	h=From:Subject:Date:To:Cc;
+	b=HSGk6UmT7+NO4KXlJ28K3xHa3qNTe73hb+5rB6O0kt7TkBEw3TL3isU3jParbLbsc
+	 CY94Z67vkC8eMNOA2YEifqPikwPE9q624xH1Wc2xMP5E0ZOX1/SiXI+WueuIMe0DlK
+	 aRiD83DZG7BHunXO1GKfkhhbUqCRmlvFA4NmCanzgUawbAEkHEl5MfV0dUUJvlKup1
+	 Vx1zhDM9urBnKJLnMSVRLZnDMelONh1RrWSjazTBSyA0M1W+QsFZXeU2flfahERB/I
+	 XvPGnmtRwV+cIwhTyIML2ZfAMtgcK7Bc7H8rUFzCEPHkKBHccnXQpJp44mYeYqEspZ
+	 Bn1JN5QDKbPpw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Subject: [PATCH v24 0/5] rust: add `Ownable` trait and `Owned` type
+Date: Tue, 15 Dec 2026 12:22:04 +0100
+Message-Id: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -126,104 +53,397 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|MW4PR04MB7156:EE_
-X-MS-Office365-Filtering-Correlation-Id: 61ad0862-efaa-4316-5e29-08df5a9a7291
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|10070799003|376014|1800799024|23010399003|366016|56012099006|4143699003|11063799006|261009221227099003|261009223027099003|22082099003|18002099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	wNBFUIm9Lq23IKJxH8AxKL9Y3MoXmQOPXsscT4kgaxXRP+NMlY3aXrIjrHyIAEP/iMDDJL4BuSatDijBuNfKqtXg7YbxoPk3iBF+2m2r2CyN4NVmyJkS+SihydrhncDeLPFJlxBlgwrRfhWHgxTWKizqtI6mSUKgig10MKKMEjpJGdJHT7g0MHAZ2c/4lf0Qld8hq7q/UUSNw1rWj4QZEF0FHZEeKn1iaYZiU0p94m8w7OcpQ9zaq7z9yDjXC2c78BCmZf5yDrVBxEmbhwA/qyF2ccVFzNqAT7S2KCB9L0bgO/31DkElMK7ZlMMMjx3PqRna6bJbvrYRUrq6EHYxSD+OzI1g481wMFUWu7OcoG1poqhCeUQcVQKqWKlVOtFgoap4WKRgpFHBKNX+rUPlg9NKhq2AurjicEOak5Nqk41lj1TIPU5w+0keMb+xP5QJBg1StEaSj4jCSnQ60j9+OG4EbwRkYOV9w60PCQyJhbnyvnbaKHmV79p1k777gam84A0/7P1ddboVealqTSqTLuanaRFUbrrMu9+GdhaNp5rLZXGwjOp7dy6J/DdJEIYTVXmwAWW3aw3OrVHmKQQMeMYl8YeaG03WJWtuVt6gxWRCVRNEpiQSReoMu5HrsG1o
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(376014)(1800799024)(23010399003)(366016)(56012099006)(4143699003)(11063799006)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WnBCRGRGb2luY3hVUy84aXFSRGhnYzhBQkFhWjF2Uk9ZQnlrZTJZUitGNFVT?=
- =?utf-8?B?bDZWTTdrZzFoWHdKSm03eHVYNXY4alFldjNacHAwazNUbHhQS1AxV0t6Wm5o?=
- =?utf-8?B?NzhPcXdrcEQrWS9WcU1ONXZTK1QxTVF2QmUybkNtdFpwVzhCcnBocHdrUjMx?=
- =?utf-8?B?SXdhK0ZJa1FqRVdhZENVR1VHV2Q0NDVPd3lRR3lUYzZHWCsxdHNGZUxvRUJL?=
- =?utf-8?B?SXc5TXVuWXZ3eSsyVGNRNTNqdkR4NlkvYWpIMENrQ1ZkR0doS3BNS1J3a0hS?=
- =?utf-8?B?blVMcURCS3VzMkRCTWlyN2lhZkFVb0FUa3V0UlZldTNwdVAwRVJUVUlXam00?=
- =?utf-8?B?VXpIaXRTZWNmN1B3aHg3WEN2cUtqcm9wdjQ1WTNJczJMdlY2ck05Z1Rzak5D?=
- =?utf-8?B?dEY3QkovbjBtM041YVdnS2phclZianRyb1hVTndTc2lxclA3M0FUblpVay92?=
- =?utf-8?B?cWZoK0ptOXZ1T3E2Z0tuczNDNFUrcW42SUlhZmtlRzI2RXBINWpxR1M5aU9S?=
- =?utf-8?B?QmlTQ0tMM3B1RXo1aGM0VzJzaDNMTnNaNVNkT2JqaTJuUzBOZkJac1dhc2No?=
- =?utf-8?B?WjUyNU1KbVRjUjVubitXcjRhTllsbjNGTzZaREF5S3ZMY24yanhyUmtKTjFB?=
- =?utf-8?B?NFFCMEtvSmFxd09jYW5va044NnNGNUtRY1NVWXZYS2tHckJON0Rsb2UwY3ZN?=
- =?utf-8?B?NGQxdjB3Ymt4bUhUTDBad2U5azZHZnFUM2JxZkg1NERIc1EycE03S0RpT1lY?=
- =?utf-8?B?ZlJtRWRndms3RDM5ekRydEs5MEh6TnlYZG02M0N3MXZoUGZINUwrdmNkVEJZ?=
- =?utf-8?B?NU9ZN0cvMC9BZ1dYNDJuK0twUUZRbGRGclIxRzlKY0E2bVFUeEtmUHhrREla?=
- =?utf-8?B?dDg1YXdUMzhuSytWbjdrdVBIWldXUzU1TERpK2hBV3U0U01EZnFlTEhhUkdi?=
- =?utf-8?B?ZDRIc1FzUTVLSUtBVVdlV21obG1SRE1MM1g2YmJuMUM0Ky91TS9QRHNVMThm?=
- =?utf-8?B?ellEcDNIUkNPQjVHL2E1UHdqZ1A3NnhZazFqRm9RbUR5ZHprang3SVJhV0x2?=
- =?utf-8?B?Z0ZFblo5dUk5N3ZVVXFiOHVtd0FNRVFZNG5GRkJhejRJUXNDaXRXTXd3OXNh?=
- =?utf-8?B?eFZxRlZCK2ZOQmZxVEdVMzVTc2Vhd2dzNURJcDNLZ0Y4VlVPZXBvQkNLM3RR?=
- =?utf-8?B?Z3FRR0R2L3I3Yk1uOUJCM2h4R04wTXFIY21kZjZadzYxKzFJZEQ2bklFRmpq?=
- =?utf-8?B?ZGFOdlRJZHJJMVVpWmlISm1zc05yeE9GVDA0cWxCQVcxSTFJcThnSDk5YzV5?=
- =?utf-8?B?OVNRc09vaXdlOFZoRXpnamJPaFlhcXZOSnlteUJrekptT0VjV3M4MlV2NHkr?=
- =?utf-8?B?U09DNEpqbi8wdjhCOEhlSkhRMS9kRVpobkp1TFVzaDVHT2lOeXZrZlVKUHVj?=
- =?utf-8?B?TU0yYlRKMkphdm00aDJVWEpuNlhYUld5eW13aURXbGRnZ0FrcTgyazNjSnQz?=
- =?utf-8?B?a0NYS1gwSW0rSUIrWVIwOVZZSTdSV3VNQmFrQktTYWhpUmJHZElMZXZVakQy?=
- =?utf-8?B?SExxOEVlTTVlbzNPZ3FQMGJweUUxeUVBOXNhMFRVcjgvZzd4eEc0S1FVZGQ1?=
- =?utf-8?B?dFZZeStZRks0cG8vVE1xTmx2dTl1NWRkdFFOOEpHM2MvZU9rOFhVQ1A5bFJY?=
- =?utf-8?B?ektaUzdsM09nMkQ1VlBuUC9wY0l3elVPSDM0eFFNUlNLaUxzUUdRSDlZR1h1?=
- =?utf-8?B?My92ODZTcVdMS3NGcC92QVlOTWh6NTBFa1Q0MUk2V0VMZmJTNUl4VFJjY01K?=
- =?utf-8?B?eWdId2c5UFN5azM3bllnTFMvRmdyemc3Z1RCVDZJR3lEblJGQkxjUkhiNjBL?=
- =?utf-8?B?WkEvYW1aY1ZZNzhzRjl6akN3akJPZHNnaHNXdDFraXNkV3hwOVBzOHdDaXVh?=
- =?utf-8?B?Y256Y25RclZYZ25xQkc4UHo2dUJQU05vMC9kcnQ4Vk1scVIxbXNiZ0ZaZjAz?=
- =?utf-8?B?QzQxWG1TRDVEeHFDSWZtdlJlWjlpZWxmQkVTODZrOWpQVCtSV0FjK3J3d01z?=
- =?utf-8?B?eWhJdFJVK0lRbmJFQjlFbVUzc1g3L044dk5CNGxidlk0T3RqcHZrL0daY3hy?=
- =?utf-8?B?Vm83QXlwU1NETnBOT2VQQkJ1SXpLNVpQU3NEazkyVkNLYVkvaTZSRXlpcERv?=
- =?utf-8?B?c1E4blBYRzJMMmJZRWtiVHVNWTJMNk5Bb2VwNWFjaG82aldRZHJzLzJodm4w?=
- =?utf-8?B?NGlnV1FHSzRRb2w3MDVRN1c3NGd4bVBlejhOOUFQSzdDYWJQZGFsd0RHcTNz?=
- =?utf-8?B?VGxzVWlqOWNOa2FXZnozNXI0R2R6Syt5cmZSZzQ2Q295QmtIN0hoaWc3SW9D?=
- =?utf-8?Q?4EhA3mbudRMOh8MfVC/1Cqkjx10I/r3vqS+aqtkualKgC?=
-X-MS-Exchange-AntiSpam-MessageData-1: iaJhDBpzwxKlRoTDf2q7crkPhj+wY0/UPWU=
-X-Exchange-RoutingPolicyChecked:
-	Mc+SPL3OREBxDs3uZxdJNMA54tARtGvssUyDdX0x9NiR1aRDS7XWCdqA6WZXORZtNbyU46Kfikeg/TL0rkU42SwkFHqL5bViOIPzQNJvb7ez6KPujDS/XuNBfEwXyw15l1Q1ZdsmkFqx7yKxcKbCwbHWpSDd0Gp5VbW2qBIrqtFQ5kfrVLMll7VDiyJHFsrFUmW32pD6Aj3uOcBxHLwncR2ucFj8vt+ledP1Yy1AHXAl4NU+ZC0wwNjik8A4crzPZFZTnTbx4dzUXgO44HRGBcO0HVQKexAdati27wBpiqVfYtbc8ERasCxvjKrQPHPesMdDMU4Tv4TDLPn+C84deQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	GAjK+Jh2Cyf4aj9fttAf4g6Pq0QAWBPr5J5lLPBX7sCDyMuVqMgiAqE7ufzKLSqjSdL+gL8p70bbwhR41Vsr67JP7dnn0TwRQ0lK7eQlcfhtN6VPDNApaybryz7SQiCjZxORSMp6CXPZ+Sr1YDvL2CaLm4dB3vk99ZOAtb/15IuGDmsFj2WUJc0gbWOPljm57+dDe4+rICfyJE7VIhqTt+BcR8a/GxO/OX66ZThAIfeAuhFHliDY8azH89fVJTAKhDB0RuO8hIDxwFSPsyCh518Ja76SseTHNTKU8xaUw/PgIFgxuJXu5SfzfZ/zbJEAt8d5LKTcLAaJb9+Q9JmYnq3ol7pv59rbt4/I3JSd56ZQ1WxkaF4g1bIOrtaUoJmSxCh8NpnStToEMq2BZBd0LQkSQVAgjHpwDcsp13KWHQoiWwlnOtMr2tw2w2WUe/mkN5WnYs5s2+ufJEFgJZCIpNqs1b6QKDYuuFkZi7qkIDtT1wWwPsKYA5vUwvh+a2TIRrrtK7QEWTBFEM0W89PrVs5AFP3aEYBfjT/vzMBX15ZS5jIWHR/0vlBcEP1gTcMHWdhQI+JypaRIVfYESnP+dhuDWhDNrPRrrc/a6XlTu8FtdCnocILIUKyjcNcix48v
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 61ad0862-efaa-4316-5e29-08df5a9a7291
-X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:59:10.5691
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Lj3fdD4QaL4uquPFHSy4nKHIc+V8mpOg6MfAkssUVywdM/fhvBHKeB3S9hjvoQ8mQ7mKKK0dK4G0CjK5aC/ZAlT11w0zhYmiMO7nEpybZmU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR04MB7156
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANwiIWsC/2XRzU7DMAwH8FeZcqbIdpovTrwH4tB8bRGoGy2bQ
+ NPeHXcH2izHOPr97ThXMaeppFm87K5iSpcyl+PIB+qfdiIchnGfuhK5IAhIgQTVncfydU7dlHJ
+ HLoeojcouOcHgxMXyc097e+fzoczfx+n3Hn7BfikvORoI+m0O33XQoQmeXPJD8P71I01j+nw+T
+ nuxJF1QbTRBrRVr62SKVnvQIbRab/VDb806EA45eEQbZavNqvXj5Ia18X2QkZwE71ptN5pUrS3
+ rPoH2yjode9Nqt9W61o41100YrI055kYTrNo+vJuXyL0dGKm0IbRtb8JVO6x3Tsg6WUnKSCN5t
+ FbTv0bEenKi5b/5ykmOAB1bLVdN4Gotl94wDNmkGNCrSt9utz8Icmm+1gIAAA==
+X-Change-ID: 20250305-unique-ref-29fcd675f9e9
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Lyude Paul <lyude@redhat.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+ Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, 
+ Oliver Mangold <oliver.mangold@pm.me>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ =?utf-8?q?Beno=C3=AEt_du_Garreau?= <benoit@dugarreau.fr>, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, driver-core@lists.linux.dev, 
+ linux-block@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-serial@vger.kernel.org, Asahi Lina <lina+kernel@asahilina.net>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Igor Korotin <igor.korotin@linux.dev>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15323;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=EW83F3eyar0Z0CuRWiCG5yPjl4xAvOiaSyqzwnf/K18=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLnhfAdqyHZaNrbrUSq/4o0fZLolhebyObmF
+ dBiyvD4D1KJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi5wAKCRD6UCkIqsW9
+ 0FjBD/4o9JCUTns5pJTSPOA0BaayMGPYR0ImxvGqNWGrARqHRWDXeuyxv5I1PSojwVoxbuwG/BL
+ DTbGNH6xlti3DStHyLrUXXIrJMkAuJq8DTcRzWQBxE/UTv15bRt+lM5vLdCPzi8KfmPDdoydJca
+ m865kMDaXRuV8vj4kf8fwFK2E4ovIYN9RgGDb9eKNw8dZpWo4+nwfbbCEk1VeZqPpzkRcpZ4AUJ
+ 7O/JID+Mh0n1n29MsAiCdeg3r0z2A94a6BEfaanZlQBjJWpILkP1uYg7b6wHeGiPr0rq335oT9c
+ SuKJM8agb3f3yRynyiFB85VtQCWTdutfh6r17ElviKO2iXi5kQA7AOoNTjdbGEgoYnZAOt8NG/k
+ qsF6P+jUSwwSrRYoA/Q3AFN9JjoV0EE8OLknbS+sCOMliVT5PH4g1R3l6niED2AvJ+ZClwY9W3S
+ vDdBX+q33QhUc6bNWcE6zEA1+9gYWhMZEk3iRO4ur1ZQ3OnRMtPkrgKiEeImuzk/GdWQfDjqyAx
+ uxVz2nbQbROVsvUITBQ6kPb1UJgcDa8seWm0D/wF9MdmLOHXgfrR7E+3k+7cU6DfGDr4bzrAtgF
+ qqWNRZeQb6bnrmUAwX48QSZN4pLiXNdsvlDLAyR0c/Go6MSoJsNaw0ffMMvobuo4E9jIT9SiLIg
+ C0qb6o44diJRZ6Q==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-On 12/15/26 11:48 AM, Shin'ichiro Kawasaki wrote:
-> On Nov 24, 2026 / 14:50, Johannes Thumshirn wrote:
->> Add test cases for blktrace's ioprio tracing.
->>
->> The kernel part can be found here:
->> https://lore.kernel.org/linux-block/20261124133553.152463-1-johannes.thumshirn@wdc.com/
->>
->> The user-space part here:
->> https://lore.kernel.org/linux-block/20261124134602.153239-1-johannes.thumshirn@wdc.com/
-> Johaness, thank you for this series, and sorry for my slow response. I ran the
-> new test cases using the code set above, and the test results were good.
->
-> Overall, the blktests patches look good from code review point of view also. I
-> made some minor comments on some of the patches.
->
-> Another nit comment common for all patches in the series is usage of long
-> options. I recommend to use long options over short options for readability and
-> stability. For example, I suggest the changes blow:
->
->    grep -v               -> grep --invert-match
->    awk -v                -> awk --assign
->    blkparse -q -D x -i y -> blkparse --quiet --input-directory=x --input=y
->
-> These changes will makes lines longer and sometimes makes the script bloat,
-> though. Then there is no need to be strict. I think these change make sense
-> for some of the options in the patches.
+Add a new trait `Ownable` and type `Owned` for types that specify their
+own way of performing allocation and destruction. This is useful for
+types from the C side.
 
-Thanks, I'll send a v2 shortly.
+At most one `Owned<T>` exists for an object at any time. The type `T`
+decides whether other references to the object, such as an `ARef<T>`,
+may exist together with the `Owned<T>`.
+
+Implement `ForeignOwnable` for `Owned`.
+
+Split the `RefCounted` trait out of `AlwaysRefCounted`, so that a type
+can be used with `ARef` without allowing the `&T` -> `ARef<T>`
+conversion. Make `RefCounted::inc_ref()` unsafe, as a `&T` no longer
+proves that the reference count may be incremented.
+
+Add the traits `OwnableIntoShared` and `OwnableTryFromShared` that allow
+conversion between `Owned` and `ARef`. This is analogous to conversion
+between `UniqueArc` and `Arc`. The two conversions are provided by
+separate traits, as some types cannot become unique again after having
+been shared.
+
+Patches 1-3 implement `Ownable` and can be merged on their own.
+
+Patch 4 splits the `RefCounted` trait out of `AlwaysRefCounted` and makes
+`RefCounted::inc_ref()` unsafe.
+
+Patch 5 adds `Owned` <-> `ARef` interop via `OwnableIntoShared` and
+`OwnableTryFromShared`.
+
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+---
+Changes in v24:
+- Make `RefCounted::inc_ref()` unsafe. A `&T` can be obtained from an
+  `Owned<T>`, so it does not prove that the reference count may be
+  incremented (Sashiko).
+- Require callers of `ARef::from_raw()` to ensure that the type allows an
+  `ARef<T>` to exist for the object, in particular together with an
+  `Owned<T>` (Sashiko).
+- Relax the requirement on implementers of `RefCounted` that all instances
+  are reference counted. An instance has to be reference counted when the
+  safety requirements of `inc_ref()` are satisfied for it (Sashiko).
+- Do not re-export `AlwaysRefCounted` and `RefCounted` from `kernel::types`
+  (Sashiko).
+- Update documentation that still referred to `AlwaysRefCounted` only
+  (Sashiko).
+- Count the allocations in the `Ownable` example with an `Atomic<usize>`
+  rather than a `GlobalLock` (Sashiko).
+- Fix grammar and punctuation in documentation and comments, and remove
+  unused hidden imports from the examples.
+- Keep the trailing empty comment on the imports in `aref.rs`.
+- Reword the commit message of the `OwnableIntoShared` patch.
+- Start the subjects of patches 2 and 5 with a lowercase letter after the
+  prefix.
+- Link to v23: https://msgid.link/20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org
+
+Changes in v23:
+- Merge the imports added by the `OwnableIntoShared` patch into the
+  existing import blocks (Sashiko).
+- Reword the commit message of the `RefCounted` rename patch.
+- Link to v22: https://msgid.link/20261116-unique-ref-v22-0-12029383206d@kernel.org
+
+Changes in v22:
+- Rebase on v7.4-rc2.
+- Split `OwnableRefCounted` into `OwnableIntoShared` and
+  `OwnableTryFromShared`, so that a type can provide one conversion
+  without the other (Alice).
+- Rework the safety requirements of `Ownable` and `Owned`. An `Owned<T>`
+  is now unique among `Owned<T>` handles, and `T` decides whether other
+  references may exist together with it. Document this in a new "Access
+  model" section on `Ownable` (Alice).
+- Allow `AlwaysRefCounted` to be implemented together with `Ownable` for
+  types that allow an `ARef<T>` to exist together with an `Owned<T>`
+  (Alice).
+- Justify `AlwaysRefCounted` implementations by all instances of the type
+  being reference counted, rather than by the type not implementing
+  `Ownable` (Alice, Gary).
+- Update the safety comments of the `ForeignOwnable` implementation for
+  `Owned` and the conversion trait documentation for the reworked
+  invariants.
+- Split `RefCounted` out of `AlwaysRefCounted` for the fwctl and serdev
+  `Device` types (Sashiko).
+- Split `RefCounted` out of `AlwaysRefCounted` for `Fence`, which is new
+  in v7.4-rc1.
+- Relax the `ForeignOwnable` implementation for `ARef<T>` to require
+  `T: RefCounted` rather than `T: AlwaysRefCounted` (Sashiko).
+- Move the documentation updates for `Ownable` and `Owned` from the
+  `OwnableRefCounted` patch to the patch that adds the types (Alice).
+- Remove the empty line after the hidden imports in the examples (Alice).
+- Document the type invariant of `Foo` in the `Ownable` example.
+- Drop Reviewed-by tags from the patches adding `Ownable`/`Owned` and
+  `ForeignOwnable` for `Owned`, and from the `RefCounted` rename patch,
+  as their safety requirements changed.
+- Move `Page` changes to their own series to be submitted separately.
+- Drop the patch adding SAFETY documentation for the `ARef` example, it
+  will be submitted separately.
+- Link to v21: https://msgid.link/20260910-unique-ref-v21-0-e83257373062@kernel.org
+
+Changes in v21:
+- Require callers of `Owned::from_raw()` to treat the pointee as
+  pinned (Sashiko).
+- Import `Page` directly in `allocator.rs` instead of using the
+  `page::Page` path (Danilo).
+- Update DRM GPUVM for the `RefCounted`/`AlwaysRefCounted` split
+  (Sashiko).
+- Rework the SAFETY comments in the `ARef::into_raw` doctest to
+  justify the correct obligations (Sashiko).
+- Use `sync::Refcount` in the `OwnableRefCounted` example (Gary,
+  Danilo).
+- Add a link to the SAFETY TODO tracking issue to the `ARef` example
+  patch (Miguel).
+- Convert `Page` to `AlwaysRefCounted` backed by `get_page()` and
+  `put_page()` instead of `Ownable`, and return `ARef<Page>` from
+  `Page::alloc_page()` (Alice).
+- Update Rust Binder to store `ARef<Page>` instead of `Owned<Page>`
+  (Alice).
+- Add `ExclusivePage` as the in-tree `Owned` user, without
+  `Deref<Target = Page>` as that would break its aliasing invariant.
+  The type was previously posted as `SafePage` and is renamed here
+  (Alice).
+- Reorder the series to keep the `Page` patches together at the end.
+- Link to v20: https://msgid.link/20260824-unique-ref-v20-0-490735672187@kernel.org
+
+Changes in v20:
+- Fix a few copy/paste errors in safety comments (Sashiko).
+- Use `self.page.get()` rather than `Opaque::cast_into` (Alice).
+- Add a space between generics in a comment (Sashiko).
+- Change a safety comment to reference Box rather than KBox (Sashiko).
+- Link to v19: https://msgid.link/20260626-unique-ref-v19-0-2607ca88dfdf@kernel.org
+
+Changes in v19:
+- Update `workqueue.rs` and the `aref` module docs to use `RefCounted` instead of `AlwaysRefCounted` (Sashiko).
+- Remove the default `OwnableRefCounted::into_shared` implementation to keep the trait safe (Sashiko).
+- Fix the `ARef<Self>` rustdoc link (Sashiko).
+- Reuse `Owned::into_raw`/`from_raw` in the `ForeignOwnable` implementation (Gary).
+- Link to v18: https://msgid.link/20260625-unique-ref-v18-0-4e06b5896d47@kernel.org
+
+Changes in v18:
+- Rebase on `rust-next` (2026-06-24).
+- Drop the `'static` bound on `ForeignOwnable for Owned` (Gary).
+- Make `Ownable::release` take a raw pointer instead of `&mut self` (Alice, Sashiko).
+- Drop `types::ARef` re-export (Alice).
+- Drop unneeded `#[repr(transparent)]` on `Owned` (Gary).
+- Fix `FOREIGN_ALIGN` for `Owned` to report the pointee alignment (Sashiko).
+- Remove `BorrowedPage`; use `&Page` directly (Alice).
+- Update Rust Binder for the `Owned<Page>` conversion (Alice).
+- Update `pwm.rs` for the `RefCounted`/`AlwaysRefCounted` split (Sashiko).
+- Fix documentation nits: missing `// INVARIANT:` comments, stale `Page` docs, and a stray `mut` (Sashiko).
+- Expand the `use` statements touched by the rename patch to the multi-line style (Onur).
+- Link to v17: https://msgid.link/20260604-unique-ref-v17-0-7b4c3d2930b9@kernel.org
+
+Changes in v17:
+- Rebase on v7.1-rc2.
+- Reorder patches so that `Ownable` can merge without `OwnableRefCounted` (Alice).
+- Add `#[inline]` directives to short functions added by the series (Gary).
+- Link to v16: https://msgid.link/20260224-unique-ref-v16-0-c21afcb118d3@kernel.org
+
+Changes in v16:
+- Simplify pointer to reference cast in `Page::from_raw`.
+- Use `NonNull<Page>` rather than `Owned<Page>` for `BorrowedPage` internals.
+- Use "convertible to reference" wording when converting pointers to references.
+- Fix formatting for `Page::from_raw` docs.
+- Leave imports alone when adding safety comment to aref example.
+- Use `KBox::into_nonnull` for examples.
+- Add patch for `KBox::into_nonnull`.
+- Change invariants and safety comments of `Ownable` and make the trait safe.
+- Make `Ownable::release` take a mutable reference.
+- Fix error handling in example for `Ownable`
+- Link to v15: https://msgid.link/20260220-unique-ref-v15-0-893ed86b06cc@kernel.org
+
+Changes in v15:
+- Update series with original SoB's.
+- Rename `AlwaysRefCounted` in `kernel::usb`.
+- Rename `Owned::get_pin_mut` to `Owned::as_pin_mut`.
+- Link to v14: https://msgid.link/20260204-unique-ref-v14-0-17cb29ebacbb@kernel.org
+
+Changes in v14:
+- Rebase on v6.19-rc7.
+- Rewrite cover letter.
+- Update documentation and safety comments based on v13 feedback.
+- Update commit messages.
+- Reorder implementation blocks in owned.rs.
+- Update example in owned.rs to use try operator rather than `expect`.
+- Reformat use statements.
+- Add patch: rust: page: convert to `Ownable`.
+- Add patch: rust: implement `ForeignOwnable` for `Owned`.
+- Add patch: rust: page: add `from_raw()`.
+- Link to v13: https://lore.kernel.org/r/20251117-unique-ref-v13-0-b5b243df1250@pm.me
+
+Changes in v13:
+- Rebase onto v6.18-rc1 (Andreas's work).
+- Documentation and style fixes contributed by Andreas
+- Link to v12: https://lore.kernel.org/r/20251001-unique-ref-v12-0-fa5c31f0c0c4@pm.me
+
+Changes in v12:
+-
+- Rebase onto v6.17-rc1 (Andreas's work).
+- moved kernel/types/ownable.rs to kernel/owned.rs
+- Drop OwnableMut, make DerefMut depend on Unpin instead. I understood
+  ML discussion as that being okay, but probably needs further scrunity.
+- Lots of more documentation changes suggested by reviewers.
+- Usage example for Ownable/Owned.
+- Link to v11: https://lore.kernel.org/r/20250618-unique-ref-v11-0-49eadcdc0aa6@pm.me
+
+Changes in v11:
+- Rework of documentation. I tried to honor all requests for changes "in
+  spirit" plus some clearifications and corrections of my own.
+- Dropping `SimpleOwnedRefCounted` by request from Alice, as it creates a
+  potentially problematic blanket implementation (which a derive macro that
+  could be created later would not have).
+- Dropping Miguel's "kbuild: provide `RUSTC_HAS_DO_NOT_RECOMMEND` symbol"
+  patch, as it is not needed anymore after dropping `SimpleOwnedRefCounted`.
+  (I can add it again, if it is considered useful anyway).
+- Link to v10: https://lore.kernel.org/r/20250502-unique-ref-v10-0-25de64c0307f@pm.me
+
+Changes in v10:
+- Moved kernel/ownable.rs to kernel/types/ownable.rs
+- Fixes in documentation / comments as suggested by Andreas Hindborg
+- Added Reviewed-by comment for Andreas Hindborg
+- Fix rustfmt of pid_namespace.rs
+- Link to v9: https://lore.kernel.org/r/20250325-unique-ref-v9-0-e91618c1de26@pm.me
+
+Changes in v9:
+- Rebase onto v6.14-rc7
+- Move Ownable/OwnedRefCounted/Ownable, etc., into separate module
+- Documentation fixes to Ownable/OwnableMut/OwnableRefCounted
+- Add missing SAFETY documentation to ARef example
+- Link to v8: https://lore.kernel.org/r/20250313-unique-ref-v8-0-3082ffc67a31@pm.me
+
+Changes in v8:
+- Fix Co-developed-by and Suggested-by tags as suggested by Miguel and Boqun
+- Some small documentation fixes in Owned/Ownable patch
+- removing redundant trait constraint on DerefMut for Owned as suggested by Boqun Feng
+- make SimpleOwnedRefCounted no longer implement RefCounted as suggested by Boqun Feng
+- documentation for RefCounted as suggested by Boqun Feng
+- Link to v7: https://lore.kernel.org/r/20250310-unique-ref-v7-0-4caddb78aa05@pm.me
+
+Changes in v7:
+- Squash patch to make Owned::from_raw/into_raw public into parent
+- Added Signed-off-by to other people's commits
+- Link to v6: https://lore.kernel.org/r/20250310-unique-ref-v6-0-1ff53558617e@pm.me
+
+Changes in v6:
+- Changed comments/formatting as suggested by Miguel Ojeda
+- Included and used new config flag RUSTC_HAS_DO_NOT_RECOMMEND,
+  thus no changes to types.rs will be needed when the attribute
+  becomes available.
+- Fixed commit message for Owned patch.
+- Link to v5: https://lore.kernel.org/r/20250307-unique-ref-v5-0-bffeb633277e@pm.me
+
+Changes in v5:
+- Rebase the whole thing on top of the Ownable/Owned traits by Asahi Lina.
+- Rename AlwaysRefCounted to RefCounted and make AlwaysRefCounted a
+  marker trait instead to allow to obtain an ARef<T> from an &T,
+  which (as Alice pointed out) is unsound when combined with UniqueRef/Owned.
+- Change the Trait design and naming to implement this feature,
+  UniqueRef/UniqueRefCounted is dropped in favor of Ownable/Owned and
+  OwnableRefCounted is used to provide the functions to convert
+  between Owned and ARef.
+- Link to v4: https://lore.kernel.org/r/20250305-unique-ref-v4-1-a8fdef7b1c2c@pm.me
+
+Changes in v4:
+- Just a minor change in naming by request from Andreas Hindborg,
+  try_shared_to_unique() -> try_from_shared(),
+  unique_to_shared() -> into_shared(),
+  which is more in line with standard Rust naming conventions.
+- Link to v3: https://lore.kernel.org/r/Z8Wuud2UQX6Yukyr@mango
+
+---
+Andreas Hindborg (2):
+      rust: alloc: add `KBox::into_non_null`
+      rust: implement `ForeignOwnable` for `Owned`
+
+Asahi Lina (1):
+      rust: types: add Ownable/Owned types
+
+Oliver Mangold (2):
+      rust: rename `AlwaysRefCounted` to `RefCounted`
+      rust: add `OwnableIntoShared` and `OwnableTryFromShared`
+
+ rust/kernel/alloc/kbox.rs        |   9 +
+ rust/kernel/auxiliary.rs         |  12 +-
+ rust/kernel/block/mq/request.rs  |  19 +-
+ rust/kernel/cred.rs              |  18 +-
+ rust/kernel/device.rs            |  27 ++-
+ rust/kernel/device/property.rs   |  13 +-
+ rust/kernel/dma_buf/dma_fence.rs |  11 +-
+ rust/kernel/drm/device.rs        |  15 +-
+ rust/kernel/drm/gem/mod.rs       |  19 +-
+ rust/kernel/drm/gpuvm/mod.rs     |  11 +-
+ rust/kernel/drm/gpuvm/vm_bo.rs   |   8 +-
+ rust/kernel/fs/file.rs           |  27 ++-
+ rust/kernel/fwctl.rs             |  11 +-
+ rust/kernel/i2c.rs               |  17 +-
+ rust/kernel/lib.rs               |   1 +
+ rust/kernel/mm.rs                |  27 ++-
+ rust/kernel/mm/mmput_async.rs    |  14 +-
+ rust/kernel/opp.rs               |  16 +-
+ rust/kernel/owned.rs             | 490 +++++++++++++++++++++++++++++++++++++++
+ rust/kernel/pci.rs               |  12 +-
+ rust/kernel/pid_namespace.rs     |  17 +-
+ rust/kernel/platform.rs          |  12 +-
+ rust/kernel/pwm.rs               |  16 +-
+ rust/kernel/serdev.rs            |  16 +-
+ rust/kernel/sync/aref.rs         | 127 +++++++---
+ rust/kernel/task.rs              |  19 +-
+ rust/kernel/types.rs             |   7 +
+ rust/kernel/usb.rs               |  21 +-
+ rust/kernel/workqueue.rs         |   8 +-
+ 29 files changed, 891 insertions(+), 129 deletions(-)
+---
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+base-tree: https://github.com/Rust-for-Linux/linux.git xarray-next
+change-id: 20250305-unique-ref-29fcd675f9e9
+
+Best regards,
+--  
+Andreas Hindborg <a.hindborg@kernel.org>
+
 
