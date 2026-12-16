@@ -1,112 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441442;
-	b=Vtqfr0Ze/wj4+PMOxaQPq1jGgS245NSNNnGgKs7R3u8KcLb7g8023b5xrrQ7OECDlrJ+
-	 xjrhYK0dUr8Ynw/RnhJlQNugk/OOImerSsFUxJ63/e6HPnHXZjEzBP0EW/m5rj4XI4u0U
-	 TepdaH5DVxc7y71iT/HMoWe6UNi4IgxcQPjMJMue7Jf+QDJGFjowLJTCwN0XSZ0zgy0Pt
-	 2MSzRio19i4/J9YWe+VfAe/yNfPARHywMgUKxouIdRW12zPuInA41R45Abfd+3w3lZD0+
-	 L5z3vZzRkpwRYvrgICoVeRG5TW2MrvHbu8zAVInA9lmmKXFxefPRFQBO1RAmoMDVQqA==
+	t=1797442896;
+	b=fr6GCGZhuik0Az0ABQEYcpNIYnVVnoKIFcoAPS/pMYcrUVivysLdu2LfTS9vcOg1+2UI
+	 Bqm7uBX/udHxXorwgg9t8rQdP0HMaW/C8YSUjjs2VUwsOQKof5nEdfvoPC1YdXSjW9CQC
+	 0sfML7oachCmlxCaquz0tdj1Io6HjhmuPsGB+WRiQHUAUmfB+xcV8aPBLoMTeLSJc84nx
+	 dTGUoBO4sQj+pWiilE+5pFGMNDIh7ZAGBFtPw+f2vrkfl40FCUushHU5QrEdKFm1YN1KJ
+	 9c/MtaPQwk/WEuJ8VXZr0navXUlYAjIUgi+L3+CrrtmN+i6UOFfE+BwtA0/ylFryscw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=QFAV0eZn/M98MYVjBkcNhFeQpuVZlcZL7Bb8LUSJyD4=;
-	b=P+V3a6WIRXogwdukxqt40NBE2ZjBo0OmJzYI+ukVYE1yjkeMxHba7c2qPoSkRxMuh5HA
-	 cvGmQK9zYeInFxLKTzDTnC3rqsZdFcky/mjQdTVTCYJSLK2O1o1ZKmBlIs62tl9DRz9YG
-	 kNl+HwiTUWBoIwPwoIvazvzWkKE+UeBc4tOJNwcBVvdqXozEFG85aGdnlc7FepYjGoNeH
-	 VzuCAqxDW5BkI7mHThpEjLH82siU/m0IvUCRpRIvb9X8IEN0ojtZ6y1trrD7xwjPb2bpV
-	 NSZrVYANjLu1N/8szB6VgvZB4h26MF1jVlHPxVqfZvIi8pf7lPYXe4/aQso0jBLtHqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442896;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=thfpYrnlpnGV9dUvwZd82zac33IRIcBNJWZaydkmX3E=;
+	b=bhbWBhpsnNZTl7F6QnZR9ZsoRh5mHJzzKZF/XT58xYZmbAhB+HFwFMXc4lHa7QCS1iSj
+	 PwbcSHROC2p8kw4QjAhWn5VlBZA77XgGUdoRNaM+kqUxEBbG95dP7FOQ6bPzen1ySnggM
+	 ayxcMDhiCae8+jGSJADeYCQuNXG/5/dJtBtKhkZLql1tqHldBN9GQZUrLoDWQ6p9C/WK0
+	 o5yDO7ZPnnu/q6H8648Mh/Yz3XiA4+uhHwEo9tfoF44TjA1DOAxBAZgsHDPmijVbQNTLH
+	 ti6NsSF5VmCfG1a1eycoP3GrA51I0lKoOF8eCmgiBTWiu+LoEHkzaMOtXkBbTvmCtkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=taws0BDu;
-	arc=none smtp.remote-ip=209.85.160.43
-Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=C2rbNHCG;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207BD606A322
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 17:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207BD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC40606A334
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 17:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC40606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=taws0BDu
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-4a85c656c58so1355238fac.3
-        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 09:17:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797441440; x=1798046240; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QFAV0eZn/M98MYVjBkcNhFeQpuVZlcZL7Bb8LUSJyD4=;
-        b=taws0BDuHsOfCqkv4VSbwFFN28a3GhDWwKShocC0L3ABSpzft566iJs32sOVUmxWAv
-         Qd/nmQ6prI515lu7b8ZP2PsnmFgYFfzIFM/b8EHrKMZYri5GZF6B5OcWZr5/UPtRSrSy
-         g6MrkOrz944ybQ60dT2OpBSdjMwq96fSqnI1s/aOfjP2fev02mCgV4pqOHg6NWR7tgtN
-         z0rPTL/AQ7nD4WOP5fqUQrNhedueSNjol7VPuyWGrPJMd5MGZoKz3elHJf06SGmdxDxz
-         Ta0QZh9rlqQPS2vY/SnKqU2VpRLBs9RIyca1Mny35GTvhked5D09OgKJ8mYfwUUt+3TM
-         Axig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441440; x=1798046240;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QFAV0eZn/M98MYVjBkcNhFeQpuVZlcZL7Bb8LUSJyD4=;
-        b=pKI9l5un9gb4770GVU8zeUJUp2EIlsHPwhMrbKsAzAChH8BuTnEiT5vBm4P0lii3vL
-         23CmxTt9MywFVamX05i/URUuYerR1MlRFN/F5lZrCF1ProOEeWuIM/Ff//aCSBuH1T0w
-         wbjZukBn7FLy5y/hN1jGP6yIuZahgdroUj/hzdpiHmRoJ9dGNiRTdRaIEADIF7ahXP1+
-         ledNGgY/7JEz6JFYgdYzh+P1kzPdoM6r5VJweseRr6VJsD2LAfqrIJk3wvCHVZYhTjKm
-         CNtpnIWc68+DIHUlx//VK2a+HG6917+/FKge1Oc9w3lBPS5ME8mJ2RJbMsGnn1o97vqf
-         2CbA==
-X-Forwarded-Encrypted: i=1; AL+hErHnE3JlyAQ0YCcd9DCiRSSGkCiUgEJ7eDZr6FEF3uSh4kKvlYIEl4TE3xSoJUjrqj9VZ8F4SzcsjANrdw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDZO6yszmJxxQRjBEuwz5OUZW1h8C6k4i4LcXQPCbcIQWYt/oI
-	lfcEeZivGoc7Vt0RzilB6KCMwrLCuo1pnPzfHz79I4KxX2rC3T/OzrtFq0WBLyKvKQU=
-X-Gm-Gg: AZFdTZf4mNX/wOPkUCS1CO8vtgec2pc7Xr/2eVyel5PNyBknVlBBMXbQLe3lSAdoUsQ
-	K7J9S9YHjdrA3rAgUENKJ3OnWZGx9pN/AzdYY1f92ZOtDZuF8emKSS4vw+TGdjZe3b369/Z4mZ+
-	aWdpKTAqEvNNZhFAYGVmrqyj1BCdbw1u/Ee7FakBrtHQZ1t17VaKHDYe8sC8G1xadKWSQKZ4DbJ
-	Y3KMCsmNQTTaSJjuMTh0NKHIQPp2MZZthkz9bFjkLKWKivHK83Ds5ErHHqjEucmGMe+q3FoCAT0
-	Q4erupJ4I+mYjhA1Q2BLpnOUZDZGXEVvpR/1k+fqJhS2tydwTWejNThhR1YBzU3TkcSb9mvEsRX
-	ZHk30WpxcnSJFNmdAcXq6Y6UIB8J+8BEsPmvoWq/dPrBpY945jJ7PY6MFx+s6otDrHt6ZOY2+qP
-	/iboaHRgm3uVt/5uuSJQHaH4O/KLplCsNCRkBwkXQEiKnW4RmS5np7TtYu1DYmaFeG3kQMBPLA1
-	p8NamaTYupND5+fIcpuqHpt7qM7EhXsc7AH7DMO1QiT296HUnOmUf8LNVJICNwB46atJQVerlbn
-	awryCMvt8f/qd2/6JcuRZ8NroSznRxA0jhGoeFzUsOb5ITK7Oi/hpptS+do+JdEVrDqULw9Ajc7
-	ebyIsPhbK1prtUNESLotHjwGmlnRhd2RtSWViK7jG7peCqq41ohLcwRP41hjutnTfh/st
-X-Received: by 2002:a05:6820:338f:20b0:71b:c1a8:c8ba with SMTP id 006d021491bc7-71f6d37043fmr1966709eaf.80.1797441439938;
-        Wed, 16 Dec 2026 09:17:19 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659614672dsm5993704a34.4.2026.12.16.09.17.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:17:19 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Yu Kuai <yukuai@kernel.org>
-Cc: Yu Kuai <yukuai@fygo.io>, linux-raid@vger.kernel.org, 
- linux-block@vger.kernel.org, Aibing Chen <chenaibing@cmss.chinamobile.com>, 
- Bart Van Assche <bvanassche@acm.org>, 
- Chandradhar Kumar <chandradhar.2003@gmail.com>, 
- Chen Cheng <chencheng@fygo.io>, Chengyu Liu <lui2012qwq@gmail.com>, 
- Chris Down <chris@chrisdown.name>, Corey Hickey <bugfood-c@fatooh.org>, 
- Hristos Nenkov <nenkov2004@gmail.com>, 
- Jack Wang <jinpu.wang@cloud.ionos.com>, 
- Konstantin Nikiforov <helllamer@gmail.com>, 
- Kyuwon Cho <kyuwoncho18@gmail.com>, Li Youhong <liyouhong@kylinos.cn>, 
- Miroslav Cimerman <mc@raidlab.org>, 
- Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>, Ni Xiao <nixiao@fygo.io>, 
- Qiliang Yuan <qiliang.yuan@linux.dev>, 
- Sajal Gupta <sajal2005gupta@gmail.com>, 
- Sanan Hasanov <sanan.hasanov@ucf.edu>, Tal Zussman <tz2294@columbia.edu>, 
- Vasiliy Kovalev <kovalev@altlinux.org>, 
- Yingjie Wang <x-professor@outlook.com>, Zheng Shuhao <viennaoffh@gmail.com>, 
- Zhou Minqiang <zhouminqiang2@huawei.com>, 
- incharilla <incharilla@incharilla.site>, 
- Shao Mingyin <shao.mingyin@zte.com.cn>, zhanghao <zh_exit@163.com>
-In-Reply-To: <20261216040809.1024309-1-yukuai@kernel.org>
-References: <20261216040809.1024309-1-yukuai@kernel.org>
-Subject: Re: [GIT PULL] md-7.5-20261216
-Message-Id: <179744143771.335608.610499649214089700.b4-ty@b4>
-Date: Wed, 16 Dec 2026 10:17:17 -0700
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=C2rbNHCG
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0JNK4109538;
+	Wed, 16 Dec 2026 17:40:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=thfpYr
+	nlpnGV9dUvwZd82zac33IRIcBNJWZaydkmX3E=; b=C2rbNHCGpcMAYE0jOMcQzn
+	Tz6Kh+IQg+CYrzRlbn8OdsUdj70nYkhcNp7otx30uF3riQxwASpUtZKIPG6ARFCB
+	P5irZfWAYZ0zVEqDXfRMrv+78L7ll1A43//+wB7+DX9dUeF3berH6tGWC75mCgiG
+	9mS8JrlL/yRsXc5/34qgJiKEjLSJAfwvKRVf8KyNn+7+ZvrOwDEwfOgNzQ4zU43+
+	DTWT0WAVbBXaEyLMyXkpv4w2OZHKgtcfHC4HVTQDlj+fz+fTMqUKpPWBucheo7R+
+	Zg5zuYe8IDcfWTrUWjPW/J8zAhaqPsdcV9eqlSH2hxYnFATWqXmJ5jlcq4GLd0zQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbpawc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 17:40:39 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnMVI3571233;
+	Wed, 16 Dec 2026 17:40:39 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvfa2uv-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 17:40:39 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGHecha25493870
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 17:40:39 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D716158064;
+	Wed, 16 Dec 2026 17:40:38 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6A11858054;
+	Wed, 16 Dec 2026 17:40:31 +0000 (GMT)
+Received: from [9.61.108.98] (unknown [9.61.108.98])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 17:40:31 +0000 (GMT)
+Message-ID: <cfb2cdf8-11c6-4d1b-aed9-3abb9a9bfa1a@linux.ibm.com>
+Date: Wed, 16 Dec 2026 23:10:29 +0530
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -116,25 +86,97 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/3] blk-cgroup: use a request_queue rhashtable for
+ blkg lookup
+To: yukuai@fygo.io, Christoph Hellwig <hch@lst.de>
+Cc: Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>,
+        Josef Bacik <josef@toxicpanda.com>, linux-block@vger.kernel.org,
+        Tao Cui <cui.tao@linux.dev>,
+        "Shin'ichiro Kawasaki" <shinichiro.kawasaki@wdc.com>,
+        Johannes Weiner <hannes@cmpxchg.org>,
+        =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>,
+        Jonathan Corbet <corbet@lwn.net>, Coly Li <colyli@fygo.io>,
+        Kent Overstreet <kent.overstreet@linux.dev>,
+        Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+        Mikulas Patocka <mpatocka@redhat.com>,
+        Benjamin Marzinski <bmarzins@redhat.com>, Song Liu <song@kernel.org>,
+        Andreas Gruenbacher <agruenba@redhat.com>,
+        "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+        Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>,
+        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>
+References: <20261216031855.937946-1-yukuai@kernel.org>
+ <20261216031855.937946-3-yukuai@kernel.org> <20261216054823.GB19461@lst.de>
+ <b600c7c5-ae27-44ba-8287-26108c943b3a@fygo.io>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <b600c7c5-ae27-44ba-8287-26108c943b3a@fygo.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: Oj2pLcbDQ0sjw4G8R-LwSy5qvDJ5_8KP
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b22cd17 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=kuCcETgn_Hl8R8Cd8AsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2OSBTYWx0ZWRfX7o4UUScFJ0yJ
+ PzVcRj27FIs57FOKcDtlcLkWUgDysuCECOV2NE4kBYvxid+RR9DJEoYHo3mfNr65p2MuSMASSDO
+ H36xbgTBtjRXVQCZu2fhkRBBiBfve1APNBUzRs1eRYulKmLpn+JxLEZbjY5B1TXvInngTyYT4VK
+ l+/r6zyHFG/rmULvN2SVeZPRtm3hnfMOQCN5MH9Cn5VmsvKUO+hQPCIYNyqcBlykyJ4oyjtyLPX
+ L5OwQLCdfdd5jBWTr0lFa6pATP6EXYhuFSiEzW0otLUW+aU9MMnHGq5IMkhTWtC6ieWE0ZQi/rO
+ K03vT2f+45OyKX9ULumWKgkyaUQL0NVJPAZU9q22ZSbyUfhbYrQ6Zt12ZyElcsuZiYds54/uOr8
+ npKc66UqTnhtZqdd6qgkydchwYfDdxpRkGYc90ZdgXpq3PXQa/kmKjmgV1M6530DHJ0VSFC8Be/
+ 2fA4HHdEHpHCOIP/gkQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2OSBTYWx0ZWRfX2P87fjtHTeDj
+ 9bGZznHWqVec0PdPpwOkBg1AyzgdQ1QSzsIXnA7NK/mpcuICojYghnO6mD9TdN208vulfG8znLT
+ uue6wEQp9YSFAgVmNf0TezuWL81M/DQ=
+X-Proofpoint-GUID: Oj2pLcbDQ0sjw4G8R-LwSy5qvDJ5_8KP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160069
 
-On Wed, 16 Dec 2026 12:08:09 +0800, Yu Kuai wrote:
-> Hi Jens,
+On 12/16/26 1:12 PM, yu kuai wrote:
+> Hi,
 > 
-> Please consider pulling the following changes into your for-7.5/block
-> branch.
+> 在 2026/12/16 13:48, Christoph Hellwig 写道:
+>> On Wed, Dec 16, 2026 at 11:18:54AM +0800, Yu Kuai wrote:
+>>> +static struct blkcg_gq *
+>>> +blkg_lookup_any(struct blkcg *blkcg, struct request_queue *q)
+>>> +	__must_hold_shared(RCU)
+>>> +{
+>>> +	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
+>>> +			 "blkg_lookup_any() requires an RCU read lock");
+>> What's the advantage of this somewhat clunky annotation over
+>> lockdep_assert_in_rcu_read_lock?  Or do we even need any of them,
+>> as rhashtable_lookup surely should assert the rcu usage itself?
 > 
-> This pull request contains:
+> The __must_hold_shared(RCU) is added because Clang build will complain without it.
+> This is raised in earlier thread:
+> 
+> Re: [PATCH 2/3] blk-cgroup: store blkcg in bio instead of blkg - Nilay
+> Shroff <https://lore.kernel.org/linux-block/49d724b8-57c6-48fc-8099-69cd1b072351@linux.ibm.com/>
+> 
 
-Merged into for-7.5/block, thanks!
+The __must_hold_shared(RCU) annotation is required because rhashtable_lookup()
+is itself annotated with __must_hold_shared(RCU). Without propagating this
+annotation through the call chain, the Clang context analyzer reports a
+locking violation.
 
-merge commit: 7f2a0fec2e4319af70d7a063791fbd1940d45afd
+The clang context analyzer requires every function in the call chain leading to
+rhashtable_lookup() to carry the RCU read-side lock annotation. This includes
+all intermediate functions, starting from the function that acquires the RCU read
+lock and continuing up to the function that calls rhashtable_lookup().
 
-Best regards,
--- 
-Jens Axboe
+The annotations allow the Clang context analyzer to verify that rhashtable_lookup()
+is called with the required RCU read-side protection along all possible call paths.
 
-
+Thanks,
+--Nilay
 
