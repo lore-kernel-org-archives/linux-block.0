@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418153;
-	b=U+HlsLRoaaEm86moj9twTYZ1j1F0M0qpwOPNZnVqYjVM9cJNlZukzzuzwImBUWIGV6ec
-	 WHCcf6DAuYw91XfSUAlUVuSxBSRxdiIBFcROcXfE7A9kgFKb53YpDJqNXw24HoO6hwF1f
-	 f0JpHjvnLIREVk5LZ/YerIQyNTv21BBkbXNNBpGExWpAIxTB40Nzih0KJTtQpAHf6gwTl
-	 Snqtjlq/9H/6DOTSvqcZxQasJMH20PsG6aVeGhDlkzMon3GrCNPpba6RYHgVGCSrHC8HI
-	 MpJE6lWaVZzC9/SI0O8ne4iTYVZcyUpU3OLauRaDn1PduPJlIUndOJw8fm3oFKx1XhQ==
+	t=1797420314;
+	b=bidEGnXAoHXoGlbV19SSY5tDK9a+7UCoQazi3KGRr8wUMTOubTZMevMzz6nA9ME8b/HO
+	 FQLptZn4yF3L0IR0y3cP3pihQOvwSFQ3DGgw2Ji0xvUcJBEz4acp9UJqRN0x3BL1wflA/
+	 2yhNbiPruuzhOPvjqS6F7EnOfNRnRHf2QKFJ5rBaU0xpOPHxD+GQle0yKSXQVWlDywHgG
+	 JlZZH3FkkT5bgXVzvKcIek7VX0d2rPfxG0HjcH9LVe7kvVLN0dM5P3JAXU5eAJg+bIrpn
+	 65DfOTGZi0HmE9l8tqk51pUAI/6s6AUeWToJKsRD7XNAQr4g6gFGQPlvC9NdlRypH7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SCEac6pAow8r3W8Sp6ijRQTqMIs3ceD2tsY+nWBTrF0=;
-	b=TMuhkA4k5rsnvKcRZ0Xd+9Q94qFVP7Mt09pNXEd+2mVHHcby7RexK1AjO3g7PMZ/Sth2
-	 J7mAYNqIEfStQJdNiv9+fGXbQUmaVB02Np3AtHMQ25Vpe272r7MNCTWkINHPlsR+Z0Ya8
-	 Z8R2EpkfHWZ9jUZ7HDT4LrsIvv13XDlV9NlD9FrrwZVRdj+tdpGfLnbBmUSUoyAY7q1P0
-	 jA6V43QfRk03ChzNV1QgLAQNc8O8mSjPUKbIW5tVAm2HNb8n62nHFTyUVkWe8Q3L+zVt1
-	 XHjaDDx/ymoIZsGUACUzTWEGAXO8EJi0AvjZRB+0iXWgRdbc5JZztwEzssRaGmetWqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420314;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=bWoBoOQaznLBGp1cVz++xNKpcOpT3n39ApdfE2UXdJc=;
+	b=SXrVdo123Oj+p69ECgfXg7Fi6phRcBz942QRTLWKEudoa8qcpUweoy6LMQ4KhThASxIg
+	 DthZbTo0QPdVOUgO4oNFoVQvBivn5kDnvayh45BgwNlwVyMGgdByERtRubaXsdJAFnKHi
+	 9lFoEbrqU06f1/cNr0yUjfTPdLJyI4GWlFFhDqC4Fuesfjlg0fS4SBOmGrQxjlPjtgu3O
+	 gHA6KgvPbtV/utysAxzgcKgWVFBo4/CYKvcJZfCawDVosq+7YUcW/XCclPiEjBX74kWne
+	 CG+L5GRCyXyK2orOU+7ZZxyCGUtAquB04j6KgMyddlS9CFA6a1dENW7ZcMSdfGk6zkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=IVIT1pzg;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="bYNk/7uk";
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F04B606A680
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 10:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F04B606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F57606A31D;
+	Wed, 16 Dec 2026 11:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F57606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=IVIT1pzg
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a3ac4ac65bso144298f8f.2
-        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 02:49:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797418151; x=1798022951; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SCEac6pAow8r3W8Sp6ijRQTqMIs3ceD2tsY+nWBTrF0=;
-        b=IVIT1pzgoRoDmyLoZxZWdgkWjBFYOXKmyIKWWXdBVGDBRvktqzust32VKc/MfwSjxl
-         wHhEDSWpPMYvdx94/Fjtk0351EWeMXAbHLwdwIYsa+ZxJPgXl2FluqcGZvan+xB4UIuU
-         tSh8QMuyHBO11zadH+Hgnnf06oW20/Vh1P6f9/IUoBHOWSxwx55hjZarLhQMk0Y7Wjsz
-         BeGI3/UaKEEYotgbq27fGPLAq88rL45PtKwkB7rbIkjlaXrc2Ugm33xLMHdbdslSP0v1
-         kU9ZQbFZ05QgWxxDkF4R/X/Lz8y4ybBBcWgmak2EkRmeEKbhcAQW0UyaiH/gNrMBOPtT
-         Lu4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418151; x=1798022951;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SCEac6pAow8r3W8Sp6ijRQTqMIs3ceD2tsY+nWBTrF0=;
-        b=IeidybDvW6zprv5TDAANMcPnQwkC/FkHrX9aplvCt+EFrxjKzCGPEhcbs6SpG9lAqi
-         198NZL2kRP7OifEYYC4GGaSF7J2v54z6zYJ42kFa64mfJAXx6+60gYCEPnDCoWC58Wsa
-         rWvBEFTTx7RoB18cxSDgdPGbYPxQs4NOnsXEUjWarforeI4ylENG9W7BfNuQ9bKZUoPl
-         dFhi4BMiBBUhn0QUT8kGQHkj3QkvBvutYw7VWcZBF8vjWZF4cbDccDxsolUWwsX2srVG
-         8fb1APzKw5kuDd2g85Iu58kafqjl+BTFSbqgzJXDgC/tjDbtEXlJcV3WHGZjD3YhGZ6C
-         ne0Q==
-X-Forwarded-Encrypted: i=1; AL+hErHQH4am1ODXjLG3PB//5OX7qwpdcKN4Kq5aaow1Gf+bM/FFjtdm2BuBPVu4KzbyTgOFpXk1eNbKFrBv9g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxGwk/JrOPZIXggtIEqmQJpcE34wTkfwyf+8dOTmrdmm2c7lmk
-	Mbbl3Z1Do5iO7+PlM/xNdQ49njv7bCVCKsqzb7gRjYFLmS4Ju3srGROZNnHzwv8Xb4I=
-X-Gm-Gg: AZFdTZc4puJEarKIP34KMUerh4Qh66gT1RcOySj+s5A+a979bK+VP+iMto8J8Nq2Pun
-	WZ/Bi3Y4dHIsjzum3S0i0tl198e0fEY1qDRZj2cnC4MokIU8nRL/T7ThbMfy0umHdsT6dCNmUX8
-	GOyD/39KV0LX6kDu/kEOFlht1gXL12QkZ9D4z+8p2+HEiRnoBrEDbY2qI/UimhjgbzNOY+x7jsI
-	IXTrhWCPRiXBupZm9LM6JCEfbTwTxgV6UefhOjC9ofSFkzqy6DSqaOx+vm2ChyJSfNCDUossDAn
-	7eSdPbu3T6lxW/OxYRKb3Haba93N1e6FJIo6xkGQxTDy2+MZkXG68EcvIeBHlmc7O7lB3UheQPp
-	3TaiISOWuoFK892QMGrMtLsIGq9SU4x4wKlzdBFyUXAlrHgloDU41T3hjHgVYJw/FSRJK1UTa8N
-	/vIuKVWSxbnF9EMyu+Ja+7DBp9UMB9Oo6iFoj/906u91xuDPTtmR5Q9dEDzblqmGsdHzM80/DkI
-	fLHNFIX3k8CgWtoFaMbLyhvSIffFLyH3Rr2TfpvfLe8Zor0SYxsFVD75MLB6dj4AX+of+kSCWDu
-	S5M8nQcKvz/B8vAVO/mL0h/1/UIAmncdyxhTvmGaVcqQUwQHnEYBkQtsYDITcR1H7cQLGb1DDej
-	9gPrSv2pWJYr5ftabv/g=
-X-Received: by 2002:a05:6000:2c0a:b0:4e8:fa8c:7b75 with SMTP id ffacd0b85a97d-4ea5c6fd08cmr4142129f8f.5.1797418150756;
-        Wed, 16 Dec 2026 02:49:10 -0800 (PST)
-Received: from jwang-ThinkPad-T14-Gen-6.fkb.profitbricks.net ([212.227.34.98])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6f2sm4743854f8f.27.2026.12.16.02.49.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:49:10 -0800 (PST)
-From: Jack Wang <jinpu.wang@ionos.com>
-To: Yu Kuai <yukuai@fygo.io>,
-	Song Liu <song@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>
-Cc: Li Nan <linan122@huawei.com>,
-	Xiao Ni <xni@redhat.com>,
-	linux-raid@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jack Wang <jinpu.wang@cloud.ionos.com>
-Subject: [PATCH v5 2/2] md: suspend the array instead of freezing the queue for limits updates
-Date: Wed, 16 Dec 2026 11:49:08 +0100
-Message-ID: <20261216104908.609655-3-jinpu.wang@ionos.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216104908.609655-1-jinpu.wang@ionos.com>
-References: <20261216104908.609655-1-jinpu.wang@ionos.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bYNk/7uk
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jqBR20CPbz5B1Jc;
+	Wed, 16 Dec 2026 19:25:02 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797420302;
+	bh=PVY4kqPLy10jZlOL9ojCWv8QPkyLPelVlGHRwc3sl3o=;
+	h=Date:From:To:Cc:Subject;
+	b=bYNk/7ukxXxYJoB5Jt81dhgdxFfzWQPUolN4TDgqLEgy4Dl2PFGiAkQu42DiKvIFN
+	 RooDXbSadygWCHyoif8JPb+1F6mWE8ev7bmhxPAZSDCOfE5nvEbJ+zYF2+slGkVdBO
+	 ul0Lh4e+niH1PNQr/LpRkJoBh7IlibnvDQUrAx6g0sDoGZBkouCBDJZAlhAlcnWxmF
+	 CO9+RTnjqLI4akTZa2xq3FxThoHn84DA2QX+MuGlILD2bW4bPW9Muh4JQQXSEukm3+
+	 qqUJBrj4iFQTIsDcCj4sW3MfNYJ8brETgBLz86qoZ9eOL81KwUNveiQlkFVCH5O4W/
+	 3UnHtccApM5dw==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6BGBOvVI016125;
+	Wed, 16 Dec 2026 19:24:57 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp05[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Wed, 16 Dec 2026 19:24:59 +0800 (CST)
+X-Zmail-TransId: 2afc6b22750ba22-35d35
+X-Mailer: Zmail v1.0
+Message-ID: <20261216192459908wGDJ2aNYdERp5r7GmcsGG@zte.com.cn>
+Date: Wed, 16 Dec 2026 19:24:59 +0800 (CST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,55 +69,114 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+Cc: <bvanassche@acm.org>, <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyXSBibG9jazogcGFydGl0aW9uczogYXZvaWQgb3ZlcmZsb3cgaW4gdGhlIGVuZC1vZi1kaXNrIGNoZWNr?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BGBOvVI016125
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Wed, 16 Dec 2026 19:25:02 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B22750E.000/4jqBR20CPbz5B1Jc
 
-From: Jack Wang <jinpu.wang@cloud.ionos.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Provide ->suspend() and ->resume() for md_fops using mddev_suspend() and
-mddev_resume(), so sysfs limits updates no longer freeze the queue.
+blk_add_partition() limits a partition to the end of the disk, but the
+check computes the sum of the partition start and size in sector_t. A
+parser that reports a sector count close to the end of the address
+space can make that sum wrap, which skips the limit.
 
-mddev_suspend() only waits for active_io, but md_submit_bio() reads the
-limits in bio_split_to_limits() before taking it. A bio already there may
-see a mix of old and new limits, as with mddev_update_io_opt().
+For example, the EESOX parser derives each partition size from the
+difference to the next table entry, so descending starts underflow to a
+huge count. The partition is then created with that count, and
+bdev_set_nr_sectors() stores the shifted value in a signed i_size that
+turns negative. Reads on the partition return EOF, writes fail with
+-ENOSPC and lseek fails with -EINVAL.
 
-Fixes: c99f66e4084a ("block: fix queue freeze vs limits lock order in sysfs store methods")
-Suggested-by: Yu Kuai <yukuai@fygo.io>
-Signed-off-by: Jack Wang <jinpu.wang@cloud.ionos.com>
+Compare the size with the capacity remaining after the partition start
+instead. The preceding check rejects a start beyond the end of the disk,
+so the subtraction cannot underflow, and the existing warning and
+truncation still apply. A parser check would cover EESOX only; the
+end-of-disk limit should not depend on every parser validating its
+input.
+
+Read the capacity once and use it for the start check, the size check
+and the truncation, so that a concurrent capacity change cannot make the
+subtraction underflow.
+
+Fixes: ac0d86f58095 ("block: sanitize invalid partition table entries")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- drivers/md/md.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Changes in v2:
+- Read the disk capacity once instead of calling get_capacity() for the
+  start check, the size check and the truncation.
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a802..c9fa4e99569a 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -8669,6 +8669,16 @@ static unsigned int md_check_events(struct gendisk *disk, unsigned int clearing)
- 	return ret;
- }
- 
-+static int md_suspend_disk(struct gendisk *disk)
-+{
-+	return mddev_suspend(disk->private_data, true);
-+}
-+
-+static void md_resume_disk(struct gendisk *disk)
-+{
-+	mddev_resume(disk->private_data);
-+}
-+
- static void md_free_disk(struct gendisk *disk)
+v1: https://lore.kernel.org/all/20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn/
+
+Tested on 7.4.0-rc5-next-20261130 (253f86660c1f) with an x86_64 QEMU
+guest and CONFIG_ACORN_PARTITION_EESOX=y.  The 8 MiB virtio-blk image
+has an XOR-encoded EESOX table at sector 7; its first entry starts at
+sector 4096 and the second at 1024, so the size of the first partition
+underflows.  The unpatched and patched kernels are separate builds of
+the same commit and configuration, use the same initramfs, and differ
+only by this diff.  A static probe opens /dev/vda1, reads 512 bytes at
+offset 0, seeks to offset 512, and writes 512 bytes.
+
+                            unpatched              patched
+  vda1 size (sectors)       18446744073709548544   12288
+  read 512 B (bytes)        0                      512
+  lseek to 512 (offset)     -1 (EINVAL)            512
+  write 512 B (bytes)       -1 (ENOSPC)            512
+  vda2 size (sectors)       15360                  15360
+
+The patched kernel logs "vda: p1 size 18446744073709548544 extends
+beyond EOD, truncated"; neither kernel oopses or hangs.
+---
+ block/partitions/core.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/block/partitions/core.c b/block/partitions/core.c
+index b5c59b79ca7c..8dd97cb3d64c 100644
+--- a/block/partitions/core.c
++++ b/block/partitions/core.c
+@@ -533,12 +533,13 @@ static bool blk_add_partition(struct gendisk *disk,
  {
- 	struct mddev *mddev = disk->private_data;
-@@ -8689,6 +8699,8 @@ const struct block_device_operations md_fops =
- 	.getgeo		= md_getgeo,
- 	.check_events	= md_check_events,
- 	.set_read_only	= md_set_read_only,
-+	.suspend	= md_suspend_disk,
-+	.resume		= md_resume_disk,
- 	.free_disk	= md_free_disk,
- };
+ 	sector_t size = state->parts[p].size;
+ 	sector_t from = state->parts[p].from;
++	sector_t capacity = get_capacity(disk);
+ 	struct block_device *part;
  
+ 	if (!size)
+ 		return true;
+ 
+-	if (from >= get_capacity(disk)) {
++	if (from >= capacity) {
+ 		printk(KERN_WARNING
+ 		       "%s: p%d start %llu is beyond EOD, ",
+ 		       disk->disk_name, p, (unsigned long long) from);
+@@ -547,7 +548,7 @@ static bool blk_add_partition(struct gendisk *disk,
+ 		return true;
+ 	}
+ 
+-	if (from + size > get_capacity(disk)) {
++	if (size > capacity - from) {
+ 		printk(KERN_WARNING
+ 		       "%s: p%d size %llu extends beyond EOD, ",
+ 		       disk->disk_name, p, (unsigned long long) size);
+@@ -560,7 +561,7 @@ static bool blk_add_partition(struct gendisk *disk,
+ 		 * example camera firmware, but we limit them to the end of the
+ 		 * disk to avoid creating invalid block devices.
+ 		 */
+-		size = get_capacity(disk) - from;
++		size = capacity - from;
+ 	}
+ 
+ 	part = add_partition(disk, p, from, size, state->parts[p].flags,
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
 -- 
-2.53.0
-
+2.27.0
