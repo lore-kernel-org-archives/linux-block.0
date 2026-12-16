@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384098;
-	b=SpjRPOZYWPEnIDiWIxnlW7RP53z1pXZZx+2Bq3WyrPHTZ2pm/cmFuw8Q/gJcmPsEi7/I
-	 dO0jHO3KIcEfEePOdPm/CJ+PRld3SwIho5brf0XV/QVK5ZgFiM+u5CAWVg+Onfq+B13Nc
-	 Ty0O32p0lpC/m9uQuEhX5BPro3fIqNQxKn0Cp4pFVbn4B+ORrihupegq9iR0tPQ2UUabC
-	 1EyG7k/nfi7D/pPoPW9njGWQ30cDJ2mQp1k5RBr+eRhuWbNK3C66kc1e7rx5DAJIFFExd
-	 1x+xDjuv+uKUnQkhFfR/SZ5Z3xo8DnaKsObpkQwlatug2xpZhQIxbsoZTHAW1Xg1PPQ==
+	t=1797387383;
+	b=L54IoXntPQaMoqOhYtZb0Yat6xcz0yGIuKGEzDVcTa60kvdw6BbkBxuDxLeqjhP39hDy
+	 xkbpKCMddapXFezcPGDA07Vc58TEj6V5JK6Gc8DUrOMCJ0ktQtkOK03Pmcn+9eJkw+Bdq
+	 OpmhMzgzz9JuBOAVa6mwCDIootsvgE75JS+dV7vpntrEQnbgnSSCS+yD1PRyXqFSXhyAf
+	 iX2RY6ZmtuJtnhd6TmevblzhosMc7AiGMfCDu4BcyWIRNePUgl/DtO69qazwnrzEb+MZ6
+	 UxiC/ORvWMfKs/fISfu/zJzHe41r3ENQl2R2ZS8OPZ0J/sqPyMB1yTf1H9vXdX7XqJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384098;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=xI/lK9ypPKh/OD+mV3R90uc4XgCDsUoG+FhiicEJw30=;
-	b=wB+g1G/z+CQgAvME6PW9mdi4BY86W8VeaNQs4h063ZqR6j6OentnY89Js3VJGYXRnjS0
-	 cpvZYIFhCWC8qGf0HCW4g2IVlSaFgm9L3n6mw4lOXQGwwvpAWkrlli2Q1+ZpIL7qfc+uU
-	 R6MZ1lGkrmdog7H843B+NwkpYKJfzb+yR12FDt7Sk3EcMspYs/nskzyu/hWRIMielYIh8
-	 HiPgIR1RQD+vgLVXinIy7SSgToosddOx79DqMUg3uAemqkvSjvxq+nSbPArU/ejmKB8ci
-	 P0X+uxqk3BH+dDruZ8IeLzXpyvTdIierRGzn9dpeRB9gcPRP7nplWuE74fw/3x4q5xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387383;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=bnVc2iZ+AKCcaLO+3w2JgCP51otM8IMz7zYm36rlpXc=;
+	b=fLnkRFuZRF3s5QNl5dUqnqXr/dBJ/D/k3IY5by/coCDrtX476NpX0fLgVhRGJTfz1BEL
+	 mzfydwf9g5Z4vYcawzRXjEWO0kRoNYFuLt7rPuGdTHjEjqNJMUOa7ZXspJsrHhbCwYQ3g
+	 PE2CLP6hG5gGbsiNwCvaTG1ea7G8BqGrqmA1va46/zqMKVOzL6fXq18nUzDf4qaNrqfNs
+	 yyyZCcD8MICvetRGguufYHOiTBaXRhwIxOLzRTkEjzeQLiL6+59fUCYT138gvBn9yyfvk
+	 BBVslLZQG6oCY2F0WVHc86lxlVY+6d9TlbzZm+0sLPww/BfjWj9YhYLat5QvB5+cM/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PilU3osz;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9A5606A31D
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 01:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PilU3osz
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=xI/lK9ypPKh/OD+mV3R90uc4XgCDsUoG+FhiicEJw30=;
-	b=PilU3oszZAoq8husRV+uJKNRuyukXc07XlM3ICx77zSHvcCWq+0gc7vNEx47Fndx4h9fG83IZ
-	a8s6pwom1wmYvBXhOm7HcozUyVOLCnjiL2zTWw/83rf+BBjAHJnMs6mMneoy5UHSgJOWuO/v9gf
-	dT8tjU9gewQCin7/YvHgmZc=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jpx0Y2TrxzmV6F;
-	Wed, 16 Dec 2026 09:19:41 +0800 (CST)
-Received: from dggpemr200004.china.huawei.com (unknown [7.185.36.180])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6A63340561;
-	Wed, 16 Dec 2026 09:21:20 +0800 (CST)
-Received: from kwepemq500005.china.huawei.com (7.202.195.208) by
- dggpemr200004.china.huawei.com (7.185.36.180) with Microsoft SMTP Server
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43C96606A321;
+	Wed, 16 Dec 2026 02:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C96606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFl3FmzzTTKp;
+	Wed, 16 Dec 2026 10:16:11 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFj3QLDzTTKq;
+	Wed, 16 Dec 2026 10:16:09 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 0440F33D5F0E;
+	Wed, 16 Dec 2026 10:14:21 +0800 (CST)
+Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 09:21:20 +0800
-Received: from [10.174.178.131] (10.174.178.131) by
- kwepemq500005.china.huawei.com (7.202.195.208) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 09:21:19 +0800
-Message-ID: <ade98023-90ff-4d9f-a69b-2f57605bc282@huawei.com>
-Date: Wed, 16 Dec 2026 09:21:18 +0800
+ 15.2.1544.36; Wed, 16 Dec 2026 10:16:07 +0800
+From: Huang Shijie <huangsj@hygon.cn>
+To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
+	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
+CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
+	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
+	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
+	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
+	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
+	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
+Subject: [PATCH v6 0/5] vfs: add sb_inode_iter_next()
+Date: Wed, 16 Dec 2026 10:15:56 +0800
+Message-ID: <20261216021601.2270609-1-huangsj@hygon.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,72 +64,107 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 4/5] nbd: hold config_lock while updating nr_hw_queues
-To: Nilay Shroff <nilay@linux.ibm.com>, <axboe@kernel.dk>,
-	<josef@toxicpanda.com>, <xiubli@redhat.com>, <prasanna.kalever@redhat.com>,
-	<ming.lei@redhat.com>, <yukuai@fygo.io>
-CC: <linux-block@vger.kernel.org>, <nbd@other.debian.org>,
-	<wangkefeng.wang@huawei.com>, <leijitang@huawei.com>, <yi.zhang@huawei.com>,
-	<chengzhihao1@huawei.com>, <houtao1@huawei.com>, <wozizhi@huawei.com>
-References: <20261107064629.4093489-1-yangerkun@huawei.com>
- <20261107064629.4093489-5-yangerkun@huawei.com>
- <2a7b447d-cd7e-47d6-8955-243915932b22@linux.ibm.com>
-From: yangerkun <yangerkun@huawei.com>
-In-Reply-To: <2a7b447d-cd7e-47d6-8955-243915932b22@linux.ibm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemq500005.china.huawei.com (7.202.195.208)
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-Hi,
+Walking sb->s_inodes needs sb->s_inode_list_lock, a reference on the
+next inode, and the lock dropped before the caller can work on the
+inode.  That sequence is open coded in several places, each with its own
+subtleties around rescheduling and iput().
 
-Thanks a lot for your review!
+Replace these walks with a caller-owned cursor iterator:
+
+        struct sb_inode_iter iter = {
+                .sb             = sb,
+                .eligible       = ...,
+        };
+        struct inode *inode;
+
+        while ((inode = sb_inode_iter_next(&iter))) {
+                /* inode is referenced and unlocked here */
+        }
+        sb_inode_iter_end(&iter);
+
+sb_inode_iter_next() takes sb->s_inode_list_lock, checks the inode state
+under inode->i_lock, takes a reference with __iget(), drops the lock and
+returns the inode.  The returned inode is referenced and unlocked.
+Because the cursor inode is referenced, it cannot be unlinked from
+sb->s_inodes, so the walk resumes from it on the next call.  The caller
+owns the iterator and calls sb_inode_iter_end() to release the last
+reference.  sb_inode_iter_next() returns NULL once the walk is over.
+
+Callers that need to filter inodes can provide iter->eligible, which is
+called with inode->i_lock held, after the state checks and before taking
+the reference.  A rejected inode is skipped without paying for the
+reference round-trip.
+
+Two walks are intentionally left as they are.  evict_inodes() only takes
+inodes whose reference count has already reached zero, pins each one by
+setting I_FREEING, and runs dispose_list() with the list lock dropped.
+landlock's hook_sb_delete() needs its own ihold()/iput_not_last()
+protocol.
+
+  Patch 1 adds sb_inode_iter_next().
+  Patch 2-5 convert the callers that can use referenced inodes:
+          sync_bdevs(), drop_pagecache_sb(), add_dquot_ref() and
+          gfs2_evict_inodes().
 
 
-在 2026/12/16 2:17, Nilay Shroff 写道:
-> On 11/7/26 12:16 PM, Yang Erkun wrote:
->> Link [1] reports a possible deadlock, and the discussion there shows that
->> it is impossible.  In order to silence the warning, commit 8b428f42f3ed
->> ("nbd: fix lockdep deadlock warning") released nbd->config_lock before
->> blk_mq_update_nr_hw_queues(), and then relocked it.
->>
->> But releasing the lock has a real cost.  While nbd_start_device() runs
->> without config_lock, a concurrent disconnect can shut down the sockets,
->> and setup continues and reports success with a config that is already
->> dead.  This patch fixes it in another way, by using mutex_lock_nested().
->> Only nbd_genl_connect() and the NBD_DO_IT path in nbd_ioctl() reach
->> nbd_start_device(), so only these take the separate subclass; the other
->> ioctls keep the default one and stay fully checked by lockdep.
->>
->> Fixes: 8b428f42f3ed ("nbd: fix lockdep deadlock warning")
->> Assisted-by: LLM
->> Link:https://lore.kernel.org/ 
->> all/6855034f.a00a0220.137b3.0031.GAE@google.com/T/#u
->> Signed-off-by: Yang Erkun<yangerkun@huawei.com>
-> 
-> This is already fixed here:
-> https://lore.kernel.org/all/20261107064629.4093489-5-yangerkun@huawei.com/
-> 
-> I think you should drop this patch from the series.
+BTW:
+  This series is based on v7.4-rc7, and applies on top of the last commit
+  of that base, which is the small patch this series depends on:
 
-I guess you may mean?
-https://lore.kernel.org/all/20261214033353.481-1-luob87709@gmail.com/
+      v7.4-rc7-15-gcb5abdb0796e
+      commit cb5abdb0796e ("fs/drop_caches: skip filesystems without page cache writeback")
 
-The patch, in my opinion, has no issues with its logic. However, what
-I'm thinking is that since the deadlock described in 8b428f42f3ed ("nbd:
-fix lockdep deadlock warning") does not actually occur, it would be
-better for us not to add new fix patches on top of the issues introduced
-by this patch. Instead, we should directly revert it and use another
-method to avoid the original lockdep false alarm. Nilay, what do you
-think?
+  That patch was posted as:
+      https://lore.kernel.org/all/20260923070116.3226846-1-huangsj@hygon.cn/
 
-Thanks again for your patient review!
+v5-->v6:
+   -the interface is back to a plain cursor iterator, as Christian
+    Brauner asked for: a caller-owned struct sb_inode_iter stepped with
+    sb_inode_iter_next() and released with sb_inode_iter_end().  The
+    for_each_inode() macros and the cleanup class are gone.
 
-Thanks,
-Erkun.
+   -there are no flags.  The optional ->eligible() callback is the only
+    filter hook; it is called with inode->i_lock held, after the state
+    checks and before taking the reference.
 
-> 
-> Thanks,
-> --Nilay
+   -the jffs2 macro rename patch is gone, because the interface no
+    longer defines a for_each_inode() macro.
+
+   -the locked iterator, v5's for_each_inode_locked(), is not included
+    in this series, nor are the three walks that used it:
+    nr_blockdev_pages(), remove_dquot_ref() and the
+    generic_shutdown_super() poison loop.
+
+   -evict_inodes() and landlock's hook_sb_delete() are left at their
+    baseline, as agreed.
+
+   v5: https://lore.kernel.org/all/20261201064639.811114-1-huangsj@hygon.cn/
+   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
+   v3: https://lore.kernel.org/all/20261120031305.3561045-1-huangsj@hygon.cn/
+   v2: https://lore.kernel.org/all/20261113115702.586594-1-huangsj@hygon.cn/
+   v1: https://lore.kernel.org/all/20261015093854.2082600-1-huangsj@hygon.cn/
+
+Huang Shijie (5):
+  vfs: add sb_inode_iter_next()
+  block: convert sync_bdevs() to sb_inode_iter
+  fs/drop_caches: convert drop_pagecache_sb() to sb_inode_iter
+  fs/quota: convert add_dquot_ref() to sb_inode_iter
+  gfs2: convert gfs2_evict_inodes() to sb_inode_iter
+
+ block/bdev.c                   | 47 ++++++++----------------
+ fs/drop_caches.c               | 40 +++++++++------------
+ fs/gfs2/ops_fstype.c           | 29 +++++----------
+ fs/quota/dquot.c               | 51 ++++++++++----------------
+ fs/super.c                     | 66 ++++++++++++++++++++++++++++++++++
+ include/linux/fs/super_types.h | 16 +++++++++
+ 6 files changed, 139 insertions(+), 110 deletions(-)
+
+-- 
+2.53.0
+
 
