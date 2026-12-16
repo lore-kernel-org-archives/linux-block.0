@@ -1,41 +1,40 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398660;
-	b=OjZLy1kGcXyozneXhHWh4Yb/BYIua5lpF8gTU7vr+4uyEMXd7Ck1+qt8G+GC0zzjN/Bz
-	 3gl0ot3s+Dwr8aRqckGZWY/2tv4AG/tFvQ7NtW0MWM02G4yUQcNiLJwrWx26hMHKsWStz
-	 r5TOcoka2Jm4sxzPigRdHiVCQ5v9sKvI+d/7CZ1f7YshW/rWX0djGlHgoYqYXuB3FuFE+
-	 oj0/J4oyjXh7klgylrbAhNIWPzSHSfCcflKPv9B/jRbiXj0EWIM4rrHRzhC47UfewaqEC
-	 tid3KlSRjpYP/mnIpF5ew8De5ESVZasHaCsWEwZm7MJ2Jq+Yi9bQBuRjuaXA20e8hbw==
+	t=1797398662;
+	b=3/lJgg9Gj5SW1ruB8az/I4/w8SEAj5doIEnuGlBd0RR7LIT2VOrIn5vsW5iaokJED6/3
+	 1CLqvwtTmlj8zJbhAKlL4zxF/CvEc5/mCBTX30mK92fXi3o+8PuMQvWA9Gk4nSEiv7dvH
+	 CHbNriEEBYUhXgshAgLZ5ctipPZskhYVL5qPqu3yofxn4UHqpREclB9FeYmH9JkE0LO33
+	 AswYCxfEJEq8qOJ+DscI/A6sWaxFUE2GN0eST6u/e6Z24lZNMNv5oNBsXA8qL50PAEjmk
+	 mzO3doM5S9Esgc1G8+Q1Y97pUXW9+doYtsN1x0/J/9H4hEeGBhRemgJzpTAzx6rBkNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398662;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=hP+1spNgwp7zN0kljKPTsfkkWdMjTRr6bTocbG24Kgw=;
-	b=on3HWpHcYD+M3vV84PPfEnlKwzl7C7lmtJCo+VaTX0vGzxzdL+OQlvZSFpD2ZE5gi4uB
-	 o+bS3967NK/KnylA7r/69dNXyvomqqs4vMlvp7Cd1JeDHkWb3MWL4kO1cxc4kIdNUlqO7
-	 qEGFDvdQqB8CvV3GRn0EMuM2eDA7cSYsr6xML0FuRKoMIOF0G82gZgUNEj9B3zsENR+Q+
-	 BWuRLEQF7SKADzISqD0xI1GWfuZ4wKS99fJVdU0JpRKh3Bo7P3x13QL+WDPccfFE0llik
-	 EQ11FFLM5uxnbMK3UNpWcu/nR633hRuKeNFZmefWLF/Z8XG80UTSdZ35vLXRTvgZj2Q==
+	bh=zaBYglH12HRIao0gWWW1JZRwhZKUngj46edLqKlE27Y=;
+	b=Iv4z4wnwLqylJx/lCAAalpAWaHumqEul3M8RAq9E9Hun8yH/liY8BIn2xhLvTXBpWOmT
+	 SpQjZYgyV71pZTVb7F6wMWMG0vqPPeUoe2D+n9K1NWzSWIjyJgRPbI0ybDiSGr2VTHFPi
+	 s33onPWf9rybWcoMXbqV8xU5HWGFeBYdJLvMB1Faf+4T+cAxzkCOgymZLylvDVcHrOXXm
+	 zpCr5ki7sxHtd9iqHrKm3pRzzd6w1o2Vt/l9DURHMy5pWM2FzUsFPoxnFSYyNp/Z8eHGQ
+	 g5Z8QR4Dx5Pzj/Oipn9wvGQUggxcW+pEqCmeA4xntcoC57Cd7H4nn5crtU3xKVGCKMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452AB606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC88606A31D;
+	Wed, 16 Dec 2026 05:24:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628B81F01562;
 	Wed, 16 Dec 2026 05:24:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6115C1F01562;
-	Wed, 16 Dec 2026 05:24:18 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
+	Rosen Penev <rosenp@gmail.com>,
 	Coly Li <colyli@fygo.io>
-Subject: [PATCH 6/9] bcache: hold invalidate_lock while reading the superblock folio
-Date: Wed, 16 Dec 2026 13:23:34 +0800
-Message-ID: <20261216052337.72729-7-colyli@fygo.io>
+Subject: [PATCH 7/9] bcache: fix kernel-doc warning on CLOSURE_CALLBACK
+Date: Wed, 16 Dec 2026 13:23:35 +0800
+Message-ID: <20261216052337.72729-8-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -50,61 +49,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-read_super() reads the superblock folio with mapping_read_folio_gfp()
-without holding the mapping's invalidate_lock. That function documents
-the lock as a caller requirement. The read path allocates the folio using
-the mapping's minimum folio order and the block layer then fills it with
-buffers sized from the device block size. Both values must stay stable
-while the folio is allocated, inserted into the page cache and read.
+bch_data_insert() is defined through the CLOSURE_CALLBACK() macro, which
+kernel-doc cannot see through, so the kernel-doc comment above it
+produces:
 
-A concurrent BLKBSZSET on the same block device reaches set_blocksize(),
-which under filemap_invalidate_lock() discards the page cache and installs
-a larger block size together with a larger mapping minimum folio order.
-If that runs between the folio allocation and the read on the bcache side,
-the reader keeps an order-0 folio while the block size has grown, buffer
-allocation for the folio fails, and create_empty_buffers() dereferences
-the missing buffer head. Both racing paths require CAP_SYS_ADMIN, so the
-impact is a local privileged kernel crash.
+  request.c:308 function parameter 'bch_data_insert' not described in 'CLOSURE_CALLBACK'
+  request.c:308 expecting prototype for bch_data_insert(). Prototype was for CLOSURE_CALLBACK() instead
 
-Take the shared variant of filemap_invalidate_lock() around the superblock
-folio read in read_super(). The page-cache read paths
-(filemap_create_folio, readahead) take it shared as well, so this matches
-them. The lock is dropped right after the read and the folio contents are
-parsed without it. Nothing else is locked on this path, and the lock is
-released long before register_bcache() takes any bcache lock.
+Turn it into a regular block comment, and drop the @cl line along
+with the kernel-doc markup.
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
-
-Fixes: 39107ccbc696 ("bcache: switch from pages to folios in read_super()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/super.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/md/bcache/request.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 97d9adb0bf96..50b36067d639 100644
---- a/drivers/md/bcache/super.c
-+++ b/drivers/md/bcache/super.c
-@@ -169,12 +169,14 @@ static const char *read_super(struct cache_sb *sb, struct block_device *bdev,
- 	const char *err;
- 	struct cache_sb_disk *s;
- 	struct folio *folio;
- 	unsigned int i;
+diff --git a/drivers/md/bcache/request.c b/drivers/md/bcache/request.c
+index 3fa3b13a410f..e7f097346d64 100644
+--- a/drivers/md/bcache/request.c
++++ b/drivers/md/bcache/request.c
+@@ -283,13 +283,12 @@ static CLOSURE_CALLBACK(bch_data_insert_start)
+ 		else
+ 			closure_return(cl);
+ 	}
+ }
  
-+	filemap_invalidate_lock_shared(bdev->bd_mapping);
- 	folio = mapping_read_folio_gfp(bdev->bd_mapping,
- 			SB_OFFSET >> PAGE_SHIFT, GFP_KERNEL);
-+	filemap_invalidate_unlock_shared(bdev->bd_mapping);
- 	if (IS_ERR(folio))
- 		return "IO error";
- 	s = folio_address(folio) + offset_in_folio(folio, SB_OFFSET);
- 
- 	sb->offset		= le64_to_cpu(s->offset);
+-/**
++/*
+  * bch_data_insert - stick some data in the cache
+- * @cl: closure pointer.
+  *
+  * This is the starting point for any data to end up in a cache device; it could
+  * be from a normal write, or a writeback write, or a write to a flash only
+  * volume - it's also used by the moving garbage collector to compact data in
+  * mostly empty buckets.
 -- 
 2.47.3
 
