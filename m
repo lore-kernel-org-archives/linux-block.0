@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458427;
-	b=5Jo1KpA4srTdJVPnEMNPqae0BRWlDvtuWA4kqrA5Rp3k/d5ZUCziERg6YTFbCrh8fWD3
-	 /hPD771q2LVobO8f113Nxr96JHsbSlv/NbH7uernQEjhjxsgWf+4J9WrN8MXN45xt9x6E
-	 AntEgZ8XS5BU9SYj4p/VtyEoJgU44v7gKSVUcDXLFZtNVMo30xb2AuBRf2lsLxAnIFuvz
-	 mJMJlpTnrrcWjV8HYiLwOABhI8TuFG9IYgi85QEgR593qwl1yTSeAIOBYerU0Sz6b0GGn
-	 YYLwxet4RyEvuIIzv0SsNaqxMG9o7pkHT0KGhJN+7usp5jvfjbPRiGKMWw1kFB9Fpqw==
+	t=1797458433;
+	b=Nyf4mKsLHkOl5rOJKcs7Rtog9xdlKjc+yv3rst5qdo8wPSTkdfni+7Whis4R6+SioK5U
+	 7JqIRJ51ybEdEQ4Il6/R+eQ2Wpfjq/Z8WN2ql9as1JVUZy585SF5fMGKb7km8C1NQARUt
+	 +5qwdxp6LDZg/UvqDhrh8mfMCPgYvEva7TT4gwe7bJWX4DbhwthoeTdvatpQwSaxqqa+Q
+	 lTkD8yQDkIcFFNeTIZ3LzlBJWIvRyB9cU6+XZ+rB3cILxaZee072HSjPS0vAa1uovKyqn
+	 jsaYTkWofzHoaiRjz0mTmCPphtaqXqG5grfBpjV4MvFgEo7U2x2CH3WQcDxmBGQxguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458433;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=Cl56CJuF4T/k2boE7wYbsu9LlSRtiAI1ju1iAZu3y5U=;
-	b=l1+blTmYzTGNY983LY3t6UCNVQ3agwWkz88gSKcPMkOneypeT4N96pML2urN1agkt3Lx
-	 Jqo7Kv6D/1fXfiwwPUg79vgcKSskMRKrtjGQxkUbT/J66mvb1evlFzNW+WfGlbfTfxkgl
-	 dsuhAhbn8XDYKSMeWU+lurfLzalJ3TwxMJchCa57cUCYcrgy+hzCjddjz/BFv2SY3y/4I
-	 3J7cKzWWLHy1+j0+BFqTPqnQV5JvBtqi3v+EX0zBJHECBZwSSyfA37EpCYGODnk3JGs73
-	 OvXYrdl704cgT/71dA2iBn3W4Wf+JVv5KdV91oVjhaJStWTiJZWb+g7Dz5qPti6Y9LQ==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=Zld2qd6TBPxJPu/SNAIV9cP5hGeE7E4G56dcmE+NhFk=;
+	b=KGme6Ni/J9GpK/HkcQk60u4DYPPZGjwKc7dlU83e5U+FV8ttyCAIglB4npo+Q/jr7e7y
+	 rdiYsxEmtrxtgtsuvhoy4DE996gnBYDSL54UcNCQr0QpPUxm/cnXnrBPeAyGBMnkKnpbA
+	 Ry9stfUxgjG7p6AK/iFCaijJD4Ng7a0dS75h3ymNnaOVvWxY85tvAE5fX/9R3yVPryTXy
+	 SDRDgZk8gXBBnAkoKybCiuBI3Ynq2BpshEWtqGLyMW0HBrh/RhVqJFIZ8tYeq5glTcpse
+	 RNqjC/XuPrlIksIPoB+gfKoRkWzibJ1Tx5XYSTpIFx/f0dQYW7yMQQp+Fmv/MVSEqeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XJAkJUx+;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KBDeUGIR;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2A7606A33A
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 22:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB2A7606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AF3606A320
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 22:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18AF3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XJAkJUx+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KBDeUGIR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797458422;
+	s=mimecast20190719; t=1797458432;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Cl56CJuF4T/k2boE7wYbsu9LlSRtiAI1ju1iAZu3y5U=;
-	b=XJAkJUx+HDQRT9WpIYJbwh8hLnT3QbdAl97xaSaDTsDXB1zaVE0SlHegi13gk9W8urE7Ld
-	SWZyi41xo2FOawAO/m29LdO8W9vPnulXqlQjY+WcTE3TSzGnsNQJhaYNL8S5Yjt6EqoObN
-	N9sohbmWed5zk3qpVXlg9DYJmwl+jao=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zld2qd6TBPxJPu/SNAIV9cP5hGeE7E4G56dcmE+NhFk=;
+	b=KBDeUGIRHGyJ6ULk3UQtKVQcdABvwXXJ/wMgqwXOShOSB0fgZjSY3WFOtAZNKs7OxniZP1
+	41IcaZJKhlU91z4ROrePC3BAUaHKIyoiQBfbTvk6dIrmu385C3YXRfHQ5pH7Avi0RA6J2U
+	Tg4BnvZT+QdojXIaqpuCFNYFetzCSDY=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-661-VB6nwd6iMOGth559WR76hA-1; Wed,
- 16 Dec 2026 22:00:18 +0000
-X-MC-Unique: VB6nwd6iMOGth559WR76hA-1
-X-Mimecast-MFC-AGG-ID: VB6nwd6iMOGth559WR76hA_1797458417
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-374-BMYt5OFIOlaaOQcZCHcjrQ-1; Wed,
+ 16 Dec 2026 22:00:27 +0000
+X-MC-Unique: BMYt5OFIOlaaOQcZCHcjrQ-1
+X-Mimecast-MFC-AGG-ID: BMYt5OFIOlaaOQcZCHcjrQ_1797458425
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 22665180054D;
-	Wed, 16 Dec 2026 22:00:16 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E58601956040;
+	Wed, 16 Dec 2026 22:00:24 +0000 (UTC)
 Received: from merkur.redhat.com (unknown [10.44.32.31])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C428D421;
-	Wed, 16 Dec 2026 22:00:11 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 07DC5436;
+	Wed, 16 Dec 2026 22:00:20 +0000 (UTC)
 From: Kevin Wolf <kwolf@redhat.com>
 To: virtualization@lists.linux.dev
 Cc: kwolf@redhat.com,
@@ -72,9 +74,11 @@ Cc: kwolf@redhat.com,
 	xuanzhuo@linux.alibaba.com,
 	axboe@kernel.dk,
 	linux-block@vger.kernel.org
-Subject: [RFC PATCH 0/3] virtio-blk: Support extended device identifiers
-Date: Wed, 16 Dec 2026 22:59:59 +0100
-Message-ID: <20261216220002.165095-1-kwolf@redhat.com>
+Subject: [RFC PATCH 2/3] virtio-blk: Support long serials
+Date: Wed, 16 Dec 2026 23:00:01 +0100
+Message-ID: <20261216220002.165095-3-kwolf@redhat.com>
+In-Reply-To: <20261216220002.165095-1-kwolf@redhat.com>
+References: <20261216220002.165095-1-kwolf@redhat.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -87,41 +91,82 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-So far, VIRTIO_BLK_T_GET_ID requests returned arbitrary ASCII strings
-that were limited to 20 bytes and had no particular meaning attached.
-Both of these properties are too limiting for some use cases.
+Enabling VIRTIO_BLK_F_EXT_GET_ID allows us to get serials that are
+longer than 20 characters. Because serial_len is a __u8, we have a
+natural limit of 255 bytes plus NUL terminator, which still easily fits
+in a page.
 
-While in theory, 20 ASCII bytes are enough to distinguish all devices of
-a single machine, in practice users want descriptive names and sometimes
-can't even freely choose the identifier. A common case is conversion of
-an existing VM from a different device type while keeping the existing
-(potentially longer) identifier so that the disk can still be recognised
-with an identifier stored before the conversion.
+With VIRTIO_BLK_F_EXT_GET_ID, the existing path for an unavailable
+serial doesn't work any more (it would return VIRTIO_BLK_S_UNSUPP now if
+a zero size request didn't already return -EINVAL earlier), but
+serial_len == 0 can be checked to catch this case and still return an
+empty string.
 
-A different use case involves identifying the disk with a WWID, which
-should be separate from the serial and have a defined structure and
-meaning. This is supported through the scsi_name device identifier.
+Signed-off-by: Kevin Wolf <kwolf@redhat.com>
+---
+ drivers/block/virtio_blk.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-The corresponding spec change proposal (v2) can be found here:
-https://lore.kernel.org/virtio-comment/20261216202801.131054-1-kwolf@redhat.com/T/
-
-git trees of the prototype implementation for Linux (this series) and
-QEMU can be found at:
-
-    https://gitlab.com/kmwolf/linux/-/commits/virtio-blk-serial
-    https://gitlab.com/kmwolf/qemu/-/commits/virtio-blk-serial
-
-This is an RFC patch series because the spec change is still pending.
-
-Kevin Wolf (3):
-  virtio-blk: Update header for VIRTIO_BLK_F_EXT_GET_ID
-  virtio-blk: Support long serials
-  virtio-blk: Support device_id and scsi_name
-
- include/uapi/linux/virtio_blk.h | 11 ++++-
- drivers/block/virtio_blk.c      | 82 +++++++++++++++++++++++++++++----
- 2 files changed, 81 insertions(+), 12 deletions(-)
-
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 2b462005cdb6..de7cecda494a 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -811,7 +811,7 @@ static inline int virtblk_read_zoned_limits(struct virtio_blk *vblk,
+ 
+ /* return id (s/n) string for *disk to *id_str
+  */
+-static int virtblk_get_id(struct gendisk *disk, char *id_str)
++static int virtblk_get_id(struct gendisk *disk, char *id_str, int len)
+ {
+ 	struct virtio_blk *vblk = disk->private_data;
+ 	struct request_queue *q = vblk->disk->queue;
+@@ -828,7 +828,7 @@ static int virtblk_get_id(struct gendisk *disk, char *id_str)
+ 	vbr->out_hdr.type = cpu_to_virtio32(vblk->vdev, VIRTIO_BLK_T_GET_ID);
+ 	vbr->out_hdr.sector = 0;
+ 
+-	err = blk_rq_map_kern(req, id_str, VIRTIO_BLK_ID_BYTES, GFP_KERNEL);
++	err = blk_rq_map_kern(req, id_str, len, GFP_KERNEL);
+ 	if (err)
+ 		goto out;
+ 
+@@ -901,13 +901,25 @@ static ssize_t serial_show(struct device *dev,
+ 			   struct device_attribute *attr, char *buf)
+ {
+ 	struct gendisk *disk = dev_to_disk(dev);
++	struct virtio_blk *vblk = disk->private_data;
++	struct virtio_device *vdev = vblk->vdev;
++	u8 len;
+ 	int err;
+ 
+ 	/* sysfs gives us a PAGE_SIZE buffer */
+-	BUILD_BUG_ON(PAGE_SIZE < VIRTIO_BLK_ID_BYTES);
++	if (virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID))
++		virtio_cread(vdev, struct virtio_blk_config, serial_len,
++			     &len);
++	else
++		len = VIRTIO_BLK_ID_BYTES;
++	BUILD_BUG_ON(type_max(len) >= PAGE_SIZE);
++
++	/* Unsupported? Make it empty. */
++	if (!len)
++		return 0;
+ 
+-	buf[VIRTIO_BLK_ID_BYTES] = '\0';
+-	err = virtblk_get_id(disk, buf);
++	buf[len] = '\0';
++	err = virtblk_get_id(disk, buf, len);
+ 	if (!err)
+ 		return strlen(buf);
+ 
+@@ -1740,7 +1752,7 @@ static unsigned int features[] = {
+ 	VIRTIO_BLK_F_RO, VIRTIO_BLK_F_BLK_SIZE,
+ 	VIRTIO_BLK_F_FLUSH, VIRTIO_BLK_F_TOPOLOGY, VIRTIO_BLK_F_CONFIG_WCE,
+ 	VIRTIO_BLK_F_MQ, VIRTIO_BLK_F_DISCARD, VIRTIO_BLK_F_WRITE_ZEROES,
+-	VIRTIO_BLK_F_SECURE_ERASE, VIRTIO_BLK_F_ZONED,
++	VIRTIO_BLK_F_SECURE_ERASE, VIRTIO_BLK_F_ZONED, VIRTIO_BLK_F_EXT_GET_ID,
+ };
+ 
+ static struct virtio_driver virtio_blk = {
 -- 
 2.56.1
 
