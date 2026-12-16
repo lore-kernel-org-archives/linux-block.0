@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454439;
-	b=nIK7OhMlZrqiFiRoa19NfiIJ86nGaPEcvu1xnhmEiUjk0OteWTC5B3bF3qW4svzt/YXt
-	 Wzz19DDNveQyeAqIvctw/TWC5JuVupkN2HfzS4DsU4zZIQUDhRrrRMYwLB/04k59XCMom
-	 4HhRxjK/8bXVlREjEEn/s4NNYQaOhU2MKUbwR16SuYYro1JTFA4PbPK8zzdaX5pcrfoXR
-	 HwKrBxPgzJfr2OM4L/B5aw5fWOS06HzY0G+Me0a2NNCN9VUT0QE1j93S0nGRjaVTgKrKT
-	 aOyUNRfF5J9qR0NOtLOFZd3IE2zjF4GAHlUIMajzKiMGdYFX8Q+qjH2d/VaRkXAHBHw==
+	t=1797455674;
+	b=rgT3Z5qwYBmsaMiRvhpLWFy0kdDXpNF/aCA+6Gchsc/4TL5rqJw5JX8KBgZZEEygssaf
+	 WdaIO5MlxmO6KkprKndK8DLX1NsDDR/VWghIUK3RkWgDhfFpzevVLCt7yXH80/Zdlc+nK
+	 xjPUNFZqUUfvDxAJiebk+FP8Q9KGuCCLPNKmxFXIxP2AG8/rUcdUTx0o/fZpC/7he5gAc
+	 j5NgVCHdEhLrKBtvshJnyRCAu6CoEJ99hacUdlyHoMsiwUxqP2k4hKfiJKj24E6MHEnHD
+	 fk816cSWMdoITqoM14W15/2yu0J+Cs1QSQKh7sP1Ib/L7bKJGjngSRazOLEKYJhQl9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454439;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=rjwI3R7GnGueesgcnREmYrHe5vBdMCerISnpkrWcsSs=;
-	b=I1s90FW9mEFhkuoGl6j+UresjN4TBbIrWy6WmgvzEXfiUo2Jb9VcsRtbIR8iGtl59whN
-	 II8V9ufGUOLxwNc/9AoB0tv3VR61Lcdxva0e+wdyo9eIylppVh4BZ1/hqX0U8Oja7bgA5
-	 C+3kpZ9NegQmnGBf8YB0OjXD5ahJPwYBSyyd0AqoDAFhhNGHpUj5nQl68NcvcDf0xUIxl
-	 7ZScD4E3YG18N6YOmd79clA2yadg7e+buZVvE+GsCj1Tf7qxNry7tomjZFdChSaXgDqkl
-	 ksgiQnOE0d1r+wR8/u7NBE7xu9eQy++r1bj+gKzyhmRdSD++txgJDDCm5icewd1zqWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=901JUpQZbRAefhFG7evN43KhvkQrH41XRNh/gnZmwqA=;
+	b=l065j3/4BUvt6q8BhE8r5IUilcFflBseext1rCeBq2pKllN5z6d7vE3iDcehk0Y+Dipn
+	 scPnC5eB4T47+6jtsmPIcM8MeHPvK39ETmmcpXZunkPznGOFxiA4oySDSX8AZy4iLSSyu
+	 p8zlxxgQ05j8upDPKygRk26n/1hnfHrRbc7ZodugCLhsr2eXsM7Xs2v5dmdl09JRYuW3p
+	 9+RaSlT+dWqqgidxCb3Co9w9J92HC6XVSn0yFyTIRyqUV00utamI+coVW4ZOeAMRHyBCx
+	 Y7rEhGqUIJy2OQOTfYL53Ob/NxbdVNAp0Tp3mbD01ljEkFG4Yeatvp89Ob9BAuuO9Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwNEO9kl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lbVZcAYO;
+	arc=none smtp.remote-ip=209.85.167.176
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424F5606A68A;
-	Wed, 16 Dec 2026 20:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE13E606A322
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 21:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE13E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwNEO9kl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CEC1F01569;
-	Wed, 16 Dec 2026 20:53:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454439;
-	bh=rjwI3R7GnGueesgcnREmYrHe5vBdMCerISnpkrWcsSs=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kwNEO9klgasYTqfGCwDA/SyOA2IQi60xTgWLRc4x5uFaZ+Ji1kEjQCcytpZQ85AMS
-	 zWlqwYsilIuNkMz5ZEjOdbHTi+4jA54fI/Sf3AvS1jB9QLjpzfmSE+/2xAnLUROr17
-	 Ka0qeUcGMeFZRf6KMwPkKHXNIiBwXL+5YBCED3ugx2GmP9d37TtEE4JaSYfDvE07u6
-	 /6L7xA4Z6OSh0QraVCJ4iLxE6126OsEQcrNhtLxSDRN7TWUY+tE4+SXGwssyhs1mnz
-	 3Q8lekZkLm8EpjIA+TRV+VelfXRbRbvA6vSyFnZPpNYTukpJczYKiyninzM3NQ15X8
-	 rsKrOO2zgzTMA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 0A553780043;
-	Wed, 16 Dec 2026 15:53:58 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:53:58 -0500
-X-ME-Sender: <xms:Zfoia3jYgH3G_EI4e5PboQ-UILs-0YJEd8jJdJtkpJOimBFfLhDTAg>
-    <xme:Zfoia-3OhqzKvRR9OrmZzqgCM9krpHE8FF9uXtp52lYb82khbwx5DggdnYdj_lAOz
-    LXcG52dVsv0bKicc_GBxw_W4yI-pccrCKjuyNPHuDh4ABjf3b9Mp8I>
-X-ME-Proxy-Cause: dmFkZTGUkLFnUfvBz42RaUZCLhC9yHSPxZRkTxNh8qwQkhOV3eKJx4owe3pL3GyFplwQjV
-    TYkxyMEW61jwqroBjDRFCcnhoH2EDhsxmekKnQjleT9w47fcfMn6ZQsvITJhYTcGd9hWIh
-    VH4r/ebpWfsMfhuoDZjNDkshNAftY0PAiKWarSx7Wlo30pj7ay2lf0MOiapbs881capcXP
-    4XIsJqXCQSNH9Ou7X9m1pdoBA0wIfRPwiOALOwxDZRMO0wN63DTmZsIM1vSvihUGHf1OB1
-    D5c6ezC3U5gCF3ihP+JKNZY5Ao6kl7LZIsVA9Ha1KtfbYNLRkEJWsUkNZvZDZX6mVl/IpX
-    PqthlZHqnUpH6K7FCBMSLzIMVJhb3y/TxzfXVDoZGMTfSLcVVozsQ4jA+fTDRrnYbGeIDB
-    qMAyV2AHlt9GZcLXsPTJCuIEB1KFYyubqonJmMvnvDkOQeGXV/GZGKCQyyyh8dxYf7iGXz
-    /FY2PSQQiLxdKKlUyPwNEn/SAX9SkkHY/0gMiJ0SBwJsWBTSnjX/t2KKU2Y5Lns210iQot
-    Ci3jnF1tvMUaCvAm4Ke4Pivl1qcNIXkr2OqOGS+/dQ4BumgwzpVGcRqKQPQqUt0p2XinBn
-    klWWzuU5HsFL5VJm1ipVOLVKCRX56hjZBpVEPhwTCCBh5pim9v1PkavrW/JQ
-X-ME-Proxy: <xmx:Zfoia32DJvp_KQGzJTkJlBlzuITiYeG52PMBtkdk55dM6XslF7AsQg>
-    <xmx:Zfoia3ics2vk5PcOoRSZDUDGSFlTGPkK6WR8ukd5RonUO5BxheKsjw>
-    <xmx:ZfoiazSnY63ZhjcRLk-SIBwgSbmdnekWaXOChklmGiYN_C4xJNdBqw>
-    <xmx:Zfoia57d9bF-GPW3WsGT7mgpbLGBXewqsIs2PFUodxGOg4kS-kpszw>
-    <xmx:Zvoia7wnRXnlnqKgk7otsLDH9AnkCw_ALKf9soFb1UTbsvs_OJgvcWSM>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id CBC79F6008F; Wed, 16 Dec 2026 15:53:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lbVZcAYO
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4c5d8c7f326so28795b6e.1
+        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 13:14:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797455673; x=1798060473; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=901JUpQZbRAefhFG7evN43KhvkQrH41XRNh/gnZmwqA=;
+        b=lbVZcAYOVssicwZDXPf1XwSUNDgzp5wrq7zOE3q8EO7VNEstbRmyc0L/X901Ss/jhS
+         6XO2x3024LUpzfvEUn/kieDRK6MB3jFjl3wqmNsGE4GR+I7lskiLqc1cRuDURVEvlbph
+         pobdGUsdOhQduQN3/KZ04aDdLs7CP1hRomyll/lWCUm+SwCyEK8ukGkMkI9XKP3EwOYg
+         HZHGjtiBh4Gkx31mM+c3xIG/pfFcOi+Q3daaqLX2IknPwciWXceGGXMIIxYcwbiEchby
+         ziVNGkTCup1CT1EreC8IpSGQh3gnVClidYMMTXs/eJHCMpOrmWJYZ/ynkh8hjDNBUVYy
+         h4Ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797455673; x=1798060473;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=901JUpQZbRAefhFG7evN43KhvkQrH41XRNh/gnZmwqA=;
+        b=0qRC2OskNSs85kE3Z5tTqsYMlMHGU4xR3VpR+FoWkiYFOww0fp9q9HtM3Z4l5FVKPs
+         RvHqQYV6i9Rc+/jRtpOuxBbvBGfJDIsClFsOkachrXNbWW4/Tf9Iww6xYLzXv/9QqeZZ
+         rrEf1CUr2MKOXPRwXluQPv8FsehcLlynfFyplT0SHKysHUTgYKbTJt8tf6RfQW3HeZzC
+         Eakg1FIk32LCFkDkfxb/+mhtStN/G52vh/1rV9B0JynibCQ/suIkl4TQDvy13NDJ9ZFI
+         kRue/ZjM0IAuH/uWXRMNbllvcO1iJyJwaVe1QvV62mRKWdNVQzQ3zLKmHzkuRur7+uaG
+         +Afg==
+X-Forwarded-Encrypted: i=1; AL+hErFxZci6h/c5d5VV9vTl8ZFVOmTpzRoHt54T4vu4hIA6H/A7Gwvh7omW/9x1P0CfCFCYJv6W/WiCtyF9+g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uENs7v58P4cQaLT24NcL+Qr9Vflh7sITtZUwfVU5DDDYEi2VsAy
+	NqllVa+1JAs3L2g1xIxi9EcMrnMbYc/Dn+Dr276Uh3+LNOe7mvaOiMLULxi2PNLAXPI=
+X-Gm-Gg: AZFdTZcb49LrgfTxpCIbGjUcN6DB3qNpVaPe45vBK1i6hGPL5JTdhLo1ZsyOOk/bzMb
+	YzyYuXxR+nAkpAy9yz6j+TecPr/FaXDCNnaT7CTK9ckvj7fkpB8kKW6VFb+4muDL2hEk2XGstfY
+	Q9d79eiMOJR+P26fL2TeSu6s6gRfkCLLNxmBWZvbrjRAxaWo6jTXbKeE7rhtsT564OfxFUX3lS7
+	aG8DGVzBWN3/bZ7Zzd8o/9ffuVtPB9FrmJ76aSIdIEVLTwaiYl7I6kLE+k5aGeyTNi63KOLB4wz
+	kMcUnXeQLc1FbnSx2h7QY0ovLkfRhP+SJ+NPASnZ+9b4RU52q7a1ut2O2uFj08k0B7QtQINLrqR
+	lChnWiMJCUa5YA5Aa6dYrgkAX0iLwaiN91KxPXIclinKmwpBc26rqb/gvoc3cSoS69m7m57VlSG
+	Fz3ebs1pEoqwMUg+srB0PQaC+3dgzIdsXiR9Hsi7D4XPqW2dLUd1owbPOZa1oyZOJejyLh3A4mS
+	sYGUQCUwpxMit6ShOPmcRqDj3bEDg+RMXudjXD6pRu+amfPPPy915zge4x0WZmNpEaazgF5DTUp
+	8q4MqxOfyZbFN3qZeGUlyhSt86GGqydXt9NUgmp9EcrA4bB3qvdeFQaUW/+3bUoyNrPuJ+5Ih8f
+	gCgZPJ9sNxbGWS9OMWB/gOpO2HvJbkPURC8PK+xDuMHZ7PlY/H3PsZ2uw1rlnrCVVl48Q
+X-Received: by 2002:a05:6808:1b29:b0:57e:b7c8:b14 with SMTP id 5614622812f47-5824260868emr3007393b6e.34.1797455672642;
+        Wed, 16 Dec 2026 13:14:32 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043d496c0sm4945357b6e.7.2026.12.16.13.14.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:14:32 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Christoph Hellwig <hch@lst.de>, Ming Lei <tom.leiming@gmail.com>, 
+ Damien Le Moal <dlemoal@kernel.org>, linux-block@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, 
+ linux-xfs@vger.kernel.org
+In-Reply-To: <20261216185153.1409-1-mason@kernel.org>
+References: <20261216185153.1409-1-mason@kernel.org>
+Subject: Re: [PATCH v2 0/3] loop, zloop, ublk: don't return BLK_STS_AGAIN
+Message-Id: <179745567107.392978.5060655846824914466.b4-ty@b4>
+Date: Wed, 16 Dec 2026 14:14:31 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -77,56 +100,33 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AnGefZkeHgAJ
-Date: Wed, 16 Dec 2026 15:53:37 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Christoph Hellwig" <hch@lst.de>
-Cc: "Carlos Maiolino" <cem@kernel.org>, linux-xfs@vger.kernel.org,
- "Darrick J. Wong" <djwong@kernel.org>, "Dave Chinner" <david@fromorbit.com>,
- linux-fsdevel@vger.kernel.org, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Mike Rapoport" <rppt@kernel.org>, "John Hubbard" <jhubbard@nvidia.com>,
- "David Hildenbrand" <david@kernel.org>, "Peter Xu" <peterx@redhat.com>,
- linux-mm@kvack.org, "Matthew Wilcox" <willy@infradead.org>,
- "Christian Brauner" <brauner@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Ming Lei" <tom.leiming@gmail.com>, "Damien Le Moal" <dlemoal@kernel.org>,
- linux-block@vger.kernel.org, "Andrew Morton" <akpm@linux-foundation.org>
-Message-Id: <1797447114.10.2.0@kernel.org>
-In-Reply-To: <20261211065803.GA27134@lst.de>
-References: <20261210190441.31702-1-mason@kernel.org>
- <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
-Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Fri, Dec 11, 2026, at 1:58 AM, Christoph Hellwig wrote:
-> The XFS overloading of -EAGAIN is a bad enough and we need to fix it,
-> but gup randomly returning -EGAIN and propagating it up looks like
-> a real problem.  A killed task should not cause -EAGAIN and this probably
-> create problems for tons of callers.
->
-> Can we please revisit that design decision in the core gup code?
+On Wed, 16 Dec 2026 15:46:41 -0500, Chris Mason wrote:
+> This is v2 of the AI generated fix for blocking I/O that ends in
+> BLK_STS_AGAIN.
+> 
+> The bug first showed up in XFS, which corrupts data when it retries a
+> direct write after a stray -EAGAIN.  Christoph pointed out that
+> BLK_STS_AGAIN is only valid with REQ_NOWAIT [1], but loop and ublk
+> return it without that flag.
+> 
+> [...]
 
-This got spread over a few threads (apologies). Here's where it all stands
-now:
+Applied to for-7.5/block, thanks!
 
-1) GUP returns -EINTR instead of -EAGAIN to a killed task.  v2 uses
-   John's diff:
-   https://lore.kernel.org/all/20261216185153.1391-1-mason@kernel.org/
+[1/3] loop: stop using errno_to_blk_status()
+      commit: 85845dd5074652a5777b8e3c6901b50b91f90077
+[2/3] zloop: stop using errno_to_blk_status()
+      commit: 254289ad68da4ac347e9164f740352f4419226c1
+[3/3] ublk: don't complete requests with BLK_STS_AGAIN
+      commit: f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
 
-2) iomap doesn't report that -EINTR to fserror.  Christian has already
-   applied this one:
-   https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
+Best regards,
+-- 
+Jens Axboe
 
-3) loop, zloop and ublk stop returning BLK_STS_AGAIN.  Christoph wasn't
-   sure about a check in the blk-mq fast path, so v2 fixes the drivers:
-   https://lore.kernel.org/all/20261216185153.1409-1-mason@kernel.org/
 
-4) XFS stops overloading -EAGAIN, with one patch for aligned writes and
-   one for unaligned:
-   https://lore.kernel.org/all/20261216185153.1450-1-mason@kernel.org/
 
-On Monday I said that the -rc6 regression from my 3779fe1637ab didn't
-need an XFS change, but that relied on the blk-mq check.  Patch 1 of the
-XFS v2 now fixes aligned writes.
-
--chris
