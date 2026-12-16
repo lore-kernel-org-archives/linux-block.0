@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797382287;
-	b=JsfI1ynPkAhw5lgaHcUJud+4Wfw/4KJ8/cMC2PTxPLxELANmH8MMbAyouTkRxsec9RI+
-	 mznpqqlPt3s5BXmR3buEvG8zizQoCKpY9iJifEWUmIjBCtwQivaSMwL/luiA5sNisCXlz
-	 I6f27JcBkERl115hitx9Rx2FGPowUwwkpgFkvlDEzuW6aBm+dCaa6fPaTNpNSIfimR2A7
-	 SAWu1NbWrpkOLQ+dNGH0avroUXypDxXhZFTIRcRvH9V09pVf/hZjo3ZYZM7t6VsvrqxZb
-	 jqqv1tDDxqR6vXPLdFLky6vNCWm4ZM4BS2ZarLjlIVs1Vmv9PuZ+5fJWjRhW8CaSWNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=B7q93dmkVVgW4V50PCqmT/7BZTA7jY9JbRXxfH9YyRQ=;
-	b=0QuCiYZ0HBo5oP3KqOg+ufle3SSZDMnIKqd82atgtgQXUQ+wZ0Kw7ERnszs6Cs0viS2c
-	 9k7GYsHu543fksyCxQQmZmCXa2vGFP0abNtIe17JfctRFc+V4peWZGmT5iLfCap12Ugp3
-	 KxLAXVaYe3xy7BJ57hja//OaTlxheaRV59zMMdpVEw6im76eb9OWHxBFUuKT7dJpeOboc
-	 G896iVrrdI3bsVo9rJGZ0fEI0/33ULy6AQVO+PWYLYj1xmeMmH9BqPszxueWJZ9JNxEs+
-	 zw6wTAFGFs3caU1p7lJk5B2U4gsZMz1uF3Em9SVy25IsnsYyRuUKRhHakkebaMlnEcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DpjJUQw2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797384098;
+	b=SpjRPOZYWPEnIDiWIxnlW7RP53z1pXZZx+2Bq3WyrPHTZ2pm/cmFuw8Q/gJcmPsEi7/I
+	 dO0jHO3KIcEfEePOdPm/CJ+PRld3SwIho5brf0XV/QVK5ZgFiM+u5CAWVg+Onfq+B13Nc
+	 Ty0O32p0lpC/m9uQuEhX5BPro3fIqNQxKn0Cp4pFVbn4B+ORrihupegq9iR0tPQ2UUabC
+	 1EyG7k/nfi7D/pPoPW9njGWQ30cDJ2mQp1k5RBr+eRhuWbNK3C66kc1e7rx5DAJIFFExd
+	 1x+xDjuv+uKUnQkhFfR/SZ5Z3xo8DnaKsObpkQwlatug2xpZhQIxbsoZTHAW1Xg1PPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384098;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xI/lK9ypPKh/OD+mV3R90uc4XgCDsUoG+FhiicEJw30=;
+	b=wB+g1G/z+CQgAvME6PW9mdi4BY86W8VeaNQs4h063ZqR6j6OentnY89Js3VJGYXRnjS0
+	 cpvZYIFhCWC8qGf0HCW4g2IVlSaFgm9L3n6mw4lOXQGwwvpAWkrlli2Q1+ZpIL7qfc+uU
+	 R6MZ1lGkrmdog7H843B+NwkpYKJfzb+yR12FDt7Sk3EcMspYs/nskzyu/hWRIMielYIh8
+	 HiPgIR1RQD+vgLVXinIy7SSgToosddOx79DqMUg3uAemqkvSjvxq+nSbPArU/ejmKB8ci
+	 P0X+uxqk3BH+dDruZ8IeLzXpyvTdIierRGzn9dpeRB9gcPRP7nplWuE74fw/3x4q5xA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PilU3osz;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3CC606A31D
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 00:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E3CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9A5606A31D
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 01:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DpjJUQw2
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-4b190cdc9feso919763b6e.0
-        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 16:51:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797382286; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VRmQCMmOwHOeud136LkhAIo0epcmNKtRGdWeKwJS8sfNRPgdtGu2XB99nFICK90DzV
-         OpPcKvmYcN4y04wx1iaobGTsvwpsuds0PKeJCG9NzCvT8tRh0iqYdgU87uJ8ObVJmpsJ
-         AvDBsaYtSKu9KA4y9a3mcC3zhH68Ub8PYPVghrJQphs+m5VN2Sodlgu2gOX2PGFacGjH
-         UYgL4Gc16CR76UD+WuH0SlxYLOcs9smBQkUTKulNprsm7BxsLz1IuTM4Oaf+38TzR94k
-         4vQLAKT1sNgypHbUksgQ+zkYZ0da4XKuyLmTHmK+ua5fMfK7A2Ptbt39GRqWEvrFJag3
-         3rAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=B7q93dmkVVgW4V50PCqmT/7BZTA7jY9JbRXxfH9YyRQ=;
-        fh=26T/Snqri9cXfqdZpPt0z45fjo9mwH7XBVwN6OeP/sU=;
-        b=Yi//3dWPnfZzT+6WGMfG5qQJuLtN95u/kdBpHT77/8VwJfFxA/86VJWxCLCQPRnt6W
-         KXJHgvbqFiE50paUFUJx+i7xhBLOufUurUObidfzRb55RZzk82wwYy5Km51myZ0wo66f
-         dFO1XVg9/FWfiywjrYeo4eg29q/30Ztjriz2lt4lk/otzB0STEBJVRrmm75jeiB3QiPg
-         5/V1bGUa5p0G8IlQ0sqqcMUjZ3ZsEgvrqm7daPKxOyMhEMRPLw+13UzReExIlpgVocjX
-         ZcecCC72ZIIM+RZYws5tRZG5L97y++yS6NZpcvWkO0Tbke1bIamzZcbUWKBdoFScgSKj
-         7QKw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797382286; x=1797987086; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B7q93dmkVVgW4V50PCqmT/7BZTA7jY9JbRXxfH9YyRQ=;
-        b=DpjJUQw2/tSXJ9Z8yFx9qRk04G5Tc3wh+gZFx17MAmu7aWahHsfnZa1T4rpiAoQdbI
-         bn4j63FvNzEgeg9dBvmemwxGFBlgi87V8StW8t7647UQyGa1KeJDaV6uFMbz3ozWqdvf
-         VC7v6B7b+USua9QdwKCNu4fxoRcHb9OcZZ/4yk344FqmRh9wANZFhZ9vX08cyXDId+no
-         iVnInZ+GrK278xoCt7oYOblmuK71u6avDQlUHRlg4XP8i6W2xzx/Ybve8Ppa9J2S6dV0
-         /hw00qpp++fq8M64uQS/w1sXlkvVfKtvIkKfxEUbGehYksBKGMFp0nDGJRAsAszK0Wx2
-         55CQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797382286; x=1797987086;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B7q93dmkVVgW4V50PCqmT/7BZTA7jY9JbRXxfH9YyRQ=;
-        b=UXYIenV2KFsVD+5q7uN4fq4iK3Jp3ys1TNjfGlDJ+6/otwalvpFZ9E5L7AUxdVFZPT
-         jjEYDOUDkjA/AltmTKScaqLSbQ9Jtp1hJyGBklN012Um+KFs3IgKsNkdDciEL+sTcPoL
-         DzpdkoCFXzMoxEYmEBJ3L1oMlMR94AreR9NBaZJLtx6e8Q367lWmBMon0BKWmtplRcye
-         bJVvYfG72N45fI7agWk0uJV4jf4DgvaEVNtMSC73BNaje7W9vS9pfwDsFVi3vzXyFCWO
-         UwgmIghseUS8x9acNYR+wa+FriDTz5KfUBUY1vBQ9gW1G1UW67B96LeDUalgc8NYtOI2
-         rFZg==
-X-Gm-Message-State: AB4q+uEemgcuojVVLiWc1hlOKNTgs6yKHf23meqj3myuctD3223z/ofJ
-	LCk9mdj54Y5Ysa5udCLKRkRPdH9nMhSCjYED/fdklzewFurMpkEzqadqRNRm3rqmVj+2408ey5b
-	u/yhax3qj8L/rOG5ktw7hKz3p/2c5iBo=
-X-Gm-Gg: AZFdTZeJyekTld6qElQsg79SycE1r/jVBad2lhbk4FpEZ5biCbUSKJ1AON/K2LfuHUW
-	6ABwjorqLKF72btDfCvbKdIN9KT+iAvbrRFJHV35xvzTs69sA3QQ7qtXBtNYOLj/wTjZlv7Uvf9
-	JebdiTJBoKx9YCPLsxSXjA3GSEB6Rt1fVwAD5RjvpShUhkgZSw/WoIDWxKPcNFLLmSTmaE4AA+u
-	caSv+f2RgJcJOl9hR6kYfMxZDqOrkxW4BXlgzatMlHqX8T/9CEdPDpntxEdlIUU1QY9XzYbVv/u
-	DPDXYn/J8Za9BHsxmYDZ2fLdu5b7Y18E/ab+tUeeJ82DcnmNClRbwz1l0g7ilQXfrkDJiKbaZc1
-	nuiVyvt17f6MBj9cAW4KGKafDqnIQqcW7sZQmS4Hc9zMHbpvpiwoMbyWuHJfejIDO9pDGqDhI51
-	uKu+UofwXxiMgxnfCLfaQP7sscc2y5YRjexoLZ8dlDADFQR0o6KXHQu4TUvY/bNLZYjqqVlKWDY
-	nPWnh6S+e0ZQpqFqcc/DC0h
-X-Received: by 2002:a05:6808:c210:b0:53b:87e5:8c9b with SMTP id
- 5614622812f47-581f1fc9c7fmr1602584b6e.61.1797382286194; Tue, 15 Dec 2026
- 16:51:26 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PilU3osz
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=xI/lK9ypPKh/OD+mV3R90uc4XgCDsUoG+FhiicEJw30=;
+	b=PilU3oszZAoq8husRV+uJKNRuyukXc07XlM3ICx77zSHvcCWq+0gc7vNEx47Fndx4h9fG83IZ
+	a8s6pwom1wmYvBXhOm7HcozUyVOLCnjiL2zTWw/83rf+BBjAHJnMs6mMneoy5UHSgJOWuO/v9gf
+	dT8tjU9gewQCin7/YvHgmZc=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jpx0Y2TrxzmV6F;
+	Wed, 16 Dec 2026 09:19:41 +0800 (CST)
+Received: from dggpemr200004.china.huawei.com (unknown [7.185.36.180])
+	by mail.maildlp.com (Postfix) with ESMTPS id 6A63340561;
+	Wed, 16 Dec 2026 09:21:20 +0800 (CST)
+Received: from kwepemq500005.china.huawei.com (7.202.195.208) by
+ dggpemr200004.china.huawei.com (7.185.36.180) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 09:21:20 +0800
+Received: from [10.174.178.131] (10.174.178.131) by
+ kwepemq500005.china.huawei.com (7.202.195.208) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 09:21:19 +0800
+Message-ID: <ade98023-90ff-4d9f-a69b-2f57605bc282@huawei.com>
+Date: Wed, 16 Dec 2026 09:21:18 +0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -105,60 +66,72 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209044821.1293652-1-tom.leiming@gmail.com>
-In-Reply-To: <20261209044821.1293652-1-tom.leiming@gmail.com>
-From: Ming Lei <tom.leiming@gmail.com>
-Date: Wed, 16 Dec 2026 01:51:20 +0100
-X-Gm-Features: Aa3M54ouGcYak3W4IhxWKIGE_Q2BVNZm2_Jd_P9eSXzWX1bnWh2pwPlUaVq7D40
-Message-ID: <CACVXFVOuOu7WaqM9E8Ls9gKOLunKYvV=kysoRpQjb-kaa06a0w@mail.gmail.com>
-Subject: Re: [PATCH V2 0/4] ublk: support logical block size bigger than PAGE_SIZE
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Caleb Sander Mateos <csander@purestorage.com>, 
-	Yoav Cohen <yoav@nvidia.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 4/5] nbd: hold config_lock while updating nr_hw_queues
+To: Nilay Shroff <nilay@linux.ibm.com>, <axboe@kernel.dk>,
+	<josef@toxicpanda.com>, <xiubli@redhat.com>, <prasanna.kalever@redhat.com>,
+	<ming.lei@redhat.com>, <yukuai@fygo.io>
+CC: <linux-block@vger.kernel.org>, <nbd@other.debian.org>,
+	<wangkefeng.wang@huawei.com>, <leijitang@huawei.com>, <yi.zhang@huawei.com>,
+	<chengzhihao1@huawei.com>, <houtao1@huawei.com>, <wozizhi@huawei.com>
+References: <20261107064629.4093489-1-yangerkun@huawei.com>
+ <20261107064629.4093489-5-yangerkun@huawei.com>
+ <2a7b447d-cd7e-47d6-8955-243915932b22@linux.ibm.com>
+From: yangerkun <yangerkun@huawei.com>
+In-Reply-To: <2a7b447d-cd7e-47d6-8955-243915932b22@linux.ibm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemq500005.china.huawei.com (7.202.195.208)
 
-On Wed, Dec 9, 2026 at 5:48=E2=80=AFAM Ming Lei <tom.leiming@gmail.com> wro=
-te:
->
-> From: Ming Lei <ming.lei@clyso.com>
->
-> Hi Jens,
->
-> The block layer has supported logical block size bigger than PAGE_SIZE
-> since v6.15, up to 64K if the kernel is built with transparent hugepage,
-> but ublk still rejects logical_bs_shift > PAGE_SHIFT.
->
-> Patches 1-2 are Yoav's "ublk: honor rq_affinity on request completion"
-> V4[1], which takes feature bit 21 and hasn't landed yet. They are
-> included here so that both feature flags are allocated in order. Patch 1
-> is rebased over the short completion fixes and the quiesce cancel
-> change, without any change to the lines it adds or removes.
->
-> Patch 3 follows the block layer limit, makes sure that max_sectors
-> covers both one page and one logical block, and adds the read-only
-> feature flag UBLK_F_LARGE_BLOCK_SIZE so that userspace can tell if the
-> limit is followed before setting parameters.
->
-> Patch 4 covers the logical block size limits in the SET_PARAMS selftest,
-> and teaches 'kublk features' about the new flag.
->
-> The series is on top of "ublk: fix completion of short READ/WRITE" V4.
->
-> V2:
->         - include Yoav's rq_affinity patches and move
->           UBLK_F_LARGE_BLOCK_SIZE to bit 22, since bit 21 is used by
->           UBLK_F_SUPPORT_RQ_AFFINITY (Caleb Sander Mateos)
->         - fold the two max_sectors checks into one in patch 3 (Caleb
->           Sander Mateos). The PAGE_SECTORS floor can't be dropped:
->           logical_bs_shift may be as small as 9, and then max_sectors
->           less than PAGE_SECTORS triggers the WARN_ON_ONCE() on
->           max_hw_sectors in blk_validate_limits()
->         - cover max_sectors smaller than one page in patch 4
+Hi,
 
-Hello Jens,
+Thanks a lot for your review!
 
-Can you merge this patchset if you are fine?
+
+在 2026/12/16 2:17, Nilay Shroff 写道:
+> On 11/7/26 12:16 PM, Yang Erkun wrote:
+>> Link [1] reports a possible deadlock, and the discussion there shows that
+>> it is impossible.  In order to silence the warning, commit 8b428f42f3ed
+>> ("nbd: fix lockdep deadlock warning") released nbd->config_lock before
+>> blk_mq_update_nr_hw_queues(), and then relocked it.
+>>
+>> But releasing the lock has a real cost.  While nbd_start_device() runs
+>> without config_lock, a concurrent disconnect can shut down the sockets,
+>> and setup continues and reports success with a config that is already
+>> dead.  This patch fixes it in another way, by using mutex_lock_nested().
+>> Only nbd_genl_connect() and the NBD_DO_IT path in nbd_ioctl() reach
+>> nbd_start_device(), so only these take the separate subclass; the other
+>> ioctls keep the default one and stay fully checked by lockdep.
+>>
+>> Fixes: 8b428f42f3ed ("nbd: fix lockdep deadlock warning")
+>> Assisted-by: LLM
+>> Link:https://lore.kernel.org/ 
+>> all/6855034f.a00a0220.137b3.0031.GAE@google.com/T/#u
+>> Signed-off-by: Yang Erkun<yangerkun@huawei.com>
+> 
+> This is already fixed here:
+> https://lore.kernel.org/all/20261107064629.4093489-5-yangerkun@huawei.com/
+> 
+> I think you should drop this patch from the series.
+
+I guess you may mean?
+https://lore.kernel.org/all/20261214033353.481-1-luob87709@gmail.com/
+
+The patch, in my opinion, has no issues with its logic. However, what
+I'm thinking is that since the deadlock described in 8b428f42f3ed ("nbd:
+fix lockdep deadlock warning") does not actually occur, it would be
+better for us not to add new fix patches on top of the issues introduced
+by this patch. Instead, we should directly revert it and use another
+method to avoid the original lockdep false alarm. Nilay, what do you
+think?
+
+Thanks again for your patient review!
 
 Thanks,
-Ming
+Erkun.
+
+> 
+> Thanks,
+> --Nilay
+
