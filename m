@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797393533;
-	b=5mFmUwJVjzENVkjdX40PIKuWCI/xb1TMunzISY9ZZtujRvzpkM0UcigpOLe/EhCV9zA6
-	 oevDUWKaVW+NQVGp9wSOErCo3mGEdLB1WcLFwjgI48ElHj2ZSEBAO7u2dpDN58YsWWV+Y
-	 ctEzCw4xe7bZGmohAgEj8PhMsSGOHAIfmIxW7sPP9axT2hDMWQ0RfGK2QaCd9BzWL0N6s
-	 eC+4DegrfgOTABO4kUbOWKiO4ij/NaPKf0pQMv3O/8XB41dRqaorWRJ44lgmCtSn7AroH
-	 TJxeyO0Rg4KAeF+Kglu6CfsFMnN2kqkfWqnUPYqjrKiKyxf4gp1IgcpLcrIJLsrXb0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=vhiKDUU2uLNk1gALobwpgFWtd2WKwF474X0XLjG2T1U=;
-	b=KgqriY3PrC/aaP1a8GrTXfE6023p0T5q2ac2A86OzaovdOTeTbvGQDtpJhKUIyXNK3pq
-	 GVKLgFHtUERYcACvaoX1nhkhLsKFuBXXKzufqR14pO2BFZRoBueh57YWb4CJDNWXPZQud
-	 efFNWYMFZsTg/0Wa5oL7aZmu/YfhI/6wAmxrR9ZAJZ1r5fPSYLu4GSYwSd3kgpQm+rpD5
-	 /yCd4uIsow1sszZge1qH8RmCWYnUZKVy4+p01hj1skvKr+wMTLt13RHhp7DuPOauEvioh
-	 6688CB4aa0eIg1vVUeJhrkF+PXXQIeHAzxLftUTfZYAeYIhRrmmt9050nzNwfKgXq3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCEkEWHb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797394107;
+	b=UMWqg0AAK+fZY0R/tBp5dKokdFYHDvKlp2FjSpJPplcDDXinITKugRQc2GNuycSok8RC
+	 7khnmjGuVY6952btV6gteKbCgoB9JJHMrxSi9Jj//vnVePg6TbB32DtVCJMZ/CAf0lReu
+	 9hMNzBCzw0TL3+NqL1vBEFiuX2sOYo+IJANYo7oaCiyPQbzfSuYgL0ij4hFshuAoqJz1u
+	 pt/lyz5HtSqxgVZzOkxsANbCvhqVUN620u6rez4Jj417rcfWXQf9VvqU1Di7vrWfZ0Kdc
+	 bkky64JyZr5Ofn7/wJhqdJl2anjLYW7PHGl6vYn27x5HTjmPBqi50nw8DMeg14Gs83A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797394107;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YZsQCXBfikhTBjTMmj+1tKf8TcydAhDVKC4NhKsnabI=;
+	b=4Rj0Mc+8qmcgnJLl81eU/S3nuIRpa6ztFzO0iH5cSfKzTuUU8OUUgGz2/qQxKNetXQV+
+	 I5+ixpznawZA4k/kW8ldsWGUPtqzMRdqFTmTY8brPQQ7mZKa9uQ9HkoTHm8TBY/RfwdSn
+	 1x1/GG5FMPUFT1eRsDZD4NZnGIKn4VkZSbF5f0HiXEBZwK+oWCJ5LBES5LkgBL69NF8jM
+	 mp9XVu2GuHsVFRBRLRF6mcPlr844WjWnX/K1le0vo1DVoDJcbEGcP4FBhzX4RJCLSnq/A
+	 H/w4FhB7yu2bkYCE6m27twn7UiABiVhfJIhTGXnAdy9axNoPF9ByeX6MSXiZBgVWEQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko+vfmqV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBA4606A322
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 03:58:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FBA4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA66606A33C;
+	Wed, 16 Dec 2026 04:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCEkEWHb
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8650c6922d4so667686a34.1
-        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 19:58:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797393532; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VZpSW561zXGW9somG00piT+xtjJ5wgS7kBpxXlFk9feaaVQH6HwxqhGuaSuzre0Vy+
-         xD9yy6IbNvuE1IYxs/bYkPb4bwcwC9hSygHHDYZxi/wzQsnuKJQ8kL3HhDkrYcdQwlul
-         hnYiat61iCVDYfdhxdotlMIz0wSoEn+j0L5O/Z6TJEVUMMg+z3Add3BMtXi24SsHvZ+r
-         RhFzhl6P74Oug3m0EOmJYq1v891U94rvo4P5vp+ByUtz2BtQdxOoDX2JX/dnqFnxoYfj
-         S3kUwAqaeQoxiVUrfL5qUX3dp+bw/WHpaPfzI882kEOdmPPL8tkor+D1DkmYFhC9jU+L
-         +1/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=vhiKDUU2uLNk1gALobwpgFWtd2WKwF474X0XLjG2T1U=;
-        fh=bZV0S3zd8syivkWvcDJGVxHdXnQK/JLxCCLKMVD76mY=;
-        b=dbx7YKn4vZU2CNnccD8uL0jtj924eRO4pNOLMr/AbOG/VwBoWiSfNOVv56RqplPiXK
-         C+xr6guP40PgRAsDuZruhdEETg6Yo/B0jHlfx8Kq1p0Q7ExG56GIIfmZgk3OWqNz1pZz
-         DTRzHAsODSn96NcG/MdwRRQwVoZZNkE4a2IaWiOkd/JPkUkZ/DYeSlPJ7h6EB3dGK1w9
-         1Ry5r3/42d1Xk+vvT8voCqBsl7/l4yXtumbQhruNendopvvrkm0AMOzCBjM+YVOYqtus
-         KLlIsSSGkiJf0UdyLlVEHH/hGo3c40X0F/zCV1a4WDuAL93FksJJibiNl2SSkw7H6iC3
-         pyhg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393532; x=1797998332; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vhiKDUU2uLNk1gALobwpgFWtd2WKwF474X0XLjG2T1U=;
-        b=VCEkEWHbVqJmC+FItXBRMXVx1wD9owuyTkD7Tq0Meet+m6dV+DzGSgOXEdXemGp8/w
-         Jo7EdQswzA6uGRKb/cFBsYUp14AEfIPkzQ7xoQWuoQK8ZXy/5qIAk69VjCk0mh4SS0fF
-         VBo0JQRH18KQ4EKHdaTXFVxm16pWZz3Rno2G5F76FPE0M38kNCm9aVGSo+6WUEllS7oX
-         ytieOcg51xbyK22KPwgLaiXaXa4vCtKVdhZngSdgZA20uTyGkdn51Bg5KFXWPA38yzRv
-         5bxgPbtO3Q5NwUnayQMdVlh/DKj1aLMs1y5RwGnpoPSfcYCrx/gZ3/Sx7vmzxIwbk1l6
-         HXiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393532; x=1797998332;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vhiKDUU2uLNk1gALobwpgFWtd2WKwF474X0XLjG2T1U=;
-        b=xC6G5mzi9smfLPTsQHc0fuP5sD2JckePqW8cP8YnYSHtDPTS6OQBaGq4v8fZOoHKyP
-         F3H8Y1eyydl+YNlzasr4X5lfbNxGohAAtZKJHNouc6rkw218h/yrSLTHuNP4uamSvQIt
-         IUe66rhdZzyMz+OczEb4yG2gOWVRUZC2TB5gqieuMCJJf314Fogzjhumvfeuw2XNV/HI
-         n143+Gp/ct/mV4NuRecdwFfuuWtbHoWx2Z2NLY94mkzvJF3W+vXF4RZ2ws+losei6JQR
-         7F5iOKyxOk8NexfGkXnibVKQMSsRdI37cGPS4xyg7feTSwTjJRUA4Naufs9ArsJCSD1k
-         Gdng==
-X-Forwarded-Encrypted: i=1; AL+hErFuxZ2ckMDHpyaYWcanOeFgSMGP/HVwuaVlS/xgwjauJma/a68AUMSB4kNMtEKqu3LdmoPO4Aw6cTA2xg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk2L8lyYa2DNUBUm1Qu3nxpY4yNyUxlXET8z5Aj9gfvrCBo24W
-	1D0+RPl2rGUt0pcnumYa5YwsE5G/vdsnMixyJfH7bUpGLgav0jCFkC1+LNS9M6XmLebHnjb84L4
-	2aHHNyLx82GgvA+pLUJ8AKl/upoGEmmdGzsc196dH
-X-Gm-Gg: AZFdTZf9N/pZKETUbCtTypiNvGQeTyiHIhoGOMqegFIv0UnVsfWsh5r5sFoBn12K3+g
-	MaOE0frktea/uG2Oo6fhsmkDBdf6X+y1RgJyIqD2UevtcFcRmbWsS8sTffPXFlOrLqE6R9OGMtZ
-	kIckwxCROSZ+xVszEmby9Ze++IPCAz03SMA24RrT3vzJoYaGFBKZqWAPGQnijqEKc8Lx+slPrII
-	93zgO8plebYLdgAlyJZvq80zSWFXXxv5B9f0F7gSdhofUozUiHdaWzcJwzRVzPdbEB6S3wxpe4I
-	l1HU4nOTzAcGSt7HbsW6UWlU6spVWaTJknzkouxHwiyZOjDrscEqd6/djIzwg2nCZAQWrzo2hUU
-	RB/MChmO0XHe74kornc8JfUofqsOEwLpSdFXdArLTHmlXw2iUUPGHSK9S
-X-Received: by 2002:a05:6820:ec1:b0:71c:2189:a8b with SMTP id
- 006d021491bc7-71f6759472emr1068723eaf.32.1797393532442; Tue, 15 Dec 2026
- 19:58:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko+vfmqV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DAD11F00936;
+	Wed, 16 Dec 2026 04:08:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797394106;
+	bh=YZsQCXBfikhTBjTMmj+1tKf8TcydAhDVKC4NhKsnabI=;
+	h=From:To:Cc:Subject:Date;
+	b=Ko+vfmqVkbmcjGGltZ1f6M9LFUeCoHPao0HB/aur4MvQCBEz8n+jcB/SDxPzKuW4S
+	 2ebDm42t7U9OCDTjLkMwoLvdvVax+dbSZMutEJdB083NG2b8k+GGJd6L/Yx7KwyJr/
+	 ZtCg54xZ8ZiGY2N+kLPMatBHicluMnK0Cs3+02GFi+rEiQEjdMbZQmAdiuLSvDjSdz
+	 762N8U6z2l7iynElEqmGqGd4pncyS984zk9CXFutpjJ/d5P85d04Ml+kB/cIVkzArJ
+	 t+dTT5/HrZ2wv4SoFKpGVkoI47Io+NIhbUOIXOC2CUhbz8BouacCvGq6ILbFgguxkJ
+	 F2VgkR2aZAoHA==
+From: Yu Kuai <yukuai@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Yu Kuai <yukuai@fygo.io>,
+	linux-raid@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Chandradhar Kumar <chandradhar.2003@gmail.com>,
+	Chen Cheng <chencheng@fygo.io>,
+	Chengyu Liu <lui2012qwq@gmail.com>,
+	Chris Down <chris@chrisdown.name>,
+	Corey Hickey <bugfood-c@fatooh.org>,
+	Hristos Nenkov <nenkov2004@gmail.com>,
+	Jack Wang <jinpu.wang@cloud.ionos.com>,
+	Konstantin Nikiforov <helllamer@gmail.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Li Youhong <liyouhong@kylinos.cn>,
+	Miroslav Cimerman <mc@raidlab.org>,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Sajal Gupta <sajal2005gupta@gmail.com>,
+	Sanan Hasanov <sanan.hasanov@ucf.edu>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Vasiliy Kovalev <kovalev@altlinux.org>,
+	Yingjie Wang <x-professor@outlook.com>,
+	Zheng Shuhao <viennaoffh@gmail.com>,
+	Zhou Minqiang <zhouminqiang2@huawei.com>,
+	incharilla <incharilla@incharilla.site>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	zhanghao <zh_exit@163.com>
+Subject: [GIT PULL] md-7.5-20261216
+Date: Wed, 16 Dec 2026 12:08:09 +0800
+Message-ID: <20261216040809.1024309-1-yukuai@kernel.org>
+X-Mailer: git-send-email 2.51.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,126 +83,187 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: yy d <dangyuyan0427@gmail.com>
-Date: Wed, 16 Dec 2026 11:58:39 +0800
-X-Gm-Features: Aa3M54q4fJuf4rC9Hegrufrxz3EAFvtd7qnzSQDtQ2e9Fl-dCl8_byow_I9mU50
-Message-ID: <CADCevRaGbVn6W6vqJAyKxzOa9mFUw73bVSSYV7vkYwnb4dEr2Q@mail.gmail.com>
-Subject: [PATCH next] drbd: fix peer_device conf and rs_plan_s memory leak in drbd_create_device()
-To: christoph.boehmwalder@linbit.com, philipp.reisner@linbit.com, 
-	lars.ellenberg@linbit.com, axboe@kernel.dk
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-In drbd_create_device(), create_peer_device() allocates a default
-peer_device->conf (32 bytes) and peer_device->rs_plan_s (128 bytes via
-adjust_resync_fifo()) inside drbd_create_peer_device_default_config().
+Hi Jens,
 
-However, if a subsequent step in drbd_create_device() fails (for example
-idr_alloc(&resource->devices, ...) returning -ENOSPC when a duplicate
-volume number is requested with a new minor, or
-idr_alloc(&connection->peer_devices, ...) failing), both the
-out_remove_peer_device and out_no_peer_device rollback paths directly
-call kfree(peer_device) instead of free_peer_device(), leaking both
-peer_device->conf and peer_device->rs_plan_s:
+Please consider pulling the following changes into your for-7.5/block
+branch.
 
-  BUG: memory leak
-  unreferenced object 0xff11000028301dc0 (size 32):
-    comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
-    backtrace:
-      __kmalloc_cache_noprof+0x55a/0x720
-      drbd_create_peer_device_default_config+0x45/0x110
-drivers/block/drbd/drbd_nl.c:4822
-      create_peer_device+0x24a/0xa20 drivers/block/drbd/drbd_main.c:4363
-      drbd_create_device+0x14b8/0x3410 drivers/block/drbd/drbd_main.c:4569
-      drbd_adm_new_minor+0x451/0x8b0 drivers/block/drbd/drbd_nl.c:8192
-      drbd2_do+0x63/0x230 drivers/block/drbd/drbd_nl_drbd2.c:1967
+This pull request contains:
 
-  unreferenced object 0xff11000039011d00 (size 128):
-    comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
-    backtrace:
-      __kmalloc_noprof+0x5aa/0x850
-      fifo_alloc+0x22/0xf0
-      adjust_resync_fifo.isra.0+0xc4/0x680
-      drbd_create_peer_device_default_config+0x95/0x110
-      create_peer_device+0x24a/0xa20
-      drbd_create_device+0x14b8/0x3410
+Bug Fixes:
+- Fix RAID5 bad-block handling and incorrect reconstruction with two failed
+  devices. (zhanghao, Miroslav Cimerman)
+- Prevent RAID5 stripe-plug list corruption and write stalls during stripe
+  drains. (Li Youhong, Miroslav Cimerman)
+- Reject personality changes on failed arrays. (Sanan Hasanov)
+- Complete unsupported RAID5 discards successfully to avoid failing stacked
+  bcache devices. (Konstantin Nikiforov)
+- Avoid spurious superblock-update warnings for auto-read-only arrays.
+  (incharilla)
+- Fix sysfs-control lifetime and interruption handling, and suspend arrays
+  before slot removal. (Sajal Gupta, Jack Wang, Miroslav Cimerman)
+- Restore bitmap missing-page accounting on resize rollback. (Chengyu Liu)
+- Roll back device binding if block-device holder linking fails. (Nguyen
+  Ngoc Thang)
+- Preserve RAID10 geometry and recovery flags when reshape setup fails.
+  (Chris Down, Hristos Nenkov)
+- Correct PPL disk-add rollback and preserve active logs when removing
+  replacements. (Yingjie Wang)
+- Correct sync-work flushing and teardown, idle-sync completion, and
+  recovery progress markers. (Li Youhong, Miroslav Cimerman)
+- Skip persistent superblock validation for nonpersistent journal
+  additions. (Zheng Shuhao)
+- Validate RAID5 chunk sizes when resuming reshape to prevent division
+  errors. (Vasiliy Kovalev)
+- Size RAID5 worker arrays correctly for sparse NUMA node IDs. (Bart Van
+  Assche)
+- Fix RAID10 resync bio reuse, replacement-write status, and waits on the
+  actual write devices. (Zhou Minqiang, Miroslav Cimerman)
+- Reject inconsistent reshape metadata and unknown metadata versions during
+  assembly. (Kyuwon Cho, Yingjie Wang)
+- Flush RAID5 PPL member devices for flush requests to preserve fsync
+  durability. (Miroslav Cimerman)
+- Enforce v0.90 descriptor, disk and slot bounds during metadata handling
+  and array configuration. (Chandradhar Kumar)
+- Reject oversized RAID1 disk counts before allocating mirrors and resync
+  pools. (Aibing Chen)
 
-Additionally, in drbd_create_peer_device_default_config(), if
-adjust_resync_fifo() fails, the freshly allocated conf is returned
-without being freed.
+Improvements:
+- Scale the RAID5 stripe hash with stripe-cache size to reduce lookup and
+  locking overhead. (Miroslav Cimerman)
+- Stop arrays with one RCU grace period instead of one per member. (Qiliang
+  Yuan)
+- Skip ineffectual RAID10 resync when no redundancy can be restored. (Corey
+  Hickey)
+- Identify the array and device in metadata write-error messages. (Chen
+  Cheng)
 
-Use the existing free_peer_device() helper in both rollback paths of
-drbd_create_device(), and free conf on error in
-drbd_create_peer_device_default_config().
+Cleanups:
+- Remove a redundant RAID1 sysfs unlink. (Shao Mingyin)
+- Simplify superblock and bad-block page handling. (Tal Zussman)
+- Update Ni Xiao's MAINTAINERS email address. (Ni Xiao)
 
-Tested on linux-next (next-20261211), corresponding to the DRBD 9 rework
-series ("[PATCH v6 15/21] drbd: rework module core for DRBD 9 transport
-and multi-peer", Message-ID:
-20261211175147.688458-16-christoph.boehmwalder@linbit.com).
+Thanks,
+Kuai
 
-Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
 ---
-Reproduction & Verification Notes:
-  1. Create a resource via DRBD2_CMD_RESOURCE_NEW ("r0", node_id=0).
-  2. Create a connection via DRBD2_CMD_CONNECTION_NEW ("r0", peer_node_id=1).
-  3. Create a device via DRBD2_CMD_DEVICE_NEW ("r0", volume=0, minor=0).
-  4. Request a duplicate volume with a new minor via
-     DRBD2_CMD_DEVICE_NEW ("r0", volume=0, minor=1), which bypasses
-     pre_doit and fails at idr_alloc(&resource->devices, ...) with -ENOSPC.
-  5. Tear down the resource via DRBD2_CMD_RESOURCE_DOWN ("r0") and run
-     kmemleak scan.
 
-  Before patch: kmemleak reports unreferenced 32-byte (peer_device->conf)
-  and 128-byte (peer_device->rs_plan_s) objects on every failed call.
-  After patch: kmemleak reports 0 leaks under the exact same reproducer.
+The following changes since commit 6e6d4b23e92742a9f56008beb35c20ed4902611b:
 
- drivers/block/drbd/drbd_main.c | 4 ++--
- drivers/block/drbd/drbd_nl.c   | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+  loop: protect geometry changes in loop_set_status (2026-11-18 09:04:17 -0700)
 
-diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
-index e5fb543c3..090ef0148 100644
---- a/drivers/block/drbd/drbd_main.c
-+++ b/drivers/block/drbd/drbd_main.c
-@@ -4662,7 +4662,7 @@ enum drbd_ret_code drbd_create_device(struct
-drbd_adm_ctx *adm_ctx, unsigned int
+are available in the Git repository at:
 
-  idr_remove(&connection->peer_devices, device->vnr);
-  list_del(&peer_device->peer_devices);
-- kfree(peer_device);
-+ free_peer_device(peer_device);
-  kref_put(&connection->kref, drbd_destroy_connection);
-  }
-  idr_remove(&resource->devices, vnr);
-@@ -4679,7 +4679,7 @@ enum drbd_ret_code drbd_create_device(struct
-drbd_adm_ctx *adm_ctx, unsigned int
- out_no_peer_device:
-  list_for_each_entry_safe(peer_device, tmp_peer_device,
-&peer_devices, peer_devices) {
-  list_del(&peer_device->peer_devices);
-- kfree(peer_device);
-+ free_peer_device(peer_device);
-  }
+  https://git.kernel.org/pub/scm/linux/kernel/git/mdraid/linux.git tags/md-7.5-20261216
 
-  __free_page(device->md_io.page);
-diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-index 1e879a3f7..9db0e9f9d 100644
---- a/drivers/block/drbd/drbd_nl.c
-+++ b/drivers/block/drbd/drbd_nl.c
-@@ -4825,8 +4825,10 @@ int
-drbd_create_peer_device_default_config(struct drbd_peer_device
-*peer_device)
+for you to fetch changes up to e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4:
 
-  drbd_set_peer_device_conf_defaults(conf);
-  err = adjust_resync_fifo(peer_device, conf, NULL);
-- if (err)
-+ if (err) {
-+ kfree(conf);
-  return err;
-+ }
+  md/raid1: reject oversized raid_disks values (2026-12-11 14:39:37 +0800)
 
-  RCU_INIT_POINTER(peer_device->conf, conf);
+----------------------------------------------------------------
+Aibing Chen (1):
+      md/raid1: reject oversized raid_disks values
 
--- 
-2.47.0
+Bart Van Assche (1):
+      md/raid5: Fix out-of-bounds access on non-contiguous NUMA nodes
+
+Chandradhar Kumar (3):
+      md: validate v0.90 superblock disk bounds on load and sync
+      md: maintain max_disks for v0.90 arrays in metadata_store and ioctl
+      md: enforce max_disks and MD_SB_DISKS in raid_disks and slot sysfs stores
+
+Chen Cheng (1):
+      md: identify array and device in metadata write errors
+
+Chengyu Liu (1):
+      md/bitmap: fix missing_pages restore in resize rollback
+
+Chris Down (1):
+      md/raid10: Prevent data corruption after a rejected backwards reshape
+
+Corey Hickey (1):
+      md/raid10: avoid resync when there is no room for redundancy
+
+Hristos Nenkov (1):
+      md/raid10: Preserve recovery flags on reshape abort
+
+Jack Wang (1):
+      md: don't leak MD_CLOSING when array_state write is interrupted
+
+Konstantin Nikiforov (1):
+      md/raid5: complete unsupported discards successfully
+
+Kyuwon Cho (1):
+      md: reject inconsistent reshape state during assembly
+
+Li Youhong (4):
+      md/raid5: use dedicated llist for stripe plug
+      md: fix stop_sync_thread() hang on new sync in idle path
+      md: use work_busy() to flush sync_work in stop_sync_thread()
+      md: fix sync_work vs array teardown races
+
+Miroslav Cimerman (8):
+      md/raid5: fix write stalls when a write is queued during a drain
+      md/raid5: fix wrong read data on RAID-4/5 with two failed devices
+      md/raid5: grow stripe hash table with the size of stripe cache
+      md/raid10: don't fail a replacement on a successful resync write
+      md: suspend the array before slot_store() removes a device
+      md: don't update curr_resync_completed when curr_resync is ACTIVE
+      md/raid10: wait for the devices of the write in wait_blocked_dev()
+      md/raid5-ppl: flush the member disks for a flush request
+
+Nguyen Ngoc Thang (1):
+      md: don't ignore bd_link_disk_holder() failure in bind_rdev_to_array()
+
+Ni Xiao (1):
+      MAINTAINERS: Update Ni Xiao's email address
+
+Qiliang Yuan (1):
+      md: wait for a single grace period when stopping an array
+
+Sajal Gupta (1):
+      md: fix use-after-free in md_attr_store()
+
+Sanan Hasanov (1):
+      md: don't allow changing the personality of a failed array
+
+Tal Zussman (2):
+      md: remove ClearPageUptodate() from read_rdev()
+      md: free the superblock and bad block pages with __free_page()
+
+Vasiliy Kovalev (1):
+      md/raid5: reject an invalid chunk size when continuing a reshape
+
+Yingjie Wang (3):
+      md/raid5: roll back failed PPL disk additions
+      md/raid5: preserve active PPL log when removing a replacement
+      md: check major_version before indexing super_types[] in analyze_sbs()
+
+Zheng Shuhao (1):
+      md: skip superblock validation for nonpersistent arrays
+
+Zhou Minqiang (1):
+      md/raid10: fix stale bi_offset in sync_request_write()
+
+incharilla (1):
+      md: dont warn about sb update on auto read only arrays
+
+shao.mingyin@zte.com.cn (1):
+      md/raid1: drop the redundant sysfs_unlink_rdev()
+
+zhanghao (1):
+      md/raid5: fix inverted condition in rdev_set_badblocks call
+
+ MAINTAINERS            |   2 +-
+ drivers/md/dm-raid.c   |   7 ++
+ drivers/md/md-bitmap.c |   2 +-
+ drivers/md/md.c        | 265 ++++++++++++++++++++++++++++++++++++++++---------
+ drivers/md/raid1.c     |  19 +++-
+ drivers/md/raid10.c    |  18 ++--
+ drivers/md/raid5-log.h |   3 -
+ drivers/md/raid5-ppl.c |  21 ++--
+ drivers/md/raid5.c     | 169 ++++++++++++++++++++++++++-----
+ drivers/md/raid5.h     |  19 +++-
+ 10 files changed, 429 insertions(+), 96 deletions(-)
