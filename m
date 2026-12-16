@@ -1,63 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387387;
-	b=ehDaA66o2FsPH4N2C7RRiLumJCprSgWxYBFrJvMZmR6nxwCnso0398Y1aKTNi11ccDp9
-	 xHxfyTqWLfqLdfw1FAw3XO6E4bykCR1W2e2H0LapEQdCpNZIc9R8ONFomkurTlV1lc4vq
-	 LI+/A97v3iBNUAnRAkFo+hfhlvfCqfVaf4m4O7sq1ecNMzy6iqQdCDFOASXRLSwlfzWYg
-	 xTUlEKWfuDF3RK2CuM29IxtGBZDVp3YtcDwRiNxTsdY17Zehrdn4QymEK83GCJ2OE+Tz6
-	 tOmet7vJu+OPDqbh0PbZ04RcD8Ucix8RQc3St3ejCJtX3PG8c++4Vrq86W7CX6SmPIg==
+	t=1797390390;
+	b=WGGct8uVy2R6vIX9Xw+NXxKHoSo8yz3NriTLJZVqTNJmJcpbz8+c9OdCiIXGpg57WonP
+	 bBDBI/foxvP+Li1MESdY1cUPWJ4SerSezSM+D7U1DOPWUi+ZdWfUf+8ARCjIVcvZtRkw5
+	 lVUQqaOU83FB0bmu1EuHlg/bjGcZ4j/ycK4lQt4rFumqSVceMoih+0N1/JC4aa1+lfS+z
+	 jYZTfK/9JzHMcOtRCJxYq1Q3Nc1VHEUOopU+bpd+8wgUtK+ga34fI9qzgSXW+vswP8Ap5
+	 H2hnpANnACtVta1BPqcvtpDGQUPj5qH1KoLYOJCgQprQ6KnBBFpCtRFY8/LepBMHOXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387387;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=V1eSDjKerFepyp0FOD0KNbQ5LcbjGcHDeUk8aHrWC4U=;
-	b=hmaWIQjtL/qc9P3KQ2/Jb9td32wxu3Y0526HIaTRzFPVYFXGDP+10Bp6nUmImtiqGPya
-	 dJq+8Ev9JSsBSLpTJICyBle7B0UsYT6R9+rlo1ghI3m0AAU/cQ/m7c4dZrJZxLos5VRUa
-	 EB98CL+vwVVjDns75elWPdtm7XiGrDnQbk9ryRn179sBgLJWYLEhWkt8bzVkrSSVkKo4t
-	 mmUFFZKUWzZeyS6qQAykfMGHzYcisVqD8YjzeWRbercIw4jpWNJvu71XdanGQmPtBt6rC
-	 j+xvjgSHqZ0RD3snGKiTb7REnI9lyqVAl9wt7q65lcOFtkFfIjCPyAHhX/66j1frDiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390390;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=p55iKUz0jXdUAHBpPbGTBCovUQPa0CeykFLVyuBHtdY=;
+	b=oQzDs7PIdtmmEYuEwOqD7LYVRE18fQnEzsj5DWhwV+YSoWr/ntlkShsCwgoVHmUCegmF
+	 87oZ4bVfJZcgZ76lD44YguA/uSdioei2+Yp1cfmZ6SSkVDCirbBBT9WiM8LBZY2EoXHdi
+	 9yggSDKJWiRe4f/aPsECi6nnZLH3l1lLo845c0iERX1cGcVDyfOjTyTe6H/2Se2EGsK6x
+	 omLMcFcxuQwMmv5tV6c9tmQDTwytU2/Dj/AZIWmzYx7qzNbA1jKnG5f7nfAHd9mPtRCh/
+	 fdpks+OnJKtvXdzm82PeWFcwM8NCuSU/TycY/vWbeYgP/B8trCyv0YSn3OgDAia/tjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2D6C606A324;
-	Wed, 16 Dec 2026 02:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D6C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFz3G1DzTTKx;
-	Wed, 16 Dec 2026 10:16:23 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpyFx5DQzzTTKx;
-	Wed, 16 Dec 2026 10:16:21 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 69B3910721;
-	Wed, 16 Dec 2026 10:16:16 +0800 (CST)
-Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
- cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Wed, 16 Dec 2026 10:16:19 +0800
-From: Huang Shijie <huangsj@hygon.cn>
-To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
-	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
-CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
-	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
-	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
-	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
-	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
-	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
-	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v6 5/5] gfs2: convert gfs2_evict_inodes() to sb_inode_iter
-Date: Wed, 16 Dec 2026 10:16:01 +0800
-Message-ID: <20261216021601.2270609-6-huangsj@hygon.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216021601.2270609-1-huangsj@hygon.cn>
-References: <20261216021601.2270609-1-huangsj@hygon.cn>
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=GEs6OkZ4;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C97606A31D;
+	Wed, 16 Dec 2026 03:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52C97606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=GEs6OkZ4
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpzMl2JPkz5PkGj;
+	Wed, 16 Dec 2026 11:06:27 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797390387;
+	bh=p55iKUz0jXdUAHBpPbGTBCovUQPa0CeykFLVyuBHtdY=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=GEs6OkZ4kf9JMV+VYBmi6cjByAH4QVINT8Bhi7DUaMzDLOUtfu7zMklQwxKK/rndK
+	 SSctfX33aPmsdTjmyg9k262J6Ewekxar7kpspO1JiLug5cK2zSJ+vb6mjnWg+pHEzG
+	 kfQuuKMSVwQipTCv4bxjHYpJPgq/5zWtazioapRJDkjpTHWoGNoSS5e11Y3/VROUtJ
+	 /UP0U8L9cY9KVuk2UVm9dMjr8r/29sCQHUdxA5kaE0YKhAGxBZLBkle+4K1Jcqi7Od
+	 VWYhWow29eItRmcsm5YyXMvwuPc44vvAi3w/EHWPqYkyb136pc52WjHkkkFnrmQELg
+	 V9AUB0Ty1Vb1g==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl2.zte.com.cn with SMTP id 6BG36H2R022725;
+	Wed, 16 Dec 2026 11:06:17 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Wed, 16 Dec 2026 11:06:18 +0800 (CST)
+X-Zmail-TransId: 2af96b22002a1ae-de814
+X-Mailer: Zmail v1.0
+Message-ID: <20261216110618697p1u6jpEaG-dzxjNhYNY9I@zte.com.cn>
+In-Reply-To: <42d03a12-1d75-44df-8a02-1e8554d819c6@acm.org>
+References: 20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn,42d03a12-1d75-44df-8a02-1e8554d819c6@acm.org
+Date: Wed, 16 Dec 2026 11:06:18 +0800 (CST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,76 +72,29 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
- (172.23.18.114)
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <bvanassche@acm.org>
+Cc: <axboe@kernel.dk>, <linux-block@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gYmxvY2s6IHBhcnRpdGlvbnM6IGF2b2lkIG92ZXJmbG93IGluIHRoZSBlbmQtb2YtZGlzayBjaGVjaw==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BG36H2R022725
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Wed, 16 Dec 2026 11:06:27 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B220033.000/4jpzMl2JPkz5PkGj
 
-Convert gfs2_evict_inodes to sb_inode_iter.
+On 12/15/26 10:09, Bart Van Assche wrote:
+> Since this code is modified, how about caching the get_capacity(disk)
+> result instead of calling get_capacity(disk) twice? Caching the
+> get_capacity(disk) result will add protection for concurrent disk
+> capacity changes.
 
-The original code also handed out an inode which was already being
-torn down when need_resched() was set. That is not preserved: taking a
-reference on an I_FREEING inode whose count has already reached zero
-lets a second iput() run on it once the reference is dropped again.
+Agreed, I'll send v2 with the cached get_capacity(disk) result.
 
-Signed-off-by: Huang Shijie <huangsj@hygon.cn>
----
- fs/gfs2/ops_fstype.c | 29 +++++++++--------------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
-
-diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
-index 6ec47376aecf..b31271acb340 100644
---- a/fs/gfs2/ops_fstype.c
-+++ b/fs/gfs2/ops_fstype.c
-@@ -1736,37 +1736,26 @@ static int gfs2_meta_init_fs_context(struct fs_context *fc)
-  * version of evict_inodes() avoids that.
-  *
-  * Modeled after drop_pagecache_sb().
-  */
- static void gfs2_evict_inodes(struct super_block *sb)
- {
--	struct inode *inode, *toput_inode = NULL;
- 	struct gfs2_sbd *sdp = sb->s_fs_info;
-+	struct sb_inode_iter iter = {
-+		.sb = sb,
-+	};
- 
- 	set_bit(SDF_EVICTING, &sdp->sd_flags);
- 
--	spin_lock(&sb->s_inode_list_lock);
--	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
--		spin_lock(&inode->i_lock);
--		if ((inode_state_read(inode) & (I_FREEING | I_WILL_FREE | I_NEW)) &&
--		    !need_resched()) {
--			spin_unlock(&inode->i_lock);
--			continue;
--		}
--		__iget(inode);
--		spin_unlock(&inode->i_lock);
--		spin_unlock(&sb->s_inode_list_lock);
--
--		iput(toput_inode);
--		toput_inode = inode;
--
-+	/*
-+	 * Nothing to do with each inode: we only want to bounce it through
-+	 * iput() so that it is evicted while the list lock is dropped.
-+	 */
-+	while (sb_inode_iter_next(&iter))
- 		cond_resched();
--		spin_lock(&sb->s_inode_list_lock);
--	}
--	spin_unlock(&sb->s_inode_list_lock);
--	iput(toput_inode);
-+	sb_inode_iter_end(&iter);
- }
- 
- static void gfs2_kill_sb(struct super_block *sb)
- {
- 	struct gfs2_sbd *sdp = sb->s_fs_info;
- 
--- 
-2.53.0
-
-
+Thanks,
+Shao
