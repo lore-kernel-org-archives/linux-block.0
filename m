@@ -1,114 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395789;
-	b=e2grmjQ1ZKfxPpS1iIxpm4SEac9EVVTjq7iu02GgexXOPEibwWayOpKgt01AC4jd1duH
-	 hrV0gSWFYf+WWRJ15vloUKvHZOfN7vSueIt6ocZrKt6vbKWaabrcCwSpxv2DkfqYNULPM
-	 Iha/a9e014PGCGGwfiFeiqJG2CTcJgoYgvdEd5PW0XOj3q82vWUATvNnTERtsRPHfPjjT
-	 8zsZx0AKmsXlYRa7sy73dB+dc72Xp9aZC/NecD91L3jiqFmjPdQE3DC4HDFXvPgiV81A+
-	 iNsnHzkAhQJcw+P1gxxp/f7PaO/95En0DCdokBL2B6gTApr5dKBGP486ifXFl/diUkg==
+	t=1797397254;
+	b=xPJLsEtKRm/UjKXlQFrc7rtw4Mvhm9YkYE2W8AnLng+MJe3RmfNllGILt1oWNolcDbCx
+	 e+GyZ9wSf52gMYQG5ZI14/vZqRE3yDQeR0FtdDILNNEedPfsHqa2CJN49Tpm7L59iTwQL
+	 zlSPt8qcSC9SDNo+pmDRkJ86TOqMQe8CxEuMyzuEpB2DhkXdihXVhZR5DAe+QoChNy2QR
+	 t/SyCKN9iwuudLO7rjBuLsTJBgxL4ernVOCXeZHaoHL5wjgAsGQHrhyz3QGZauABsAKCs
+	 OTguEXZNA5avJk58tb1PHHOh5zu0woO+hADBaAhHP4MWqLCmbO0eEFisykx9jhwquHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
-	b=mVI7bFjg55kXZA7TEXouzLoJ8i5UTfkcA1pgEZCgR2xXSJgMs/xrU+KE7trWTTl3xJQI
-	 GoHhvamdNpzoG/3e57YEXw3Nq8y1cOvGXw+He+SwDBb4dobMQmEdGxvNfxgLsy6OjkNoK
-	 CLyJhXDI/YbdCGYIS+7FU/CgsJ8iJS27BcKC47NoQJiMm5YO2zvvDf53KFsYSeaRk+mP1
-	 fCLE3g1o8TfxYsZgW7Ut7PCHB19bivOhOURJcmSYMGv/E2OAm+7OpPZt3QWvH3nEjxzHL
-	 KhfNMTDNz0/LXSEEPFKRJe6AnKdRo/LjfTcWuPJJZRq5XdTBC/AsXtBaHNZGdRHbz9w==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=k4HZjRyodAGEJHw+SVCysK0H/u3N9CeYy2o2o+N64JE=;
+	b=vVqpLvb/2UuiILutxcNp9E4NpFQRBGdQGBvDeqCNlOdTRQkuwnOZzG16tR4L0Sw4CQ+B
+	 FTVXYJ91udKNYt5DzqfG2HQMi/nWxz/xGCFA0P5j2sXXU6p+xDUpMtFYyd3CsyzW4S9Qd
+	 U6qlhtJ4NjPNa6gh1ztaoFHQOtTOfqZqg2wSvQK7EVdBI09rx1kUTvJJMMPTtNx0kmpZO
+	 WxNIofB3PrwnQ5zMMjwRVfNqS1NjXayoVf2fngXV6Ergb91Jyl/1WezJuK+ix2kvqgFe9
+	 HFzi0/uEIOSLPpDWuGjNnJHO03iStB4IT7VLQIsEjW7OVZwUenRPm9GkzyBzZ/u4Y1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xo3PNJ6O;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gEoFIQ+;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBD8606A31D
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 04:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBD8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB583606A31D
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 05:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB583606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xo3PNJ6O
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e07f81c279so1181105b3a.1
-        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 20:36:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0gEoFIQ+
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-86611ce2fabso765295a34.0
+        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 21:00:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797395788; x=1798000588; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
-        b=Xo3PNJ6ONEMu92A+S9JYSuvnNmmaI6mAHNYVhygdI6soXGEzCq6vjARHmKllocc5sx
-         hF8jzcb1T9Y9ErTP7whz2u++5vjCWpOAAUpFn8H+hhiwCdVZA/X44y/AzWfYTLP9gK/n
-         EL8v/4a3r0fFY4e+kFRP/DOOnBYnNdyrdcs6mgRqWSRo7guPtAhkNCvNX1/Q15y7P+Vf
-         gYPgFg3IeyQwfPNMTyno3hgTNgYrNDX07jWig8ysWXP6IXDP4jsb32nGKc50o1d0D2ZD
-         aXa423C0/5Elw9/YPazaDy6UG5HUvuVm4x3smn9EFX8QrgGJGVKjIG4MkUWMNyyWZ0vc
-         UINA==
+        d=gmail.com; s=20260707; t=1797397253; x=1798002053; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k4HZjRyodAGEJHw+SVCysK0H/u3N9CeYy2o2o+N64JE=;
+        b=0gEoFIQ++wFRlnTg2BEC3yy+X6+P26wiKgvecvARdVpvhEtf5vpZo3ugzjC/5ipeVT
+         caN5uhpTGs/rzX94N/PtEQYLzcnqIDqR/DoNB1OP4U4VQVEGtFH4HBacxbNnbFduq/KH
+         JpIsp2UP3sfZc1iCR6a/neQkibQueyqRCvbSH7q3PwxtirQ+yviWrNSjIsE/0MPKKJ4Z
+         Krdf+2EYjicg+X7k2ms88SKEP5gJ88rZ5+Fqy2LNCaRv2HTrYSFQyeb05vyTrvOXg6x4
+         DJ8lerIZrnCVew6LfbefEl9KCFJP1J+fyMBx8lc0uemRM0VZ/T0e4KrqVwQuU9a8k6m4
+         qTzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797395788; x=1798000588;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
-        b=bMrCUewQSt1WC0yFoM/CcgYeIEdJCw3/u0ChHR5TbmhMVObAOWZcWEWZDKOcQH6B5j
-         /n4LDBXtElhu+t33LjWiDAGE3S5UP8irL42/mKi2S4nf8ISzo3ArR5sMZB6/0JbAHg1C
-         r0eGnA/AvDgAzqeT7i+5rqr9hb9rURNm9BYz4VUmdXikgQU9KcR20EU6NDoJTH5s83Jy
-         4gru/BJnQsh9l+ndZjTV5sUri6ZC3/PgQ8gc7M3nDgVAWsJJAVonB65Ai0cp/VoHkIC0
-         xRhJpWSEjP2qPdNPM93V2sxeJf61tSfa4nu66Ya8Dn50RrdYbaaRqZ3ezKeT8rnXIQWf
-         4S4A==
-X-Forwarded-Encrypted: i=1; AL+hErFG1SM/iSQNiJGnmfBv9tKo5HkLPPCSZQ2cifTR9dojuC/A3Kkh+ROI0l/rjY0Uxoz+7a49/pK56Z8QHg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDwAmwYpSTFoghstXhA+kTTNMCN2bmzVkOLYYLiseW+1WdsnN7
-	G4+wEj3x7Pyns7KtELDMagLT9JVr5RYSESGZkuqauT1DRfwg7ZOhP7LJ
-X-Gm-Gg: AZFdTZfGHNy1CQf9YbVSmft9tvB1KMnrizcxukP9LLyQf6LBx0vnBiPvtL3IxqYS15m
-	rTzd85seBMnJWufN0WRHzgVQyXbvnc6QnvM6v9jXbp7jXpBpMOLbzLKTDhzIQ7OclO2oH+UPV+o
-	pgTiam9/o+jc8wY7qpj6I+IjYifPEBudj40SNC3c+zoEUu+KN70wYV8Xrys031SbnNPYr6Rrzgn
-	pJjfHP1U2gux3H93ry/tlcZup9gPTrevrbdE4blNpWX4m4zZDHN/ZTPwMzHFL+ueaP0RUH33Noh
-	WjKT/2yHaCs+846yUeCGwKb4MhrGyxTydgVfiGuS+NrIZXfQN9yHmmhMje3L9CznLfJ22HUeXUx
-	+yi4x9aPhR+6ZYuX1Ttw7ikkhaWjAnlr3pQ1RXY8Mr/yhM5MdXL99mAi8EwuvjQcIWXRmfQtbX1
-	kbYLomTtozaej32If0TxyO6sSTHDEpMDKP0kuNspKapfCyR++mcV+6fYIitCFL4oFfxsex1vphc
-	KRjcfKoOQesoXEICeddHIWoq9MJx0QlYrDuKDGQza4i2k+r2rA+B47wRueMm7QQR/5MCFUzzeUX
-	+jDWlqVfaA7VDehT0quNOfMFylDRyIXUf2Sa0gfSvU3HmMimDrum++uIrw6JWuepRFCDIpE=
-X-Received: by 2002:a05:6a00:1896:b0:882:d8c4:17c9 with SMTP id d2e1a72fcca58-8f0a287d32dmr918104b3a.23.1797395788109;
-        Tue, 15 Dec 2026 20:36:28 -0800 (PST)
-Received: from hongfeng.mioffice.cn ([43.224.245.240])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a598d4fsm3715343b3a.47.2026.12.15.20.36.22
+        d=1e100.net; s=20260707; t=1797397253; x=1798002053;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=k4HZjRyodAGEJHw+SVCysK0H/u3N9CeYy2o2o+N64JE=;
+        b=O1o063H+o5MID8dsuaZvghbiF3sg3CJ/S6yR3JWodUhYrOF+PVIi3S29KGBANvBcJm
+         zF4wQzkqU8BK/KYs2ktxi46Dmbebvsk056XQEPdcok0Gho75Ix2NQAtU3itCaXnTXfYK
+         lJcBwwnV1W3yzgLCkUqAmgUB0G4QOTYnpNMi7H8xf7FIFZdUvbRH0g/85X5fDdABV/h9
+         FhtvtSl3T8kuaAQ0xeJ4lcolCgKDQ2Krq5sAVMnpgCIAW97LZkMBhgPO4tXkWneXbvCR
+         adbhzoWm2ujztSZfu2BnYQATnKKRvVSqf29ZVraMugUZSGpx0d4PYn6452XIS7nUJpmV
+         gFHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQ3W6kcFYFJOC9RZbLcgLIKriwqXk4vvhlT3VtYCOJ2ds1+X8+oTEkri2s9gY1dLYCSNGyojVu7FdctA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcGL+uuJp//IFxbWKFSKk5t2qHtZ/Z925ulh6SaW9gSyhhe6MK
+	RYx8I/NU7xvWheB6zofDdJU8n4DSTWGThHXji98P8nW6tEjq8eYI9Uq6
+X-Gm-Gg: AZFdTZeLZQH+rnlWHVHtNy5r7rE1O82I8qlukkoQSdgTHbCR6VuoeLckJSl27unn2Bn
+	8XmlwXeJDjj/zMoyWjESbC/HIOfnGPTxLdB+fv+Ii+MtvRNeeKqcQfc+MFHS2//WfzJ51jyvlN0
+	+OoUCh1vwuF1DlCPluwM7d0pO8Xe+rTply/UVBg3lOdiG3iromAPzbSrYftmRFj+px3yv/0eTV8
+	ssUeHbzRsWc0RocVdrsBZUOL6Hnn5qenuyyXHdn4TUC9PEPsmMzCbUga2QcPw2DtObCGaZUMHbg
+	YKwc5Aou31n8viTYXvjd/RPdJqSv8erhjFC/4mtsZs64y64NrSLx7vBWUtA79ZML0aP+Ox4m1Iu
+	KSntZlLFGT+pYsJSoZtCrb+Kon76CrXfoV/NtNqouYne2cdyVn3qHMaWHolI4bD9hR9ZKF7SwN8
+	smlcvr34fwOfK9V2I4Eh4MJVuERltEh/F9FmnohaqzD+XA6DqqMQCnSQv8IfL0kN8xEHBhlPTnv
+	L4mYsk8bMiZGQ1IvENcu2Cmg6AF/AcibbZQX6E4oyceYpd6eRbWdCn+MQcjBlJPQ2NfAGKWAi+c
+	+OPmdOh7XVmPNqa6KxMsWASHvkvPcdDYKSeDnAI1CLJ2f+2/flmAdV5WF/JePm5if9b7i3lePfV
+	2Zaw7QZ5rh5dULj+wpN4PT8lAQPgEgu2NbfOcCtusebtGn3pfVTiqiq+kkOO1jQ7qfj0rjhVrLq
+	3J0l8TQedyFACJGDTiECN3xXou7Il8FACxcYMF
+X-Received: by 2002:a05:6830:3483:b0:866:146c:ff85 with SMTP id 46e09a7af769-8661cf85450mr801942a34.25.1797397252831;
+        Tue, 15 Dec 2026 21:00:52 -0800 (PST)
+Received: from fedora-laptop ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm4405286a34.22.2026.12.15.21.00.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:36:27 -0800 (PST)
-From: Hongfeng Chen <chenhongfeng0212@gmail.com>
-To: Barry Song <baohua@kernel.org>
-Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Wenchao Hao <haowenchao@xiaomi.com>,
-	Wenchao Hao <haowenchao22@gmail.com>,
-	Hongfeng Chen <hongfengchen@xiaomi.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Youngjun Park <youngjun.park@lge.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
-Date: Wed, 16 Dec 2026 12:36:15 +0800
-Message-ID: <20261216043617.1294972-1-chenhongfeng0212@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com> <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+        Tue, 15 Dec 2026 21:00:52 -0800 (PST)
+Date: Wed, 16 Dec 2026 06:00:45 +0100
+From: Ming Lei <tom.leiming@gmail.com>
+To: =?iso-8859-1?Q?Fr=E9d=E9ric?= Nass <frederic.nass@clyso.com>
+Cc: Jens Axboe <axboe@kernel.dk>, "Darrick J. Wong" <djwong@kernel.org>,
+	linux-block@vger.kernel.org, regressions@lists.linux.dev,
+	stable@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org,
+	=?iso-8859-1?Q?Th=E9ophile?= Bastian <contact@tobast.fr>
+Subject: Re: [REGRESSION] block: lseek()+read() on one block device is
+ serialized across processes since c0e473a0d226
+Message-ID: <ayIa_Vy0kAsRujRX@fedora-laptop>
+References: <CAFgQXt9Z6DJ6mrkhDwbeu3Qaj7F2e2oDOre8cecNbDGjeBCmmQ@mail.gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -118,62 +105,46 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAFgQXt9Z6DJ6mrkhDwbeu3Qaj7F2e2oDOre8cecNbDGjeBCmmQ@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 4:51 AM Barry Song <baohua@kernel.org> wrote:
->
-> Having reviewed both patchsets, I think the following three patches
-> should go in first:
->
->   [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
->   [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
->   [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
->
-> Then, the remaining patches in Yosry's series:
->
->   [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool->lock
->   [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
->   [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution helper
->   [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
->   [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
->   [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
->   [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
->
-> and Hongfeng's series:
->
->   [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
->   [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
-> swap_slot_free_notify()
->   [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
->   [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
->
-> could be combined into a single series.
+Hi Frédéric,
 
-Hi Barry, Yosry,
+On Tue, Dec 15, 2026 at 11:40:08AM +0100, Frédéric Nass wrote:
+> The lock looks like a leftover from the time block_llseek() open coded
+> the f_pos update under i_mutex (before v3.11).
 
-I appreciate that. This plan works for me.
+Yes, 5d48f3a2de56 ("block_dev: switch to fixed_size_llseek()") kept the
+mutex when it removed the open coded update. I can reproduce the
+regression on v7.4-rc6, and your diff fixes it.
 
-I will combine the rest of Yosry's series with mine into one series, on
-top of the three zswap patches once Yosry resends them. Yosry's patches
-keep his authorship.
+The lock is not needed:
 
-> I noticed quite a bit of overlap between Yosry's patch 8/10
-> ("mm: zsmalloc: support batched object freeing") and Hongfeng's
-> patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
->
-> I think Hongfeng could use Yosry's implementation, perhaps with
-> a Co-developed-by tag for Hongfeng if appropriate.
+- the bdev inode size is written under bd_size_lock, and
+  blkdev_read_iter() already reads it without i_rwsem
+- generic_file_llseek_size() takes f_lock for SEEK_CUR, because bdev
+  files have no FMODE_ATOMIC_POS
+- llseek touches nothing that set_blocksize() changes
 
-Agreed. I will use Yosry's implementation for the overlapping part, and
-move the prefetch into a separate patch with its own data.
+generic_file_llseek(), ext4, xfs and btrfs take no inode lock for
+SEEK_SET/SEEK_CUR/SEEK_END either, and neither do the other
+fixed_size_llseek() callers.
 
-> As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
-> when freeing"), I think we still need more data from real-world
-> workloads. We could collect some data on Android to help decide
-> whether to keep this optimization in the series or drop it.
+Please send it as a formal patch, following
+Documentation/process/submitting-patches.rst:
 
-I will collect data on Android phones and report back before deciding
-on patch 9/10.
+- use git send-email or b4: the diff in this mail has its tabs replaced
+  by spaces and does not apply
+- add your Signed-off-by, Fixes: c0e473a0d226, Cc: stable, and
+  Reported-by: for Théophile
+- Cc Darrick and Christoph
+
+With that:
+
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
 
 Thanks,
-Hongfeng
+Ming
+
