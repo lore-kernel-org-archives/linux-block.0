@@ -1,97 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429360;
-	b=C/bEv4PyrlQnFxzCGsgmIuHddCl9wO2aJPz57LJQZQDkC1xKCaUfogMlN9s3Z6P84AW1
-	 RwFhu3waRGL5wAp0ebx42i9Or+U4oIo+NmAvp2+qUgUQJC8Nsx8WP0PqOY5JP0j5ct0Tp
-	 +yy6dJl340TsEsJehWkpo2ETR9u6P9KoqRLsGIsThSgH8iTWVhOrdjhtA6/IzLtJxpWoX
-	 zBv3sxvxirp/uVYFYi+gMIwbuohhvLwsQ/bMAAcZ8TE5E1zhxiL/igq8R7e/Yjk2mMQ+b
-	 HPTewDwGfRtP2SWSY82MNESnAyE2H29mZVN3xyfBvbG7U+ayXsLYV4+BvamLmeD71ZA==
+	t=1797433914;
+	b=4VY3n17x0LZdAd9ivj+BI7UGxPjqBJgWD9XWpHtIZKKqqECvSnMqdp/HYpdD8ebChoQu
+	 0SX0SYKpLqavxswfd+tFM2OAPlFILEKKyvT2jno2lqYcPxUFHZ7ksV89Z6ers9IKslsFQ
+	 2tqQgX01Dnv866zgrVPkzcSKtC6P7Pdb07ZLUh512aJjIFFs3FTg1HbbFnTEmZfdy2Fex
+	 OJXjDFSHvrR487Cm0YLiDBC7jdLEcDg1vfRhrQ2hCoWjb7w9CceF1FZ45nb69dzYiRxg6
+	 lONztwbzKyRH07YNtGWbDJMIXxkhUoLcj1MFqwULm1BlSyqRtiXZi8t6PuqgnHH2chA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
-	b=n7zShNWi6yCBUIs9S8bGnmGFHtloVeNO70OIIAJa2N/SJNFc2FVFpcrd0BFDDwjqxJWE
-	 Pasa7gjw4ksUgDs1R28nIWy1ww4UN4YsyyHaIZCKZvYVDRaVw3/54rEdp7t/H15UTSnyy
-	 AmYlePzbEg/nt2E0eMwMotntuEyVhdPuY2ZfCmlwHvSLQO3tvwhK74fk6H34K5Xsc+J7T
-	 V02aUiot49qA57JGdP9hQzseQSbRG2RZyNfVmcX+AZb4XPijHWeIiBMZuBfK/DZxNCXgq
-	 G9L0HrEhzNGRgpqagG7x1mynEd0ATkbvZSVZ4bX0/zo5WM8YhgkFKQvkXbvffLrwggA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433914;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
+	b=elKS3mqDvlzffFWxfjgCS0R+QQ6BgwgevREa5k9iXY6eT9W0MBeL35t0TfDyGFnu08Yw
+	 ejCcYc5XJZRTFgKEjLKo+qirXjA4OpVEsrbGHvVG1jUu5OlRCxMLsqzhO5Wgt/T8yp+Am
+	 BltjmTPQFyubko/5YjqgbQHe6zVifVeH7nxjmlu9L0JVHGcrGq5yAhyQf3TN9xLb/xqrP
+	 muR6ZqDA0AeG+usA1T037uujMd51fo/vCOa5Hg/krYAZ0ILkzi9Bt/rWuuMJTHuY9HppY
+	 MwWprKpj/MlxBKYJtx7Ebdv7vUxoWulyztGnkCahLOu37KqjjXVLhPx00OcA9u8/Qjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zG/VX+Ym";
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=kBRRkkc8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=bjoaRii9;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tDZyWbDm;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="FZg/4knV";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91791606A320
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 13:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91791606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F0D606A327;
+	Wed, 16 Dec 2026 15:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F0D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zG/VX+Ym
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02ec4e3c1so1843125ad.0
-        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 05:56:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429360; x=1798034160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
-        b=zG/VX+YmyzSfyNW77SnQMFI/DTq4QgVFGCATG6f4fmcX6Ld4KMeI9F+YbhojtOz88U
-         dOSXBAnX4rmLTlO4XRGJlwG7diqtxiuSuliNaI3ao6uqVjsVyc919ySI5yHj3KFvKX/C
-         +QvoLVr8Iv286nZ2wIx0HZRMdwT41jrQvhiw2ww3QC1NmsICGJR1zlriS6GAhJ9IJDSy
-         VQXRkdp/J7Asne3cLO4VVxcR/EZ/fDsxJutr1mKFpEQkmJ0uIuwisZW05bKnzHOads9M
-         9r2yEkFR47F1BjC0oRPgbqB+1FUAv3LV5E3EcJGHuMSQZQLDr/vS3L57jaSIrvjAdbnZ
-         u/RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429360; x=1798034160;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
-        b=cmjE5OJs6jvcC08e0uGTeNiwkw4+4ajDN0e5ajWsaAOhfpBQFiQaNebIg/NgzfuhWL
-         fd7yni0STJCou+J5tEnNUqR2x4V9hTa/V+j7cjkIWz9kpsFFr/OpxV5TjAgsDS1a3aLT
-         dmV1XZ7PqFx1M/cbiaGpcske9euJ1DtVUMxJYo4t9QIVMlatDgtaXo7CiFE6g+hMIL24
-         5YvboB8jO0mA0MYSXHKEyAv31f7aCwL20ljpuTe8ymxAjli+rdGJ2AG4RPiMyoIpRF8x
-         hdNyaV4iJ76VgXrP87T01kijdr06mLRsJfUz/stdE7oWdNxM1nopujffLWZTyOpNUSou
-         zi3A==
-X-Forwarded-Encrypted: i=1; AL+hErEPnvlj7nHW2nVxs6BElDHW4HzT/rgCD8x4RrhU5OeV+L57uE598ioJky78VzKDCIOvaEblO0w2NK/Unw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgdyniyeg8ZMZfE1s7YHohfO/SYJsJaV2P+eLPIxo7/rwUIbWk
-	iodzXROoMm2t8H3Pv5WEPfQNLrJvoq0R/Oev0RioTGayVABT6fXfFZUB
-X-Gm-Gg: AZFdTZdJtgdv4hbz/16QBpUJ/FgjJiA/BlDMeh6UqSCXapCPv7IDE0ZLhbrLi0UXs1l
-	VO55QVb4TYPJdaY8tht2mmCCBXRwvNT7hBZhSXYS8QuRNCs1Yn9T6nJpyiJuF2vrN4rXqKNL2Ov
-	xn8SEMQe9lEOynkWTfpIYH0CPv28riEDVt4wbE5OsqvsryjkNHCcEx8vAS0KeYn/IZdx1GParH4
-	i3F/StikRQTPYrZqlDIHyWBahU9BUEU3oFX5v/udsyJMHCbQ1c3xsXTMQpDh0W91n5nXkM0uUoV
-	K7iOesdQxxKgBtp+sTuLG1rXocctgtSR5LydnO3SDxadNFvRNjFKnTsNPq3JvE7KHfDZ3UB/rC7
-	/6skPq9iLXGxWXfzlAAd7goWfE4Iig90i+dwliL/8N5wbLwxWpuaFSTHzXWKZ7YVe3+RZ13mSmk
-	mT956zCbNGE2oaxRnuRxhd1otyHIQeDG9+RZ/mJwuorzxfyRjsZt/InAhNCCsOhB3HlkQ6Uo9cf
-	z3akLB9sB9uLq3rx77eEs2GgO1qNvnmHLs1aO9q/EypMOJ5PkvXLl1ioAuhrLAAjP6B/xIgKt7u
-	z1Ak/ks81zl0tlLJUj8ypimIZpbvSp0XDowNWl5SUd+FhU87DOgbnaD0kGvlxen/wbisiNUJ8DI
-	eZ+f7fA==
-X-Received: by 2002:a17:903:2cf:b0:2dd:b95a:e1db with SMTP id d9443c01a7336-2f51f245806mr40250575ad.3.1797429359774;
-        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
-Received: from lima-ssd.hitronhub.home ([104.28.255.57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e50sm48601555ad.26.2026.12.16.05.55.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] zram: set dma alignment to page size without partial I/O
-Date: Wed, 16 Dec 2026 21:55:48 +0800
-Message-ID: <20261216135548.226368-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=kBRRkkc8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=bjoaRii9;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tDZyWbDm;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FZg/4knV
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1B17B22BED;
+	Wed, 16 Dec 2026 15:11:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797433910; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
+	b=kBRRkkc8m0q7wTWN0LyQ6LUh9q2bKBtIId2Q5R/Q9sJUnFvuULVI+R8tjkS9c6X1evgNFS
+	XsXs8CQ8ejP7E/+Bt0C83COm8ZYnD3tqDNc34IxnLAt3GZ/jzZXNtwWRxD/tO3KLYiSsu5
+	R7Vbi+7Hag1uLw+vRYPdeUxt/KVEpnU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797433910;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
+	b=bjoaRii98IjxddusXAS4sCO8x7hTY0qGGXtu/YiBMjSTdF3r+hhR5OVgOL+fHDp+8IuJlF
+	0tlXU30kykBXiTCQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=tDZyWbDm;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="FZg/4knV"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797433909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
+	b=tDZyWbDmsw415i5lVnSRSTZfj8fafKTILmN760KhzatF/rnZSb3N2DIYq+sPR8PnzOALm2
+	lgxWycgzl9C1mqXffF9IIE99LVMJ4/CHOamTU2Y+D/FxtOEJ/u/5uDdRDx3qOpCN+SWoE6
+	LIR6QHSqfXfZSDqzzv7n9vRROLqRg2M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797433909;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
+	b=FZg/4knV1LnwJsKK0eU/H786xuF5lTtzFeKAYxaDy2/oTsJO5NypwLsUQu3hq6aFp9/Gc/
+	gjei5nth6NSPQvDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7E75813408;
+	Wed, 16 Dec 2026 15:11:47 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id b23fHTOqImviUAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:11:47 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 2C3F813D9C1; Wed, 16 Dec 2026 16:11:47 +0100 (CET)
+Date: Wed, 16 Dec 2026 16:11:47 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org, linux-mm@kvack.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 5/6] docs/vfs: document where flags of an open file go
+Message-ID: <v36yubiv5jvnlddhqyh27awdl4eppiaa7eecfrohlrzhvxtvww@z2kf3etipxto>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
+ <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,96 +115,127 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,lst.de,suse.cz,zeniv.linux.org.uk,gmail.com,kernel.org,kvack.org,linux-foundation.org];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 1B17B22BED
+X-Spam-Flag: NO
 
-With 4K pages, zram has no partial I/O: it reads and writes each
-bio_vec as a whole page. A write stores all of bv_page, and a read
-fills all of it, whatever bv_offset and bv_len are. The queue limits
-don't say so. The DMA alignment is the default of 511, so direct I/O
-from a buffer that starts 512 bytes into a page passes the block layer
-checks and reaches zram as bio_vecs that start or end inside a page.
-The write then succeeds and stores the wrong data, and the read
-changes memory before and after the buffer.
+On Mon 14-12-26 23:56:09, Christian Brauner wrote:
+> We keep getting requests for new FMODE_* bits for flags that have a
+> better home. Let's document where a new flag for an open file should go
+> so that FOP_* flags, internal open flags, inode and mapping flags and
+> private_data are considered first.
+> 
+> The examples are the requests we got this year: keeping the mappings
+> of a file out of the reverse mapping, telling ->atomic_open() about the
+> intent of an open, marking files that support dma-buf I/O, and the
+> directory EOF handling that ended up as FOP_DIR_EOF.
+> 
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Set the DMA alignment to the page size when there is no partial I/O,
-so that the block layer rejects such buffers.
+Two formulation changes below.
 
-Fixes: bf8d08532bc1 ("iomap: add support for dma aligned direct-io")
-Fixes: b1a000d3b8ec ("block: relax direct io memory alignment")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
----
-Reproducer, on a kernel with 4K pages:
+> diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
+> index 9ab182dbbd73..5c5df3e74cd6 100644
+> --- a/Documentation/filesystems/vfs.rst
+> +++ b/Documentation/filesystems/vfs.rst
+> @@ -1201,6 +1201,54 @@ in the filesystem eventually ends up calling the device driver open()
+>  method.
+>  
+>  
+> +Flags of an open file
+> +---------------------
+> +
+> +There are several places to keep a flag for an open file and they serve
+> +different purposes.  ``f_mode`` is a single 32 bit field that the VFS
+> +tests in hot paths and we're short of FMODE_* bits.  So before adding a
+> +new one go through these questions in order:
+> +
+> +1. Is the flag the same for every file that uses a given struct
+> +   file_operations?  Then it belongs in ``fop_flags`` as a FOP_* flag.
+> +   For example, FOP_DIR_EOF tells the VFS that a directory can be
+> +   parked at a fixed position once it was read to its end.  Whether a
+> +   file supports a feature at all can also be expressed by the
+> +   presence of a method, the way ``->init_dma_buf_io_ctx()`` does for
+> +   dma-buf I/O.  Anything that can change after the file was opened
+> +   (O_DIRECT, the layout of the file, ...) has to be checked for each
+> +   I/O anyway.
+> +
+> +2. Is the flag only needed while the file is opened, e.g., to tell
+					     ^^^ "is being opened" to
+stress this means "during the time of open(2)".
 
-  echo 64M > /sys/block/zram0/disksize
-  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
-      --direct=1 --ioengine=psync --verify=crc32c --mem_align=512 \
-      --do_verify=0
-  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
-      --direct=1 --ioengine=psync --verify=crc32c --verify_only
+> +   ``->atomic_open()`` about the intent of the open?  Then pass it down
+> +   with the open as a kernel internal open flag like __O_REGULAR and
+> +   don't keep it around for the lifetime of the file.  The internal
+> +   open flags share their bits with the O_* flags of all architectures
+> +   so we're short of them as well.
+> +
+> +3. Is the flag a property of the inode or of the mapping rather than of
+> +   the open file?  Then it belongs in the inode flags or in the flags
+> +   of the address_space.  For example, keeping the mappings of a file
+> +   out of the reverse mapping is a property of the mapping no matter
+> +   which file it was opened through.
+> +
+> +4. Is the flag private to the code that provides the file operations?
+> +   Then keep it in ``private_data``.
+> +
+> +5. Is the flag per open file and set or tested by the VFS?  Only then
+> +   does it belong in ``f_mode``.
+> +
+> +That leaves flags that are per open file and passed between other
+> +subsystems without the VFS ever looking at them, e.g., set by a
+> +filesystem and tested by io_uring.  None of the above fits those.
+> +Bring them up on linux-fsdevel before taking an FMODE_* bit for them.
+> +
+> +Flags that aren't open flags never go into ``f_flags``.  fcntl(F_GETFL)
+                     ^^^ maybe "open(2)" to stress you mean flags of that
+syscall?
 
-Before: the write succeeds, and the check fails on the first block:
-"verify: bad magic header 9f3c, wanted acca at file /dev/zram0
-offset 0, length 4096". After: the write fails with EINVAL.
+> +returns ``f_flags`` to userspace, the values of the O_* flags are uapi
+> +and differ between architectures, and fcntl(F_SETFL) changes some of
+> +the bits.
+> +
+> +
 
-Tested on arm64 with 4K pages, in a virtme-ng guest, on Linus' master:
+Otherwise this looks good. Feel free to add:
 
-- zram0 reports a dma_alignment of 511 before and 4095 after.
-- The fio test above with psync, libaio and io_uring: wrong data
-  before, EINVAL after.
-- O_DIRECT of 64 KiB from buffers 0, 4, 512 and 2048 bytes into a
-  page, written and read back. Before: 512 and 2048 write wrong data,
-  and a read into such a buffer also changes the bytes before the
-  buffer and right after it. After: 512 and 2048 get EINVAL. 0 works
-  and 4 gets EINVAL, before and after.
-- ext4 on zram: a 32 MiB buffered copy and 32 MiB of page-aligned
-  O_DIRECT read back the same, before and after.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-io_uring with registered buffers still gets through:
-__blkdev_direct_IO_async() sets a bvec iterator on the bio without
-the alignment check that bio_iov_iter_get_pages() does. That is a
-block layer issue and not part of this patch.
+								Honza
 
-With 64K pages ZRAM_PARTIAL_IO is defined, and the new initializer
-is compiled out (checked in the preprocessed zram_drv.c).
-
-Mike Snitzer posted a patch that makes zram handle such bio_vecs
-itself [1]. This one only declares the limit zram has today, as
-commit 0d92a3eaa672 ("null_blk: set dma alignment to logical block
-size") did for null_blk.
-
-[1] https://lore.kernel.org/r/20260908163448.30841-3-snitzer@kernel.org
-
-W=1 builds of drivers/block/zram/zram_drv.o with gcc for arm64 (4K
-and 64K pages) and with clang for x86_64 have no warnings.
-
-Claude Code (Claude Opus 5.5, an AI coding assistant) found this
-while looking into an nvmet bug for me, wrote this patch and this
-changelog, and ran the tests above. I reviewed them.
-
- drivers/block/zram/zram_drv.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index ab064c84b092..d8ac7c1489d7 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -3069,6 +3069,13 @@ static int zram_add(void)
- 		.physical_block_size		= PAGE_SIZE,
- 		.io_min				= PAGE_SIZE,
- 		.io_opt				= PAGE_SIZE,
-+#ifndef ZRAM_PARTIAL_IO
-+		/*
-+		 * Without partial I/O, zram reads and writes each bio_vec as a
-+		 * whole page, so its memory has to be page aligned.
-+		 */
-+		.dma_alignment			= PAGE_SIZE - 1,
-+#endif
- 		.max_hw_discard_sectors		= UINT_MAX,
- 		/*
- 		 * zram_bio_discard() will clear all logical blocks if logical
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
