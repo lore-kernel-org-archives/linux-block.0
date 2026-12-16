@@ -1,68 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444212;
-	b=bG/oL8iGcWT/lJ0Zwws91hI0AFxd+DJ0lWvg6EDw8C48nK0AnVo+03hWSNeQbJkUfCdH
-	 85caYmMiF1F9qF0JTtJXq5R3e0zn4d3Gk8GPsTw6b4rUvDorvJHcXaHOUUC2xVJJMUKGq
-	 6ZYWptCI1bK9jj4uRJ8IoZ5CuOC1fBt0ytCsQz6ImVFmiCmCJ81MIlvN8RUAMmAUTi44u
-	 QoAeTrViDWdzv15Msa8HZJP1S+SZmtGTb5A7tLQCOsnmBIFORrmPX1D1CeJmlyye6rgBT
-	 OC8POMcb6l6pNEnryggSmLdtNxw4NgrNeNNbPAddVvOmoYEnQEj9LA/lZ+aVhYK7AbQ==
+	t=1797448017;
+	b=jk9csAu55U3HI2IWEOHLFZTLeHLdbcp+OH9vZ4SnvhVjoaDget3ob5F2E6eLTUVdoYmz
+	 FnUVY2gb5CFrAHVPc9fq71Y9Qd/4CLGXZAAnr6TzySaThWwrK7vIZ//1QCxbMZeAK+qhm
+	 Arqrt/qqG1k12Ow5Hz+KIYfNyxNYizzsxPX44BLyLzHmzsLbsNEH/DfuJJFomlnLW2Kyb
+	 nlgrrjP+RB9mRZ8sTWhBNb6V+lAXN0Fp0S6OY0D534biEq1l3xsJt4QioPneCnMIbuXzW
+	 fYlSiqAWUgW9fLhxY3MvAjuvEFm8kxNYFJF+uPcOSn/XImZzSvvbWFsgMIooABgEXtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444212;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=r3zJAa7XyqIt5ThvaMyC7XNzxGB1zxddiKAj5il1Vlo=;
-	b=keFJ9pt93rje4PVt/Y9GPEWdeuk5mfhnhGLaLGnTXNg98LEK+qQruH10YosUyvND79AQ
-	 o2wQRLQEtnayK/dRHUwBrMtS5seDCjoUSI9YOncJeY+gPbaC53yOJxTHIMXo3pw3CyP7z
-	 onzEoAMbXYe2k4Zy1xrYQc9a/G73w9qud5uxJWpwU1OEkwa5MATvA6v3LdRrP79EJcfSm
-	 iSsY8dM1u9ztBbTPGPT6TyrJmoIkRErk92UdnSf+n/AEFwkHIppOsjeJ/oWUcMRbT04O0
-	 W+QfnvipVs7DXDFv3I+AWajA7Ge4ikdQ9d9uVSPTAcgwNJNT2sfKdcIbX2XFVpFijEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448017;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=Z9hdeuKFEefl8joDeAjjrFj9cmZjwcYI7xF4qFYOOSg=;
+	b=hjVrExaw2tFdTn0x2WVrV2JCrs1llUhP4RCi/3pTZCDH49mKVuG882Fw5rN1Qx9fpm/1
+	 FM4Vh43Yz/gZnqWEPF9vwEYVG4KZSO+C06L3A53oGpbYopD503vWSaT63gFoRChkSG07E
+	 Ep7BWu9NEkATdBApJgBEKNmMJR+i+4j07qjOGqxVHwhmpis16Clcab1WtAlCzj/Jk8ohM
+	 N0mPv1QcYrCJPeXCYh+Cp0kafuhBmojTFxkH1HtE67m4jycIIj+/9uKUFZ9nX0vvy46Z5
+	 +HyLqlzZj0flPYWa9nJiOd4o1k2RlJQQmItV9p3Uk2rjvAR9hC84fJ0AwCROBlegtRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl6h8Wc6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=k5OUWXKF;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5FE606A333;
-	Wed, 16 Dec 2026 18:03:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00E4606A321
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 19:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E00E4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl6h8Wc6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7701F01562;
-	Wed, 16 Dec 2026 18:03:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444212;
-	bh=r3zJAa7XyqIt5ThvaMyC7XNzxGB1zxddiKAj5il1Vlo=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=Jl6h8Wc6MtxZP/j7zCo49Z26RvHG5j20TRb+u4GSlBYzSnzUktEO2/JMD6rgbeP1q
-	 NJlRNjxxm/aI+6b9TwFWDqXQWsTclWljiRaZpIy3TCZg4V0Ic7QqRwIty8hQdqGv5e
-	 TK+2no2Pth1fvyMyYxZDYpRX4fk7f63C8QX8PSaVlqmVYhGRxlS64+D0RIWHPEOcep
-	 /6txDQm0LKLGGntoKbV8hoCHXiqeRBrQCr5zgEykWHawReq6twkyKUPiXWv1rBH0tc
-	 tBq5eKIXanJN7M35anzuj+cTCFFEi+U24oHD+x+NCQ4ALEnLcL2Eup9W73N3CGx8Jx
-	 XWgBgBy2uM6Vg==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 5AB29CE0B4D; Wed, 16 Dec 2026 10:03:32 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:03:32 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
-	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
-	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
- RCU-only fast path to bio_associate_blkg()
-Message-ID: <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <cover.1796614246.git.changfengnan@bytedance.com>
- <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
- <20261208092216.GC1809@lst.de>
- <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
- <20261211032049.455048-1-changfengnan@bytedance.com>
- <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
- <20261215090414.1567292-1-changfengnan@bytedance.com>
- <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
- <20261216072454.2659889-1-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=k5OUWXKF
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so1235988fac.3
+        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 11:06:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797448016; x=1798052816; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z9hdeuKFEefl8joDeAjjrFj9cmZjwcYI7xF4qFYOOSg=;
+        b=k5OUWXKFiH0a5p6gJL0cloaLTSHJY+tmOWDoFa3kQeM+T7bULrpjTAR9pBt7Zd2t4t
+         9YMhjULV3DE5AaEBVSoTZaznYfVh0o5Bt9zH8tAYmXjU9/35VNKfbXpVlGhxPVjmrQP1
+         mn+3ySg8wEyOCv0sRE8ELwDdeakVF1ufhE7lEypSDna/MFfHbTDDI3ZgqoIwGlZvuUyb
+         biK83J75Ci04MUSPawR/W4PAO0haBcvaZrQz2e19swrCEDvvWHmw7/28+yyRDo9GqlLy
+         EacuNUdRVvvjcfSFwWSIxVF+YkKWdvV3WzGAKRprPbOX/6ZTYXuc+eVDvtt+lBVXAlWI
+         6MlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797448016; x=1798052816;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z9hdeuKFEefl8joDeAjjrFj9cmZjwcYI7xF4qFYOOSg=;
+        b=aqlKVvHsB9TXXUhRAvOca0pUwy43U6uIjDuGq4rVNQWvFQmSqV8sPYmt/Is0fNoJLy
+         sAM2cZg56n+U5WuUZpJYLgf5qgkHm8jDziPSjG8m1bOkkG5x67kzffHCiw1/gbqO0RLh
+         GKEppMbZQ1f6m3l4lZhUGIO7yQrm/sjmTEF3fcoPCgmJQX0PhRwBkDTmX0lBeb2vJZMh
+         MDEyb6tmEw1NwgVpRd438aF6owzLe66/ZbVA3Bt+myF2HQXsRRx60mnMgY6oJuiZE21R
+         7cqydlUzFQ+TIqd8Fc5eVMB3hCCqrSPaW2H2cchTgchRwTN+AbT+8WprO7INr7qaH3w9
+         4r3w==
+X-Gm-Message-State: AB4q+uEXpiszLDVOkf9QqH1WvSrVrundnmtT7mRAdVB5lTsNwyCuTp9U
+	qmRY6ojkP3PL6r7SDx/e5oO93XMdGG3Xs9MNreB4aeNTdZunDCgSV0XJqPkAdPRgSQ4=
+X-Gm-Gg: AZFdTZeE6YBoHsfwZAlTuAPT+5ax7qSFV6joHAjnBVDN04bfIfnFi/U4DunEtwIL6XD
+	ycRqjpFoxUSrQ5dXoA4f5h8OVMEI29CLLs4NDhN/pMxhFLkZ/3gnMLkCoEOFAZOgY3FrzrbXibn
+	WdnqVX8+WNCtBZYtRR4dfMelxrC/Z0ugQowlTslqxWeImW6zga9U8QYAE67NmWvPyOckeP9hH2W
+	Rla8D4zVTAhaYQZ8PqXxtH1jVnX3J31CmnTAoqsB+ILQuO5jjtaU0krW8ztt2bwpUqPgtStkmBP
+	wtkl+E3avj2AqwfXhOTIB6zIP8mPm350qJ1iadbUqEpnmasuzMKJuA5zDxyLoAyf8dEqM/R+Fun
+	1BIYiXXslUuJgmwpAlmur9sdcapWCtKSVteemDHtLgBjsxesv1mdCLf7gMGKx8T5fbe/qLLE4bd
+	OidxkX2T4CwBvtwEUytiDg1jW04Ax5RIS6YTaHiA75QNwHENwAyjfj/l4C31pYtAvu0l5YMqJe2
+	noSmZ/e6gVTSpQ6fkuQr6oLV4sY443vc2EVi+1E0E68EqD6DN2C+t4CklFOcENKhqAY/7eJIIXp
+	RA7xIVqr8nc8ApUepbPTLrsaMUidxE9DxkAsZ9wSqfX9fqJUWAUE2ZqDQlRH9jM1QwrwFugDHV9
+	qEVgIWlyWztkCDY9q5kEpFQwPCefz1IdQd2vqaKlkK8kM3Dt6zTFgRrm1CABqJR7FY/v9
+X-Received: by 2002:a05:6871:81d6:10b0:50a:afc9:f23c with SMTP id 586e51a60fabf-50aafc9f5e9mr1251463fac.58.1797448015839;
+        Wed, 16 Dec 2026 11:06:55 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bca08b7asm5686884fac.15.2026.12.16.11.06.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:06:54 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Stefan Haberland <sth@linux.ibm.com>
+Cc: linux-block@vger.kernel.org, Jan Hoeppner <hoeppner@linux.ibm.com>, 
+ linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>, 
+ Vasily Gorbik <gor@linux.ibm.com>, Ellen McIntyre <ellen@linux.ibm.com>, 
+ Volkan Unal --suppress-cc=all <vunal@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261216163444.1812752-1-sth@linux.ibm.com>
+References: <20261216163444.1812752-1-sth@linux.ibm.com>
+Subject: Re: [PATCH 0/7] s390/dasd: FBA cleanup
+Message-Id: <179744801310.363084.10561632993948980935.b4-ty@b4>
+Date: Wed, 16 Dec 2026 12:06:53 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -72,114 +100,42 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216072454.2659889-1-changfengnan@bytedance.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Wed, Dec 16, 2026 at 07:24:54AM +0000, Fengnan Chang wrote:
-> Hi Paul,
+On Wed, 16 Dec 2026 17:34:37 +0100, Stefan Haberland wrote:
+> please apply the patch series for the upcoming merge window.
+> It applies onto your for-next branch.
 > 
-> On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
-> > On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> > > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> > > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> > > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> > > for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> > > for server deployments that are fine with non-preemptible RCU.
-> >
-> > Fair enough, and please see below for an alleged (untested) patch.
-> > As you say, the actual patch is straightforward, but it does increase
-> > RCU's Kconfig space and is also provides another way for users to mess
-> > up their kernel builds.
-> >
-> > But if this change helps real users running real workloads, and the
-> > inlining we discuss below (which does not increase RCU's Kconfig space)
-> > does not suffice, we definitely need to look into this.
+> The series contains some small improvements and cleanup for the DASD FBA
+> driver.
 > 
-> Agreed -- improving the default PREEMPT_RCU fast path via inlining
-> avoids adding another Kconfig combination, so it makes sense to look
-> at that first.
+> Ellen McIntyre (1):
+>   s390/dasd: fix coding style issues in dasd_fba.c
 > 
-> One small note on the Kconfig diff below in case it is needed later:
-> since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
-> PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
-> PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
-> "if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
-> PREEMPT_RCU).
+> [...]
 
-Good catch, thank you!
+Applied to for-7.5/block, thanks!
 
-In addition, PREEMPT_LAZY needs special handling, so please see the
-updated patch below.  I am getting a bit concerned about the amount of
-hair on this simple change.  ;-)
+[1/7] s390/dasd: fix coding style issues in dasd_fba.c
+      commit: 61458ac5e9134dbaae8c4f14c0298a7730577acf
+[2/7] s390/dasd: Add device type defines for FBA devices
+      commit: 1af8d9c1279da76c17369185f8ff122ea71f4296
+[3/7] s390/dasd: Restrict discard support to virtual DASD devices
+      commit: dbb125befe4a3980bff568ee77a1e2e97c793976
+[4/7] s390/dasd: Make FBA discard support conditional per device
+      commit: 21d704ed434715a08a75b3a26f148af62439b828
+[5/7] s390/dasd: Fix memory leak in FBA driver initialization
+      commit: 6c7ecea37194989f1bf47cd5a1551af5f659b2db
+[6/7] s390/dasd: Fix dasd_vol_info_req leak on module unload
+      commit: 12cd6854edbe4dcc3dabb6e0d4a91b944ed94b9c
+[7/7] s390/dasd: Fix off-by-one in FBA dump_sense CCW print loop
+      commit: 8fec43350b6834372b0246193694b59fa815781b
 
-> > > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-> > > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-> > > relatively low, so a few percent of per-core CPU overhead may still
-> > > matter under multi-core load.  If helpful, I can also try to get
-> > > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
-> >
-> > Here also, the big question is "will this matter to a real workload
-> > that people actually run?"  Which means that we do need measurements
-> > from real workloads.
-> >
-> > So, do people do single-core runs of these NVMe SSD workloads in real
-> > life?  If not, then we need measurements from a real-world setup.
-> 
-> Yes, we do run that pattern in production: a common setup in our
-> storage servers is one dedicated I/O thread per NVMe drive, pinned to
-> a single CPU core.  So the per-core I/O hot path overhead directly
-> translates to per-drive IOPS / CPU efficiency in real deployments,
-> even though the overall server is an SMP system with multiple drives.
+Best regards,
+-- 
+Jens Axboe
 
-OK, so this is real.  I was afraid of that.  ;-)
 
-> > Assuming we get (or already have) hard data justifying this change from
-> > real-world workloads, would you like to implement this?  Or would you
-> > prefer that I do so?
-> 
-> I'm not familiar enough with RCU internals and I have other work on my
-> plate at the moment, so I would prefer that you implement it.  If you
-> put together a patch (or prototype) for inlining __rcu_read_lock() and
-> __rcu_read_unlock(), I'd be happy to test it on our NVMe storage
-> workloads and report back the end-to-end numbers.  If needed, I can
-> also run tests closer to real-world storage workloads rather than just
-> raw t/io_uring.
 
-I will put something together, and I thank you very much in advance
-for the testing.  I am thinking of using __no_caller_saved_registers
-for any called functions in order to reduce code size due to inlining.
-Or do the barrier() calls make that pointless?
-
-							Thanx, Paul
-
-------------------------------------------------------------------------
-
-diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
-index b413ac69f3125..79cdf53060f58 100644
---- a/kernel/rcu/Kconfig
-+++ b/kernel/rcu/Kconfig
-@@ -17,8 +17,8 @@ config TREE_RCU
- 	  smaller systems.
- 
- config PREEMPT_RCU
--	bool
--	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)
-+	bool "Force preemptible RCU" if RCU_EXPERT && !PREEMPT_RT && !PREEMPT_LAZY
-+	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC) && !PREEMPT_LAZY
- 	select TREE_RCU
- 	help
- 	  This option selects the RCU implementation that is
-@@ -27,7 +27,11 @@ config PREEMPT_RCU
- 	  is also required.  It also scales down nicely to
- 	  smaller systems.
- 
--	  Select this option if you are unsure.
-+	  Manual control of this Kconfig option allows users to build
-+	  kernels with PREEMPT_DYNAMIC, but also with the lower-cost
-+	  (but higher-latency) RCU readers from !PREEMPT_RCU.
-+
-+	  Take the default if you are unsure.
- 
- config TINY_RCU
- 	bool
