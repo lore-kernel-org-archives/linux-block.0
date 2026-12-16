@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458321;
-	b=wHsDnTRDx2X1k3ObGGk4bSMA0l2PNFg1GHWy6s+4JQ+MpmQ0PcNmTw1mKRSyJ1N0kfY+
-	 PtJtcEV/BuhoPtl+4t1RfIdwHvqDxMabUMIZABmDJia13WqfHqldLeoLmntfbqggVsINy
-	 6cXVxun5xXFMsiE8jDBoL6PtpyNn610T9GIXL+mOGuW69mU7QbSu9lr4t5HtPzYD21Uy9
-	 Odc8bDAtqVCScazGptb7t8uk6zP95sVYC28+OnbCW0AOacMC0WK3aBSJewRJ7W4fFNp2s
-	 gLLcv7NaAZNaNPZ+/gZcA7gPgjJ89DN5dK5L5u7fhNvwM+HtrIi9JFaBMbkgnq4iYzQ==
+	t=1797458322;
+	b=xru+YCm05aND60VllKTeKatVpFb2RFrgVqs3JMTlT6/+rbZnM4zwoF1IQsn5Azf5/M3U
+	 xyHFtCNHJqTZCYUDbxsTX0sYtjpXhRk8yOM1VinV01aBW27yU2j7iatajguT1ncRnjTE9
+	 H/YCYZrktSzrR7piUSwbselYnIuMafSGKGMJUVnLxwHty0eYLV2irVFTzHuV3+RAkwta0
+	 NQw36ZOoGeXspB8sWOjLlI6STkM5Gh874Xt4+83QzD5rYQ//14tryZy5W8b2XEXdZXqkB
+	 HvPZ4Eouvm9mhIf5Vu9wGERAOGcjkxGFR0y09I64KiJtPqYR3XXBQQVMw2xCRmQcE/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458322;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ovc9TE1RlKvItlI8jxN0Sr2itQEt2Bq61zE2ZTrhdqM=;
-	b=iD44o3CpfNVvYnkNq1oM3+QVvYTYOHnUUEOIx9bN7pStzSQ5vwiJoZ+kwc7xhNKJiOcs
-	 DrtL38HZzX6p1M1RXnvo0XHNO9H7N2RF+rE9mFt6JNC14qQ9iSH0BAKEKcjYcpvtOSCZy
-	 A+tImscV+dH+0Q0uwIGgeOExtx1PaO/6B8I31aBKBovzZYtK/zuRMrz+/gku9umZN9LM4
-	 02OrAGEGNOHS01vTstH7WDHk6IYmAFUVdIiFrzfITfeOO2hHa0iYoenQbDHJb6I6eEujL
-	 ELMikQI3/XRu4CwYQ+pUVAjf8IBL5t+j69QiDyM5nB6w1NSNhje4Ujn+Qgl4+tE6i2A==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2berJ/9eO2GqCUJIbV4kcGb3XtxPVJczLBTqZXatbfo=;
+	b=Ufm6IyObB3GodMxiji2TCx4jfDFYygI6wJ4uzA1Yd8lOkoql7ZhwsWdAZ777N5HF2GjG
+	 y3WxgUoFcCCE5LzzLyc2pQ8sSMVY4FwwCP//7yAvCVv9X0ad9YCYnC/KVq3qeCGStc+IM
+	 vFOauZsTtpBZHLFiPWwuDp0hmYUbpgcX18ETsQPzpzhbqZXjS8QUlCeYD0lzfcUDhkF4z
+	 slvF0T6cYD54OVPIHqqygRnP94UN4shas95t3sOF56BG1GweuR3OdZRcrl9/vmyv44XLU
+	 CK8TU9iPdYJRM1U/uw06+yjjnWXfEn857yBjDf1+V1mqmMqAEtyH2Tj+8MPMJbxSRMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hb6eBxPm;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrP4KbsR;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF8D606A320;
-	Wed, 16 Dec 2026 21:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF8D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD29F606A324;
+	Wed, 16 Dec 2026 21:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD29F606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hb6eBxPm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LrP4KbsR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797458321; x=1828994321;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Ovc9TE1RlKvItlI8jxN0Sr2itQEt2Bq61zE2ZTrhdqM=;
-  b=hb6eBxPm00xN47GfTuDBCAMYfiyy2b6un6NJq0zHLg7AubsfxOBXbx5J
-   fGQCSVL95PRfjYxC7CB6AFm7Ue/rZK4tWJmEWfbPRKChSitugHy4JBIcF
-   NUHzhrYssNRQfZU4hilcV0FR9ah8RMlpqwFJ7crdE5ohdLZttvRDJpJNk
-   aIpjY44vEDFNX4J1srVVd4lLlKI8mCFQGfG18NhMX5pnhVh/85ED2+hYW
-   +3f1+rZFfgVQ8N/6kimeo2AEnIQPSbE9B+xnP4f60oZ+MSK34UEXr9wMM
-   j6lCehWFNTUpzaOOWZtAIg+isW/3nGCz+QLugNunuTbuYW3q3AGhKfqCA
+  t=1797458322; x=1828994322;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=2berJ/9eO2GqCUJIbV4kcGb3XtxPVJczLBTqZXatbfo=;
+  b=LrP4KbsRioe5sXFn0ETGMZYuQGBt4YAXy08RLybiXV4VN3PJVpubobj5
+   /059KpVr5/y+16C5abn42gCENIV65w4q/qnZW3tT2+98oI3o8rfrBRXyI
+   4r6Kq7uhHvfVCtB8Lk6z990Ajb2gsMiasi5kGzvuRTrNmd+DtO8Do46dt
+   zxQPm5qa9JYkn5CiYSom7PZYDuH/L5gv123YPTtApAN+zFXfJcqbHlY+u
+   aoVeNSp5FwfXN5b08k1WsM94Urk4AHF36bpRDp0pDKL0rjaj5MauuxK0J
+   Iv07Zfs/inSOYlr8wlUXEBKh7fwWZc6j8dL0rC2FDEn0j3y17o5lr4fIn
    Q==;
-X-CSE-ConnectionGUID: o1rk/Z3nTdKavPMy34pfqg==
-X-CSE-MsgGUID: i0lM3vTFQlCEbmB07hK9pQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6569627"
+X-CSE-ConnectionGUID: nYKmfsxpSzuBXuEclJZgPA==
+X-CSE-MsgGUID: sewAg2InRA6lTacHCVLjww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6569632"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6569627"
+   d="scan'208";a="6569632"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
   by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:58:40 -0800
-X-CSE-ConnectionGUID: ckpXyFnRSaaj29NzZQ0Oig==
-X-CSE-MsgGUID: i+0kXT1IQIihQ37Rzd8/jQ==
+X-CSE-ConnectionGUID: x0S5ETvLQrCsoivM41p2+g==
+X-CSE-MsgGUID: aiNOP4eFS/ms2OyBjCgW6Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17236942"
+   d="scan'208";a="17236945"
 Received: from dut4463arlhx.fm.intel.com ([10.105.10.112])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:58:40 -0800
 From: Stuart Summers <stuart.summers@intel.com>
@@ -76,10 +77,12 @@ Cc: intel-xe@lists.freedesktop.org,
 	matthew.d.roper@intel.com,
 	matthew.brost@intel.com,
 	Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 0/3] Work around 52-bit limitation in CRI media
-Date: Wed, 16 Dec 2026 21:58:37 +0000
-Message-ID: <20261216215837.89235-5-stuart.summers@intel.com>
+Subject: [PATCH 1/3] drm/xe: Only set up media interrupts on the primary GT when media exists
+Date: Wed, 16 Dec 2026 21:58:38 +0000
+Message-ID: <20261216215837.89235-6-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216215837.89235-5-stuart.summers@intel.com>
+References: <20261216215837.89235-5-stuart.summers@intel.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,130 +94,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Casting a bit of a wide net on the review here since this workaround
-is now touching a few things in the IOMMU subsystem. More details
-on the overall series below. Let me know if there are any questions
-or concerns here.
+Media can be disabled with configfs which causes the media version
+to show 0. This media version is checked when setting up the interrupts
+for platforms that integrate the media into the primary GT.
 
-Previous revision is here: https://patchwork.freedesktop.org/series/181705/
+Split the HECI/GSCFI (which sit on the primary GT) out and add an
+explicit non-zero media GMDID check here.
 
-Individual commits have the detail of the workaround. Essentially
-we are now disabling media by default on CRI devices to give a more
-consistent user experience given that media can only be used in
-specific configurations. To enable, there is certain criteria
-that must be met, but essentially this means host addresses above
-46 bits must be translated down to within 46 bits before being
-sent into the media IP. Compute GT address width is kept at 52 bits
-where possible. If the KMD cannot guarantee this, media is disabled.
+Fixes: 3e29c149b3d8 ("drm/xe: Replace xe_gt_irq_postinstall with xe_irq_enable_hwe")
+Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+Reviewed-by: Matt Roper <matthew.d.roper@intel.com>
+---
+ drivers/gpu/drm/xe/xe_irq.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-Where the IOMMU comes in to play here, we are relying on the IOMMU
-to translate down to 46 bits for us and determining this with
-use_dma_iommu(). Sashiko correctly called out that we can
-hit a p2p case where a device with higher than 46 bits can be
-added to the same PCI switch and the p2pdma sg list imported
-in a device driver can forward an address that is essentially
-invalid for the peer device.
-
-I'm doing two things to solve this here - the first is in the
-xe driver, in our sg buffer object allocation, I'm walking the
-list and ensuring everything requested fits. This will at least
-allow the device to work here. Then in a separate patch I'm adding
-similar functionality to the p2pdma driver itself to prevent
-forwarding these addresses (top patch in the series). This is
-where I'm hoping to get feedback.
-
-I'm hoping we can merge these first two patches early if there is
-concern about the approach in p2pdma and I'll follow up with the
-core subsystem separately. This also will allow us to more easily
-add these changes to the various backport kernels supported for
-CRI.
-
-I tested this on a Xeon based CRI that was seeing the original
-issue and confirmed this is no longer present with the workaround
-and the appropriate changes in the IFWI.
-
-The series overall was codeveloped with claude opus 5.5.
-
-v2: Addressed the review feedback from Rodrigo and Sashiko.
-    I decided to go with an upleveled macro for the architecture
-    physical limit.
-    Using the GMD ID instead of the media_gt structure to
-    determine media presence now.
-    Moved a few of the logs from xe_info to xe_dbg. I had
-    them mistakenly as info for debugging, but no need to
-    spam here.
-    I didn't remove the module parameter for now. I know
-    there is still some ongoing discussion there. I'd like
-    to conclude on that before making any changes.
-    Retested all the basic cases here on a 52-bit system
-    that was previously hitting the issue and it isn't
-    reproducible.
-v3: Address more review feedback from Rodrigo and Sashiko.
-    For the max physical address, I'm using iomem_resource.end
-    and checking for the encryption bits now as recommended
-    by Sashiko. This should ensure we are covered here over
-    the previous macro.
-    Handle the invalid parameter flag from the gfsp response
-    message.
-    Still keeping the module parameter while that discussion
-    concludes on the first series revision...
-v4: More sashiko feedback addressed.
-    Dropped the modparam patch after some internal discussion.
-    This required moving the configfs for the gt_types_allowed
-    around a bit to support the CRI defaults.
-v5: Address more sashiko review feedback:
-    - Send ATS disable on teardown to re-enable media so it
-      doesn't get stuck behind an SBR.
-    - Reorder some of the error logging so it shows up consistently
-      on VF and PF.
-    - Send media disable on every resume now just to simplify the
-      code without the need for extra documentation on the expected
-      FW/HW behavior.
-v6: More sashiko feedback... The most interesting change here is
-    a move to use the use_dma_iommu() function over the previous
-    "device uses the IOMMU" check. The main reason I was avoiding
-    this previously is because of a worry about using an inline
-    function from the iommu driver, even though it is available
-    from the header. I don't think the corner cases Sashiko was
-    bringing up were really valid for CRI, but just to avoid
-    those cases in the potential future we do need them, going
-    with this approach for now.
-v7: Use the correct WA number and split the change for MEDIA_VER == 0
-    from the engine fuse check into it's own patch.
-    Also now send the media ATS disable system controller message
-    on teardown for a best effort to re-enable media for the next
-    driver load.
-v8: Cover case where a device on the same PCI switch has a higher
-    address width than 46 bits.
-
-Stuart Summers (3):
-  drm/xe: Only set up media interrupts on the primary GT when media
-    exists
-  drm/xe: Work around media 52-bit limitation on CRI
-  PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
-
- block/blk-mq-dma.c                            |  16 +-
- drivers/dma-buf/dma-buf-mapping.c             |   9 +-
- drivers/gpu/drm/xe/xe_bo.c                    |  36 +++
- drivers/gpu/drm/xe/xe_configfs.c              |  59 +++-
- drivers/gpu/drm/xe/xe_configfs.h              |   4 +-
- drivers/gpu/drm/xe/xe_device.c                |  26 ++
- drivers/gpu/drm/xe/xe_device.h                |   1 +
- drivers/gpu/drm/xe/xe_device_types.h          |   2 +
- drivers/gpu/drm/xe/xe_device_wa_oob.rules     |   1 +
- drivers/gpu/drm/xe/xe_irq.c                   |  26 +-
- drivers/gpu/drm/xe/xe_pci.c                   | 100 ++++++-
- drivers/gpu/drm/xe/xe_pm.c                    |  17 +-
- drivers/gpu/drm/xe/xe_sysctrl.c               | 251 ++++++++++++++++++
- drivers/gpu/drm/xe/xe_sysctrl.h               |   3 +
- drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  35 +++
- drivers/gpu/drm/xe/xe_sysctrl_types.h         |   6 +
- drivers/iommu/dma-iommu.c                     |  16 +-
- include/linux/pci-p2pdma.h                    |  19 +-
- kernel/dma/direct.c                           |   6 +-
- mm/hmm.c                                      |   6 +-
- 20 files changed, 588 insertions(+), 51 deletions(-)
-
+diff --git a/drivers/gpu/drm/xe/xe_irq.c b/drivers/gpu/drm/xe/xe_irq.c
+index 187140965e93..5d7c98e2cf7a 100644
+--- a/drivers/gpu/drm/xe/xe_irq.c
++++ b/drivers/gpu/drm/xe/xe_irq.c
+@@ -211,7 +211,11 @@ void xe_irq_enable_hwe(struct xe_gt *gt)
+ 			xe_mmio_write32(mmio, CCS2_CCS3_INTR_MASK, val);
+ 	}
+ 
+-	if (xe_gt_is_media_type(gt) || MEDIA_VER(xe) < 13) {
++	/*
++	 * Media engines are on the primary GT before Xe_LPM+.  MEDIA_VER is 0
++	 * when there is no media at all, including when it is disabled.
++	 */
++	if (xe_gt_is_media_type(gt) || (MEDIA_VER(xe) && MEDIA_VER(xe) < 13)) {
+ 		u32 vcs_fuse_mask = xe_hw_engine_mask_per_class(gt, XE_ENGINE_CLASS_VIDEO_DECODE);
+ 		u32 vecs_fuse_mask = xe_hw_engine_mask_per_class(gt, XE_ENGINE_CLASS_VIDEO_ENHANCE);
+ 		u32 other_fuse_mask = xe_hw_engine_mask_per_class(gt, XE_ENGINE_CLASS_OTHER);
+@@ -247,16 +251,7 @@ void xe_irq_enable_hwe(struct xe_gt *gt)
+ 		if (other_fuse_mask) {
+ 			gsc_mask = common_mask | GSC_ER_COMPLETE;
+ 			heci_mask = GSC_IRQ_INTF(1);
+-		} else if (xe->info.has_heci_gscfi) {
+-			gsc_mask = GSC_IRQ_INTF(1);
+-		}
+-
+-		if (gsc_mask) {
+-			xe_mmio_write32(mmio, GUNIT_GSC_INTR_ENABLE, gsc_mask | heci_mask);
+-			xe_mmio_write32(mmio, GUNIT_GSC_INTR_MASK, ~gsc_mask);
+ 		}
+-		if (heci_mask)
+-			xe_mmio_write32(mmio, HECI2_RSVD_INTR_MASK, ~(heci_mask << 16));
+ 
+ 		if (xe_pxp_is_supported(xe)) {
+ 			u32 kcr_mask = KCR_PXP_STATE_TERMINATED_INTERRUPT |
+@@ -267,6 +262,17 @@ void xe_irq_enable_hwe(struct xe_gt *gt)
+ 			xe_mmio_write32(mmio, CRYPTO_RSVD_INTR_MASK, ~(kcr_mask << 16));
+ 		}
+ 	}
++
++	/* HECI GSCFI is on the primary GT, even on platforms without media */
++	if (!gsc_mask && xe_gt_is_main_type(gt) && xe->info.has_heci_gscfi)
++		gsc_mask = GSC_IRQ_INTF(1);
++
++	if (gsc_mask) {
++		xe_mmio_write32(mmio, GUNIT_GSC_INTR_ENABLE, gsc_mask | heci_mask);
++		xe_mmio_write32(mmio, GUNIT_GSC_INTR_MASK, ~gsc_mask);
++	}
++	if (heci_mask)
++		xe_mmio_write32(mmio, HECI2_RSVD_INTR_MASK, ~(heci_mask << 16));
+ }
+ 
+ static u32
 -- 
 2.43.0
 
