@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418152;
-	b=uJU16YzT5UUxRTze4lvdfOvDbyQMUy3mN1Rk4dWWIewlnJNzET8FD+dR5X+Z5z+3Z0ox
-	 +qqdx/sDrfjGruNIFuXvBlZWnNEVXGwY7s6NDhYEazTGlsIN/mguYpBJQ4EL+S8bhSQS4
-	 gu9njgKbeuKygHvkd1FvgSjhaMkEDGo7AAmhmaC+MrEwPjEP7zUSNcvNaU2EjbkbCRwXq
-	 878FAp0hig6YauxbhWtuGVZ/quAuNLqci3OXatx/CYxZWZEbLo/RkT+zfQ3DT7lwWNmr9
-	 DaTTwLAs/Rjj1lUdxYMrVlzhgD7tPSnQqhRU799RrH9YsCMUuJOF6jqyo9T4bBntMEg==
+	t=1797418153;
+	b=U+HlsLRoaaEm86moj9twTYZ1j1F0M0qpwOPNZnVqYjVM9cJNlZukzzuzwImBUWIGV6ec
+	 WHCcf6DAuYw91XfSUAlUVuSxBSRxdiIBFcROcXfE7A9kgFKb53YpDJqNXw24HoO6hwF1f
+	 f0JpHjvnLIREVk5LZ/YerIQyNTv21BBkbXNNBpGExWpAIxTB40Nzih0KJTtQpAHf6gwTl
+	 Snqtjlq/9H/6DOTSvqcZxQasJMH20PsG6aVeGhDlkzMon3GrCNPpba6RYHgVGCSrHC8HI
+	 MpJE6lWaVZzC9/SI0O8ne4iTYVZcyUpU3OLauRaDn1PduPJlIUndOJw8fm3oFKx1XhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418153;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GI2KOX/IHIQpfmo05OZtT4yLWPDWBD/8WZJu1uVdOdk=;
-	b=E/PQuz2bc7+M8ju/avwxN+0QVflz1z0xrBnivRsyL3JyKc7Ape2RWRmU/2fraSyRpjQh
-	 3zeoq90lIK81mVaY749de4kK7tSRJ0L9rXsCuM8kNKpQLg+vsmkC8H51wDyXa3DYBEjv0
-	 CfP/59dcEiNPjdazh2HVsEBbrnPxKFRrvUpg0qL9OSjGjP21drqWG0s5YanRmW8ekv5oK
-	 xL++zMvh6Ra3Xfg/qOt5aTVEo+lzr9+QlwCZPKyDOKsHLgxykjWGalpEYTWzoWu/aUZoq
-	 XZyAAgcbkbgo+69rYtvmqgIefHFVXhlvOYO/kE7V7JG6+sASU/iBQn0yq6YB8WcZZYA==
+	bh=SCEac6pAow8r3W8Sp6ijRQTqMIs3ceD2tsY+nWBTrF0=;
+	b=TMuhkA4k5rsnvKcRZ0Xd+9Q94qFVP7Mt09pNXEd+2mVHHcby7RexK1AjO3g7PMZ/Sth2
+	 J7mAYNqIEfStQJdNiv9+fGXbQUmaVB02Np3AtHMQ25Vpe272r7MNCTWkINHPlsR+Z0Ya8
+	 Z8R2EpkfHWZ9jUZ7HDT4LrsIvv13XDlV9NlD9FrrwZVRdj+tdpGfLnbBmUSUoyAY7q1P0
+	 jA6V43QfRk03ChzNV1QgLAQNc8O8mSjPUKbIW5tVAm2HNb8n62nHFTyUVkWe8Q3L+zVt1
+	 XHjaDDx/ymoIZsGUACUzTWEGAXO8EJi0AvjZRB+0iXWgRdbc5JZztwEzssRaGmetWqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=SRedmjY6;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=IVIT1pzg;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9458606A327
-	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 10:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9458606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F04B606A680
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 10:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F04B606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=SRedmjY6
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eb52069387so1347f8f.2
-        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 02:49:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=IVIT1pzg
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a3ac4ac65bso144298f8f.2
+        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 02:49:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797418150; x=1798022950; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797418151; x=1798022951; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GI2KOX/IHIQpfmo05OZtT4yLWPDWBD/8WZJu1uVdOdk=;
-        b=SRedmjY6R8KKWuLTlo10gfekmo8/gEICIc1zUIR3IgULvMRwrIzfHhZ3F3f9tJcFU9
-         InMxn5paMr5TAJ9o4CCk8duehJXzehUFLImS7Be+0FmtYg/xb6pCG9Iw7P4wFg+79RfZ
-         LvudU0yNyj06gMI3x5igMjN4Wp0Y6LY9OASrnXZs7hZEVahnk6WikA8fuitXWAvzbLzj
-         v272n4na27F++HE3ARPvMq6pI+C9npKvtQIOGASqIG2vr3apbkcrBOihsOI/OmmgyfdE
-         JXwL1mHQlATaA8D+AKRjhAFwikmR2AZfRmD/7V/DK5oIEXMjmj+MZL7WBv939ovw7bqH
-         bjJw==
+        bh=SCEac6pAow8r3W8Sp6ijRQTqMIs3ceD2tsY+nWBTrF0=;
+        b=IVIT1pzgoRoDmyLoZxZWdgkWjBFYOXKmyIKWWXdBVGDBRvktqzust32VKc/MfwSjxl
+         wHhEDSWpPMYvdx94/Fjtk0351EWeMXAbHLwdwIYsa+ZxJPgXl2FluqcGZvan+xB4UIuU
+         tSh8QMuyHBO11zadH+Hgnnf06oW20/Vh1P6f9/IUoBHOWSxwx55hjZarLhQMk0Y7Wjsz
+         BeGI3/UaKEEYotgbq27fGPLAq88rL45PtKwkB7rbIkjlaXrc2Ugm33xLMHdbdslSP0v1
+         kU9ZQbFZ05QgWxxDkF4R/X/Lz8y4ybBBcWgmak2EkRmeEKbhcAQW0UyaiH/gNrMBOPtT
+         Lu4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418150; x=1798022950;
+        d=1e100.net; s=20260707; t=1797418151; x=1798022951;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GI2KOX/IHIQpfmo05OZtT4yLWPDWBD/8WZJu1uVdOdk=;
-        b=F8dqRPe5icDNRomNnEjJl0/37Uo/nLtmUgKwENJY0xfRYXlr96EreO8WpyH2GZq9Z0
-         AaYphcBepW067Aosq12Ow6J7h20NjKbDi8QlZa6zZN0HyiAhtq3jlPyNh6w/syXcNnMg
-         BGT6XADIdQ9h4vnzaxjV8u44fz/N45NGUO1IzHpvD+rsn7ZzUEsrUKJF/NXJEpuBwtPf
-         js5mtmq/OaG+F5+rUPaSuNA5wSEsMl69vmkntNTDnshs0LBWkzJmSVhatovFK0l8ugK1
-         eR8DNbWtDGOmnFT+ApnUC2RBOSuUw7RAzGaRlL/6N6QJaYqrkfMhmjf4LIr3Zki0unwc
-         DHUQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZVTfU99DP1pMrFOnL/qTH/FAtGqzTzVwUQSJIIUXNtvMjJhnpmmnlL6QGCzv65KwkFd+0bIYvVyMTpQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uENoC2fEBg6bQ+Vy7cvI+2HO51aGnGJG9CAjkM6g35ob2zDnkcS
-	NdIz2fPSFzFPhKy6VGbg1F/nYOKt2a8BwB1NX6G8Uf6KzWrXhdaIObuDLbxsFZKgj5M=
-X-Gm-Gg: AZFdTZdUJ56cjNmXuFHuZnYtCmdGr4GSDiIahvJeriz6vFGtXLhLXg2w9ns1kYtUcRv
-	/0AJdeCdvlTO12ml//9n5dGBO05oh5pfqYmxQA8ZMrLIRj5msTE1j0a1tBNdjuhLZbIU/3GB1Pq
-	E98CKEmyr9xcrjSGNWzs6S+KkUZYujW+dDU2SaUOCP8drWM/jZohA+DuPOVP/hBpsL0XCV+H5Ld
-	yW8lnKYqoD/bE7S6wKSjmYEQqLguDCrRadxIyMJpIb+thtHSPu1IHKoMeXNvDhKKRU0cVEiuMF2
-	hzWmAzGaAaGuffvBWRImQHn7DZCyhM9MvP+7roKUOA8KXKQjCxryEBE70oFn52FqK5nWOhhLgdT
-	HBa18EQhkIfSr+BfUTnEQVqXAJVooN9aCNXbNuc9Uzw3Qlrzi3fEq1NrKPPIGNaQvW7lp7ClcmJ
-	FFZ1c+dU7hc9Azd26F2pSAL4XMSFdZffB1qryofdNae8F+2VdQJ299FrU/jwusc25b5K6+49dPl
-	4xEdtSYZy6oY8q8VKFW9m93CdSh0aItsmNQcND58WV6TvaCr+WsIbotYNy3vimYh+CenGlMBgsx
-	aZ7vnwRJde+1EEvZJbPBX4cnv2L4fjbCMDdFQfSXPMXNqO1vCm7gQTKcCmRTwZPf/ks+sUSdAaQ
-	CB5JkA4ZQWvUD7PqDkVn3
-X-Received: by 2002:a05:6000:2b84:b0:4eb:424c:e37b with SMTP id ffacd0b85a97d-4eb424ce49emr330105f8f.3.1797418150104;
+        bh=SCEac6pAow8r3W8Sp6ijRQTqMIs3ceD2tsY+nWBTrF0=;
+        b=IeidybDvW6zprv5TDAANMcPnQwkC/FkHrX9aplvCt+EFrxjKzCGPEhcbs6SpG9lAqi
+         198NZL2kRP7OifEYYC4GGaSF7J2v54z6zYJ42kFa64mfJAXx6+60gYCEPnDCoWC58Wsa
+         rWvBEFTTx7RoB18cxSDgdPGbYPxQs4NOnsXEUjWarforeI4ylENG9W7BfNuQ9bKZUoPl
+         dFhi4BMiBBUhn0QUT8kGQHkj3QkvBvutYw7VWcZBF8vjWZF4cbDccDxsolUWwsX2srVG
+         8fb1APzKw5kuDd2g85Iu58kafqjl+BTFSbqgzJXDgC/tjDbtEXlJcV3WHGZjD3YhGZ6C
+         ne0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHQH4am1ODXjLG3PB//5OX7qwpdcKN4Kq5aaow1Gf+bM/FFjtdm2BuBPVu4KzbyTgOFpXk1eNbKFrBv9g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxGwk/JrOPZIXggtIEqmQJpcE34wTkfwyf+8dOTmrdmm2c7lmk
+	Mbbl3Z1Do5iO7+PlM/xNdQ49njv7bCVCKsqzb7gRjYFLmS4Ju3srGROZNnHzwv8Xb4I=
+X-Gm-Gg: AZFdTZc4puJEarKIP34KMUerh4Qh66gT1RcOySj+s5A+a979bK+VP+iMto8J8Nq2Pun
+	WZ/Bi3Y4dHIsjzum3S0i0tl198e0fEY1qDRZj2cnC4MokIU8nRL/T7ThbMfy0umHdsT6dCNmUX8
+	GOyD/39KV0LX6kDu/kEOFlht1gXL12QkZ9D4z+8p2+HEiRnoBrEDbY2qI/UimhjgbzNOY+x7jsI
+	IXTrhWCPRiXBupZm9LM6JCEfbTwTxgV6UefhOjC9ofSFkzqy6DSqaOx+vm2ChyJSfNCDUossDAn
+	7eSdPbu3T6lxW/OxYRKb3Haba93N1e6FJIo6xkGQxTDy2+MZkXG68EcvIeBHlmc7O7lB3UheQPp
+	3TaiISOWuoFK892QMGrMtLsIGq9SU4x4wKlzdBFyUXAlrHgloDU41T3hjHgVYJw/FSRJK1UTa8N
+	/vIuKVWSxbnF9EMyu+Ja+7DBp9UMB9Oo6iFoj/906u91xuDPTtmR5Q9dEDzblqmGsdHzM80/DkI
+	fLHNFIX3k8CgWtoFaMbLyhvSIffFLyH3Rr2TfpvfLe8Zor0SYxsFVD75MLB6dj4AX+of+kSCWDu
+	S5M8nQcKvz/B8vAVO/mL0h/1/UIAmncdyxhTvmGaVcqQUwQHnEYBkQtsYDITcR1H7cQLGb1DDej
+	9gPrSv2pWJYr5ftabv/g=
+X-Received: by 2002:a05:6000:2c0a:b0:4e8:fa8c:7b75 with SMTP id ffacd0b85a97d-4ea5c6fd08cmr4142129f8f.5.1797418150756;
         Wed, 16 Dec 2026 02:49:10 -0800 (PST)
 Received: from jwang-ThinkPad-T14-Gen-6.fkb.profitbricks.net ([212.227.34.98])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6f2sm4743854f8f.27.2026.12.16.02.49.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6f2sm4743854f8f.27.2026.12.16.02.49.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:49:09 -0800 (PST)
+        Wed, 16 Dec 2026 02:49:10 -0800 (PST)
 From: Jack Wang <jinpu.wang@ionos.com>
 To: Yu Kuai <yukuai@fygo.io>,
 	Song Liu <song@kernel.org>,
@@ -90,9 +90,9 @@ Cc: Li Nan <linan122@huawei.com>,
 	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jack Wang <jinpu.wang@cloud.ionos.com>
-Subject: [PATCH v5 1/2] block: suspend bio based disks around queue limits updates
-Date: Wed, 16 Dec 2026 11:49:07 +0100
-Message-ID: <20261216104908.609655-2-jinpu.wang@ionos.com>
+Subject: [PATCH v5 2/2] md: suspend the array instead of freezing the queue for limits updates
+Date: Wed, 16 Dec 2026 11:49:08 +0100
+Message-ID: <20261216104908.609655-3-jinpu.wang@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216104908.609655-1-jinpu.wang@ionos.com>
 References: <20261216104908.609655-1-jinpu.wang@ionos.com>
@@ -109,149 +109,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Jack Wang <jinpu.wang@cloud.ionos.com>
 
-queue_attr_store() freezes the queue under q->limits_lock. For md this can
-deadlock: a bio parked while the array is suspended still holds a
-q_usage_counter reference, so the freeze waits for it, while the suspender
-waits for reconfig_mutex held by md_start_sync(), which waits for
-q->limits_lock.
+Provide ->suspend() and ->resume() for md_fops using mddev_suspend() and
+mddev_resume(), so sysfs limits updates no longer freeze the queue.
 
-Add optional ->suspend() and ->resume() block_device_operations. When
-present, queue_attr_store() and the integrity flag_store() suspend the disk
-before taking q->limits_lock and commit the limits without freezing the
-queue. Other disks behave as before.
+mddev_suspend() only waits for active_io, but md_submit_bio() reads the
+limits in bio_split_to_limits() before taking it. A bio already there may
+see a mix of old and new limits, as with mddev_update_io_opt().
 
 Fixes: c99f66e4084a ("block: fix queue freeze vs limits lock order in sysfs store methods")
 Suggested-by: Yu Kuai <yukuai@fygo.io>
 Signed-off-by: Jack Wang <jinpu.wang@cloud.ionos.com>
 ---
- block/blk-integrity.c  | 10 ++++++++--
- block/blk-sysfs.c      | 19 +++++++++++++------
- block/blk.h            | 21 +++++++++++++++++++++
- include/linux/blkdev.h |  7 +++++++
- 4 files changed, 49 insertions(+), 8 deletions(-)
+ drivers/md/md.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/block/blk-integrity.c b/block/blk-integrity.c
-index 964eebbee14d..b449e7c04eea 100644
---- a/block/blk-integrity.c
-+++ b/block/blk-integrity.c
-@@ -226,7 +226,8 @@ EXPORT_SYMBOL_GPL(blk_integrity_profile_name);
- static ssize_t flag_store(struct device *dev, const char *page, size_t count,
- 		unsigned char flag)
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 03e35386a802..c9fa4e99569a 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -8669,6 +8669,16 @@ static unsigned int md_check_events(struct gendisk *disk, unsigned int clearing)
+ 	return ret;
+ }
+ 
++static int md_suspend_disk(struct gendisk *disk)
++{
++	return mddev_suspend(disk->private_data, true);
++}
++
++static void md_resume_disk(struct gendisk *disk)
++{
++	mddev_resume(disk->private_data);
++}
++
+ static void md_free_disk(struct gendisk *disk)
  {
--	struct request_queue *q = dev_to_disk(dev)->queue;
-+	struct gendisk *disk = dev_to_disk(dev);
-+	struct request_queue *q = disk->queue;
- 	struct queue_limits lim;
- 	unsigned long val;
- 	int err;
-@@ -235,6 +236,10 @@ static ssize_t flag_store(struct device *dev, const char *page, size_t count,
- 	if (err)
- 		return err;
- 
-+	err = blk_disk_suspend(disk);
-+	if (err)
-+		return err;
-+
- 	/* note that the flags are inverted vs the values in the sysfs files */
- 	lim = queue_limits_start_update(q);
- 	if (val)
-@@ -242,7 +247,8 @@ static ssize_t flag_store(struct device *dev, const char *page, size_t count,
- 	else
- 		lim.integrity.flags |= flag;
- 
--	err = queue_limits_commit_update_frozen(q, &lim);
-+	err = blk_disk_commit_limits(disk, &lim);
-+	blk_disk_resume(disk);
- 	if (err)
- 		return err;
- 	return count;
-diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
-index 520972676ab4..3cbe36d04699 100644
---- a/block/blk-sysfs.c
-+++ b/block/blk-sysfs.c
-@@ -887,20 +887,27 @@ queue_attr_store(struct kobject *kobj, struct attribute *attr,
- 		return -EIO;
- 
- 	if (entry->store_limit) {
-+		struct queue_limits lim;
- 		ssize_t res;
- 
--		struct queue_limits lim = queue_limits_start_update(q);
-+		res = blk_disk_suspend(disk);
-+		if (res)
-+			return res;
-+
-+		lim = queue_limits_start_update(q);
- 
- 		res = entry->store_limit(disk, page, length, &lim);
- 		if (res < 0) {
- 			queue_limits_cancel_update(q);
--			return res;
-+			goto out_resume;
- 		}
- 
--		res = queue_limits_commit_update_frozen(q, &lim);
--		if (res)
--			return res;
--		return length;
-+		res = blk_disk_commit_limits(disk, &lim);
-+		if (!res)
-+			res = length;
-+out_resume:
-+		blk_disk_resume(disk);
-+		return res;
- 	}
- 
- 	return entry->store(disk, page, length);
-diff --git a/block/blk.h b/block/blk.h
-index 105fff157bfb..6d3fe6b4abbc 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -663,6 +663,27 @@ void drop_partition(struct block_device *part);
- 
- void bdev_set_nr_sectors(struct block_device *bdev, sector_t sectors);
- 
-+/* Suspend before queue_limits_start_update(), never under q->limits_lock. */
-+static inline int blk_disk_suspend(struct gendisk *disk)
-+{
-+	return disk->fops->suspend ? disk->fops->suspend(disk) : 0;
-+}
-+
-+static inline void blk_disk_resume(struct gendisk *disk)
-+{
-+	if (disk->fops->suspend)
-+		disk->fops->resume(disk);
-+}
-+
-+static inline int blk_disk_commit_limits(struct gendisk *disk,
-+					 struct queue_limits *lim)
-+	__releases(&disk->queue->limits_lock)
-+{
-+	if (disk->fops->suspend)
-+		return queue_limits_commit_update(disk->queue, lim);
-+	return queue_limits_commit_update_frozen(disk->queue, lim);
-+}
-+
- struct gendisk *__alloc_disk_node(struct request_queue *q, int node_id,
- 		struct lock_class_key *lkclass);
- struct request_queue *blk_alloc_queue(struct queue_limits *lim, int node_id);
-diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 215753171cef..47533b4e7a2e 100644
---- a/include/linux/blkdev.h
-+++ b/include/linux/blkdev.h
-@@ -1599,6 +1599,13 @@ struct block_device_operations {
- 			enum blk_unique_id id_type);
- 	int (*init_dma_buf_io_ctx)(struct block_device *,
- 				   struct dma_buf_io_ctx *);
-+	/*
-+	 * Optional, for bio based drivers that cannot be frozen under
-+	 * q->limits_lock: stop I/O around a sysfs limits update.  Called
-+	 * before q->limits_lock is taken, with no queue frozen.
-+	 */
-+	int (*suspend)(struct gendisk *disk);
-+	void (*resume)(struct gendisk *disk);
- 	struct module *owner;
- 	const struct pr_ops *pr_ops;
+ 	struct mddev *mddev = disk->private_data;
+@@ -8689,6 +8699,8 @@ const struct block_device_operations md_fops =
+ 	.getgeo		= md_getgeo,
+ 	.check_events	= md_check_events,
+ 	.set_read_only	= md_set_read_only,
++	.suspend	= md_suspend_disk,
++	.resume		= md_resume_disk,
+ 	.free_disk	= md_free_disk,
+ };
  
 -- 
 2.53.0
