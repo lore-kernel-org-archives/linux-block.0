@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421014;
-	b=B7O5X91EQAznB3iI4LakP3tEAveYGx4+n9JuR4tOyJgVIdfZZINHIdmHCqdMm1l7P7JC
-	 SmIcWkBOTqy1fR+yMgloc+nGlGYgB6EOfrwpRpYhf1E3NbIodehUxqjSYw3o04zVUtDxa
-	 pK1yHuRo6W6lrCMwze0dAnmT2Y4/hZeZcnLMpGF8f9+K98uNjkFVINFz7z4AvldLZC9OR
-	 x0raRB+zepflfu3YIGXD8frotsk5sslWDk45MSM0JYf7tmDsuT3VzYKra49P3evqUnuwc
-	 c2AD/JFQYXMHLgFNq7ojexp0oPyENYikmJ595VzKvxlj7Vd6sW0C+CuTn+kJrYhZc0A==
+	t=1797426055;
+	b=YqI3T5ZfiqT9xevlx/4npJKsE+CCJYv52XWDYNUBb148NWSZEd06SvgBCRJMizMs53A7
+	 vVQLpSEyc4DkNCllU0/Z2brJKdZ6GPJi7lWXo7zmZwt+lAPaYkvZP/UJ4N6ORn3HBxoFM
+	 FGBID3pxJDHmfWDrg86xZK86xV2BH47gN64QCdVLfUBXyUftgsgstByC1rDwgAVa/DwV0
+	 Zvd8/WmoJnDVVwZc2UAgZ5sicvIH+ncw9kAq2tqAoex16vcxen8oLoX1Aybctubbgm8yQ
+	 HudzCejUYV1VncWu7c8Ao5wEpSktvN7gwrq8y2ahEwWN4ITIdq7MwdNNCvUzZ1LDHTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421014;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=EarAWAraWXOOAAbw5vqSqEzg7cgS4NatGIQ3VrSHci0=;
-	b=WhyUZ+Lh2Dl/3rMpUh//VKfAm6870LMlU//VymrkLjB4Z9VLOXxI/OiLQfmIOGLGZohB
-	 ZIHNbEvzGuQVHAFdm+gHqiDiWHm2x2tsMfwz+z3S4UOLYehHgNZXagPcNBo156OYPOMTx
-	 TpZipk50gHvYSyFGuEMfCG4rU1JFVUt32XC2fx3GVOmA1T514n928J80pldkXbntYll7K
-	 O/l1oniWAe+LZrSmeSAodX8yhTv2VtyXW5PdODWcU/MhC9dLloVn3C7PsIJaDqdF9dSrp
-	 vcbbs3lDf0OMKcZAIQNFMx+zDC3IyNxIReyIRxWnIzr4ezfImXc+E9i0KQ7tW51yeww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426055;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-SRS-Rewrite;
+	bh=uqrVb67JpuTm0fnD2IrHdrUoCVxOZYi1vr7pnn4VQsA=;
+	b=ha4m/yq/IxOd9zZ9Ox7cZ6/r778cskL/NGJww/tGXKCVP9riSV2Td4PzaSIFMLtWSxQi
+	 yiz4qUFp4qm/1swaDdHNRbc1rh2UHi2Frt1LXKczmLxmxeT7MvRgWhIskC8MFvTRoyUBq
+	 M/Dd5PwlKWSxd9VqhuTEHlBdXWP5jDDXewXXw0LKAGYCXRl7fzOF0FU5/K30vVVCRQxTV
+	 WQ5M4wKS/4ftfFoNEaMIv8vjyWh7h4VF/EjLH3BGdRQpzi4g+60oVynIyezR3NdgqXLQd
+	 azK7R9yazRvJjSXVg2CgnploFolbB+Juijh81XWAXLm0/wBpVz3Cyjk8uk8//Iw7/CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsYsTxp6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=lst.de;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P6J4FKo2;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2AA606A31D;
-	Wed, 16 Dec 2026 11:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2041606A31D
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 13:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2041606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsYsTxp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 998A51F00936;
-	Wed, 16 Dec 2026 11:36:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421014;
-	bh=EarAWAraWXOOAAbw5vqSqEzg7cgS4NatGIQ3VrSHci0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DsYsTxp6mbpI7Rl3agz8NztL7kGJBVQJig/KgzA8OM0tmbXBU4tRKlkxpGUZH3/JH
-	 PmaezbToEk7vZQAoUgyvpKYkwG/0YIrAeSSG0+NUIt7bPsTc1QFqYeH1YDzcweU5y+
-	 FAunsnoitDFuHya6bERu5CRfxqM+w47CczpbxigADNX72tWV/tNhBXuo/Ydyba7v1c
-	 bxMhD+Mci/9dI/cC5u2p7Sds5DyZvBu3N9HdEST57DJ0+hejXtQi+L17b6WgVjsM95
-	 ouWjFlGMtnILiPOdEYX6o7Wd7Q4nTEQcF76swUV1gWwh1d4FsOWYlYXKUjxTqpzlKF
-	 Pjo/oLk2+XIgA==
-Date: Wed, 16 Dec 2026 12:36:48 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Amir Goldstein <amir73il@gmail.com>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-mm@kvack.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
-Message-ID: <20261216-schon-rangordnung-mitlaufen-10e3d11e62ae@brauner>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
- <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P6J4FKo2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:
+	Content-ID:Content-Description:In-Reply-To:References;
+	bh=uqrVb67JpuTm0fnD2IrHdrUoCVxOZYi1vr7pnn4VQsA=; b=P6J4FKo2EV79FDBD/v9NCaAjhK
+	tlzCww3j7+D8mmglSLpw/RXR0ObyGAfRw3M6EKafL0ycgc/Z5zZlpyNQbMb43C7Edvhqw9LNMO8Eg
+	BxOvWg3vuX+RUdfmcPx9ayGZGxVciB003vXirkEmyk/jMpJ0IwBQZ4GiBRmryajMjsYqTpqj6XAk0
+	wzl2/NrVv2hrfy+M4toyRNKHyz2Dq5CtJE3HdBOD7Q2UgpMGyq1U0kNBZjvTe2Dj8cyA0Pt086SA2
+	GRUpmxW7qCwZAwLPrpDHbwqmzqonVPERV9GQGJmV9aDvaq8JMHuRcM9VfJ2QTal+YXVKiQknLE7QH
+	m/kE9ZYQ==;
+Received: from [2a02:8108:9781:7300:7c08:be4b:c4cc:c822] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdoco-0000000DnV8-0jsq;
+	Wed, 16 Dec 2026 13:00:54 +0000
+From: Christoph Hellwig <hch@lst.de>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	linux-block@vger.kernel.org
+Subject: support block error injection for more operations v2
+Date: Wed, 16 Dec 2026 14:00:42 +0100
+Message-ID: <20261216130050.826558-1-hch@lst.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -61,35 +64,24 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-I performance tested this particular patch thoroughly and it regresses
-things quite a bit:
+Hi Jens,
 
-│       row        │                    what runs                    │ f_ra (v1 6/6): faults / preads │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-8-8pread      │ 8 faulting + 8 pread threads, PROT_EXEC mapping │ −46% / −48%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fr-8-8pread      │ same, PROT_READ mapping                         │ −44% / −46%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-8-8pread-fa4k │ fault_around_bytes=4096                         │ −24% / −43%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fr-8-8pread-fa4k │ same, PROT_READ                                 │ −24% / −50%                    │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-8-1pread      │ 8 faulting + 1 pread thread                     │ −10.5% / −25%                  │
-├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
-│ fx-15-1pread     │ 15 faulting + 1 pread thread                    │ −11% (noise) / −23%            │
+this series adds support to inject errors for zoned management and flush
+operations.  Because the delay support is only in the 7.4 branch it
+is against your for-next branch and would have to got into a post-merge
+branch.
 
-vma_has_recency() runs on every fault from lru_gen_enter_fault() and on
-munmap/MADV_DONTNEED once per young folio. With the flag next to f_ref,
-it reads the line that other threads write through f_ref and through
-f_ra.prev_pos which every filemap_read() updates. Moving it around
-doesn't really help either. So I think we should do what I had planned
-for a while soon: add f_xmode into struct file that can be used for non
-VFS FMODE_* flags for other _core_ consumers. I already had that work
-for a while and performance wise it holds up.
+Changes since v2:
+ - actually initialize blk_error_inject_delay.op
 
-So I'll drop 6/6.
+Changes since v1:
+ - fix range-less command matching for ranges up to the end of the device
+ - don't match non-write with preflush for flush rules
+ - stash away the op to print the correct value for delayed failures
+
+Diffstat:
+ error-injection.c |   59 ++++++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 44 insertions(+), 15 deletions(-)
