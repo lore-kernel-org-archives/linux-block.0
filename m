@@ -1,79 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797394107;
-	b=UMWqg0AAK+fZY0R/tBp5dKokdFYHDvKlp2FjSpJPplcDDXinITKugRQc2GNuycSok8RC
-	 7khnmjGuVY6952btV6gteKbCgoB9JJHMrxSi9Jj//vnVePg6TbB32DtVCJMZ/CAf0lReu
-	 9hMNzBCzw0TL3+NqL1vBEFiuX2sOYo+IJANYo7oaCiyPQbzfSuYgL0ij4hFshuAoqJz1u
-	 pt/lyz5HtSqxgVZzOkxsANbCvhqVUN620u6rez4Jj417rcfWXQf9VvqU1Di7vrWfZ0Kdc
-	 bkky64JyZr5Ofn7/wJhqdJl2anjLYW7PHGl6vYn27x5HTjmPBqi50nw8DMeg14Gs83A==
+	t=1797395789;
+	b=e2grmjQ1ZKfxPpS1iIxpm4SEac9EVVTjq7iu02GgexXOPEibwWayOpKgt01AC4jd1duH
+	 hrV0gSWFYf+WWRJ15vloUKvHZOfN7vSueIt6ocZrKt6vbKWaabrcCwSpxv2DkfqYNULPM
+	 Iha/a9e014PGCGGwfiFeiqJG2CTcJgoYgvdEd5PW0XOj3q82vWUATvNnTERtsRPHfPjjT
+	 8zsZx0AKmsXlYRa7sy73dB+dc72Xp9aZC/NecD91L3jiqFmjPdQE3DC4HDFXvPgiV81A+
+	 iNsnHzkAhQJcw+P1gxxp/f7PaO/95En0DCdokBL2B6gTApr5dKBGP486ifXFl/diUkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797394107;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YZsQCXBfikhTBjTMmj+1tKf8TcydAhDVKC4NhKsnabI=;
-	b=4Rj0Mc+8qmcgnJLl81eU/S3nuIRpa6ztFzO0iH5cSfKzTuUU8OUUgGz2/qQxKNetXQV+
-	 I5+ixpznawZA4k/kW8ldsWGUPtqzMRdqFTmTY8brPQQ7mZKa9uQ9HkoTHm8TBY/RfwdSn
-	 1x1/GG5FMPUFT1eRsDZD4NZnGIKn4VkZSbF5f0HiXEBZwK+oWCJ5LBES5LkgBL69NF8jM
-	 mp9XVu2GuHsVFRBRLRF6mcPlr844WjWnX/K1le0vo1DVoDJcbEGcP4FBhzX4RJCLSnq/A
-	 H/w4FhB7yu2bkYCE6m27twn7UiABiVhfJIhTGXnAdy9axNoPF9ByeX6MSXiZBgVWEQw==
+	bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
+	b=mVI7bFjg55kXZA7TEXouzLoJ8i5UTfkcA1pgEZCgR2xXSJgMs/xrU+KE7trWTTl3xJQI
+	 GoHhvamdNpzoG/3e57YEXw3Nq8y1cOvGXw+He+SwDBb4dobMQmEdGxvNfxgLsy6OjkNoK
+	 CLyJhXDI/YbdCGYIS+7FU/CgsJ8iJS27BcKC47NoQJiMm5YO2zvvDf53KFsYSeaRk+mP1
+	 fCLE3g1o8TfxYsZgW7Ut7PCHB19bivOhOURJcmSYMGv/E2OAm+7OpPZt3QWvH3nEjxzHL
+	 KhfNMTDNz0/LXSEEPFKRJe6AnKdRo/LjfTcWuPJJZRq5XdTBC/AsXtBaHNZGdRHbz9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko+vfmqV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xo3PNJ6O;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA66606A33C;
-	Wed, 16 Dec 2026 04:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBD8606A31D
+	for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 04:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBD8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ko+vfmqV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DAD11F00936;
-	Wed, 16 Dec 2026 04:08:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797394106;
-	bh=YZsQCXBfikhTBjTMmj+1tKf8TcydAhDVKC4NhKsnabI=;
-	h=From:To:Cc:Subject:Date;
-	b=Ko+vfmqVkbmcjGGltZ1f6M9LFUeCoHPao0HB/aur4MvQCBEz8n+jcB/SDxPzKuW4S
-	 2ebDm42t7U9OCDTjLkMwoLvdvVax+dbSZMutEJdB083NG2b8k+GGJd6L/Yx7KwyJr/
-	 ZtCg54xZ8ZiGY2N+kLPMatBHicluMnK0Cs3+02GFi+rEiQEjdMbZQmAdiuLSvDjSdz
-	 762N8U6z2l7iynElEqmGqGd4pncyS984zk9CXFutpjJ/d5P85d04Ml+kB/cIVkzArJ
-	 t+dTT5/HrZ2wv4SoFKpGVkoI47Io+NIhbUOIXOC2CUhbz8BouacCvGq6ILbFgguxkJ
-	 F2VgkR2aZAoHA==
-From: Yu Kuai <yukuai@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Yu Kuai <yukuai@fygo.io>,
-	linux-raid@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xo3PNJ6O
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e07f81c279so1181105b3a.1
+        for <linux-block@vger.kernel.org>; Tue, 15 Dec 2026 20:36:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797395788; x=1798000588; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
+        b=Xo3PNJ6ONEMu92A+S9JYSuvnNmmaI6mAHNYVhygdI6soXGEzCq6vjARHmKllocc5sx
+         hF8jzcb1T9Y9ErTP7whz2u++5vjCWpOAAUpFn8H+hhiwCdVZA/X44y/AzWfYTLP9gK/n
+         EL8v/4a3r0fFY4e+kFRP/DOOnBYnNdyrdcs6mgRqWSRo7guPtAhkNCvNX1/Q15y7P+Vf
+         gYPgFg3IeyQwfPNMTyno3hgTNgYrNDX07jWig8ysWXP6IXDP4jsb32nGKc50o1d0D2ZD
+         aXa423C0/5Elw9/YPazaDy6UG5HUvuVm4x3smn9EFX8QrgGJGVKjIG4MkUWMNyyWZ0vc
+         UINA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797395788; x=1798000588;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uZgjOL1krglAuTGFG7XJAP3UD1MBh+xcZzK9SBd+DWs=;
+        b=bMrCUewQSt1WC0yFoM/CcgYeIEdJCw3/u0ChHR5TbmhMVObAOWZcWEWZDKOcQH6B5j
+         /n4LDBXtElhu+t33LjWiDAGE3S5UP8irL42/mKi2S4nf8ISzo3ArR5sMZB6/0JbAHg1C
+         r0eGnA/AvDgAzqeT7i+5rqr9hb9rURNm9BYz4VUmdXikgQU9KcR20EU6NDoJTH5s83Jy
+         4gru/BJnQsh9l+ndZjTV5sUri6ZC3/PgQ8gc7M3nDgVAWsJJAVonB65Ai0cp/VoHkIC0
+         xRhJpWSEjP2qPdNPM93V2sxeJf61tSfa4nu66Ya8Dn50RrdYbaaRqZ3ezKeT8rnXIQWf
+         4S4A==
+X-Forwarded-Encrypted: i=1; AL+hErFG1SM/iSQNiJGnmfBv9tKo5HkLPPCSZQ2cifTR9dojuC/A3Kkh+ROI0l/rjY0Uxoz+7a49/pK56Z8QHg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDwAmwYpSTFoghstXhA+kTTNMCN2bmzVkOLYYLiseW+1WdsnN7
+	G4+wEj3x7Pyns7KtELDMagLT9JVr5RYSESGZkuqauT1DRfwg7ZOhP7LJ
+X-Gm-Gg: AZFdTZfGHNy1CQf9YbVSmft9tvB1KMnrizcxukP9LLyQf6LBx0vnBiPvtL3IxqYS15m
+	rTzd85seBMnJWufN0WRHzgVQyXbvnc6QnvM6v9jXbp7jXpBpMOLbzLKTDhzIQ7OclO2oH+UPV+o
+	pgTiam9/o+jc8wY7qpj6I+IjYifPEBudj40SNC3c+zoEUu+KN70wYV8Xrys031SbnNPYr6Rrzgn
+	pJjfHP1U2gux3H93ry/tlcZup9gPTrevrbdE4blNpWX4m4zZDHN/ZTPwMzHFL+ueaP0RUH33Noh
+	WjKT/2yHaCs+846yUeCGwKb4MhrGyxTydgVfiGuS+NrIZXfQN9yHmmhMje3L9CznLfJ22HUeXUx
+	+yi4x9aPhR+6ZYuX1Ttw7ikkhaWjAnlr3pQ1RXY8Mr/yhM5MdXL99mAi8EwuvjQcIWXRmfQtbX1
+	kbYLomTtozaej32If0TxyO6sSTHDEpMDKP0kuNspKapfCyR++mcV+6fYIitCFL4oFfxsex1vphc
+	KRjcfKoOQesoXEICeddHIWoq9MJx0QlYrDuKDGQza4i2k+r2rA+B47wRueMm7QQR/5MCFUzzeUX
+	+jDWlqVfaA7VDehT0quNOfMFylDRyIXUf2Sa0gfSvU3HmMimDrum++uIrw6JWuepRFCDIpE=
+X-Received: by 2002:a05:6a00:1896:b0:882:d8c4:17c9 with SMTP id d2e1a72fcca58-8f0a287d32dmr918104b3a.23.1797395788109;
+        Tue, 15 Dec 2026 20:36:28 -0800 (PST)
+Received: from hongfeng.mioffice.cn ([43.224.245.240])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a598d4fsm3715343b3a.47.2026.12.15.20.36.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 20:36:27 -0800 (PST)
+From: Hongfeng Chen <chenhongfeng0212@gmail.com>
+To: Barry Song <baohua@kernel.org>
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Minchan Kim <minchan@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Wenchao Hao <haowenchao@xiaomi.com>,
+	Wenchao Hao <haowenchao22@gmail.com>,
+	Hongfeng Chen <hongfengchen@xiaomi.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Youngjun Park <youngjun.park@lge.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Chandradhar Kumar <chandradhar.2003@gmail.com>,
-	Chen Cheng <chencheng@fygo.io>,
-	Chengyu Liu <lui2012qwq@gmail.com>,
-	Chris Down <chris@chrisdown.name>,
-	Corey Hickey <bugfood-c@fatooh.org>,
-	Hristos Nenkov <nenkov2004@gmail.com>,
-	Jack Wang <jinpu.wang@cloud.ionos.com>,
-	Konstantin Nikiforov <helllamer@gmail.com>,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Li Youhong <liyouhong@kylinos.cn>,
-	Miroslav Cimerman <mc@raidlab.org>,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Sajal Gupta <sajal2005gupta@gmail.com>,
-	Sanan Hasanov <sanan.hasanov@ucf.edu>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Vasiliy Kovalev <kovalev@altlinux.org>,
-	Yingjie Wang <x-professor@outlook.com>,
-	Zheng Shuhao <viennaoffh@gmail.com>,
-	Zhou Minqiang <zhouminqiang2@huawei.com>,
-	incharilla <incharilla@incharilla.site>,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	zhanghao <zh_exit@163.com>
-Subject: [GIT PULL] md-7.5-20261216
-Date: Wed, 16 Dec 2026 12:08:09 +0800
-Message-ID: <20261216040809.1024309-1-yukuai@kernel.org>
-X-Mailer: git-send-email 2.51.0
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
+Date: Wed, 16 Dec 2026 12:36:15 +0800
+Message-ID: <20261216043617.1294972-1-chenhongfeng0212@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com> <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -85,185 +120,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Jens,
+On Wed, Dec 16, 2026 at 4:51 AM Barry Song <baohua@kernel.org> wrote:
+>
+> Having reviewed both patchsets, I think the following three patches
+> should go in first:
+>
+>   [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
+>   [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
+>   [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
+>
+> Then, the remaining patches in Yosry's series:
+>
+>   [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool->lock
+>   [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
+>   [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution helper
+>   [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
+>   [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
+>   [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+>   [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
+>
+> and Hongfeng's series:
+>
+>   [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+>   [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
+> swap_slot_free_notify()
+>   [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
+>   [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
+>
+> could be combined into a single series.
 
-Please consider pulling the following changes into your for-7.5/block
-branch.
+Hi Barry, Yosry,
 
-This pull request contains:
+I appreciate that. This plan works for me.
 
-Bug Fixes:
-- Fix RAID5 bad-block handling and incorrect reconstruction with two failed
-  devices. (zhanghao, Miroslav Cimerman)
-- Prevent RAID5 stripe-plug list corruption and write stalls during stripe
-  drains. (Li Youhong, Miroslav Cimerman)
-- Reject personality changes on failed arrays. (Sanan Hasanov)
-- Complete unsupported RAID5 discards successfully to avoid failing stacked
-  bcache devices. (Konstantin Nikiforov)
-- Avoid spurious superblock-update warnings for auto-read-only arrays.
-  (incharilla)
-- Fix sysfs-control lifetime and interruption handling, and suspend arrays
-  before slot removal. (Sajal Gupta, Jack Wang, Miroslav Cimerman)
-- Restore bitmap missing-page accounting on resize rollback. (Chengyu Liu)
-- Roll back device binding if block-device holder linking fails. (Nguyen
-  Ngoc Thang)
-- Preserve RAID10 geometry and recovery flags when reshape setup fails.
-  (Chris Down, Hristos Nenkov)
-- Correct PPL disk-add rollback and preserve active logs when removing
-  replacements. (Yingjie Wang)
-- Correct sync-work flushing and teardown, idle-sync completion, and
-  recovery progress markers. (Li Youhong, Miroslav Cimerman)
-- Skip persistent superblock validation for nonpersistent journal
-  additions. (Zheng Shuhao)
-- Validate RAID5 chunk sizes when resuming reshape to prevent division
-  errors. (Vasiliy Kovalev)
-- Size RAID5 worker arrays correctly for sparse NUMA node IDs. (Bart Van
-  Assche)
-- Fix RAID10 resync bio reuse, replacement-write status, and waits on the
-  actual write devices. (Zhou Minqiang, Miroslav Cimerman)
-- Reject inconsistent reshape metadata and unknown metadata versions during
-  assembly. (Kyuwon Cho, Yingjie Wang)
-- Flush RAID5 PPL member devices for flush requests to preserve fsync
-  durability. (Miroslav Cimerman)
-- Enforce v0.90 descriptor, disk and slot bounds during metadata handling
-  and array configuration. (Chandradhar Kumar)
-- Reject oversized RAID1 disk counts before allocating mirrors and resync
-  pools. (Aibing Chen)
+I will combine the rest of Yosry's series with mine into one series, on
+top of the three zswap patches once Yosry resends them. Yosry's patches
+keep his authorship.
 
-Improvements:
-- Scale the RAID5 stripe hash with stripe-cache size to reduce lookup and
-  locking overhead. (Miroslav Cimerman)
-- Stop arrays with one RCU grace period instead of one per member. (Qiliang
-  Yuan)
-- Skip ineffectual RAID10 resync when no redundancy can be restored. (Corey
-  Hickey)
-- Identify the array and device in metadata write-error messages. (Chen
-  Cheng)
+> I noticed quite a bit of overlap between Yosry's patch 8/10
+> ("mm: zsmalloc: support batched object freeing") and Hongfeng's
+> patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
+>
+> I think Hongfeng could use Yosry's implementation, perhaps with
+> a Co-developed-by tag for Hongfeng if appropriate.
 
-Cleanups:
-- Remove a redundant RAID1 sysfs unlink. (Shao Mingyin)
-- Simplify superblock and bad-block page handling. (Tal Zussman)
-- Update Ni Xiao's MAINTAINERS email address. (Ni Xiao)
+Agreed. I will use Yosry's implementation for the overlapping part, and
+move the prefetch into a separate patch with its own data.
+
+> As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
+> when freeing"), I think we still need more data from real-world
+> workloads. We could collect some data on Android to help decide
+> whether to keep this optimization in the series or drop it.
+
+I will collect data on Android phones and report back before deciding
+on patch 9/10.
 
 Thanks,
-Kuai
-
----
-
-The following changes since commit 6e6d4b23e92742a9f56008beb35c20ed4902611b:
-
-  loop: protect geometry changes in loop_set_status (2026-11-18 09:04:17 -0700)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/mdraid/linux.git tags/md-7.5-20261216
-
-for you to fetch changes up to e6a5c9f5756f762a884d847f8a38ca8dd7ed7ab4:
-
-  md/raid1: reject oversized raid_disks values (2026-12-11 14:39:37 +0800)
-
-----------------------------------------------------------------
-Aibing Chen (1):
-      md/raid1: reject oversized raid_disks values
-
-Bart Van Assche (1):
-      md/raid5: Fix out-of-bounds access on non-contiguous NUMA nodes
-
-Chandradhar Kumar (3):
-      md: validate v0.90 superblock disk bounds on load and sync
-      md: maintain max_disks for v0.90 arrays in metadata_store and ioctl
-      md: enforce max_disks and MD_SB_DISKS in raid_disks and slot sysfs stores
-
-Chen Cheng (1):
-      md: identify array and device in metadata write errors
-
-Chengyu Liu (1):
-      md/bitmap: fix missing_pages restore in resize rollback
-
-Chris Down (1):
-      md/raid10: Prevent data corruption after a rejected backwards reshape
-
-Corey Hickey (1):
-      md/raid10: avoid resync when there is no room for redundancy
-
-Hristos Nenkov (1):
-      md/raid10: Preserve recovery flags on reshape abort
-
-Jack Wang (1):
-      md: don't leak MD_CLOSING when array_state write is interrupted
-
-Konstantin Nikiforov (1):
-      md/raid5: complete unsupported discards successfully
-
-Kyuwon Cho (1):
-      md: reject inconsistent reshape state during assembly
-
-Li Youhong (4):
-      md/raid5: use dedicated llist for stripe plug
-      md: fix stop_sync_thread() hang on new sync in idle path
-      md: use work_busy() to flush sync_work in stop_sync_thread()
-      md: fix sync_work vs array teardown races
-
-Miroslav Cimerman (8):
-      md/raid5: fix write stalls when a write is queued during a drain
-      md/raid5: fix wrong read data on RAID-4/5 with two failed devices
-      md/raid5: grow stripe hash table with the size of stripe cache
-      md/raid10: don't fail a replacement on a successful resync write
-      md: suspend the array before slot_store() removes a device
-      md: don't update curr_resync_completed when curr_resync is ACTIVE
-      md/raid10: wait for the devices of the write in wait_blocked_dev()
-      md/raid5-ppl: flush the member disks for a flush request
-
-Nguyen Ngoc Thang (1):
-      md: don't ignore bd_link_disk_holder() failure in bind_rdev_to_array()
-
-Ni Xiao (1):
-      MAINTAINERS: Update Ni Xiao's email address
-
-Qiliang Yuan (1):
-      md: wait for a single grace period when stopping an array
-
-Sajal Gupta (1):
-      md: fix use-after-free in md_attr_store()
-
-Sanan Hasanov (1):
-      md: don't allow changing the personality of a failed array
-
-Tal Zussman (2):
-      md: remove ClearPageUptodate() from read_rdev()
-      md: free the superblock and bad block pages with __free_page()
-
-Vasiliy Kovalev (1):
-      md/raid5: reject an invalid chunk size when continuing a reshape
-
-Yingjie Wang (3):
-      md/raid5: roll back failed PPL disk additions
-      md/raid5: preserve active PPL log when removing a replacement
-      md: check major_version before indexing super_types[] in analyze_sbs()
-
-Zheng Shuhao (1):
-      md: skip superblock validation for nonpersistent arrays
-
-Zhou Minqiang (1):
-      md/raid10: fix stale bi_offset in sync_request_write()
-
-incharilla (1):
-      md: dont warn about sb update on auto read only arrays
-
-shao.mingyin@zte.com.cn (1):
-      md/raid1: drop the redundant sysfs_unlink_rdev()
-
-zhanghao (1):
-      md/raid5: fix inverted condition in rdev_set_badblocks call
-
- MAINTAINERS            |   2 +-
- drivers/md/dm-raid.c   |   7 ++
- drivers/md/md-bitmap.c |   2 +-
- drivers/md/md.c        | 265 ++++++++++++++++++++++++++++++++++++++++---------
- drivers/md/raid1.c     |  19 +++-
- drivers/md/raid10.c    |  18 ++--
- drivers/md/raid5-log.h |   3 -
- drivers/md/raid5-ppl.c |  21 ++--
- drivers/md/raid5.c     | 169 ++++++++++++++++++++++++++-----
- drivers/md/raid5.h     |  19 +++-
- 10 files changed, 429 insertions(+), 96 deletions(-)
+Hongfeng
