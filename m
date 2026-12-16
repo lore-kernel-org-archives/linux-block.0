@@ -1,43 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398651;
-	b=JY5iEK6antK/tYEHDSJSLEyVWpz1bS/mHgveMabCMmI+wDwBq75wZikWxB7T4L349bRh
-	 4SjDqNoxM0NpBaiTGDwPEa85MnwnF3spRj64OesiqdeSudtIi2GxBxpAM/NG6pjP8var7
-	 +uTqWigJuX5YH6lum+MZ7pYfE3ulAaO1gWbG/qOq9b/6jgS3/1yiSmMVFvcHiFR9vyU2E
-	 cZ/xWm1038ydEmSqVGFNs/Mz97Stqpd8FnQaoBFiCSM5OCQQesTgNhrcKVTH/9PdYa8uj
-	 4buMdYdl0MLEZ3FH9Xw6VIMbFQcKlP57xXIhvrd0OMkuJrPHxOb3x/oIzfSffOPLgJA==
+	t=1797398653;
+	b=FacSLZdhXktYcQH+r4TrnHury4eS1N7cvUimIJ7J6TUEFYYgc2t0icA4FMa4cwD/Tf8v
+	 DxxXsMtG3R98gnqrzfgUksWxQ5ynDegmc+5OR/HJU8tVcQJBvGMfk9JwfxKUy9pI6RU1D
+	 JfF5b08kbbVA56WNx/3sN/SSLVBRJaN8tFzPv6PApI/J4btMDgqgoh3vI81llw4moiw6U
+	 pB1vFB2+k/BLzGfjsmRoU1NLjEsEBrh9yCBG3MqElLcpZ5GPhAfs41ti7J5zcSoSsfGKW
+	 L3FdH5NZnI09HcmzMgHYpQD6lcWOlWcfBtvcZyeWKsdikx5oyHs7j/PA12fDEQWYXsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398653;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=J0RU1pf19yjcAP+9I4S8lOlvONQfMwMgOiv1rvCMHu4=;
-	b=tbkpPRKeNYy0eVybrJ4zupYkgD0F14AEynTj/QB+bOPddXnIDsO/YqwwWRMExrvvfnuO
-	 JEvTzZQPNgfOHtpPVTeRToKikFV/LDhPNArrZL0s1MEncXDhOnwWdV4XuzXCmipAdbzt8
-	 Qzykle2dcddOTuVgWOKsCmDuNNhJqNpGg/4HZOyrra1XAPxwYGqc72gh1877O2qVbMV4K
-	 EgU/T0H9UjpGO5QOFptAsgtafph2nhX0g6JFv/0+fTB75gle/KcXA9U97fdzbBjsj8h0l
-	 e6UObNZ6AH6ymGCzTGsnDCIX+DWrgkSZjPGL4QaGZ5DL2Q98eElD4S2tkt3YcEIHVpw==
+	bh=Fu8Bgykwhb2/DPiWvOpnPJeTzrOQhIhl0m8s3GrUTbs=;
+	b=1GEmD/LQaRzse0wPN9ri/A4jIA7dNeTcxFaGq7vMC6DlKBRV1/Of1NhEVgqgI+dDASh4
+	 KGGrXK2oN6+pmfk3WeurYqgdtIr9pZKnuXe4LvTruvjQX3fpCL+/yGgd8EZG7PR+9xftt
+	 0+ArJb5a5aOnXw0TOxOBx3GI2yc7MALfshZDLzqSxXglfP+/jg5CiomTbMERVz7CjODkD
+	 6g+gjr5Cqnt+5q2kuQcC+1YIHXxu0qqjWzh0n8IBtY4/yxGEHeVVtj2rlwA9V7bTaeFph
+	 ypHogRw+czi7KE2epiOWWgO+eRja9ujmDNff9Mzvd8QZ0TmrOOcEOBO8v9MP2PrCBJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC644606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D96606A324;
+	Wed, 16 Dec 2026 05:24:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9AE1F01565;
 	Wed, 16 Dec 2026 05:24:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C3D41F01562;
-	Wed, 16 Dec 2026 05:24:08 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Hyeonjun Hong <hyeonjunhong330@gmail.com>,
-	Seojin An <love09010224@uos.ac.kr>,
-	GEONWOO HAN <gunwoo9643@uos.ac.kr>,
+	Chen Fan <fan.chen@easystack.cn>,
 	stable@vger.kernel.org,
 	Coly Li <colyli@fygo.io>
-Subject: [PATCH 1/9] bcache: fix out-of-bounds write in bch_data_verify()
-Date: Wed, 16 Dec 2026 13:23:29 +0800
-Message-ID: <20261216052337.72729-2-colyli@fygo.io>
+Subject: [PATCH 2/9] bcache: fix use-after-free when waiting for dirty-init threads
+Date: Wed, 16 Dec 2026 13:23:30 +0800
+Message-ID: <20261216052337.72729-3-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -52,79 +50,186 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+From: Chen Fan <fan.chen@easystack.cn>
 
-bch_data_verify() sizes its check bio from bio_segments() of the original
-read bio, which is an unsigned int.  bio_kmalloc() takes an unsigned short,
-so the count is truncated before bio_kmalloc() compares it against
-BIO_MAX_INLINE_VECS.  A read bio with 65536 segments is truncated to zero,
-passes the limit check and gets a bio with no bio_vec space.  bch_bio_map()
-then fills in bio_vecs from bi_size without looking at bi_max_vecs and
-writes far beyond the allocation.
+We use multiple threads to count dirty sectors in parallel (read-only).
+bch_sectors_dirty_init() waits for the last dirty-init thread to set
+state.started to 0.
 
-A single read bio of this size reaches bcache through an io_uring
-registered buffer, which the block layer attaches to the bio without
-splitting.  Reading 256 MiB from a cached device with verify enabled on a
-KASAN/KFENCE kernel gives:
+However, after the last thread sets state.started to 0 but before it calls
+wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
+return from wait_event() directly, and free local variable state.
+The subsequent wake_up(&state->wait) then accesses freed memory, because
+bch_sectors_dirty_init() has already exited.
 
-  BUG: KFENCE: out-of-bounds write in bch_bio_map+0x132/0x420
-  Out-of-bounds write at 0x00000000cb5c6057 (132B right of kfence-#252):
-   bch_bio_map+0x132/0x420
-   bch_data_verify+0x3d2/0xc40
-   cached_dev_read_done+0x6d4/0x890
-   process_one_work+0xafd/0x1ee0
-  kfence-#252: 0x000000008ee01c90-0x000000001f8e8fd6, size=120, cache=kmalloc-128
-  allocated by task 12 on cpu 0 at 63.371786s (0.000577s ago):
-   bio_kmalloc+0x45/0x80
-   bch_data_verify+0x2be/0xc40
+Fix this by using a completion to wait for all dirty-init threads, so that
+no dirty-init thread can still access state after the wait completes.
 
-followed by a general protection fault and panic.  A 255 MiB read is not
-affected because its truncated count still exceeds BIO_MAX_INLINE_VECS and
-bio_kmalloc() returns NULL.
+This issue was triggered in our environment with the following stack:
+------------[ cut here ]------------
+[30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+[30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
+[30433.718972] Call trace:
+[30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+[30433.729401]  __wake_up_common_lock+0xbc/0x118
+[30433.735050]  __wake_up+0x20/0x38
+[30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+[30433.746169]  kthread+0xf0/0x108
+[30433.750583]  ret_from_fork+0x10/0x20
+[30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+      ---[ end trace ]---
 
-The verify path needs CONFIG_BCACHE_DEBUG and the verify attribute to be
-set through sysfs.
-
-Check the segment count before it is narrowed and skip verification of
-bios that are too large, which is what already happens for every other
-count above BIO_MAX_INLINE_VECS.
-
-AI tools assisted the source audit, reproducer construction and patch
-drafting.
-
-Fixes: 0f2e6ab851ae ("block: turn the nr_iovecs argument to bio_alloc* into an unsigned short")
-Reported-by: Seojin An <love09010224@uos.ac.kr>
-Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Fixes: b144e45fc576 ("bcache: make bch_sectors_dirty_init() to be multithreaded")
+Cc: <stable@vger.kernel.org> # 5.7+
+Signed-off-by: Chen Fan <fan.chen@easystack.cn>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/debug.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/md/bcache/writeback.c | 38 +++++++++++++----------------------
+ drivers/md/bcache/writeback.h | 10 +--------
+ 2 files changed, 15 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/md/bcache/debug.c b/drivers/md/bcache/debug.c
-index 2691a5da3368..fa665b4628b1 100644
---- a/drivers/md/bcache/debug.c
-+++ b/drivers/md/bcache/debug.c
-@@ -110,10 +110,18 @@ void bch_data_verify(struct cached_dev *dc, struct bio *bio)
- 	unsigned int nr_segs = bio_segments(bio);
- 	struct bio *check;
- 	struct bio_vec bv, cbv;
- 	struct bvec_iter iter, citer = { 0 };
+diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+index 4b237074f453..450685115670 100644
+--- a/drivers/md/bcache/writeback.c
++++ b/drivers/md/bcache/writeback.c
+@@ -10,10 +10,11 @@
+ #include "bcache.h"
+ #include "btree.h"
+ #include "debug.h"
+ #include "writeback.h"
  
-+	/*
-+	 * bio_kmalloc() takes an unsigned short, so a larger segment count
-+	 * would be truncated before its own limit check.  Skip verification
-+	 * of bios which cannot be represented.
-+	 */
-+	if (nr_segs > BIO_MAX_INLINE_VECS)
-+		return;
-+
- 	check = bio_kmalloc(nr_segs, GFP_NOIO);
- 	if (!check)
- 		return;
- 	bio_init_inline(check, bio->bi_bdev, nr_segs, REQ_OP_READ);
- 	check->bi_iter.bi_sector = bio->bi_iter.bi_sector;
++#include <linux/completion.h>
+ #include <linux/delay.h>
+ #include <linux/kthread.h>
+ #include <linux/sched/clock.h>
+ #include <trace/events/bcache.h>
+ 
+@@ -902,12 +903,11 @@ static int bch_root_node_dirty_init(struct cache_set *c,
+ 	return ret;
+ }
+ 
+ static int bch_dirty_init_thread(void *arg)
+ {
+-	struct dirty_init_thrd_info *info = arg;
+-	struct bch_dirty_init_state *state = info->state;
++	struct bch_dirty_init_state *state = arg;
+ 	struct cache_set *c = state->c;
+ 	struct btree_iter_stack iter;
+ 	struct bkey *k, *p;
+ 	int cur_idx, prev_idx, skip_nr;
+ 
+@@ -951,16 +951,11 @@ static int bch_dirty_init_thread(void *arg)
+ 		p = NULL;
+ 		prev_idx = cur_idx;
+ 	}
+ 
+ out:
+-	/* In order to wake up state->wait in time */
+-	smp_mb__before_atomic();
+-	if (atomic_dec_and_test(&state->started))
+-		wake_up(&state->wait);
+-
+-	return 0;
++	kthread_complete_and_exit(&state->done, 0);
+ }
+ 
+ static int bch_btre_dirty_init_thread_nr(void)
+ {
+ 	int n = num_online_cpus()/2;
+@@ -973,12 +968,13 @@ static int bch_btre_dirty_init_thread_nr(void)
+ 	return n;
+ }
+ 
+ void bch_sectors_dirty_init(struct bcache_device *d)
+ {
+-	int i;
++	int i, launched = 0;
+ 	struct btree *b = NULL;
++	struct task_struct *thread;
+ 	struct bkey *k = NULL;
+ 	struct btree_iter_stack iter;
+ 	struct sectors_dirty_init op;
+ 	struct cache_set *c = d->c;
+ 	struct bch_dirty_init_state state;
+@@ -1012,37 +1008,31 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+ 	state.c = c;
+ 	state.d = d;
+ 	state.total_threads = bch_btre_dirty_init_thread_nr();
+ 	state.key_idx = 0;
+ 	spin_lock_init(&state.idx_lock);
+-	atomic_set(&state.started, 0);
+ 	atomic_set(&state.enough, 0);
+-	init_waitqueue_head(&state.wait);
++	init_completion(&state.done);
+ 
+ 	for (i = 0; i < state.total_threads; i++) {
+ 		/* Fetch latest state.enough earlier */
+ 		smp_mb__before_atomic();
+ 		if (atomic_read(&state.enough))
+ 			break;
+ 
+-		atomic_inc(&state.started);
+-		state.infos[i].state = &state;
+-		state.infos[i].thread =
+-			kthread_run(bch_dirty_init_thread, &state.infos[i],
+-				    "bch_dirtcnt[%d]", i);
+-		if (IS_ERR(state.infos[i].thread)) {
++		thread = kthread_run(bch_dirty_init_thread, &state,
++				     "bch_dirtcnt[%d]", i);
++		if (IS_ERR(thread)) {
+ 			pr_err("fails to run thread bch_dirty_init[%d]\n", i);
+-			atomic_dec(&state.started);
+-			for (--i; i >= 0; i--)
+-				kthread_stop(state.infos[i].thread);
+-			goto out;
++			break;
+ 		}
++		launched++;
+ 	}
+ 
+-out:
+-	/* Must wait for all threads to stop. */
+-	wait_event(state.wait, atomic_read(&state.started) == 0);
++	/* Wait for all threads to finish accessing state. */
++	for (i = 0; i < launched; i++)
++		wait_for_completion(&state.done);
+ 	rw_unlock(0, b);
+ }
+ 
+ void bch_cached_dev_writeback_init(struct cached_dev *dc)
+ {
+diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
+index 31df716951f6..1ebd7e26ed25 100644
+--- a/drivers/md/bcache/writeback.h
++++ b/drivers/md/bcache/writeback.h
+@@ -26,26 +26,18 @@
+  * should be a reasonable fraction of the share, and not to blow up
+  * until individual backing devices are a petabyte.
+  */
+ #define WRITEBACK_SHARE_SHIFT   14
+ 
+-struct bch_dirty_init_state;
+-struct dirty_init_thrd_info {
+-	struct bch_dirty_init_state	*state;
+-	struct task_struct		*thread;
+-};
+-
+ struct bch_dirty_init_state {
+ 	struct cache_set		*c;
+ 	struct bcache_device		*d;
+ 	int				total_threads;
+ 	int				key_idx;
+ 	spinlock_t			idx_lock;
+-	atomic_t			started;
+ 	atomic_t			enough;
+-	wait_queue_head_t		wait;
+-	struct dirty_init_thrd_info	infos[BCH_DIRTY_INIT_THRD_MAX];
++	struct completion		done;
+ };
+ 
+ static inline uint64_t bcache_dev_sectors_dirty(struct bcache_device *d)
+ {
+ 	uint64_t i, ret = 0;
 -- 
 2.47.3
 
