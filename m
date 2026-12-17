@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540355;
-	b=OmtAI2dr8IMpz7aX5EUD278jKrXViG46Baugt7yHH3c7nd0Kwx87Zyxai/iUqDK8KOrL
-	 r5IezWfltNECvrV7RcEA25U7NhkTZqS4n/RjuM09wrZ5Spl7mdJRPOYhOg6/jgJzlIauL
-	 fM+67xxHYbcB3p9O5e8O+VbE5rS1ROd1aMQf4+QVZJ7gn21dN8tCCSYJu7j/vf7LxnK0T
-	 VdTrIhmzylqzxbGxy3AKgI2OhiNJ7IRnEm4WHeYXjrsx+xq8ENI0gP5aiA5AIS66MXVHM
-	 bP7SqNfbz0AiwndB6WXjDJAfwvykprO6WenSsR5vrcMmVLaYFo6W8ODNUoQKeD8fGxA==
+	t=1797540832;
+	b=qe29Yl2h0xo+UCj5qoZ0wgNmAzh/Kz0BBOPWDjReHyQFX1CxxALk9qmHALpzOk1GnF1q
+	 7pbYfXqlLr3bCPq24TLPGTXEblwZBjN5k0LQRQwJ7cpr4zSyJiw/3N6Zvu3adRcsJjRVQ
+	 zp6+zDbCBbGeNGjYMWqtvWeg13UG8r53N3r5bmxPx9DMP+WYNfdJ3qOnR9iDg8y4E5d0x
+	 aDbVG/YgygvxuRvh8k/mJgk8kzUAiI0SDytwqg4eXRVE1E040dFXu+OagWGl++lvGKzYu
+	 OT0VqIGN7nKeMcV5dtqIakAiKc80y+8uRerZqrMp0SJgXlG2pgukTZzMPXNlfevzkDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540355;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qobEsKClCSbbAbobTCyYIgfXBLkdE2F38MaPzmshDOM=;
-	b=YEiIY7rKkU6hd+/veAZCGj45ZtPZuk8kHZh2qTEMtmpoENVibtwKizCJZKnenYoN3fq0
-	 UvUC11nj8ExM2ufas9FzM3LYaqatEQSWGNPLDSb89dqwmc+9MpokuFcGbokIPW3BHM1yx
-	 f7iWQyREr58j2b0m2J94lsl8dvuHLHin77RCNDsUzOfv6x687c07PpB2/kARdW1TpZPmX
-	 sVd7MGUXywpPAcKaM5W43RBn04vaVvi47cIN4GdUMJi4nw/AUVJVp8SBlCJQzqVy0hLQW
-	 Z/gGCCWEBL5LE6G+6P/TUjUBCMpIOxENbSnzsrfcyuCFemYJrZbkvdU1SE05ydmTHbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540832;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=c6KmSHqZhcsyMpE+LG6KKYm4IyLdw8yBIduGDjNAmpQ=;
+	b=5GOzt2PUkXtUJi4MQy/XNxXB0mSFjrQuegjwwTggjRgG60xvZRLvcHk7goatArOVHGVT
+	 IWaQuYNlFsdxlEh6zvk+s9Eoo+mv1QW6/0MHwv8Ru3fmWVQMXJ7lYUAaMe2F6G/LeWo0I
+	 Y+WPlqm/mApL2EM5lzfzZ08YRr8so6Gi3vQUbbHL6G1Fm1goQUy9BvN+aBNVhwGPzrkHh
+	 OdDCYd5coYo3p/ur+OIHnN99YUkMJU7QYzsklPbVoX9+AL/NTisDbBBTuNvmVtYgulPef
+	 VN8XqQNzXzn4fCz6jZROlTODOVfsdsb5Gj7RjML4TJU8hk3+kVs4ofbznw6B+Sfi1mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cpYVqo9U;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45F87606A323;
-	Thu, 17 Dec 2026 20:45:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F87606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cURWFYQO;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E5D606A31D
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 20:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E5D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cpYVqo9U
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A6BC0143D;
-	Thu, 17 Dec 2026 12:45:50 -0800 (PST)
-Received: from [10.57.33.50] (unknown [10.57.33.50])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8A2163F628;
-	Thu, 17 Dec 2026 12:45:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797540353; bh=BmUN406mXjehgXrzwyqPN8EvTsSQSKG2WAzhuHfBM+Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cpYVqo9UBCQ5fwhK84M7AVgu/UUdFvJtE685/9RA1+Y9kDDPUEiT/7nfMc+J0ttro
-	 LWXk47BYKSt8NkoXrUF4JzkZIYGmot5eb/Jrt72bEhvMe2E0HH6lq5NPqFO6RBMtDZ
-	 f0rh6/+bASUJv3xZxqxpGdr0Jk2tdiuO6iat15+w=
-Message-ID: <e358830e-9d52-4caf-8d76-468a7501e05f@arm.com>
-Date: Thu, 17 Dec 2026 20:45:48 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cURWFYQO
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jr30v6rhzzlfhPv;
+	Thu, 17 Dec 2026 20:53:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:mime-version:x-mailer:message-id:date
+	:date:subject:subject:from:from:received:received; s=mr01; t=
+	1797540826; x=1800132827; bh=c6KmSHqZhcsyMpE+LG6KKYm4IyLdw8yBIdu
+	GDjNAmpQ=; b=cURWFYQO1T5tATdidR1PSWnTZUIwctL249sIYlqTfzTWgFd3+gr
+	K8rkhskdQgiLvGSU3OoRjUY4AJJQGtsHowEoqS4WfsTSOICBG73eSTAVMbw21/kM
+	Uv93CfEv+T95qYrzH5D8CgAsEYV697kk4yGL8Q79gLrTdQFcvr5NaCt2E2BsZoXs
+	dw3aCtkxydlVMuOtDG1UryuD5LlGtgXAiUGiGe+lsmM4LbBaKMIkDfYBEuuc5WHG
+	874s6uNMfGmYuYXzxucmAJqaw9MYxeEKMEbYnlbg7KLCbCOv2uSyggeNwBThgbte
+	LloxuJJ/jc+j55YWMfw8u1llywDGJSSwMOA==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id SBZL5EMpPrg4; Thu, 17 Dec 2026 20:53:46 +0000 (UTC)
+Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jr30p4YD5zlfvpy;
+	Thu, 17 Dec 2026 20:53:46 +0000 (UTC)
+From: Bart Van Assche <bvanassche@acm.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	Tejun Heo <tj@kernel.org>,
+	Christoph Hellwig <hch@infradead.org>,
+	John Garry <john.garry@linux.dev>,
+	Bart Van Assche <bvanassche@acm.org>
+Subject: [PATCH 0/8] block: Fix blkcg_init_disk() hang across rebind
+Date: Thu, 17 Dec 2026 12:53:12 -0800
+Message-ID: <cover.1797540420.git.bvanassche@acm.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -53,68 +77,135 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-To: Logan Gunthorpe <logang@deltatee.com>, Bjorn Helgaas
- <helgaas@kernel.org>, Stuart Summers <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
- iommu@lists.linux.dev, linux-block@vger.kernel.org, linux-mm@kvack.org,
- thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
- alan.previn.teres.alexis@intel.com, fei.yang@intel.com,
- anoop.c.vijay@intel.com, riana.tauro@intel.com, matthew.d.roper@intel.com,
- matthew.brost@intel.com, Leon Romanovsky <leonro@nvidia.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
- Marek Szyprowski <m.szyprowski@samsung.com>
-References: <20261217184021.GA2764435@bhelgaas>
- <12032760-a91e-43b9-a3b2-079a65897ea3@deltatee.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <12032760-a91e-43b9-a3b2-079a65897ea3@deltatee.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-17 8:27 pm, Logan Gunthorpe wrote:
-> 
-> 
-> On 2026-12-17 12:40 p.m., Bjorn Helgaas wrote:
->> [+cc other P2PDMA and DMA mapping folks]
->>
->> On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
->>> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
->>> with no IOVA allocation or dma_capable() check. A client with a DMA mask
->>> narrower than the provider's BAR bus address is handed an address it cannot
->>> reach, and silently truncates it.
->>>
->>> Return DMA_MAPPING_ERROR if the client can't support the address width
->>> requested.
->>>
->>> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-> 
-> I think the changes make sense to me. I have one minor nit below:
-> 
->>> +		case PCI_P2PDMA_MAP_BUS_ADDR: {
->>> +			dma_addr_t bus_addr;
->>> +
->>> +			bus_addr = pci_p2pdma_bus_addr_map(p2pdma_state.mem,
->>> +							   dev, sg_phys(s),
->>> +							   s->length);
->>> +			if (bus_addr == DMA_MAPPING_ERROR) {
->>> +				ret = -EREMOTEIO;
->>> +				goto out_restore_sg;
->>> +			}
->>> +
-> 
-> I'd personally prefer if bus_addr was declared above the switch instead
-> of inside the case. Really, I try to avoid declarations inside
-> functions, to help reduce complexity, but this function has a lot of
-> variables declared all over the place already so maybe others disagree
-> with me on that. Still, not adding to the problem here may be worth it.
+Hi Jens and Tejun,
 
-Yeah, I don't think the extra variable is needed - as long as we add the 
-check after the sg_dma_mark_bus_address(), then it's fine if s->address 
-== DMA_MAPPING_ERROR, since the error path will do nothing with a "bus 
-address" other than overwrite it with DMA_MAPPING_ERROR anyway.
+This patch series fixes the unbounded hang in blkcg_init_disk()
+reported by John Garry when unbinding and rebinding a SCSI device (sd)
+while an opener still holds a reference to the previous gendisk [1].
+
+Root cause
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Drivers whose gendisks share an existing request_queue across unbind
+and rebind (SCSI sd and sr, which do not set GD_OWNS_QUEUE) keep
+q->disk's old gendisk alive until the last opener closes it.  Because
+the per-disk blkcg fields (blkcg_pols, root_blkg, blkg_list,
+blkcg_mutex), throtl_data (q->td), and blkcg->blkg_tree key (q->id)
+lived on struct request_queue, commits 3dbaacf6ab68 and 534982cd0d96 had
+blkcg_init_disk() sleep uninterruptibly waiting for q->root_blkg to
+become NULL and q->blkg_list to drain before initializing a newly bound
+gendisk, hanging indefinitely under the SCSI device lock while an opener
+holds the old gendisk.
+
+Detaching blkcg in del_gendisk() is insufficient because open handles or
+holders across unbind can still allocate bios before submit_bio() /
+GD_DEAD checks run (e.g., via sync_blockdev() or blkdev_issue_flush()),
+expecting disk->root_blkg and disk->queue to stay valid, and because
+asynchronous blkg_free_workfn() outlives del_gendisk().  Instead, as
+anticipated in commit 1059699f87eb ("block: move blkcg
+initialization/destroy into disk allocation/release handler"), moving
+the per-disk blkcg and throtl_data state onto struct gendisk isolates
+overlapping gendisk lifetimes until disk_release() and bdev_free_inode()
+complete.
+
+Patch overview
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Patches 1-5 protect shared-queue readers and teardown across
+overlapping gendisk lifetimes during unbind and rebind:
+
+ - Patch 1 protects core block/blk-mq/blktrace/blk-map q->disk readers
+   with RCU and defers kfree(disk->random) to bdev_free_inode().
+ - Patch 2 protects concurrent req->q->disk readers in SCSI completions,
+   logging, and scmd_dbg() with RCU.
+ - Patch 3 offlines GD_DEAD path disks on dm-multipath request cloning
+   and path activation.
+ - Patch 4 rejects blktrace ioctl and sysfs operations on dead disks and
+   validates q->blk_trace on setup abort.
+ - Patch 5 detaches !GD_OWNS_QUEUE q->disk in __del_gendisk(), rejects
+   GD_DEAD bios across queue entry, protects queue_limits and freeze
+   readers, and serializes q->disk clearing and blk_trace removal in
+   disk_release() via blk_trace_remove_disk().
+
+Patches 6-8 move per-disk blkcg and blk-throttle state to struct
+gendisk:
+
+ - Patch 6 adds blkg->disk, pinning disk->part0 with bdev_hold() /
+   bdev_drop() until __blkg_free() finishes, and makes blkcg_init_disk()
+   unwind synchronously on error.
+ - Patch 7 moves struct throtl_data *td from request_queue to gendisk.
+ - Patch 8 moves blkcg_pols, root_blkg, blkg_list, and blkcg_mutex from
+   request_queue to gendisk, keys blkcg->blkg_tree by a per-disk
+   blkcg_id freed after RCU in bdev_free_inode(), removes the
+   blkcg_init_disk() wait, and updates tools/cgroup/iocost_monitor.py.
+
+Prerequisites and testing
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+This series applies on top of axboe-block/for-next plus 11 prerequisite
+hardening patches (fixing rq_qos_mutex/teardown races, NOIO blktrace
+probe release, blk_queue_release() part0 lifetime, q->disk release
+publication, and bsg/usb-storage disk refcounting).
+
+Testing performed on x86_64:
+ - Booted under QEMU with KASAN, PROVE_LOCKING, DEBUG_KMEMLEAK,
+   DEBUG_OBJECTS, and DEBUG_KOBJECT_RELEASE and ran regression tests
+   covering unbind/rebind with open handles, blk-throttle (including
+   nested cgroup timers), blk-iolatency, BFQ, blk-iocost, blktrace,
+   dm-multipath, bsg, SG_IO passthrough, and NVMe metadata passthrough.
+ - Built cleanly for each patch with W=3D1 -Werror using GCC 15.2.0,
+   Clang 21.1.8, and Clang 24 (WARN_CONTEXT_ANALYSIS=3Dy), and checked
+   the full series across disabled and modular Kconfig builds as well
+   as sparse, smatch, kernel-doc, and checkpatch.pl --strict.
+ - Ran blktests.
+
+An AI coding assistant has been used to prepare these patches and also
+this cover letter. I have reviewed all output of that coding assistant.
+
+Please consider this patch series for the next merge window.
 
 Thanks,
-Robin.
+
+Bart.
+
+[1] https://lore.kernel.org/linux-block/fb203299-8103-4b81-8703-9ea8a1287=
+a54@linux.dev/
+
+Bart Van Assche (8):
+  block: Protect core q->disk readers and defer freeing disk->random
+  scsi: core: Protect concurrent q->disk readers with RCU
+  dm mpath: Offline GD_DEAD path disks on clone and activation
+  blktrace: Guard blk_trace operations on dead disks
+  block: Guard q->disk teardown and GD_DEAD bio entry across rebind
+  blk-cgroup: Store gendisk pointer in blkcg_gq
+  blk-throttle: Move throtl_data from request_queue to gendisk
+  blk-cgroup: Move per-disk blkcg state from request_queue to gendisk
+
+ block/bdev.c                   |  16 ++-
+ block/bfq-cgroup.c             |  14 ++-
+ block/blk-cgroup-rwstat.c      |   3 -
+ block/blk-cgroup.c             | 215 ++++++++++++++++++---------------
+ block/blk-cgroup.h             |  42 ++++---
+ block/blk-core.c               |  14 ++-
+ block/blk-iocost.c             |  12 +-
+ block/blk-iolatency.c          |   8 +-
+ block/blk-map.c                |  11 +-
+ block/blk-mq.c                 |  41 ++++++-
+ block/blk-settings.c           |   8 +-
+ block/blk-throttle.c           |  70 ++++++-----
+ block/blk-throttle.h           |  14 +--
+ block/blk.h                    |   6 +
+ block/genhd.c                  |  15 +--
+ drivers/md/dm-mpath.c          |  25 ++--
+ drivers/scsi/scsi_lib.c        |   7 +-
+ drivers/scsi/scsi_logging.c    |  45 +++++--
+ include/linux/blkdev.h         |  31 +++--
+ include/linux/blktrace_api.h   |   8 ++
+ include/scsi/scsi_device.h     |  25 +++-
+ include/trace/events/block.h   |  12 +-
+ kernel/trace/blktrace.c        |  63 +++++++++-
+ tools/cgroup/iocost_monitor.py |  24 ++--
+ 24 files changed, 471 insertions(+), 258 deletions(-)
+
