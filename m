@@ -1,121 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523879;
-	b=sZjRaZUQMidKTs3/MQcuzWbkJR0ZhIytsAbXbEU0wLZ+uEDhm+n4An1424vEdcfkLWBO
-	 3SW25P0O++2qRQYUsX03Sv8n3zWFIVAHDANTnw4d8JAr+Sj8T/zVz29f2dOrJhTv8Ves0
-	 3EE5KTYJXXGPmOyn5brQ2Cj8pB5cZjm/023UCwiKWWjCiiejnvcqBBwu9v5aAAdtBchAR
-	 BCZxrzeHeVyQd6nHjbDlE42w7sDPIq/CybgWSGDsx6Q8O7Mw07ztlV6hEHOz5jOc6N1n4
-	 QMzNqnv5Xwb9wAW1MlcIjTrRjuLTeeGDIyL1vDkgzfaNu32oYkJDjjD+7RmZ60n0Y4A==
+	t=1797524407;
+	b=ZInN4+V0DWQVjI/qFNbuNlC3+XSvMhzE7XYBkFHFk+ibbQ/pHg2fF1+28ZFEFoeD7ff3
+	 xkCUPdA8jL6aRFq+Y7/Gvp79bCNwhzn8etOAlJfhIYb5tgus0d2xed9kNweSigRU4kE5I
+	 SfHpQN9ED0to8Q73TZItY8bEWUr67dfazeM5hEkBeg725uGcIvX1opBrWXkeMxRFxyYXN
+	 6ZmHw984oo6PHT7BfXQ+iJuusrlKNcQSaYMEwCX6r2O7K9haLR1MCiEKMYUrarPQBtazh
+	 CbDU9Tyu0Cs23TawBgjmZO6rb9d3OiPaYdvYHUGPKlVftRQUeUlNSN8LhScL7Mde9KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523879;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/kKppRNJdcUc0hol3xCUYlrPCeZNb0iHe5t9drRAeX8=;
-	b=lwf/AGqIKniwmXQ3rriYLS/gB46oCc1LlJ4FVQ0JP6lvgR0OTedXoKao01H+7qYpxShD
-	 3ca69L4lFKiQRWt9o/dkMIeNf1ybQGFb+DO0pVQuyJoaJAEvUKyvkGOz5GDPVn0Wddx0N
-	 nniFPBfM9aU9TtE8WW0cjMKk9+RtxTPpJhK6MHBfiu2t4TdYSe9cEq4Euvbp5kla7thpG
-	 yvg9+gubuXTAe3BW/TZm3ICjLqKxczqjAyQs935jMMPTw3APvkkYlCAozPJlMugQ1Zw9y
-	 7si8gMrui/erVnPk2vTndD/dnaqb31kwpQKp9lIQmQ8s5l4rpOUpuPhTH4cryaTrbZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524407;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=WkIRvXmcx/q9Y27kYz5HqkRImpWWv6sWNxCc9bBOjSE=;
+	b=exH9sLCQmjT0Z4U3Pq3fLI7sDFLRgghyeekxMrLZgJGg3sbQk1aBuslYs3m3D8ToyN7j
+	 c8poA7qwJ6h1LbC1AuMGW9jV7SRns4/vi14pvLLtXfuOj4UCpNyO8KjuFW1qK0VoUJcpq
+	 1Awds3ViQ5AHwm4a1k/oBqDTTOEZZN3D3Vyf6liknMZSaV8GYm9sxahp1vTZpXBQUtj1M
+	 MdkhHWBuUQu9V4arWRym/7rZ4UhVH9j2g9mnOiyeeDMD/kPbfYkNsDoEcMHGPFysRYihC
+	 0MouJ7xOD+dpdRAzhPAdcuhyQk+m3LLKe+O3fIoyphYV31axO8qzjwpZPkkmNhX92aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=WZwEijDa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EiLuRO03;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=AFFOsBr2;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7523F606A323
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7523F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8BF606A329;
+	Thu, 17 Dec 2026 16:20:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8BF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=WZwEijDa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EiLuRO03
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailflow.stl.internal (Postfix) with ESMTP id DA68B1300266
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 11:11:18 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Thu, 17 Dec 2026 11:11:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797523878; x=1797527478; bh=/kKppRNJdc
-	Uc0hol3xCUYlrPCeZNb0iHe5t9drRAeX8=; b=WZwEijDabr2vAmMv2aA/WYxiVT
-	9pk7JyjFk8GSUMNnxCkaNdorRHhxw/297nzxRhCETJWJKWH+pn2jn65nybElvbfg
-	DdsbAnhkv7e02MBkqkhDYMG87fZxfM5F3qCPq3eCxlqavBOo7qfXeL51ueKVxjDY
-	KqN8UzwtHFTRD3OyWUn2xuFyH8tszR6aLXvleILAizNOx10H19ChCxr4DMNGAWKv
-	QaMrB/6f8MENPFRXS99SUyHBZLkUWC/Jk3C66dMcDuRkNdL3kdm35Su749hev64P
-	KcWEnsZtk+Kw2p9Y2q+MBn7rP85GjeHaEbCJMVUQgIimSNGzsX+g20nytFhg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797523878; x=1797527478; bh=/kKppRNJdcUc0hol3xCUYlrPCeZNb0iHe5t
-	9drRAeX8=; b=EiLuRO03zyJ5jHzBwck0HyYplA8NYOyNawJtRiN3Tjq3M4suwPO
-	xYYbBtrXQ3LvIj+37YWGiCUalT0Zf95apCxguxpAkxsK60HB6rb7ad+lLp+/WoAq
-	aYMwEl2t3gjKQLbmQ8vUiQPEpOXfvQhRv8cYaWiDXbDeGv6Pld8mgK+POrzskoDZ
-	CgaAI2yYSC8t8aHF4rF2DfU/M0s4QJpgyn5O5L/KRHlU+tsyCGwJtGNZQHAldVp6
-	zXHqcEIxj+TupdYFiTmBo1kTxhTgJheAo75b7GqcxjUr8WBgMjfQGAXAsu2TF8O+
-	boKHNuJxqXJF++Y+rlIo0rmXjWKPz93I5uQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797523878; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWJsb2NrQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:YCXRbFT0/ezcgEILz1D+49Pi+1LE5n4EqBv7CyQWS0zpLhk
-	/6DgHB9oMXusYCWNVVOBSpRV7CGQ0lt4fpEFgoR/1gSrpXBLpzDHBoEObF8Tbgq+
-	QcQeCLtcoQ01zdTeicG2P4KbrnXEvuDWuauj8wCaPwkOfZtkPzlogB4kYTb5MfYL
-	ru7Q9IX6HiOKbiuZmeHfPHNnVEOoCbzRQr2U3eshXN+YvEtqvhpL42cY8RLY4wkk
-	CrVXSihX0NnsACe9eH+ssTVhK1DV+svxoe3aSHMQ3azSflFooQOl+2kR/5vCwtf7
-	3LK6OkZ0fbem5FDaH4lJA+Alpq8yR0BA7XJu5/A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:y/ARxqmInthxPuXQxTsn8O1yJ19nyX4By1H45+x90DQ=:eiMiCJxTY9nM7vdpoohSfSpiU58wr4TH40pKdsx3myk=;
-X-ME-Sender: <xms:pQkkawEc56ZDih_j4cKD-B8fUZYaA8WFaMwLQGjElPpvA-WguiYF8Q>
-    <xme:pQkka2ePkZf_SUNrA1Xsu_3aPd2ok5SETCNEFJBB440uM8O_hHukQ8A3RLXxAsFgZ
-    rTeou8Uacw3LeEv8w3MZCsCNV_oCsNFDL06vmIXyybgx3ojsB1ESR4>
-X-ME-Received: <xmr:pQkka5LywNhIUzRsn8iWUeMXBjo7YmqU9yrEWsU-_E5LgC2_NP4bJBfNgTAgViVu3INYopTi>
-X-ME-Proxy-Cause: dmFkZTEPD3aS6LAcDuEGS/fMNnvFIORXe6TFSlEuHiyA1hcaAwdRnsHYfZGVhi4coO4PFw
-    +77KfqZwHHgSpJvvoEZ64+wsUSnu6bV/PH6jM0fsIHHqXQamWngutFIqpzvc7XV/cOE+cB
-    8No3VVX3R5TP8rv5LgDhYPSdky3ZzYSPytoD3x7xc6VxmsLcuj6K8h7QlORdy1Rk29ILBS
-    BA+Q/308Emr7jvd4pD06WOzn6laJctV7Ee4yCc+QF+HmJOK1QS7NSe75owmxk4KijcN/Rr
-    XxahWO7E773zLQT3o4rJEFZvwIs8P4E7TumOWMkwBQR0+3XrB590LuA5B3PUYMpndDcfen
-    8eoQvsXLjX52Lo3QuVUye+NfV8Bxx74qvMk7DdbavwjNlxYZB8+AaoQG5lKiDzUK7ZtNQw
-    4L5ge7MnvHaEFzG1rOS752PIxGNTTQcKWfjaAwWeD5H0VHyjPkjl5dPOLNaK+Cyjsl5z/1
-    x3nxewWsLlT+xjIJmk2pqU2H7kulWO7Y/vFtML/2zau709AcP9kKcLOQHNCrnXCFlDknpf
-    OxVRgVCq5eIgpoIx9UZPJnGjtFQAHshR250Z0+L3xTvY4xagjZtBEe4kDQGXHT65Up+6Uv
-    UnKmk6eF3oKaBkp/MeZurhNSe4GaGQoDdcaVEIclFsCLhtpj6B/zrL7eDyHA
-X-ME-Proxy: <xmx:pQkkazG85zSObmk7j_RBRkV378djvF-rHoaROcqn9yw0Ew3qc6g17Q>
-    <xmx:pQkka0BoXKyIRKMend0i4bWm9wnPVcz2d9z0AGKhm1H-Am3CHcJdHg>
-    <xmx:pQkka-89xUwkLv3pPPijcS4kgPaxm_ZGFlvdamblUmqr-kq-5qWzQw>
-    <xmx:pQkka4CI4SOTUpDxyXZVSCxuzJ7M3ugeWw8p99_xgIvahgeU2mXKJw>
-    <xmx:pgkka7ndRMvwq9yUhorAUToE-ShVRvpAm1bChnFIAd8lBS-a0S0jJNtS>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 11:11:16 -0500 (EST)
-Date: Thu, 17 Dec 2026 11:11:16 -0500
-From: Josef Bacik <josef@bacik.io>
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Aibing Chen <chenaibing@cmss.chinamobile.com>
-Subject: Re: [PATCH 0/8] nbd: Defer request transmission to a workqueue
-Message-ID: <1797494506.0dfd8ce16162@bacik.io>
-References: <cover.1794865298.git.bvanassche@acm.org>
- <3868f992-20ee-4b04-9416-40a5a333cc27@kernel.dk>
- <8de875b7-e7e7-47b8-8cf9-6d07c791a53c@acm.org>
- <cfbce18c-2a13-48ca-b2ac-938ad40ae892@kernel.dk>
- <87756f6e-4104-4b31-804f-aab3b376cd7a@acm.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=AFFOsBr2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524406; x=1829060406;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=WkIRvXmcx/q9Y27kYz5HqkRImpWWv6sWNxCc9bBOjSE=;
+  b=AFFOsBr2sQAtI/yChBjEIQfzvsD1LcpXvpg/CesXYxjCUKEksiR6VB87
+   ogKNh0Ip1sg++xOwJzp5D/cbzMQrMUXssnnXgSFBp8JLbnl33ZqlhKAgQ
+   UwhBvBK3qFxQGtmlv9e6B4ejZbjcRyJ/USv+BmO2nWrLMXOy8A2o+xN/9
+   3VDK0DgkazUZLpoEKSJW5FudO6y2mB9dpPnCXL8wy7DDHaqyA0WRlr12Z
+   /RqDBIztSD/XrmblPHX+fqPjoovFLzjMY0StBupJl5EGjbnPEo2ERmRnC
+   bIUEwK3yT2+bDtR2S2ECFNoPC6YrJONZSWYZX6tCHze9w5Jibz+otQGx2
+   A==;
+X-CSE-ConnectionGUID: /f97mTaAQe++1xjHxgmyZw==
+X-CSE-MsgGUID: HIxbR4qgSH2ShIn6IpLFNg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37275558"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:20:03 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:25558]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
+ id 9fd3e35c-9602-49ef-a32b-6a3f003edc72; Thu, 17 Dec 2026 16:20:03 +0000 (UTC)
+X-Farcaster-Flow-ID: 9fd3e35c-9602-49ef-a32b-6a3f003edc72
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:20:02 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:19:59 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
+ Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, Parav Pandit
+	<parav@nvidia.com>, Halil Pasic <pasic@linux.ibm.com>,
+	<linux-kernel@vger.kernel.org>, David Airlie <airlied@redhat.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, Dmitry Osipenko
+	<dmitry.osipenko@collabora.com>, Gurchetan Singh
+	<gurchetansingh@chromium.org>, Chia-I Wu <olvaffe@gmail.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter
+	<simona@ffwll.ch>, <dri-devel@lists.freedesktop.org>, Jens Axboe
+	<axboe@kernel.dk>, <linux-block@vger.kernel.org>, Pankaj Gupta
+	<pankaj.gupta.linux@gmail.com>, <nvdimm@lists.linux.dev>, Rusty Russell
+	<rusty@rustcorp.com.au>
+Subject: [PATCH v3 00/14] virtio: support devices that own their virtqueue memory
+Date: Thu, 17 Dec 2026 16:19:10 +0000
+Message-ID: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -125,48 +94,167 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87756f6e-4104-4b31-804f-aab3b376cd7a@acm.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Tue, Nov 17, 2026 at 03:29:45PM -0800, Bart Van Assche wrote:
-> I hadn't measured QD=1 performance yet. What I see on my test setup is
-> about 13 K write IOPS for a single connection and QD=1 without this
-> patch series and about 11 K IOPS with this patch series applied. That's
-> about 18% less.
+Virtio drivers use guest memory to back virtqueues and their buffers.
+That means a VMM needs to be able to map guest memory. That is ok in the
+normal virt case. It gets icky with confidential computing (where we use
+swiotlb as workaround) and it defeats the purpose of isolated vhost-user
+backing devices, because they end up with full RAM access to the guest.
 
-I want to go with this series, it's better than the lock_set_class()
-that I asked Brahmajit for.  But I'd like three things changed first.
+So instead, this series proposes an extension to virtio which allows it
+to give each virtio device its own dedicated memory region to communicate
+with the host, called DMB (Device Memory Buffer). A trusted hypervisor
+can force DMB to be present, which then enables safer, more isolated and
+resilient communication between guest and host.
 
-1. It doesn't build anymore.  553d28925fde ("nbd: Reclassify sockets in
-   the reconnect path") added another call of nbd_reclassify_socket()
-   that has to go too.
+With DMB, the device provides a shared memory region that both parties
+agree is the full memory map both have access to. All memory offsets
+that previously would have been into guest RAM, are then offsets into
+this shared memory buffer region. One nice property of this is that it
+is a generic mechanism in the virtio transport layer, so higher level
+drivers work unmodified.
 
-2. With WQ_PERCPU instead of WQ_UNBOUND the QD=1 loss goes away.  For 4k
-   direct writes over loopback I get 22.6K IOPS before, 17.9K with your
-   series, and 22.6K with that.
+The one exception is virtio-gpu, which attaches guest pages to a resource
+as its backing. v6 of the specification requires that memory to lie in
+the region, so patch 11 has the driver decline the feature.
 
-3. Reads now wait behind all the writes that are queued.  Before, every
-   reader sent its own request, so it only had to wait for the one that
-   was being sent.  If somebody does buffered writes at the same time, a
-   4k read takes
+Swiotlb could be used instead to create individual pools. But that
+approach has multiple downsides:
 
-                                1 Gbit/s    10 Gbit/s
-    before                         35 ms       0.8 ms
-    your series                   930 ms        28 ms
-    your series + my patch         35 ms     9-11 ms
+1. Swiotlb is an OS primitive which is not available in all Operating
+Systems. DMB however lives in the virtio transport layer, which means we
+can add support for it in any OS independent of generic layers. This
+helps with Windows support.
 
-My patch adds a second list for writes, which the worker only looks at
-when there's nothing else to send.  Everything else is just a header, so
-that doesn't slow the writes down.  It also has WQ_PERCPU, and passes
-MSG_MORE while there's more on the lists, which gets QD=32 from 156K to
-206K for writes, and from 152K to 174K for reads.  At 10 Gbit/s reads
-are still slower than before, I haven't looked into why yet.
+2. We munge DMA space together. DMB provides a separate DMA space per
+virtio device. This means we can for example implement a device in
+vhost-user and give the implementing process only visibility to the DMB
+region, not all of guest memory. That reduces the exposure the
+vhost-user provider has, improving security.
 
-This is all with 7.4-rc7 in a VM with 48 CPUs, one connection, and a
-server that answers from memory.  The slow links are a veth pair with
-tbf.
+3. Devices can opt-in. A hypervisor can choose to use standard virtio
+semantics for self-implemented devices (e.g. NSM), while requiring DMB
+for devices implemented by less trustworthy providers. The
+non-trustworthy devices do not get any visibility into the trustworthy
+ones, even with DMB in place for both.
 
-I can send you the patch if you want.  Thanks,
+Another option is virtio-iommu. To restrict DMA visibility, virtio-iommu
+allows the guest to open specific windows into guest memory to the
+device, but it comes with its own bag of problems, such as dynamic
+allocations and complicated device <-> iommu connections that need to be
+represented reliably.
 
-Josef
+== Limitations ==
+
+  - Only PCI is wired up.
+  - Feature bit 44 and the two registers at offsets 0x40 and 0x42 of the
+    PCI common configuration are provisional: the OASIS technical
+    committee has the specification and has allocated none of them.
+
+  https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
+
+== Testing ==
+
+This was run against devices that offer DMB and not
+VIRTIO_F_ACCESS_PLATFORM, with a 16 MiB region on each device. A kernel
+without patch 12 finds the region and then hangs with nothing in the log;
+with it, 1536 MiB of O_DIRECT block reads and 160 MiB of TCP traffic
+between two virtio-net devices go through the regions with no allocation
+failure.
+
+With patch 11 reverted, virtio-gpu accepts the feature on such a device
+and the device then fails every resource command; with it, the driver
+declines the feature.
+
+Patches 1 to 5 do not need the rest of the series. Patch 1 makes
+virtio-pci report the capability length it actually mapped, and patches 2
+to 5 remove an API no driver calls and a stale worked example in a vdpa
+comment. Patch 1 and patch 5 carry Fixes:; patch 5's are older than this
+series, a failed mapping arriving from a packed ring as -EIO, which fails
+an I/O that on a split ring is only back-pressure.
+
+This series was written with an AI coding assistant, which drafted the
+code, the changelogs and this cover letter. All of it was reviewed and
+reworked, and every commit carries an Assisted-by: trailer.
+
+Jasper
+
+v2: https://lore.kernel.org/all/20260818211425.91009-1-graf@amazon.com/
+v1: https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com/
+
+v2 -> v3:
+
+  - Add Acked-by on patches 2 to 5 (Eugenio)
+  - Drop the Fixes: from the vdpa comment patch (Eugenio)
+  - Report the capability length actually mapped (Sashiko)
+  - Decline VIRTIO_F_DMB in virtio-gpu
+  - Update comments and messages to v6 of the specification
+  - Retitle the DMA quirk patch, v6 making the two features independent
+  - Reset the high-water mark to zero, as swiotlb does (Sashiko)
+  - Skip removing dmb/ once the device's debugfs directory is gone
+
+v1 -> v2:
+
+  - Remove the unused map sync API (Michael)
+  - Drop the sync operations from virtio_map_ops (Michael)
+  - Drop the stale mask expansion instead of correcting it (Michael)
+  - Treat VIRTIO_F_DMB as implying VIRTIO_F_ACCESS_PLATFORM
+  - Read the region's memory type and accept only a coherent one
+  - Rewrite the region allocator over gen_pool
+  - Return -ENOMEM instead of -EIO from a failed packed ring mapping
+  - Drop the patch validating premapped addresses through the map
+  - Drop the patch reporting a bounded pool's exhaustion as -ENOSPC
+  - Drop the range withheld for a virtqueue's first descriptor chain
+  - Drop the .rst and describe the region in the headers instead
+
+Alexander Graf (12):
+  virtio_ring: remove the unused map sync API
+  virtio: drop the sync operations from virtio_map_ops
+  vdpa: drop the VIRTIO_DEVICE_F_MASK example value
+  virtio_ring: return -ENOMEM when a packed ring mapping fails
+  virtio: add the VIRTIO_F_DMB feature bit
+  virtio_pci: read the device memory buffer registers
+  virtio_pci: create virtqueues with the device's mapping token
+  virtio: add a device memory buffer region allocator
+  virtio: locate the device memory buffer after feature negotiation
+  virtio: do not apply the DMA quirk to a VIRTIO_F_DMB device
+  virtio_pci: support VIRTIO_F_DMB
+  virtio: expose device memory buffer occupancy over debugfs
+
+Jasper Wise (2):
+  virtio_pci: report the length actually mapped for a capability
+  drm/virtio: decline VIRTIO_F_DMB
+
+ drivers/gpu/drm/virtio/virtgpu_drv.c   |  15 +
+ drivers/vdpa/vdpa.c                    |   7 +-
+ drivers/vdpa/vdpa_user/iova_domain.c   |  20 -
+ drivers/vdpa/vdpa_user/iova_domain.h   |   8 -
+ drivers/vdpa/vdpa_user/vduse_dev.c     |  40 -
+ drivers/virtio/Kconfig                 |  17 +
+ drivers/virtio/Makefile                |   3 +-
+ drivers/virtio/virtio.c                |  25 +-
+ drivers/virtio/virtio_debug.c          |   1 +
+ drivers/virtio/virtio_dmb.c            | 965 +++++++++++++++++++++++++
+ drivers/virtio/virtio_dmb.h            |  28 +
+ drivers/virtio/virtio_pci_modern.c     |  76 +-
+ drivers/virtio/virtio_pci_modern_dev.c |  59 +-
+ drivers/virtio/virtio_ring.c           |  93 +--
+ include/linux/virtio.h                 |  11 +-
+ include/linux/virtio_config.h          |  41 +-
+ include/linux/virtio_pci_modern.h      |   2 +
+ include/uapi/linux/virtio_config.h     |  27 +-
+ include/uapi/linux/virtio_pci.h        |  20 +
+ tools/virtio/linux/dma-mapping.h       |   7 -
+ 20 files changed, 1253 insertions(+), 212 deletions(-)
+ create mode 100644 drivers/virtio/virtio_dmb.c
+ create mode 100644 drivers/virtio/virtio_dmb.h
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.50.1
+
