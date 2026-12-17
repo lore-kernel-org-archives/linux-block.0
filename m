@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524846;
-	b=Ix3IrwLr96Qt5QJBV4vocJsASTE49uI5uCMCfm/W0S6ermL840baXvv/7AEvJAk1rGSf
-	 yR6HL7QDYxnqW6al+wNmhOvXCCCzFb1ec/U/R4g7wt2rloyZnQdMI0Y6EeiSZkU8w1jbH
-	 yK/TQO62d1N8wPgjRDnOO/+i8xOAAq5h0/+d48eejpx7voymWmKGI6Zjkmawz6qkW5aAH
-	 nlJO0siAmb9n2xu3KyRI9ezCV4o0BjkEfyVuNLA5xXU4afcLhaNbrd0HKhUSJSy9LlksP
-	 KAfo9M1LUOZJ2QLhpyT/sWyLyq9O724ELqV1U+3XPH8Is/ahGZqwY6RMNc6ieiBIgdw==
+	t=1797525328;
+	b=CGQOH9WNGYIv5xS89WQ4MruqoSzSuCSbOUbPriXcvoYdu+VlsgtfthWecc+tENP8gMtC
+	 fdIv4/tqzU+n4OCvf0UVdP7+VeY2RsmwLFVmMPTCx5NZfP7KjCkI2xGQk+p+K0VAB10AM
+	 P+NA+lRUfSJ4/5KHNLW2fdHLrF2itQQCTXE7y3gsITxnxpLDmhfjZjLxu6jwyrtuDJXIE
+	 qoyHfx+4pSBXAEXD0lnfE4tF2iwTHXdGEnomSNclMO9rJPS0NYeY7113km7XZlb1MuAdv
+	 Vgc70r6NSdMR7zNFYSBSaz+luwfRqgVNekLLaMkH+WLHGXSAxmrS/FrR0fB4Qh7WNVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524846;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=b1DYgRiFrU56WSkScpO534v6sQMwOZF5y3DBs5LG+Ao=;
-	b=oCByRyuJuPmgG7uXV6VCL6WtS3otEx2vRW0171340AGpOaBbMDKmQrI2Jo4OB/k9IIck
-	 6tozVULxco8PrLT3urx7pr6HLYJUSTsvsQ6p+H5YoOIw2AYixLo0o3ZJZstWG3gB58mcJ
-	 Zt4xjPmcOgJq4olalxInZtvUBGgomsMM/XzLFY5HM7fkBkpkxdia8I+Xbe/pgB+d5kMjW
-	 yA+VDJZCgMWqRknOBs5RDUUPrF9BaOhQYl9il3UYNdUajG0CpHPVqbi99ivEvV7rABNbd
-	 ZmqLUdOQme1LH374kkJpBnBPvg5jt+sPSI/KtVOdgQrBYcAy/mgE2KjxJT0T+GLfj1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525328;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=F+ajQ/JX52y3YPODUNcocnrKF3J6d+XjQkv6rjGd+cI=;
+	b=UWABSY1bHOCZsp2v9Qn7DpZe4n8cHBY6F4Um/Lh0pFKL15NQRuPvKSIbc4LgQJCUuub5
+	 j+sz4bQh4DPAyRnTJ6uG4b/qH4INYt06+17wMY8Lsewuld3uHUfQMdEDrDVh2rPBOfF+o
+	 6iECNPaNM6wTkfnuhOW0fhXmCZSJCyF2g5HCE6e10J5tta7C3POz5RdNhNSCRWtiaynbo
+	 ewa9JS5o6G1PBQvdlmmOBL9LSZhYuPfxNPCnOj4W8K2W8Bci/rVR6AQ7f7T4LH2DuB8jG
+	 fXbbTy8wA1nDtRsYSk9zl+vszoPWsdG0ARlpG6V6qEPbIoy9TPVls728fIMA4N6pgtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.co.uk;
-	spf=pass smtp.mailfrom=amazon.co.uk;
-	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=EXQ9gKZu;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RVcX0fp3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CDD606A33A;
-	Thu, 17 Dec 2026 16:27:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CDD606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18289606A31D
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18289606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=EXQ9gKZu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
-  s=amazoncorp2; t=1797524845; x=1829060845;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=b1DYgRiFrU56WSkScpO534v6sQMwOZF5y3DBs5LG+Ao=;
-  b=EXQ9gKZujPtDKteJUKDq9Vcbp4nxAdMsedmhnOIsS6ztl+RxdpXOptPq
-   Q8JcNykb09UIHN377GXPjo8Uq1+0XuSmgUtrt/muAO+0BUyK3+CKoLsa+
-   ZPtnYmEzzV0K8VQPhIrmO0buqH8yYfAnGs3X8qSJpNdjh6AG8JHXp0kSx
-   ddkvYpKh8HoLtIxiA9pCn0XW5oIGLbAG8h5+OgW+yciLjbicc3rjBdYaR
-   +3LweN6aEDuZK5ePBzfCrTHMqjUtIJLdO9VHSuDjxGjMsAPttyxuyD8hb
-   BGOWSWM5yNoZJgiVL0boxJ0LxAETjlw/BHa7MoclSsJ9lPESGVYyho5IS
-   g==;
-X-CSE-ConnectionGUID: wB3ut8GVRHW0MoRUUz5XMg==
-X-CSE-MsgGUID: xF8eIDBjRdqf7ZeTKIt76g==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37199067"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:27:23 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:15846]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id c1d7151a-61ee-4994-affa-c2dd9dc2f62d; Thu, 17 Dec 2026 16:27:23 +0000 (UTC)
-X-Farcaster-Flow-ID: c1d7151a-61ee-4994-affa-c2dd9dc2f62d
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:27:22 +0000
-Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:27:20 +0000
-From: Jasper Wise <jaspwise@amazon.co.uk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
-CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
- Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
-	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, Jens Axboe
-	<axboe@kernel.dk>, <linux-block@vger.kernel.org>, David Airlie
-	<airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, Dmitry Osipenko
-	<dmitry.osipenko@collabora.com>, <dri-devel@lists.freedesktop.org>, "Pankaj
- Gupta" <pankaj.gupta.linux@gmail.com>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 13/14] virtio_pci: support VIRTIO_F_DMB
-Date: Thu, 17 Dec 2026 16:19:23 +0000
-Message-ID: <20261217161924.1174113-14-jaspwise@amazon.co.uk>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RVcX0fp3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797525327;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F+ajQ/JX52y3YPODUNcocnrKF3J6d+XjQkv6rjGd+cI=;
+	b=RVcX0fp30rcmp5QFo4HvEMwPQA06zX4nM+NJxYgADp6DkIrbBMBm2ycCl56LgpSvc1q7sH
+	uQxJlhX0kq0gA0x5FgtBMIIhHAjhvZOW1Qcbu30d9IAEe6Nlwtkj3hFqTC4QsnMlB3ZmzW
+	2yBkqzFyrJuq8SiXH9OTZHM15KskzsU=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-458-OAIsdVQsOb6iZPfpOzeEWg-1; Thu,
+ 17 Dec 2026 16:35:22 +0000
+X-MC-Unique: OAIsdVQsOb6iZPfpOzeEWg-1
+X-Mimecast-MFC-AGG-ID: OAIsdVQsOb6iZPfpOzeEWg_1797525320
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0729719560BE;
+	Thu, 17 Dec 2026 16:35:20 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C41AC30000E7;
+	Thu, 17 Dec 2026 16:35:18 +0000 (UTC)
+Date: Thu, 17 Dec 2026 11:35:17 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the
+ virtqueues
+Message-ID: <20261217163517.GC18287@shajnocz.csb>
+References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,151 +82,66 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: Alexander Graf <graf@amazon.com>
+On Tue, Dec 15, 2026 at 06:03:59PM +0000, Yuho Choi wrote:
+> init_vq() initializes each queue's lock and records its virtqueue only
+> after virtio_find_vqs() returns, but the virtqueues are live inside it,
+> and vblk->vqs comes from kmalloc. A device that sends a used
+> notification that early (the spec forbids it before DRIVER_OK) makes
+> virtblk_done() take an uninitialized spinlock and pass a garbage
+> pointer to virtqueue_get_buf().
+> 
+> Initialize the locks before finding the virtqueues, and let
+> virtblk_done() use the virtqueue it is given.
+> 
+> Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per virtio-blk device")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> ---
+> An LLM helped write and run this reproduction test.
+> 
+> Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
+> KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
+> change posts a used entry and raises the queue interrupt as soon as the
+> driver enables the queue. Without this patch the guest crashes in probe
+> (3/3 with one vCPU, and once more with two):
+> 
+>   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000009: 0000 [#1] SMP KASAN PTI
+>   RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
+>   Call Trace:
+>    <IRQ>
+>    virtblk_done+0x199/0x2f0
+>    vring_interrupt+0x204/0x560
+>    ...
+>    vp_modern_find_vqs+0x7f/0xd0
+>    init_vq+0x425/0x8b0
+>    virtblk_probe+0x464/0x1eb0
+> 
+> Here the stale vq pointer happened to be NULL. With the patch, the
+> driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
+> the guest keeps running (3/3, and with two vCPUs). Without the QEMU
+> change, both kernels read the disk normally. A W=1 build of the file
+> shows no warnings.
+> 
+>  drivers/block/virtio_blk.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 
-Let a modern virtio-pci device place its virtqueues and the buffers they
-reference in a Device Memory Buffer of its own: accept VIRTIO_F_DMB from
-vp_transport_features(), and implement the get_dmb_shm_id config op on
-top of vp_modern_get_dmb_shm_id(). get_dmb_shm_id reports the shared
-memory id of the region that holds the buffer.
+This doesn't hurt as additional hardening or to avoid confusing LLMs
+that are looking for bugs, but note that the real fix is
+CONFIG_VIRTIO_HARDEN_NOTIFICATION. With that config option, used buffer
+notifications do not invoke vq callbacks until virtio_device_ready() has
+been called.
 
-Take the offer only for a dmb_mem_type of VIRTIO_DMB_MEM_TYPE_COHERENT,
-the memory type that says a write by either side becomes visible to the
-other with no cache maintenance by the driver. The driver uses plain
-loads and stores on the region, so no other type will do. The field is
-valid from the moment the device offers the feature, so a type the driver
-does not support leaves the device driven as an ordinary one. The shmid is
-readable that early too, but the core locates the region only once the
-feature is in force, so a region we fail to locate after the accept
-fails virtio_features_ok() and probe sets the FAILED status bit.
+In an environment where this bug matters, build the kernel with
+CONFIG_VIRTIO_HARDEN_NOTIFICATION.
 
-Refuse a device whose common configuration is too short to hold
-dmb_mem_type, which would put that read outside what vp_modern_probe()
-mapped. The accept path measures the structure itself, because
-vp_check_common_size() runs on the features the driver has already
-accepted and so cannot cover a read that precedes it.
+Michael: Is it time to make CONFIG_VIRTIO_HARDEN_NOTIFICATION the
+default again? Commit c346dae4f3fbc ("virtio: disable notification
+hardening by default") indicated that not all drivers use
+virtio_device_ready() correctly yet, but that was 4 years ago.
 
-Two more things gate the accept. CONFIG_VIRTIO_DMB, so that a device
-offering the feature to a kernel built without it is driven as an ordinary
-device. And VIRTIO_F_VERSION_1, because virtio_features_ok() returns early
-without it, which would leave the feature negotiated and the region never
-built; this transport refuses such a device anyway.
-
-Link: https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspwise@amazon.co.uk/
-Assisted-by: Kiro:claude-opus-5 checkpatch sparse
-Signed-off-by: Alexander Graf <graf@amazon.com>
-Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
----
-
-  - Say the shared memory id is readable from the offer too
-
----
- drivers/virtio/virtio_pci_modern.c | 59 ++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
-
-diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-index b9a19f504feb..fdfea71b8a01 100644
---- a/drivers/virtio/virtio_pci_modern.c
-+++ b/drivers/virtio/virtio_pci_modern.c
-@@ -370,6 +370,29 @@ static void vp_modern_del_vqs(struct virtio_device *vdev)
- 	vp_del_vqs(vdev);
- }
- 
-+/*
-+ * A device reports the memory type of its Device Memory Buffer region in
-+ * dmb_mem_type, and the field is valid as soon as the device offers
-+ * VIRTIO_F_DMB.  VIRTIO_DMB_MEM_TYPE_COHERENT says that a write by either side
-+ * becomes visible to the other with no cache maintenance by the driver, which
-+ * is what plain loads and stores on the region need.  A common configuration
-+ * structure too short to hold the field reports no type at all, and reading it
-+ * there would fall outside what vp_modern_probe() mapped.  This is the only
-+ * place that measures the structure against the field, because the read
-+ * happens before vp_check_common_size() runs.
-+ */
-+static bool vp_dmb_mem_type_supported(struct virtio_pci_device *vp_dev)
-+{
-+	size_t need = offsetofend(struct virtio_pci_modern_common_cfg,
-+				  dmb_mem_type);
-+
-+	if (vp_dev->mdev.common_len < need)
-+		return false;
-+
-+	return vp_modern_get_dmb_mem_type(&vp_dev->mdev) ==
-+	       VIRTIO_DMB_MEM_TYPE_COHERENT;
-+}
-+
- static void vp_transport_features(struct virtio_device *vdev, u64 features)
- {
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
-@@ -384,6 +407,31 @@ static void vp_transport_features(struct virtio_device *vdev, u64 features)
- 
- 	if (features & BIT_ULL(VIRTIO_F_ADMIN_VQ))
- 		__virtio_set_bit(vdev, VIRTIO_F_ADMIN_VQ);
-+
-+	/*
-+	 * vring_transport_features() clears every bit in the transport range
-+	 * that the ring itself does not consume, and vp_finalize_features()
-+	 * hands the features the device offered to this function afterwards.
-+	 * A transport feature therefore survives negotiation only if the
-+	 * transport sets it again here, the way VIRTIO_F_SR_IOV,
-+	 * VIRTIO_F_RING_RESET and VIRTIO_F_ADMIN_VQ do above, so this is where
-+	 * the driver accepts a Device Memory Buffer and declining refuses it.
-+	 *
-+	 * VIRTIO_F_VERSION_1 is required because the core locates and releases
-+	 * the region from virtio_features_ok(), which returns before it gets
-+	 * that far for a device without VERSION_1, so accepting the feature
-+	 * without it would leave the feature negotiated and the region never
-+	 * built.  VIRTIO_F_ACCESS_PLATFORM is not required alongside it: the
-+	 * two features are independent, and a driver that negotiates this one
-+	 * maps through virtio_map_ops whether or not it negotiated that one.
-+	 * Whether the device asks for the stronger barriers is its own business
-+	 * and does not bear on this one.
-+	 */
-+	if (IS_ENABLED(CONFIG_VIRTIO_DMB) &&
-+	    (features & BIT_ULL(VIRTIO_F_DMB)) &&
-+	    (features & BIT_ULL(VIRTIO_F_VERSION_1)) &&
-+	    vp_dmb_mem_type_supported(vp_dev))
-+		__virtio_set_bit(vdev, VIRTIO_F_DMB);
- }
- 
- static int __vp_check_common_size_one_feature(struct virtio_device *vdev, u32 fbit,
-@@ -879,6 +927,15 @@ static bool vp_get_shm_region(struct virtio_device *vdev,
- 	return true;
- }
- 
-+static int vp_get_dmb_shm_id(struct virtio_device *vdev, u16 *id)
-+{
-+	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
-+
-+	*id = vp_modern_get_dmb_shm_id(&vp_dev->mdev);
-+
-+	return 0;
-+}
-+
- /*
-  * virtio_pci_admin_has_dev_parts - Checks whether the device parts
-  * functionality is supported
-@@ -1242,6 +1299,7 @@ static const struct virtio_config_ops virtio_pci_config_nodev_ops = {
- 	.set_vq_affinity = vp_set_vq_affinity,
- 	.get_vq_affinity = vp_get_vq_affinity,
- 	.get_shm_region  = vp_get_shm_region,
-+	.get_dmb_shm_id = vp_get_dmb_shm_id,
- 	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
- 	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
- };
-@@ -1262,6 +1320,7 @@ static const struct virtio_config_ops virtio_pci_config_ops = {
- 	.set_vq_affinity = vp_set_vq_affinity,
- 	.get_vq_affinity = vp_get_vq_affinity,
- 	.get_shm_region  = vp_get_shm_region,
-+	.get_dmb_shm_id = vp_get_dmb_shm_id,
- 	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
- 	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
- };
--- 
-2.50.1
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 
