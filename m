@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499984;
-	b=jJqqNyUGxLn72eBDB62VclI+o+X8VWG2McKvWVqFypE5o7EUBRRxx9h7SHyaxvZt7OFp
-	 1xqvpYD72A58a8h27qQK/2TUJ/H/gJg4g1YMNv/s96CkEB+KzDNEmfWmiJ21Pe0ezFYE1
-	 DIylP2aFJeqTVaQyTInTBGi9iaMiS8NqB1OhT+smPF5px+P1X7LeD9NjiYVWaOnxoPbkM
-	 52qV5PxMOS8+McqQ72pCmfZyyaH1uTmya2Gp86lpPZK+vXB5FFE0AbKd/efl4B8RqZZF2
-	 Yc9kGQkR10mHlStE2Le3XuV6iXPxadvnNqhLyWNiNB7opmzpJYp7H7m83mys9pDicdw==
+	t=1797501394;
+	b=F3UnhJ4PMsKi+R/xCJZJiTZ+DbGDkYd9+pqPtwX7c9B0a6DxKtbMFT2iTorCB8IliQbB
+	 KrbaqlkwAFml30WhTv9pFeyGIrlzY10HihS+lR0l0wjpkIplqs9WNU2Uvq+1BO74sUfb5
+	 1X5LrzxNisYHgys9H1bWYMSBCQpYWsIvTFODcOxRivD9kaTGo4tlknknt7ug5LMGhVP6i
+	 Mw0b8z/R8ux3WVwEgYYdYZIkwedIH3e7vwOnsvjpn+yRFSaor/0EZZ7KDADz2hYKniDp6
+	 fuvDdfDOwoGWMVHkEY0qa/BIOFcTxSQlKgb5iDM0nQZJH3pMAEIL+rb+9z6HckmA0jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499984;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=2ka7J8GEGmipu7oaV09gekShKmpyJ3GXYw1S0T2e8J0=;
-	b=jFRWO9ItvYvD9VPenYNqEB1v8f6Lr17i+JJyu+DMs2I4xkxYXJicE9Rywjqw/3XnJY6X
-	 Nt29XyBjl3KeMG6P2GTkJ7G5j7MqWJ/zkf171az0rmOmu/MTXEHW/+z8fRz7bfiJHVhGZ
-	 anVsWhYZXoTMRcFGBdBIsNKWIGRCUWZwrSUFLZsk9y4Z32D2rOjOHRLuB+OB7BUpfR4Mm
-	 we4tZtNBumpLsYzPrOlqpQFjQVUwjlN9SkUsL/ty/cRUOM7qxkenOPc7hLZhHxYiJoWqC
-	 S4Dwfaj55CuYE8XJeeeffUHSgA/0MRrZLD+gYHduF8nPZMAWRKmGRLcmXuHof8zM+TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501394;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=drs5kU7vz7GwEbRCvB3Ho43SZIKcIbuVLf0ZzyFqYC4=;
+	b=lyJjaYWdwYyVBQ+SQVS8BVrBWoDmU9RIrBXhb+ywh6ZbAtcsrVSoeoOMEGMqgdoYREY0
+	 VFFTKZhqCUeDIkwDOpnd9CG71TvhHDqGmH9vZlHplza8iubspo4vESn355Ay3Ua4GxU1H
+	 WyFbFPIdmHhRPeA4OPVuS109aKWFU6f2UJP/yXlAwIT12ULHpR/beLo8QC+Ku/WrbQmX3
+	 +sKyFvDgeZ/vJv4rApw5P9RcFXWGmpAnJ95bfOwalyohF36M4IyASqOK2vUewdS3SsLvm
+	 4gMZGpZCRtdO4ok7tqqWG0DBVYNb2yLA0w3BEnjRDE6sw0ockW62D9l1AYfN6WW9oAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U66+rK5R;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uFKcWrU3;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A4F606A32D
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 09:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A4F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00781606A336
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 09:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00781606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U66+rK5R
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f1d18fbb98so3927845ad.3
-        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 01:33:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797499983; x=1798104783; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2ka7J8GEGmipu7oaV09gekShKmpyJ3GXYw1S0T2e8J0=;
-        b=U66+rK5RjbJgJz3C6KdDPC9ok/S5vR/QecpH088AcuEJDNgkWrUT/YZlFnJbeUz5Uo
-         sWO9gU4J5cch1m1+4s7Py4QNLZCQSaDH7+dbzTv6fLZkPVcibeqwJFnWEKWeN52BX6I8
-         4I/AtWfHsXWk1fD5MrT/d9ZmoFcy3pPPzxUQ2JdlFgrWjjdAZz6UkthQSTFevb2pBzcG
-         x7sMJ3D+5j3a0URwheDAfT7NJX9IV5boKNnUzMICD71YO4lhoVZ59tWypSGKcCd+Rvq/
-         f23qXe6gQd0hG1oRpjF9Bi8Ueb3Ys8Bj6tu9xev9G3PpZjc8NRHTxQB/1msIwbei+ppT
-         JlfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499983; x=1798104783;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2ka7J8GEGmipu7oaV09gekShKmpyJ3GXYw1S0T2e8J0=;
-        b=2PQTNh5WKYJCuy5W/jsOE4bEMXvFgKVQ//yKLklaea4QqsoFuN8nkZoBORjZH3WLG5
-         rjOEGw1bS94yRt39HwZWtL6zcix0BOk1mlKyOc344sO4AyjvCLEA0sMEtWQkx4wb512A
-         XasqWkq2K8aMbZoIed0XLpa+aMaoYI4B5b+4nq7pKb3bUT+fh+pIrJqzu7FOdG+I5Drd
-         oBvJwUVr+pemgmuL2Lclr35PsrFNknbxoBy2hMDdvlXBkA6hCvJfy3pffcynUFm8dk5I
-         I92mcPTW7IvGhxGCNWpnszbZaj/aOLJsjVzJQPwlwgHTWkS/NWhA7v2uRUpyrIE8BWUG
-         //nQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5L7bHhpB7hON7IjLixsWfF2NUQ5FLvj8dgmY+2eqICm8HPMEE/bp7q/ZI3wgWgkk+KNDjEqRxJcmBzQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsI6yoptOtepMVzNV3k6T1CxeLKUb4WPNZhD2UVRjkryK/iFPQ
-	WH1IYfOv6vRKVpXvf+xf2jAtgg2+xiNA0ycGunISXEVK/pAP/scQAl4W
-X-Gm-Gg: AZFdTZd7a/sEvRZFN/aPT+qdStcMYJzqx4YzOdYQDMBy0yV34irILeHfk5+EEE3972g
-	ZTGzcvW4LBswS+hGVlgU8R0ART1AbtVjDSNrAKvmrD/osRmjJyp45Kf+r+zihbfmKGwkOzRbgD5
-	QdAwhf1uknreVCwpHfvsTz8NRQccmUbuGNVH++tSwLad0JCBveAU/x7aXH9sHssbcULV0d+cclO
-	e64npLL2kHU41UuZeaFgcSfntfEU/uIMpGoyY4gMzu00CrJUCm59RtFLoRFk8j7/l+8uAf01w8l
-	4+PfSfM9CLtmOIZ3QWmCtFgLHLB0E4El2VpQiQmv+8nAL5YkYa/btsmyQrLNulRGEJc808WoD5V
-	4Ro/4uS7soEX2LzRt1bHE4Tgn9BEEpEIH11vyRTugM+ZaICfBy7sOt90ORDPUhcpzfnyBGkuuuF
-	dfbeUqF1JrkfzgqhDVpXT+4H7s+p6T6LiLPJW3/L581Aq77mAVI2gx4A1uZ0u45SWCvj8CrALsR
-	kZzvHenNvzq/3M+s8vZ78OH+zBajshdRBiwqL0kUqWNZmcYeY9aPUfnTmWLj3xOaBXwH/K1l5k4
-	2cknfrcw2144w4oiHODODAxaWAo0dA+1cc3M0njFbfL9A13zp4swdWgRck1RqYERLVU7eGJhWZc
-	qJIhIlMS030agz+93UIiPcXZHQQJ1NgE0Y0s8HO2tfHtx7vyLkLS3jKFbOK+kUcUclwN7
-X-Received: by 2002:a17:902:ced0:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f5488e0745mr13061135ad.3.1797499982925;
-        Thu, 17 Dec 2026 01:33:02 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e39sm69185635ad.23.2026.12.17.01.32.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:33:02 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Vitaly Wool <vitaly.wool@konsulko.se>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH v2] rust: block: allow configuring DMA alignment in GenDiskBuilder
-Date: Thu, 17 Dec 2026 17:32:27 +0800
-Message-ID: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=uFKcWrU3
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=drs5kU7vz7GwEbRCvB3Ho43SZIKcIbuVLf0ZzyFqYC4=;
+	b=uFKcWrU33iVfGjupbTASm9I7UUcp5BRviCLCX+1OBHpkpcnOWTYGuRMEc9F6E2r/ylCG7z6Mz
+	BI84wvLYRFWm/8dlwIXloprus9NdyCiMqrmzNQxNW86LEVWfJ9BxJhDzBCZl4SU9+yOkaGEquMd
+	0u0+mH1lsUJeGO/htX4kLYY=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jqmNR2j34zmVCr;
+	Thu, 17 Dec 2026 17:54:47 +0800 (CST)
+Received: from dggpemr500010.china.huawei.com (unknown [7.185.36.210])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4618E40580;
+	Thu, 17 Dec 2026 17:56:27 +0800 (CST)
+Received: from kwepemq500005.china.huawei.com (7.202.195.208) by
+ dggpemr500010.china.huawei.com (7.185.36.210) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 17:56:27 +0800
+Received: from [10.174.178.131] (10.174.178.131) by
+ kwepemq500005.china.huawei.com (7.202.195.208) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 17:56:26 +0800
+Message-ID: <f47602cf-985e-4fde-b7bc-20553977ed6c@huawei.com>
+Date: Thu, 17 Dec 2026 17:56:25 +0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -115,114 +66,119 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261217-batch4-work-c6c764f75819
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 4/5] nbd: hold config_lock while updating nr_hw_queues
+To: Nilay Shroff <nilay@linux.ibm.com>, <axboe@kernel.dk>,
+	<josef@toxicpanda.com>, <xiubli@redhat.com>, <prasanna.kalever@redhat.com>,
+	<ming.lei@redhat.com>, <yukuai@fygo.io>
+CC: <linux-block@vger.kernel.org>, <nbd@other.debian.org>,
+	<wangkefeng.wang@huawei.com>, <leijitang@huawei.com>, <yi.zhang@huawei.com>,
+	<chengzhihao1@huawei.com>, <houtao1@huawei.com>, <wozizhi@huawei.com>
+References: <20261107064629.4093489-1-yangerkun@huawei.com>
+ <20261107064629.4093489-5-yangerkun@huawei.com>
+ <2a7b447d-cd7e-47d6-8955-243915932b22@linux.ibm.com>
+ <ade98023-90ff-4d9f-a69b-2f57605bc282@huawei.com>
+ <6f41a983-dbd7-4e79-b80a-110110792e68@linux.ibm.com>
+From: yangerkun <yangerkun@huawei.com>
+In-Reply-To: <6f41a983-dbd7-4e79-b80a-110110792e68@linux.ibm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemq500005.china.huawei.com (7.202.195.208)
 
-GenDiskBuilder leaves dma_alignment at zero, which the block layer
-replaces with SECTOR_SIZE - 1. Rust null block devices consequently impose
-sector alignment on direct-I/O buffers even though they do not perform
-DMA. The C null_blk driver uses a mask of one, permitting two-byte-aligned
-buffers.
 
-Add a DMA alignment mask setter and use the same value for rnull. Preserve
-the existing default for other users. Validate that the mask describes a
-power-of-two alignment smaller than or equal to PAGE_SIZE before passing
-it to the block layer, avoiding invalid queue limits and the block-layer
-warning for excessive alignment.
 
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
----
-Build-tested on x86_64 with LLVM=1 and CLIPPY=1 for rust/kernel.o
-and drivers/block/rnull/rnull.o. The source-derived setter test passed
-8,193 valid and invalid mask inputs. The exported patch email passes
-git am --whitespace=error on a clean v7.4-rc5 base.
+在 2026/12/16 15:00, Nilay Shroff 写道:
+> On 12/16/26 6:51 AM, yangerkun wrote:
+>> Hi,
+>>
+>> Thanks a lot for your review!
+>>
+>>
+>> 在 2026/12/16 2:17, Nilay Shroff 写道:
+>>> On 11/7/26 12:16 PM, Yang Erkun wrote:
+>>>> Link [1] reports a possible deadlock, and the discussion there shows 
+>>>> that
+>>>> it is impossible.  In order to silence the warning, commit 8b428f42f3ed
+>>>> ("nbd: fix lockdep deadlock warning") released nbd->config_lock before
+>>>> blk_mq_update_nr_hw_queues(), and then relocked it.
+>>>>
+>>>> But releasing the lock has a real cost.  While nbd_start_device() runs
+>>>> without config_lock, a concurrent disconnect can shut down the sockets,
+>>>> and setup continues and reports success with a config that is already
+>>>> dead.  This patch fixes it in another way, by using 
+>>>> mutex_lock_nested().
+>>>> Only nbd_genl_connect() and the NBD_DO_IT path in nbd_ioctl() reach
+>>>> nbd_start_device(), so only these take the separate subclass; the other
+>>>> ioctls keep the default one and stay fully checked by lockdep.
+>>>>
+>>>> Fixes: 8b428f42f3ed ("nbd: fix lockdep deadlock warning")
+>>>> Assisted-by: LLM
+>>>> Link:https://lore.kernel.org/ 
+>>>> all/6855034f.a00a0220.137b3.0031.GAE@google.com/T/#u
+>>>> Signed-off-by: Yang Erkun<yangerkun@huawei.com>
+>>>
+>>> This is already fixed here:
+>>> https://lore.kernel.org/all/20261107064629.4093489-5- 
+>>> yangerkun@huawei.com/
+>>>
+>>> I think you should drop this patch from the series.
+>>
+>> I guess you may mean?
+>> https://lore.kernel.org/all/20261214033353.481-1-luob87709@gmail.com/
+>>
+> Yes I was referring the above patch, I think by mistake I pasted the
+> incorrect url.
+> 
+>> The patch, in my opinion, has no issues with its logic. However, what
+>> I'm thinking is that since the deadlock described in 8b428f42f3ed ("nbd:
+>> fix lockdep deadlock warning") does not actually occur, it would be
+>> better for us not to add new fix patches on top of the issues introduced
+>> by this patch. Instead, we should directly revert it and use another
+>> method to avoid the original lockdep false alarm. Nilay, what do you
+>> think?
+> 
+> I think introducing a nested lockdep subclass here is not justified. 
+> Typically,
+> we use nested subclasses when multiple instances of the same lock class are
+> acquired in a well-defined nesting order.
 
-Changes in v2:
-- Mark the DMA alignment setter inline for cross-crate driver callers.
+Indeed.
 
-v1: https://lore.kernel.org/all/20261217-batch4-work-v1-1-9a7bcd818619@gmail.com/
----
- drivers/block/rnull/rnull.rs     |  2 ++
- rust/kernel/block/mq/gen_disk.rs | 24 ++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
+> 
+> In this case, I don't see evidence of any code path that acquires - 
+>  >config_lock
+> of one NBD instance followed by ->config_lock of another NBD instance. 
+> Therefore,
+> I don't think the startup acquisition needs a separate nesting subclass.
+> 
+> I suspect the original lockdep warning might instead be a false positive 
+> caused
+> by lockdep treating ->config_lock instances belonging to different NBD 
+> devices
+> as belonging to the same lock class. If the reported dependency chain is 
+> indeed
+> constructed using different NBD instances, perhaps we should investigate 
+> assigning
+> a separate lockdep class key to each NBD instance's ->config_lock.
 
-diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-index 13048cea8bb0..fca642238468 100644
---- a/drivers/block/rnull/rnull.rs
-+++ b/drivers/block/rnull/rnull.rs
-@@ -68,6 +68,8 @@ fn new(
-             .logical_block_size(block_size)?
-             .physical_block_size(block_size)?
-             .rotational(rotational)
-+            // Match the C null_blk driver's two-byte alignment requirement.
-+            .dma_alignment(1)?
-             .build(fmt!("{}", name.to_str()?), tagset, queue_data)
-     }
- }
-diff --git a/rust/kernel/block/mq/gen_disk.rs b/rust/kernel/block/mq/gen_disk.rs
-index 0fe640f3aec6..40f658f8bc67 100644
---- a/rust/kernel/block/mq/gen_disk.rs
-+++ b/rust/kernel/block/mq/gen_disk.rs
-@@ -37,6 +37,7 @@ pub struct GenDiskBuilder {
-     logical_block_size: u32,
-     physical_block_size: u32,
-     capacity_sectors: u64,
-+    dma_alignment: u32,
- }
- 
- impl Default for GenDiskBuilder {
-@@ -46,6 +47,7 @@ fn default() -> Self {
-             logical_block_size: bindings::PAGE_SIZE as u32,
-             physical_block_size: bindings::PAGE_SIZE as u32,
-             capacity_sectors: 0,
-+            dma_alignment: 0,
-         }
-     }
- }
-@@ -106,6 +108,27 @@ pub fn capacity_sectors(mut self, capacity: u64) -> Self {
-         self
-     }
- 
-+    /// Set the DMA alignment mask for the device to be built.
-+    ///
-+    /// The mask contains the address bits that must be zero for a user buffer
-+    /// to be accepted by the block layer. For example, `SECTOR_SIZE - 1`
-+    /// requires sector-aligned buffers, while `1` only requires two-byte
-+    /// alignment. A value of zero leaves the block layer default of
-+    /// `SECTOR_SIZE - 1`.
-+    ///
-+    /// The mask must be one less than a power of two and smaller than `PAGE_SIZE`.
-+    /// An invalid mask returns `EINVAL`.
-+    #[inline]
-+    pub fn dma_alignment(mut self, dma_alignment: u32) -> Result<Self> {
-+        if dma_alignment >= bindings::PAGE_SIZE as u32
-+            || !dma_alignment.wrapping_add(1).is_power_of_two()
-+        {
-+            return Err(EINVAL);
-+        }
-+        self.dma_alignment = dma_alignment;
-+        Ok(self)
-+    }
-+
-     /// Build a new `GenDisk` and add it to the VFS.
-     pub fn build<T: Operations>(
-         self,
-@@ -123,6 +146,7 @@ pub fn build<T: Operations>(
- 
-         lim.logical_block_size = self.logical_block_size;
-         lim.physical_block_size = self.physical_block_size;
-+        lim.dma_alignment = self.dma_alignment;
-         if self.rotational {
-             lim.features = bindings::BLK_FEAT_ROTATIONAL;
-         }
+At first, I opted for that method, but because the lockdep class has a 
+MAX_LOCKDEP_SUBCLASSES limit, I changed my mind. Nevertheless, I agree 
+with your view that we shouldn't disable the warning as this patch 
+suggests. I'll look for an alternative solution with another patchset. 
+For this series, I will drop this patch.
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261217-batch4-work-c6c764f75819
+Thanks,
+Erkun.
 
-Best regards,
---  
-Shengqiang Zeng <poilandgginchi@gmail.com>
+> 
+> So I'd rather suggest you to remove this patch from the current series and
+> you may then later propose a different patch to correctly address the 
+> lockdep
+> warning. This way, it shall get the focused review/attention for your 
+> proposed
+> lockdep fix.
+> 
+> Thanks,
+> --Nilay
 
