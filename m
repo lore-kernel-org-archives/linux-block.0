@@ -1,76 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525913;
-	b=4Iqulire6+6oEE1PuppHSeZt1//abzrmVNI6e+IQjUP7s7PuLmx/3ukUSQmsThaExs4a
-	 Jw+chKRarQip1FigKIKoDvq6MGcvNN8tLnAYhEKsNDb3MTsUzwHEgcg89lJPpA6LRlWAH
-	 EII7h7A3hmy2DerfHz55pKSAArQ4jQgC2TJ14f0RsEsChAJ1qmsdGGPd0/Ooz9MpT8Qe9
-	 YZErwQe+Q6SFlOGoSY+6KZBln/wjhQpVZdcAzc6pMAUxn6UlccEZ+40TOeA6SfoV8SVHT
-	 ybFTJbq1UZFzeb4DDjKHlbvgQLJVwSV0AEmwEly13C5P2jrezMZXIau3P71V4HJoEzQ==
+	t=1797526100;
+	b=FxM7qhitLEFPq7O6kCiqjT3VQHXseq9oPOIqFGlGUn30H35P4ggucmlTBl6h8AK/WS4I
+	 S7yweP5GahnoaEfOT/aq1sqPp4omb0SqfXVTT6S3o8JSc0ktZNPG/BLBZ2p3UpYe5tQAg
+	 McVi0s1Hf3u87iwWjBEVz4mw9SrJt6mSX3ybw5gK5D0qYm3t9hv3g18cmHMtf8eLvN8zJ
+	 wfxF+oityvSg3uQ54NNCh0Sf7xhXUuDZsr6jFa3uJVJWKgze1a0xbQSiNY/BAmUlqb6/7
+	 WticVrDi4aSeJ7heYLkQqOfojkRExfS+O9iXK73ZwBRlOyeal93tyijwzdLl4Hm5R1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525913;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
-	bh=//YRtibT47Yr1n/WYC3L3klFdAI6krNcm8CSVXlnwMs=;
-	b=oLBSiitU2kfc7tzCO6TQMcHuORdpa3PYuHTyLiUAAgAaLmnjDJPcZA7277Iq7Ff7TsE4
-	 YGEa90kJ8l1c5JIu4VNVxbeojb6KUjUTDgLV3oz41PRKOVgswTCbdwgy8piHpH+9xeSsk
-	 Ac/cH92TDxr9pJs6jxtnmVvJgXop3+elFRAN0QZOceeWQ0OJwjUnq4EUarwKQ2XhmdxQX
-	 902ub7zOKYXSQcJuUW/GD+wqlKxDvJSYSljw1y07HEbZaIQrhWAC/y3rgLtHpCA5iWVAa
-	 QJsZI8PeMxTjNa5/6XZ+fnuOCY7EX1z5V9PL9WecXMUBZrQlwFGpDZwK2x4kTOVLy3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526100;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+	b=09UhUk6rrHHqBS6nt+boSdzpvvOPnJR3bm55HVo+lNFSj5Vl0u16JleCNW+Clmye5yyc
+	 OrxVrdVJLuV9MfOuyJEdTtMvBIQR5VK8FtBaEMvND9+UP9af3wPVvq6oCt1X1WQ7CGqyz
+	 F8gl2u3AnFJLJEeWKA2iVrYNhxtxMwYnrN+bg4jiomZijwbqsiq8huZhXclVGGRywAdTu
+	 FVSA+Qn9lIclqEu0GvmysRqJo89oE10RWmRC84PA9F0ZAI/S6NLIF2oazOpdGePezKL7E
+	 EYG0/Bq88zYpDz9eLibo71c/K4bgwGISf9XRQUP8rHvmAYntmwQR0IBVpyU6Oy/yWNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WHMFr1hE;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="i/4HVrig";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q3U7XR2b;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4296F606A329
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4296F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15CFC606A323
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15CFC606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WHMFr1hE
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG1aju3453935
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:45:12 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=//YRtibT47Yr1n/WYC3L3klFdAI6krNcm8CSV
-	XlnwMs=; b=WHMFr1hEYaECBLEqpXkbu7EFXOQmMQDa50tXE0yr2HNMgHBLcpXEe
-	YZ6LMGbzsTNow6C9geMJRSA6reVp6ZKEInWROORqpXPUqJzIJfRg8yz3YYu+rkIW
-	K9FZS3La1VF/xKaa4rCoGD1oPuThFYQwMB7gePsRtq4qGqvNn/9CW2ls3Cj/5ZdE
-	BrURhTobCAcw2XDq/7sHaBgZQsoktUODDU6/qFmRaKj711c8bCfr3WvO+02/lTha
-	fyx6jfXZQz15qkADFbupPACPLUZ/J5WOHeoXG4rsKnUFaf8/oRuvnJwDwSY9Amwn
-	QtJyS55Sg8VmS0je4NN01uJzayDhGPlZQ==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83mb0q-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:45:12 -0800 (PST)
-Received: from twshared53479.51.prn1.facebook.com (2620:10d:c0a9:76::dac1) by
- mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Thu, 17 Dec 2026 16:45:10 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id 037BE30D72FE0; Thu, 17 Dec 2026 08:24:15 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
-        <axboe@kernel.dk>, <hch@lst.de>, <mkp@kernel.org>
-CC: <anuj20.g@samsung.com>, <cachen@purestorage.com>, <joshi.k@samsung.com>,
-        Keith Busch <kbusch@kernel.org>
-Subject: [PATCH v2 07/11] block: don't bounce user integrity that can be split
-Date: Thu, 17 Dec 2026 08:24:09 -0800
-Message-ID: <20261217162413.3308252-8-kbusch@meta.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261217162413.3308252-1-kbusch@meta.com>
-References: <20261217162413.3308252-1-kbusch@meta.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=i/4HVrig;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q3U7XR2b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797526098;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+	b=i/4HVrigoADRDlgyLEcvA2R5kzOHvlfsdViE8OxGMdxeQPmrJYiSwMcsz82Vd5MBuZ3ggB
+	y76j5ZYl6L9uVVTGSIAvA0iOkIgilB2nw0p9r6rjTzqn/7t6WOHZu++AvV/aKsX+xoyubI
+	zavJcKWMUsw0nOoKi5AAYTTC1I+5dWU=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-42-_pOttct1NzmJpvIcE38Kaw-1; Thu, 17 Dec 2026 16:48:15 +0000
+X-MC-Unique: _pOttct1NzmJpvIcE38Kaw-1
+X-Mimecast-MFC-AGG-ID: _pOttct1NzmJpvIcE38Kaw_1797526094
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4eb13dbc60bso885136f8f.1
+        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:48:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797526094; x=1798130894; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+        b=q3U7XR2bEVWdmSzjZCDeIJYddQsCpltu/PS46UE88ULgoRd8+VpMqFqvQhjFQ5ljw1
+         cenUN5OMo3WhHj9neavNvVdYf2HyJn69S/PoavxKn7jkDnigmSVahx2ITJQCC+bAWhva
+         9ZyzZKfUyXG0cNC/JZqbSPwmvsN+QG2tuuQzZ8LNGoGxJ7KHEdCXooNu5xSaq7A6HDCa
+         WtLLog+HnvZ2Zy3Z1TS1Ch7VciIh27eQtOeOiH01OF38kO4PVlkJT3olU+HjxWyLgRtD
+         mYo/qJ0Pv9anWIPZiE5YYfPBJqRMHhDgHeXOMRuEpJsZOePSmXv/ObTVdN9shDw/SDHF
+         OguA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526094; x=1798130894;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U5dh6vjFlhQVqHDs8h+R1e6rm/tcDv+HNMuNM6oGXek=;
+        b=ryqApdK9xrIdaSLx6drf4qbjfL5Mzhs4OkamKVhufvcTQskX7OYbKg+s9tOPObPWHK
+         pwHPEVFaePV+pEyU5XreYy8XJ7j2RDqbRQcZehvcs29JERE94KWvSJmmIB5rDbh+uMCK
+         XxQmYNGOfOZ0Go3i8qZhRbMCon9CAa//0FyinYzDWluNgDlnD4hUBaT87SkuT95/QFy1
+         7qHU3ofM+wRPIXg4yfSDFJxUsDfo7sVJkQhPUMETBi5OBeCbKxrpmqd7nIS4larSIilu
+         EUvqY3bAf9+1Fw3I4R5DyUFHyQGMrTW3+hQgiA24xDNzu3sfjK4FGyojUzqrUydXbEzA
+         Z3Ew==
+X-Forwarded-Encrypted: i=1; AL+hErG8gmPYYOw+lHJmkno7K/xM5ITTU64MVAivv5yPOBU95MDzd3fzPLL/kpa15AgHYz2CTGJTXbvzjrqiLA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDRRibyQC51nxxhA5aOLNgF0xS4KmU+cyvAq3wh6bGIB8k/8j9
+	b4Q5ZbIXvW/sCPEm9uxZa5Ivh4tIn1PpHAwxKD+udGgm0kJL/Dgou+xFede1Kxtmw3taAObFQck
+	Q0Im/fuw+iaTYuAESevoSk9R3ahJxZ2olslS6yyfZEC0G8l8G8TcLq+pRI7vd6sB0ay9QkXxm
+X-Gm-Gg: AZFdTZd9O9kUIQyEarGShjt0xGfIJwViEseq66zSn574X5zh3QjcXL8hWjfekr5ZgLa
+	stjComjUWat+ijthEEsDQgqMsuSymbnm3e581IAL5eB9SL2Mcrie/1hOqcA1Ya/yj7XUUVNf+dV
+	q80+hJLpFYEPDpKNQsM5vjKNFtl6o7lYB+phVHg0CtHJVN/qdMNgY5RcJ298dRd5QCyNtg7VNlN
+	RZsw8wu0IvfSxVYcAoDrz8nYO7WX7SGjih0QfzXkTmWIrE8k2B8m6/TUhUJkV8uC6zgOn0ZAgAz
+	Z6V5id0Z9EYulpKFRPPYZhffctY3yuduAjl1VRghJn8DcdRBVZsNTb8tOfbKoTOpFxz3FHB4dkr
+	6ZDHQe3PoGY9RjOcHuT7ZIG0tyLucc0ZG+OPQZma3S7uR643vSp90
+X-Received: by 2002:a05:600d:84ca:20b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bd98faf29emr60358055e9.1.1797526094346;
+        Thu, 17 Dec 2026 08:48:14 -0800 (PST)
+X-Received: by 2002:a05:600d:84ca:20b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bd98faf29emr60357775e9.1.1797526093849;
+        Thu, 17 Dec 2026 08:48:13 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm8418732f8f.34.2026.12.17.08.48.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:48:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 11:48:10 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Yuho Choi <oss.patchbox@gmail.com>, Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the
+ virtqueues
+Message-ID: <20261217114742-mutt-send-email-mst@kernel.org>
+References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+ <20261217163517.GC18287@shajnocz.csb>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -80,133 +120,69 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b241198 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=8elwO82fXORLTBIkMd32:22 a=VwQbUJbxAAAA:8 a=SlEGhDIcv-CBt-JTGPkA:9
-X-Proofpoint-ORIG-GUID: MfYlm2PHbK7UAtigQ3s_FWlhmtsHo2ly
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX3vtlS4J+oAOK
- O/ey7MpLINJRLIY3VE4dVnbPPsiv5RF4Alro+xVOQg14dX2yBaSGnC4dW0k1LTKIMMKQ2k0+itN
- lzlXM+jDtsLeakpYF88zZNB7CK0RsPWY5xY9nxHJtSelVYo68aulP+wvmEwRCrSb8ANQrFxzRFi
- 5nF5+50drO36ieYs9vDMHFl+xGSAkSanGCT7/dkFo3FCq7l21tuYSJ1Rbiaqt9gOtzSfJtIQRmh
- H8tiGtlfQDeFWK3zE9QNQ7voIOFPpenoykG1Qe0w16lBWpFDF1apvnQqmOPTfdDmO0XS0YfJm3e
- y1HZNzrGIPTgzjmgfRk7ljIbwNduRHgGBx0NIWxy5HLyhSQOQbffeNxzcpDrBzJuHR96P22TCXh
- b+9mOKTY5TBy65jF14+YErcVUCob2u9quLvMGyPpidNFCRtpQMW3aS801RtxPcl6X7YjQQ/QzGF
- ZMumBZ72uLflFrcIxwQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX30uWGqjI46OI
- mpDmrEc/rs1/jMyYf3F7c+73UKPq/n2zqTQ1iRCYNU30zZAu6fpBF+KgTM7N2UMGuVoz/bfnyD2
- nlw6foacM1X40j4+MKQZILfL8RHBgXY=
-X-Proofpoint-GUID: MfYlm2PHbK7UAtigQ3s_FWlhmtsHo2ly
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217163517.GC18287@shajnocz.csb>
 
-From: Keith Busch <kbusch@kernel.org>
+On Thu, Dec 17, 2026 at 11:35:17AM -0500, Stefan Hajnoczi wrote:
+> On Tue, Dec 15, 2026 at 06:03:59PM +0000, Yuho Choi wrote:
+> > init_vq() initializes each queue's lock and records its virtqueue only
+> > after virtio_find_vqs() returns, but the virtqueues are live inside it,
+> > and vblk->vqs comes from kmalloc. A device that sends a used
+> > notification that early (the spec forbids it before DRIVER_OK) makes
+> > virtblk_done() take an uninitialized spinlock and pass a garbage
+> > pointer to virtqueue_get_buf().
+> > 
+> > Initialize the locks before finding the virtqueues, and let
+> > virtblk_done() use the virtqueue it is given.
+> > 
+> > Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per virtio-blk device")
+> > Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> > ---
+> > An LLM helped write and run this reproduction test.
+> > 
+> > Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
+> > KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
+> > change posts a used entry and raises the queue interrupt as soon as the
+> > driver enables the queue. Without this patch the guest crashes in probe
+> > (3/3 with one vCPU, and once more with two):
+> > 
+> >   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000009: 0000 [#1] SMP KASAN PTI
+> >   RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
+> >   Call Trace:
+> >    <IRQ>
+> >    virtblk_done+0x199/0x2f0
+> >    vring_interrupt+0x204/0x560
+> >    ...
+> >    vp_modern_find_vqs+0x7f/0xd0
+> >    init_vq+0x425/0x8b0
+> >    virtblk_probe+0x464/0x1eb0
+> > 
+> > Here the stale vq pointer happened to be NULL. With the patch, the
+> > driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
+> > the guest keeps running (3/3, and with two vCPUs). Without the QEMU
+> > change, both kernels read the disk normally. A W=1 build of the file
+> > shows no warnings.
+> > 
+> >  drivers/block/virtio_blk.c | 5 +++--
+> >  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> This doesn't hurt as additional hardening or to avoid confusing LLMs
+> that are looking for bugs, but note that the real fix is
+> CONFIG_VIRTIO_HARDEN_NOTIFICATION. With that config option, used buffer
+> notifications do not invoke vq callbacks until virtio_device_ready() has
+> been called.
+> 
+> In an environment where this bug matters, build the kernel with
+> CONFIG_VIRTIO_HARDEN_NOTIFICATION.
 
-User integrity spanning more than max_integrity_segments is copied into
-a single bounce buffer. Bio splitting now handles that limit, so map the
-user pages directly, unless the request is passthrough or a metadata
-element straddles a vector boundary.
+It is sadly broken.
 
-Signed-off-by: Keith Busch <kbusch@kernel.org>
----
- block/bio-integrity.c | 27 ++++++++++++++++++++++++++-
- block/blk-merge.c     |  8 --------
- block/blk.h           |  8 ++++++++
- 3 files changed, 34 insertions(+), 9 deletions(-)
+> Michael: Is it time to make CONFIG_VIRTIO_HARDEN_NOTIFICATION the
+> default again? Commit c346dae4f3fbc ("virtio: disable notification
+> hardening by default") indicated that not all drivers use
+> virtio_device_ready() correctly yet, but that was 4 years ago.
 
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index 0aeece747f207..634b8beea71c8 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -440,6 +440,30 @@ unsigned int __bio_integrity_max_split_bytes(struct =
-bio *bio,
- 		     UINT_MAX);
- }
-=20
-+/*
-+ * Bio splitting can keep the integrity payload within the segment limit=
- if
-+ * every vector boundary falls between the metadata of two split units.
-+ */
-+static bool bio_integrity_splittable(struct request_queue *q, struct bio=
- *bio,
-+		struct bio_vec *bv, unsigned int nr_bvecs)
-+{
-+	unsigned int unit =3D bio_integrity_bytes(&q->limits.integrity,
-+			bio_split_alignment(bio, &q->limits) >> SECTOR_SHIFT);
-+	unsigned int i, offset =3D 0;
-+
-+	/* nowait bios fail with -EAGAIN if they need a split */
-+	if (blk_op_is_passthrough(bio->bi_opf) || (bio->bi_opf & REQ_NOWAIT) ||
-+	    !queue_max_integrity_segments(q) || !unit)
-+		return false;
-+
-+	for (i =3D 0; i < nr_bvecs - 1; i++) {
-+		offset +=3D bv[i].bv_len;
-+		if (offset % unit)
-+			return false;
-+	}
-+	return true;
-+}
-+
- int bio_integrity_map_user(struct bio *bio, struct iov_iter *iter)
- {
- 	struct request_queue *q =3D bdev_get_queue(bio->bi_bdev);
-@@ -504,7 +528,8 @@ int bio_integrity_map_user(struct bio *bio, struct io=
-v_iter *iter)
- 				   &is_p2p);
- 	if (pages !=3D stack_pages)
- 		kvfree(pages);
--	if (nr_bvecs > queue_max_integrity_segments(q))
-+	if (nr_bvecs > queue_max_integrity_segments(q) &&
-+	    !bio_integrity_splittable(q, bio, bvec, nr_bvecs))
- 		copy =3D true;
- 	if (is_p2p)
- 		bio->bi_opf |=3D REQ_NOMERGE;
-diff --git a/block/blk-merge.c b/block/blk-merge.c
-index 3db14f2c7d9b5..15c8931fa5e57 100644
---- a/block/blk-merge.c
-+++ b/block/blk-merge.c
-@@ -306,14 +306,6 @@ static bool bvec_split_segs(const struct queue_limit=
-s *lim,
- 	return len > 0 || bv->bv_len > max_len;
- }
-=20
--static unsigned int bio_split_alignment(struct bio *bio,
--		const struct queue_limits *lim)
--{
--	if (op_is_write(bio_op(bio)) && lim->zone_write_granularity)
--		return lim->zone_write_granularity;
--	return lim->logical_block_size;
--}
--
- static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
- 					struct bio_vec *bv)
- {
-diff --git a/block/blk.h b/block/blk.h
-index f8abee79c2cc7..7a72eacc63cff 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -246,6 +246,14 @@ static inline unsigned int blk_queue_get_max_sectors=
-(struct request *rq)
- 	return q->limits.max_sectors;
- }
-=20
-+static inline unsigned int bio_split_alignment(struct bio *bio,
-+		const struct queue_limits *lim)
-+{
-+	if (op_is_write(bio_op(bio)) && lim->zone_write_granularity)
-+		return lim->zone_write_granularity;
-+	return lim->logical_block_size;
-+}
-+
- #ifdef CONFIG_BLK_DEV_INTEGRITY
- void blk_flush_integrity(void);
- void bio_integrity_free(struct bio *bio);
---=20
-2.52.1
+Wasn't the only issue.
 
-
+> Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
