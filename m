@@ -1,69 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476257;
-	b=KQYe/0zAmccoRZ93hGp8OYCWQ1C/SspbOjbMQg6jUJAxABV1EcvM4zzdhvCsjhVHIAvF
-	 5ZGZDkcI7jgAu5NSrjTVTS053XO8Z6RK7lRaR/9xN/72AfCK4HuXPp5pioFoALWxs4QSa
-	 WnwZhiMp1f6gwhInYXN8AO5i6pyKZ8+c9cfti/rgMIlGGz3Ks+pGvqZY/U1jS2FXmh4sg
-	 ETzXJzj0kaGgpl5FPJz+BOjmkQiL6r3zbqJ9ka1Qi1KBUIZxbG9I9r6zMz1jCb3CZ9PvO
-	 RHpbC8FlGw+borVQflkY/YKbnfOUImgT5z2mdMNzu6wWNVPIEepWRC2T/Z1kGnquYhQ==
+	t=1797476931;
+	b=2tgnahtCdoSVttmWmHGz9c9p5/nvA5cnFWWV3O0dCTxSB2r2iyUuL0cGwCaiAcdVtkFC
+	 JhLy8rvgzDFyhyUc8qn3nTbrVVC2mjCyMN6R3y+oWzH3RjTTW7CRRblcmN2b7QwHRNNGa
+	 quEN0fvGIUNMln94D+9eWZwx1FNU3Vr2ClMHJZ9kktcUM4zXvobIFc8HZDiAF+uaaFWZc
+	 PjywCXkCSy41Zh0Zmw52w3AAhWMtLlP0Z764kwvHy/dh1E6osWSl8CuCX5cvkIhTeVaDW
+	 r2Amh92zLj+Q5Q2uTS3xrVCaAdLHZTLKTGDJ8HQBhtMjDCBUVyH8sj1ZI7xY0DhT8rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476257;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=aCl8KCMrNZU/Rra9Z2rwNg8dQNdfbItJEJ7336RBfbU=;
-	b=DlrtwymIrqBvYnpEOUbkZpPmlSUCuVrcAYVtHW6NsjUSj6IQCnekDQTTI5+aQxF9094s
-	 jyPgjerZ+84C91Yant0o+OHIjT+iGRETRZJBrU6mCBkISWYiPDL43NOW+FQdbpGzq+4EV
-	 FJX6CMwXU8EACkw7FTgXeJFhaqLpqRS0VnvS9go6TqsGCyJhW0C7gl3O1gRi57t12rT+K
-	 B97lp2bCldG0z5y0liju+1t6Cp2K7srgkRqGUEbzklS3rEkpQkvnceUfpuZtUYT2JqCIa
-	 fOdndxHbACGX1fmD9uVIyuGtrg0+ccOGkQeRhg58DnkX6xgyXwbhRZNJhuVtbgic+xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FTiyeTW28Hhn+UM+nKQTt8zTc8NOBY/Tln8kVJETRkM=;
+	b=qKNu7CBJ2VJ2jTXiwkuv+xP2TxbfgF0bOYyF6KkTTGuj/cC9TA3fqo9xYnl4MO5/Y2Rz
+	 LnAdFT6xWY1ZtI1WF6VjhGCVIZjz4Fzfa39o6NAvfZ6as7sGqTj6YkV1zyNx68ijyAZDm
+	 Lkeqlli3UiejNmB+hyIR5zmcQpd3hs+l+YPkbqIs2i8lsQnwxOCcjETQv3INYN/mFXa7S
+	 hCitxrRHllD2DNnxwqpuVnSTHxzePPOhsIGnSAtj7YjMURqZ7pyycEb/bnklcPn5GKjXD
+	 A2AMqQbmKa79aRDDG/GD7ssZUg2KGQxy+yIXk/bJKngYLJ4XFwXS+ztVpUISHgt5dGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4pFCE0g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rb6c0u2l;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAC8606A31D;
-	Thu, 17 Dec 2026 02:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6341D606A321
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 03:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6341D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4pFCE0g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499891F00936;
-	Thu, 17 Dec 2026 02:57:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797476257;
-	bh=aCl8KCMrNZU/Rra9Z2rwNg8dQNdfbItJEJ7336RBfbU=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=g4pFCE0g8uLw8hf0sjKrHjUHpaEs818524I7wbG9gUC74UGXIZq+FA1SQj1dQsGiW
-	 SDJmJyHtgTWivyv5xMPuoMYYa2F9XIH1dl3ABU/EJ4VJOIYqLRTcaXhWkg+0+FUzLl
-	 sIEljq3gMUHv0yMrBJLHixdDVN76Q/8EHkrP5e7R+NM6UpptjaM/mqSmF0oeGh10oc
-	 c9HBFWfCtBix2hvsPxYA5N1DBlyGIj5FKlusK4e/uw6l/c0inZahdd48R6GnRrS7Fx
-	 0hnd1TyrclTLZSFIdhrya8MXHNDVcMXWiSGlcJmNnMYE23uCmsyogc2thvnms7M7fS
-	 gfPZm/L0h0PTw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id B75ADCE10D6; Wed, 16 Dec 2026 18:57:36 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:57:36 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
-	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
-	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
- RCU-only fast path to bio_associate_blkg()
-Message-ID: <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <cover.1796614246.git.changfengnan@bytedance.com>
- <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
- <20261208092216.GC1809@lst.de>
- <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
- <20261211032049.455048-1-changfengnan@bytedance.com>
- <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
- <20261215090414.1567292-1-changfengnan@bytedance.com>
- <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
- <20261216072454.2659889-1-changfengnan@bytedance.com>
- <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rb6c0u2l
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f046b0adc0so1495925ad.1
+        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 19:08:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797476930; x=1798081730; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FTiyeTW28Hhn+UM+nKQTt8zTc8NOBY/Tln8kVJETRkM=;
+        b=Rb6c0u2l7BCEh1ZLk9/mtac5JaGEMPoDU5dHliJRkEvDwC3DK6lc411My87jXPyjQG
+         bVG8HDzFD1Wk3R57IfE6D/87cA4rumt1jJE86+TGIuxQcNpGnReDQVbgXKaY4ygfL8pE
+         CKHGzpW7tlqpKbgNZfM0o0H09QWrSyyFGZ99Ligs0uQQeKqtBgREP8Mgce7xKjKOhlBe
+         FDQbBs/xzQCy+5r0RtAKHH35trqXpidCsrqv4Pa734ZSBT2tTvWdTszFiCvG2j3iqMNz
+         k3nIGNjg+2C0F2B9er4TivzkW1UscsI4+Bitwc6J3Qewdmwr91RWssQ7vdl8QRpzTUx2
+         OWlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797476930; x=1798081730;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FTiyeTW28Hhn+UM+nKQTt8zTc8NOBY/Tln8kVJETRkM=;
+        b=dmXxSbwa5ExNY501dY7yi9IRkbg3SDI0mUAwzmhRftzcLj4cqwN9xtaE0cibpEtcTN
+         GBfa4snL9BA6h2mmu3OGtxiqBPn1PLkhmkM9J/Mzn9SrqP67TBRKCpD/93rg58OJx9Bp
+         XkSqB2gF3XYBvKkkyxrYgUNJm94tWpU8xkbvXG8p5CJVNH5LS2uciit7u8PRYFe6TKRX
+         WwKEKeNIRZ27/hOyZaA48v9dWYpBg9iieBjguOC45TSVmDYqJIMKfjwSWF/BKtdYOlIR
+         kAzfDrMPlowzdEi9JbsFPbRVg6h+jQrNNCMg+Skt8kDtRh9FxfNRDc7Wcp7hxGQFHPra
+         BvkA==
+X-Forwarded-Encrypted: i=1; AL+hErHouAONJeHG3MbzFLoH7ESzcA3zWGxRYmIdR/b+489fi+B1CyrmisRdVdzB/3TZkmjdqP0l9vWYa9iV4w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAPxbcamu5hEMnB6EiPdVs1n2q63P6jihU/8zuQ58cSKdazer8
+	2AKosiajSo2ApW8xWkx5TkO7wxy2SPkP3Gbgo2ZF4DONp+nQeIidbEA=
+X-Gm-Gg: AZFdTZekNTmTMnC9zWBXaLCUSsZ824EjSlo8ewdrDCSuCS79PBBQ4PK8tqUT9ijbYS+
+	98vuhx/xWE1tZQkv1ah854JPfu/GNZie1yAY9ahY/uvUwEUWmaPQdy9vXAu0qx7nqdxH/YmdzJh
+	GRLxjLUJr5+zXNoNJtegoEmb48knWp138fy6wYZcFjMgIpUp08k6BOpkn8ulApwKMacP35j8e2v
+	4z14nPDH/Zd+dZTuHKkaCYMj3wEPYdWTuwfOgwSssQ7SYkWs7TizFk73xflRVLjlO04jIHTjfYD
+	nAD8XVqeNgtU/hx1t9vrzeOcdfeQ9r8udylFUVUoIQHaJOLR540s/0fFpvfVO/qmNt0GCv/Lx0c
+	/gHrkefwdwMbFfPQK5isINDVrSqjBhc5iIwgzO/acxgjF5wpTst6TGD2wZoPS2EirUFMfvYW/du
+	7YPQHfRkSSEp6T/eFJQUNFL1fRWSraoBWM4p0+wEcLJcY+2bT1NHyPaStWLElb1XWKzCswS6Dpm
+	ns8s+OeE76ZiaR3tUQqVQXNc8vzlyiDxBeFUPc6MpiB0gUgij2+Yo/DHKh1nJqOU5qmpqL84s2h
+	edutD8dZsS0alNTXEBFpeoYKuPc32K4YNKMf4YlaT8iNoQsu4kdQQPmrQ0DrJ2iE1VrNSu1M4MB
+	y4sQ15pBlJdvkf7U4
+X-Received: by 2002:a17:903:1a10:b0:2dd:ad73:5b6d with SMTP id d9443c01a7336-2f548b7207emr4380425ad.29.1797476930401;
+        Wed, 16 Dec 2026 19:08:50 -0800 (PST)
+Received: from localhost.localdomain ([103.175.98.14])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f53583882dsm18915365ad.2.2026.12.16.19.08.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 19:08:49 -0800 (PST)
+From: Yuyan Dang <dangyuyan0427@gmail.com>
+To: christoph.boehmwalder@linbit.com,
+	philipp.reisner@linbit.com,
+	lars.ellenberg@linbit.com,
+	axboe@kernel.dk
+Cc: drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuyan Dang <dangyuyan0427@gmail.com>
+Subject: [PATCH next v3] drbd: fix peer_device conf and rs_plan_s memory leak in drbd_create_device()
+Date: Thu, 17 Dec 2026 11:08:30 +0800
+Message-Id: <20261217030831.193-1-dangyuyan0427@gmail.com>
+X-Mailer: git-send-email 2.39.2.windows.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -73,301 +101,117 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 10:03:32AM -0800, Paul E. McKenney wrote:
-> On Wed, Dec 16, 2026 at 07:24:54AM +0000, Fengnan Chang wrote:
-> > Hi Paul,
-> > 
-> > On Tue, Dec 15, 2026 at 02:35:04PM -0800, Paul E. McKenney wrote:
-> > > On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> > > > That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> > > > already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> > > > be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> > > > for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> > > > for server deployments that are fine with non-preemptible RCU.
-> > >
-> > > Fair enough, and please see below for an alleged (untested) patch.
-> > > As you say, the actual patch is straightforward, but it does increase
-> > > RCU's Kconfig space and is also provides another way for users to mess
-> > > up their kernel builds.
-> > >
-> > > But if this change helps real users running real workloads, and the
-> > > inlining we discuss below (which does not increase RCU's Kconfig space)
-> > > does not suffice, we definitely need to look into this.
-> > 
-> > Agreed -- improving the default PREEMPT_RCU fast path via inlining
-> > avoids adding another Kconfig combination, so it makes sense to look
-> > at that first.
-> > 
-> > One small note on the Kconfig diff below in case it is needed later:
-> > since PREEMPT_RT does not currently "select PREEMPT_RCU", exposing
-> > PREEMPT_RCU with just "if RCU_EXPERT" would allow disabling it under
-> > PREEMPT_RT=y && RCU_EXPERT=y.  It would likely need
-> > "if RCU_EXPERT && !PREEMPT_RT" (or having PREEMPT_RT select
-> > PREEMPT_RCU).
-> 
-> Good catch, thank you!
-> 
-> In addition, PREEMPT_LAZY needs special handling, so please see the
-> updated patch below.  I am getting a bit concerned about the amount of
-> hair on this simple change.  ;-)
-> 
-> > > > On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-> > > > and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-> > > > relatively low, so a few percent of per-core CPU overhead may still
-> > > > matter under multi-core load.  If helpful, I can also try to get
-> > > > multi-core CPU-bound SMP numbers using multiple drives or null_blk.
-> > >
-> > > Here also, the big question is "will this matter to a real workload
-> > > that people actually run?"  Which means that we do need measurements
-> > > from real workloads.
-> > >
-> > > So, do people do single-core runs of these NVMe SSD workloads in real
-> > > life?  If not, then we need measurements from a real-world setup.
-> > 
-> > Yes, we do run that pattern in production: a common setup in our
-> > storage servers is one dedicated I/O thread per NVMe drive, pinned to
-> > a single CPU core.  So the per-core I/O hot path overhead directly
-> > translates to per-drive IOPS / CPU efficiency in real deployments,
-> > even though the overall server is an SMP system with multiple drives.
-> 
-> OK, so this is real.  I was afraid of that.  ;-)
-> 
-> > > Assuming we get (or already have) hard data justifying this change from
-> > > real-world workloads, would you like to implement this?  Or would you
-> > > prefer that I do so?
-> > 
-> > I'm not familiar enough with RCU internals and I have other work on my
-> > plate at the moment, so I would prefer that you implement it.  If you
-> > put together a patch (or prototype) for inlining __rcu_read_lock() and
-> > __rcu_read_unlock(), I'd be happy to test it on our NVMe storage
-> > workloads and report back the end-to-end numbers.  If needed, I can
-> > also run tests closer to real-world storage workloads rather than just
-> > raw t/io_uring.
-> 
-> I will put something together, and I thank you very much in advance
-> for the testing.  I am thinking of using __no_caller_saved_registers
-> for any called functions in order to reduce code size due to inlining.
-> Or do the barrier() calls make that pointless?
+In drbd_create_device(), create_peer_device() allocates a default
+peer_device->conf (32 bytes) and peer_device->rs_plan_s (128 bytes via
+adjust_resync_fifo()) inside drbd_create_peer_device_default_config().
 
-And here is a lightly tested patch that inlines preemptible RCU readers.
+However, if a subsequent step in drbd_create_device() fails (for example
+idr_alloc(&resource->devices, ...) returning -ENOSPC when a duplicate
+volume number is requested with a new minor, or
+idr_alloc(&connection->peer_devices, ...) failing), both the
+out_remove_peer_device and out_no_peer_device rollback paths directly
+call kfree(peer_device) instead of free_peer_device(), leaking both
+peer_device->conf and peer_device->rs_plan_s:
 
-Thoughts?
+  BUG: memory leak
+  unreferenced object 0xff11000028301dc0 (size 32):
+    comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
+    backtrace:
+      __kmalloc_cache_noprof+0x55a/0x720
+      drbd_create_peer_device_default_config+0x45/0x110 drivers/block/drbd/drbd_nl.c:4822
+      create_peer_device+0x24a/0xa20 drivers/block/drbd/drbd_main.c:4363
+      drbd_create_device+0x14b8/0x3410 drivers/block/drbd/drbd_main.c:4569
+      drbd_adm_new_minor+0x451/0x8b0 drivers/block/drbd/drbd_nl.c:8192
+      drbd2_do+0x63/0x230 drivers/block/drbd/drbd_nl_drbd2.c:1967
 
-							Thanx, Paul
+  unreferenced object 0xff11000039011d00 (size 128):
+    comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
+    backtrace:
+      __kmalloc_noprof+0x5aa/0x850
+      fifo_alloc+0x22/0xf0
+      adjust_resync_fifo.isra.0+0xc4/0x680
+      drbd_create_peer_device_default_config+0x95/0x110
+      create_peer_device+0x24a/0xa20
+      drbd_create_device+0x14b8/0x3410
 
-------------------------------------------------------------------------
+Additionally, in drbd_create_peer_device_default_config(), if
+adjust_resync_fifo() fails, the freshly allocated conf is returned
+without being freed.
 
-commit c834e2ed6918efd5fca0f780aa8b255e3f20f65e
-Author: Paul E. McKenney <paulmck@kernel.org>
-Date:   Wed Dec 16 11:16:35 2026 -0800
+Use the existing free_peer_device() helper in both rollback paths of
+drbd_create_device(), and free conf on error in
+drbd_create_peer_device_default_config().
 
-    rcu: Inline PREEMPT_RCU __rcu_read_lock() and __rcu_read_unlock()
-    
-    This commit moves __rcu_read_lock() and __rcu_read_unlock() and related
-    functions from kernel/rcu/tree_plugin.h to include/linux/rcupdate.h so
-    that they can be static inline functions.  This also entails creation
-    of a __rcu_read_lock_strict() function that is called in kernels built
-    with CONFIG_RCU_STRICT_GRACE_PERIOD=y to check the private gp_kthread
-    field in the rcu_state structure.
-    
-    The rcu_read_unlock_special() is now exported, and, to minimize
-    size of the now-inlined __rcu_read_unlock() function, marked
-    __no_caller_saved_registers.
-    
-    Many thanks to Lai Jiangshan and Fengnan Chang for paving the way towards
-    this destination.
-    
-    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-    Cc: Lai Jiangshan <jiangshanlai@gmail.com>
-    Cc: Fengnan Chang <changfengnan@bytedance.com>
+Fixes: 0375d719bbc3 ("drbd: rework module core for DRBD 9 transport and multi-peer")
+Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
+Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
+Reviewed-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
+---
+Changes in v3:
+  - Add Fixes tags for both affected commits and Christoph's Reviewed-by tag.
 
-diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index f715f7d276c88..92b63ef8d1b83 100644
---- a/include/linux/rcupdate.h
-+++ b/include/linux/rcupdate.h
-@@ -88,16 +88,74 @@ static inline bool same_state_synchronize_rcu(unsigned long oldstate1, unsigned
+Changes in v2:
+  - Resend via git send-email with intact tab indentation and no line
+    wrapping (v1 was whitespace-mangled by webmail).
+
+Reproduction & Verification Notes:
+  1. Create a resource via DRBD2_CMD_RESOURCE_NEW ("r0", node_id=0).
+  2. Create a connection via DRBD2_CMD_CONNECTION_NEW ("r0", peer_node_id=1).
+  3. Create a device via DRBD2_CMD_DEVICE_NEW ("r0", volume=0, minor=0).
+  4. Request a duplicate volume with a new minor via
+     DRBD2_CMD_DEVICE_NEW ("r0", volume=0, minor=1), which bypasses
+     pre_doit and fails at idr_alloc(&resource->devices, ...) with -ENOSPC.
+  5. Tear down the resource via DRBD2_CMD_RESOURCE_DOWN ("r0") and run
+     kmemleak scan.
+
+  Before patch: kmemleak reports unreferenced 32-byte (peer_device->conf)
+  and 128-byte (peer_device->rs_plan_s) objects on every failed call.
+  After patch: kmemleak reports 0 leaks under the exact same reproducer.
+
+ drivers/block/drbd/drbd_main.c | 4 ++--
+ drivers/block/drbd/drbd_nl.c   | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_main.c
+index e5fb543c3..090ef0148 100644
+--- a/drivers/block/drbd/drbd_main.c
++++ b/drivers/block/drbd/drbd_main.c
+@@ -4662,7 +4662,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_adm_ctx *adm_ctx, unsigned int
  
- #ifdef CONFIG_PREEMPT_RCU
- 
--void __rcu_read_lock(void);
--void __rcu_read_unlock(void);
-+/* limit value for ->rcu_read_lock_nesting. */
-+#define RCU_NEST_PMAX (INT_MAX / 2)
-+
-+static inline void rcu_preempt_read_enter(void)
-+{
-+	WRITE_ONCE(current->rcu_read_lock_nesting, READ_ONCE(current->rcu_read_lock_nesting) + 1);
-+}
-+
-+static inline int rcu_preempt_read_exit(void)
-+{
-+	int ret = READ_ONCE(current->rcu_read_lock_nesting) - 1;
-+
-+	WRITE_ONCE(current->rcu_read_lock_nesting, ret);
-+	return ret;
-+}
- 
- /*
-- * Defined as a macro as it is a very low level header included from
-- * areas that don't even know about current.  This gives the rcu_read_lock()
-- * nesting depth, but makes sense only if CONFIG_PREEMPT_RCU -- in other
-- * types of kernel builds, the rcu_read_lock() nesting depth is unknowable.
-+ * This gives the rcu_read_lock() nesting depth, but makes sense
-+ * only if CONFIG_PREEMPT_RCU -- in other types of kernel builds, the
-+ * rcu_read_lock() nesting depth is unknowable.
-  */
--#define rcu_preempt_depth() READ_ONCE(current->rcu_read_lock_nesting)
-+static inline int rcu_preempt_depth(void)
-+{
-+	return READ_ONCE(current->rcu_read_lock_nesting);
-+}
-+
-+void __rcu_read_lock_strict(void);
-+
-+/*
-+ * Preemptible RCU implementation for rcu_read_lock().
-+ * Just increment ->rcu_read_lock_nesting, shared state will be updated
-+ * if we block.
-+ */
-+static inline void __rcu_read_lock(void)
-+{
-+	rcu_preempt_read_enter();
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING))
-+		WARN_ON_ONCE(rcu_preempt_depth() > RCU_NEST_PMAX);
-+	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD))
-+		__rcu_read_lock_strict();
-+	barrier();  /* critical section after entry code. */
-+}
-+
-+void __no_caller_saved_registers rcu_read_unlock_special(struct task_struct *t);
-+
-+/*
-+ * Preemptible RCU implementation for rcu_read_unlock().
-+ * Decrement ->rcu_read_lock_nesting.  If the result is zero (outermost
-+ * rcu_read_unlock()) and ->rcu_read_unlock_special is non-zero, then
-+ * invoke rcu_read_unlock_special() to clean up after a context switch
-+ * in an RCU read-side critical section and other special cases.
-+ */
-+static inline void __rcu_read_unlock(void)
-+{
-+	struct task_struct *t = current;
-+
-+	barrier();  // critical section before exit code.
-+	if (rcu_preempt_read_exit() == 0) {
-+		barrier();  // critical-section exit before .s check.
-+		if (unlikely(READ_ONCE(t->rcu_read_unlock_special.s)))
-+			rcu_read_unlock_special(t);
-+	}
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING)) {
-+		int rrln = rcu_preempt_depth();
-+
-+		WARN_ON_ONCE(rrln < 0 || rrln > RCU_NEST_PMAX);
-+	}
-+}
- 
- #else /* #ifdef CONFIG_PREEMPT_RCU */
- 
-diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
-index 4f3acbf080c4d..472bdd0ccecde 100644
---- a/kernel/rcu/tree_plugin.h
-+++ b/kernel/rcu/tree_plugin.h
-@@ -112,7 +112,6 @@ static void __init rcu_bootup_announce_oddness(void)
- #ifdef CONFIG_PREEMPT_RCU
- 
- static void rcu_report_exp_rnp(struct rcu_node *rnp, bool wake);
--static void rcu_read_unlock_special(struct task_struct *t);
- 
- /*
-  * Tell them what RCU they are running.
-@@ -381,67 +380,17 @@ static int rcu_preempt_blocked_readers_cgp(struct rcu_node *rnp)
- 	return READ_ONCE(rnp->gp_tasks) != NULL;
- }
- 
--/* limit value for ->rcu_read_lock_nesting. */
--#define RCU_NEST_PMAX (INT_MAX / 2)
--
--static void rcu_preempt_read_enter(void)
--{
--	WRITE_ONCE(current->rcu_read_lock_nesting, READ_ONCE(current->rcu_read_lock_nesting) + 1);
--}
--
--static int rcu_preempt_read_exit(void)
--{
--	int ret = READ_ONCE(current->rcu_read_lock_nesting) - 1;
--
--	WRITE_ONCE(current->rcu_read_lock_nesting, ret);
--	return ret;
--}
--
- static void rcu_preempt_depth_set(int val)
- {
- 	WRITE_ONCE(current->rcu_read_lock_nesting, val);
- }
- 
--/*
-- * Preemptible RCU implementation for rcu_read_lock().
-- * Just increment ->rcu_read_lock_nesting, shared state will be updated
-- * if we block.
-- */
--void __rcu_read_lock(void)
-+void __rcu_read_lock_strict(void)
- {
--	rcu_preempt_read_enter();
--	if (IS_ENABLED(CONFIG_PROVE_LOCKING))
--		WARN_ON_ONCE(rcu_preempt_depth() > RCU_NEST_PMAX);
--	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD) && rcu_state.gp_kthread)
-+	if (rcu_state.gp_kthread)
- 		WRITE_ONCE(current->rcu_read_unlock_special.b.need_qs, true);
--	barrier();  /* critical section after entry code. */
--}
--EXPORT_SYMBOL_GPL(__rcu_read_lock);
--
--/*
-- * Preemptible RCU implementation for rcu_read_unlock().
-- * Decrement ->rcu_read_lock_nesting.  If the result is zero (outermost
-- * rcu_read_unlock()) and ->rcu_read_unlock_special is non-zero, then
-- * invoke rcu_read_unlock_special() to clean up after a context switch
-- * in an RCU read-side critical section and other special cases.
-- */
--void __rcu_read_unlock(void)
--{
--	struct task_struct *t = current;
--
--	barrier();  // critical section before exit code.
--	if (rcu_preempt_read_exit() == 0) {
--		barrier();  // critical-section exit before .s check.
--		if (unlikely(READ_ONCE(t->rcu_read_unlock_special.s)))
--			rcu_read_unlock_special(t);
--	}
--	if (IS_ENABLED(CONFIG_PROVE_LOCKING)) {
--		int rrln = rcu_preempt_depth();
--
--		WARN_ON_ONCE(rrln < 0 || rrln > RCU_NEST_PMAX);
--	}
- }
--EXPORT_SYMBOL_GPL(__rcu_read_unlock);
-+EXPORT_SYMBOL_GPL(__rcu_read_lock_strict);
- 
- /*
-  * Advance a ->blkd_tasks-list pointer to the next entry, instead
-@@ -746,7 +695,7 @@ static notrace bool rcu_unlock_needs_exp_handling(struct task_struct *t,
-  * notify RCU core processing or task having blocked during the RCU
-  * read-side critical section.
-  */
--static notrace void rcu_read_unlock_special(struct task_struct *t)
-+notrace void __no_caller_saved_registers rcu_read_unlock_special(struct task_struct *t)
- {
- 	unsigned long flags;
- 	bool irqs_were_disabled;
-@@ -795,6 +744,7 @@ static notrace void rcu_read_unlock_special(struct task_struct *t)
+ 		idr_remove(&connection->peer_devices, device->vnr);
+ 		list_del(&peer_device->peer_devices);
+-		kfree(peer_device);
++		free_peer_device(peer_device);
+ 		kref_put(&connection->kref, drbd_destroy_connection);
  	}
- 	rcu_preempt_deferred_qs_irqrestore(t, flags);
- }
-+EXPORT_SYMBOL_GPL(rcu_read_unlock_special);
+ 	idr_remove(&resource->devices, vnr);
+@@ -4679,7 +4679,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_adm_ctx *adm_ctx, unsigned int
+ out_no_peer_device:
+ 	list_for_each_entry_safe(peer_device, tmp_peer_device, &peer_devices, peer_devices) {
+ 		list_del(&peer_device->peer_devices);
+-		kfree(peer_device);
++		free_peer_device(peer_device);
+ 	}
  
- /*
-  * Check that the list of blocked tasks for the newly completed grace
+ 	__free_page(device->md_io.page);
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index 1e879a3f7..9db0e9f9d 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -4825,8 +4825,10 @@ int drbd_create_peer_device_default_config(struct drbd_peer_device *peer_device)
+ 
+ 	drbd_set_peer_device_conf_defaults(conf);
+ 	err = adjust_resync_fifo(peer_device, conf, NULL);
+-	if (err)
++	if (err) {
++		kfree(conf);
+ 		return err;
++	}
+ 
+ 	RCU_INIT_POINTER(peer_device->conf, conf);
+ 
+-- 
+2.47.0
