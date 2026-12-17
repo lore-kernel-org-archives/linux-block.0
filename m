@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507522;
-	b=sBHhYhMIA5Ux+8dUQxIspiSbGPKnxQGNoTs2IuzNrU1W+wRuUOC2ruu+8Q8yM54F2udi
-	 oQHj00zxoZB74mX0qO5zjNMv9LENx23qzKadIO+M+n0s3ZpIJ99UJOBPp5D47Xaa1pf/M
-	 5OhjmXyJHVxPmUq6ssqv7YtgVxSfKMgrdTZFzivThDLVMr7fxeUXnGKCN5v/VhA0AFR+k
-	 q6MDySBbr90XKT00AcJHdGcd04AZUKE3VaAp5SumKyGD4HBU6dZ8YWEaj7qZQb8J+7YAl
-	 vmI5C/dTWKSpZ9Tm19hc3cyqanzRAVR7j7XTowd/oJTJZ05lGMTur+a3phoKmkJDKJQ==
+	t=1797509986;
+	b=lYS9iJfnulBQllOzDzaZwUcNlhEzwwHzgQB6h3Og1xoXoxlmy+ngR+VXyE7CXN122nkH
+	 P26/klQKsz8BsvqwLdxhnpLzEZmqILwRvWrtMp2M856E9h/KMiKkh1RQWXKIoWP/Op600
+	 /SlnFHP1YQMYgVq9dNEGnKHiikfCcFEggHNitJ97oAblrf7FtJrFHLPov07sEg5DtHcq0
+	 IMS6+8gYezu4EXucSwsdOMYu/ywt7khXJ/XiVX0EmjdySU9MDTa7+Nu8FjJSQ1Yvs2mTY
+	 UVQyxF6/6ZeaL5JKXlDI00wJcmQzhCnYTgZ/xLNNABDI5gH5nJqcCakoOjckG95u4ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507522;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=QMdON+VppTYB42Szlxt1bXlf7idVw4EZiz9v9SUcY/Q=;
-	b=CFYKG9yLZ4SoueDIkXcrf+psivndEmU4/kImbEMc9YhmHEvQ9MU41Fbn97iZd6o2NNhR
-	 M2XvcqBDgdkxNy1scpl7naJ830RR1oM+mWh/mUjz8YTaAUv6aB9Ff9PdNe6rmH3GfeNW4
-	 dmG9aMms6CsGhzVTFg/2AMiRRoNUTowo+EduJ7P5CWMixoj/ou2Ips/v7hnnnkspIImI5
-	 S2yAkiwYt1MQbK6FheN7PircxQ7ov/BG/fbeB6tfDwLqOmNoxyfH/nBHzRKrEw+kZl9lR
-	 jFq3MmoUwBe3m1doxmV7r8Sg/UfPFQ9r2w4X4f0JBligMI8IaSf+A265MRDFYOKz5Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509986;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
+	 X-Spam-Flag:UI-OutboundReport;
+	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
+	b=Wf/XkMhc4fn8f7czmeUGQ83QrgyAbJ0I+Rc9b4+9vPJcQZUdpRelnuykKgmVQJoEj3lX
+	 SBCbYXDSzyBkGMuMZY4wE3MambA1Iz393NXxvV9joiwFZvwf+Nkwc0+eZGN3a/G2gCqCW
+	 +8KLdvfMudFoQ48H/vz+myhqeTpFvemIYV1E6tJEg4jni5+ueOlIoEir7+F/rmQo7W0sS
+	 ZiWxMR2QWvpjq6fyAM4EfwRfFLysAqmYXoVQeGmXLcLnmPakRxvHQvnuEE0V4nwXwltk7
+	 Inud7zIFlESOnPxr02sRJ9bT++xU8SAhlOMQrv+QT2Iq/gxlHTXwDtfrM52nKIYpmww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lucasjacques.com;
+	spf=pass smtp.mailfrom=lucasjacques.com;
+	dkim=pass header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE;
+	arc=none smtp.remote-ip=212.227.126.133
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D5D606A31D
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 11:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D5D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-56d3169ad31so38860b6e.1
-        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 03:38:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797507521; x=1798112321;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QMdON+VppTYB42Szlxt1bXlf7idVw4EZiz9v9SUcY/Q=;
-        b=J22rH0xZK8SxMiRLa7hKAz+YlzyNyXYesAELRsVq7YdsT1OUg+AtXDE9WAKMVXF1oe
-         2G64hsjeKcf2iZfXJw3eUu3CJwyjzSpin2B1oLudVub2zG/6VSMriP8IgSnllVTfQiyP
-         HCSmJaFu1kGoA2S81Bv4cQ9FIm1+NPsrgQ/F7meMBLtZcLd1mLZ9WeicH5AzDneCGtGw
-         fhmq8S9pT8v4yNB2Z4bv1lSvR5tgcpFJEpo3l9BATwn3kUX6xzEQX0f9YUkSrqgtre0y
-         +CvKb2qK3Nki9foYImblL1S+I7li8db7A/tg/Z1xGU9eREejSbU4ypUoGokRJZ7SyuRj
-         LONw==
-X-Forwarded-Encrypted: i=1; AL+hErHzzY7qcmAw1hdVwvP3aaw/GjAKv8rLqz41HBlSnG7wobUiK+Iw26NAoCuJlfAdJFPnjB8MO+8fgf3vDA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJuW+ZtQBKkGz9OHGz0e7hIHA26NAUd8Y1ST8clO3V6TbId42a
-	mJ1EGtKXnWCzhTJLxP/6BWHxY54qaTVktFf2TuS5nJdpe3QI+YDR5OtMVZ+XbZyjJfhYlA34Bqd
-	cD7zkQxfIlI0M80gtS9KvpMoCMVBNyD0lOJo0C+lkTTeKEIfRRUFDUoOjBQs=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0289606A31D
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 12:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0289606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucasjacques.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucasjacques.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE
+DKIM2-Signature:  i=1; m=1; t=1797509983;
+ mf=PGNvbnRhY3RAbHVjYXNqYWNxdWVzLmNvbT4=;
+ rt=PGxpbnV4LWJsb2NrQHZnZXIua2VybmVsLm9yZz4=;
+ d=lucasjacques.com;
+ s=s1-ionos:rsa-sha256:hehnK3JrxUNNcjhztWlPqfp+Xjyk
+   kGg3POUyNXbFm8jHVpmUYDijoV4vDsauR5msCipy/z2apzDGh3HovwuPBx1BMaeJUoFGrRzN6Rb
+   i8iuf+KGfb8fX8DXilDqVNd1J0vZQb/LbrA5RiLFJwcULsJwD8Oa2qkoWNX7Hm9eXwnUmNV+nzv
+   FbEELx6ZVRMOguoIT58nteoBDD5YsWuIzBkMK+roMbIsN9jlVi6hNm2gZjkcHHMf0LYFGtsnr3l
+   eF1AGCdTJGnlLK70eudWN4yuT84ncchRt9JXzScAUI+n7OXHNenXGNjcF1mxUsUopF4NzrzCb5Y
+   g8PAsqApPJ2Agw==;
+Message-Instance:  m=1;
+ h=sha256:
+   XdHuf8+5oO1pU7mYbl6/dVe+/5OyLiXPkJGP8FZxsLo=:
+   Alz8IAtRJWOBq40j2zON5lN2miVaVn1iE/qa4o/+r9U=,
+  sha512:
+   kbvWC1J2QYnwcIGb0v0rlGd8CTNvuEWXalU/xr+X6cSyTyx/CiCsI3BdnPl1BvWMkvTkhE5DT/EolhaU0x3KZg==:
+   YWp5sg/18bYDKYuV6Lhm28RhLgZ4LRToAMpeu+ET4w4fIBHZ6/oYlDlR9Il9+vWoC2ps7bX4oESndzh2VllExg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucasjacques.com;
+	s=s1-ionos; t=1797509973; x=1798114773; i=contact@lucasjacques.com;
+	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=MJHsl5TEHGCuCi5w5QxZ1G5U3NmG2zwcYFEKzX9L5yEVzX/uHaFbwVIjaTuNCfEw
+	 Z4HRyu8H/LIHPGRGR9kSmEhBXjVPlQPsA+R+InHktrIh/AZjN9h8jmJyElMBTNpnM
+	 s1Gt0ZPIjseFwwSkiGnhiePLYU3FAy4zDZRXRI8zvO8bj4PJKsI+vPK/lg73lOrFg
+	 ZGG2yj6Cu1rtt7hmqZ/ZBk/inpq+6u5WnFadoyVGQ9buLP/5xfX/Q7UXp9ytqblGQ
+	 MWbYMrVlGCZrU1/04vCOFGXHVlDPGFyp58WEpzsSsspApJvUk2sEfW41Bjq4l6EBS
+	 FzFIRzAt+Cgu+qEAwQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [213.165.67.103]) with ESMTPSA (Nemesis) id 1Mwfj0-1yanU72eHi-00qrJS; Thu, 17
+ Dec 2026 13:19:33 +0100
+From: Lucas Jacques <contact@lucasjacques.com>
+To: axboe@kernel.dk
+Cc: tj@kernel.org,
+	josef@bacik.io,
+	cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lucas Jacques <contact@lucasjacques.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
+Date: Thu, 17 Dec 2026 13:19:29 +0100
+Message-ID: <20261217121929.33229-1-contact@lucasjacques.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,299 +90,135 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:318b:b0:57d:108f:2461 with SMTP id
- 5614622812f47-58272db3fffmr798590b6e.30.1797507521634; Thu, 17 Dec 2026
- 03:38:41 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:38:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b23c9c1.85da8077.280ac3.0005.GAE@google.com>
-Subject: [syzbot] [block?] KASAN: slab-use-after-free Read in bfqq_group
-From: syzbot <syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, cgroups@vger.kernel.org, josef@toxicpanda.com, 
-	lee.tibbert@gmail.com, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, lucmiccio@gmail.com, oleksandr@natalenko.name, 
-	paolo.valente@linaro.org, syzkaller-bugs@googlegroups.com, tj@kernel.org, 
-	yukuai@fygo.io
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ervjw+//Je9Bwi+8l0ERsS63En/qsoEEVwTIAqq9kRTnWjutdnh
+ QonSvee5eyvAwk6AYiik76whv3ccPPXuQioRKlUYv0qp1zL6rLFBb486yBFlbrsg5uORJnd
+ iUON4YdldlvRCjtriyCVALztyyEXnpinVXf8nd5KovspkQcHJVKiR6sQxGL7BTyvOCu6gfP
+ 3HnzMWKi2LS1W2VhU4SNw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:bcLDmvpftLE=;+TPLnrVgWxA56+F1dyNnZMwWyeO
+ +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
+ D6NqZJOqw5I2ZfHZGwxEGjDiBtlYwFY=
 
-Hello,
+throtl_trim_slice() reads jiffies twice: once to set slice_end and once
+to compute how far slice_start advances. If the CPU stalls between the
+two reads, slice_start can pass slice_end, and the next trim of that
+group hits:
 
-syzbot found the following issue on:
+  BUG_ON(time_before(tg->slice_end[rw], tg->slice_start[rw]));
 
-HEAD commit:    239844758791 Merge tag 'watchdog-for-v7.4-rc7' of git://gi..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=11f35d6d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
-dashboard link: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+On bare metal the window is a few instructions, but a guest vCPU can be
+descheduled by the host right there. We hit this three times on a KVM
+guest running 6.12.12, where any parent of an io.max limited cgroup can
+trigger it, with slice_start 1-2 jiffies past slice_end in the oops
+registers:
 
-Unfortunately, I don't have any reproducer for this issue yet.
+  kernel BUG at block/blk-throttle.c:585!
+  RIP: 0010:throtl_trim_slice+0x2c6/0x370
+  Call Trace:
+   __blk_throtl_bio
+   submit_bio_noacct
+   bio_submit_split
+   blk_mq_submit_bio
+   blk_throtl_dispatch_work_fn
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-23984475.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/3db534752eae/vmlinux-23984475.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/ff1099c8da19/bzImage-23984475.xz
+Current kernels need a longer stall, more than two 100ms slices, and only
+a group without an iops limit trimming for a BIO_BPS_THROTTLED bio skips
+the slice update that would repair it, but the BUG_ON is still reachable.
 
-The issue was bisected by AI to:
+Read jiffies once and use it for both computations.
 
-commit 24bfd19bb7890255693ee5cb6dc100d8d215d00b
-Author: Paolo Valente <paolo.valente@linaro.org>
-Date:   Mon Nov 13 06:34:09 2017 +0000
+Developed with an AI coding assistant (Claude Code, Anthropic), which
+analysed the crash and wrote this fix and a reproducer; I reviewed both.
 
-    block, bfq: update blkio stats outside the scheduler lock
+Fixes: d1ae8ffdfaa1 ("blk-throttle: Trim/adjust slice_end once a bio has b=
+een dispatched")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lucas Jacques <contact@lucasjacques.com>
+=2D--
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=356dd2e5-0c7b-4dc9-a997-d0a16110ab08
+Notes:
+    Reproducer: block/for-7.5/block plus a test-only mdelay(500) after
+    throtl_set_slice_end(), in a 4-vCPU QEMU guest, with a parent cgroup
+    limited by wiops, a child limited by wbps, and 1M O_DIRECT writes from
+    the child to null_blk with max_sectors_kb=3D64. Without this patch the
+    first delay hits the BUG_ON (blk-throttle.c:666); with it, 96 delays
+    pass and the writes complete.
 
-AI-generated root cause summary:
-In `bfq_insert_request()`, `bfqd->lock` is released before calling
-`bfq_update_insert_stats()`, leaving the request `rq` visible for immediate
-dispatch and completion while `bfq_update_insert_stats()` subsequently
-dereferences `bfqq` without holding `bfqd->lock` or a dedicated reference to
-`bfqq`. Concurrently, `blk_mq_submit_bio()` transfers its sole `q_usage_counter`
-reference to `rq` before calling `blk_mq_insert_request()`, so as soon as
-another CPU dispatches, completes, and frees `rq` (`__blk_mq_free_request()` ->
-`blk_queue_exit()`), `q->q_usage_counter` can drop to zero while the submitting
-task is still inside `bfq_insert_request()`. This allows a concurrent
-`elv_iosched_store()` -> `elevator_change()` -> `blk_mq_freeze_queue()` to
-complete and execute `elevator_exit()` -> `bfq_exit_queue()`, which drops the
-remaining `bic` and async group references and frees `bfqq` before
-`bfq_update_insert_stats()` calls `bfqq_group(bfqq)`.
+ block/blk-throttle.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=1aa50774379f0420d8f9
+diff --git a/block/blk-throttle.c b/block/blk-throttle.c
+index 78a2c6aca5f..39f1175430c 100644
+=2D-- a/block/blk-throttle.c
++++ b/block/blk-throttle.c
+@@ -658,7 +658,7 @@ static int throtl_trim_iops(struct throtl_grp *tg, boo=
+l rw,
+ /* Trim the used slices and adjust slice start accordingly */
+ static inline void throtl_trim_slice(struct throtl_grp *tg, bool rw)
+ {
+-	unsigned long time_elapsed;
++	unsigned long time_elapsed, now;
+ 	long long bytes_trim;
+ 	int io_trim;
+=20
+@@ -679,10 +679,10 @@ static inline void throtl_trim_slice(struct throtl_g=
+rp *tg, bool rw)
+ 	 * sooner, then we need to reduce slice_end. A high bogus slice_end
+ 	 * is bad because it does not allow new slice to start.
+ 	 */
+-	throtl_set_slice_end(tg, rw, jiffies + DFL_THROTL_SLICE);
++	now =3D jiffies;
++	throtl_set_slice_end(tg, rw, now + DFL_THROTL_SLICE);
+=20
+-	time_elapsed =3D rounddown(jiffies - tg->slice_start[rw],
+-				 DFL_THROTL_SLICE);
++	time_elapsed =3D rounddown(now - tg->slice_start[rw], DFL_THROTL_SLICE);
+ 	/* Don't trim slice until at least 2 slices are used */
+ 	if (time_elapsed < DFL_THROTL_SLICE * 2)
+ 		return;
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
+base-commit: f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
+=2D-=20
+2.54.0 (Apple Git-157)
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in bfqq_group+0x38/0xa0 block/bfq-cgroup.c:324
-Read of size 8 at addr ffff8880358feea8 by task syz.0.0/5365
-
-CPU: 0 UID: 0 PID: 5365 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- bfqq_group+0x38/0xa0 block/bfq-cgroup.c:324
- bfq_update_insert_stats block/bfq-iosched.c:6223 [inline]
- bfq_insert_request block/bfq-iosched.c:6289 [inline]
- bfq_insert_requests+0x3b80/0x50c0 block/bfq-iosched.c:6302
- blk_mq_insert_request+0x77d/0x9a0 block/blk-mq.c:2663
- blk_mq_submit_bio+0x2152/0x2eb0 block/blk-mq.c:3239
- __submit_bio_noacct_mq block/blk-core.c:755 [inline]
- submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
- gfs2_log_submit_write+0x7e/0xb0 fs/gfs2/lops.c:247
- __gfs2_log_flush+0xaed/0x1d90 fs/gfs2/log.c:1142
- gfs2_log_flush+0x34/0x50 fs/gfs2/log.c:1217
- gfs2_write_inode+0x1cd/0x360 fs/gfs2/super.c:450
- write_inode fs/fs-writeback.c:1629 [inline]
- __writeback_single_inode+0x69d/0x1220 fs/fs-writeback.c:1872
- writeback_single_inode+0x544/0xf70 fs/fs-writeback.c:1947
- sync_inode_metadata+0x122/0x1d0 fs/fs-writeback.c:3122
- gfs2_fsync+0x1bd/0x350 fs/gfs2/file.c:769
- __gfs2_fallocate+0x1ad2/0x1e60 fs/gfs2/file.c:1375
- gfs2_fallocate+0x37f/0x4c0 fs/gfs2/file.c:1422
- vfs_fallocate+0x65a/0x7e0 fs/open.c:338
- ksys_fallocate fs/open.c:362 [inline]
- __do_sys_fallocate fs/open.c:367 [inline]
- __se_sys_fallocate fs/open.c:365 [inline]
- __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fe26aba9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fe266f2efe8 EFLAGS: 00000246 ORIG_RAX: 000000000000011d
-RAX: ffffffffffffffda RBX: 00007fe26ae36760 RCX: 00007fe26aba9c99
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
-RBP: 00007fe26ac3b203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fe26ae367f8 R14: 00007fe26ae36760 R15: 00007ffc021b0a18
- </TASK>
-
-Allocated by task 5365:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
- bfq_get_queue+0x29a/0x1160 block/bfq-iosched.c:5851
- __bfq_get_bfqq_handle_split+0x12a/0x490 block/bfq-iosched.c:6754
- bfq_get_bfqq_handle_split block/bfq-iosched.c:6862 [inline]
- bfq_init_rq block/bfq-iosched.c:6954 [inline]
- bfq_insert_request block/bfq-iosched.c:6252 [inline]
- bfq_insert_requests+0x671/0x50c0 block/bfq-iosched.c:6302
- blk_mq_insert_request+0x77d/0x9a0 block/blk-mq.c:2663
- blk_mq_submit_bio+0x2152/0x2eb0 block/blk-mq.c:3239
- __submit_bio_noacct_mq block/blk-core.c:755 [inline]
- submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
- gfs2_log_submit_write+0x7e/0xb0 fs/gfs2/lops.c:247
- __gfs2_log_flush+0xaed/0x1d90 fs/gfs2/log.c:1142
- gfs2_log_flush+0x34/0x50 fs/gfs2/log.c:1217
- gfs2_write_inode+0x1cd/0x360 fs/gfs2/super.c:450
- write_inode fs/fs-writeback.c:1629 [inline]
- __writeback_single_inode+0x69d/0x1220 fs/fs-writeback.c:1872
- writeback_single_inode+0x544/0xf70 fs/fs-writeback.c:1947
- sync_inode_metadata+0x122/0x1d0 fs/fs-writeback.c:3122
- gfs2_fsync+0x1bd/0x350 fs/gfs2/file.c:769
- __gfs2_fallocate+0x1ad2/0x1e60 fs/gfs2/file.c:1375
- gfs2_fallocate+0x37f/0x4c0 fs/gfs2/file.c:1422
- vfs_fallocate+0x65a/0x7e0 fs/open.c:338
- ksys_fallocate fs/open.c:362 [inline]
- __do_sys_fallocate fs/open.c:367 [inline]
- __se_sys_fallocate fs/open.c:365 [inline]
- __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 5363:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2780 [inline]
- slab_free mm/slub.c:6637 [inline]
- kmem_cache_free+0x184/0x660 mm/slub.c:6764
- bfq_put_queue+0x579/0x8b0 block/bfq-iosched.c:5408
- __bfq_put_async_bfqq+0x345/0x620 block/bfq-iosched.c:7085
- bfq_put_async_queues+0x14f/0x420 block/bfq-iosched.c:7103
- bfq_pd_offline+0x470/0xec0 block/bfq-cgroup.c:932
- blkcg_policy_teardown_pds+0x15b/0x320 block/blk-cgroup.c:1583
- blkcg_deactivate_policy+0x190/0x290 block/blk-cgroup.c:1739
- bfq_exit_queue+0x270/0x340 block/bfq-iosched.c:7165
- blk_mq_exit_sched+0x220/0x4a0 block/blk-mq-sched.c:706
- elevator_exit+0xa9/0xf0 block/elevator.c:161
- elevator_switch+0x245/0x7b0 block/elevator.c:580
- elevator_change+0x2fa/0x480 block/elevator.c:681
- elv_iosched_store+0x50e/0x630 block/elevator.c:831
- queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
- iter_file_splice_write+0x9f9/0x11c0 fs/splice.c:660
- do_splice_from fs/splice.c:863 [inline]
- direct_splice_actor+0x101/0x160 fs/splice.c:1114
- splice_direct_to_actor+0x57b/0xcb0 fs/splice.c:1023
- do_splice_direct_actor fs/splice.c:1157 [inline]
- do_splice_direct+0x195/0x290 fs/splice.c:1183
- do_sendfile+0x52e/0x7c0 fs/read_write.c:1351
- __do_sys_sendfile64 fs/read_write.c:1406 [inline]
- __se_sys_sendfile64+0xdf/0x1a0 fs/read_write.c:1398
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff8880358fedc0
- which belongs to the cache bfq_queue of size 576
-The buggy address is located 232 bytes inside of
- freed 576-byte region [ffff8880358fedc0, ffff8880358ff000)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff8880358ff080 pfn:0x358fe
-head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x4fff00000000240(workingset|head|node=1|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 04fff00000000240 ffff8880344a6b40 ffff8880344a7b88 ffff8880344a7b88
-raw: ffff8880358ff080 00000002000b0006 00000000f5000000 0000000000000000
-head: 04fff00000000240 ffff8880344a6b40 ffff8880344a7b88 ffff8880344a7b88
-head: ffff8880358ff080 00000002000b0006 00000000f5000000 0000000000000000
-head: 04fff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 1, migratetype Unmovable, gfp_mask 0xd2800(GFP_NOWAIT|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5365, tgid 5352 (syz.0.0), ts 88490711534
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
- get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
- alloc_slab_page mm/slub.c:3384 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3499
- new_slab mm/slub.c:3550 [inline]
- refill_objects+0x2d5/0x350 mm/slub.c:7554
- refill_sheaf mm/slub.c:2917 [inline]
- __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
- alloc_from_pcs mm/slub.c:4887 [inline]
- slab_alloc_node mm/slub.c:5021 [inline]
- kmem_cache_alloc_node_noprof+0x432/0x600 mm/slub.c:5105
- bfq_get_queue+0x29a/0x1160 block/bfq-iosched.c:5851
- __bfq_get_bfqq_handle_split+0x12a/0x490 block/bfq-iosched.c:6754
- bfq_get_bfqq_handle_split block/bfq-iosched.c:6862 [inline]
- bfq_init_rq block/bfq-iosched.c:6954 [inline]
- bfq_insert_request block/bfq-iosched.c:6252 [inline]
- bfq_insert_requests+0x671/0x50c0 block/bfq-iosched.c:6302
- blk_mq_insert_request+0x77d/0x9a0 block/blk-mq.c:2663
- blk_mq_submit_bio+0x2152/0x2eb0 block/blk-mq.c:3239
- __submit_bio_noacct_mq block/blk-core.c:755 [inline]
- submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
- gfs2_log_submit_write+0x7e/0xb0 fs/gfs2/lops.c:247
- __gfs2_log_flush+0xaed/0x1d90 fs/gfs2/log.c:1142
-page last free pid 537 tgid 537 ts 87291474744 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1415 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2971
- __slab_free+0x269/0x2c0 mm/slub.c:5926
- qlink_free mm/kasan/quarantine.c:163 [inline]
- qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
- kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
- __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
- __alloc_skb+0x1db/0x7a0 net/core/skbuff.c:705
- alloc_skb include/linux/skbuff.h:1391 [inline]
- mld_newpack+0x165/0xcb0 net/ipv6/mcast.c:1816
- add_grhead net/ipv6/mcast.c:1927 [inline]
- add_grec+0x119f/0x19d0 net/ipv6/mcast.c:2066
- mld_send_initial_cr+0x288/0x550 net/ipv6/mcast.c:2311
- ipv6_mc_dad_complete+0x87/0x410 net/ipv6/mcast.c:2322
- addrconf_dad_completed+0x8af/0xe60 net/ipv6/addrconf.c:4404
- addrconf_dad_work+0xcf8/0x15c0 net/ipv6/addrconf.c:-1
- process_one_work kernel/workqueue.c:3512 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
- kthread+0x38b/0x480 kernel/kthread.c:436
-
-Memory state around the buggy address:
- ffff8880358fed80: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
- ffff8880358fee00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff8880358fee80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                  ^
- ffff8880358fef00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff8880358fef80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
