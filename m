@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797492195;
-	b=UkWX4u/ehNROnfVj+Lxxa+ED1K3JQmXm5GUymvrPXK11zHoeMrNAAxDBrj4cGWrJsUWL
-	 E0NYi8ps/+XA9yx1z7QyRtkVXY/gHcZmKSz371whicKnwPysGSiykOvHGCymUN2Z8d0Rd
-	 UJ9q6gPm6mtKHueY67Pz5wZCl3Za8SsvRH5blo91iJBYsFDJXob0geuV667LNozEI3s6h
-	 juEycG/fWA1qcxuzONhDb+pDS/XYmTElwFpzbmORCcOzu1ciDjFzYF5J9ucJoy5+UBe+e
-	 OnmmmiqS2GNsg4XWjdpEXQQWAlUXqSqjtXUbk63UU/vSHT2OTh/Tze2Huk7/bknBkxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-	b=zJhipmotZuSxCqzTy8YYoMz43HSWGcve3wYKy3fylrnB+rS9sGo1i8UMEdESwPdkO1bA
-	 g6fBeJD9kCW6a9y8B08l4tcUe/28Gv4lu9PCG6Rb0KnPrE9tCRZTKuRYfDpoOuDpbquQX
-	 KeA5k0OLR/ysQX0hbidwtcqjz0N2TaTBO2tBN3swXc6PtduoM6CLVTrJA05fimYw68Anv
-	 woP/3/Ek6WY7f6vSZia+e6KqaiX9n4twQT2Yr+4nVFQyFZf/fGD7Vu20uNdkEhth86cXz
-	 NLT2rVf6On5CMKxPUJPsl18JkPkffFET6d8plhuX5JxdbVZvWrrVGscp0TbvlYnpMug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="W/fXK21J";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797492568;
+	b=XTO3NJqz0v1il3HdVIPOPw+SvJ3Wnu1A0otEIjqkrknWbWZDybsKEEo8v3m0sGm4JhA4
+	 KKJHQO/NSjrdlRMWBo2Lv2lrxAoo1lQijQk317nUh99p0AQA6TyamntDICHlaGua3je3Z
+	 YbiEdBw8I+W/Nf2eI4dzuEZm6t/5+DR3wKENG7skMsePTJb6yhAfbhvLuMNIjuKyUW/S7
+	 z0GwSJ7s4OVdLwEy6KAWls/BzyZB8vdFpNSgy1Yx7BnT7Jfn6kIfFhOkjTWYRklpanmNv
+	 w7ChX6P9VtKipy5McqGP+q2RKRWK/W0AKdCXpc/Z0gWgQENmyEAs8yn9F8BBXIkSpgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492568;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=BtT4okyy8u8sGdZq3SHCCMI3lsdBN868j57Nb3K9eiqPy5C/j37LSyIbbEWeUM0Sp8nQ
+	 5afKlzKf0kUkTqBSpj4k+3asHuQBZn9vwfplJRX98PQyhixB+GBhsQpSXqosLisJHBN6z
+	 CYhIlaflZr9zDOSy+RXBBoZHsyMyGq3Z+d/iwGDU476GscxOpOv718x/SR+r9vF0UJYyf
+	 OvMJuF57kldCTWCNL11WUtbRSReqsDcLDdYPqzpujGSrzl+yeij/J32FRDC3B45U6G2JD
+	 nsesRF32BAhyYmji08eQmHY2v2egRc4YwyXtMYgWc9xCO8YnCiPVbWcExzee58Uv9jg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A836B606A32F
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 07:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A836B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400B4606A31D;
+	Thu, 17 Dec 2026 07:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 400B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W/fXK21J
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so417044a12.3
-        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 23:23:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797492193; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CvQzXDMv5QELKCOw/NTNd+36RHA5T050waxLZ4ZaGXXWp6T4lI3x3PZPm7uUaPMw0V
-         u2gxVZEcI+bySkxVGbDI49Y7T1pxmYHVPtEkBsbBDAGMTQlgmlsHSEuxI7Bw40cnmO8U
-         LiwIfBYF7NmGAVl7uwmUSgY7tCtEQjhvMBlYffuTuuffP6mSkRN/xCxeQ99Dg7FTlEDS
-         ZozrhXYM1pZevpc9+wGAT3moU5TcJeZrMCYsqFYSuc5t1KGnxyvbVM0OUYBWWjpGaFDp
-         sKQRJOIS26p3d9cYu7jRF5/wCi4vgfuymuYj43BqKyjhpcEffIb5c/5hoYnE+3EUmkli
-         b3RA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-        fh=nz8DiqiDupu3kfcXo23gX4p7wfv3OASA1KKwWlvKbA0=;
-        b=rsM6KAuvif0cUKLHEtxiRhqVESAUXv3rmYTAqKo3PxQd0Z2GU/gqaKwnTGeeuYp2qA
-         vhIHCSG9LB1eFM1W6NJs0SwBQU323VNVqgvV4GINsxyGgCfi3OaumjBqgm4kFvvjuvbb
-         8LG7PQbMZLVwTiWHb1n6/HP+1KYMpJ1fVy965UD/DuF9eNzztZg7l0Nc7y9vOIe8GC6s
-         0vE7HGyO5NH9lo9DpCI+sSF0miif2tK0E2we9LiAe+5B4/cxumFmLooEhU3tmDogms4q
-         Pidqs0eR+IO/35jhXKDCb38KMDLqJ/+C1McAgXSbqEH8VEGLRummB7cdGbvI7Z0vE+CI
-         QCbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797492193; x=1798096993; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-        b=W/fXK21J1Q2HZmrDdRM7Evva+b644N4xcTFYSkZXxRG2Bn3AxGPSdN6ynb7BgVUL2S
-         p4P5Mh6krjC12JcWt7oefksYhX3ODSLqtSn5uhDoxsdKZewVK0MDZC7BEZXPm41Ul8Oo
-         2pgpAt+2ZAuTkP4jZsiYN5229KmnXuuuIhAtD3bxFNlgqGJFa1xCaYAWVnjJ0+LEh/YP
-         6eaorJSanE/mzG4nu440z1BElopEYtm7Y2RRe24k7m2HhMGdBpM4KfTcSomciDg5Vwi1
-         QdH97NsMVXJ9MeUm5V3xzBbtrQd+M1Mri3ENHP5pu+cEALcsuiTt+QLqQ7Z8cvacJgUs
-         qqKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797492193; x=1798096993;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ohXiXdtDQsnOcju9RF529uBsgBoDr5+nr4UAiD2vJ64=;
-        b=I7f3Z2HF7E9hNY5HDK1RD/K4hlVXsr9NXYeqcEc5QF7Wm+9os3tW84f1UtHnhMbEsR
-         a5tPtpIu68JkC7+6x7c3ldGWJW4dhUawSyLgwstzaeqgXw9wg5WQgGvFvSa31v1Bx2bF
-         5CQqlvELNb+FnQtFc7iRU6YA/U5UxYopcuEeNrbdbkshOD2rDx+tWEAZOsTrCZEG/4OD
-         Qbx1t3EJg3IX/YEKiFFETs6bSxD0hdhDIiHKfj0RNGMnRXTp/n6QSFigTmcfNqmxkdVF
-         GyjVok+wRySYEQ3gAYFtMtSd69y9ygJKQQP3857y+Ux10MQi09PUUbXrjIq1HJUjWcJR
-         /cXg==
-X-Forwarded-Encrypted: i=1; AL+hErHjUvB53AE4fl0JR8P5YYqTr2dWylABV+iPaw/7VKpq3qYy55ISbsTz9E3LA8ICh5tj52bZVTyI9QuAWQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8zX4e79JOLn3N5RipRJwngdXRtuFpVFpvv67rHu3Jxm4V2Uuo
-	Sm1FBGkf6ey+X5LWFIP2LHXR3rzcXZuQStrjTAHXFm3wl7RieGVsoxaHC4HMSwG8zKigT3/etQQ
-	8jN+8lVUL0CFsYsTJ00459nLHrpRZtI4=
-X-Gm-Gg: AZFdTZdKr3dUCAi5CYjGZR/S2wqGw12fyOdOYBUi5DjMlmDKUy1Pp1aVnTwVjDnX/p1
-	4UMHNG17jQXptgY5/S1AaiXdHumxh5QrsCn5peMHSSK+6BTKDwuR44cO/EmSzLMNedvYugrbGUH
-	qqW41QnZS/gju6YJeR8M7eDTbFpcNTWRbRXhQvlDmt3J3XysGoNbuZmBVEtwDr+913gz0e3r0sL
-	I0+BHa59pJ2awmoRzui+DyFUfJj2iMVZNJQIT5tHA9McYDYncpOkdDXJGAQwE8mH+Yx7fCc9JDD
-	iICFb/F9Zc2UZy0FQAbhxFkUzXnCPDyQvW87xE9ixG3/TFnI1utScnBeA1i7NNPBmOiMhFBznbT
-	z9pZgrBhbTxHZi7AE3BunBlGXWxhVHLlJ0WCo2lfDxdBX3UdxEFUQZaBb7F4s+WXVArFmR8S1E4
-	U+kYnwCgUV6mvw
-X-Received: by 2002:a05:6402:c4d3:10b0:6c3:7712:af71 with SMTP id
- 4fb4d7f45d1cf-6cb33921641mr346332a12.7.1797492192938; Wed, 16 Dec 2026
- 23:23:12 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xr2KXnAS;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=xX3ZavOR;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xr2KXnAS
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 63A4B1F44F;
+	Thu, 17 Dec 2026 07:29:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797492566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=xX3ZavOR73br7tLgtEDw70xuLVn+/vfqE28PktEOUCzxpLoUHi/wGx4B9e3sOkY4GLIFWr
+	TQSV6jrlQftc144B33foecOJk5ewYvTnGA+eSPGKQHPqwqW/R7IT6htE7ml8wot+0biK/R
+	cmwfH2yGdJLuNELfZ3cfQ3JFLTOEobk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797492566;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=Xr2KXnASJHtGDsmZgbtldv8u9hgAIzJpJPh/q2KizmsIuDGPLsS00NC+9a2cIQckuSEIce
+	5B7lJXOnCz6ewvAw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797492566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=xX3ZavOR73br7tLgtEDw70xuLVn+/vfqE28PktEOUCzxpLoUHi/wGx4B9e3sOkY4GLIFWr
+	TQSV6jrlQftc144B33foecOJk5ewYvTnGA+eSPGKQHPqwqW/R7IT6htE7ml8wot+0biK/R
+	cmwfH2yGdJLuNELfZ3cfQ3JFLTOEobk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797492566;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=flLTG0LzUnJxhDmzw51VI4VSmI2Urn5sS5GEOeGwv1g=;
+	b=Xr2KXnASJHtGDsmZgbtldv8u9hgAIzJpJPh/q2KizmsIuDGPLsS00NC+9a2cIQckuSEIce
+	5B7lJXOnCz6ewvAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EA0A41348F;
+	Thu, 17 Dec 2026 07:29:25 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id R/KfIVWPI2v0XgAAD6G6ig
+	(envelope-from <bdas@suse.de>); Thu, 17 Dec 2026 07:29:25 +0000
+Date: Thu, 17 Dec 2026 12:59:19 +0530
+From: Brahmajit Das <bdas@suse.de>
+To: Josef Bacik <josef@bacik.io>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com, Jens Axboe <axboe@kernel.dk>, akpm@linux-foundation.org, 
+	david@kernel.org, edumazet@google.com, jannh@google.com, kartikey406@gmail.com, 
+	liam@infradead.org, pfalcato@suse.de, shakeel.butt@linux.dev, surenb@google.com, 
+	vbabka@kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, nbd@other.debian.org, syzkaller-bugs@googlegroups.com
+Subject: Re: [syzbot] [nbd?] possible deadlock in hugetlb_vma_lock_read (3)
+Message-ID: <ayOPAJ39rhKzLKoj@suse.de>
+References: <6b2160e3.7c4039fe.7e963.0177.GAE@google.com>
+ <ayFielH3MWeSmOK1@gremlin>
+ <1797350932.b611530326074063@bacik.io>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,65 +113,60 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAAFOosa2WLf--T17cujJu5CUsN12NNjgTitOvno2LY7jAr1gfw@mail.gmail.com>
- <CAGsJ_4zMbunpn8XbqvNSr5zfM2i23eAZMQX-e9aO6xNhu3Ps8Q@mail.gmail.com>
-In-Reply-To: <CAGsJ_4zMbunpn8XbqvNSr5zfM2i23eAZMQX-e9aO6xNhu3Ps8Q@mail.gmail.com>
-From: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Date: Thu, 17 Dec 2026 08:23:01 +0100
-X-Gm-Features: Aa3M54qc4MDGutvdpRhXM2B8SuKktNotvJceFaJ_HajP_aQvS7tnxFTv-dngU7g
-Message-ID: <CAAFOosbzkvpuaGazJjFWbH7wE5tHtQ2PD4=mEo9A-Sjwj3D3vQ@mail.gmail.com>
-Subject: Re: [RFC] seqlz: a compressor for zram, between lz4 and zstd
-To: Barry Song <21cnbao@gmail.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Minchan Kim <minchan@kernel.org>, linux-mm@kvack.org, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1797350932.b611530326074063@bacik.io>
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TAGGED_RCPT(0.00)[31ecad7f62245b251cc1];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[19];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,syzkaller.appspotmail.com,kernel.dk,linux-foundation.org,google.com,gmail.com,infradead.org,suse.de,linux.dev,vger.kernel.org,kvack.org,other.debian.org,googlegroups.com];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	RCVD_COUNT_TWO(0.00)[2];
+	SUBJECT_HAS_QUESTION(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-> Nice results! Has this algorithm been evaluated or deployed in any
-> commercial products yet?
+On Wed, Dec 16, 2026 at 15:17:24 -0500, Josef Bacik wrote:
+> On Tue, Dec 15, 2026 at 03:55:30PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > But it says spurious - 'they share a class because reclassification was
+> > skipped. The class name has no -NBD suffix, so nbd_reclassify_socket() bailed
+> > out on !sock_allow_reclassification(), i.e. the user-supplied fd was busy at
+> > that instant.'
+> 
+> Yup, that's NBD, sorry about that.  It's the same thing as syzbot's other
+> report, and Brahmajit is already fixing it
+> 
+> https://lore.kernel.org/all/20261214084930.204893-1-listout@listout.xyz/
+> 
+> #syz dup: possible deadlock in btrfs_search_slot (4)
+> 
+> Thanks,
+> 
+> Josef
 
-Thanks! unfortunately not, this is just a personal project of mine and
-so far I could only evaluate it on 2 different phones and my PC.
+Hi all, if anyone want to take over please feel free to. I'm clearly not
+experienced enough to fix it properly and taking AI is taking far too
+long and at the moment generating wrong results.
 
-> I'm also curious about how extensively the correctness and robustness
-> of the algorithm have been tested. Have you done any fuzz testing
-> or long-term stress testing with data integrity checks?
-
-I'm a big fan of fuzzing, so I've invested quite some time in this. I've
-mostly used AFL++ and spent in total about 25 billion inputs on these
-targets:
-
-* decoding, with exactly allocated data so ASan can see when a byte that
-  went too far
-* roundtrip for all compression levels, where the exact input has to
-  come back after encoding & decoding
-* differential fuzzing: I let a clean-room AI agent write a decoder
-  based on just the specification document [1] and checked that
-  this decoder matches the output of the optimized one
-* A generator, written from the spec alone, uses fuzz input to generate
-  blocks that are valid according to the spec but would most likely
-  never be generated by the compressor alone. The generator knows the
-  expected output for that input and checks that the decoder produces
-  the same.
-* Adversarial search: I tried a fuzz search for inputs that cost the most
-  time, by counting instructions and turn that into coverage. I did this
-  for encoding, decoding of any input, and decoding of only valid input.
-  That didn't find much, it seems the worst case is pretty well bounded.
-
-As for stress testing, I use a script [2] that builds the kernel with
-KASAN, lockdep, DEBUG_ATOMIC_SLEEP and UBSan, boots it in a VM and puts
-heavy load on the memory with a mix of pages from a real zram dump and
-new content. After roundtrip every page is compared. KUnit and the zram
-selftests run at the same time.
-
-What I think is missing:
-* Stress tests swapped out about 35 million pages, but ran only for
-  about one hour. The format changed after the run, so I have not yet
-  extensively stress tested the latest changes like e.g. level 3
-  compression.
-* Nothing ran on a real phone with current kernel, as I only have one
-  relatively old Mi 9T phone that I can root.
-
-Martin
-
-[1] https://github.com/martinus/seqlz/blob/main/docs/format.md
-[2] https://github.com/martinus/seqlz/blob/main/tools/kernel-port/stress.sh
+-- 
+Brahmajit Das
+SUSE L3
