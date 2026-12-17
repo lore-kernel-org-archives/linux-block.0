@@ -1,45 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502756;
-	b=Yg1acCWDOkmRfsnO8IqiT1M868XAfTSHAviE3t/BwPAuCRuiZoFs2qzMSj74JU+T3/eD
-	 egr7/OILNg5cYTYktp3/1XoDFIdx+n0FvPpJLdFhX2QhxIxmp0GUHI/7hGqaOCcO2x3ik
-	 tUjifHfGB7w0fFjka9fs1dUUq+v22IlgJLFCn8PMmdXYU7arzfb70yuTMYBhENOdpL4uQ
-	 esOlwxJDCW49ifO1PT0LLoXVE9A7nNQJIgBNAAuM5zWwjQubfMBoxyLyL02Ye3K5lQx+I
-	 O4xV5NPfgfrOeVTbJPoqkJxeL2NNo8d0JoUDLJRy1090+0FK4Z3BDrrhSjV5eGHONWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502756;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=DSl/zUoC+alApBfXZ/H7+GjYSa0moK+CkLs11spdkzQ=;
-	b=SyNaOFys9Cvvk06mEoCbfzWjBIoBvH+UWsQGPzEcJTKNQzPdnPnKnXXHYa7pnjvddNWt
-	 Qd5nVuesFYqWBD9QpsWdQqsqBzAmeIet4F5fBuClAgdAosNuuM0LfaF0G1DD4HKginiVK
-	 FjFgcVC+3Lhf/qnFg6Qo07+XqbX08i3D33VmbEg/lEomEY7hTvMXihXOdLQF6t4AfpOTf
-	 D7idbDFowGmzJjNTa5EVzPl8isUnz8wqeiDWvPQgRe/eKnP7wFa1/8+A+c9lL7CM5jQZX
-	 /T1V+fJr3RB4++tV24ntKwrFlI/QDlnofnIDr8d+b3TobBU+1Up9pxOWbm/0oGnS13A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGZi+jT4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797503836;
+	b=obzp1Kxrg9SWI66qOkFpgnTqBrBKMyQoRaDn/xhgHICkrU4ixcKqxUiBDj3lBSO5S6ap
+	 7U6LdIqoCkfjtkafb89fk6+5eUceuyRkyWeGV57bC37fg7LVEZbAaFZTTWCe0rkRGxGNJ
+	 b1L+PoP6tbHeu2KG8pn4tzBEeSruUOxPSX7Lti9PExSsSO+QUF3ZrSYiWdw3hNxIFB64z
+	 pPbvP5j+8KtovuDFLLuanZ46Sza+UMdBJxzNENAbzdE46tfu5R5dSnni7gHCtOKHKK39f
+	 EEqA2rrBWY8lkybNc8+GRsyH78TpRhaNMhXzlU90mBuzADagqL6pi7Lp38a5tcmLF5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
+	b=dFvC2K9pJaCwNIrqfMziz4diAm5IC4Gtw9DLtTEgxz7gMSP6IlN279w2iwszSglK/mHd
+	 VcXYT839MTYIdLPZQqUpEWqXtqONCCEZm3YQE8EbMLF5TEti05yFijcUwSQ6OopvKvlEx
+	 NrojZl2y9JdLzzEBrdcrtVLGcSnexEytmYlEkX4KEGsHcOxfzW0lMRHiaC3lDJztEsn5U
+	 lcZtQgwouoZqkg8Q/Gl2uWNnaA5rDxbZdWvSUtVWuQhUX6dXSkC1KB0CMytnPNrtFyt4s
+	 SEAUL8Du7PzHTwbP3wTFiQWduwAgPj/Y7Aq1heE7RlurPMi5kzzCHBFxoUOQ7Wb0dMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+HwdyzJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0031606A31D;
-	Thu, 17 Dec 2026 10:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBC4606A329
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 10:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBC4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGZi+jT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4EF61F00936;
-	Thu, 17 Dec 2026 10:19:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502756;
-	bh=DSl/zUoC+alApBfXZ/H7+GjYSa0moK+CkLs11spdkzQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=jGZi+jT4lB1FF6pGQ97Yz3iU57MDbm1m3VjapOMNqEtyixZLllME0Fqe+W2WKL9Ox
-	 Llw3uYUOExgtEaDEWWbLLLP4vKdRPkLsL3f57y8fnFtoks9cG/lDy/TLaBHssqKtST
-	 20XoESI81jZViQVCyJDiKfNWvQYx6BbUNNQEoDNWD7Iider0IZHuXDiuIMbrO28LuR
-	 wgGEUXGywwGbxYrjMADK9VvCVCOg1Np84Ox9JwwJgpk0l2Bo88LD2u6LazvXVS6Wss
-	 EAw2QfvBGN0F8T4RnAxL2zHaBpN7sEHpYVsy0saOp2sKTaBVd9WVFiYNB2aE0XMTj4
-	 J1CcP52MQjgFw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+HwdyzJ
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so315520f8f.1
+        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 02:37:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797503834; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LjOsjHys3bUnEo6Xxv4Z6ilVRl1+In2VWjFA/N9pcYZLgi/nXnrV/EHX8JJ6akHpVq
+         mnKtUJK8POLjVRZguvQS73hzV3ioUNiJgw0Q6aOzBOn4aVPHtkKkgZjFPQfhJmFAChT1
+         jEaP0noo3KO6BXFixQVpljzbLOmLSdP29OVHDFWvR47rwHff6TTY8dPuC/7F0Q2ilOeu
+         vstMJ5libdpt/pReglzCPvl54OgjYGedJuIboJIa7sL73mBZG+Bgzd8nAz6ORhdGD1/3
+         w5FTCbN+l9RTMScj7hM9sGZwAIj/iLSbVFXSvec3VOJACo4bTgilPtjrYFqhC1930mD+
+         2vzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
+        fh=Om2oq6RsTd+B61LIOw9np9Jq8BASsWllRjDkUP3sQJg=;
+        b=jIZt6h+eFGx6xxw8cljHDWT2RPBpXBo8CYBAKN+r7OMarf2wVvVWbn4QitE7vOMBK9
+         4MEciq1x6/oySJtiHTXIc7hc44LO/y0NQSJ7PARpVHVIrQ3/60L0w6OhBwKmlbY92lZt
+         +vSWsQefG+0p8xjyar2osPeTjkQw9QgjA7fd2oi4IHE6OG7XekO7Ca3UQ7OCMxZgLkl4
+         8hQ6GPeaAL5AKsF2br/agxUrTIXsVi+43gXzTNvCl3z5xApf7jYEZ8KLBzX+qnyZO32z
+         j0AZkzNZzIPojNRvlsSe2wYoRcuTIp06MC8lH/oCtzMhE8it8ojg7PmvBQABQ28OjXxg
+         Gqxg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797503834; x=1798108634; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
+        b=Q+HwdyzJT//U0KjZDuSKUx+bIgONchx0rnNWw3tLZoKND7hu7UjkdUzwrxfmyfCT0s
+         Ey62WIo7LgrLqTlSdfpQDPBJWrI2AjKVH4IjQEENnoe0OqAzJLRrRM6Gs4/aVgc4M1Yq
+         EeYsYIjL2/WYiwCO0ImUuybYX+xYHTVIvn7Nf88m6wd0ldeEfOYGDwsLv/fYOBF7vru9
+         mjDHpxYAi8wG7KIJ9eFLS2XxG9XWJvEKAWyu4cJEjhkAlRZCkQTCfRtrDazP/NALyYGB
+         y7ha3Y9DCIGfkcOu5tszoJYpMaC2g+ON91beSzeMhCbfoqlnwMyWEtUqbeBTMBt56ktD
+         xb9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797503834; x=1798108634;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KgdphhfOHEhDPzD5V/7TWDgF5Hld1OnM1d0ZScACYdU=;
+        b=nn5SMtGWgiL6KgtkMZY3RMG69s5bySiBPvFXun+Ef4whaglSKiLA3NSkpIF2mah2up
+         21x8H0Ds5T4PB2zNh6yhnru/32gfRa7M8kOXFqb4CY/Ps8bL7HaKDSvv3kPYFhHkFYlr
+         GNerYUdj+kGM8bUgJ4eveCZpbOkBd4zFhmX3vMahciM/QUV1sKwjnYdvTpnZko7nmEtb
+         rK7LXlbnjRPHQu/noqMwsJUJqzFhQa6yi5K3NT5EAgvQJCWBR4U4G405ANYPROm063bz
+         54kGSnT2I4A7UWHgAJztqFNMDdoNBbI2aV2+LlHTZuomd5VCrs/1ScIm6oa8gEHSvDR8
+         NZWg==
+X-Forwarded-Encrypted: i=1; AL+hErFDosUumVLntDyqPocEqbJEdZH+etVBuztzB5I7oABH8N1fkRdeqxVvtTfSiNJYxJagGmLx5YLoZXKAng==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPIqpGGcCxq2osIppU+En5VuLV3A5sn27vs++8+JGV8krI0jYL
+	X18BwedY2mp4L00Ca0N/TKu6sS2VNaNwvypiIIKzFlFTHZcQQkWQqRAvsik0jNgLuNcRAE2qoJW
+	m1eQHuiIbH2D6CeckQEd5PnK8GPJEasw=
+X-Gm-Gg: AZFdTZeXuqyj3LbqIO/yPeMFv5PNCA8GeK+mDKAcPabU6aRoPWtE8HZqQXhi0G/+T7E
+	cUw7B5Llyfv3g+JJuiUfBTsjpl/xg9pOR9hd/Zni6e9hDHcURZAPZwm3ito3kPJEiouhQpvwTYY
+	IC5+2WjPnEcFRXM8Fq3OLLaUG2uzFXbN41b4S5yaQCvV1SL8jE8byEK1laQKRNR60ltp2h6iXNr
+	4QCjIzzaDcJdemyoYwBA0j1gtx8PzkRxiT0/Ho9qSQBdxIEQu+5fSPhqWZZyMse9kX/kGalorCg
+	5M82QIUzjfsZdHw/JDhhl6PasuKttCtZSN4OSgc9V1kqEPoVKpD6bC2wp69kARgIuE8YB4s19Nj
+	97CgYbzkeZ6BvIzrUnP6Gn5B5SQnPrIOBVEaW/QC8wYYwixDZFrhUp96sQ+MpvWybrEcAR+rFTi
+	B5tWbCeb/MnVKbkskzRmmxVxahgByc86YHZDYScw==
+X-Received: by 2002:a5d:5e8b:0:b0:4e4:c9e4:a45d with SMTP id
+ ffacd0b85a97d-4ec1d0dcc05mr2644662f8f.30.1797503833766; Thu, 17 Dec 2026
+ 02:37:13 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -49,163 +104,44 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] rust: block: allow configuring DMA alignment in
- GenDiskBuilder
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Vitaly Wool <vitaly.wool@konsulko.se>, linux-block@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, llvm@lists.linux.dev
-In-Reply-To: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com>
-References: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com>
-Date: Thu, 17 Dec 2026 11:18:26 +0100
-Message-Id: <179750270610.3443699.15453206292673068815.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4811; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=zqlUvpuAIZ8WnLmtwox7xsMtdNzrTgHJD1gojFZV7a8=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrI7b1Am835KYFNhQc4dKgas7FfHkHOHgCZ4VPW
- PEnKbv2i8mJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayO29QAKCRD6UCkIqsW9
- 0M7eEACdnrs5PwNYTulPsFI53fQbm8OsOFxFhJLap4tcFNienkhifq4PShWREjUIEhAu28oysYX
- tan8xNvNhYwZHQAd9mTe8qTBxexvHCP0jxVO/XcECZBZ5HlY9chqKNWILeQnQGpPGv6/+QcQU1O
- MkJD/UICClXL00I8GjnvupDA9AGsJYu1FEQE256paQlXRV8xnPXlHDvb4UBmRZVhHiLCuApOe2b
- E+nNV9w0EZgQbGHs5IHyEXFpM7cLJGDm/4DM0g7eeuA9AJJdnp2qKMDRr0BdM9eULQ8NtzH8rh0
- YLRPPivdboo6NKSMqamEHFavmxVEocKdlkFtEGhXjIJDVBqdISMPkPex+w01IP59uaS01U6bfnG
- VRJczPTBau95BCYbHptlI+I2IPLUEJDj/3L9gHCWmYoCS8afmmI0ljXUYWVLtwqY5GRVivotALX
- 6G/4j/cT3MSQnOjcIExZaks3ZfkbCsgkrtUcvp59pNFZcgp32CF/5UwwWsByd8K/pDBMDr7bwZP
- bU36upkh7nD8+C+8uMdIRKn/2a+Wr0r810Dmcln/IhB6dIlOP2Px+GGAvoO3LIcdvBFFOzpdTyS
- CP4A6k9Qp5J2H21WE1zUG8vI/k4e0yEAwzaOnCrHMwggPgIrQIvgw1cDYOdnntt+7smkSzSmJVj
- 8HnFvZ0BlE5XeVQ==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+References: <20261217-batch4-work-v2-1-be7e35af9fe2@gmail.com> <179750270610.3443699.15453206292673068815.b4-review@b4>
+In-Reply-To: <179750270610.3443699.15453206292673068815.b4-review@b4>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Thu, 17 Dec 2026 18:36:58 +0800
+X-Gm-Features: Aa3M54pnKb2REGScb0lPDAlhjPid8GyXIN9SmYj5lvGgJxNffwfoKQ2N36uRUqQ
+Message-ID: <CAGdLfDeUmBziKR=Xjxw7AV6RxGZRr0ZWJEMKYUTKw10F2+hrPA@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: block: allow configuring DMA alignment in GenDiskBuilder
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Jens Axboe <axboe@kernel.dk>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Vitaly Wool <vitaly.wool@konsulko.se>, linux-block@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, llvm@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-> GenDiskBuilder leaves dma_alignment at zero, which the block layer
-> replaces with SECTOR_SIZE - 1. Rust null block devices consequently impose
-> sector alignment on direct-I/O buffers even though they do not perform
-> DMA. The C null_blk driver uses a mask of one, permitting two-byte-aligned
-> buffers.
-> 
-> Add a DMA alignment mask setter and use the same value for rnull. Preserve
-> the existing default for other users. Validate that the mask describes a
-> power-of-two alignment smaller than or equal to PAGE_SIZE before passing
-> it to the block layer, avoiding invalid queue limits and the block-layer
-> warning for excessive alignment.
-> 
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+On Thu, Dec 17, 2026 at 11:18:26AM +0100, Andreas Hindborg wrote:
+> Please rate limit your re-submissions. Two versions in a few hours create
+> unnecessary noise on the list. Please allow people to have a look before you
+> resubmit.
 
-Thanks for adding this. I have it queued in my downstream tree, but I guess
-fixing it now is fine.
+Sorry for the quick turnaround and the extra noise. I'll allow more
+time for review before sending future revisions.
 
-Please rate limit your re-submissions. Two versions in a few hours create
-unnecessary noise on the list. Please allow people to have a look before you
-resubmit.
+> Please also carry over the contract from the comment on
+> `queue_limits.dma_alignment` in include/linux/blkdev.h: drivers that
+> set a mask below 511 must be prepared to handle individual bvecs that
+> are not a multiple of SECTOR_SIZE.
 
-> ---
-> Build-tested on x86_64 with LLVM=1 and CLIPPY=1 for rust/kernel.o
-> and drivers/block/rnull/rnull.o. The source-derived setter test passed
-> 8,193 valid and invalid mask inputs. The exported patch email passes
-> git am --whitespace=error on a clean v7.4-rc5 base.
-> 
-> Changes in v2:
-> - Mark the DMA alignment setter inline for cross-crate driver callers.
-> 
-> v1: https://lore.kernel.org/all/20261217-batch4-work-v1-1-9a7bcd818619@gmail.com/
-> ---
->  drivers/block/rnull/rnull.rs     |  2 ++
->  rust/kernel/block/mq/gen_disk.rs | 24 ++++++++++++++++++++++++
->  2 files changed, 26 insertions(+)
->
-> diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
-> index 13048cea8bb0..fca642238468 100644
-> --- a/drivers/block/rnull/rnull.rs
-> +++ b/drivers/block/rnull/rnull.rs
-> @@ -68,6 +68,8 @@ fn new(
->              .logical_block_size(block_size)?
->              .physical_block_size(block_size)?
->              .rotational(rotational)
-> +            // Match the C null_blk driver's two-byte alignment requirement.
+Thanks for pointing this out. I'll document this requirement and the
+fact that the block layer may raise the mask, remove the comment in
+rnull, and address the other documentation and PAGE_SIZE comments
+in v3.
 
-Remove the comment please.
+Thanks for the review!
 
-> +            .dma_alignment(1)?
->              .build(fmt!("{}", name.to_str()?), tagset, queue_data)
->      }
->  }
-> diff --git a/rust/kernel/block/mq/gen_disk.rs b/rust/kernel/block/mq/gen_disk.rs
-> index 0fe640f3aec6..40f658f8bc67 100644
-> --- a/rust/kernel/block/mq/gen_disk.rs
-> +++ b/rust/kernel/block/mq/gen_disk.rs
-> @@ -37,6 +37,7 @@ pub struct GenDiskBuilder {
->      logical_block_size: u32,
->      physical_block_size: u32,
->      capacity_sectors: u64,
-> +    dma_alignment: u32,
->  }
->  
->  impl Default for GenDiskBuilder {
-> @@ -46,6 +47,7 @@ fn default() -> Self {
->              logical_block_size: bindings::PAGE_SIZE as u32,
->              physical_block_size: bindings::PAGE_SIZE as u32,
->              capacity_sectors: 0,
-> +            dma_alignment: 0,
->          }
->      }
->  }
-> @@ -106,6 +108,27 @@ pub fn capacity_sectors(mut self, capacity: u64) -> Self {
->          self
->      }
->  
-> +    /// Set the DMA alignment mask for the device to be built.
-> +    ///
-> +    /// The mask contains the address bits that must be zero for a user buffer
-> +    /// to be accepted by the block layer. For example, `SECTOR_SIZE - 1`
-> +    /// requires sector-aligned buffers, while `1` only requires two-byte
-> +    /// alignment. A value of zero leaves the block layer default of
-> +    /// `SECTOR_SIZE - 1`.
-> +    ///
-> +    /// The mask must be one less than a power of two and smaller than `PAGE_SIZE`.
-> +    /// An invalid mask returns `EINVAL`.
-
-The mask applies to the memory of every bio_vec the driver receives, not only to
-user buffers of direct IO. So remove the "user" and just call it buffer.
-
-Please also carry over the contract from the comment on
-`queue_limits.dma_alignment` in include/linux/blkdev.h: drivers that
-set a mask below 511 must be prepared to handle individual bvecs that
-are not a multiple of SECTOR_SIZE. That is the main thing a caller of
-this setter needs to know, and it matters for any future safe segment
-or bvec abstraction that might otherwise assume sector sized segments.
-
-Make `SECTOR_SIZE` can be an intra-doc link to
-[`SECTOR_SIZE`](crate::block::SECTOR_SIZE), and `PAGE_SIZE` to
-`kernel::page::PAGE_SIZE`.
-
-Also mention that the block layer can raise the mask (for example for integrity
-intervals in blk_validate_integrity_limits()), so the value is a minimum.
-
-> +    #[inline]
-> +    pub fn dma_alignment(mut self, dma_alignment: u32) -> Result<Self> {
-> +        if dma_alignment >= bindings::PAGE_SIZE as u32
-> +            || !dma_alignment.wrapping_add(1).is_power_of_two()
-
-Use `kernel::page::PAGE_SIZE`.
-
-Best regards,
-Andreas
-
--- 
-Andreas Hindborg <a.hindborg@kernel.org>
-
+Shengqiang Zeng
