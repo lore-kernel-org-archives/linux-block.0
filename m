@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515288;
-	b=44ss+1PqPLKV6351EjEyST+TjfpLU9oMSVJKsVDJIVherIPPNl+3IF16msos3bzE/5TN
-	 xo7feGmtcpmFxFatA9q/crWaF++13ihB5jyrXtp4AhqqG9btkCyQTafcwbZ4E0lmgwNUE
-	 RU7wiO0mK183fgu3oYD15/CxLn+2+ShVSQWSEbxfSXd++cYv+dyylSEVG0xV3gpqZzyeO
-	 K/DSqjyB25up0JtvjXsmbgX4x3/SapRoI+xlrkJj8w1u0bl0LfidQWVBUf2EZnOr9pDbg
-	 QPZhA+/7PgaiTq2/T21nVd9cekO/NI1OE/NAybTLzHWe9KF0INOa3xRWr/kN5vwgkkA==
+	t=1797516869;
+	b=i7tc6FhjTrCsvbib/Mp1n4m9q1cz8JyNVUeR720t/FR46sK/3BccYNLxpbTnwDscqVaD
+	 yTaW+iIzL6zZvJ5WI+YkBNNAGNNm1+eQG/d01shLYpuaGyd3J77pZvGvVw/FHd9oIpqPT
+	 tK43lCww1MqfG4ib38/AET7xDyOptZfeUXXA5dZWI8pAVN+BgydIEYSr5PlVGrtEhq/sc
+	 7YDjlorECoCQgyVnMdgQun3NcRoyk6kxb7k0EeBr31M3W4mpYvKKTUXlYVsSah7engUgh
+	 sIEYuuSylz5oPmF/c+UtraM9hWNbxZG7PxD8G8V2zrUOwKo6WR2sCZk7eJoUrBY1JQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515288;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=Ch7h/M4H6CPEGES5+8f021HbZhK/tJHMzaQ/fZX/gd8=;
-	b=XMTaLOTjKw2p3yskjQiF7XJhv7IBI3tIWb7EBEtEXLN4o4aVjVuEoq7Rt2xXbKlMMS7d
-	 JcEKIz+WHRW00N/+KPlTLEc6MgtAcKmN9PvNbxWoC6eHEL50+HcYoap5lEJ5wPV7Pgmse
-	 us4Wlbnb1WUwoyBt2SMZSJ8bERaxo/mvMhpUYlDCV4Vep+eDP2un3iaPo6NjsbC2FmvUj
-	 Rkqy7n2H3s38wlCs2J5qjUvMWDGyvOBEApgf8YAcWvIg3t8nZwsWwwIibd4ydBqUDh+m6
-	 4LOU7Lx1fArAAD0uM+Vrz9Z3nrN/AWenJN+W40t26HJd5kvdlVt/adHXqWvBd2MgxAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ruLd38Bvb9/wH5jD2jT4ANbK47uGQXUjm1AvypoAzL8=;
+	b=BSr6SmniPYcWmWYQSfG2PJIv3B51cmXlNwNFCvtd1WLCwI3dcpDKpk5LYqnIcXLSV9ys
+	 hG20mD513FLEMBdpNaFaOzZcUJquvfQ0k1jo2LCh7y+cJnotzkK4Q5ZM7nOqnGXQIF5ZV
+	 +YcnzTXj0RxkyMsWwm/qJ3BHbL6PvDsAs/vm1ANtYfYnjJCHOQ61uOZUZLzr6AmqEEb7x
+	 vZr024BXqhZE3twfsfEogguzxlebr3KggpQ/dZjYAwLOvJ7X0uzrDXgBo1IqUni/HTtIG
+	 epPfriFph6P3b1+gAMosPmHSbTcrD9gD5aQMTWVjlhciRPY1+HPtLI7IVT08Aai0o9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="GMQk/oC7";
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ncqQFUHj;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 977BF606A323;
-	Thu, 17 Dec 2026 13:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 977BF606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9476606A31D;
+	Thu, 17 Dec 2026 14:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9476606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=GMQk/oC7
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ncqQFUHj
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jqt840k0Tz1XLkxh;
+	Thu, 17 Dec 2026 14:14:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797516863; x=1800108864; bh=ruLd38Bvb9/wH5jD2jT4ANbK
+	47uGQXUjm1AvypoAzL8=; b=ncqQFUHji0HTR4Ggupr2jniLPp+g8cRCG4mLgdyU
+	ObpuFJebPAZOzyZsiGtqjrzs6FVY9IgXUWSNdM+AhkuEftMBCygetxABMX1Wf1Oh
+	Z5MY4JUb+hc+MK6S51oqOb2u3GgqjO8g3TgLRvE/PJSvI/eOK60i9TaRVXiVJEd2
+	/ZB0SGFAD7CQHsHiCEsG8EmM+7Q/GwhNLOtGMhM9vwGT7DGXNLQLHHBmEODD7vwk
+	gN+esZyC7qIDgDKe0CxO2GPSxOlRLWO9os68OvCCj3Gkw/XR1N13E7lUsX953MS2
+	fsWLGfQkxjRdfbrtDdifIFf3izCeKGjE23k5c3/E/QPujQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id B97nwREHBP30; Thu, 17 Dec 2026 14:14:23 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jqsYL54s8z5B1KQ;
-	Thu, 17 Dec 2026 21:47:50 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797515270;
-	bh=Ch7h/M4H6CPEGES5+8f021HbZhK/tJHMzaQ/fZX/gd8=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=GMQk/oC7Oujyn8oh4BmRdCMz5HRGEfe2lXYkg3oq1ocoWeclB9u0HcG/qwKUaC4AX
-	 mHwXIRn1twm54+uXRUoxNljQerx2ockOzUhpV0M2Zal9R6B6zBrJrWDlKeMY8bCjPy
-	 0ia704Zh1AHyodRUGZoNyTwYBbCGvpvrFwPHRxuy1PslMk6K4ClBd1Sep7u3wtlVeT
-	 14ZwGwBz8M/YFkQeL9avJWIiRMNxjbFZDtnnF2Miop9rohjsoB/viigDVykIFxb4Nq
-	 yyJNei+wr14/oDTl4VNi0QUGXfIIxoINrl24EAfJJxcsbberOLM9qOEEob1bXcaUL3
-	 ekSuh+G7XPJJg==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl2.zte.com.cn with SMTP id 6BHDljKX042374;
-	Thu, 17 Dec 2026 21:47:45 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 17 Dec 2026 21:47:47 +0800 (CST)
-X-Zmail-TransId: 2afa6b23e803bda-29602
-X-Mailer: Zmail v1.0
-Message-ID: <20261217214747544QwIQ_gK0yjn5Qu29N27ER@zte.com.cn>
-In-Reply-To: <ayKTzIMKpln-n-dD@fedora-laptop>
-References: 202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn,20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn,ayKTzIMKpln-n-dD@fedora-laptop
-Date: Thu, 17 Dec 2026 21:47:47 +0800 (CST)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jqt7y2jvKz1XM6JF;
+	Thu, 17 Dec 2026 14:14:22 +0000 (UTC)
+Message-ID: <5190e2df-16f3-41a5-91b6-4bff54ab3006@acm.org>
+Date: Thu, 17 Dec 2026 06:14:21 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -72,44 +69,43 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <tom.leiming@gmail.com>
-Cc: <axboe@kernel.dk>, <linux-block@vger.kernel.org>, <shuah@kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCAxLzJdIHVibGs6IGNhbmNlbCBjb21tYW5kcyBsZWZ0IHBlbmRpbmcgZHVyaW5nIHJlY292ZXJ5?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BHDljKX042374
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 17 Dec 2026 21:47:50 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B23E806.000/4jqsYL54s8z5B1KQ
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [syzbot] [nbd?] possible deadlock in hugetlb_vma_lock_read (3)
+To: Brahmajit Das <bdas@suse.de>, Josef Bacik <josef@bacik.io>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com,
+ Jens Axboe <axboe@kernel.dk>, akpm@linux-foundation.org, david@kernel.org,
+ edumazet@google.com, jannh@google.com, kartikey406@gmail.com,
+ liam@infradead.org, pfalcato@suse.de, shakeel.butt@linux.dev,
+ surenb@google.com, vbabka@kernel.org, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, nbd@other.debian.org,
+ syzkaller-bugs@googlegroups.com
+References: <6b2160e3.7c4039fe.7e963.0177.GAE@google.com>
+ <ayFielH3MWeSmOK1@gremlin> <1797350932.b611530326074063@bacik.io>
+ <ayOPAJ39rhKzLKoj@suse.de>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <ayOPAJ39rhKzLKoj@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Ming,
 
-> Both are real, I can reproduce them with the test in patch 2.
->
-> But they have one cause, the same as the late COMMIT fixed by
-> b79225a8965f: QUIESCE_DEV scans while ublk server still owns requests.
-> ublk_wait_for_idle_io() should prevent that, and it never waits:
-> blk_mq_tagset_busy_iter() only walks started requests, and
-> ublk_count_busy_req() only counts the ones which are not started.
->
-> So I'd rather fix the wait, instead of manipulating io->flags in
-> ->queue_rq() code path, which is too fragile to go.
+On 12/16/26 11:29 PM, Brahmajit Das wrote:
+> I'm clearly not experienced enough to fix it properly and taking AI
+> is taking far too long and at the moment generating wrong results.
 
-Thanks for the review and the detailed analysis.
+New contributors are welcome and using an LLM to preparing kernel
+patches is acceptable. When using an LLM please follow the applicable
+kernel policies. From
+https://cdn.kernel.org/doc/html/latest/process/generated-content.html:
 
-Agreed. I'll fix the wait and cancel from the drained state as you
-suggested, instead of touching io->flags in ->queue_rq(), and follow the
-rest of your four points. One drain case needs a small refinement for a
-committed request still held by a buffer reference; I'll cover it in the
-next version.
-
-I'll send the reworked two-patch follow-up shortly.
+When making a contribution, be transparent about the origin of content
+in cover letters and changelogs. [ ... ] As with the output of any
+tooling, the result may be incorrect or inappropriate. You are expected
+to understand and to be able to defend everything you submit. If you are
+unable to do so, then do not submit the resulting changes.
 
 Thanks,
-Shao
+
+Bart.
