@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525580;
-	b=wqjHitWusdFPhPK6ZviOLBUUg/e0IGcSR9GJQaGmTN6pKXbX9HZdlNTfGHdOSYIROpFx
-	 BCGQFeA1Sy+N0v2QC7Q0wSaBwl4jcn7Q79DbkssjoX0MkOfMl6qYMin1ctm2AxkQOqzVr
-	 qg5rEBt5FDvHgphPaED21IxIJdnQ0uRuyqo09xsjMbEwiGdUUZ9tHVAEDMQBTZhY8fgZu
-	 pV0xnPWZ3k1yJgzu56q+00AAohqqB+pz7/5DiuVwSa7HqzlhT41hodRJnSpATHai9PYeR
-	 JAfs+kFnCKzLIliPq2EWF/ynw9uAXfemLt9LN6OP1Mh3eCFy4/fPQsrau2oKYQAM9Ow==
+	t=1797525913;
+	b=4Iqulire6+6oEE1PuppHSeZt1//abzrmVNI6e+IQjUP7s7PuLmx/3ukUSQmsThaExs4a
+	 Jw+chKRarQip1FigKIKoDvq6MGcvNN8tLnAYhEKsNDb3MTsUzwHEgcg89lJPpA6LRlWAH
+	 EII7h7A3hmy2DerfHz55pKSAArQ4jQgC2TJ14f0RsEsChAJ1qmsdGGPd0/Ooz9MpT8Qe9
+	 YZErwQe+Q6SFlOGoSY+6KZBln/wjhQpVZdcAzc6pMAUxn6UlccEZ+40TOeA6SfoV8SVHT
+	 ybFTJbq1UZFzeb4DDjKHlbvgQLJVwSV0AEmwEly13C5P2jrezMZXIau3P71V4HJoEzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525913;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=3rts7EpXmr4fYZhcF/N+ZCAxF0eid7KIyJNY7u79iRY=;
-	b=mGYI2oRWI0TUusEDcmeFl/CWrpRYymXF7gbZ5xDoysEE5E0etrTIo5TBTqo7Y/SWyf1/
-	 mljq9r5Zc6UK+MzK95nVpmkAeJplAzQMypTbJgKWB1OAons+XflUIaYYoGLCDUYvfygmE
-	 zTJUr5CAdy+KIspajDJdQh+ZcQberbKiK9+/5MMF9ijYsPRXxps+K6KGKxhlzwZ1+kSSg
-	 3dr4tE57esP6096H40c+24CxkKcCwYlzHJ39F0b3xqzN3ZyC+TcaWPxNNssGs8e+Ck4hl
-	 yQ1BvNcgeW0HfffZQuuqogQulBcPcFoyDJgZ68jIlq2vDppdAbeu6wWNALV9oI3yqdg==
+	 Content-Transfer-Encoding:Content-Type:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
+	bh=//YRtibT47Yr1n/WYC3L3klFdAI6krNcm8CSVXlnwMs=;
+	b=oLBSiitU2kfc7tzCO6TQMcHuORdpa3PYuHTyLiUAAgAaLmnjDJPcZA7277Iq7Ff7TsE4
+	 YGEa90kJ8l1c5JIu4VNVxbeojb6KUjUTDgLV3oz41PRKOVgswTCbdwgy8piHpH+9xeSsk
+	 Ac/cH92TDxr9pJs6jxtnmVvJgXop3+elFRAN0QZOceeWQ0OJwjUnq4EUarwKQ2XhmdxQX
+	 902ub7zOKYXSQcJuUW/GD+wqlKxDvJSYSljw1y07HEbZaIQrhWAC/y3rgLtHpCA5iWVAa
+	 QJsZI8PeMxTjNa5/6XZ+fnuOCY7EX1z5V9PL9WecXMUBZrQlwFGpDZwK2x4kTOVLy3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=AE0UwS06;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WHMFr1hE;
 	arc=none smtp.remote-ip=67.231.145.42
 Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819C6606A329
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 819C6606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4296F606A329
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4296F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=AE0UwS06
-Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG1fbn3545094
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:39:38 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WHMFr1hE
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG1aju3453935
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:45:12 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=3rts7EpXmr4fYZhcF/N+ZCAxF0eid7KIyJNY7
-	u79iRY=; b=AE0UwS060DBadyV4AyTBl+y10rK8BQE6a2ICtNIisQ4k4FrVe3XIT
-	TFqhYWq+7z5Uarxll3wYw+K5mshJlInGS+SkvaSg1xVVtRRkj87cN8CD8LwGh8kD
-	4pcsWoneHu9D+IDBxf/U6eft4/VeWY9cCNnw0cbIg1Djqc5f8ypw3oNLkeYb1Jpe
-	5N1qM19eR1S/ZACdqD98wDzU7UEi7QjXwFDkniM8x+9zcQ7a93KjdYs6aYjPKw6K
-	6yUgxLgjONmKoFfhPXIc7LigV1Ks1wS09ji8i3p9dFOr7mWhOAorxld6nfshDxcH
-	J3NDsZ+X5KrGhgL0rRc/b6P/ymcfkjrKw==
+	pps82601-s2048-2026-q3; bh=//YRtibT47Yr1n/WYC3L3klFdAI6krNcm8CSV
+	XlnwMs=; b=WHMFr1hEYaECBLEqpXkbu7EFXOQmMQDa50tXE0yr2HNMgHBLcpXEe
+	YZ6LMGbzsTNow6C9geMJRSA6reVp6ZKEInWROORqpXPUqJzIJfRg8yz3YYu+rkIW
+	K9FZS3La1VF/xKaa4rCoGD1oPuThFYQwMB7gePsRtq4qGqvNn/9CW2ls3Cj/5ZdE
+	BrURhTobCAcw2XDq/7sHaBgZQsoktUODDU6/qFmRaKj711c8bCfr3WvO+02/lTha
+	fyx6jfXZQz15qkADFbupPACPLUZ/J5WOHeoXG4rsKnUFaf8/oRuvnJwDwSY9Amwn
+	QtJyS55Sg8VmS0je4NN01uJzayDhGPlZQ==
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm5bxcb3y-2
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83mb0q-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:39:38 -0800 (PST)
-Received: from twshared39890.34.frc3.facebook.com (2620:10d:c0a9:76::600c) by
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:45:12 -0800 (PST)
+Received: from twshared53479.51.prn1.facebook.com (2620:10d:c0a9:76::dac1) by
  mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Thu, 17 Dec 2026 16:39:38 +0000
+ 15.2.2562.58; Thu, 17 Dec 2026 16:45:10 +0000
 X-ThriftRelayHost: devbig197.nha3.facebook.com
 Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id 0F9E430D72FE2; Thu, 17 Dec 2026 08:24:16 -0800 (PST)
+	id 037BE30D72FE0; Thu, 17 Dec 2026 08:24:15 -0800 (PST)
 From: Keith Busch <kbusch@meta.com>
 To: <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
         <axboe@kernel.dk>, <hch@lst.de>, <mkp@kernel.org>
 CC: <anuj20.g@samsung.com>, <cachen@purestorage.com>, <joshi.k@samsung.com>,
         Keith Busch <kbusch@kernel.org>
-Subject: [PATCH v2 08/11] block: limit user integrity size only for passthrough
-Date: Thu, 17 Dec 2026 08:24:10 -0800
-Message-ID: <20261217162413.3308252-9-kbusch@meta.com>
+Subject: [PATCH v2 07/11] block: don't bounce user integrity that can be split
+Date: Thu, 17 Dec 2026 08:24:09 -0800
+Message-ID: <20261217162413.3308252-8-kbusch@meta.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261217162413.3308252-1-kbusch@meta.com>
 References: <20261217162413.3308252-1-kbusch@meta.com>
@@ -82,68 +82,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX2MZ9S6iszxQZ
- V1S1HLkUHv45UEI8SbZGGDWUauNjmaKjUTpmE0jFaXKVuxDCkedpiEoo0YaqTjrR9HioyT4IGJA
- 9U8PPaBTa2ZZNfFA0i4tV/mkxtGyc+s=
-X-Proofpoint-GUID: me-ogdsr1ONpg6iA0wp4za-gX_W6yLyE
-X-Authority-Analysis: v=2.4 cv=XPCl2ghE c=1 sm=1 tr=0 ts=6b24104a cx=c_pps
+X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b241198 cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=4h92JMTCafKA-fb_NiOh:22 a=VwQbUJbxAAAA:8 a=zFMgGl8dmHi-n74vOxIA:9
-X-Proofpoint-ORIG-GUID: me-ogdsr1ONpg6iA0wp4za-gX_W6yLyE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX4Nwc/gKl1Z6q
- YOyUg3nqKtODGssyU5G8Fc5/HJE7xXOWShIBRhPa75xvydltML5caqc/JHGuxyF8xb9o7TK4t0V
- LzUES4wBtksLt7mJcRBiSc3ehckzL/Owh5Afp/f4i7bQeKwC68xrE2Sri8RibLmCtA5e07AeEzK
- olUFylxbAn5NWgYKY4EsIkntgVwQZAm98QW365l1vpUp0yKLmCj84fW2AEaKTbq5d9BxlhwNYBW
- NU3k1JZqJO8glcwCRV9u7U+lYMJZ22zWstXPUVie2X9Otvf36TaAkHpGcm46SQiZVAqIH/ovpOh
- RPWQyUO2mJ5bDsyLE7ZFDyXzlqEqLKgMUls+VndU7JiDM4aY0APq6dxR/JRlb2rNCVK2YAo8eMy
- g+Zuxz/AUxPzlpOAu8OB8SdMkMSupisZxTtL6XrN3PG3dQedLfR/blktoBZcWgUWiQLPDjc9ssW
- ITYQGYLtyTIAiBj3Ymw==
+ a=8elwO82fXORLTBIkMd32:22 a=VwQbUJbxAAAA:8 a=SlEGhDIcv-CBt-JTGPkA:9
+X-Proofpoint-ORIG-GUID: MfYlm2PHbK7UAtigQ3s_FWlhmtsHo2ly
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX3vtlS4J+oAOK
+ O/ey7MpLINJRLIY3VE4dVnbPPsiv5RF4Alro+xVOQg14dX2yBaSGnC4dW0k1LTKIMMKQ2k0+itN
+ lzlXM+jDtsLeakpYF88zZNB7CK0RsPWY5xY9nxHJtSelVYo68aulP+wvmEwRCrSb8ANQrFxzRFi
+ 5nF5+50drO36ieYs9vDMHFl+xGSAkSanGCT7/dkFo3FCq7l21tuYSJ1Rbiaqt9gOtzSfJtIQRmh
+ H8tiGtlfQDeFWK3zE9QNQ7voIOFPpenoykG1Qe0w16lBWpFDF1apvnQqmOPTfdDmO0XS0YfJm3e
+ y1HZNzrGIPTgzjmgfRk7ljIbwNduRHgGBx0NIWxy5HLyhSQOQbffeNxzcpDrBzJuHR96P22TCXh
+ b+9mOKTY5TBy65jF14+YErcVUCob2u9quLvMGyPpidNFCRtpQMW3aS801RtxPcl6X7YjQQ/QzGF
+ ZMumBZ72uLflFrcIxwQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX30uWGqjI46OI
+ mpDmrEc/rs1/jMyYf3F7c+73UKPq/n2zqTQ1iRCYNU30zZAu6fpBF+KgTM7N2UMGuVoz/bfnyD2
+ nlw6foacM1X40j4+MKQZILfL8RHBgXY=
+X-Proofpoint-GUID: MfYlm2PHbK7UAtigQ3s_FWlhmtsHo2ly
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 
 From: Keith Busch <kbusch@kernel.org>
 
-The max_hw_sectors check on the integrity length only matters for
-passthrough, where the bio can't be split. Move it there so direct I/O
-can map integrity for bios larger than a single request.
+User integrity spanning more than max_integrity_segments is copied into
+a single bounce buffer. Bio splitting now handles that limit, so map the
+user pages directly, unless the request is passthrough or a metadata
+element straddles a vector boundary.
 
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 ---
- block/bio-integrity.c | 2 --
- block/blk-integrity.c | 3 +++
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ block/bio-integrity.c | 27 ++++++++++++++++++++++++++-
+ block/blk-merge.c     |  8 --------
+ block/blk.h           |  8 ++++++++
+ 3 files changed, 34 insertions(+), 9 deletions(-)
 
 diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index 634b8beea71c8..9ad5785aa02a4 100644
+index 0aeece747f207..634b8beea71c8 100644
 --- a/block/bio-integrity.c
 +++ b/block/bio-integrity.c
-@@ -477,8 +477,6 @@ int bio_integrity_map_user(struct bio *bio, struct io=
-v_iter *iter)
+@@ -440,6 +440,30 @@ unsigned int __bio_integrity_max_split_bytes(struct =
+bio *bio,
+ 		     UINT_MAX);
+ }
 =20
- 	if (bio_integrity(bio))
- 		return -EINVAL;
--	if (bytes >> SECTOR_SHIFT > queue_max_hw_sectors(q))
--		return -E2BIG;
-=20
- 	nr_vecs =3D iov_iter_npages(iter, BIO_MAX_VECS + 1);
- 	if (nr_vecs > BIO_MAX_VECS)
-diff --git a/block/blk-integrity.c b/block/blk-integrity.c
-index 6e85f54ce4890..171f5c73f6803 100644
---- a/block/blk-integrity.c
-+++ b/block/blk-integrity.c
-@@ -88,6 +88,9 @@ int blk_rq_integrity_map_user(struct request *rq, void =
-__user *ubuf,
- 	int ret;
- 	struct iov_iter iter;
-=20
-+	if (bytes >> SECTOR_SHIFT > queue_max_hw_sectors(rq->q))
-+		return -E2BIG;
++/*
++ * Bio splitting can keep the integrity payload within the segment limit=
+ if
++ * every vector boundary falls between the metadata of two split units.
++ */
++static bool bio_integrity_splittable(struct request_queue *q, struct bio=
+ *bio,
++		struct bio_vec *bv, unsigned int nr_bvecs)
++{
++	unsigned int unit =3D bio_integrity_bytes(&q->limits.integrity,
++			bio_split_alignment(bio, &q->limits) >> SECTOR_SHIFT);
++	unsigned int i, offset =3D 0;
 +
- 	iov_iter_ubuf(&iter, rq_data_dir(rq), ubuf, bytes);
- 	ret =3D bio_integrity_map_user(rq->bio, &iter);
- 	if (ret)
++	/* nowait bios fail with -EAGAIN if they need a split */
++	if (blk_op_is_passthrough(bio->bi_opf) || (bio->bi_opf & REQ_NOWAIT) ||
++	    !queue_max_integrity_segments(q) || !unit)
++		return false;
++
++	for (i =3D 0; i < nr_bvecs - 1; i++) {
++		offset +=3D bv[i].bv_len;
++		if (offset % unit)
++			return false;
++	}
++	return true;
++}
++
+ int bio_integrity_map_user(struct bio *bio, struct iov_iter *iter)
+ {
+ 	struct request_queue *q =3D bdev_get_queue(bio->bi_bdev);
+@@ -504,7 +528,8 @@ int bio_integrity_map_user(struct bio *bio, struct io=
+v_iter *iter)
+ 				   &is_p2p);
+ 	if (pages !=3D stack_pages)
+ 		kvfree(pages);
+-	if (nr_bvecs > queue_max_integrity_segments(q))
++	if (nr_bvecs > queue_max_integrity_segments(q) &&
++	    !bio_integrity_splittable(q, bio, bvec, nr_bvecs))
+ 		copy =3D true;
+ 	if (is_p2p)
+ 		bio->bi_opf |=3D REQ_NOMERGE;
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index 3db14f2c7d9b5..15c8931fa5e57 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -306,14 +306,6 @@ static bool bvec_split_segs(const struct queue_limit=
+s *lim,
+ 	return len > 0 || bv->bv_len > max_len;
+ }
+=20
+-static unsigned int bio_split_alignment(struct bio *bio,
+-		const struct queue_limits *lim)
+-{
+-	if (op_is_write(bio_op(bio)) && lim->zone_write_granularity)
+-		return lim->zone_write_granularity;
+-	return lim->logical_block_size;
+-}
+-
+ static inline unsigned int bvec_seg_gap(struct bio_vec *bvprv,
+ 					struct bio_vec *bv)
+ {
+diff --git a/block/blk.h b/block/blk.h
+index f8abee79c2cc7..7a72eacc63cff 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -246,6 +246,14 @@ static inline unsigned int blk_queue_get_max_sectors=
+(struct request *rq)
+ 	return q->limits.max_sectors;
+ }
+=20
++static inline unsigned int bio_split_alignment(struct bio *bio,
++		const struct queue_limits *lim)
++{
++	if (op_is_write(bio_op(bio)) && lim->zone_write_granularity)
++		return lim->zone_write_granularity;
++	return lim->logical_block_size;
++}
++
+ #ifdef CONFIG_BLK_DEV_INTEGRITY
+ void blk_flush_integrity(void);
+ void bio_integrity_free(struct bio *bio);
 --=20
 2.52.1
 
