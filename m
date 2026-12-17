@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521867;
-	b=pxbPZvKtNpHmYgxhEE7OrpE4rfPTb0gDP4zule8NpfLnYfMhy0KArgyup344dReZHrz3
-	 pJnowMu27sAbwHR6hJljUpVIc5plHvUqEK4ACkrTmP0pQ1qNtB36XU7ieiw8UE0Y9wiWE
-	 eY/9lhEGmMF4H5mNpZZXWQicwfUajTMlVWl6Zv9O5qafJS6ljeBtnN4T/1UgQEpUzMnUh
-	 DeP2ysG7UehL4w34AwWaPk0FT4fsWa0FeIgDd0sbISebtrg1BRf6eEzgI2ha7a20/xA/K
-	 1tamNAhyGXInRqN0tvkPwTM5a7oh6mPEM6raYxLINnsi0OjFXKcPid94EzXeH4UkCDQ==
+	t=1797523162;
+	b=YF8lKJcjstfa1H8cJuUOMsx5i2sazhvICD/mtppzAZau8ipXkl3OYNwtQwjwYKvhdnjk
+	 8hXi77m85G8dSRem7+8BKTbm+r207qgcPp1SbnDpa+3HhrwkkA8+FiZyy4ZDHHDIy7tTg
+	 dU1FeXfPJUckmy/wJQqi4mc2M0+rCusp8+94sdF/XtjiTWhDFHOOaf7hJ6wkAYFyHdD/a
+	 wMOUeUMWN5wFAyLY2c2MXQxYRDAhDYdZA92r3Re1ZiUkHi2/V8nx4VEyVhLOnYOcPuz8q
+	 5nTok5kbpmFydXMS0TAZD9sHrZe6CG49IVb8/ewkyHTDLEboX57z/jggvmCXJ11exNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521867;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OTHqym3jE6aDzEcEAdjrkmbDH0gdS+wUWc7YN4/AZ9g=;
-	b=2FPoiT2axWT1cf0rzzntih6ESHq63GmDxklPj4OOaSTp3F8/d3+SrjYWNq3kCd2V/HJr
-	 /X6iQq7aaF1myXjnn4H5HrA3EpXjPpAtc8E690grnorcx8szusFqjWqmOp9odPq7VdiP2
-	 TLCbsUNrbY2SwJoxWTPM8FM/MmmvnkCzMJ3LbOQiCUPkdcDYj3UHcybGAGXjdtFnNYUzC
-	 msGTwAwTZfPTfbN9uPFAR19Iz9kCACOL4T/WXp6Xt9M4W8zbaUmhBWgUVVLWF2i0+k+5+
-	 ALME5Irt74Aw+nAauYR/9C0HcZxHOeK+2Mqn8h74P5h/LYCp67OZKTHHfFtBq2A0tzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523162;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CIioc69P+31mq+zWkpqpJVL5m0EsSrVnh7bK+ycCAeQ=;
+	b=Dg5d6TcWBt9QjkqaZpA2SQwxoq9RZs/+/8Z1jV9c6AUroXAVvpL/BigzbH9m2OFPJR12
+	 hz1/UvPPBMK5+630gKeu31P2RIwygxcR1zKyUMhtfQnWxephQySCzKVrKXzSFk3dnL6c1
+	 mgh0yx10tT6x0/22BPr3BUcxCU83gm2UCYeFWRULXO2MDJKz7rjFLQ13v8s/zUGbeHvBi
+	 vGNYnirzR/56HUdCEf2jrf0KwMslW1qiS3L7Ph7fVFzS810uQZ3CAVPJxeGYMQVfgpvjs
+	 hohUX8X5YTC8jpp1pjZ8aAJpILVuJcCAuJmiSc1aTnwD6P/lJmj+EV979qCtHR5MS7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=temperror header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=AhfQlDAE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="y/2Eychv";
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCjWHELL;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5607C606A329
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 15:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5607C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569BC606A31D
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 15:59:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 569BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=AhfQlDAE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=y/2Eychv
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id B03A3130059B
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 10:37:41 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:37:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521861;
-	 x=1797525461; bh=OTHqym3jE6aDzEcEAdjrkmbDH0gdS+wUWc7YN4/AZ9g=; b=
-	AhfQlDAEeg/+Se/Ii54VmELeSEZMVyrZEjxlKFNskYP+Z4OjuOGaXgZkuOqRhQhF
-	AglyMtCE78lb3AAT8O0+Wh3O2sIe4y3oUZbWrEqPSpVC1ApwYT2K7D//0dKR3GZ4
-	WJqXJZpbg8DqaX9ZZBjao9hLKapMi1Hne63KV4Xd4zJuPACMqEdclMAlZvTWMu+n
-	Z6xWkDXkq6UgkWyjlQbKUR9oor7oPdQtAxKLgb70DqN0NLuyoXItK+Mc1F9YEVHa
-	WigUDv8dnN12ZZkjZQgAhfLjqZiCRF583dDcO4o/iiYSsxDGWhZaHuVtS3xWM/YV
-	y8Qptx3fAGmaPdVrMi4DaA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521861; x=
-	1797525461; bh=OTHqym3jE6aDzEcEAdjrkmbDH0gdS+wUWc7YN4/AZ9g=; b=y
-	/2EychvGGj3ukyq4ZPTuMtij/SCOMO8e/e08KCuHok8WEPDK/C5hS+6XSnu2nmIL
-	0ccwjIx1JjLTxtXfW4LSovZtLp7odHxLYjGhBIcBm4F5pJBHBlxui6KqpQjQ5dYq
-	Hr+aaFinGq11EO9oWE8Ke1f4iP7dAOwhalUu70zzZK33/hfXCSYOwtAwvnMeDTki
-	DFeT4MKQ/No5/93wWf7uY5sOM/5kZNj341ajZk+sdSnTUZoxoSWmAWMPgoODCdVY
-	FJ5zEUHXeeW6kX8xaSLXf/hJ6YVHpOoaVcflYggNbXq7847tQHFqHnGmsSLcVEC8
-	21C+q5UP4kbmJrRNsrPiw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521861; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWJsb2NrQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:MO7NOMiFg5D2YrwZpqaGAUQPltP7p6mKvcAKErS3EBpi6C9
-	Qz2ID23c5Bfyw5kXuT/DNERpfyvpRle4Z8Z+2KEHPLuKdnqnHENwJCziako+MvO+
-	l9wHiHKAaWHAS6zzK02GrreDs+WubfAQj+XlryqrIi5ZuWD0RihKgz97ZlcxlhY6
-	eMJ7C9r7UB47eZYItlkZKZNKWPeKjbZIcBwdEZ7ONSbnh+1vjADyAjtq1mPOMgDe
-	LQN3420cZXiK3kCtPhKMIxqrZHrCyXfMgaYkMKyic7CPhnOfdv6wgLBPlS682YEg
-	TWmRLu8xAe1/Flt2PM8TvsgVaV+0CXqdgqFd80w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:w9+3Fq/kDV7MmIqYQP95LJkmyQaNmt/IGhgT/o2ZsEk=:QkfvW8mu1llSm4r3KBDtKeCb1Tjn5DH5aDiaUHjv1P4=;
-X-ME-Sender: <xms:xAEkaxfHLkJhYUaBBX4-DBN213n73dRRhopEiwhm-mBMJl_vseh9fg>
-    <xme:xAEka6BCjIs-vBwmote-mCnNtpJ1fXqUvG2wwyQ43blPVXU3wpKYkmsBy_jT7U1Ld
-    pgLF4NHFopaou2aZoJHpE00biarIcStQsoQnxbGTzml7acYGkKh5EOMYA>
-X-ME-Proxy-Cause: dmFkZTEXEF4rVraP6r9g684268FWTNZtAeJRweAfGQ5P1pfrZ+2Tu4iY6KAOn7vkk/Lsto
-    LGYiBvgCG+v1x0ZrJLIe4+/Ef2+BNBBDTCxbDOKHpSh+8ziekfYGS9gPAzc6qinAFlcQF2
-    muvOhAG/nlZsnULZ7Wrw5akn94q7ZwtMNTQkSlyRyi5K4aRsS7Viv4OxRiDgnX52O+8sLV
-    SgZgCEgTkHADcoTLgFx2WkFhkiqEW6yAUPPkMDRg7jJiuWpS5bTcuLw9ArGzOM4qpo1P2X
-    XrrNXV03l+xnoiTwtCKh8TkcaqjL1tLjofhVACXxsBPxKsReI+5FqnGV5BGVEd/riiXGX5
-    idIQvJSH/nsPWvj69/dUNL/MtYj9llCDo/Lx1ALFJR533yfr5ZyfQ78h8ubFFxXrNyEQSN
-    jxojSEI4Uo9AeMvicIDqaeNd4fcA6vajapQzSIBYXfF7QI5j7JQoKqUjyXVUdv6t+R/JCz
-    1tN9E4OfMDLusJUq5Fwz9YHC/fGs/2Kar8pBkReRFuKXd3PJYhI+kbC2Rm06tip8RtUcxh
-    nx2vTWolb/kh3iPe65xj8KFea1DP+gXomni2B+nxLLyzdSXzxIwQeaZHQ2u8TsPyL4VP/c
-    skqpIhOdRL9/VMQcufpJcs6TbKxMepQowJZFch1Pc55SG5+QWmP/jryK1MMw
-X-ME-Proxy: <xmx:xAEka-xSgeQUkQVoGgJ0jk4hwJ0ACQuyJfPFHay5xAKXGBfMecp6PQ>
-    <xmx:xAEka0R0CQpEXyHjpaAYYPJJS79MyfG9sdE0jB3wYPl6iA4DzUr3tA>
-    <xmx:xAEka28nahOsuTtqTdCKgAYVozyu00phWRkJjwUu5wUTdFfX2MyFkA>
-    <xmx:xAEkayuCrCDVgSWOItusibzK-X8EnKG11K40QeifXpufAu3vYsDwLA>
-    <xmx:xQEka-xqWQePm1ro-480Vi8kshwlegE_8CZEIZNDoA0GguEZc12Uj8LX>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 3D10AB6006E; Thu, 17 Dec 2026 10:37:40 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCjWHELL
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f077d20b47so92265b3a.0
+        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 07:59:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797523162; x=1798127962; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CIioc69P+31mq+zWkpqpJVL5m0EsSrVnh7bK+ycCAeQ=;
+        b=uCjWHELLfzQXmYqwHNiOhHfdi1fozPvlNF5n0R7iRJzFNWUlVqtnU82yRAtrZ28iu4
+         ELQei8qGItbmQR5XhDD0KQ55hwN/nGyuy59WCQ1w0L8/0LOtjXwKV1iJfPKHxyO7eCGA
+         uO9koiMSTDu3ishqzJlW+kzXdziBiSeg/5gQufz40Knphfevi03OzNKzGWGE7Hq2hByK
+         +AlzTIJVPLUeRxBJT2z+zWeh5trG+zpn2420pqp3cl4rjtcIV8jm/pGtjbwZBzSoVodK
+         Vz7QIjdtn9YP+E6A0qDQrQjDUAfu1aTGnR1O7gGp43EwtXTpRJ3gOUFMP0+IGvzq2JmN
+         Qudw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797523162; x=1798127962;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CIioc69P+31mq+zWkpqpJVL5m0EsSrVnh7bK+ycCAeQ=;
+        b=rUVmAaNjzbWKRHjBH3b6dYzt0E6Bw2WRqTNDhjdZAZh+Xy7y+ebo9hH2E8ydVcD8rg
+         pGCegwK2M8jbhvRGuk3Quya2qdpSH9rEGibHG2snRrsvdrXxIM95CjrBsqauaXR+V+Ru
+         JHA3M5qigr6Bul690F6CM5ZDiYCgBCpo3IScl7enGwosGm9Stx9j7FrDFFeFt3Pk5mgM
+         kcxGaW1PgZ/TgHJfQfE7XoTfwqF+28tbvP/9q7+S2xFGNeAawxXsXOgGI68v62oGauJ2
+         ZalZDoPlpeOmiPQQld0Q0N0QZlhf6U62C/Xf7vpS5wINxiY0tWpQ/DN4zLSHV2bTEVeC
+         SNkQ==
+X-Gm-Message-State: AB4q+uGyZbj25qpL/W0X2l8jTtwLO/YHhPhUiN1IxW+uUH2MZzpgJ4EP
+	Twx0po5mXF1JShT+QEUAM02lUxXe+62RKd6zzfZgr266wDQwQ4ydyyzu
+X-Gm-Gg: AZFdTZcdx/tjQWbgnmJ/qVxwadvyu5Gx2iw3YeUKa4IG3f2eY1On0UDezU3FF2yfX9b
+	IDSXLnXxuF2BP3CLKdqaQoN1Hwmzs6gqGlk0NhOtUZ4xFNPwE9r/Mev/raTLUeSGUcKr7hHuS2H
+	awoYvDlbFPKZ3woYea4I+kh7OiVSNgqr4MWTvstXUkon5ws2D0UyCvvoZENCJ1xiVwu4tDh+4QK
+	NNhSmu3tdfDL/B8qK6dvLAJNl1/9IDUySVC4k7P1+vaPRmWqFRr5YCn/K/HHL2wpZQzfTV8prmh
+	tvNVS5RoYy5MRqZ4D+rIyylhYICW4/w2r7i9DTs41NhgjGd9qqkMqSQKBGa+ipIg75s1yuQDnQn
+	jLi2Uyx1Pp+55P4Ez7apDRMd54pjiN10T2BcD76ujcINjTzeekcyX9/Ak5fQ89aIuMN+kHgcAGG
+	TiN2wza/TlDtG6E48fDmoBQJw8MqROJFhkNWuNQ1EEdSvGj9DgrpUbWkOrSOkp5cOVpluqCBRSs
+	k0V5+WSWEfiDr+6VbtyhZhB0kVlmqtMK7QyTJm+NK7SoJHy0hqBzdqHQZuCkBUTKAD9jFbQsClf
+	c+03WNkfCc8stJEy3hyhcT4LjeVvtvB7Sa3FshRQeTeSoxzwXqU34xBQBfhFdPdaCRhcxGMfK/s
+	BpyWfhMSjl1cOsXVvxkTt/9gVwIsOvTs+ij4Q
+X-Received: by 2002:a17:90b:52cf:b0:3b8:adae:e1d2 with SMTP id 98e67ed59e1d1-3b970165039mr2876651a91.4.1797523161478;
+        Thu, 17 Dec 2026 07:59:21 -0800 (PST)
+Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531975csm17500717a91.15.2026.12.17.07.59.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:59:21 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Cc: linux-block@vger.kernel.org,
+	Keith Busch <kbusch@kernel.org>,
+	Chaitanya Kulkarni <chaitanyak@nvidia.com>
+Subject: [PATCH blktests 0/3] src/dio-offsets.c: fix false failures in block/042
+Date: Thu, 17 Dec 2026 23:58:56 +0800
+Message-ID: <20261217155859.403492-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -115,78 +94,56 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARInP_C4Aa67
-Date: Thu, 17 Dec 2026 10:37:19 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Ming Lei" <tom.leiming@gmail.com>
-Cc: shao.mingyin@zte.com.cn, axboe@kernel.dk, linux-block@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797484374.ab37f673ca09@bacik.io>
-In-Reply-To: <ayKTzIMKpln-n-dD@fedora-laptop>
-References: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
- <20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn>
- <ayKTzIMKpln-n-dD@fedora-laptop>
-Subject: Re: [PATCH 1/2] ublk: cancel commands left pending during recovery
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 02:36:12PM +0100, Ming Lei wrote:
-> But they have one cause, the same as the late COMMIT fixed by
-> b79225a8965f: QUIESCE_DEV scans while ublk server still owns requests.
-> ublk_wait_for_idle_io() should prevent that, and it never waits:
-> blk_mq_tagset_busy_iter() only walks started requests, and
-> ublk_count_busy_req() only counts the ones which are not started.
->
-> So I'd rather fix the wait, instead of manipulating io->flags in
-> ->queue_rq() code path, which is too fragile to go.
+Two checks of block/042 fail on devices where the I/O works, and a
+third would:
 
-Ming, everything after this paragraph is from my agent. I wanted to get this to you in case it changes things, I've only read through it to make sure it was coherent.
+1. test_max_vector_limits() compares half a logical block at each
+   vector, so it runs past vectors shorter than that. block/042 fails
+   this way with scsi_debug on arm64 (dma_alignment 63), also with
+   sector_size=4096, and with a loop device with direct I/O and
+   4096-byte sectors.
+2. test_max_vector_limits() expects a write of vectors smaller than
+   the virt_boundary to fail, also when each vector is a whole logical
+   block. Such a write is valid. block/042 fails this way on nvme-loop
+   namespaces backed by brd or a loop device, with "nvme-loop: set
+   dma_alignment from the namespace backend" [1].
+3. test_invalid_dma_vector_length() reads back with pwritev(), as
+   Chaitanya noticed in review [2]. No device reaches that code yet.
 
-I tried it, and there are three things it doesn't cover yet.
+Tested on arm64 in a virtme-ng guest, on nvme-7.5 (ea6873f4f014):
 
-1. FUA writes, if the device has a volatile cache but no FUA, like kublk's
-loop target.  Without a scheduler the write keeps its tag after we've ended
-it, and it's still started until the post-flush is done.  But that can't be
-dispatched while the queue is quiesced, so QUIESCE_DEV times out.
+- block/042 on scsi_debug with 512 and 4096-byte sectors, and on a
+  loop device with direct I/O and --sector-size 4096 on a file on
+  ext4: fails before, passes after.
+- block/042 on nvme-loop namespaces backed by a file on tmpfs, a file
+  on ext4, a loop device with direct I/O, null_blk and brd, and on the
+  loop device, null_blk and brd themselves. With [1]: before, the
+  namespaces on the loop device and brd fail; after, all pass. Without
+  [1], before and after, the namespaces on the file on ext4 and the
+  loop device fail with I/O errors and the one on brd with data
+  corruption: the series doesn't hide these.
+- Each patch builds with gcc and clang with -Wall -Wextra -Wshadow and
+  adds no warning.
 
-STOP_DEV has the same problem on a recoverable device, also without your
-patch, and that one hangs for good.  ublk_wait_tagset_rqs_idle() waits for
-the same write, without a timeout and with ub->mutex held:
+Claude Code (Claude Opus 5.5, an AI coding assistant) found the first
+two while testing [1], wrote these patches and this cover letter, and
+ran the tests above. I reviewed them.
 
-    kublk add -t loop -r 1 img
-    echo none > /sys/block/ublkb0/queue/scheduler
-    fio --name=w --filename=/dev/ublkb0 --rw=randwrite --bs=4k \
-        --direct=1 --ioengine=io_uring --iodepth=8 --sync=dsync \
-        --time_based --runtime=60 &
-    kublk stop -n 0
+[1] https://lore.kernel.org/r/20261217143505.401025-1-zwwe1f@gmail.com
+[2] https://lore.kernel.org/r/ddda3d01-b95e-4798-b21d-a0c526b5b5a8@nvidia.com
 
-It has to be async, because a sync write doesn't use FUA if the device
-doesn't have it.  Calling blk_mq_set_request_complete() before we end the
-request, and only waiting for requests that are MQ_RQ_IN_FLIGHT, fixes both
-for me.
+Chung-Wei Lan (3):
+  src/dio-offsets.c: compare iov_size bytes in test_max_vector_limits()
+  src/dio-offsets.c: expect a write of whole-block vectors to succeed
+  src/dio-offsets.c: read back with preadv(), not pwritev()
 
-> +	if (!ret) {
-> +		/* make a command stored before its request went idle visible */
-> +		if (file)
-> +			synchronize_rcu();
-> +		ublk_cancel_dev(ub, !!file);
-> +	}
+ src/dio-offsets.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-2. This still cancels if the device isn't live.  If the server died and a
-new one is fetching its commands for recovery, they're taken away from it.
-The device still goes live, and then an I/O on one of those tags oopses in
-ublk_queue_rq(), because io->cmd is NULL.  It should only cancel if there's
-a file.
 
-3. Nothing changes with UBLK_F_BATCH_IO.  If you quiesce a recoverable
-device there while it's doing I/O, the I/O fails with -EIO, because
-ublk_batch_cancel_queue() sets ->force_abort.
+base-commit: 3b78362fd99ca775730bbb1d575896af94d1dfd9
+-- 
+2.53.0
 
-I can send patches for these on top of yours if you want.
-
-[1] https://lore.kernel.org/all/cover.1791303049.git.josef@toxicpanda.com/
-
-Thanks,
-
-Josef
