@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542380;
-	b=VrnnduXwgOjxWCCOmCBe89NTagRy/QLyiGXZGi9KJRqGBrNxJ+VSWUAZnentuYxB8N++
-	 8TNsA50P5+428VPZesScnblREiTnDJeD0q6/AXYCCE0qYXVaiGNnXm6+/k8/iqwuCbu2Y
-	 Mhb4zJqSByzwDV2GKLvQcgM9z0cB830BPWhxy/mE+c01ngSjd5EokhLDjA2GXDOFIm6EO
-	 9a/QC1GHYdSDeqlaDsWk2b0S4iSlHgbdOSj8aq/30846QxcGO7ZtMQS8Qe47JB+VgFx9S
-	 ADbmBeanNNU75wcRhkj4DpkhAHnjzQaTSJmiKPA/SfkfCjqE4ln8Ve8cW1NMJYdKL6A==
+	t=1797542947;
+	b=b2o6jN98FNlnRmhQDb3kNqkgSJOGb1Mur2OyCuM6gl9Y9TOOs/ZrjR2NONZkXywjT3Qx
+	 AJAMUdXroON8y+NsqTUhoVy0s6hXw3NOXKhCD6nOOnc+CqdJ9WRY+sLsE2Idu7GiGfyDg
+	 pOrW2JywifVwKctTaWSu3prG4A62DKDbJayT7wyXlHUrAytZkmZ7OK+2C0u2sl5YM8aay
+	 8KUhbEb6Cf/kxzP/9eqt+/MUPMep+pna/aamDy9iuFekavwht51jr/4jxxGQlto1scAt0
+	 kZYg07gjwfajzLI+WhuPYrYa1p01R9TL/pX65ws+cFpVo0vPSvOFyOueTXQNBV0pomA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=hg1AQig7KwiRcDST7LktR8JKKXCkw8DcaWH1Bp0GkN8=;
-	b=s+OdbfxtpzmrMwvK/mnE9/VoXK6WwPfvt4mPhE1Rbyy7k+fq/Uvfmvf7BibZVvRkUXvz
-	 T/wFnQRIAueleURoM5Bbs8vW7An02ZEV2PjDBAwcAd+4yvFWqdk15QxLM0I9Pf9CTaxwx
-	 ZJDNU82ISohEXpSQubKiLGCDuqnywLFN6Zze33TTHrVXL0Zxgm/6attZl6/n8OREEfrVy
-	 ZIiLWQjdAQRuGYR16SLw94z7s9NfM3pReuxdk12bvY+PeTyVEZdln9SNlTD5K2SHVFgXS
-	 T91qIl19GUBdMVwJLf+rfBL2PNdB9Bz04f8nJYA6F8+5PZYOOuyNF2Jbiwa5LpxA6Xw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Z9AznE3/u2QNICenVPGpCvi1GUFt1c06TqmSyfO69OM=;
+	b=fH8xHad9JFVtB7yxJTK8NGZ5Xa4ceb4xVGE/56XoSlbxIBipaDWLjexO77oSzxzvuQMe
+	 m/vQL78quzMNNnQDzFTsycbR4x7cDw3Z8SEwXzs06QmWe6Xibix7l4dB+5yT7VFTIHqXj
+	 MVFihbUVgJwD2KHGvRoqwKL0IpDpGH/pWs44SOfKSrz5IOeAxVXyqOAgu4Z0ey39efYHn
+	 cdFBEIP1ttaBSPILwUMPbmw48Ux6uihHzuw/kGcB+hcdzMNz3H2YmIDOj1tmxNQ3jtDx2
+	 X5n9FQR+0HhxWAqZq4vYXCuwztIvyHmTr1INWBRpXWWkgSuWmphXmPbHX2nPIyeIpsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CxD2IoGG;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZiZPBmew;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994B9606A339
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 21:19:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 994B9606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C11606A32C
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 21:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C11606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CxD2IoGG
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a43c0b706so1867788eec.0
-        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 13:19:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZiZPBmew
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1088225c88.1
+        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 13:29:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797542380; x=1798147180; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797542946; x=1798147746; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hg1AQig7KwiRcDST7LktR8JKKXCkw8DcaWH1Bp0GkN8=;
-        b=CxD2IoGGPcRJKNtJsmBmwMMk8ro9O/DWL3qVcvNyfninrZU3xYRdKohHAZUiq64M91
-         8i7nTmemi/5gRSL5v/TiNswjkNByEJqpiBBEWoXFQ4Qw08TQOhzvgV7fiWaracqDDxre
-         xPqcApVP8XGn1/+ZSPCTqNTBM+1cy8q3mW7UoFGNR8t9XpqSIdB7arhHa59qa4otzlVj
-         lQ7HWLtL+5Xhku5f/+6+Gd8ohEkJ3LGbaVAxIiihrmT9MMZVVscBLkAGe/JmOJ/y24Ut
-         Bist4mZwC9FiL1WHQKoyAwyYF8NR3QApqjqksElTenWc0Ias2rZTwelVb4eGU+73LV3U
-         pkbA==
+        bh=Z9AznE3/u2QNICenVPGpCvi1GUFt1c06TqmSyfO69OM=;
+        b=ZiZPBmewfd23Tp63juRD9RthWsBSLgpC9azyvkZ2IxxtjtmMi6Z9WuzL3uXKtelx+j
+         fp17+k40EE41fj0uY7nE0lU7mqUwpOgDJ6ypvsHYqiNWQEevlu1rfy9h/k4uhNSB/wwp
+         LMb1DH4WbYK1+8h4wShTdwp2krJxbIVMuiefkjTCIl0C0IQJP5MZU+9dO1BHM3Wp4xim
+         yWnxEKN2ruW4MrjAPHtr+6HkR62hYcIUupWpWSucl8IT3924sHFN3AXofRzfYMC8b3T2
+         E2NRaSbP8kf9SYc5xQaEfiMtvQ2ydl5JOOYCmZ02b14XRSXtqPpPzFnuAmQs/adzhxys
+         205w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797542380; x=1798147180;
+        d=1e100.net; s=20260707; t=1797542946; x=1798147746;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hg1AQig7KwiRcDST7LktR8JKKXCkw8DcaWH1Bp0GkN8=;
-        b=uTUijv8ePZiShV5zpyJoFlpmNmEnKCkvVkBhDJj3GU1uGm21wORaawzbq3lFRMMaLh
-         a6GR1oUFjWm9Le2YMEObxEAwZtnxqMsgiDX04v+70AkKUS3gfK/4wwBu/ni2mzf20a+F
-         c8kW1UmoZWsCUhZDPOeFV0x8+fwPjzLDseqFvQMUExQAUCJ86qDzXdSPHaGpw4Ne4KOP
-         +gV45vx4M49k7My5wP/C1dZUY84nnakKQg7dHJ65Gm2ghTR/CWbpFCR4v/m7KtBI8gCc
-         1UZlj1OzDtuGP1cmDfhoDsBXYckXqVLRWNbeQTGoxHyeOnO6PjUiZ+i4VOmYevWu3YPa
-         0eTg==
-X-Gm-Message-State: AB4q+uEZw6h6YoBFFI9+VKLaN+gjoFOHgeL/THX+K9GkjM+8gC7XLOMQ
-	wKwPQlgsQWOYe5/G9bx0WR3t37gHI5qckRJ3FhzYsrmaldg1/kBvVREdexDq8rhGprw=
-X-Gm-Gg: AZFdTZfSyPSocLaprCfb6wZGJS6RiBbNv6LdK9Zu7yhaYrJUl4Cb7scRePHGomBZgDQ
-	QUNJNEUANSUE6WdshTy0sjMmvFVVpH90VrronLjRPblFdK+QHRF8j2GoCldanXQ5cKBSN1MnM9g
-	BXOKmICWOYwyNTAbW1QZ6knQgZTm1bBhOI7Sy+/3HCUTCWALXgTW/nilHfW1HKywHtdpEcdIKFR
-	Meo+JoxAWBb/jCTyvmNdT3EGcgo4rcp59+mv3dLaHvqE7whza9XxNZt6k9Vbsg6x91BEC+tWEDr
-	a7qeD8EWs3TQPxdHLiScRuVT8lDb6tWJLfmoK4SvxKv7qDuhot6JbGxA7EAe52o7EscGd7xIQNg
-	Fb1PKO8FjkPY2ocStDGJRZwgALh99TEJhmOigDZVcAtiRN3tKZv43tZ009JDIuGOEUH7/tfaVHN
-	918dlnZ3halqMZdxSIodYd0bRcSbERdTVUqeRbjg8+a6vj0DFqFSE/F0v5XZ+o1evhQRyVLWQtG
-	Y8oZKoFgjjfuKa9+z5CGBUdAOt9m3Bgop62K0jwbmL9ThisulWyVklwADgNrYedcwXkWMfvo++B
-	isS+cl6XRyge1AAONbmWMb9Y9vJlyt3s8W+k+3TtOeuF3o5oAdFck+zuR4UNmkUOtbj66eEbS7h
-	cUKXR2zplerVCw+ZSlozEAAxFlRw0r3XY4M80m08HIacgEcdOIDjn+Bn7oiSQlfYAvAjdsg==
-X-Received: by 2002:a05:7300:7b91:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-38a725d196bmr3847951eec.18.1797542379759;
-        Thu, 17 Dec 2026 13:19:39 -0800 (PST)
+        bh=Z9AznE3/u2QNICenVPGpCvi1GUFt1c06TqmSyfO69OM=;
+        b=sI2YyrWR/mkMVEiz6mUmJmAOl0HAzoeWfeUMPSQRxdirNUnX65/YYycGnLyE8UQpFP
+         FQLtmOQvpP1s3D9sRJK7XlHNiPQg2Cqpgjzke/HkP1gZwhYpRH6aUH9TMNB5e5evl1ZU
+         zVx4k/HTpvZ2UElTnNIwnh4RhH7KoyhQM956EWNIIXVxf7WSrkcGZvutUCuwFhPltk/+
+         8GaCZCoazlMxAhNFHZEc8rnwGFAgPIThAvckh1k1BefizdkREWBx/vITWN+zT7sCA24t
+         dAau5dOTyK9E5ENG737BOsiuor65NmVvdJ3OTdWvi3HfZtejgy6DBzXGAGAZS81pU2bC
+         PQmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHTrcmeQkDk/eXYTrmH2Dalkd50jalako2gAtl8OjNyTYB6nrb5Q79m5owNistQoDNivIBwn4qyZljq5A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHe6yGNSAeC3Z0C5Mn7CNajT8HKHDL0NynEG9lId/dpxD1NA5K4
+	muBIXNn2fccYzfPXtd94i5WPYYwWIf8geCrW9TOnju0ssgVhOwmTRLCIOX1Ssf1NB4w=
+X-Gm-Gg: AZFdTZcDZDw00qgCPwcY9VHv1UBPDvUbnNWBrsaCiuhIPtkGhjeWu1U/5B6oQTHBO8v
+	h3AQFtB7o1iitoQdi1746NQbkw+puzUg3MbjsjGWltJ7rhG1zYHM6DNFmn6VbDttWRIbihv1DSo
+	S4qGXAdlogFbSljox/hz4h+OCf6Nqix61LFgvS4d8BOgL9qIXOcQqY8iX3jhfqYBjJYU3Nf7730
+	jaK+TVEMbtuAoRKOF6g7M5VnY3jS+YsO+yIMDiXHaiXFS+pJZt5uWn1EArbdnsn6OICxr4edp5p
+	mk4T5rxl4fv2bLScDe2QPjFlLhF6ojCjhRPD7VJS0Rh14NYwpqI7Aj8rsLcOCbltjCK+6KEX/q5
+	lP2T7mNGVYAe3oalOGMsjwYBdw/B7+vWV899buMQNYzX6H/wMh+HA9XSxoc2eKhzXN8wed8Ritv
+	3Sw8SzSChAD9DFHRPWRYRB52xBYKK6t/MX+rldk/E539is9ZIggMufbOxGdrihDeMgRNAk9r8lJ
+	kYsMhHOjtLWQSS7rCvHOdU0mVKu3z7wxwb5EY1lDpw2yfk8Lh1tM7WVxcUD8FJMTkl3AlbTta4j
+	zSIrFCZnz0WixMMZPPxyVPeuCX94TfdSpfnNrZ9uT+atL9bhfVnex7MtO7kDfkB+4ypM3OJJFJo
+	ccApsPR3GT/gpyan6VQu5kuULcDPv1dyqDz3xWJ468ChLvGm/eUMY52U8+AhvCCahlPMHBuc=
+X-Received: by 2002:a05:7300:c87:b0:387:435c:c225 with SMTP id 5a478bee46e88-38a72602cfcmr3746762eec.24.1797542945830;
+        Thu, 17 Dec 2026 13:29:05 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm25110788eec.24.2026.12.17.13.19.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm24974372eec.13.2026.12.17.13.29.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 13:19:39 -0800 (PST)
+        Thu, 17 Dec 2026 13:29:05 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Christian Brauner <brauner@kernel.org>, Josef Bacik <josef@bacik.io>, 
- Daan De Meyer <daan@amutable.com>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
- nbd@other.debian.org, Christoph Hellwig <hch@infradead.org>, 
- Bart Van Assche <bvanassche@acm.org>, 
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>, stable@vger.kernel.org, 
- Josef Bacik <josef@bacik.io>
-In-Reply-To: <20261217-b4-loop-nbd-stale-partitions-v5-1-705fe1209499@amutable.com>
-References: <20261217-b4-loop-nbd-stale-partitions-v5-1-705fe1209499@amutable.com>
-Subject: Re: [PATCH v5] nbd: drop stale partitions on NBD_CLEAR_SOCK
-Message-Id: <179754237880.554961.4428685696827078825.b4-ty@b4>
-Date: Thu, 17 Dec 2026 14:19:38 -0700
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, Yuho Choi <oss.patchbox@gmail.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the
+ virtqueues
+Message-Id: <179754294485.558498.1466614827983601481.b4-ty@b4>
+Date: Thu, 17 Dec 2026 14:29:04 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -105,27 +107,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 17 Dec 2026 20:51:54 +0100, Daan De Meyer wrote:
-> Commit 267ec4d7223a ("loop: fix partition scan race between udev and
-> loop_reread_partitions()") stopped disk_force_media_change() from
-> setting GD_NEED_PART_SCAN. Besides requesting a rescan, that bit was what
-> removed stale partitions on the next open, as bdev_disk_changed() drops
-> all partitions before it consults disk_has_partscan().
-> 
-> nbd_clear_sock_ioctl() relied on that. It zeroes the capacity through
-> nbd_bdev_reset(), but no longer sets GD_NEED_PART_SCAN. With a nonzero
-> max_part this doesn't matter, as nbd_open() sets the bit for a
-> disconnected device and the next open drops the partitions. With
-> max_part=0 nothing sets it, so the partitions of the disconnected device
-> are never removed, even though nbd does not set GENHD_FL_NO_PART and
-> partitions can therefore still be added with BLKPG.
+On Tue, 15 Dec 2026 18:03:59 +0000, Yuho Choi wrote:
+> init_vq() initializes each queue's lock and records its virtqueue only
+> after virtio_find_vqs() returns, but the virtqueues are live inside it,
+> and vblk->vqs comes from kmalloc. A device that sends a used
+> notification that early (the spec forbids it before DRIVER_OK) makes
+> virtblk_done() take an uninitialized spinlock and pass a garbage
+> pointer to virtqueue_get_buf().
 > 
 > [...]
 
 Applied to for-7.5/block, thanks!
 
-[1/1] nbd: drop stale partitions on NBD_CLEAR_SOCK
-      commit: 56f24bbe55588523abf8f05a69570a1d6cc2e9b5
+[1/1] virtio_blk: set up the queue locks before finding the virtqueues
+      commit: e4e0c57b3ba9268862cf8feab23247bc02ef1f75
 
 Best regards,
 -- 
