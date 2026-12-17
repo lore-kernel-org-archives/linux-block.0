@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527558;
-	b=J3Xdi+rSD0USiZIPRcI3y9XIRSf+sgzCzNtrtPQnnjPlpuBiOmhO95TDtxJEVcmTOTKc
-	 k5L7UXieAst84SeZJI6qUkQMY+jVeO4ryEMhUGcH/bA9D3vEBNhgnkW1BrztU2Vm4Q2oD
-	 JF0dx2UmAf9Oy/ejJrlAVhabF55I0LsCUt5wvSo6UhNFcTxY6OZKS0zz0/I+7IUE34lbP
-	 6q0g9xyTOlCjhfa3T+HPXFzcviGvuLTNCBRVmlkB1KD1xZ14CxS8fJyuBrnyAEh9OtHDv
-	 VJ241HSNYulykOJmTZp6n4gg0dta55CafK+IXXoRO9Ry8wx7BW7H+I0VEUFbKVmpO8Q==
+	t=1797529818;
+	b=mTF/WFYUawQixlIyrwtcTWG5XnRcBJxqA5CJJN5gpFo7/7vzDh98jFqmODbbWWTH6zkD
+	 59enibgs81JkfK5b8Q51a0jy1MqwRrJCTwNSFINug/jEmZr0dL0NVvxXPFGS892vgjiY+
+	 44zh2ys7x5CoYickVj6SblJy7xmpGB2exIO6Yl4/MFPVAhpFX2whod+SYUMwPAcwLLEdo
+	 T9QHe2QK94DisRKPol7TGq+QFe579BgIZFgRYkwOENyJ6wWtKVuzLIVuB+SBbzfw/rh8F
+	 y09f0JOEyb1PG52JiUZCqXLaVAeDOyXMicbGZo/8iLaRYA1Q1JQ4MZkviRFJLYzvleg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527558;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=2nabO1lkPHHFuBDcCXoajMH1hYedmRQ1RlUaX97InWs=;
-	b=FFEwF/1fXzlMwbDx3Enfp8OBLqt4vA5iO68gbKIjRd9bk9s60/pq0Z1X8OATLytHTrSo
-	 iXH5DsLTatJkdT1pqwICcR7u+iWxXdczwBC1qwNTxEgg1xgb7lHMEB9bxpO3hS6LQ/z8I
-	 3BPktkzNh/hreO7jOrtf896HI2G1ISJWSjP1YJza2QlK74cjHfUnuWmIvafp0mLHQyIrv
-	 7su+5wHIk74v3UbNw9rwNb8LxUm30tjiDyL8BKC561duIeyGvSVVoJuYlg1nHg2f95Hho
-	 rQhx052sLN/HhGcikLWJ7/HsonM5+RjZT8Uo4DCnBP7STTI5hJPQZfrlpq1bvqUSiFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529818;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Kv1vT6zf64Hfmf5jGmQpeyutR9TcryT0YrU5W6LcfV4=;
+	b=M+mSUtu9flkVLcBy910BQC3SgUdePen0AlWwazb4Ys1wSMZ03dqn8XQ0fgETP1RrvkXx
+	 BCKWIAoParr7J20ikFdWfUafO4nhTU0RZWi+BcOB93ZzzlTftK0tfrmHObsJPzawE+TYe
+	 78Ka9YtcTIsadL6VHEbqbue6JOoI4h3CGiv7rlb1Sk24Ey3XeMWSXcaGm36pDwfg1bi4f
+	 3WWkfyDhgFZuJMOblMLST01jCX/KAW16u122Ppp/QtE59TSzjYAx6LHp04uIyb06J9d+Y
+	 xpak8DomScPivo7s9e27WTx1M7Jqk1HedYDyBNNT7ZyK4HIfxKwuZC3JX5wzFkHWv3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8A7606A331
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 17:12:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F8A7606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57ec8937737so349754b6e.0
-        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 09:12:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527557; x=1798132357;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2nabO1lkPHHFuBDcCXoajMH1hYedmRQ1RlUaX97InWs=;
-        b=TI2UV3Epi6h3kTDZPZXYEBXiQHsU27wWdaRYU83NmysUZDgTHv2ZNGTIHRLGPVayF3
-         OgpxrdHTf7ckarzdxvQVsKDUt7It5L7gQmnqS4Liy1fVVYbYJE0UFBAIlNs9tjQM9mpC
-         zTqkHuX+fjkwarjgivn9DVtfrwkr4VcTtx4qc1Ss/Eus+8/qm/NkTka+Nbz0yR9TLMYa
-         mkdffchpNA3zjeExrg2T2ObT1FOmysvGiTEHORzc/+A1uDg387hENpYolQsUI0AiUZ7s
-         JY9d2w6AnquXv/34adjDaOvWAgTFTM70WHV4Bjp47C1/ibjPIq/ABxyHYz3hbalwH3+K
-         j/9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFDIO4hWMX2x0ITcLOuO7XnZCEmVtp0EkfKxaw+9SG9JY0bm+vs8x+X4biCPF2qtN9tTO66qiYD7HPl5A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYo1WIrCJX7ODgTLBw/2/YW6H0o8qURkBY5GdxXY+Ra9vXZOTn
-	YLhVsbz7HvbV1JjM/QTyVgXmfwa0mQ48Ky0A1pOQPppQ5HDD8hRPG9HTpk8SadQtaDciQDtIYC5
-	zGPbkPnyEUAy3DJR49GEMzZF5EpxpawqLOFORltsvzZNOLwr896RJ771ECHs=
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6432606A334;
+	Thu, 17 Dec 2026 17:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6432606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Kv1vT6zf64
+	Hfmf5jGmQpeyutR9TcryT0YrU5W6LcfV4=; b=oeziVPkrtIhM7qhZdZOuKB+sSj
+	TA4VVgWVjbAef24g1B6RHvOF8NohwbKinLWoXVVb3gl/P2es0fL4zy0cyXT7072m
+	jC3psFx3ZYus9cH0NI9FjrmSa7zybJRt4xm/RAZTLsCUll22qhx6aWx42Jq9PaPD
+	hq4VMl+lcnoVGGIUA=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:4410:2581:ada3:73bc:bdef:7644])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDW3jPFICRrf8IDAA--.10793S2;
+	Fri, 18 Dec 2026 01:49:58 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: yukuai@fygo.io,
+	axboe@kernel.dk
+Cc: linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH v2] block, bfq: hold queue refs while updating insert stats
+Date: Fri, 18 Dec 2026 01:49:55 +0800
+Message-Id: <20261217174955.580554-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,345 +58,120 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1b0a:b0:577:16e2:791 with SMTP id
- 5614622812f47-582730bdf4amr2026023b6e.38.1797527557192; Thu, 17 Dec 2026
- 09:12:37 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:12:37 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b241805.4d0c2b3a.33b95a.0040.GAE@google.com>
-Subject: [syzbot] [nbd?] possible deadlock in ext4_convert_inline_data (2)
-From: syzbot <syzbot+62e14b6f203a80804088@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, axboe@kernel.dk, david@kernel.org, 
-	edumazet@google.com, jgg@ziepe.ca, jhubbard@nvidia.com, josef@toxicpanda.com, 
-	kartikey406@gmail.com, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, nbd@other.debian.org, 
-	peterx@redhat.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDW3jPFICRrf8IDAA--.10793S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxury8JFyDXrW5KrW5Wr48JFb_yoW5ur45pr
+	W3Ca15WF40qFs0qF47Gw4UXw1qyan3ury7K34Iq347Gr9rAw1fZ3Zaqr4FqF4fZr95Ar42
+	qF1qg3ykuFW8ZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBvb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	F7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAC3wCF04
+	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
+	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr4
+	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0zR2Nt7UUUUU=
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUKEWsj9+EeHgAAsC
 
-Hello,
+The request can be dispatched and completed after bfq_insert_request()
+releases bfqd->lock, while bfq_update_insert_stats() still uses bfqq.
+Completion drops the request's queue reference, allowing queue freezing
+and elevator teardown to free bfqq and bfqd before the statistics update
+finishes.
 
-syzbot found the following issue on:
+Take a temporary reference on both bfqq and the request queue before
+dropping bfqd->lock. Track the bfqq reference separately so it is not
+counted as a process reference by bfqq_process_refs(). Drop both
+references after the statistics update.
 
-HEAD commit:    741be8d29b7e Merge tag 'for_linus' of git://git.kernel.org..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=100a17d9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
-dashboard link: https://syzkaller.appspot.com/bug?extid=62e14b6f203a80804088
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/777de6b45600/disk-741be8d2.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/a2208a76a82b/vmlinux-741be8d2.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/9a742049638c/bzImage-741be8d2.xz
-
-The issue was bisected by AI to:
-
-commit 9280e6edf65662b6aafc8b704ad065b54c08b519
-Author: Deepanshu Kartikey <kartikey406@gmail.com>
-Date:   Sun Jun 21 23:52:55 2026 +0000
-
-    nbd: don't warn when reclassifying a busy socket lock
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=e0be817f-5e23-4592-9183-5d34dbe9b296
-
-AI-generated root cause summary:
-In drivers/block/nbd.c, nbd_add_socket() and nbd_genl_reconnect_sock_cb() accept
-a userspace socket file descriptor and call nbd_reclassify_socket() to move
-sk->sk_lock to an NBD-specific lockdep class (sk_lock-AF_INET-NBD). However,
-nbd_reclassify_socket() silently returns without reclassifying or failing when
-sock_allow_reclassification(sk) is false (i.e., when another thread concurrently
-holds sk->sk_lock or sk->sk_lock.slock), leaving the NBD socket in the generic
-sk_lock-AF_INET class. Lockdep therefore conflates NBD's socket locking
-(nbd_mark_nsock_dead() -> inet_shutdown()) with userspace tcp_sendmsg_locked()
-(which holds sk_lock-AF_INET across page faults), forming a circular dependency
-through mm->mmap_lock, mapping->invalidate_lock, ext4 ei->xattr_sem, and
-block-layer locks. Moreover, because userspace retains the socket fd,
-concurrently using the NBD socket fd for write()/sendmsg() over memory mapped
-from the NBD-backed filesystem can cause a real deadlock on sk->sk_lock.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=62e14b6f203a80804088
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+62e14b6f203a80804088@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L     
-------------------------------------------------------
-syz.3.2532/13616 is trying to acquire lock:
-ffff888054427690 (&ei->xattr_sem){++++}-{4:4}, at: ext4_write_lock_xattr fs/ext4/xattr.h:152 [inline]
-ffff888054427690 (&ei->xattr_sem){++++}-{4:4}, at: ext4_convert_inline_data+0x378/0x5c0 fs/ext4/inline.c:2038
-
-but task is already holding lock:
-ffff888054427ae8 (mapping.invalidate_lock#2){++++}-{4:4}, at: filemap_invalidate_lock_shared include/linux/fs.h:1094 [inline]
-ffff888054427ae8 (mapping.invalidate_lock#2){++++}-{4:4}, at: ext4_page_mkwrite+0x235/0x1470 fs/ext4/inode.c:7994
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #8 (mapping.invalidate_lock#2){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1574
-       filemap_invalidate_lock_shared include/linux/fs.h:1094 [inline]
-       filemap_fault+0x69e/0x12c0 mm/filemap.c:3608
-       __do_fault+0x138/0x2a0 mm/memory.c:5688
-       do_read_fault mm/memory.c:6139 [inline]
-       do_fault mm/memory.c:6273 [inline]
-       do_pte_missing+0x21d2/0x3570 mm/memory.c:4800
-       handle_pte_fault mm/memory.c:6692 [inline]
-       __handle_mm_fault mm/memory.c:6844 [inline]
-       handle_mm_fault+0x1807/0x2f80 mm/memory.c:7011
-       faultin_page mm/gup.c:1140 [inline]
-       __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
-       populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
-       __mm_populate+0x25f/0x390 mm/gup.c:1981
-       mm_populate include/linux/mm.h:4513 [inline]
-       vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
-       ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #7 (&mm->mmap_lock){++++}-{4:4}:
-       __might_fault+0xcb/0x130 mm/memory.c:7602
-       _copy_from_iter+0x100/0x1680 lib/iov_iter.c:271
-       copy_from_iter include/linux/uio.h:236 [inline]
-       copy_from_iter_full include/linux/uio.h:253 [inline]
-       skb_do_copy_data_nocache include/net/sock.h:2346 [inline]
-       skb_copy_to_page_nocache include/net/sock.h:2372 [inline]
-       tcp_sendmsg_locked+0x244e/0x57c0 net/ipv4/tcp.c:1324
-       tcp_sendmsg+0x2f/0x50 net/ipv4/tcp.c:1467
-       sock_sendmsg_nosec+0x10f/0x190 net/socket.c:799
-       __sock_sendmsg net/socket.c:816 [inline]
-       sock_write_iter+0x2de/0x3e0 net/socket.c:1267
-       new_sync_write fs/read_write.c:575 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:667
-       ksys_write+0x150/0x270 fs/read_write.c:719
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #6 (sk_lock-AF_INET){+.+.}-{0:0}:
-       lock_sock_nested+0x41/0x100 net/core/sock.c:3914
-       lock_sock include/net/sock.h:1717 [inline]
-       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
-       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
-       recv_work+0x1d14/0x1e30 drivers/block/nbd.c:1030
-       process_one_work kernel/workqueue.c:3512 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #5 (&nsock->tx_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
-       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
-       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
-       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
-       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
-       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
-       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
-       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
-       process_one_work kernel/workqueue.c:3512 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #4 (&cmd->lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
-       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
-       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
-       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
-       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
-       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
-       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
-       process_one_work kernel/workqueue.c:3512 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #3 (set->srcu){.+.+}-{0:0}:
-       srcu_lock_sync include/linux/srcu.h:261 [inline]
-       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
-       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
-       elevator_change+0x2fa/0x480 block/elevator.c:681
-       elevator_set_default+0x375/0x440 block/elevator.c:754
-       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
-       __add_disk+0x6b8/0xdb0 block/genhd.c:531
-       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #2 (&q->elevator_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       elevator_change+0x1af/0x480 block/elevator.c:679
-       elv_iosched_store+0x50e/0x630 block/elevator.c:831
-       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
-       new_sync_write fs/read_write.c:575 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:667
-       ksys_write+0x150/0x270 fs/read_write.c:719
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&q->q_usage_counter(io)#17){++++}-{0:0}:
-       bio_queue_enter block/blk.h:95 [inline]
-       blk_mq_submit_bio+0x7c6/0x2eb0 block/blk-mq.c:3149
-       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
-       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
-       ext4_read_block_bitmap_nowait+0x709/0x9a0 fs/ext4/balloc.c:556
-       ext4_mb_prefetch+0x28e/0x400 fs/ext4/mballoc.c:2876
-       ext4_mb_might_prefetch fs/ext4/mballoc.c:2917 [inline]
-       ext4_mb_scan_group+0x2cb/0x18e0 fs/ext4/mballoc.c:2962
-       ext4_mb_scan_groups_linear+0xf4/0x360 fs/ext4/mballoc.c:1174
-       ext4_mb_scan_groups fs/ext4/mballoc.c:1206 [inline]
-       ext4_mb_regular_allocator+0x887/0x2ba0 fs/ext4/mballoc.c:3061
-       ext4_mb_new_blocks+0xc9d/0x4520 fs/ext4/mballoc.c:6318
-       ext4_new_meta_blocks+0x18c/0x410 fs/ext4/balloc.c:758
-       ext4_xattr_block_set+0x1e55/0x2a60 fs/ext4/xattr.c:2178
-       ext4_xattr_set_handle+0xed9/0x15f0 fs/ext4/xattr.c:2518
-       ext4_xattr_set+0x257/0x340 fs/ext4/xattr.c:2622
-       __vfs_setxattr+0x442/0x480 fs/xattr.c:223
-       __vfs_setxattr_noperm+0x12a/0x660 fs/xattr.c:257
-       vfs_setxattr+0x151/0x370 fs/xattr.c:344
-       do_setxattr fs/xattr.c:662 [inline]
-       filename_setxattr+0x296/0x630 fs/xattr.c:690
-       path_setxattrat+0x408/0x450 fs/xattr.c:734
-       __do_sys_lsetxattr fs/xattr.c:775 [inline]
-       __se_sys_lsetxattr fs/xattr.c:771 [inline]
-       __x64_sys_lsetxattr+0xbf/0xe0 fs/xattr.c:771
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ei->xattr_sem){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1631
-       ext4_write_lock_xattr fs/ext4/xattr.h:152 [inline]
-       ext4_convert_inline_data+0x378/0x5c0 fs/ext4/inline.c:2038
-       ext4_page_mkwrite+0x242/0x1470 fs/ext4/inode.c:7996
-       do_page_mkwrite+0x147/0x310 mm/memory.c:3908
-       wp_page_shared mm/memory.c:4317 [inline]
-       do_wp_page+0x1a7c/0x4c40 mm/memory.c:4540
-       handle_pte_fault mm/memory.c:6719 [inline]
-       __handle_mm_fault mm/memory.c:6844 [inline]
-       handle_mm_fault+0x19c9/0x2f80 mm/memory.c:7011
-       do_user_addr_fault+0xb35/0x1480 arch/x86/mm/fault.c:1343
-       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
-       exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
-       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ei->xattr_sem --> &mm->mmap_lock --> mapping.invalidate_lock#2
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(mapping.invalidate_lock#2);
-                               lock(&mm->mmap_lock);
-                               lock(mapping.invalidate_lock#2);
-  lock(&ei->xattr_sem);
-
- *** DEADLOCK ***
-
-locks held by syz.3.2532/13616: 3, on CPU#1:
- #0: ffff888075892a88 (vm_lock){++++}-{0:0}, at: lock_vma_under_rcu+0x1d1/0x500 mm/mmap_lock.c:338
- #1: ffff88801dbce570 (sb_pagefaults){.+.+}-{0:0}, at: sb_start_pagefault include/linux/fs/super.h:159 [inline]
- #1: ffff88801dbce570 (sb_pagefaults){.+.+}-{0:0}, at: ext4_page_mkwrite+0x1fe/0x1470 fs/ext4/inode.c:7991
- #2: ffff888054427ae8 (mapping.invalidate_lock#2){++++}-{4:4}, at: filemap_invalidate_lock_shared include/linux/fs.h:1094 [inline]
- #2: ffff888054427ae8 (mapping.invalidate_lock#2){++++}-{4:4}, at: ext4_page_mkwrite+0x235/0x1470 fs/ext4/inode.c:7994
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 13616 Comm: syz.3.2532 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- down_write+0x91/0x200 kernel/locking/rwsem.c:1631
- ext4_write_lock_xattr fs/ext4/xattr.h:152 [inline]
- ext4_convert_inline_data+0x378/0x5c0 fs/ext4/inline.c:2038
- ext4_page_mkwrite+0x242/0x1470 fs/ext4/inode.c:7996
- do_page_mkwrite+0x147/0x310 mm/memory.c:3908
- wp_page_shared mm/memory.c:4317 [inline]
- do_wp_page+0x1a7c/0x4c40 mm/memory.c:4540
- handle_pte_fault mm/memory.c:6719 [inline]
- __handle_mm_fault mm/memory.c:6844 [inline]
- handle_mm_fault+0x19c9/0x2f80 mm/memory.c:7011
- do_user_addr_fault+0xb35/0x1480 arch/x86/mm/fault.c:1343
- handle_page_fault arch/x86/mm/fault.c:1483 [inline]
- exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
- asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
-RIP: 0033:0x7f0d91d783c8
-Code: fc 89 37 c3 c5 fa 6f 06 c5 fa 6f 4c 16 f0 c5 fa 7f 07 c5 fa 7f 4c 17 f0 c3 66 0f 1f 84 00 00 00 00 00 48 8b 4c 16 f8 48 8b 36 <48> 89 37 48 89 4c 17 f8 c3 c5 fe 6f 54 16 e0 c5 fe 6f 5c 16 c0 c5
-RSP: 002b:00007ffca3836658 EFLAGS: 00010246
-RAX: 0000200000000940 RBX: 0000000000000004 RCX: 0031656c69662f2e
-RDX: 0000000000000008 RSI: 0031656c69662f2e RDI: 0000200000000940
-RBP: fffffffffffffffe R08: 0000001b33b20000 R09: 0000000000000001
-R10: 7ffffffffffffff7 R11: 0000000000000009 R12: 00007f0d92035fac
-R13: 00007ffca3836780 R14: 0000000000064bfa R15: 00007f0d92035fa0
- </TASK>
-
-
+Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
+Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ block/bfq-iosched.c | 24 +++++++++++++++++++++++-
+ block/bfq-iosched.h |  2 ++
+ 2 files changed, 25 insertions(+), 1 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
+--- a/block/bfq-iosched.c
++++ b/block/bfq-iosched.c
+@@ -1201,9 +1201,10 @@
+ static int bfqq_process_refs(struct bfq_queue *bfqq)
+ {
+ 	return bfqq->ref - bfqq->entity.allocated -
+ 		bfqq->entity.on_st_or_in_serv -
+-		(bfqq->weight_counter != NULL) - bfqq->stable_ref;
++		!!bfqq->weight_counter - bfqq->stable_ref -
++		bfqq->stats_ref;
+ }
+ 
+ /* Empty burst list and add just bfqq (see comments on bfq_handle_burst) */
+ static void bfq_reset_burst_list(struct bfq_data *bfqd, struct bfq_queue *bfqq)
+@@ -5600,8 +5601,9 @@
+ 	INIT_HLIST_NODE(&bfqq->woken_list_node);
+ 	INIT_HLIST_HEAD(&bfqq->woken_list);
+ 
+ 	bfqq->ref = 0;
++	bfqq->stats_ref = 0;
+ 	bfqq->bfqd = bfqd;
+ 
+ 	if (bic)
+ 		bfq_set_next_ioprio_data(bfqq, bic);
+@@ -6283,12 +6285,32 @@
+ 	 * may disappear afterwards (for example, because of a request
+ 	 * merge).
+ 	 */
+ 	cmd_flags = rq->cmd_flags;
++#ifdef CONFIG_BFQ_CGROUP_DEBUG
++	if (bfqq) {
++		/*
++		 * The request may complete as soon as the scheduler lock is
++		 * released. Keep the queue and bfqq alive while updating stats.
++		 */
++		bfqq->ref++;
++		bfqq->stats_ref++;
++		percpu_ref_get(&q->q_usage_counter);
++	}
++#endif
+ 	spin_unlock_irq(&bfqd->lock);
+ 
+ 	bfq_update_insert_stats(q, bfqq, idle_timer_disabled,
+ 				cmd_flags);
++#ifdef CONFIG_BFQ_CGROUP_DEBUG
++	if (bfqq) {
++		spin_lock_irq(&bfqd->lock);
++		bfqq->stats_ref--;
++		bfq_put_queue(bfqq);
++		spin_unlock_irq(&bfqd->lock);
++		blk_queue_exit(q);
++	}
++#endif
+ }
+ 
+ static void bfq_insert_requests(struct blk_mq_hw_ctx *hctx,
+ 				struct list_head *list,
+diff --git a/block/bfq-iosched.h b/block/bfq-iosched.h
+--- a/block/bfq-iosched.h
++++ b/block/bfq-iosched.h
+@@ -247,8 +247,10 @@
+ 	/* reference counter */
+ 	int ref;
+ 	/* counter of references from other queues for delayed stable merge */
+ 	int stable_ref;
++	/* counter of temporary references held during stats updates */
++	int stats_ref;
+ 	/* parent bfq_data */
+ 	struct bfq_data *bfqd;
+ 
+ 	/* current ioprio and ioprio class */
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
