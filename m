@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540854;
-	b=KCSMALT6LjlUsaCYGUhTznDIT7XKtJTFCTQ4Mx2WAtyH5b/tzCWnwBtMnKw2Egq9Y78D
-	 ia2PpompZVw0zKSH3DT1wPx+knv8C+1MBaWG/ICCEip9pVvnsECPTpxzd0okBVYnFrtzW
-	 zyg04m/Wo8No2A7b/jnZ4HGaPfTZsX+KbJe/6LbbQYtPLdVKPR9abxUlLVQoAyC4qxyiw
-	 6fpyGa4QBr6l5hYjqjCqrgR153OwJpAqiYJxm57wAudSHb9RZcJ9SeX5D+8H9cj/tdN69
-	 E/GiN6hkERa6SDdsMiB7S1O+sE1kddTear8kKYsr+HG3yWCMm0BXwHi/IjzXAoUGleg==
+	t=1797540856;
+	b=rlVqfo510kx7G6UIHtms6XLkZuuh5vfvpPn87SG3jBN2v8qjEVRHuxMbwrcMzNg41fjz
+	 B1WWmpIDHzLUjs2WwhU0n8Vm43cgMuC5fPJYizBaCq/Mk87YFwZKfOG4vwpTrihmQtEiZ
+	 ZD+Izh8B+sc20TUiuWNR4rkzNne7jTjdo0Qkm2DJaPrFjWOtWM50tsNWRUC5BhBp81qbU
+	 RjMP1V+sx6i51/tYPLMQkgZ8AZOAmEFaU+jOIgZZaOdOjiE6pqyQNEhICnau4U6H+oR+7
+	 eFPaYVOUxdqjH5BXwpJw1doYaJzNdIy1A/epghp7AJ7z6Cu+KB4Qv7FPb9Cy492eh3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=VaYHZhgVXOeuXmu7DFzJKtuYHAPrvedJlbl7N+gtFiw=;
-	b=QD4pKZCwgArbV4uYzz2/3DDJJytfy6gU9pOz8HtrAUpOAO3kx7KSePtFxnkjK43Up7sq
-	 qn/DuWd6QZ+Xw6IODlguWXTttZiKV6re8OqFqD3uWM45EdPlwjN+/RXQd3gYBLAn/EFcw
-	 q5LXQF6GzvUzJHmGBe1aYyQL7iQvq8fworMfVDgzIDrQM6ZUv2sn4hSreFWgk1LyaKe9z
-	 BDGxjThElsl6NBIXL8m+ZqFoq5OUYbSfoDCI7dwoalMPmjXCZkZLQC7FvvhkYW3n701SF
-	 hBPSUg6CaFFTJXz2JCw0oW2q0PImL093T/dMJ0b2lOnZ2Rs1e8EgISdjyoCpH/7cyoA==
+	bh=TYjO3o5EpaDwpzAsQUNYQuN60p/q2pRItF5zFI6q670=;
+	b=h5YP3jLXWlmKVMPgcUU25wtUteNeM49ZhBoGXsNYZiwdUHmUk1i+kfZXUeV2XsDeL1eS
+	 CDOQcVBNF+b38NKMja35CY9JapVWBpK5/IHv1wFSWECu1BbOommNCTpchzC7BdR3VMMip
+	 Mu8sQz7hGG/BPjMjzO/lR8o9+H1pMj0jVXBkvJC4Uz10AHU/eFQ7UIIlr2Pt0osZMvZ+3
+	 fG8Hdield/SkhTMJzUqK4gXBx7dwX/BK641FZNcLBDuEQPBCTjMQSxGYgLik68n0eNSTV
+	 KUn/HxXKoW/f5JP5TatUaw2gMkAXhD/hzjs+uR4DWdyuHzNsi7TEU/uc+gux167PfbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=xFOyb+lV;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=uY7JdIP+;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E643F606A323
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 20:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E643F606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E6606A323
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 20:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0E6606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=xFOyb+lV
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=uY7JdIP+
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jr31K4hs7zlfhPv;
-	Thu, 17 Dec 2026 20:54:13 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jr31M2wLlzlffvH;
+	Thu, 17 Dec 2026 20:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797540843; x=1800132844; bh=VaYHZ
-	hgVXOeuXmu7DFzJKtuYHAPrvedJlbl7N+gtFiw=; b=xFOyb+lVJsEYADqW0Rl4j
-	CZWGOnChOldNazbIfm2boYSye1phjw+QglDUJcVr7hJMxop1rwaPze7rwjN+8FD0
-	2i5shBj95Fn9rBgTF1GTCXBxxR/VrLxRAFhTCwUzYRj8iPodUuSCkQYTzvjfcvva
-	Dr94J18N4T+eAbugEigUIsC46wiOUe/1tB/Z1I0zzSOdHMO5VS6/IMstxm3qxUKs
-	ZjT1KUBZ2APpicQpyyW9ZUh3IoGVlHExtE7ufWJeVTj8TWRRtLY82/U2VxlzCGgE
-	A05yrZvs5usce66Hsqb+o3gwuzBHWmYM1z/0jM8j/nvA6OyvoVMn3gNbAauY6gbT
+	:received:received; s=mr01; t=1797540844; x=1800132845; bh=TYjO3
+	o5EpaDwpzAsQUNYQuN60p/q2pRItF5zFI6q670=; b=uY7JdIP+B1+Q9DQQVJYas
+	TgzNejSFRDkxdCBuCGbGu+ijmg7d9yHQdlPAmofYlK0jyG/eRlb2Qs7Ub7KJbkBW
+	TNdi4GeOyrIbk0ulsB8U8jxCeXiVpzC5w5QIRdP7BEkn35nj2Mp1t+RgZ/nN9OPR
+	TZ3bNGct1PBi/7HNSgeXP63t3VAfbPR8GGCpKm1P1VE1S75SPk6ea1BYHUs/2Bqr
+	aaHqFgHx902rqn6wUQZ7qhnHwCzXhv5rx9/uEwGgiOJ4UniGl3eKDNDm2JoGMDkk
+	71VMHPzM6hbtjw6KorzwCYalvXwr1UHICnxcLTvHLWPEB2jXYcyJDFHRG7xrZ3r2
 	A==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id aX03NwOW3fb2; Thu, 17 Dec 2026 20:54:03 +0000 (UTC)
+ id d3Azag9m5p5f; Thu, 17 Dec 2026 20:54:04 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jr30z3lbQzlfcsP;
-	Thu, 17 Dec 2026 20:53:55 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jr31152Rbzlfcpr;
+	Thu, 17 Dec 2026 20:53:57 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -65,13 +65,12 @@ Cc: linux-block@vger.kernel.org,
 	Christoph Hellwig <hch@infradead.org>,
 	John Garry <john.garry@linux.dev>,
 	Bart Van Assche <bvanassche@acm.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Yu Kuai <yukuai3@huawei.com>,
-	Hannes Reinecke <hare@suse.de>
-Subject: [PATCH 5/8] block: Guard q->disk teardown and GD_DEAD bio entry across rebind
-Date: Thu, 17 Dec 2026 12:53:17 -0800
-Message-ID: <bd50fdb7de7a35ef049e56d56199191fa7a71c79.1797540420.git.bvanassche@acm.org>
+	Josef Bacik <josef@bacik.io>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Ming Lei <ming.lei@redhat.com>
+Subject: [PATCH 7/8] blk-throttle: Move throtl_data from request_queue to gendisk
+Date: Thu, 17 Dec 2026 12:53:19 -0800
+Message-ID: <16c8f5d40683d09a92c0d2304aa26f3fccf93f8f.1797540420.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 In-Reply-To: <cover.1797540420.git.bvanassche@acm.org>
 References: <cover.1797540420.git.bvanassche@acm.org>
@@ -86,260 +85,309 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Drivers that allocate a gendisk for an existing request_queue (such as
-SCSI sd and sr, which do not set GD_OWNS_QUEUE) can unbind and rebind
-while an opener still holds a reference to the old gendisk.  When a new
-gendisk is allocated on the shared request_queue before the old
-gendisk's disk_release() runs, the old disk_release() previously:
+blk-throttle policy initialization and teardown are bound to struct
+gendisk (blk_throtl_init(), blk_throtl_cancel_bios(), and
+blk_throtl_exit()), yet throtl_data was stored on struct request_queue.
+When a request_queue is shared across disk rebind (e.g., SCSI sd/sr)
+while an opener still holds a reference to the old gendisk, two disks
+can have overlapping lifetimes on the same request_queue, causing
+disk->queue->td to collide.  Moreover, blk_throtl_exit() freed q->td
+without clearing it to NULL, leaving a dangling pointer across rebind.
 
-  - Unconditionally called blk_trace_remove(disk->queue), tearing down a
-    blk_trace belonging to the newly bound disk.
-  - Unconditionally cleared disk->queue->disk =3D NULL, clobbering the
-    pointer to the newly bound disk.
+Move struct throtl_data *td from struct request_queue to struct gendisk,
+replace td->queue with td->disk, pass struct gendisk * to
+blk_throtl_activated() and throtl_shutdown_wq(), clear disk->td to NULL
+with WRITE_ONCE() under q->queue_lock before freeing it in
+blk_throtl_exit(), bail out of throtl_pending_timer_fn() if !disk->td
+(including across shared-queue rebind), and fail any bio in
+blk_throtl_dispatch_work_fn() if GD_DEAD is set on td->disk.
 
-Furthermore, a newly bound gendisk and its blk_trace can be set up once
-sd_probe() fails and drops device_lock while another reference (such as
-bsg_register_queue()) delays disk_release() on the failed disk, so
-checking q->disk unlocked before acquiring q->debugfs_mutex leaves a
-TOCTOU window.
-
-In addition, because __del_gendisk() unfreezes a shared queue so
-passthrough commands can continue, bios submitted on an open handle to a
-dead disk could enter the unfrozen queue while q->disk is NULL or detache=
-d.
-
-Clear q->disk with WRITE_ONCE(q->disk, NULL) in __del_gendisk() while
-frozen for disks that do not own their queue, read q->disk with
-READ_ONCE() under rcu_read_lock() in queue_limits_commit_update() and
-blk_freeze_set_owner(), serialize clearing q->disk (via try_cmpxchg())
-and calling __blk_trace_remove() under blk_debugfs_lock(q) in
-disk_release() via a new blk_trace_remove_disk() helper, and reject
-GD_DEAD bios in submit_bio_noacct(), bio_queue_enter(),
-__bio_queue_enter(), and blk_mq_submit_bio().
-
-Fixes: dd7de3704af9 ("block: fix blktrace debugfs entries leakage")
-Fixes: d152c682f03c ("block: add an explicit ->disk backpointer to the re=
-quest_queue")
-Fixes: 6f8191fdf41d ("block: simplify disk shutdown")
+Fixes: 1059699f87eb ("block: move blkcg initialization/destroy into disk =
+allocation/release handler")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- block/blk-core.c             | 12 ++++++++++--
- block/blk-mq.c               | 12 ++++++++++--
- block/blk-settings.c         |  8 ++++++--
- block/blk.h                  |  5 +++++
- block/genhd.c                | 14 ++++++++------
- include/linux/blktrace_api.h |  8 ++++++++
- kernel/trace/blktrace.c      | 12 ++++++++++++
- 7 files changed, 59 insertions(+), 12 deletions(-)
+ block/blk-throttle.c   | 65 ++++++++++++++++++++++++------------------
+ block/blk-throttle.h   | 14 ++++-----
+ include/linux/blkdev.h |  9 +++---
+ 3 files changed, 50 insertions(+), 38 deletions(-)
 
-diff --git a/block/blk-core.c b/block/blk-core.c
-index 7f74d76ce0c7..1804517c314b 100644
---- a/block/blk-core.c
-+++ b/block/blk-core.c
-@@ -375,9 +375,9 @@ int blk_queue_enter(struct request_queue *q, blk_mq_r=
-eq_flags_t flags)
+diff --git a/block/blk-throttle.c b/block/blk-throttle.c
+index af183dd74e0d..018cb31a988d 100644
+--- a/block/blk-throttle.c
++++ b/block/blk-throttle.c
+@@ -33,7 +33,7 @@ struct throtl_data
+ 	/* service tree for active throtl groups */
+ 	struct throtl_service_queue service_queue;
 =20
- int __bio_queue_enter(struct request_queue *q, struct bio *bio)
+-	struct request_queue *queue;
++	struct gendisk *disk;
+=20
+ 	/* Total Number of queued bios on READ and WRITE lists */
+ 	unsigned int nr_queued[2];
+@@ -115,13 +115,14 @@ static unsigned int tg_iops_limit(struct throtl_grp=
+ *tg, int rw)
+ 	struct throtl_data *__td =3D sq_to_td((sq));			\
+ 									\
+ 	(void)__td;							\
+-	if (likely(!blk_trace_note_message_enabled(__td->queue)))	\
++	if (likely(!blk_trace_note_message_enabled(__td->disk->queue)))	\
+ 		break;							\
+ 	if ((__tg)) {							\
+-		blk_add_cgroup_trace_msg(__td->queue,			\
++		blk_add_cgroup_trace_msg(__td->disk->queue,		\
+ 			&tg_to_blkg(__tg)->blkcg->css, "throtl " fmt, ##args);\
+ 	} else {							\
+-		blk_add_trace_msg(__td->queue, "throtl " fmt, ##args);	\
++		blk_add_trace_msg(__td->disk->queue,			\
++				  "throtl " fmt, ##args);		\
+ 	}								\
+ } while (0)
+=20
+@@ -300,7 +301,7 @@ static void throtl_pd_init(struct blkg_policy_data *p=
+d)
  {
--	while (!blk_try_enter_queue(q, false)) {
--		struct gendisk *disk =3D bio->bi_bdev->bd_disk;
-+	struct gendisk *disk =3D bio->bi_bdev->bd_disk;
+ 	struct throtl_grp *tg =3D pd_to_tg(pd);
+ 	struct blkcg_gq *blkg =3D tg_to_blkg(tg);
+-	struct throtl_data *td =3D blkg->q->td;
++	struct throtl_data *td =3D blkg->disk->td;
+ 	struct throtl_service_queue *sq =3D &tg->service_queue;
 =20
-+	while (!blk_try_enter_queue(q, false)) {
- 		if (bio->bi_opf & REQ_NOWAIT) {
- 			if (test_bit(GD_DEAD, &disk->state))
- 				goto dead;
-@@ -401,6 +401,11 @@ int __bio_queue_enter(struct request_queue *q, struc=
-t bio *bio)
- 			goto dead;
+ 	/*
+@@ -1133,19 +1134,21 @@ static void throtl_pending_timer_fn(struct timer_=
+list *t)
+ 	struct throtl_grp *tg =3D sq_to_tg(sq);
+ 	struct throtl_data *td =3D sq_to_td(sq);
+ 	struct throtl_service_queue *parent_sq;
++	struct gendisk *disk;
+ 	struct request_queue *q;
+ 	bool dispatched;
+ 	int ret;
+=20
+-	/* throtl_data may be gone, so figure out request queue by blkg */
++	/* throtl_data may be gone, so figure out gendisk by blkg */
+ 	if (tg)
+-		q =3D tg->pd.blkg->q;
++		disk =3D tg->pd.blkg->disk;
+ 	else
+-		q =3D td->queue;
++		disk =3D td->disk;
++	q =3D disk->queue;
+=20
+ 	spin_lock_irq(&q->queue_lock);
+=20
+-	if (!q->root_blkg)
++	if (!disk->td || !q->root_blkg)
+ 		goto out_unlock;
+=20
+ again:
+@@ -1172,7 +1175,7 @@ static void throtl_pending_timer_fn(struct timer_li=
+st *t)
+ 		spin_unlock_irq(&q->queue_lock);
+ 		cpu_relax();
+ 		spin_lock_irq(&q->queue_lock);
+-		if (!q->root_blkg)
++		if (!disk->td || !q->root_blkg)
+ 			goto out_unlock;
  	}
 =20
-+	if (unlikely(test_bit(GD_DEAD, &disk->state))) {
-+		blk_queue_exit(q);
-+		goto dead;
-+	}
-+
- 	rwsem_acquire_read(&q->io_lockdep_map, 0, 0, _RET_IP_);
- 	rwsem_release(&q->io_lockdep_map, _RET_IP_);
- 	return 0;
-@@ -822,6 +827,9 @@ void submit_bio_noacct(struct bio *bio)
+@@ -1212,7 +1215,8 @@ static void blk_throtl_dispatch_work_fn(struct work=
+_struct *work)
+ 	struct throtl_data *td =3D container_of(work, struct throtl_data,
+ 					      dispatch_work);
+ 	struct throtl_service_queue *td_sq =3D &td->service_queue;
+-	struct request_queue *q =3D td->queue;
++	struct gendisk *disk =3D td->disk;
++	struct request_queue *q =3D disk->queue;
+ 	struct bio_list bio_list_on_stack;
+ 	struct bio *bio;
+ 	struct blk_plug plug;
+@@ -1228,8 +1232,12 @@ static void blk_throtl_dispatch_work_fn(struct wor=
+k_struct *work)
 =20
- 	might_sleep();
+ 	if (!bio_list_empty(&bio_list_on_stack)) {
+ 		blk_start_plug(&plug);
+-		while ((bio =3D bio_list_pop(&bio_list_on_stack)))
+-			submit_bio_noacct_nocheck(bio, false);
++		while ((bio =3D bio_list_pop(&bio_list_on_stack))) {
++			if (unlikely(test_bit(GD_DEAD, &disk->state)))
++				bio_io_error(bio);
++			else
++				submit_bio_noacct_nocheck(bio, false);
++		}
+ 		blk_finish_plug(&plug);
+ 	}
+ }
+@@ -1290,7 +1298,7 @@ static void tg_conf_updated(struct throtl_grp *tg, =
+bool global)
+ 	 * blk-throttle.
+ 	 */
+ 	blkg_for_each_descendant_pre(blkg, pos_css,
+-			global ? tg->td->queue->root_blkg : tg_to_blkg(tg)) {
++			global ? tg->td->disk->queue->root_blkg : tg_to_blkg(tg)) {
+ 		struct throtl_grp *this_tg =3D blkg_to_tg(blkg);
 =20
-+	if (unlikely(test_bit(GD_DEAD, &bdev->bd_disk->state)))
-+		goto end_io;
-+
+ 		tg_update_has_rules(this_tg);
+@@ -1336,13 +1344,13 @@ static int blk_throtl_init(struct gendisk *disk, =
+struct request_queue *q)
+ 	memflags =3D blk_mq_freeze_queue(disk->queue);
+ 	blk_mq_quiesce_queue(disk->queue);
+=20
+-	td->queue =3D q;
+-	WRITE_ONCE(q->td, td);
++	td->disk =3D disk;
++	WRITE_ONCE(disk->td, td);
+=20
+ 	/* activate policy, blk_throtl_activated() will return true */
+ 	ret =3D blkcg_activate_policy(disk, &blkcg_policy_throtl);
+ 	if (ret) {
+-		WRITE_ONCE(q->td, NULL);
++		WRITE_ONCE(disk->td, NULL);
+ 		kfree(td);
+ 	}
+=20
+@@ -1368,7 +1376,7 @@ static ssize_t tg_set_conf(struct kernfs_open_file =
+*of,
+ 	if (ret)
+ 		return ret;
+=20
+-	if (!blk_throtl_activated(ctx.bdev->bd_queue)) {
++	if (!blk_throtl_activated(ctx.bdev->bd_disk)) {
+ 		ret =3D blk_throtl_init(ctx.bdev->bd_disk, ctx.bdev->bd_queue);
+ 		if (ret)
+ 			goto close_bdev;
+@@ -1554,7 +1562,7 @@ static ssize_t tg_set_limit(struct kernfs_open_file=
+ *of,
+ 	if (ret)
+ 		return ret;
+=20
+-	if (!blk_throtl_activated(ctx.bdev->bd_queue)) {
++	if (!blk_throtl_activated(ctx.bdev->bd_disk)) {
+ 		ret =3D blk_throtl_init(ctx.bdev->bd_disk, ctx.bdev->bd_queue);
+ 		if (ret)
+ 			goto close_bdev;
+@@ -1631,9 +1639,9 @@ static struct cftype throtl_files[] =3D {
+ 	{ }	/* terminate */
+ };
+=20
+-static void throtl_shutdown_wq(struct request_queue *q)
++static void throtl_shutdown_wq(struct gendisk *disk)
+ {
+-	struct throtl_data *td =3D q->td;
++	struct throtl_data *td =3D disk->td;
+=20
+ 	cancel_work_sync(&td->dispatch_work);
+ }
+@@ -1752,7 +1760,7 @@ void blk_throtl_cancel_bios(struct gendisk *disk)
+ 	struct bio_list cancel_bios[2] =3D { };
+ 	int rw;
+=20
+-	if (!blk_throtl_activated(q))
++	if (!blk_throtl_activated(disk))
+ 		return;
+=20
+ 	spin_lock_irq(&q->queue_lock);
+@@ -1907,18 +1915,21 @@ bool __blk_throtl_bio(struct bio *bio)
+=20
+ void blk_throtl_exit(struct gendisk *disk)
+ {
+-	struct request_queue *q =3D disk->queue;
++	struct throtl_data *td =3D disk->td;
+=20
  	/*
- 	 * For a REQ_NOWAIT based request, return -EOPNOTSUPP
- 	 * if queue does not support NOWAIT.
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index d0d8a778df89..da96bdaf3868 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -120,11 +120,16 @@ static bool blk_freeze_set_owner(struct request_que=
-ue *q,
+ 	 * blkg_destroy_all() already deactivate throtl policy, just check and
+ 	 * free throtl data.
+ 	 */
+-	if (!q->td)
++	if (!td)
+ 		return;
+=20
+-	timer_delete_sync(&q->td->service_queue.pending_timer);
+-	throtl_shutdown_wq(q);
+-	kfree(q->td);
++	timer_delete_sync(&td->service_queue.pending_timer);
++	throtl_shutdown_wq(disk);
++	spin_lock_irq(&disk->queue->queue_lock);
++	WRITE_ONCE(disk->td, NULL);
++	spin_unlock_irq(&disk->queue->queue_lock);
++	kfree(td);
+ }
+=20
+ static int __init throtl_init(void)
+diff --git a/block/blk-throttle.h b/block/blk-throttle.h
+index f9880999d13a..9c98c86cf07d 100644
+--- a/block/blk-throttle.h
++++ b/block/blk-throttle.h
+@@ -152,16 +152,16 @@ void blk_throtl_exit(struct gendisk *disk);
+ bool __blk_throtl_bio(struct bio *bio);
+ void blk_throtl_cancel_bios(struct gendisk *disk);
+=20
+-static inline bool blk_throtl_activated(struct request_queue *q)
++static inline bool blk_throtl_activated(struct gendisk *disk)
+ {
+ 	/*
+-	 * q->td guarantees that the blk-throttle module is already loaded,
++	 * disk->td guarantees that the blk-throttle module is already loaded,
+ 	 * and the plid of blk-throttle is assigned.
+ 	 * blkcg_policy_enabled() guarantees that the policy is activated
+-	 * in the request_queue.
++	 * on the gendisk.
+ 	 */
+-	return READ_ONCE(q->td) &&
+-		blkcg_policy_enabled(q, &blkcg_policy_throtl);
++	return READ_ONCE(disk->td) &&
++		blkcg_policy_enabled(disk->queue, &blkcg_policy_throtl);
+ }
+=20
+ static inline bool blk_should_throtl(struct bio *bio)
+@@ -169,7 +169,7 @@ static inline bool blk_should_throtl(struct bio *bio)
+ 	struct throtl_grp *tg;
+ 	int rw =3D bio_data_dir(bio);
+=20
+-	if (!blk_throtl_activated(bio->bi_bdev->bd_queue))
++	if (!blk_throtl_activated(bio->bi_bdev->bd_disk))
  		return false;
 =20
- 	if (!q->mq_freeze_depth) {
-+		struct gendisk *disk;
-+
- 		q->mq_freeze_owner =3D owner;
- 		q->mq_freeze_owner_depth =3D 1;
--		q->mq_freeze_disk_dead =3D !q->disk ||
--			test_bit(GD_DEAD, &q->disk->state) ||
-+		rcu_read_lock();
-+		disk =3D READ_ONCE(q->disk);
-+		q->mq_freeze_disk_dead =3D !disk ||
-+			test_bit(GD_DEAD, &disk->state) ||
- 			!blk_queue_registered(q);
-+		rcu_read_unlock();
- 		q->mq_freeze_queue_dying =3D blk_queue_dying(q);
- 		return true;
- 	}
-@@ -3221,6 +3226,9 @@ void blk_mq_submit_bio(struct bio *bio)
- 	if (!rq) {
- 		if (unlikely(bio_queue_enter(bio)))
- 			return;
-+	} else if (unlikely(test_bit(GD_DEAD, &bio->bi_bdev->bd_disk->state))) =
-{
-+		bio_io_error(bio);
-+		goto queue_exit;
- 	}
-=20
- 	/*
-diff --git a/block/blk-settings.c b/block/blk-settings.c
-index 1f5ee2453269..e21f8ea4fd40 100644
---- a/block/blk-settings.c
-+++ b/block/blk-settings.c
-@@ -553,6 +553,7 @@ int blk_set_default_limits(struct queue_limits *lim)
- int queue_limits_commit_update(struct request_queue *q,
- 		struct queue_limits *lim)
+ 	tg =3D blkg_to_tg(bio_blkg(bio));
+@@ -196,7 +196,7 @@ static inline bool blk_throtl_bio(struct bio *bio)
  {
-+	struct gendisk *disk;
- 	int error;
-=20
- 	lockdep_assert_held(&q->limits_lock);
-@@ -570,8 +571,11 @@ int queue_limits_commit_update(struct request_queue =
-*q,
+ 	/*
+ 	 * block throttling takes effect if the policy is activated
+-	 * in the bio's request_queue.
++	 * on the bio's gendisk.
+ 	 */
+ 	if (!blk_should_throtl(bio))
+ 		return false;
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index f14aa97211ee..6ef9f2c13f69 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -35,6 +35,7 @@ struct blk_trace;
+ struct request;
+ struct sg_io_hdr;
+ struct blkcg_gq;
++struct throtl_data;
+ struct blk_flush_queue;
+ struct kiocb;
+ struct pr_ops;
+@@ -239,6 +240,10 @@ struct gendisk {
+ 	struct list_head	error_injection_list;
  #endif
 =20
- 	q->limits =3D *lim;
--	if (q->disk)
--		blk_apply_bdi_limits(q->disk->bdi, lim);
-+	rcu_read_lock();
-+	disk =3D READ_ONCE(q->disk);
-+	if (disk)
-+		blk_apply_bdi_limits(disk->bdi, lim);
-+	rcu_read_unlock();
- out_unlock:
- 	mutex_unlock(&q->limits_lock);
- 	return error;
-diff --git a/block/blk.h b/block/blk.h
-index a6bc24c83135..cd68f515f28c 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -91,6 +91,11 @@ static inline int bio_queue_enter(struct bio *bio)
- 	struct request_queue *q =3D bdev_get_queue(bio->bi_bdev);
++#ifdef CONFIG_BLK_DEV_THROTTLING
++	/* Throttle data */
++	struct throtl_data *td;
++#endif
+ 	struct mutex rqos_state_mutex;	/* rqos state change mutex */
+ };
 =20
- 	if (blk_try_enter_queue(q, false)) {
-+		if (unlikely(test_bit(GD_DEAD, &bio->bi_bdev->bd_disk->state))) {
-+			blk_queue_exit(q);
-+			bio_io_error(bio);
-+			return -ENODEV;
-+		}
- 		rwsem_acquire_read(&q->io_lockdep_map, 0, 0, _RET_IP_);
- 		rwsem_release(&q->io_lockdep_map, _RET_IP_);
- 		return 0;
-diff --git a/block/genhd.c b/block/genhd.c
-index abf76bc53864..0bfe881bf350 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -776,13 +776,16 @@ static void __del_gendisk(struct gendisk *disk)
- 	rq_qos_exit(q);
+@@ -633,10 +638,6 @@ struct request_queue {
 =20
- 	/*
--	 * If the disk does not own the queue, allow using passthrough requests
--	 * again.  Else leave the queue frozen to fail all I/O.
-+	 * If the disk does not own the queue, detach it from the shared queue
-+	 * while frozen and allow using passthrough requests again.  Else leave
-+	 * the queue frozen to fail all I/O.
- 	 */
--	if (!test_bit(GD_OWNS_QUEUE, &disk->state))
-+	if (!test_bit(GD_OWNS_QUEUE, &disk->state)) {
-+		WRITE_ONCE(q->disk, NULL);
- 		__blk_mq_unfreeze_queue(q, true);
--	else if (queue_is_mq(q))
-+	} else if (queue_is_mq(q)) {
- 		blk_mq_exit_queue(q);
-+	}
+ 	int			mq_freeze_depth;
 =20
- 	if (start_drain)
- 		blk_unfreeze_release_lock(q);
-@@ -1291,7 +1294,7 @@ static void disk_release(struct device *dev)
- 	might_sleep();
- 	WARN_ON_ONCE(disk_live(disk));
-=20
--	blk_trace_remove(disk->queue);
-+	blk_trace_remove_disk(disk);
-=20
- 	/*
- 	 * To undo the all initialization from blk_mq_init_allocated_queue in
-@@ -1317,7 +1320,6 @@ static void disk_release(struct device *dev)
- 	disk_release_zone_resources(disk);
- 	xa_destroy(&disk->part_tbl);
-=20
--	disk->queue->disk =3D NULL;
- 	blk_put_queue(disk->queue);
-=20
- 	if (test_bit(GD_ADDED, &disk->state) && disk->fops->free_disk)
-diff --git a/include/linux/blktrace_api.h b/include/linux/blktrace_api.h
-index 63d76a176e9a..146723f5ab41 100644
---- a/include/linux/blktrace_api.h
-+++ b/include/linux/blktrace_api.h
-@@ -80,6 +80,7 @@ extern int blk_trace_setup(struct request_queue *q, cha=
-r *name, dev_t dev,
- 			   char __user *arg);
- extern int blk_trace_startstop(struct request_queue *q, int start);
- extern int blk_trace_remove(struct request_queue *q);
-+void blk_trace_remove_disk(struct gendisk *disk);
-=20
- #else /* !CONFIG_BLK_DEV_IO_TRACE */
- # define blk_trace_ioctl(bdev, cmd, arg)		(-ENOTTY)
-@@ -95,6 +96,13 @@ static inline int blk_trace_remove(struct request_queu=
-e *q)
- {
- 	return -ENOTTY;
- }
-+
-+static inline void blk_trace_remove_disk(struct gendisk *disk)
-+{
-+	struct gendisk *expected =3D disk;
-+
-+	try_cmpxchg(&disk->queue->disk, &expected, NULL);
-+}
- #endif /* CONFIG_BLK_DEV_IO_TRACE */
-=20
- #ifdef CONFIG_COMPAT
-diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
-index 4dd6ccc625d7..09d6c50f4f76 100644
---- a/kernel/trace/blktrace.c
-+++ b/kernel/trace/blktrace.c
-@@ -586,6 +586,18 @@ int blk_trace_remove(struct request_queue *q)
- }
- EXPORT_SYMBOL_GPL(blk_trace_remove);
-=20
-+void blk_trace_remove_disk(struct gendisk *disk)
-+{
-+	struct request_queue *q =3D disk->queue;
-+	struct gendisk *expected =3D disk;
-+	unsigned int memflags;
-+
-+	memflags =3D blk_debugfs_lock(q);
-+	if (try_cmpxchg(&q->disk, &expected, NULL))
-+		__blk_trace_remove(q);
-+	blk_debugfs_unlock(q, memflags);
-+}
-+
- static ssize_t blk_dropped_read(struct file *filp, char __user *buffer,
- 				size_t count, loff_t *ppos)
- {
+-#ifdef CONFIG_BLK_DEV_THROTTLING
+-	/* Throttle data */
+-	struct throtl_data *td;
+-#endif
+ 	struct rcu_head		rcu_head;
+ #ifdef CONFIG_LOCKDEP
+ 	struct task_struct	*mq_freeze_owner;
