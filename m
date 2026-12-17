@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797476970;
-	b=aknRIvtOA64kGV5/EkcjlUJjGK/BcJmadcJGsVqhlciWV9L/EZgkru0stPmHurAhTVsJ
-	 /1f83hf5IHBhELRbGgmGlZ6qKo+OPfDHR/1QOPg/kUqB751ygEYjLHv+IBycu/z5+9e/w
-	 y+gUVlyxVG6gUeuIZsItzOL2GYqHDMLBvZ9gnHL3wjT/1x7KHDhAzPAjj/29W39WABopq
-	 H7eZFbiz06OIoQzIIlPz0A1Wnl0cKe4qUdNjNcu/pcE3zEA9QSafu8MeLTsKQDS9CUfwd
-	 W+JGYYDBiNoTGTwvAVIXOkcD0Grnz8d4eGgdrHi6nRuVTJ/rg7xLzu4VmRzWRPa3/+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476970;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797485089;
+	b=eev6Gq+pZuPryTa3CqgMaHCHGEJ9/g2lNkIViLqWWPc6adWX0xKnV6gKka2tNQWe6ocU
+	 2mxm+teKiW4qO0yUOT77Zo6kgEeBdMFQWhvt3efPUoHY6FdUnljQmNiNFPj4F2cNqIiXu
+	 VEwoUYPQruvrYY6XTtkVUi8cyNxXDvJ9tD91zk12J+9MegsztwRoJ9Q8aHAUraqsUk1jf
+	 ItWI3Eyss7YCUDvm2ft0u4sGJ6gurMO6N7x58Z5CTw+BlSIFhsBRQafZVMuPtlSaXRcx1
+	 alMNe1OKmnOm7gTOe7Mc3/5NvaYdAF5fyWJuUeKg8Azg7ERCi603uJD0ysQ/lhplIHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DunivYlBM09OvpHlQ/fZ4VaSvLTUVZavUuN04/JN/js=;
-	b=ntve0ji1FZb5IMX+YlH40aFbAuRWm6hddmt22PYUxcFj3nHg2jaFaYJllpzk/lbhblwU
-	 TeJE6Wk5XxKNd8/HKm+s/rsQxPWzL+Rxp3OwTHMUYKqN4KEk5UMTBOiIvFpQ9c6N88YNQ
-	 mMzS9YCQ6Yd6BEk4Ddu1ze5tzbE4YdHxIaox3s2nX2X6RRbWyun0hm9VCjcqXn7UAb7ym
-	 IiUiQkVSiwsKNxgV8XNM8J1+rbjmvSB1wDa+VBTHAwobdgyzkVBqW+WRLyWVkCSKmXGd3
-	 7l/Ax8tHTjYzSE4wdc8T4p+4n5vMi07POj+mr39fg4xhHvgr3cffCUyuUuB/S1ubveQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OzM8Lj2w+7t3T/YvJjBXxmdzDgXxiVua1duTNwT0HBA=;
+	b=wP+tBrOdzXAMrj18+ZWeTUAbZgnt6ZA+2HDg8mrFyxSdlZc84NQAVDb1xFe31v26eJyA
+	 i/XJIwbCukJdGiSEv9FJkS/E3HlNXD2Jeou9nrWcKYzD8pJXrrCB3J3dTNXxOEQzwDwhp
+	 /mp6dWi4Hq/thydF0WL4e3CG9bGHyXlXz3Xmk4E+iCcI9LDLeFkZl4YsmPAIzJ7nyjUgc
+	 6d9ZBYi+40K6cOrlK2+PQWwU8BNOCLNH1XnGuhU5boGe3cPFKrPdGqqAdDT8Q195K+rgt
+	 n2Ziv2iPBIt9gkSYEcnHbNb3NC+tIGSeg8ElbEcg5rOc1/fuEt8ncNyQ9hVT1SFzXmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7ugtD99;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcXzyU1h;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D5D606A321
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 03:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8D5D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A7C606A322
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 05:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A7C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c7ugtD99
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-58041c193fcso132447b6e.2
-        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 19:09:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797476968; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YXvl5rsWIrdjIc+W8Ac+baX3ybFbm/EXSmoLIZHWgMUBlP+MlZoasJ0TF77LnROv5C
-         KT5JeAu9irt/oP/EOue7KDtp1GAeSqEwbRBtYqf2Qk5QeZDO3EPMV+RYRaaOdmQCsFD7
-         F3jifPGeUKI1FIfu1Z5QYSPFvFFTDhwj1gxmRq/xqybX2WP3ltL8jNet53lp+4W2qH0V
-         SRDhX+jnOCCqJnX+mEOtqZ3qJkX1F+AO3yzjNobYX9O1C8vTJepa4A/zwQlEAfSwwiic
-         x31aqxcMMy6xbQt2KA/5hWrK2rRKOTnQFNovbofuwsKoy44F0EqRUlx08zOaaT4lfz6m
-         i/UQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DunivYlBM09OvpHlQ/fZ4VaSvLTUVZavUuN04/JN/js=;
-        fh=srEG1v+5HjDYTGSdGCocX7+Sd0oSW2KIFslEvQu7wUA=;
-        b=SZWadJpIKHVwliySnjkmufSn5FGOsQUUXcIRPg4YWBYjeI21dzNO4oo4i+gn1v1a8C
-         YEfi48fCEpnWvxlYSX6Zo9n369n84FsNbsnC3E/+bCU47pwyfLm/eEaWzhimb2dQAXBe
-         6bVq2KWW9ziT+aFV2l0tZsDL1RxX6gzY2iWO5qrbuJjjSm5y2YWRNDgaO+dmcBCk/1IQ
-         iFoNB7dV24yxoJybbQN4F+2NoIzTdH7TF3onySTzeI0emC8J7gEQKxuiECerWSGwzSCk
-         dua1qdSufup80AFLRQ7i6vIdHK9B+7tHoWCxecBcvqQfOwXMcuDjsuDkqJP6ADSH4gwY
-         jaZg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcXzyU1h
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so129436c88.1
+        for <linux-block@vger.kernel.org>; Wed, 16 Dec 2026 21:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797476968; x=1798081768; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DunivYlBM09OvpHlQ/fZ4VaSvLTUVZavUuN04/JN/js=;
-        b=c7ugtD99voVRNUS89BeLGbS1keSciKCwCVr/1n90LC+JyrSzF3yn2bsUvMlvsOhvIn
-         5h9nyFsnVt6h+2XsiCRwbYftS+M4RC25arE6mZpaI6TUKvyRNCu2roDaCqajfKaNFgs0
-         gsjIPsVrIUpc8XKR29VZsPeylnqbs2o/ssV30PSbhYGryVzDI4tDJ11DVJdbuBAs8bSl
-         65nqUwIbM83s0JoY++yazRtLpluLTiPWeyX+vk/LcWQWWI9kH+Jg/0T5SPTBaXb18MQm
-         PNEq+gYdM9g1ohMI07da1V58+2f9sd1p/jMXcvK99u3QFwcRd3cy8MZNU54MHtjwaXu1
-         FJzQ==
+        d=gmail.com; s=20260707; t=1797485088; x=1798089888; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OzM8Lj2w+7t3T/YvJjBXxmdzDgXxiVua1duTNwT0HBA=;
+        b=qcXzyU1hA1E2yTBo1lvBi6bFoiT02HxsmlhrUeSzCKdgcfEc7XPtVLLam16Bj51fR8
+         f9peKoDY3awTrxHAUdIYdPkkWoDPlzvwZ8pgBnIe/z2OIBly2Q0wCQ8xseFOKtPBu4Hx
+         C9s9w6rsCenQGODpRgrAY0AFJUJiQzyVGzD9EAwpWdG8PF5P8vOxrIzI4S5LsvOtyecS
+         XDYy5hf4Xo3UuDH99JTta0uMKzj9bdi3hKu0N/8SVSibx8ZxIGCyjOJpD7EA0VBtwUou
+         RA+XTjIasGkg4MvvovRzAZ8PbabZUfkOLum39RQPDzATrf6MU5X6RIgHZNg/tRcbiL5D
+         ZWfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797476968; x=1798081768;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DunivYlBM09OvpHlQ/fZ4VaSvLTUVZavUuN04/JN/js=;
-        b=BddGbOYrOMefgJe0+jFveDlT1wD1mbtDf6DN12T1MO8r3xsLPdA8JmPmTIr3Z0cMpz
-         jbAE6hZY55rkcE8/JGjBVuKqZ6z5yrUJ+qiDwdfmvkXHFy24wy8jWDsoOC4A/VIM6vd/
-         fFqOqKRfU0mE3qc99j8vGof7hCbE/HR5vnbkL/cPoElAV4zvVZN363a2YtqYy74zpDo3
-         sUdag/AD62KDMA/c2S80cSIFJvPTyI1OY8av8GOTkO/qnAoYsBam45EQ2nx01y4bDEUN
-         f3vKcnHJctbwKqu8G4rwgXc3XHW9hYzhL+6XRRsCMkd/Mco9oMd6hxivH+63N2H3ksw6
-         cQpg==
-X-Forwarded-Encrypted: i=1; AL+hErH4fgCsRLCD/fYxmA2hdvs2YWHkGYj7XaiyMSqpljbWSMtHLWoOkejUazr9uASsSuPF/sbKJYLyEESIAA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcp8YyzIJk/MALKr2DtdncBl5fguGzY/sNd8r+QPcWW8omvsAA
-	qbe2h9NoL6H736+reN3Q3EBg8sAuLktjXHIUWgOc5cWrPVN2dGNdH4vbXB6H+eoCFhONsFfFC75
-	vZHXVtDYZ3JGqeL3okQMok2YG+psiHkGmJh3MCF2X
-X-Gm-Gg: AZFdTZc32AUT9/YzHQ76irmrKwDzYnuGAuXk99nb82N4t5XH1yxEBS9jdrlCHTRqgnO
-	hAiSuFQp5EUzA7UBZAy3Cc5MwQckmITLS15Gi8ZucRy7g9nCamY7gu5XnHVh1rpX+h2APYfR1xt
-	AD4hcb4FHHWlGR0TjXlQ6XhYywTFnxu5H2x5TSK5N85hTvpPoek0JMJRxBy9teRosTEcccQ9v2r
-	cCckAyWXEYav8n8C9LzG5u66AqayBI0d7k58IggtSzC3po9cxq56K92N+EYe2a3DojC3QiD8tiS
-	zwYkjyC4WhbsVtyJavTIYDbuT0SaAG+Z26tnpIE3N9i1fhg7Veinmc6+oXbJt+ISot0YrzKIXVs
-	5XP3LLaYm7w98Hlru5N7Vivcvb+6Wb9Aji9OBNOk5KVAIhE4wLTjh3Xnr
-X-Received: by 2002:a05:6808:1a28:b0:573:bf91:b218 with SMTP id
- 5614622812f47-5826f2a764cmr315908b6e.2.1797476968484; Wed, 16 Dec 2026
- 19:09:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797485088; x=1798089888;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OzM8Lj2w+7t3T/YvJjBXxmdzDgXxiVua1duTNwT0HBA=;
+        b=zd1Ixdi8PQNDMDZ1al3ng2Fej2vsvrbgVWE3dYb90L51VtT4mCHxgyrpX8NJq1EIOx
+         +PvJSlGab0UHBZqb/xCBSXXvJUlrjVxTj8ffxmzHq2mz4c6pw1bA0S60CMe8OKKIQv7j
+         1p/TKWBanpFY+mbBHth8XUqspsgkVBnYN/QFN+N1iIMwXnrUYQdy/w0TXYQ39XoTUz8G
+         JUzr3Rzu+8ZbUZHsSq8GnvyrAgKkZ/wgUjYHm2rWrOUOFsEJskMDAfMaod1ea5mc7iVk
+         t78yTGb6+XS3ALqCjKg3U5n1o5Bw3PMcAI5Y5arfeyCmNYIGsU3uKPq4du0pKjo7I3r9
+         gELA==
+X-Forwarded-Encrypted: i=1; AL+hErE1At6Mf8LUMjYSGmkJlhDP2ER8NZlyHG729//jfLcDo3xGLJeKCWCysa1y4HgH1WUWky3pShH2p/aIhg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGliiiOVzXI9BsQJSFfQ3xSaRsjUSe8xvAcnh5vS2EIKGyF2QDv
+	/oRA5XCqYXo7L0aKIZ6jOGNmqd0mJ59LtN/6CmTe7W9X7kME++8fI1IB
+X-Gm-Gg: AZFdTZcX8Y8wkPlVD+XU63+hRGfqoO2rvV4zUjc63/h74+S0DsgL11e8U+Zx03FlPto
+	VU9tMmo8A4+GKo8rRHcEzk0SYbSJMbD1Zu3o1PtS1/OEJtKHaFpMdWex0NP8M9J9+tDTGlruetj
+	s1iETfOpP/AnOz3JKXlltflYiXdOQqgl399O3+FvOjeP+kjEYIh9W5JByG7/FjehyAajtlhVT+m
+	vxvuoRqiXA28srhte62IzFG4FNR0VTu9/JDXTkvo7WUj3L++zoFbl9ivouAJAKz5iJK2aCYCkAE
+	L/FfLn6j51eTOjMseQQ/ZSUVbyDGUgT2RasPV/HvJ855NrzS135zgIBAaTdzLfSsjoHgj2pkurN
+	iCJCj6Hm7irKDK92dy+vegNxVSu+cd0dkiB9qV1wbAwKg0wr4pf1+bDlaxpv56XCyFgD8/zPly8
+	/cCzj7XSX6Oi0Hy0qGEv/aja+9xjBTzHBNoBw/7UVWqCkjDI8L0qhZ7reG3Oc5lycNy+tyX5ycB
+	tvEby1uKCa5uuAkUtarKCgpC9Lg9AZWYM5CQ83AhuXzy6xR4YbM3joYK4br7YtK1dBVSgnzsvGF
+	3zZZLUZGT/s++npd35VdjJ4Dga9Jb01ToyJLazmosbgkAHVeadkVD2bBtowaJw==
+X-Received: by 2002:a05:701b:54:10b0:1bb:4ee3:95d2 with SMTP id a92af1059eb24-1bc0948e6e6mr704629c88.21.1797485087841;
+        Wed, 16 Dec 2026 21:24:47 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm15636140c88.13.2026.12.16.21.24.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 21:24:47 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	Brian Geffon <bgeffon@google.com>,
+	Richard Chang <richardycc@google.com>,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] zram: fix bitmap size truncation for large backing devices
+Date: Thu, 17 Dec 2026 13:24:42 +0800
+Message-ID: <20261217052442.223608-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,51 +100,99 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216061803.397-1-dangyuyan0427@gmail.com> <DNMIBLXD904I.U8A1UQQ92SQU@linbit.com>
-In-Reply-To: <DNMIBLXD904I.U8A1UQQ92SQU@linbit.com>
-From: yy d <dangyuyan0427@gmail.com>
-Date: Thu, 17 Dec 2026 11:09:13 +0800
-X-Gm-Features: Aa3M54rqWTPZv41W_WfJCrYjlDdsvn2RYR7bLdabJA1tn1OA8nN8eAHjO0PGn_U
-Message-ID: <CADCevRYxDzpgnnq=AENpYnuxkdPpfKU+TGnKx24PYUJza6Xpyg@mail.gmail.com>
-Subject: Re: [PATCH next v2] drbd: fix peer_device conf and rs_plan_s memory
- leak in drbd_create_device()
-To: =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: philipp.reisner@linbit.com, lars.ellenberg@linbit.com, axboe@kernel.dk, 
-	drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-done
+backing_dev_store() computes the size of the writeback bitmap in an
+unsigned int, but keeps the full page count in zram->nr_pages, which
+zram_reserve_bdev_block() later passes to find_next_zero_bit().
 
-Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com> =E4=BA=8E2026=
-=E5=B9=B412=E6=9C=8817=E6=97=A5=E5=91=A8=E5=9B=9B 06:23=E5=86=99=E9=81=93=
-=EF=BC=9A
->
-> On Wed Dec 16, 2026 at 7:18 AM CET, Yuyan Dang wrote:
-> > In drbd_create_device(), create_peer_device() allocates a default
-> > peer_device->conf (32 bytes) and peer_device->rs_plan_s (128 bytes via
-> > adjust_resync_fifo()) inside drbd_create_peer_device_default_config().
-> >
-> > Tested on linux-next (next-20261211), corresponding to the DRBD 9 rewor=
-k
-> > series ("[PATCH v6 15/21] drbd: rework module core for DRBD 9 transport
-> > and multi-peer", Message-ID:
-> > 20261211175147.688458-16-christoph.boehmwalder@linbit.com).
-> >
-> > Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
->
-> Thanks for the patch. This should really have a "Fixes" tag for the
-> mentioned commit (and also the netlink commit, since it fixes something
-> there too).
->
-> Fixes: 0375d719bbc3 ("drbd: rework module core for DRBD 9 transport and m=
-ulti-peer")
-> Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
->
-> Otherwise, the fix looks correct.
->
-> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
->
-> Thanks,
-> Christoph
+With 4 KiB pages, a backing device of about 128 TiB or more needs a
+bitmap of 4 GiB or more, so bitmap_sz wraps and a much smaller bitmap
+can be allocated.  Once the bits that fit in the allocation are used
+up, find_next_zero_bit() scans past its end and set_bit() can then
+write there.  With a 128 TiB + 1 MiB null_blk device as the backing
+device the bitmap is 32 bytes, and writing back 2048 pages triggers:
+
+  BUG: KASAN: slab-out-of-bounds in _find_next_zero_bit+0xe4/0x110
+  Read of size 8 at addr ffff8880100871a0 by task zram_bitmap_tes/310
+  Call Trace:
+   _find_next_zero_bit+0xe4/0x110
+   zram_writeback_slots+0x5e0/0xee0
+   writeback_store+0x785/0xdf0
+   dev_attr_store+0x58/0x80
+   ...
+  The buggy address is located 0 bytes to the right of
+   allocated 32-byte region [ffff888010087180, ffff8880100871a0)
+
+On 32-bit, BITS_TO_LONGS(nr_pages) itself overflows when nr_pages is
+above ULONG_MAX - 31, for example with a 16 TiB - 4 KiB backing device,
+and the computed size is 0.  When the size is 0 (also a 128 TiB device
+on 64-bit), kvzalloc() returns ZERO_SIZE_PTR, which is accepted as the
+bitmap and dereferenced on writeback.
+
+Compute the size in 64-bit arithmetic and keep it in a size_t.  On
+64-bit such a bitmap exceeds INT_MAX, which kvmalloc() refuses with a
+WARN_ON_ONCE().  The size depends only on the backing device chosen by
+the administrator, so pass __GFP_NOWARN and let the store fail with
+-ENOMEM when the bitmap cannot be allocated.  This also removes the
+warning already hit by devices between 64 TiB and 128 TiB, whose
+bitmap size fits in an unsigned int but exceeds INT_MAX.
+
+Fixes: 1363d4662a0d ("zram: add free space management in backing device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
+---
+Tested on mainline db76e4b3b62c (v7.4-rc7+), before and after this
+patch, in QEMU.  Each case writes 8 MiB to zram0 and writes back pages
+0-2047.
+
+x86_64 with KASAN, null_blk devices created through configfs:
+
+  backing device         before                       after
+  64 MiB, memory_backed  writeback, read-back match   same
+  4 TiB                  writeback of 2048 pages      same
+  64 TiB + 1 MiB         -ENOMEM, WARN in kvmalloc    -ENOMEM, no warning
+  128 TiB                GPF on ZERO_SIZE_PTR bitmap  -ENOMEM, no warning
+  128 TiB + 1 MiB        KASAN slab-out-of-bounds     -ENOMEM, no warning
+
+i386, loop devices on sparse tmpfs files:
+
+  64 MiB                 writeback, read-back match   same
+  16 TiB - 4 KiB         NULL dereference at 0x10     -ENOMEM, no warning
+
+The (u64) cast does not change the x86_64 code of backing_dev_store().
+The patch also applies to mm-stable and mm-unstable, on top of "zram:
+fix quadratic writeback bitmap search", with line offsets only.
+
+ drivers/block/zram/zram_drv.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index ab064c84b092..743234176b9a 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -729,7 +729,7 @@ static ssize_t backing_dev_store(struct device *dev,
+ 	size_t sz;
+ 	struct file *backing_dev = NULL;
+ 	struct inode *inode;
+-	unsigned int bitmap_sz;
++	size_t bitmap_sz;
+ 	unsigned long nr_pages, *bitmap = NULL;
+ 	int err;
+ 	struct zram *zram = dev_to_zram(dev);
+@@ -773,8 +773,8 @@ static ssize_t backing_dev_store(struct device *dev,
+ 		goto out;
+ 	}
+ 
+-	bitmap_sz = BITS_TO_LONGS(nr_pages) * sizeof(long);
+-	bitmap = kvzalloc(bitmap_sz, GFP_KERNEL);
++	bitmap_sz = BITS_TO_LONGS((u64)nr_pages) * sizeof(long);
++	bitmap = kvzalloc(bitmap_sz, GFP_KERNEL | __GFP_NOWARN);
+ 	if (!bitmap) {
+ 		err = -ENOMEM;
+ 		goto out;
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
+
