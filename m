@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540840;
-	b=oAuFG6+uQpXX+aXPcuKGrfIMIOL7aAxGuNqEsoY3p2j5Gu+8pR0A5LJbki2uPIWA2NkL
-	 DCvvXRuMGfrlNqGCa6JZc7gdv89hth6u4ylRgxET7hsgrhkmnUPIEiZ94Xsuf9Yx8onGG
-	 b2P0ywohJCQXB34fXNwb00WNzl73tIRcStOqRDaeYVgpLhqJpIvp2xaC4ifbZef/xvbJg
-	 CyR8nSzO49jb5rf7I+8DGiX6M1Tx+Xa6hoJQUJQ3etrc+nYm7F0h4v4C7iYjcYzdypYUy
-	 M/FZMa1lvoX2tIJxEq9Rf6AwoVl9SZDOQyEOzraoBaGC6jGeXv2mx+kz4SfbWzUqpKw==
+	t=1797540844;
+	b=xYNyqvqJKOMrnZmh55SeVB7FZdYOsHTGkcQ4o1BiK7K7cZYQDi3d0eKxoY9mi69Vuih9
+	 QKnVGwaX/AYebl8sCjUlYqS2Z88GI+FQ4G/DB16EBMPu4RKqqSJpNrTQngDHHmNzvGFlg
+	 aobmu9Oy5h5pqNWiY8hf5wlAO1niRYi+3BNbOmVGsurONJKO1/YYiT1l3T+FBwSefUHUL
+	 picpdPX3aFVVAUfx7tqL+Ahd4YoB/PQ2m2R5iqXNFPFsGF8j6+TXdJiVA/NB9faH+4m2/
+	 noE/K8oEd2cMPiMpHEFLXwjnzNIP+jUEnSk+2RI8NinGl8z/n0NjBqIBfrn3wWREM8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=pQtSgVanWAn7m6/TFmKQ8qF0QRG/Qa0hh4uzBHzKDxg=;
-	b=p/B3UqsDAEHNXKgryURWYLGJelY1AcIjXVrdFBwSRhgTOYDO+u2QQC4DkZ37XQGZ9f0P
-	 9jBS7qXQ1CYm98crLb6a3BtRsTKpEatw/AgHDjrgIm8C5iNYQpyLY+dNTn1PPNbb3NOOc
-	 Of7JT0xYAj6DxM40JE31s6bDRfVV23DShzy/v4csBmK3V2AAnEM9+i8c6FQVOlqwim7QE
-	 Rp33q5gGVF/FZwsRtSul7VM7hx/5J699AxmwzHQS6XDhU2V79VFoiJiu2CGCdHgicNqTt
-	 rDd3CDcIjTdQgNXQ/t3sX+w2Z3wRGPIwVYJnX2Ex7/73WW3F8xqiwsISvpc+0LZyJfA==
+	bh=jEutzmphB8ZuLodX+FETAE5i8QyjIp2dg4rtXvLxL00=;
+	b=s7sY1NTWgnojOm85QJAU90fPhk0n91OghUwQqilXH7+dqMcMNHBB9fglO1k4+5wlTJ39
+	 ENtPNN0TsJ8IEstZ7P3s0A5cJel3BB0Q6hr3RqwFzELdVVZ39hYbnfU1+CDsPTauVgBEI
+	 5jy5qECLXXuOMY+s+98UKyb2bphNUQlEHhcfApOFJLDIWKvNkWPq6GsVMicrFqlyJpC3t
+	 k0ZftEALmx5xRzZX3Euvgot5kguHx7v8f7nTxT+YzYsK1iK6R9xwr5K7seaV2ATIc6r7E
+	 IgRF5W6JkVp0LeDF+XAKAZ9/pkKCySxsm9TJeU1O24Gpdog8G2wwVeFUHkO4CKaVVbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Eyajkmg4;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=oGLCdM0C;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DEFD606A31D
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 20:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DEFD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FBC606A31D
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 20:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FBC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Eyajkmg4
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=oGLCdM0C
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jr3136w1MzlfhPN;
-	Thu, 17 Dec 2026 20:53:59 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jr3175Rrvzlgqqp;
+	Thu, 17 Dec 2026 20:54:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797540832; x=1800132833; bh=pQtSg
-	VanWAn7m6/TFmKQ8qF0QRG/Qa0hh4uzBHzKDxg=; b=Eyajkmg4tnif9+bIwySfe
-	nwYJo5kVdIGRCkaS674c7zlcF724w19znIX/DFtV7LzlGTCMesXiMxLAcaS91cFI
-	IX+bRl+thYcDkrZMOJH1SiX6G27p/aWoWKvnWYCwiiAOn5T7l2aWNddvo4+A6qpk
-	rcT3BmQ4Ny3ajS3VjCMCV2Rqjy68t5gHtJjv8/BNOWM5kXdu2nxKOtdZ8FurcE5V
-	dovqdSAEPgr5Liu2jARxfZTXmwAm5yhHk3gV3lQBX/37oaAtJ8m+9AKNxyee1xBO
-	cOBQgKcXlnTKK6D/J+50Te3uLB2jb0tJh3yxoepXS0TkrURhLFUKaE74tar9avtM
-	g==
+	:received:received; s=mr01; t=1797540832; x=1800132833; bh=jEutz
+	mphB8ZuLodX+FETAE5i8QyjIp2dg4rtXvLxL00=; b=oGLCdM0CD9BrpYcMPz1Nh
+	EEaUPYyRUOeMjJ+q1VCND6y7gRdy05fI17sJpGhMMlbysNvbup/kDpsEp6coFBeU
+	j8I9OudowpnSmIDDAHhfnMs+J0BFIf58iZV3jvfyJ1RgqImhs++9kDe5E3SzI76B
+	zh395e4TGJFzeYOzzufAt4fFD4Ac2FgO1SisAdt8aqF/5HXtCimePmDU2a+28kpY
+	dCpJq36xYXhEW1yda7dKA99ZPg1k8M+obUplEOY58L/HAyJVOA6CzVBeBMRWyDjJ
+	yWz9QIDS4dBPy9ZqubD8mFKsp/ykxzKdR+uIbofg5s/w3iFfUE3LjD1Wo92EBtpB
+	w==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id lsZUF5RUH6mE; Thu, 17 Dec 2026 20:53:52 +0000 (UTC)
+ id Jj1VpuNX4Zyc; Thu, 17 Dec 2026 20:53:52 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jr30w4L7Wzlfvpy;
-	Thu, 17 Dec 2026 20:53:52 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jr30v3VRLzlfpMf;
+	Thu, 17 Dec 2026 20:53:51 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -65,12 +65,18 @@ Cc: linux-block@vger.kernel.org,
 	Christoph Hellwig <hch@infradead.org>,
 	John Garry <john.garry@linux.dev>,
 	Bart Van Assche <bvanassche@acm.org>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Tao Cui <cuitao@kylinos.cn>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
 	"Martin K. Petersen" <mkp@kernel.org>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Subject: [PATCH 2/8] scsi: core: Protect concurrent q->disk readers with RCU
-Date: Thu, 17 Dec 2026 12:53:14 -0800
-Message-ID: <1af5bcd203b33ce78da77a7e55826609bb25188a.1797540420.git.bvanassche@acm.org>
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 1/8] block: Protect core q->disk readers and defer freeing disk->random
+Date: Thu, 17 Dec 2026 12:53:13 -0800
+Message-ID: <9546ef64636de5b98a1fb14d9f4859d7e6c0c960.1797540420.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 In-Reply-To: <cover.1797540420.git.bvanassche@acm.org>
 References: <cover.1797540420.git.bvanassche@acm.org>
@@ -85,205 +91,258 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-For shared request_queues (such as SCSI sd/sr with sg/bsg), passthrough
-requests, command logging, and completions can access req->q->disk
-concurrently with disk_release() clearing q->disk and tearing down the
-gendisk.
+On shared request_queues, passthrough requests, block tracepoints, and
+error logging can read q->disk concurrently with probe-abort
+disk_release() clearing q->disk and dropping disk->part0.  In
+particular, freeing disk->random in disk_release() before clearing
+q->disk and before an RCU grace period exposes concurrent completions
+calling add_disk_randomness() to use-after-free.
 
-Protect q->disk readers in scsi_end_request(), scsi_logging.c
-(scmd_name(), scmd_format_header(), and scsi_print_sense()), and
-scmd_dbg() (compiled directly to sdev_dbg() when dynamic/debug printing
-is disabled) using rcu_read_lock() and READ_ONCE().
+Defer freeing disk->random until bdev_free_inode() after the RCU grace
+period, add a blk_queue_disk_devt() helper reading READ_ONCE(q->disk)
+with RCU_LOCKDEP_WARN() for block tracepoints and
+blk_add_trace_rq_remap(), protect passthrough and error-logging q->disk
+readers in block/blk-mq.c (blk_rq_disk_name() and
+blk_insert_cloned_request()) with rcu_read_lock() + READ_ONCE(), and guar=
+d
+blk_rq_map_bio_alloc() with rcu_read_lock() + READ_ONCE() while checking
+GD_OWNS_QUEUE or GD_ADDED before attaching disk->part0 so GD_OWNS_QUEUE
+callers keep bio->bi_bdev before device_add_disk() while shared-queue
+probe aborts do not attach an unreferenced disk->part0.
 
 Fixes: f3fa33acca9f ("block: remove the ->rq_disk field in struct request=
 ")
+Fixes: d0d1d522316e ("blk-map: provide the bdev to bio if one exists")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/scsi/scsi_lib.c     |  7 ++++--
- drivers/scsi/scsi_logging.c | 45 +++++++++++++++++++++++++++----------
- include/scsi/scsi_device.h  | 25 ++++++++++++++++++---
- 3 files changed, 60 insertions(+), 17 deletions(-)
+ block/bdev.c                 |  9 ++++++---
+ block/blk-map.c              | 11 ++++++++++-
+ block/blk-mq.c               | 29 ++++++++++++++++++++++++++---
+ block/genhd.c                |  1 -
+ include/linux/blkdev.h       |  9 +++++++++
+ include/trace/events/block.h | 12 ++++++------
+ kernel/trace/blktrace.c      |  2 +-
+ 7 files changed, 58 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
-index 3d9ef83d3d10..8eee09dad78f 100644
---- a/drivers/scsi/scsi_lib.c
-+++ b/drivers/scsi/scsi_lib.c
-@@ -671,8 +671,11 @@ static bool scsi_end_request(struct request *req, bl=
-k_status_t error,
- 	if (blk_update_request(req, error, bytes))
- 		return true;
+diff --git a/block/bdev.c b/block/bdev.c
+index c9a3d7832c42..d711972b0102 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -441,9 +441,12 @@ static void bdev_free_inode(struct inode *inode)
+ 	security_bdev_free(bdev);
 =20
--	if (q->limits.features & BLK_FEAT_ADD_RANDOM)
--		add_disk_randomness(req->q->disk);
-+	if (q->limits.features & BLK_FEAT_ADD_RANDOM) {
-+		rcu_read_lock();
-+		add_disk_randomness(READ_ONCE(req->q->disk));
-+		rcu_read_unlock();
-+	}
+ 	if (!bdev_is_partition(bdev)) {
+-		if (bdev->bd_disk && bdev->bd_disk->bdi)
+-			bdi_put(bdev->bd_disk->bdi);
+-		kfree(bdev->bd_disk);
++		if (bdev->bd_disk) {
++			if (bdev->bd_disk->bdi)
++				bdi_put(bdev->bd_disk->bdi);
++			kfree(bdev->bd_disk->random);
++			kfree(bdev->bd_disk);
++		}
+ 	}
 =20
- 	WARN_ON_ONCE(!blk_rq_is_passthrough(req) &&
- 		     !(cmd->flags & SCMD_INITIALIZED));
-diff --git a/drivers/scsi/scsi_logging.c b/drivers/scsi/scsi_logging.c
-index 0a9a2f7c1966..1f944e61b9b2 100644
---- a/drivers/scsi/scsi_logging.c
-+++ b/drivers/scsi/scsi_logging.c
-@@ -8,6 +8,7 @@
-=20
- #include <linux/kernel.h>
- #include <linux/atomic.h>
+ 	if (MAJOR(bdev->bd_dev) =3D=3D BLOCK_EXT_MAJOR)
+diff --git a/block/blk-map.c b/block/blk-map.c
+index 7369aba74771..5e6f03c5093f 100644
+--- a/block/blk-map.c
++++ b/block/blk-map.c
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/bio.h>
+ #include <linux/blkdev.h>
 +#include <linux/rcupdate.h>
+ #include <linux/uio.h>
 =20
- #include <scsi/scsi.h>
- #include <scsi/scsi_cmnd.h>
-@@ -29,10 +30,12 @@ static void scsi_log_release_buffer(char *bufptr)
- static inline const char *scmd_name(struct scsi_cmnd *scmd)
+ #include "blk.h"
+@@ -45,9 +46,17 @@ static inline void blk_mq_map_bio_put(struct bio *bio)
+ static struct bio *blk_rq_map_bio_alloc(struct request *rq,
+ 		unsigned int nr_vecs, gfp_t gfp_mask)
  {
- 	const struct request *rq =3D scsi_cmd_to_rq(scmd);
-+	const struct gendisk *disk;
+-	struct block_device *bdev =3D rq->q->disk ? rq->q->disk->part0 : NULL;
++	struct block_device *bdev =3D NULL;
++	struct gendisk *disk;
+ 	struct bio *bio;
 =20
--	if (!rq->q || !rq->q->disk)
-+	if (!rq->q)
- 		return NULL;
--	return rq->q->disk->disk_name;
++	rcu_read_lock();
 +	disk =3D READ_ONCE(rq->q->disk);
-+	return disk ? disk->disk_name : NULL;
++	if (disk && (test_bit(GD_OWNS_QUEUE, &disk->state) ||
++		     test_bit(GD_ADDED, &disk->state)))
++		bdev =3D disk->part0;
++	rcu_read_unlock();
++
+ 	bio =3D bio_alloc_bioset(bdev, nr_vecs, rq->cmd_flags, gfp_mask,
+ 				&fs_bio_set);
+ 	if (!bio)
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index e6b2a4bc0926..d0d8a778df89 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -916,10 +916,23 @@ void blk_mq_free_plug_rqs(struct blk_plug *plug)
+ 		blk_mq_free_request(rq);
  }
 =20
- static size_t sdev_format_header(char *logbuf, size_t logbuf_len,
-@@ -53,6 +56,18 @@ static size_t sdev_format_header(char *logbuf, size_t =
-logbuf_len,
- 	return off;
- }
-=20
-+static size_t scmd_format_header(char *logbuf, size_t logbuf_len,
-+				 struct scsi_cmnd *scmd)
++static void blk_rq_disk_name(const struct request *rq, char *buf, size_t=
+ size)
 +{
-+	size_t off;
++	struct gendisk *disk;
 +
 +	rcu_read_lock();
-+	off =3D sdev_format_header(logbuf, logbuf_len, scmd_name(scmd),
-+				 scsi_cmd_to_rq(scmd)->tag);
++	disk =3D READ_ONCE(rq->q->disk);
++	strscpy(buf, disk ? disk->disk_name : "?", size);
 +	rcu_read_unlock();
-+	return off;
 +}
 +
- void sdev_prefix_printk(const char *level, const struct scsi_device *sde=
-v,
- 			const char *name, const char *fmt, ...)
+ void blk_dump_rq_flags(struct request *rq, char *msg)
  {
-@@ -93,8 +108,7 @@ void scmd_printk(const char *level, struct scsi_cmnd *=
-scmd, const char *fmt,
- 	logbuf =3D scsi_log_reserve_buffer(&logbuf_len);
- 	if (!logbuf)
- 		return;
--	off =3D sdev_format_header(logbuf, logbuf_len, scmd_name(scmd),
--				 scsi_cmd_to_rq(scmd)->tag);
-+	off =3D scmd_format_header(logbuf, logbuf_len, scmd);
- 	if (off < logbuf_len) {
- 		va_start(args, fmt);
- 		off +=3D vscnprintf(logbuf + off, logbuf_len - off, fmt, args);
-@@ -187,8 +201,7 @@ void scsi_print_command(struct scsi_cmnd *cmd)
- 	if (!logbuf)
- 		return;
-=20
--	off =3D sdev_format_header(logbuf, logbuf_len,
--				 scmd_name(cmd), scsi_cmd_to_rq(cmd)->tag);
-+	off =3D scmd_format_header(logbuf, logbuf_len, cmd);
- 	if (off >=3D logbuf_len)
- 		goto out_printk;
- 	off +=3D scnprintf(logbuf + off, logbuf_len - off, "CDB: ");
-@@ -208,9 +221,7 @@ void scsi_print_command(struct scsi_cmnd *cmd)
- 		for (k =3D 0; k < cmd->cmd_len; k +=3D 16) {
- 			size_t linelen =3D min(cmd->cmd_len - k, 16);
-=20
--			off =3D sdev_format_header(logbuf, logbuf_len,
--						 scmd_name(cmd),
--						 scsi_cmd_to_rq(cmd)->tag);
-+			off =3D scmd_format_header(logbuf, logbuf_len, cmd);
- 			if (!WARN_ON(off > logbuf_len - 58)) {
- 				off +=3D scnprintf(logbuf + off, logbuf_len - off,
- 						 "CDB[%02x]: ", k);
-@@ -375,7 +386,18 @@ EXPORT_SYMBOL(__scsi_print_sense);
- /* Normalize and print sense buffer in SCSI command */
- void scsi_print_sense(struct scsi_cmnd *cmd)
- {
--	scsi_log_print_sense(cmd->device, scmd_name(cmd),
 +	char disk_name[DISK_NAME_LEN];
-+	const char *name;
++
++	blk_rq_disk_name(rq, disk_name, sizeof(disk_name));
+ 	printk(KERN_INFO "%s: dev %s: flags=3D%llx\n", msg,
+-		rq->q->disk ? rq->q->disk->disk_name : "?",
++		disk_name,
+ 		(__force unsigned long long) rq->cmd_flags);
+=20
+ 	printk(KERN_INFO "  sector %llu, nr/cnr %u/%u\n",
+@@ -943,11 +956,14 @@ static void blk_account_io_completion(struct reques=
+t *req, unsigned int bytes)
+=20
+ static void blk_print_req_error(struct request *req, blk_status_t status=
+)
+ {
++	char disk_name[DISK_NAME_LEN];
++
++	blk_rq_disk_name(req, disk_name, sizeof(disk_name));
+ 	printk_ratelimited(KERN_ERR
+ 		"%s error, dev %s, sector %llu op 0x%x:(%s) flags 0x%x "
+ 		"phys_seg %u prio class %u\n",
+ 		blk_status_to_str(status),
+-		req->q->disk ? req->q->disk->disk_name : "?",
++		disk_name,
+ 		blk_rq_pos(req), (__force u32)req_op(req),
+ 		blk_op_str(req_op(req)),
+ 		(__force u32)(req->cmd_flags & ~REQ_OP_MASK),
+@@ -3368,8 +3384,15 @@ blk_status_t blk_insert_cloned_request(struct requ=
+est *rq)
+ 		}
+ 	}
+=20
+-	if (q->disk && should_fail_request(q->disk->part0, blk_rq_bytes(rq)))
++	struct gendisk *disk;
 +
 +	rcu_read_lock();
-+	name =3D scmd_name(cmd);
-+	if (name)
-+		strscpy(disk_name, name, sizeof(disk_name));
-+	else
-+		disk_name[0] =3D '\0';
++	disk =3D READ_ONCE(q->disk);
++	if (disk && should_fail_request(disk->part0, blk_rq_bytes(rq))) {
++		rcu_read_unlock();
+ 		return BLK_STS_IOERR;
++	}
 +	rcu_read_unlock();
-+
-+	scsi_log_print_sense(cmd->device, disk_name[0] ? disk_name : NULL,
- 			     scsi_cmd_to_rq(cmd)->tag, cmd->sense_buffer,
- 			     SCSI_SENSE_BUFFERSIZE);
+=20
+ 	ret =3D blk_crypto_rq_get_keyslot(rq);
+ 	if (ret !=3D BLK_STS_OK)
+diff --git a/block/genhd.c b/block/genhd.c
+index b1a5c69fa1b5..abf76bc53864 100644
+--- a/block/genhd.c
++++ b/block/genhd.c
+@@ -1314,7 +1314,6 @@ static void disk_release(struct device *dev)
+ 	bioset_exit(&disk->bio_split);
+=20
+ 	disk_release_events(disk);
+-	kfree(disk->random);
+ 	disk_release_zone_resources(disk);
+ 	xa_destroy(&disk->part_tbl);
+=20
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 43cc675f2450..f14aa97211ee 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -741,6 +741,15 @@ static inline bool queue_is_mq(struct request_queue =
+*q)
+ 	return q->mq_ops;
  }
-@@ -393,8 +415,7 @@ void scsi_print_result(struct scsi_cmnd *cmd, const c=
-har *msg, int disposition)
- 	if (!logbuf)
- 		return;
 =20
--	off =3D sdev_format_header(logbuf, logbuf_len, scmd_name(cmd),
--				 scsi_cmd_to_rq(cmd)->tag);
-+	off =3D scmd_format_header(logbuf, logbuf_len, cmd);
++static inline dev_t blk_queue_disk_devt(const struct request_queue *q)
++{
++	struct gendisk *disk =3D READ_ONCE(q->disk);
++
++	RCU_LOCKDEP_WARN(!rcu_read_lock_any_held(),
++			 "suspicious q->disk read without RCU lock");
++	return disk ? disk_devt(disk) : 0;
++}
++
+ #ifdef CONFIG_PM
+ static inline enum rpm_status queue_rpm_status(struct request_queue *q)
+ {
+diff --git a/include/trace/events/block.h b/include/trace/events/block.h
+index bc55e4893331..c15ba7e82753 100644
+--- a/include/trace/events/block.h
++++ b/include/trace/events/block.h
+@@ -96,7 +96,7 @@ TRACE_EVENT(block_rq_requeue,
+ 	),
 =20
- 	if (off >=3D logbuf_len)
- 		goto out_printk;
-diff --git a/include/scsi/scsi_device.h b/include/scsi/scsi_device.h
-index e6fd6bc30644..2ad0c0ea5f7b 100644
---- a/include/scsi/scsi_device.h
-+++ b/include/scsi/scsi_device.h
-@@ -3,6 +3,7 @@
- #define _SCSI_SCSI_DEVICE_H
+ 	TP_fast_assign(
+-		__entry->dev	   =3D rq->q->disk ? disk_devt(rq->q->disk) : 0;
++		__entry->dev	   =3D blk_queue_disk_devt(rq->q);
+ 		__entry->sector    =3D blk_rq_trace_sector(rq);
+ 		__entry->nr_sector =3D blk_rq_trace_nr_sectors(rq);
+ 		__entry->ioprio    =3D req_get_ioprio(rq);
+@@ -132,7 +132,7 @@ DECLARE_EVENT_CLASS(block_rq_completion,
+ 	),
 =20
- #include <linux/list.h>
-+#include <linux/rcupdate.h>
- #include <linux/spinlock.h>
- #include <linux/workqueue.h>
- #include <linux/blk-mq.h>
-@@ -323,16 +324,34 @@ sdev_prefix_printk(const char *, const struct scsi_=
-device *, const char *,
- __printf(3, 4) void scmd_printk(const char *, struct scsi_cmnd *, const =
-char *,
- 				...);
+ 	TP_fast_assign(
+-		__entry->dev	   =3D rq->q->disk ? disk_devt(rq->q->disk) : 0;
++		__entry->dev	   =3D blk_queue_disk_devt(rq->q);
+ 		__entry->sector    =3D blk_rq_pos(rq);
+ 		__entry->nr_sector =3D nr_bytes >> 9;
+ 		__entry->error     =3D blk_status_to_errno(error);
+@@ -205,7 +205,7 @@ DECLARE_EVENT_CLASS(block_rq,
+ 	),
 =20
-+#if defined(CONFIG_DYNAMIC_DEBUG) || \
-+	(defined(CONFIG_DYNAMIC_DEBUG_CORE) && defined(DYNAMIC_DEBUG_MODULE)) |=
-| \
-+	defined(DEBUG)
- #define scmd_dbg(scmd, fmt, a...)					\
- 	do {								\
- 		struct request *__rq =3D scsi_cmd_to_rq((scmd));		\
-+		struct request_queue *__q =3D __rq->q;			\
-+		struct gendisk *__disk;					\
- 									\
--		if (__rq->q->disk)					\
-+		rcu_read_lock();					\
-+		__disk =3D READ_ONCE(__q->disk);				\
-+		if (__disk) {						\
-+			char __name[DISK_NAME_LEN];			\
-+									\
-+			strscpy(__name, __disk->disk_name,		\
-+				sizeof(__name));			\
-+			rcu_read_unlock();				\
- 			sdev_dbg((scmd)->device, "[%s] " fmt,		\
--				 __rq->q->disk->disk_name, ##a);	\
--		else							\
-+				 __name, ##a);				\
-+		} else {						\
-+			rcu_read_unlock();				\
- 			sdev_dbg((scmd)->device, fmt, ##a);		\
-+		}							\
- 	} while (0)
-+#else
-+#define scmd_dbg(scmd, fmt, a...)					\
-+	sdev_dbg((scmd)->device, fmt, ##a)
-+#endif
+ 	TP_fast_assign(
+-		__entry->dev	   =3D rq->q->disk ? disk_devt(rq->q->disk) : 0;
++		__entry->dev	   =3D blk_queue_disk_devt(rq->q);
+ 		__entry->sector    =3D blk_rq_trace_sector(rq);
+ 		__entry->nr_sector =3D blk_rq_trace_nr_sectors(rq);
+ 		__entry->bytes     =3D blk_rq_bytes(rq);
+@@ -257,7 +257,7 @@ TRACE_EVENT(block_rq_tag_wait,
+ 	),
 =20
- enum scsi_target_state {
- 	STARGET_CREATED =3D 1,
+ 	TP_fast_assign(
+-		__entry->dev		=3D q->disk ? disk_devt(q->disk) : 0;
++		__entry->dev		=3D blk_queue_disk_devt(q);
+ 		__entry->hctx_id	=3D hctx->queue_num;
+ 		__entry->is_sched_tag	=3D is_sched_tag;
+ 		__entry->is_reserved	=3D alloc_flags & BLK_MQ_REQ_RESERVED;
+@@ -668,7 +668,7 @@ TRACE_EVENT(block_rq_remap,
+ 	),
+=20
+ 	TP_fast_assign(
+-		__entry->dev		=3D disk_devt(rq->q->disk);
++		__entry->dev		=3D blk_queue_disk_devt(rq->q);
+ 		__entry->sector		=3D blk_rq_pos(rq);
+ 		__entry->nr_sector	=3D blk_rq_sectors(rq);
+ 		__entry->old_dev	=3D dev;
+@@ -740,7 +740,7 @@ DECLARE_EVENT_CLASS(block_zwplug,
+ 	),
+=20
+ 	TP_fast_assign(
+-		__entry->dev		=3D disk_devt(q->disk);
++		__entry->dev		=3D blk_queue_disk_devt(q);
+ 		__entry->zno		=3D zno;
+ 		__entry->sector		=3D sector;
+ 		__entry->nr_sectors	=3D nr_sectors;
+diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
+index 36dead7ece4d..e7acdaf33f85 100644
+--- a/kernel/trace/blktrace.c
++++ b/kernel/trace/blktrace.c
+@@ -1310,7 +1310,7 @@ static void blk_add_trace_rq_remap(void *ignore, st=
+ruct request *rq, dev_t dev,
+ 	}
+=20
+ 	r.device_from =3D cpu_to_be32(dev);
+-	r.device_to   =3D cpu_to_be32(disk_devt(rq->q->disk));
++	r.device_to   =3D cpu_to_be32(blk_queue_disk_devt(rq->q));
+ 	r.sector_from =3D cpu_to_be64(from);
+=20
+ 	__blk_add_trace(bt, blk_rq_pos(rq), blk_rq_bytes(rq),
