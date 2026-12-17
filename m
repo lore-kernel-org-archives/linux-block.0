@@ -1,85 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513218;
-	b=YxVCMqeTu8Jm54TFIDClUfV3Df7Wb48iQyQWi+W1mZWLvryq3Tdt0qY9s+eEOqiSSQnJ
-	 HsawQt99fY9H3RimOWkL3KFQCzAjzvYJjJJglVej3LahJ2wwrgexFVJuxQUzWyQaaQ/3r
-	 E7vJjYap808MvNV5sixZ6Gu9w2aDVaobDc0nL3oRFn29qgTTzEi9FAwVHiAwost81rV0Z
-	 7/ULHjliEEkeCeeFd8+Z4TOKsOwjrYXXwZ6/uqhoxbh7fhUDBmfgwrYWWxHUrXnzEdBSn
-	 y8GGbq041RyJ16RyTbBs1LphLpXgY9vxd/s12Sm5sERDHMRntJC+ItnkbpEh9rVbTag==
+	t=1797515288;
+	b=44ss+1PqPLKV6351EjEyST+TjfpLU9oMSVJKsVDJIVherIPPNl+3IF16msos3bzE/5TN
+	 xo7feGmtcpmFxFatA9q/crWaF++13ihB5jyrXtp4AhqqG9btkCyQTafcwbZ4E0lmgwNUE
+	 RU7wiO0mK183fgu3oYD15/CxLn+2+ShVSQWSEbxfSXd++cYv+dyylSEVG0xV3gpqZzyeO
+	 K/DSqjyB25up0JtvjXsmbgX4x3/SapRoI+xlrkJj8w1u0bl0LfidQWVBUf2EZnOr9pDbg
+	 QPZhA+/7PgaiTq2/T21nVd9cekO/NI1OE/NAybTLzHWe9KF0INOa3xRWr/kN5vwgkkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=ZSDFhUPExUaG9IpbzcYaCak8jMDesWT42N+DeH8kVk8=;
-	b=cO1uj11mHj1FM3o49zxv7KGBuhnt5kkHk+FO6N7j8kWgcRfHv0sEJlPv3ZHgFSAdp+Mk
-	 l+EwAlI74xEue1zUGd40G6/daIFMv/Wf0/zmTQ+bpfYkFoYl1f08mTVjo46EcLDWLcw1G
-	 ccbU5nIAg49K/7kkBGOSgVkZDSX/7P/HXGr0oXGqhnT8v3c3s2pwmqJ7k8GjJek8J0vuh
-	 t0b3HUC/MEaFZty7i8/IMP4XbOisRKX6ucYzmcMvWYX7o9kyDWT3uCOg+aVaiy8vK0wOT
-	 JG+npxql9QdE1vNBMZ7K5PhaMK2MXvNIfAEUjvkaBBbuSsNwC/xfoKQzjpRggmVh3eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515288;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=Ch7h/M4H6CPEGES5+8f021HbZhK/tJHMzaQ/fZX/gd8=;
+	b=XMTaLOTjKw2p3yskjQiF7XJhv7IBI3tIWb7EBEtEXLN4o4aVjVuEoq7Rt2xXbKlMMS7d
+	 JcEKIz+WHRW00N/+KPlTLEc6MgtAcKmN9PvNbxWoC6eHEL50+HcYoap5lEJ5wPV7Pgmse
+	 us4Wlbnb1WUwoyBt2SMZSJ8bERaxo/mvMhpUYlDCV4Vep+eDP2un3iaPo6NjsbC2FmvUj
+	 Rkqy7n2H3s38wlCs2J5qjUvMWDGyvOBEApgf8YAcWvIg3t8nZwsWwwIibd4ydBqUDh+m6
+	 4LOU7Lx1fArAAD0uM+Vrz9Z3nrN/AWenJN+W40t26HJd5kvdlVt/adHXqWvBd2MgxAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b="cEs0/PXq";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="GMQk/oC7";
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257FE606A32C
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 13:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 257FE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 977BF606A323;
+	Thu, 17 Dec 2026 13:48:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 977BF606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=cEs0/PXq
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so7838525e9.1
-        for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 05:13:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797513215; x=1798118015; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZSDFhUPExUaG9IpbzcYaCak8jMDesWT42N+DeH8kVk8=;
-        b=cEs0/PXqsWemqZjmJvoJwD8Kx/+XUftXgEm/0vTnMOm57v8ZZXTNPz7CRh/vCPLRmz
-         msG7ougUk2W7IY6Y87jrN7hpj5xpRoUNWM8kmB/ct6NhlMAdzhd9SX1YZu3UD+h9Zb6Z
-         Ms1OMCUdm0RdSvVr45YP6/PAJeMgWwPAdFOmR1h5hVetAlKNKT4uPbYz9+w2C6Jd74EF
-         x8IlR3OdPOkRmrxuxjkv1SlcVNUIw50dpB7m2+i/LLlFJLnNgsLdFmkNJ3CApnCWAJ94
-         12SCVNrepWJrjZWqcPs8Pn13MzLcGnPO2Lpj8ZvICMp2zB9hPqP0eaHYiUhsrA2Oh7GR
-         Hy+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513215; x=1798118015;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZSDFhUPExUaG9IpbzcYaCak8jMDesWT42N+DeH8kVk8=;
-        b=Vi+ug3Mv7Ux21Ch9FHSMBWiRZn7TNOybAk6NoJ38pAA02uj/7RBJOQGs1/acqCuCCV
-         O3Sm+aJRXH+MEyvXmPFkdWHOR66d60KK/Kyfj/g/jYA12pmORUNyFQ97r1bYuHeXSWIK
-         EIz8nscOZ7tQ5RC4gR1NJ2wO2/MDFOlbfHIyGdHVsuUaIo1+dkoe14D9e1jbEPBbssqu
-         zsP6w+O7RglGOTIVQBq9UwxHfDKo30FBBWqd+sKLFtFrleopnPbmW+O74tNhE59IsfT+
-         5n45WJ4ORYxHFw2L/nW2iwUt5nn7CvtS7KnfahhR3WgpFDhsIjnrfYJCmH6fg0pnRRm3
-         c6bA==
-X-Forwarded-Encrypted: i=1; AL+hErGSLUmtVP28KreMQ1hH0Zl3C5S8L6l1ckLPzjpRk7LKh1/48VTe8c8+VlAXbj87r+ZZIJe0enCqLxtpjg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbaw/xwelnD/MuVcgHkAGZ8W6xBpGzPDRyOjhzN17YBm0IRo6T
-	466vDKGT00cVXBPAFECWifbZM1t7ftaVgth4ajeEqBBYj5Mz95DAX8PglHnp0jK7TZ8=
-X-Gm-Gg: AZFdTZdt2LDa+iyfNtsqxnaHglsnUai0oC9ZixfUv4l2XLqe4/OrbCmvxJ5Wpjye7EW
-	oF18O7guUY9kBh73xBVHo1qb6Ex4Dy6XjGE/XsQZm3simBy5WiX0s+ih5/sj/XycP0Rw9zWQAEL
-	rJhHBaRclUB94/Ft7Mvd0A7ei20jeWyGI7WEhW8ygRJLokU3fYLGROrN/VI30Mvi4UR4jbGvpAi
-	YhkEgxxKMGgRG9frjP3jyOveEh5Zmgvd+eVxFWfJjtOTRs6ejIGvMZcIe4DbxuWs21Ov0vpQlZ7
-	1UdjP3c8jpsfT5IIC/V4eD7jpsIetp3tAfWMZUjXt+GprWaveaV8+KNt+0xSEWJ2uOjDoJ5xavJ
-	QH1x5RgiJjVvfltzRBnSNHYFNBsZeK4+/Cab9XGKjewJTbsH04ZHlUdyGNYYvNZv5HLLJSc7oZA
-	UrGbs5LeEXHLluKkcd19UOjxUkQ9rU4jIwmMeoAkwzonfETizJGchZBrt797iB5RAziLpQDqCo4
-	172lws1RcljLR7dDtbDDO7f9DRl9+tLGa75CkAAsMwODB6+yhvhwt1AY2SCip1enkiVOEt9ItUd
-	woUXxQGnx+E/kqDtkXeEkyOBjK1atOdk9uipobufPWSu3g71ZYMYS2l1wi7SPrn+3s4Jnn88SNq
-	vXF3MgtT81HK5Ll75iA==
-X-Received: by 2002:a05:600c:474a:b0:4bc:36c7:7882 with SMTP id 5b1f17b1804b1-4bd9e0ce4a2mr33690755e9.21.1797513214951;
-        Thu, 17 Dec 2026 05:13:34 -0800 (PST)
-Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1d61sm174037515e9.7.2026.12.17.05.13.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:13:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=GMQk/oC7
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jqsYL54s8z5B1KQ;
+	Thu, 17 Dec 2026 21:47:50 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797515270;
+	bh=Ch7h/M4H6CPEGES5+8f021HbZhK/tJHMzaQ/fZX/gd8=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=GMQk/oC7Oujyn8oh4BmRdCMz5HRGEfe2lXYkg3oq1ocoWeclB9u0HcG/qwKUaC4AX
+	 mHwXIRn1twm54+uXRUoxNljQerx2ockOzUhpV0M2Zal9R6B6zBrJrWDlKeMY8bCjPy
+	 0ia704Zh1AHyodRUGZoNyTwYBbCGvpvrFwPHRxuy1PslMk6K4ClBd1Sep7u3wtlVeT
+	 14ZwGwBz8M/YFkQeL9avJWIiRMNxjbFZDtnnF2Miop9rohjsoB/viigDVykIFxb4Nq
+	 yyJNei+wr14/oDTl4VNi0QUGXfIIxoINrl24EAfJJxcsbberOLM9qOEEob1bXcaUL3
+	 ekSuh+G7XPJJg==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl2.zte.com.cn with SMTP id 6BHDljKX042374;
+	Thu, 17 Dec 2026 21:47:45 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 17 Dec 2026 21:47:47 +0800 (CST)
+X-Zmail-TransId: 2afa6b23e803bda-29602
+X-Mailer: Zmail v1.0
+Message-ID: <20261217214747544QwIQ_gK0yjn5Qu29N27ER@zte.com.cn>
+In-Reply-To: <ayKTzIMKpln-n-dD@fedora-laptop>
+References: 202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn,20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn,ayKTzIMKpln-n-dD@fedora-laptop
+Date: Thu, 17 Dec 2026 21:47:47 +0800 (CST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -89,73 +73,43 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 14:13:33 +0100
-Message-Id: <DNN196H354X1.QDHRCUUFCCFA@linbit.com>
-Cc: <drbd-dev@lists.linux.dev>, <linux-block@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] drbd: shut down remaining device timers on teardown
-From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
- <christoph.boehmwalder@linbit.com>
-To: <luob87709@gmail.com>, <philipp.reisner@linbit.com>,
- <lars.ellenberg@linbit.com>, <christoph.boehmwalder@linbit.com>,
- <axboe@kernel.dk>
-X-Mailer: aerc 0.22.0
-References: <20261207073845.508-1-luob87709@gmail.com>
-In-Reply-To: <20261207073845.508-1-luob87709@gmail.com>
+From: <shao.mingyin@zte.com.cn>
+To: <tom.leiming@gmail.com>
+Cc: <axboe@kernel.dk>, <linux-block@vger.kernel.org>, <shuah@kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSCAxLzJdIHVibGs6IGNhbmNlbCBjb21tYW5kcyBsZWZ0IHBlbmRpbmcgZHVyaW5nIHJlY292ZXJ5?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BHDljKX042374
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Thu, 17 Dec 2026 21:47:50 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B23E806.000/4jqsYL54s8z5B1KQ
 
-On Mon Dec 7, 2026 at 8:38 AM CET, Bin Luo via B4 Relay wrote:
-> From: Bin Luo <luob87709@gmail.com>
+Hi Ming,
 
-[...]
-
-> Fixes: b411b3637fa7 ("The DRBD driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
->  drivers/block/drbd/drbd_main.c |  2 ++
->  drivers/block/drbd/drbd_nl.c   | 10 ++++++++++
->  2 files changed, 12 insertions(+)
+> Both are real, I can reproduce them with the test in patch 2.
 >
-> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
-n.c
-> index 111111111111..222222222222 100644
+> But they have one cause, the same as the late COMMIT fixed by
+> b79225a8965f: QUIESCE_DEV scans while ublk server still owns requests.
+> ublk_wait_for_idle_io() should prevent that, and it never waits:
+> blk_mq_tagset_busy_iter() only walks started requests, and
+> ublk_count_busy_req() only counts the ones which are not started.
+>
+> So I'd rather fix the wait, instead of manipulating io->flags in
+> ->queue_rq() code path, which is too fragile to go.
 
-What's going on with this patch? Obviously, it doesn't apply.
-Please resend a proper patch, thanks.
+Thanks for the review and the detailed analysis.
 
-> --- a/drivers/block/drbd/drbd_main.c
-> +++ b/drivers/block/drbd/drbd_main.c
-> @@ -2163,6 +2163,8 @@ void drbd_destroy_device(struct kref *kref)
-> =20
->  	timer_shutdown_sync(&device->request_timer);
->  	timer_shutdown_sync(&device->start_resync_timer);
-> +	timer_shutdown_sync(&device->resync_timer);
-> +	timer_shutdown_sync(&device->md_sync_timer);
-> =20
->  	/* paranoia asserts */
->  	D_ASSERT(device, device->open_cnt =3D=3D 0);
-> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-> index 333333333333..444444444444 100644
-> --- a/drivers/block/drbd/drbd_nl.c
-> +++ b/drivers/block/drbd/drbd_nl.c
-> @@ -4486,6 +4486,16 @@ static enum drbd_ret_code adm_del_minor(struct drb=
-d_device *device)
->  		_drbd_request_state(device, NS(conn, C_WF_REPORT_PARAMS),
->  				    CS_VERBOSE + CS_WAIT_COMPLETE);
-> =20
-> +		/*
-> +		 * Stop all device timers before flushing sender_work so a
-> +		 * firing timer (notably resync_timer) cannot queue device
-> +		 * work onto connection->sender_work after the flush.
-> +		 */
-> +		timer_shutdown_sync(&device->request_timer);
-> +		timer_shutdown_sync(&device->start_resync_timer);
-> +		timer_shutdown_sync(&device->resync_timer);
-> +		timer_shutdown_sync(&device->md_sync_timer);
-> +
->  		/* If the state engine hasn't stopped the sender thread yet, we
->  		 * need to flush the sender work queue before generating the
->  		 * DESTROY events here. */
+Agreed. I'll fix the wait and cancel from the drained state as you
+suggested, instead of touching io->flags in ->queue_rq(), and follow the
+rest of your four points. One drain case needs a small refinement for a
+committed request still held by a buffer reference; I'll cover it in the
+next version.
 
+I'll send the reworked two-patch follow-up shortly.
+
+Thanks,
+Shao
