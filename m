@@ -1,78 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525328;
-	b=CGQOH9WNGYIv5xS89WQ4MruqoSzSuCSbOUbPriXcvoYdu+VlsgtfthWecc+tENP8gMtC
-	 fdIv4/tqzU+n4OCvf0UVdP7+VeY2RsmwLFVmMPTCx5NZfP7KjCkI2xGQk+p+K0VAB10AM
-	 P+NA+lRUfSJ4/5KHNLW2fdHLrF2itQQCTXE7y3gsITxnxpLDmhfjZjLxu6jwyrtuDJXIE
-	 qoyHfx+4pSBXAEXD0lnfE4tF2iwTHXdGEnomSNclMO9rJPS0NYeY7113km7XZlb1MuAdv
-	 Vgc70r6NSdMR7zNFYSBSaz+luwfRqgVNekLLaMkH+WLHGXSAxmrS/FrR0fB4Qh7WNVQ==
+	t=1797525580;
+	b=wqjHitWusdFPhPK6ZviOLBUUg/e0IGcSR9GJQaGmTN6pKXbX9HZdlNTfGHdOSYIROpFx
+	 BCGQFeA1Sy+N0v2QC7Q0wSaBwl4jcn7Q79DbkssjoX0MkOfMl6qYMin1ctm2AxkQOqzVr
+	 qg5rEBt5FDvHgphPaED21IxIJdnQ0uRuyqo09xsjMbEwiGdUUZ9tHVAEDMQBTZhY8fgZu
+	 pV0xnPWZ3k1yJgzu56q+00AAohqqB+pz7/5DiuVwSa7HqzlhT41hodRJnSpATHai9PYeR
+	 JAfs+kFnCKzLIliPq2EWF/ynw9uAXfemLt9LN6OP1Mh3eCFy4/fPQsrau2oKYQAM9Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525328;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=F+ajQ/JX52y3YPODUNcocnrKF3J6d+XjQkv6rjGd+cI=;
-	b=UWABSY1bHOCZsp2v9Qn7DpZe4n8cHBY6F4Um/Lh0pFKL15NQRuPvKSIbc4LgQJCUuub5
-	 j+sz4bQh4DPAyRnTJ6uG4b/qH4INYt06+17wMY8Lsewuld3uHUfQMdEDrDVh2rPBOfF+o
-	 6iECNPaNM6wTkfnuhOW0fhXmCZSJCyF2g5HCE6e10J5tta7C3POz5RdNhNSCRWtiaynbo
-	 ewa9JS5o6G1PBQvdlmmOBL9LSZhYuPfxNPCnOj4W8K2W8Bci/rVR6AQ7f7T4LH2DuB8jG
-	 fXbbTy8wA1nDtRsYSk9zl+vszoPWsdG0ARlpG6V6qEPbIoy9TPVls728fIMA4N6pgtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525580;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=3rts7EpXmr4fYZhcF/N+ZCAxF0eid7KIyJNY7u79iRY=;
+	b=mGYI2oRWI0TUusEDcmeFl/CWrpRYymXF7gbZ5xDoysEE5E0etrTIo5TBTqo7Y/SWyf1/
+	 mljq9r5Zc6UK+MzK95nVpmkAeJplAzQMypTbJgKWB1OAons+XflUIaYYoGLCDUYvfygmE
+	 zTJUr5CAdy+KIspajDJdQh+ZcQberbKiK9+/5MMF9ijYsPRXxps+K6KGKxhlzwZ1+kSSg
+	 3dr4tE57esP6096H40c+24CxkKcCwYlzHJ39F0b3xqzN3ZyC+TcaWPxNNssGs8e+Ck4hl
+	 yQ1BvNcgeW0HfffZQuuqogQulBcPcFoyDJgZ68jIlq2vDppdAbeu6wWNALV9oI3yqdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RVcX0fp3;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=AE0UwS06;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18289606A31D
-	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18289606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819C6606A329
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 16:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 819C6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RVcX0fp3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797525327;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=F+ajQ/JX52y3YPODUNcocnrKF3J6d+XjQkv6rjGd+cI=;
-	b=RVcX0fp30rcmp5QFo4HvEMwPQA06zX4nM+NJxYgADp6DkIrbBMBm2ycCl56LgpSvc1q7sH
-	uQxJlhX0kq0gA0x5FgtBMIIhHAjhvZOW1Qcbu30d9IAEe6Nlwtkj3hFqTC4QsnMlB3ZmzW
-	2yBkqzFyrJuq8SiXH9OTZHM15KskzsU=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-458-OAIsdVQsOb6iZPfpOzeEWg-1; Thu,
- 17 Dec 2026 16:35:22 +0000
-X-MC-Unique: OAIsdVQsOb6iZPfpOzeEWg-1
-X-Mimecast-MFC-AGG-ID: OAIsdVQsOb6iZPfpOzeEWg_1797525320
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0729719560BE;
-	Thu, 17 Dec 2026 16:35:20 +0000 (UTC)
-Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C41AC30000E7;
-	Thu, 17 Dec 2026 16:35:18 +0000 (UTC)
-Date: Thu, 17 Dec 2026 11:35:17 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the
- virtqueues
-Message-ID: <20261217163517.GC18287@shajnocz.csb>
-References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=AE0UwS06
+Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHG1fbn3545094
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:39:38 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=3rts7EpXmr4fYZhcF/N+ZCAxF0eid7KIyJNY7
+	u79iRY=; b=AE0UwS060DBadyV4AyTBl+y10rK8BQE6a2ICtNIisQ4k4FrVe3XIT
+	TFqhYWq+7z5Uarxll3wYw+K5mshJlInGS+SkvaSg1xVVtRRkj87cN8CD8LwGh8kD
+	4pcsWoneHu9D+IDBxf/U6eft4/VeWY9cCNnw0cbIg1Djqc5f8ypw3oNLkeYb1Jpe
+	5N1qM19eR1S/ZACdqD98wDzU7UEi7QjXwFDkniM8x+9zcQ7a93KjdYs6aYjPKw6K
+	6yUgxLgjONmKoFfhPXIc7LigV1Ks1wS09ji8i3p9dFOr7mWhOAorxld6nfshDxcH
+	J3NDsZ+X5KrGhgL0rRc/b6P/ymcfkjrKw==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm5bxcb3y-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-block@vger.kernel.org>; Thu, 17 Dec 2026 08:39:38 -0800 (PST)
+Received: from twshared39890.34.frc3.facebook.com (2620:10d:c0a9:76::600c) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.58; Thu, 17 Dec 2026 16:39:38 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id 0F9E430D72FE2; Thu, 17 Dec 2026 08:24:16 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
+        <axboe@kernel.dk>, <hch@lst.de>, <mkp@kernel.org>
+CC: <anuj20.g@samsung.com>, <cachen@purestorage.com>, <joshi.k@samsung.com>,
+        Keith Busch <kbusch@kernel.org>
+Subject: [PATCH v2 08/11] block: limit user integrity size only for passthrough
+Date: Thu, 17 Dec 2026 08:24:10 -0800
+Message-ID: <20261217162413.3308252-9-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261217162413.3308252-1-kbusch@meta.com>
+References: <20261217162413.3308252-1-kbusch@meta.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -82,66 +80,71 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215180458.3089298-1-oss.patchbox@gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX2MZ9S6iszxQZ
+ V1S1HLkUHv45UEI8SbZGGDWUauNjmaKjUTpmE0jFaXKVuxDCkedpiEoo0YaqTjrR9HioyT4IGJA
+ 9U8PPaBTa2ZZNfFA0i4tV/mkxtGyc+s=
+X-Proofpoint-GUID: me-ogdsr1ONpg6iA0wp4za-gX_W6yLyE
+X-Authority-Analysis: v=2.4 cv=XPCl2ghE c=1 sm=1 tr=0 ts=6b24104a cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=4h92JMTCafKA-fb_NiOh:22 a=VwQbUJbxAAAA:8 a=zFMgGl8dmHi-n74vOxIA:9
+X-Proofpoint-ORIG-GUID: me-ogdsr1ONpg6iA0wp4za-gX_W6yLyE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NiBTYWx0ZWRfX4Nwc/gKl1Z6q
+ YOyUg3nqKtODGssyU5G8Fc5/HJE7xXOWShIBRhPa75xvydltML5caqc/JHGuxyF8xb9o7TK4t0V
+ LzUES4wBtksLt7mJcRBiSc3ehckzL/Owh5Afp/f4i7bQeKwC68xrE2Sri8RibLmCtA5e07AeEzK
+ olUFylxbAn5NWgYKY4EsIkntgVwQZAm98QW365l1vpUp0yKLmCj84fW2AEaKTbq5d9BxlhwNYBW
+ NU3k1JZqJO8glcwCRV9u7U+lYMJZ22zWstXPUVie2X9Otvf36TaAkHpGcm46SQiZVAqIH/ovpOh
+ RPWQyUO2mJ5bDsyLE7ZFDyXzlqEqLKgMUls+VndU7JiDM4aY0APq6dxR/JRlb2rNCVK2YAo8eMy
+ g+Zuxz/AUxPzlpOAu8OB8SdMkMSupisZxTtL6XrN3PG3dQedLfR/blktoBZcWgUWiQLPDjc9ssW
+ ITYQGYLtyTIAiBj3Ymw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 
-On Tue, Dec 15, 2026 at 06:03:59PM +0000, Yuho Choi wrote:
-> init_vq() initializes each queue's lock and records its virtqueue only
-> after virtio_find_vqs() returns, but the virtqueues are live inside it,
-> and vblk->vqs comes from kmalloc. A device that sends a used
-> notification that early (the spec forbids it before DRIVER_OK) makes
-> virtblk_done() take an uninitialized spinlock and pass a garbage
-> pointer to virtqueue_get_buf().
-> 
-> Initialize the locks before finding the virtqueues, and let
-> virtblk_done() use the virtqueue it is given.
-> 
-> Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per virtio-blk device")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> An LLM helped write and run this reproduction test.
-> 
-> Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
-> KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
-> change posts a used entry and raises the queue interrupt as soon as the
-> driver enables the queue. Without this patch the guest crashes in probe
-> (3/3 with one vCPU, and once more with two):
-> 
->   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000009: 0000 [#1] SMP KASAN PTI
->   RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
->   Call Trace:
->    <IRQ>
->    virtblk_done+0x199/0x2f0
->    vring_interrupt+0x204/0x560
->    ...
->    vp_modern_find_vqs+0x7f/0xd0
->    init_vq+0x425/0x8b0
->    virtblk_probe+0x464/0x1eb0
-> 
-> Here the stale vq pointer happened to be NULL. With the patch, the
-> driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
-> the guest keeps running (3/3, and with two vCPUs). Without the QEMU
-> change, both kernels read the disk normally. A W=1 build of the file
-> shows no warnings.
-> 
->  drivers/block/virtio_blk.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+From: Keith Busch <kbusch@kernel.org>
 
-This doesn't hurt as additional hardening or to avoid confusing LLMs
-that are looking for bugs, but note that the real fix is
-CONFIG_VIRTIO_HARDEN_NOTIFICATION. With that config option, used buffer
-notifications do not invoke vq callbacks until virtio_device_ready() has
-been called.
+The max_hw_sectors check on the integrity length only matters for
+passthrough, where the bio can't be split. Move it there so direct I/O
+can map integrity for bios larger than a single request.
 
-In an environment where this bug matters, build the kernel with
-CONFIG_VIRTIO_HARDEN_NOTIFICATION.
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+---
+ block/bio-integrity.c | 2 --
+ block/blk-integrity.c | 3 +++
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-Michael: Is it time to make CONFIG_VIRTIO_HARDEN_NOTIFICATION the
-default again? Commit c346dae4f3fbc ("virtio: disable notification
-hardening by default") indicated that not all drivers use
-virtio_device_ready() correctly yet, but that was 4 years ago.
+diff --git a/block/bio-integrity.c b/block/bio-integrity.c
+index 634b8beea71c8..9ad5785aa02a4 100644
+--- a/block/bio-integrity.c
++++ b/block/bio-integrity.c
+@@ -477,8 +477,6 @@ int bio_integrity_map_user(struct bio *bio, struct io=
+v_iter *iter)
+=20
+ 	if (bio_integrity(bio))
+ 		return -EINVAL;
+-	if (bytes >> SECTOR_SHIFT > queue_max_hw_sectors(q))
+-		return -E2BIG;
+=20
+ 	nr_vecs =3D iov_iter_npages(iter, BIO_MAX_VECS + 1);
+ 	if (nr_vecs > BIO_MAX_VECS)
+diff --git a/block/blk-integrity.c b/block/blk-integrity.c
+index 6e85f54ce4890..171f5c73f6803 100644
+--- a/block/blk-integrity.c
++++ b/block/blk-integrity.c
+@@ -88,6 +88,9 @@ int blk_rq_integrity_map_user(struct request *rq, void =
+__user *ubuf,
+ 	int ret;
+ 	struct iov_iter iter;
+=20
++	if (bytes >> SECTOR_SHIFT > queue_max_hw_sectors(rq->q))
++		return -E2BIG;
++
+ 	iov_iter_ubuf(&iter, rq_data_dir(rq), ubuf, bytes);
+ 	ret =3D bio_integrity_map_user(rq->bio, &iter);
+ 	if (ret)
+--=20
+2.52.1
 
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 
