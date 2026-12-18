@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583204;
-	b=doo2Vk9ySgc8dpBIncvUUzPWY6jAUZhMUGKeW77WJg3zYpvAlWM3k/im1L3Lno5eYWTF
-	 QZcz4RU0LIi6SOoObzS9jXjtVL1erpI5QI+hVxmJz9t4mtZHpE2ZGObUi3sDLULeyEcW+
-	 mKQSzHv/4/pzLFFVWNthhhX7BBrD5bYfHzNymEWz69AAL8wSOwSdg7hxD+44wVxwMHGo2
-	 uxw2hxEWt29pSStCUtjDqe/8+Lup5gg5lOj8e7lM1ThoG1jmxLOQVSPIivp8Z+FHnikMb
-	 yRDukf35ay2eAAmjjNi+jnPPm3ssKhtLlhJtSp530vNCXeJuQNwRv/62lhF5prgnElQ==
+	t=1797584185;
+	b=Jpt35kiNDZ0SoD83pIQ1gG5AwxS/uASGjn6XxHLQpDUsdwe04CpcPmsyiyf0wBKSSEg0
+	 44bqz816n2/o+0iSAOSKENjCNAT2ysUtdIKtStwIlyAdH2KLgk3OImgRoukgGFQNQHU5E
+	 hK3vCgrDK4XtZHEBCyhoWsRtmkozee/98Y3cuZI7h+A8QnwumpsPkWKju/UftAGj5O3bd
+	 lM7mwY9dA1JGVKKyPn9gWatImW9XhxCJQxRygnNYmeMFUd2fCFb5SNK7E9IR2/jCnup16
+	 9xVRlr051yaVmVorpqwBSR3XGaLC0aR42hj0fYmpFVt4hhJlo3BCB8rnbL4dZYibI5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583204;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uX1fiFCaaycdBTZozZ8tmYoH0dqBU5oy2HwDh2+SNlw=;
-	b=Wdj+NhzkZXMHfsrBoYch3yT2jZJTXMiFTeOefX3v1+9Myh0HYbt8aXINDUzoyHzqEhHs
-	 ata+Ls0XY7AOgYH6Ov9Cyky7b38uNhu9r7gLD7uYUvRE+3yxLke2D7PwmaXOw3BsJOZzb
-	 ehyZR+Qx752QeVo7XkmM6jnrW91NBmNzx6cMDv97nHhueoTrDuEw5D0tDbk6/ULOXJRh9
-	 Oj/9OJz2OsP+8B3Co0+8BR+j/ulGspQoK12OKRDefRQIvYtfgJMCeeJROnZHf99jIdmEK
-	 +NTEZjRak3e8yWysF0pF3Hxz6ADF+mVMsL5PnURBFikg4cSgjzT9uDebWRsbcLP2Idg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NsdcpNg/raaO0Kwm6S4QPvZigLnzAv+no0foZfftQIc=;
+	b=yB1QGT6Bka2IxmomId7ZuH4tAq3tN3jr8+nG6w8z3u5jsdHMEwgnRaMQsRZV92vJpVmM
+	 oyv94CuqtkYwvc++FvPH79tKnF/ZzZ3lpF4SeMWx2NtH5TUxU1pwpMCVzGUyHufdl5VU5
+	 igarOSQTNuLfHzHABRQDdzzDs3BWExZLaNv/WGgyd5kT5pxxsBewnOo+5K49JwJnPOZqH
+	 4I8oQJSW1C2pAgAumuU35mtx/xBmzsLyYHSzU1Xh2stNywpvnRb1NW53sWod+rvCbj6tB
+	 Z7xadfTraDpI0l71SRh8QpVBlzOCkZfac9u/uI4xRBVySLdp2kAX9LVLzqZh4lpNpKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82E7C606A683;
-	Fri, 18 Dec 2026 08:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E7C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jU70U9tc;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0E6606A32D
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 08:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE0E6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jU70U9tc
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d60183f9so1554703c88.1
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 00:56:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=uX1fiFCaay
-	cdBTZozZ8tmYoH0dqBU5oy2HwDh2+SNlw=; b=BnJG8ysPAn//ivaY0zL0IKqCYX
-	RmJuRJvgRgLDVgxiOQuEef9C3wXQosPhEnJow85y555MKqci7jtELhpn8EpRWc1L
-	y7BUnn0yPyWi1/Xj3Ag7ZBCOk0TX63rCIbOEQ0dilL8kPDnxWgmkhgIRFSa2HYwu
-	qdORQSDaone21x9tQ=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2409:8970:1073:2d9f:ada3:73bc:bdef:7644])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkA2OS5F8SRrElkJAA--.7246S2;
-	Fri, 18 Dec 2026 16:39:39 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: yukuai@fygo.io,
-	axboe@kernel.dk
-Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bvanassche@acm.org,
-	lucmiccio@gmail.com,
-	paolo.valente@linaro.org,
-	syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH v3] block, bfq: serialize debug stats with scheduler lock
-Date: Fri, 18 Dec 2026 16:39:10 +0800
-Message-Id: <20261218083910.590780-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797584184; x=1798188984; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NsdcpNg/raaO0Kwm6S4QPvZigLnzAv+no0foZfftQIc=;
+        b=jU70U9tcyzhDiIJKLACVvnoehjKbEwHoliuar0BxlcNlB8+OlCmfLz5mWnc5vuruhp
+         zS2EFChwAEMjpnrHFRASjNJKPKhfESgqDTN8asaHsMW023fo3foM46kbyhFmzQ6RGe92
+         lORYFcrvL87n836e3LnxxCqEicyqlXK21gqPEorEHCKTPfL5334XCSN9EwEUcVUTBnr4
+         J41Y2vJrlFHexxaxGfOe9ZqYBNUA/1ixVHJFPafpztDuEGSQchsP0OKT8xTPN53TrO0J
+         QCTxVbwsOU65ZEYJOC0ljEfc8sX/vlF/Tf21yNgGozeoPPeonlkUNU/uOLwbRSkiKZHP
+         1GEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797584184; x=1798188984;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NsdcpNg/raaO0Kwm6S4QPvZigLnzAv+no0foZfftQIc=;
+        b=1RC28jhzklRJqF5uFGh8cDuhC+fKYJ9JG7+2scVMGe5Cc78aTh35BJvk/hgfotmANv
+         zLNBCfflivnjB8Ipn1veDh8J+DyxpuGuOr2Z1YIDITEXxOKWCY5zwj3JeCISVFblzNjU
+         Dpdc8s+mNdX/oqnO+R3Zjb8Clcra2jurUfHE0sT42+EU4Uedush4np+qds9ZoZcbrn60
+         hQ4gUhRK5B4Bvp3HDlMnuRF/0iMd83K+m7/liKAMfoVF26Gf2nAQCKvI589PyjRPKTpX
+         imbXQ8Xx0Aii4RZL0UajIQGPBRtKYQ1JdTn5tvS5h2+SoBC8pTav/sU0PlPFHiJ4ub7c
+         cz1w==
+X-Forwarded-Encrypted: i=1; AL+hErENXazArXbhcOZmsJMezVnY2LdMknfvkJt0I2aBK6QIQ1EOgz3dmgEj/pQ7/QSD/2N56JduvQ6iKneXmA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfDb5vnV1ZmxKqYncqRsGeL6fCfBEl/dREfd1Dnj6+nwXIHV2Y
+	Oj5Tos/9CvJ6dpJHQ1vbSWXEGG7wDZ9Re93Mid2PK6JkDEJ3leslLUjC
+X-Gm-Gg: AZFdTZfi1voGLRM9/9POmmo9VhQDge5Ct33bqliUbsUYxEGHcdIHzbTCAYzkmBnlxLa
+	SdYEePkYw4TOIAE9kIY2Gvp+gpHmfn7gS4rFpEXMAOzM9Fcb7xIsk6jsRq/1/P+vQvv50x25JuG
+	ZGqL6UDQxKoKouOIqgeERVjm3Hx2D8jfp5MhGroPUVpQLO2C+Yvqb5D+by2Uq/jTnoLUX8jOHAu
+	CIbDOd+czszsZZg6Tq1XXrPN2Jmzow8QvqQxDkumS45tdZJPzSc1jw/xGaLJmHJLsa2MuBnlzAt
+	82x1BFnySNsmVaLIcOymbQTw8+gtQm1Ne4t48eGU2biT06gUDyvc/eVAYwDPbVHG2o4ASGSxizC
+	aKBpcXsNEOCdI8RzKqSrZ6mU6dnG0o+XsY0W/jD17nMBBe4Y+ctqIzqTHsBlOvgjK1i3RHBWkIr
+	M+JuYK9Z02hymjcd+isY+2gwDn7Q+JYc1xp8hbnfY8znOmvaO4SGTUdXeoJQVFJ8fYYOvk+H4YJ
+	36BtDndIW0xQ5+dcQEe0IRCqqQC7sgUny+Am8Vd10vn/q5F3KJ9K7EUQDJ+5hkXT+vBWfqgWony
+	YIoFNzc79SWcKjVtffRMqucDqDPbLkyPrjJ7Eohzksx78g==
+X-Received: by 2002:a05:701a:814a:20b0:1b7:7922:68b6 with SMTP id a92af1059eb24-1bc038ef9dfmr4000375c88.2.1797584183733;
+        Fri, 18 Dec 2026 00:56:23 -0800 (PST)
+Received: from jm-X870 ([2001:e60:317c:a815:aa44:709b:ef7c:4a8f])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm23928307c88.6.2026.12.18.00.56.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:56:23 -0800 (PST)
+From: Jaemyung Lee <ldc.jml@gmail.com>
+X-Google-Original-From: Jaemyung Lee <jaemyung.lee@samsung.com>
+To: lsf-pc@lists.linux-foundation.org
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
+	linux-scsi@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Avri Altman <avri.altman@wdc.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@iokpp.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Jiang Jianjun <jiangjianjun3@huawei.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Subject: [LSF/MM/BPF TOPIC] UFS driver architecture: defining block and SCSI boundaries
+Date: Fri, 18 Dec 2026 17:56:17 +0900
+Message-ID: <20261218085617.1492482-1-jaemyung.lee@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -62,188 +108,141 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkA2OS5F8SRrElkJAA--.7246S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3XF4rtr1rZr15CFWrWF1xXwb_yoWxJw1Upa
-	y3Ka1Iya10qr1YqF18Jw4UX3y3Kr4fC3srtrZ7K3y8JFs7trn3XF1vyr18ZFWfZr95urnr
-	XF1qq3ykuF4jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4
-	kS14v26r1q6r43MxkIecxEwVAC3wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
-	kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
-	6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07jfcTdUUUUU=
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgULEWsj9+GJzAAAsG
 
-bfq_insert_request() updates debug statistics after dropping bfqd->lock.
-The request may be dispatched and completed, and bfqq may be freed or moved
-before bfq_update_insert_stats() dereferences it. q->queue_lock does not
-serialize all BFQ state read by the helper: bfqq->entity.parent,
-bfqd->in_service_queue, and the group's state flags are protected by
-bfqd->lock.
+Hi all,
 
-Move both bfq_update_insert_stats() and bfq_update_dispatch_stats() back
-under bfqd->lock, and remove q->queue_lock from the helpers. Moving both
-together serializes their updates to the shared group flags and start-time
-fields. The helpers also read queue-to-group associations protected by
-bfqd->lock.
+Andreas and I would like to propose a Storage session on the subsystem
+boundaries of the Linux UFS driver.
 
-The helpers are only active with CONFIG_BFQ_CGROUP_DEBUG, so the longer
-critical sections affect debug-stat configurations only.
+The current UFS driver uses the SCSI mid-layer for normal I/O and parts of
+error handling and power management. At the same time, ufshcd directly
+manages UFSHCI queues, UFS task management, device commands, the UniPro link,
+controller errors, and much of the device and platform lifecycle.
 
-Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
-Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
-v3:
- - Move both debug-stat updates under bfqd->lock and remove q->queue_lock.
- - Drop v2's temporary reference-counting approach.
+Our initial RUFS RFC [1] explored a different boundary: a UFS host driver
+connected directly to blk-mq, while retaining the SCSI command, status, and
+sense semantics required by the UFS specification. The review asked whether
+this is a real architectural improvement or merely a second implementation
+of parts of SCSI.
 
-block/bfq-iosched.c | 59 ++++++++++++++---------------------------------------
- 1 file changed, 15 insertions(+), 44 deletions(-)
+The RFC did not establish a UFS feature that requires a separate driver, and
+we no longer use that claim as our rationale. This proposal is not motivated
+by non-standard data commands or bypassing the standards process. Our narrower
+motivation is that UFS error-handling and power-management policy is split
+between the SCSI mid-layer and ufshcd. Their interaction has repeatedly
+required deadlock and ordering fixes. For example:
 
-diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index b21ddba..1e5516f 100644
---- a/block/bfq-iosched.c
-+++ b/block/bfq-iosched.c
-@@ -5244,30 +5244,19 @@ exit:
- }
- 
- #ifdef CONFIG_BFQ_CGROUP_DEBUG
--static void bfq_update_dispatch_stats(struct request_queue *q,
-+static void bfq_update_dispatch_stats(struct bfq_data *bfqd,
- 				      struct request *rq,
- 				      struct bfq_queue *in_serv_queue,
- 				      bool idle_timer_disabled)
- {
- 	struct bfq_queue *bfqq = rq ? RQ_BFQQ(rq) : NULL;
- 
-+	lockdep_assert_held(&bfqd->lock);
-+
- 	if (!idle_timer_disabled && !bfqq)
- 		return;
- 
--	/*
--	 * rq and bfqq are guaranteed to exist until this function
--	 * ends, for the following reasons. First, rq can be
--	 * dispatched to the device, and then can be completed and
--	 * freed, only after this function ends. Second, rq cannot be
--	 * merged (and thus freed because of a merge) any longer,
--	 * because it has already started. Thus rq cannot be freed
--	 * before this function ends, and, since rq has a reference to
--	 * bfqq, the same guarantee holds for bfqq too.
--	 *
--	 * In addition, the following queue lock guarantees that
--	 * bfqq_group(bfqq) exists as well.
--	 */
--	spin_lock_irq(&q->queue_lock);
-+	/* bfqd->lock protects the group association and timing state used here. */
- 	if (idle_timer_disabled)
- 		/*
- 		 * Since the idle timer has been disabled,
-@@ -5286,10 +5275,9 @@ static void bfq_update_dispatch_stats(struct request_queue *q,
- 		bfqg_stats_set_start_empty_time(bfqg);
- 		bfqg_stats_update_io_remove(bfqg, rq->cmd_flags);
- 	}
--	spin_unlock_irq(&q->queue_lock);
- }
- #else
--static inline void bfq_update_dispatch_stats(struct request_queue *q,
-+static inline void bfq_update_dispatch_stats(struct bfq_data *bfqd,
- 					     struct request *rq,
- 					     struct bfq_queue *in_serv_queue,
- 					     bool idle_timer_disabled) {}
-@@ -5313,10 +5301,10 @@ static struct request *bfq_dispatch_request(struct blk_mq_hw_ctx *hctx)
- 			waiting_rq && !bfq_bfqq_wait_request(in_serv_queue);
- 	}
- 
-+	bfq_update_dispatch_stats(bfqd, rq,
-+				  idle_timer_disabled ? in_serv_queue : NULL,
-+				  idle_timer_disabled);
- 	spin_unlock_irq(&bfqd->lock);
--	bfq_update_dispatch_stats(hctx->queue, rq,
--			idle_timer_disabled ? in_serv_queue : NULL,
--				idle_timer_disabled);
- 
- 	return rq;
- }
-@@ -6201,32 +6189,23 @@ static bool __bfq_insert_request(struct bfq_data *bfqd, struct request *rq)
- }
- 
- #ifdef CONFIG_BFQ_CGROUP_DEBUG
--static void bfq_update_insert_stats(struct request_queue *q,
-+static void bfq_update_insert_stats(struct bfq_data *bfqd,
- 				    struct bfq_queue *bfqq,
- 				    bool idle_timer_disabled,
- 				    blk_opf_t cmd_flags)
- {
-+	lockdep_assert_held(&bfqd->lock);
-+
- 	if (!bfqq)
- 		return;
- 
--	/*
--	 * bfqq still exists, because it can disappear only after
--	 * either it is merged with another queue, or the process it
--	 * is associated with exits. But both actions must be taken by
--	 * the same process currently executing this flow of
--	 * instructions.
--	 *
--	 * In addition, the following queue lock guarantees that
--	 * bfqq_group(bfqq) exists as well.
--	 */
--	spin_lock_irq(&q->queue_lock);
-+	/* bfqd->lock protects the group association and timing state used here. */
- 	bfqg_stats_update_io_add(bfqq_group(bfqq), bfqq, cmd_flags);
- 	if (idle_timer_disabled)
- 		bfqg_stats_update_idle_time(bfqq_group(bfqq));
--	spin_unlock_irq(&q->queue_lock);
- }
- #else
--static inline void bfq_update_insert_stats(struct request_queue *q,
-+static inline void bfq_update_insert_stats(struct bfq_data *bfqd,
- 					   struct bfq_queue *bfqq,
- 					   bool idle_timer_disabled,
- 					   blk_opf_t cmd_flags) {}
-@@ -6241,7 +6220,6 @@ static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct request *rq,
- 	struct bfq_data *bfqd = q->elevator->elevator_data;
- 	struct bfq_queue *bfqq;
- 	bool idle_timer_disabled = false;
--	blk_opf_t cmd_flags;
- 	LIST_HEAD(free);
- 
- #ifdef CONFIG_BFQ_GROUP_IOSCHED
-@@ -6278,16 +6256,9 @@ static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct request *rq,
- 		}
- 	}
- 
--	/*
--	 * Cache cmd_flags before releasing scheduler lock, because rq
--	 * may disappear afterwards (for example, because of a request
--	 * merge).
--	 */
--	cmd_flags = rq->cmd_flags;
-+	bfq_update_insert_stats(bfqd, bfqq, idle_timer_disabled,
-+				rq->cmd_flags);
- 	spin_unlock_irq(&bfqd->lock);
--
--	bfq_update_insert_stats(q, bfqq, idle_timer_disabled,
--				cmd_flags);
- }
- 
- static void bfq_insert_requests(struct blk_mq_hw_ctx *hctx,
--- 
-2.34.1
+- 88b099006d83 [2] reverted running UFS recovery as the SCSI
+  eh_strategy_handler. SCSI EH blocked the PM requests on which UFS recovery
+  was waiting, and the handler also left shost->eh_cmd_q unprocessed.
 
+- 7029e2151a7c [3] fixed a system-suspend deadlock: suspend held host_sem
+  while waiting for START STOP UNIT, SCSI EH blocked that command in
+  SHOST_RECOVERY, and UFS recovery waited for host_sem.
+
+- 01d5e237b339 [4] fixed a resume-path failure where SCSI EH restored the
+  device after START STOP UNIT timed out, but the command retry still failed
+  because the host remained in SHOST_RECOVERY.
+
+The latter two fixes handle PM command timeouts in the UFS timeout path
+instead of in the generic SCSI EH path.
+
+The in-SCSI alternative is a complete UFS eh_strategy_handler, as used by
+libata and libsas. Such a handler must own every failed command, retry or
+finish it, and leave the SCSI EH state consistent. It would still retain
+the SCSI EH thread, host-wide request blocking, scsi_cmnd ownership,
+the SCSI PM/device hierarchy, and the need to order EH against PM requests.
+
+The proposed per-device SCSI EH work [5], which proposes recovery of one
+device without immediately blocking the whole host, is also relevant.
+We would like to compare this approach with a UFS host control domain
+attached directly to blk-mq.
+
+Since the RFC, we have studied the SCSI-UFS paths in more detail and extended
+the prototype [6] with error handling. Our position is that one UFS host
+control domain should own request and controller-event recovery, while blk-mq
+continues to own request allocation, tags, quiescing, requeueing, and final
+completion. RUFS reorganizes recovery processes into Task, Logical Unit, and
+Host/controller scopes.
+
+The prototype demonstrates this ownership model for error handling. For power
+management it remains a hypothesis: the history above suggests that PM should
+share the same control domain, but we have not implemented or proved that yet.
+We also do not claim that userspace compatibility is solved or that the
+standalone design is already a valid replacement.
+
+James Bottomley warned during the RFC review that the required SCSI
+functionality is larger and subtler than it first appears, and the omissions
+will surface in the field, especially in error handling. The RFC was
+incomplete in exactly this way.
+
+UFS does not need every generic SCSI EH stage. Target and bus reset have
+no UFS counterpart, and ufshcd implements only the abort, device-reset,
+and host-reset handlers. UFS response UPIUs provide autosense data, so RUFS
+does not need the generic REQUEST SENSE fallback for transports without
+autosense. The UFS and sd functionality that remains relevant must
+nevertheless be complete.
+
+The current status against the gaps raised by Bean Huo and Bart Van Assche is:
+
+Implemented:
+
+- SDB and MCQ timeout recovery through QUERY TASK, ABORT TASK, LOGICAL RESET,
+  and controller restoration.
+
+- Typed UTP, UIC, link, and fatal controller-event handling.
+
+- Residual count handling, bounded UNIT ATTENTION/BUSY retry,
+  request disposition, and fail-stop behavior.
+
+- Recovery, device-removal, and shutdown serialization.
+
+Not resolved or not implemented:
+
+- Discards of 4 GiB or more currently fail.
+
+- Write cache and FUA are not advertised.
+
+- LU discovery scans 0..bNumberLU instead of using REPORT LUNS.
+
+- Shutdown does not send START STOP UNIT.
+
+- Runtime/system PM, /dev/sg*, /dev/bsg* and zoned UFS are absent.
+
+Normal I/O has been tested on PCI and Qualcomm SDB hardware. The new EH paths
+have only been tested on QEMU so far. The tests cover timeouts, ABORT TASK,
+LOGICAL RESET, controller restoration, malformed completions,
+and recovery/removal races. Some fault tests use local QEMU-UFS changes.
+Logical-unit and controller recovery have not yet been tested or validated
+on real hardware.
+
+We would like to discuss:
+
+1. What SCSI EH guarantees or responsibilities are still missing from
+   the UFS Task/LU/Host-Controller recovery model?
+
+2. What implementation, validation, and migration criteria are required
+   before this architecture could be considered as a possible replacement?
+
+3. Which existing UFS management and userspace interfaces must remain
+   compatible, and where should that compatibility be implemented?
+
+The prototype is written in Rust, but the session is about UFS architecture
+and subsystem boundaries, not the implementation language. We plan to post a
+new patch version by the end of March 2027 as a basis for discussion. It will
+include the EH work above, but we do not expect PM to be complete by then.
+
+Our goal is to identify incorrect assumptions and missing responsibilities,
+and to agree on what must be demonstrated before deciding whether this
+architecture is worth developing further.
+
+[1] https://lore.kernel.org/rust-for-linux/20260912-rufs-private-v1-1-716db733e655@samsung.com/
+[2] https://lore.kernel.org/linux-scsi/20210917144349.14058-1-adrian.hunter@intel.com/
+[3] https://lore.kernel.org/linux-scsi/20221018202958.1902564-11-bvanassche@acm.org/
+[4] https://lore.kernel.org/linux-scsi/20260605112034.3802540-1-hongjiefang@asrmicro.com/
+[5] https://lore.kernel.org/linux-scsi/20251128143143.1947791-1-jiangjianjun3@huawei.com/
+[6] https://github.com/SamsungDS/rufs/tree/rufs-7.3/public
+
+Regards,
+Jaemyung Lee
+Andreas Hindborg
