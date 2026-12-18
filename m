@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797581396;
-	b=uc0+QSc13JHvGxm9mvXvbbjclsbbDF/+CoKSTsZe1yRIlKKoX60HS2zlT1tvN6n8jT1Z
-	 Z4uVIn6kOvjA9ydCiXNX97bZe2wRo/QbtBneTtjFwjGjq7dT6CwYkZeWxPMjDRdVi5WZH
-	 3g1Lw1ey/oT2jLWIIXJdsyJ/E8EQJXkqrk7yE6oL1ObfjuNpCTmAyXLxUChgn8QGeF/a5
-	 WeTf55VKT+LEgJ33yZllECtmPnRNKZo6dm2FY7n26pc7kdtY9uBdDTyU32YSZT2WMPlJP
-	 x49CeSRSxkxk+4m+WUSGPqRFYhjJDh4UJum+BOmqfkwbS2gaTykTsFtfIK2le/jrG4A==
+	b=wq1+uhUP8vG6cqN61LSMXBH6gWnr2xOZhas05zgOQLpspyVDoQPs+uKlfvmJgWmO1Z1V
+	 w183VvhfTliZe5sh87diXCDe9Kh0H1M4qhSVBhhhzalXx86VJqg62tEmHzy57Cd2FfYBT
+	 GlQxRvLxLCD3Hr06knemadOO7j05zg7qRhhPgV1jvkWhkr+iEZj7g6bb1XUCeDccHOCFE
+	 9RBcFN8GpIUjaFl3SOSD9h+WjoYmFTENt0clg80umMpYQWjQcDhiabPU9LqAyZs+DK8YP
+	 UCCcYeYOzkREcdbFP7FBdv5sCecmM5Kes8/x9IxB5NnrganQYXTulvO7jqRtvYJ1bMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797581396;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -29,74 +29,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PkwjthIDFHROO72o8CZwLVx/JeObOZqF1n6QdXhZoAI=;
-	b=EPtQUESpUWH5odG5ElJ+cbg8dMsmG4lT5CFqpPec6c4wWVXZc3XXJkBBOSLIO9MCcV76
-	 rtDqZSWuRQKFG4aa70NQgs6zQ6vAEzgataJCwfZzXEgq6KTC1m2E8Bc7jPpRG4e3P/zRy
-	 eAEH8EPJOTnPpUPKQE483oMxv1mWvHwWeEtqFsXirhWqwfrZQmJX1biEBUciC4nXIJfdw
-	 FoIDkoxRGKwnjcSNZEsot/LFHyB2kTYFHTOK12p/V6UOCvOP35KUBwNpwzbNt4hhRWdZZ
-	 RIEU0lSxzlqf24ZRETROWnhMhhBynjKahfvMNnMxu2lCOPPSzlcHPJ9PqnCZnxfth7w==
+	bh=ZBgG9QuNjcRpjeKtbOBx8pH9PXF1uHqaU9WtLptswUs=;
+	b=ps3MpYEBnaInckBK19FYgyvynJ2rz7EgRkMHdywcZU7dB7qVyV0QWbPYAN1Ix/z8mZUn
+	 Xzv+3QmNUF0oRyKqXnduVNzP1eNYhFZpGzZ1/m7FWyludMJ/WSbQyKejkTwQi6SbhlbQe
+	 8eUu92LN1Yj4+ctzVokv8pyLLhNBOlnUnMulBXPVFzKyjrJaM6e0H9n4XwBgAgo/9fIoC
+	 dl42I+pwBPwwXLlJo/Xk+1mRwg1Q94+1B3LRfG80cLGiLX7ds2Hbqtecp5rRRNVWqqoIF
+	 NXGpiW7J02hMlX3VGRs/XmCg9pUHfwBNdmbrygfp4TD74CidYLvDdM4d0aSM2mLEZEQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=jaFdCyNz;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=aimYbOYY;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=Z0Y7I6sZ;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=TP8X2+go;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
 Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04813606A32F
-	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 08:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04813606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634BC606A333
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 08:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 634BC606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=jaFdCyNz;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=aimYbOYY
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=Z0Y7I6sZ;
+	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=TP8X2+go
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
   t=1797581396; x=1829117396;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:content-transfer-encoding:mime-version;
-  bh=cyklvtDc3beOZ7Az4VjocGSfCCccaTNpcsZbiK+KwRM=;
-  b=jaFdCyNzerUDb1nWr/MbcDcjQIUn1G829xfc0mo/juYeJ2x18tmDw9fw
-   oP88RiqEJs99YuGU9Oq2OKVZM/wNCfl8hsj9gN/bfgOnSEJcZwQ0RX/fa
-   BgBUeC4YUQf6kWNF8He3vEW4FzDS6Xw0HZ5kG4bMvgc39wawygLLRVMxv
-   XnpyoDz5MJiVSiqBFPR5R/PJD1eHt1YTdCU8oOBC2svqWeKOX8Wt4EJhA
-   IIlIe7BsOyzet8KNMIEtrpDpJCNX7OCLxZiSvRyPMJzWPV9sSzCER+obH
-   Gg+EuVakepqZxvkx8bMiKxdSqRap4J98twcB8+Mlwq2w5P1IjyrbIGYY1
+  bh=alKk1Bx5NPmWag/OstPMLQ1ZOCoS/wjEy3U4mtWjFJ8=;
+  b=Z0Y7I6sZdjhMy/0Ewa+cceOoOO1e4rGvxHFI/OmuSLmTVsLNtxgcevGc
+   GVCKj+/ylObyZnm2I1Uiw9OYDGugUa/GqjFyO/fJFa6o3PuQWUaYDQWnr
+   wm2AFVTC4l47ipcIu3mgBy5AvK2a8dbIS9Y1r/geyRO7wGFIbc7/IpeAL
+   OP10KlBOJBiaXy0KmDPnVqUmGhx6iNK0+J1LUuFI6oeFpnuZJWiiQb7re
+   o+yF67OQVtyc5bfmhImajJZz11ZuU0k3f/bqAkv0cD+NT1lxc8Xtxw8er
+   DzXApXkDTnfuW9fl1sgrxvA4G4fy38A1u2PCOlWtCFOqlBFIhuyWc3Rvi
    w==;
-X-CSE-ConnectionGUID: BBYyZy/ZSEChfomE0OQqbw==
-X-CSE-MsgGUID: wxjjLMcHTRqjqEuJXDI30Q==
+X-CSE-ConnectionGUID: 2cKfHYpOQO6iqqXVdR98aA==
+X-CSE-MsgGUID: cglWPYTiTGm2PIV9WCRRsw==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794844800"; 
-   d="scan'208";a="159427254"
-Received: from mail-westcentralusazon11013044.outbound.protection.outlook.com (HELO CY3PR05CU001.outbound.protection.outlook.com) ([40.93.201.44])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 18 Dec 2026 16:09:48 +0800
+   d="scan'208";a="159427261"
+Received: from mail-eastusazon11011039.outbound.protection.outlook.com (HELO BL2PR02CU003.outbound.protection.outlook.com) ([52.101.52.39])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 18 Dec 2026 16:09:51 +0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kxlR95eVWDBaiT3eA3z2U4OOFcxkvfY8Gf+z0shj21TgVjRI6HTw1gvQFTIkpjp5ndvYNoK9ndAXycZAxg2IbjjHeM1Wm+P35iSiDg5P8fohtoGVpuzlhBV5XEJ3/QrQBnEi6Hu6VhkdbjZ9cM5eLmQ6r/fXYhFmfXUanwSkLaI7iPpYvZfrDhn56nTtmI5dQKQSs4U2er3dRVvqIOONPP0CB9dV+gBWBCLXk69qnDiJgaNCNZRBF4f28CFqJcKwZeM9r9lIX/KZ+0JNKDI7OZ/pJq+HVKHtNBDJe0YV4Fjg912v4gkHpNCMb7YtMWRwwSGjAPsBuApgNHh3kbDURA==
+ b=cB/vN5lJoNgE/YRIpkpkAJLJwzdZEjkggm0ccM5GCi38hRuIAyCYMmnofwNjT/Jhvv8retF4Z3ZTpFMe70VIyF4xi+DpRNqyUIbxBvLp1varZ1Hg52fbsSgFeVUlxJ/F7eJQVXjvO+JDY5+y7ZnQgdXaQee5x9KwMnpRTyJf1hIHbZAMZuu/L44kalw3h1tdwafznt9r9UWveagGknS4r9xzzoYdSm490M5/Y6Cb15TVZr7kHIYaBPKPSBED8AjS3TsjorHaMGabeRZ3dd6gNYls8kJsk5mUF3hbm9ty1UwG3zVHYWlR1kkZMBtcioF7VDP2iSr0YRwgv5/T6c1vWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PkwjthIDFHROO72o8CZwLVx/JeObOZqF1n6QdXhZoAI=;
- b=heQ0pCvaRl1/jCxHX2ML+MEtpo68H4yjUILocgLcC0sMDaLBfW44aXsGtL6NfWJR3WSAJ8gc23TiB0TM1mlM6dOjM4Ka0T+FkmB8mjFAJ+F9tUPPn60ri2WcaRfadeZaJ8JXnUO9EvtbkDRVaNNbzzfTvBRVleDT5eYkkrq0PEGoMnmc25gT5olNdZUDbpLGfuJ3vO/OSIc06/H/HT08qNYbDZJ39iZLOdfGp0yCq3Z1Z4U8rR523WSpy48sgdvn1iIE22BHYJF0l3U+WSXhB+LjPAuHBmPie53iIkkzRApMMG/zNyNwL7QjufcXeMVH14tyhAwunizyHuiBU9wO+g==
+ bh=ZBgG9QuNjcRpjeKtbOBx8pH9PXF1uHqaU9WtLptswUs=;
+ b=yEA0HNvPnBlt87bguuG+2HVmIIXLdCwQvqm65VkD6Ti5fRB+XLeOIskdqcE6UiH5ujUqjLgqAWNUjIJxnyYScxyI2BGnfTxlaPYRmhhp7MpQliSt7j/X24QZ/qwLgquylNVusUXIuDlr7wSTH2/fgLbkpQ7fNFmT1Yu049Vc9JRXM9604f2vUGH3iBDQvi/3oLly5dsWC2z0vCkZE3gIjOLvYonyAq4e5qebPG2/BaAdMoU9xoVd8J/fT7lHrX7nEgL3xy4Hrxd5egmLmpK4h/rjRSOJ4ImWMfQnFg+aHe7Z6xOVhp2LCcHjuSerLw2P2D4egbMGjLIx+5jl7NxgYw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
  header.d=wdc.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PkwjthIDFHROO72o8CZwLVx/JeObOZqF1n6QdXhZoAI=;
- b=aimYbOYYmyvRhAF/9PQ541SRpgy3/T2cDdKugEuQxnsXA6YWtMbFOzrRJZ0GvAi2aXG18F10iSuHjm9oZQNOrIGTIrNmDLuSqxtdBlHuL2Hr6tvQrKOzoWcpj/3uT4QX9nkw1fpBvCDxzBbdQBnLvgUHyZ63LGgo9kkPQr7MMag=
+ bh=ZBgG9QuNjcRpjeKtbOBx8pH9PXF1uHqaU9WtLptswUs=;
+ b=TP8X2+goBKVy9a5xYqH1d4Kd5/J2gqDxO1+JO/3RiYWgW1XJtFQl+FnQ9l4xfAwVP6tbZIj/DU/X6M9z7D1Z98dghQOQKuQWUUip4YqnAYZl9ItFuHUoE1/RXqYsZHrro7sfvWDGGFpQcL4j4bD15VS9HdHG47/Ja80uEjLWR8c=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=wdc.com;
 Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
  by IA3PR04MB9229.namprd04.prod.outlook.com (2603:10b6:208:529::10) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 08:09:46 +0000
+ 2026 08:09:49 +0000
 Received: from SA6PR04MB9447.namprd04.prod.outlook.com
  ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
  ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 08:09:46 +0000
+ 08:09:49 +0000
 From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 To: Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
@@ -107,9 +107,9 @@ Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	Niklas Cassel <cassel@kernel.org>,
 	Hannes Reinecke <hare@suse.de>,
 	Chaitanya Kulkarni <kch@nvidia.com>
-Subject: [PATCH blktests v2 1/5] blktrace: add blktrace ABI compatibility check test
-Date: Fri, 18 Dec 2026 09:09:22 +0100
-Message-ID: <20261218080932.582125-2-johannes.thumshirn@wdc.com>
+Subject: [PATCH blktests v2 2/5] blktrace: add ioprio recording test
+Date: Fri, 18 Dec 2026 09:09:23 +0100
+Message-ID: <20261218080932.582125-3-johannes.thumshirn@wdc.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218080932.582125-1-johannes.thumshirn@wdc.com>
 References: <20261218080932.582125-1-johannes.thumshirn@wdc.com>
@@ -129,326 +129,293 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|IA3PR04MB9229:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3db3371c-d9e8-43df-4117-08df5cde47d9
+X-MS-Office365-Filtering-Correlation-Id: c700a82b-6ad7-4f3d-ac84-08df5cde4926
 WDCIPOUTBOUND: EOP-TRUE
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10070799003|19092799006|22082099003|18002099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261022113327099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10070799003|19092799006|22082099003|18002099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|56012099006|5023799004|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	ZnWeyoMf6Mh1v3kw/zmAsER7cvumbbmvAk9rh1sxUVUnc3Wak0U7aPdtwAoVyhD9pOYG88gOMKy+YCZCKHt+kXNpejFJyPlOzUkj80uElPFc9ud2GFJG1ur9Ir/26kwVcn/CNUlS3q9360oXkpp6oDx2S8gQm8NuItqRdu9ZkRu7iGbjd6/CzyX61ia5lUS+bNM36L9FG5QQVXw/hn51DHJP/hk4wBM+onZhWDBNtYTJJ14mY3ESIrXnuxzOM5wMbtyZSprnPuVjnoAQr2a3ya2qrgTLN6suDLesFRZUZcoAMSLAh0DCBPywZspNjmlLtYbCa/ymxkgV1F5x+xxQ86mY6b263Nz9QrMztv1Wr79a/2CBFnOwKRyUwSekt/mNJ69e6UZnvTjq3wF8mVOpHOlGlOKjlaqE9y82WF9ZXK373Z6lF5Z1PNPCC/3kle4Qse8fJ0coSbmzmg59BfFHzXAGP5uTr5dvg1FIfh7ixwgqcUMvSTZOag9M5No3sHtjnq5N+vxxLvZU37cXAsG7JX0iymeTD3+vwWXydrw6ZHDN7ayWRXLxDeCxrX3rwwXHOMuRaFFdBGr/lXTS+SnvB6EZUL99iFOyh5iXsolxVlItKK5ijboWJtMV2We2a827ILd438cBHiw2XDrW99WjpbNToEgKzfV1Eu/VDF1ySuM=
+	2gu/DB72kfPNHv3n0qtkNlqJVVMJ5pC7V0T+y9fw9fVXq2Sm8lohWpNE4uQVNsVTQmec2m3UsUaWHi2v44m8JeRn/+ZMhkzticWql0LOYRbJD282ZKOwZWd6G6w8sQY+IE7/9U67jIZ9r1F3RSmpcF4XPHidGKdSM6pZV0WVMC6OeHcnalOxfOZFQ/4pcunOHnvNCkEcLL++3TmjFGocX2YigXmtCxPgUyRdZR4YUzeP7LMQby+PaQnnjeP9WQLa8fVbtQ0WBU0cI9WEZYZnfeZ7QgUWbkGscxAXHO1wserPPQDriaMn3fBOIRgAMX7v2B+JDFZvWEIuDltkdnDxVB/ziCnf1zADiNaLbd2+17RZ/Ai/ZGrzY/MvCmog07ttS/RjD1Js6jaTZ6T+qs14UuKhIyjrPhw3W14iG+gXvYbT8BwfdtYNyNesDo8vj1Oit+P7FR8e5Kw8beikuXl2dPisCs6YfYg8OYaQjxqEDa1BISXYQgvNr9S23WvS+NYzbt95xBV0gmb3OkcTMi9Cg6EZWU1p/AKDtdPctY2lSjlw2no6o/IM+89L7PPNkIApVqDivgnPC8Qo+FnDpA+NXC1W3wx9zdP+V5mB4EhFFkga2ph5lxxudSe4ZDVBqUQp/RSo/cA0jgtUFFd+3GN4i46DS/aqKl8E/E0Q2IOWt+s=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10070799003)(19092799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10070799003)(19092799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(56012099006)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?LcNMNkt1cyX6Gf1IAbBlvRphM4GicB34G3SWxnUXM2jWc57zRRPb2qR9p7qE?=
- =?us-ascii?Q?Wbv+TYBRaDFF/ybCaFqvpeopVRAQjcfcqyWshcbOxKaWyIvYjcg4jcaJAkEM?=
- =?us-ascii?Q?1Ljr5QymIVUPcaJzy453LNDq5uJRlOrzVlYwn2SSvvaHWQUTWFB8/XCSAqcu?=
- =?us-ascii?Q?jKzEmKpQLHG8vTtA72BFxGUKfW3xRYE86P/0OKvxF33PFbVu5fLSQHurNpd4?=
- =?us-ascii?Q?vaOYYQAAeNymLcsyaX9CZU/4bz+Qv592+wpLHGBcWfCnNcmju5N1svtMWvUP?=
- =?us-ascii?Q?M7Wdgyc+XHjNI+y1U8Odkip244hiiuCGdauK5V9X8KcAUHVT8aGby4M8mSKs?=
- =?us-ascii?Q?0Y4OLEUHvp9dwXu0lrcd8QbYWzMBHKa3zyyCsg7dPBcKT9p/dhUE64tNM8Oa?=
- =?us-ascii?Q?I/1e2FLFaUUqzno2aMZkFGA3WZuzrnIi/HifoynnuS9XBwjcYi680RBkXZqg?=
- =?us-ascii?Q?R4n19CmlRFOtvIfsY598DpQXqcQ0wFqw8ftBO4fBBHIWLyZZYDI5XOL7g0a7?=
- =?us-ascii?Q?Ih51pQuSjkhSEp9o8x0G5zKgCS6EKLRk/UUmdU7qCZOlSnGRLRaip11Jhr5n?=
- =?us-ascii?Q?xtUiGrALyvLVbFKMn4CPDxRlIoIRX1BG+LehsToWu7OZBNwvaoz9miDQ4fk4?=
- =?us-ascii?Q?gpS2hGrNezTPW+ktTsfAAvxJ9a9HFRi1ZsBEkTf+VOGDWg8pU680oQjN2p/m?=
- =?us-ascii?Q?hIZREsEU8HKBrtjZyJeRUVvIafIvT0zT4pTyQMwEOo9jMP1eSxfTOgQbFidd?=
- =?us-ascii?Q?VTDO0OdVhOJlZAa4Ih7cGoVfBLnjLh986lax8WIRJuAnsAh1DFes20bFiJLi?=
- =?us-ascii?Q?Joif88fdoqxWW57kkMUAVDj9K130kOy4bcNZmXyfDbyanv+ZAJr7JRzr8Bpk?=
- =?us-ascii?Q?fO2LsMggGpSrYWwOwYER4m3zX9xklW7HDL60b87ZiS+AEiXVXRnu86RHlLsT?=
- =?us-ascii?Q?fd0EHOQk+cGr+XWyI5+DxZXb/xpt0q8vEG3tNwcxFy2BWsD9tCprg7t8dXnx?=
- =?us-ascii?Q?vaJKE/oI7QjJ7IqOXE9H6miIK0LrtA/4RUYvqeIEx37P8yvWLn/Ebjn+zk6e?=
- =?us-ascii?Q?AdIAbiJy6BTVwV2Rn1G1qHNo7OzAR2lkNVF3wz9gD6lcyHUGfs2GqsMitiR9?=
- =?us-ascii?Q?oFw8rCoq/EHIDOO8RQYWOOGfsFVrbOjJaICXw9uM9v20uXUHXlfX19vTcQr+?=
- =?us-ascii?Q?YevV5ebjCYrnypEp8sHp4eE+tm0eFgASe2WMQST7oOrWCdlbqPehLjER0qfP?=
- =?us-ascii?Q?EBx9ap580lcgqHazmqMQBHa5zx0QE8EtgYXSpeeyIwLzYS9XUJmJ3Aou3jrg?=
- =?us-ascii?Q?RgGfQ5a9fMfFsHwJXy2y1qHwOmIqqe8ZPKIwuFeC8sw2W4+LoyEwa1XemDn9?=
- =?us-ascii?Q?Y04EINCWuv2NuY+wVTx89XkWrUHZc5hQpAB2nDN4Edkm4YV0JUcMlvRpbRPz?=
- =?us-ascii?Q?chNC29UlIC5h4+nWIUV8C8k0XotVmp0JhZ16ptA3Py7rPcm/yWCc3rZZSAVZ?=
- =?us-ascii?Q?1VbTPPtpppNtbfsjZMziSPv6ytL01uSj/cSq5f5Q+yxdfOfV1tL6v3MWRbwe?=
- =?us-ascii?Q?1dls/yRULJxKfAx0EoTkzbTXbe4flu9/R2q6ofkaii7Yv41c6+zrvEUSRCEr?=
- =?us-ascii?Q?sCyBVu9mpiORu1S/04hc42etfKL/60qHYzf508QzCfAndhifICzLpywFF+11?=
- =?us-ascii?Q?SUift8GZ/nHxEeAcDzaM1TVnhB+HFiqUBeWr05US9ddWJuAHsyBS/ByBh5hw?=
- =?us-ascii?Q?/rypMPdbG6PXndEUoDSftBHsUjtasDql0Gg0EdtTj0HDA4kIJc8lXhErnTaH?=
-X-MS-Exchange-AntiSpam-MessageData-1: IVUYCJobcNzIz6i6nYopBSaJy1wL33cV8ws=
+	=?us-ascii?Q?7onXs9IaZ/OWttPg8g1Zi8m2qdWH4b8RIWdQnW/7wFCFreN5amyplCG3cPBZ?=
+ =?us-ascii?Q?8juiXi3jvR4GF+aA3yhuI9Ju51bLGYdpRp1Zv5Wm2RA/7Bh/fSTOLbPXpWzf?=
+ =?us-ascii?Q?xa1WV5e0IH5DN0g6hRN8WmRAxfPnk+4ApWzCsayjB/Rb7BA3AOKiEq4/v4/D?=
+ =?us-ascii?Q?mo1Bd8C2ae4cjee4gZohdmMwdv3EIz1TbGILnyQhLNxCHP7wV9JowtRdE1a2?=
+ =?us-ascii?Q?mDD95147tOnhrMySNQ5lZp9BSKRkLUARWhi7jlJQ9Kq/kbJ4c5qeB8SOb89B?=
+ =?us-ascii?Q?RFeh/vUSQMOQcPPQW2FuISkLk1HMpcu1htyxt65nphXxh5r/QHLC1TV2zETt?=
+ =?us-ascii?Q?Mpnhm8rltwzin8VeDTAcUXwiuaWE6uEtmwi8LPwHDuvVhDsPEC1ow8FFmEq2?=
+ =?us-ascii?Q?M37X+uiOYVfG0WNwwI57772kIK43qSlkXlekkUH5DjF+IAH/P8wpF9eSCFjK?=
+ =?us-ascii?Q?8ybQWfIct7R2KQ808iN6fNw6LGHerz5qnlF9bN/xuIzLB+Zvmae6PT+1bFqe?=
+ =?us-ascii?Q?Ra02WzDAsC1po8LDW1FFdHIadHTujQnDq/ZST3wGw7nycrw6oDkyL/3TYJQF?=
+ =?us-ascii?Q?ZN5CrLRQWlTQBQoAcXJa+Xi09z14HKAN8wtU+B6zk4paV8hkz69qXPkg/zT9?=
+ =?us-ascii?Q?SaVD3xZbcJzvL1VuX90Ij0qvUTGfWFEl46qqfMNq5K3mdwprFZCRnNHzrdPs?=
+ =?us-ascii?Q?Cf+HFdWtqq2jCdtoocMviGqqGfL7xNgrCdg+sfom7vcleGEJvzlYe8zmmuHT?=
+ =?us-ascii?Q?ABBMeEkhkCmnkwDA6EIBpE8Gs9XiYVvhO3OKttnLUcTTQ5E5xKQKjDQOF9x9?=
+ =?us-ascii?Q?/wpDvNVF5+nAAoflVL1isMvu9ZZ03cg+EP6UrWvHXlvrxCxSnceBHdnk3Vrj?=
+ =?us-ascii?Q?bgQsFim+lE6WcKuyI8Ku6A35eiLwYs5uEg0D6mTx1xlfimRHUDKQR7soiX40?=
+ =?us-ascii?Q?X3Xi89JLTrijF6wRZr/javEljA1asZ+Uydnl1ykgwtKarzu5jL+RxZe0fsiS?=
+ =?us-ascii?Q?6PNpd4EriNxUYmd23Qzsu3HRBf77aVRdUzwDEGseiY+SS4wQ5+f2v8nx3JTU?=
+ =?us-ascii?Q?JiiK+6C24d8Co2Z3BnlUNLtqjE56jKzsWc6qV3fCW984QQt5y7y2fT3vD7bx?=
+ =?us-ascii?Q?V8+p+wq+6MeZRkq0+5Oczm1S5YsxLjy4uozpr1MeMQHMy89dkHpGqcwwI1d7?=
+ =?us-ascii?Q?YdPXJHZ/YX97NPtFo+hFUhYRTS7F3UpYtr4xNk6618RB3C8IS7CLkJtBiiuL?=
+ =?us-ascii?Q?M7ngzvZhwXe8ryLUar1hireeeMe06B9zB0mQjdmOk/MoCZr/LJO6iJiaI8dg?=
+ =?us-ascii?Q?zQ9GVmAzQquA+UfCMjpTgYTOz6yQNV9d3C/fK7ahgFgRIKAPghTe0EmCh6HN?=
+ =?us-ascii?Q?ZnpOhPp9VSuAQt27qsJ2I/IpmKEnFHQs2z4UygWHjaECJxwyOQIJNUtlAzPy?=
+ =?us-ascii?Q?O/ZvlRqj5wzKT2i2QtJ7szN/9X/dqETXDItyQTdMb2iCucyNK+Nf8ob5ePtS?=
+ =?us-ascii?Q?hH97KlKyjVS6q4fek+XBisuXIxtV82L6r6iCXwXF6PEUaov6OsXO6Ake9fnq?=
+ =?us-ascii?Q?YH9EV3dFU4G3HIVrCSwx3tiZYbtOt6FGDRgwWRC41kHmtudI03hJfT4Oraju?=
+ =?us-ascii?Q?cz9+L51JCwIXg6dCH7LjXRslUBNNMLzzvVhyjL8NpOXZvv0aNNNWy7qWrD7a?=
+ =?us-ascii?Q?YyfCnHxsn+piri32oqVzc+ymsRj0semtzmr0dObd6JD67s5SDnj8/0UnY0IY?=
+ =?us-ascii?Q?T8fwkdBPHalc5w5hQ/Ajb36Ha3CxfoGEs/Iqgkc5fDxtAftSR21TB/HUsdYl?=
+X-MS-Exchange-AntiSpam-MessageData-1: x+qaviGGG/PgwZqXSujmQYtW3BWkK1TilI8=
 X-Exchange-RoutingPolicyChecked:
-	i0kgCQ4EUKVQrW15TrKHCf4AoNp50fksHknQRr/gsUPLVsmdiO5X4JGm2tSb1/we9c70UA50fFKDG50wWuInSCePhD9CuZHsMtjRKjbnZmUVbHHEGOi0eqtOpKxIFd8PIbPYZHS8WgPNga8c4RsSU4ev8XvMvHiB8QF+MpY+nz4kSFjlj2uhkZ7RjUIPI1/iiv7QhznJ9ll6Dcbwf2SfSWz/CxfEkyTw/YlI0PYwJRH6pnQa4iZmaYMrHkY52d15NQWSmVeNO3e8Yc8X9UTD5mz9eryycWgH8zIzihEVdPC7XOcy58pYJGCXVfkDdIdvXawi/JIGQXnj2R+f+rs9nA==
+	lM5ANc2P0L3GeGoy9zpZs0wBuIKnPe7OG3GV4+S2d8L02D+4KkSouXlX1yVu0y5Nbrx+ntswBNpFwd3o1lFjeS+EZUDnhjNx5CpIqrygiRPGFLjhUhjcy7ernkdbOeXRvjKyPNdTao8HNiLA+CNxFNaj4uLMZ8MUblKab/ZaFASTYKAFXR7HTddslf9Hj9uLWeFkJjMDlrOYs0HhiZwffuboTCGMwaCuhbkjXpzH9EbG4/f4W0ueka9chMwCAmAdrC7OMy4h2WmMKp4h/VeI+oeNJRqWdg71ZQ8XyZZDVttXIE9baka84G01aGU1ApKPn2876PYFDbzTQIfThoh6Wg==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	nVQj9Hoi6TWryijbI38ZR3ezAJD39uZruvpG19XKGOvFHMFvzcw4kc+uC1XetamhltF/8f+kJo+H3/85/dSVPSIsjlxcHh9wlMAPcFrW6jaoAhDQNaQgeAG0tLLKDB34InqsTysv15bGycSWjq7ww4iZVkGgUwdZMKNY1WDN7jfVSSYGUtVTKtZC079GGDAmBjNGW/p2xhQBt3cNet4XB5j/ZDk/wZmNNypr4o3TctZ02YR4tXPagTUk83H9AOKvb2TFg7NgE11h4vhi1dUfTP1n3GbZ1UXRoGT6kN15SHfVvCedM5FYEwZ5i+mz6aXVPanxyIJrAF9v7EOos+yzYTGRO0v72CGlOH1NqtBWOObSK5hAFgzrN/GMwX/oOhArl4/2Peb05F3/wxg1E+FzlS5Svz9TzwNilftiIVGcHMjd3E0TAfWpkSxD47W1XlbMqiZz/mi4j5h5WWY+KLD2Llv6EmF4+KpVid3EhGXKJpsCFF9Vvd+IchFfEEB+GYjxeFtVxiuUyPusHP0Z9ptSh04DMwG4stMun+o6P7DQpDWnXEIZOe8Tj2vxxVO5X+I3GVkcaq96EOuLVZjftS0eQHd/uHAG+XL3sZl+V+cFMW1+r9mO0BjZIk4yfhKEbicj
+	lzYzRa+vs7BIZeX9hPXMjjmL//yxTiOAOuJ1JDOfyjptApoxf9Gu8Sac+wHuFwZeFEfcdF2EBxsnlgi9ac0VbGj8DQA7vURDRqoVjEB/LmlPFaRoH4Sl4TqqXnvorC6Zit5asE3+Y4Kah0Lj0lFzjGFsXNilxE8cessCrHRsWF6JqBguZMNS1flfLVmBrJZ4ivflzZ8u+OFnSRXETigiCYr0+qf+snPIRgyDAaMO3CTQoZuifhFZr1bmf0QnAbzVU9PmgXWLEvBR6xqXknb8dabWR02lhq7Sr/qAM/Gxh9NNKrA72+uCzxEb4AhoRleNtX8cJdYRVSgsk+Hu+Ss+FxLyIpuc7q5M3rbzfgTRikReuunDTZamyhZVJ1N3PR6X+iFt1/G2oQAW1ZXwvuQBfigaYUkGAesJ4IidNXIdTO0tHR3m2Kq/vgeSb4CXqRVRGFQdc1oV4XxOk4u1ebzfYadThMefaPg1kd7nZGyP8Q4Q8w61ODF09pdQ0YO4MsFyANghwqRZS2poFaQ/MbGuN4w8Gn8WIQh1FBIdtL+LV24cak5TK1c7FFvZZYtFt+4KKPWEg+VaNYLhN6mNJROyjtv1bjDCUT5Mkjui/E+QlH8IrNNQSSf3sRNZf1868LCi
 X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3db3371c-d9e8-43df-4117-08df5cde47d9
+X-MS-Exchange-CrossTenant-Network-Message-Id: c700a82b-6ad7-4f3d-ac84-08df5cde4926
 X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:09:46.8655
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:09:49.0627
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tJqOk9AV49gtWKIzMgFylYnAeMLQ9R09T4vkXXNFwy2Wc15U3VV3xbwOWqrmTtOSI58d3ca3cCxtlDTbk1MGmQPEk5rPFY+zhxQnF5aM76s=
+X-MS-Exchange-CrossTenant-UserPrincipalName: HR8GVNe1QFBokeyCItGIqYGrIUDtW1UQn6lJ9327Mri7uavlRJ5v6PoALie5zqPAUmG4ggsEReYWL4iCpzgOctBN63Ez8vyi3R78pEG1z/U=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR04MB9229
 
-Check the BLKTRACESETUP2 flags ABI: BLKTRACE_FLAG_IOPRIO is accepted,
-unknown flag bits are still rejected with -EINVAL and the existing v1
-and v2 setups without flags keep working.
+Check that blktrace --ioprio records the I/O priority of bio and request
+based events in the v2 trace format. Every SCSI command duration limit
+(CDL) hint (IOPRIO_HINT_DEV_DURATION_LIMIT_1..7), no hint, and the RT
+and IDLE classes are covered. The hint is passed through the block layer
+as is, so no CDL capable device is needed for this.
 
 Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
 ---
- src/.gitignore         |   1 +
- src/Makefile           |   1 +
- src/blktrace-setup.c   | 108 +++++++++++++++++++++++++++++++++++++++++
- tests/blktrace/003     |  51 +++++++++++++++++++
- tests/blktrace/003.out |   8 +++
- tests/blktrace/rc      |  26 ++++++++++
- 6 files changed, 195 insertions(+)
- create mode 100644 src/blktrace-setup.c
- create mode 100755 tests/blktrace/003
- create mode 100644 tests/blktrace/003.out
+ tests/blktrace/004     | 107 +++++++++++++++++++++++++++++++++++++++++
+ tests/blktrace/004.out |  13 +++++
+ tests/blktrace/rc      |  72 +++++++++++++++++++++++++++
+ 3 files changed, 192 insertions(+)
+ create mode 100755 tests/blktrace/004
+ create mode 100644 tests/blktrace/004.out
 
-diff --git a/src/.gitignore b/src/.gitignore
-index c299ecf..cbe70ec 100644
---- a/src/.gitignore
-+++ b/src/.gitignore
-@@ -2,6 +2,7 @@
- /bio-bounce-read
- /bio-full-trim
- /bio-trim-pin-leak
-+/blktrace-setup
- /dio-fallback-race
- /dio-offsets
- /discontiguous-io
-diff --git a/src/Makefile b/src/Makefile
-index 5af0c9f..e5888b8 100644
---- a/src/Makefile
-+++ b/src/Makefile
-@@ -17,6 +17,7 @@ C_TARGETS := \
- 	bio-bounce-read \
- 	bio-full-trim \
- 	bio-trim-pin-leak \
-+	blktrace-setup \
- 	dio-offsets \
- 	loblksize \
- 	loop_get_status_null \
-diff --git a/src/blktrace-setup.c b/src/blktrace-setup.c
-new file mode 100644
-index 0000000..bb4c57a
---- /dev/null
-+++ b/src/blktrace-setup.c
-@@ -0,0 +1,108 @@
-+// SPDX-License-Identifier: GPL-3.0+
-+// Copyright (C) 2026 Western Digital Corporation or its affiliates.
-+//
-+// Issue BLKTRACESETUP (v1) or BLKTRACESETUP2 (v2) with the given setup flags
-+// on a block device, print the result as "0" or "-<errno>" and tear the trace
-+// down again.
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <unistd.h>
-+#include <linux/types.h>
-+
-+/*
-+ * Private copies of the UAPI definitions, so that this builds against kernel
-+ * headers which do not have BLKTRACESETUP2 yet and does not clash with headers
-+ * which do.
-+ */
-+struct bt_user_trace_setup {
-+	char name[32];
-+	__u16 act_mask;
-+	__u32 buf_size;
-+	__u32 buf_nr;
-+	__u64 start_lba;
-+	__u64 end_lba;
-+	__u32 pid;
-+};
-+
-+struct bt_user_trace_setup2 {
-+	char name[64];
-+	__u64 act_mask;
-+	__u32 buf_size;
-+	__u32 buf_nr;
-+	__u64 start_lba;
-+	__u64 end_lba;
-+	__u32 pid;
-+	__u32 flags;
-+	__u64 reserved[11];
-+};
-+
-+#define BT_SETUP	_IOWR(0x12, 115, struct bt_user_trace_setup)
-+#define BT_TEARDOWN	_IO(0x12, 118)
-+#define BT_SETUP2	_IOWR(0x12, 142, struct bt_user_trace_setup2)
-+
-+static void usage(const char *progname)
-+{
-+	fprintf(stderr, "usage: %s <device> v1|v2 [flags]\n", progname);
-+	exit(EXIT_FAILURE);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	struct bt_user_trace_setup2 buts2;
-+	struct bt_user_trace_setup buts;
-+	unsigned long flags = 0;
-+	char *end;
-+	int fd, ret;
-+
-+	if (argc < 3 || argc > 4)
-+		usage(argv[0]);
-+
-+	if (argc == 4) {
-+		errno = 0;
-+		flags = strtoul(argv[3], &end, 0);
-+		if (errno || *end || flags > 0xffffffffUL)
-+			usage(argv[0]);
-+	}
-+
-+	fd = open(argv[1], O_RDONLY);
-+	if (fd < 0) {
-+		perror("open");
-+		return EXIT_FAILURE;
-+	}
-+
-+	if (strcmp(argv[2], "v1") == 0) {
-+		if (flags)
-+			usage(argv[0]);
-+		memset(&buts, 0, sizeof(buts));
-+		buts.buf_size = 4096;
-+		buts.buf_nr = 2;
-+		ret = ioctl(fd, BT_SETUP, &buts);
-+	} else if (strcmp(argv[2], "v2") == 0) {
-+		memset(&buts2, 0, sizeof(buts2));
-+		buts2.buf_size = 4096;
-+		buts2.buf_nr = 2;
-+		buts2.flags = flags;
-+		ret = ioctl(fd, BT_SETUP2, &buts2);
-+	} else {
-+		usage(argv[0]);
-+	}
-+
-+	if (ret < 0) {
-+		printf("%d\n", -errno);
-+	} else {
-+		printf("0\n");
-+		if (ioctl(fd, BT_TEARDOWN) < 0) {
-+			perror("BLKTRACETEARDOWN");
-+			close(fd);
-+			return EXIT_FAILURE;
-+		}
-+	}
-+
-+	close(fd);
-+	return EXIT_SUCCESS;
-+}
-diff --git a/tests/blktrace/003 b/tests/blktrace/003
+diff --git a/tests/blktrace/004 b/tests/blktrace/004
 new file mode 100755
-index 0000000..b89b803
+index 0000000..6ee4118
 --- /dev/null
-+++ b/tests/blktrace/003
-@@ -0,0 +1,51 @@
++++ b/tests/blktrace/004
+@@ -0,0 +1,107 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-3.0+
 +# Copyright (C) 2026 Western Digital Corporation or its affiliates.
 +#
-+# Check the BLKTRACESETUP2 flags ABI: BLKTRACE_FLAG_IOPRIO is accepted, unknown
-+# flag bits are still rejected with -EINVAL and the existing v1 and v2 setups
-+# without flags keep working.
++# Check that blktrace --ioprio records the I/O priority of bio and request
++# based events in the v2 trace format. Every SCSI command duration limit (CDL)
++# hint (IOPRIO_HINT_DEV_DURATION_LIMIT_1..7), no hint, and the RT and IDLE
++# classes are covered. The hint is passed through the block layer as is, so no
++# CDL capable device is needed for this.
 +
 +. tests/blktrace/rc
 +. common/null_blk
++. common/fio
 +
-+DESCRIPTION="blktrace setup flags ABI for I/O priority tracing"
++DESCRIPTION="blktrace records I/O priorities and CDL hints"
 +QUICK=1
 +
 +requires() {
 +	_have_null_blk
 +	_have_src_program blktrace-setup
++	_have_blktrace_ioprio_userspace
++	_have_fio_ver 3 36
 +}
 +
-+# $1: label, $2: v1 or v2, $3: setup flags (v2 only)
-+try_setup() {
-+	local label=$1
-+	shift
-+
-+	echo "${label}: $("$SRCDIR/blktrace-setup" "$dev" "$@")"
-+}
++# "class level hint" per job, job i reads 64k at offset i MiB
++JOBS=(
++	"be 4 0"
++	"be 4 1"
++	"be 4 2"
++	"be 4 3"
++	"be 4 4"
++	"be 4 5"
++	"be 4 6"
++	"be 4 7"
++	"rt 1 3"
++	"idle 0 2"
++)
 +
 +test() {
 +	echo "Running ${TEST_NAME}"
 +
-+	local dev=/dev/nullb1
++	local dev=/dev/nullb1 i class level hint
 +
-+	if ! _configure_null_blk nullb1 power=1; then
++	if ! _configure_null_blk nullb1 size=1024 power=1; then
++		return 1
++	fi
++	echo none > /sys/block/nullb1/queue/scheduler
++
++	if ! _require_blktrace_ioprio_kernel "$dev"; then
++		_exit_null_blk
++		return 0
++	fi
++
++	if ! _blktrace_start "$dev" ioprio --ioprio; then
++		_exit_null_blk
 +		return 1
 +	fi
 +
-+	if _require_blktrace_ioprio_kernel "$dev"; then
-+		try_setup "v1" v1
-+		try_setup "v2 no flags" v2 0
-+		try_setup "v2 ioprio" v2 "$BLKTRACE_FLAG_IOPRIO"
-+		try_setup "v2 unknown flag" v2 $((1 << 31))
-+		try_setup "v2 ioprio + unknown flag" v2 \
-+			$((BLKTRACE_FLAG_IOPRIO | (1 << 31)))
-+		try_setup "v2 all unknown flags" v2 \
-+			$((0xffffffff & ~BLKTRACE_FLAG_IOPRIO))
-+	fi
++	for i in "${!JOBS[@]}"; do
++		read -r class level hint <<< "${JOBS[$i]}"
++		if ! _ioprio_read_job "$dev" "$class" "$level" "$hint" "$i"; then
++			echo "fio ${JOBS[$i]} failed"
++		fi
++	done
++
++	_blktrace_stop
++
++	_blkparse ioprio --format="%a %S %i\n" > "$TMPDIR/fmt"
++	_blkparse ioprio > "$TMPDIR/default"
++	cat "$TMPDIR/default" >> "$FULL"
++
++	for i in "${!JOBS[@]}"; do
++		read -r class level hint <<< "${JOBS[$i]}"
++		awk -v idx="$i" -v want="${class},${hint},${level}" '
++		FNR == NR {
++			# "%a %S %i" output, 2048 sectors per MiB
++			if ($1 ~ /^[QGIDC]$/ && int($2 / 2048) == idx) {
++				if ($3 == want)
++					ok[$1]++
++				else
++					bad++
++			}
++			next
++		}
++		# Default output: the ioprio token follows the RWBS column.
++		$6 == "D" && int($9 / 2048) == idx {
++			if ($8 == want)
++				dflt++
++			else
++				bad++
++		}
++		END {
++			printf "%s: queue=%d issue=%d complete=%d default=%d mismatch=%d\n",
++			       want, (ok["Q"] > 0), (ok["D"] > 0),
++			       (ok["C"] > 0), (dflt > 0), bad
++		}' "$TMPDIR/fmt" "$TMPDIR/default"
++	done
++
++	# Plug and unplug events have no bio, so they must not carry an ioprio.
++	awk '$1 ~ /^(P|U|UT)$/ && $3 != "-" { n++ }
++	     END { printf "plug/unplug events with ioprio: %d\n", n }' \
++		"$TMPDIR/fmt"
 +
 +	_exit_null_blk
 +
 +	echo "Test complete"
 +}
-diff --git a/tests/blktrace/003.out b/tests/blktrace/003.out
+diff --git a/tests/blktrace/004.out b/tests/blktrace/004.out
 new file mode 100644
-index 0000000..5fa47cd
+index 0000000..1b36040
 --- /dev/null
-+++ b/tests/blktrace/003.out
-@@ -0,0 +1,8 @@
-+Running blktrace/003
-+v1: 0
-+v2 no flags: 0
-+v2 ioprio: 0
-+v2 unknown flag: -22
-+v2 ioprio + unknown flag: -22
-+v2 all unknown flags: -22
++++ b/tests/blktrace/004.out
+@@ -0,0 +1,13 @@
++Running blktrace/004
++be,0,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,1,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,2,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,3,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,4,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,5,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,6,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++be,7,4: queue=1 issue=1 complete=1 default=1 mismatch=0
++rt,3,1: queue=1 issue=1 complete=1 default=1 mismatch=0
++idle,2,0: queue=1 issue=1 complete=1 default=1 mismatch=0
++plug/unplug events with ioprio: 0
 +Test complete
 diff --git a/tests/blktrace/rc b/tests/blktrace/rc
-index 04c599f..c640642 100644
+index c640642..34c7b14 100644
 --- a/tests/blktrace/rc
 +++ b/tests/blktrace/rc
-@@ -11,3 +11,29 @@ group_requires() {
- 	_have_blktrace
- 	_have_program blkparse
+@@ -37,3 +37,75 @@ _require_blktrace_ioprio_kernel() {
+ 	fi
+ 	return 0
  }
 +
-+# blk_user_trace_setup2.flags bit requesting I/O priority recording.
-+BLKTRACE_FLAG_IOPRIO=$((1 << 0))
++# Start blktrace in the background on whole disk $1, writing to
++# "$TMPDIR/$2.blktrace.*". The remaining arguments are passed to blktrace.
++# Returns once the trace is running.
++_blktrace_start() {
++	local dev=$1 name=$2 debugfs_dir i
++	shift 2
 +
-+# Check that the blktrace user space tools support I/O priority tracing.
-+_have_blktrace_ioprio_userspace() {
-+	if ! blktrace 2>&1 | grep --quiet -- '--ioprio'; then
-+		SKIP_REASONS+=("blktrace does not support --ioprio")
-+		return 1
-+	fi
-+	return 0
++	debugfs_dir=/sys/kernel/debug/block/$(basename "$(realpath "$dev")")
++	blktrace --dev="$dev" --output-dir="$TMPDIR" --output="$name" "$@" \
++		>> "$FULL" 2>&1 &
++	BLKTRACE_PID=$!
++
++	for ((i = 0; i < 100; i++)); do
++		if ! kill -0 "$BLKTRACE_PID" 2>/dev/null; then
++			wait "$BLKTRACE_PID"
++			echo "blktrace $* failed to start ($?)"
++			unset BLKTRACE_PID
++			return 1
++		fi
++		if compgen -G "${debugfs_dir}/trace[0-9]*" > /dev/null; then
++			# Give blktrace time to issue BLKTRACESTART.
++			sleep 0.5
++			return 0
++		fi
++		sleep 0.1
++	done
++
++	echo "timed out waiting for blktrace to start"
++	_blktrace_stop
++	return 1
 +}
 +
-+# Check that the kernel accepts BLKTRACE_FLAG_IOPRIO for BLKTRACESETUP2 on
-+# block device $1. This needs an existing device, so call it from test() or
-+# test_device().
-+_require_blktrace_ioprio_kernel() {
-+	local ret
-+
-+	ret=$("$SRCDIR/blktrace-setup" "$1" v2 "$BLKTRACE_FLAG_IOPRIO")
-+	if [[ "$ret" != 0 ]]; then
-+		SKIP_REASONS+=("kernel does not support BLKTRACE_FLAG_IOPRIO (${ret})")
-+		return 1
++_blktrace_stop() {
++	if [[ -n "$BLKTRACE_PID" ]]; then
++		kill -INT "$BLKTRACE_PID" 2>/dev/null
++		wait "$BLKTRACE_PID" 2>/dev/null
++		unset BLKTRACE_PID
 +	fi
-+	return 0
++}
++
++# Run blkparse quietly on trace $1 in $TMPDIR. Remaining arguments are passed
++# to blkparse.
++_blkparse() {
++	local name=$1
++	shift
++
++	blkparse --quiet --input-directory="$TMPDIR" --input="$name" "$@" \
++		2>> "$FULL"
++}
++
++# Run a small direct read job with I/O priority $2 (class), $3 (level) and
++# $4 (hint) on $1, starting at MiB offset $5. Remaining arguments are passed to
++# fio. The resulting ioprio is printed by the kernel and blkparse as the token
++# "class,hint,level".
++_ioprio_read_job() {
++	local dev=$1 class=$2 level=$3 hint=$4 offset_mb=$5 prioclass
++	shift 5
++
++	case "$class" in
++	rt) prioclass=1 ;;
++	be) prioclass=2 ;;
++	idle) prioclass=3 ;;
++	*) echo "bad class $class"; return 1 ;;
++	esac
++
++	fio --name="ioprio-${class}-${level}-${hint}" --filename="$dev" \
++		--rw=read --bs=4k --size=64k --offset="${offset_mb}M" \
++		--direct=1 --ioengine=psync --numjobs=1 \
++		--prioclass="$prioclass" --prio="$level" --priohint="$hint" \
++		"$@" >> "$FULL" 2>&1
 +}
 -- 
 2.56.1
