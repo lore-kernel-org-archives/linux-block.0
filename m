@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608661;
-	b=aEJiVhxJZaAaKmAQLS3XeqpZuAuPRUNQgpwZvabvZdpjqqdOAJXrNwIb2Pr6UkDNJZ3Y
-	 P4l4RzeFls6qwFTps/xKMMnsodm7VZgCCpTVEdrnD/oaeyr0NwWMppOruMLRsqcNfLYqI
-	 yg5fRDVhQD6Wv3ZwizZ8cr6FTF2R9Hx2G3VFaGEbU/S5Fn9sGdtcyO5yYks8C0sDaw9yX
-	 7HlRatKgdDloAzBbDbkEPLyu5Jxn9yHO1xGCwmoh09ghLIN14l2mTitqG7b/g8TgS0yFT
-	 ard/PFV7cFcc9rX491++oiyBWHuUaJOFn6ML/B/TDksG25lo5MsKvBT8dGLcz0aFh6Q==
+	t=1797608699;
+	b=dV+kPDmWWdyOeIM1P/oLOL+o5YMLTv29Bqu+d2DzGSttbfFzrwHHGBeqjPP1BGQHFmXY
+	 /c46eEHjtJ5U79llMoriEJbM8ZgYV1xEiQWLW0g5b+6eyYBQWZW7Vr+z9Y9GfI5c6ONgh
+	 GNHlnL8y97lc8yO+ePr0Y+PYbHRvmypVYAlveHmP2o5zAwKg/+d99WseoVzqKbGJl3Got
+	 UPtO0LL9L64O+SNt2+qybL6FksDK+LyYB9LX86SKoiqNvC+wUndBjfJTOXNlHpt2y4rDA
+	 ZTYxaBhezmSG4RU394YuuwJgnNwr+IXBVEx9NhIEYJlw3072cGcPV+tlnJ/2JFiOuIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=J/2EoNQQzv6Byz1wbG5YkfNGXC2Qtcu9ztabEHFx2bA=;
-	b=oJhXjfFTfgHsDaNqwdyv4cLJg/tRxVwqbtLxb5Ub7XDZKtbOhxcLhnQfY9wafAUj1bMZ
-	 gqYBHxvD8KplLTbqU8pRsU/LtN8OUGp8Oc7s4WjqYYFdMv5BGhfJzP8kPvFNf3quSFlnd
-	 EiWhQQaZbbQYkSwFwTN4jZZ13bVLID8Zm3jxxRbiqbBQs0jzJk8MInbAm5t1GQ1fj2H+4
-	 Rn6UdNuMUPjJkklVCLlZUrJTRXEnzMuy++ZeYwAvCf1grUCqLZWSZiJK/RHmmYl8MiagH
-	 P0btXmsLZ0oZCou8A9yhp9a8jozT+UdQ1G982TZckOo/Y2BhEKSeL66Dydm7FPTVJ7A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=htgAp+c9UJYw4cja7RsHk65/Pb7IT1PobttcgJzBnSA=;
+	b=a94hVMUY787j7jIz4jf28xP0ZiiYj/gUL74s4TKdRK849Y7VA8JhPmqCX2I6NwKhL+i2
+	 42RRqgxnk22eDV+Yb4xTpTDj8gimiXr2N1vylmyPgwcAiR0KFPUEVmKcqIoRhfGAdDP/8
+	 SXQlo/JBYGLONzJFFdZ1UIyAHWpZtZZSM8C9Zaoiyp+k9Ydl8bNA00qgugQ/khO102AAR
+	 +Dfr8wSZg0KcLPg0qa8CjkV/tcWDVoGNyJa+uJXuSyYMYllkvztokErQN4qehDjCiZCN4
+	 KsBmLQSRnqUZPEwJ3iZUvABe/rRa1HmKjOZQyhY19oHgIlKmdzWxvj/RtFV3QN+FaJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Lco3ZmeE;
-	arc=none smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FUoaiHOk;
+	arc=none smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF95606A32D
-	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF95606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAB2606A32D
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAB2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Lco3ZmeE
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-50efcbd93deso797515fac.1
-        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:44:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FUoaiHOk
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-4d198f1a591so1391689b6e.2
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:44:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797608660; x=1798213460; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J/2EoNQQzv6Byz1wbG5YkfNGXC2Qtcu9ztabEHFx2bA=;
-        b=Lco3ZmeEXMieTpYwTXppvk1OvdfTdgfBCzUjQ4QlkHUc4wQ231rvzjo1w0GYfDFox2
-         F9fKi1VrwlhNLv5CZk7uKVmWuBtQfjez13tFJ9O5UyzF7Q85/O0MNxrEyGa/kjsdhoiv
-         lqBi3c7Cyydiec0YgLLaGTsmHjs964cKkV6ODyRItE/ih9BggHrWnLgpoP8xv5+rl1ia
-         6KMgFVISIsI9XeDayzizX9bOzhG4X3xUX5DzlnCuHhUr9O59xAgnaulvMXitljiszil9
-         dFLq6PiOIvK4QhHjrfqDpnWBqi1aWKE/Po6jLZa4aw9K6GxqaIvr3H/+fU+bEf2Vnunb
-         r3hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608660; x=1798213460;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797608698; x=1798213498; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J/2EoNQQzv6Byz1wbG5YkfNGXC2Qtcu9ztabEHFx2bA=;
-        b=AhLRPJ2I5VlWT/o8fAmsw+0ZhIdjq3T8F6lOe3KDgg+TnA+sgTvJmnBuaM9Qt/LFp3
-         qW4M0NXz28Zean1B0/oM180Y3DhFrynbEuy10F+BPixw9zjWjgyU42Kf4pbDvTSGcQsJ
-         D/v6cfP5C8As7ZE1fwIM3NuIITj+BQnFfH9zLjax4kQXITH+j+is9jo2GZLNBhKlp1oy
-         H6JO8NoSn7rrWfJD55BhVEReIfDFqzJCcefY0vR0mdE4uA2Ixq7STDd2KOgK2oBHqLWn
-         pwwbPjikdUbLabn7VoH99+/4EWSU38KFLIb8ALGOelN7N7kAy3c5hnxYarnHESp4VGE2
-         uwWg==
-X-Gm-Message-State: AB4q+uHfJLSFBJGItsDSq9N2cVjn0PgfWPUcddgoefEUgx0oejWgcgEC
-	hWazp2HJnaXaV4Ln9o+f/8PStmNOnV4db2WdetjFDjna7tz10Av3upUPJn79X70dMOM=
-X-Gm-Gg: AZFdTZc8ka97toh17hjAfnmBQUf8MKB95MYli9P1MmYJoOcBrSeMH2cRBCasiCTzi+R
-	5pkXASZYBbKWZGksIEaL0VSzkvuRT6CR8V1KqGH24j1U8BGRFOmQ8jxkBC+aIlWtJ1sSh5vVhve
-	LusKKEK4ZpJ9GLbJ3kVieXKvqBcT1OdrhrKV0rP3s8qJbJhs4+BeVM+R55VOJ/hv7uTcIWLsBsE
-	1se3/xbnX5DnHHoAg3Bb6m/SR+3i+EYz55eBY1i2Gd7OftEyOPskxTizqJDRVncaMwsYaQ2jhLO
-	RVK7N13jLGulI56spzjIcDcUG2DmxZNTTBe07A9zvkAnKmjlid6Vl1ATRizin9tFTeMqpMtvuyH
-	QOXkryTiiB0Y9U32qHeRly79SmJux27s/6FHfgis/aIQ9LEVbSxIaM2q4ua5PstVjIFOgdxZNfp
-	jv14TyjIaFCO2vTM/UCtup3jZjrzRA+fC2w/k2Ohb42Dm6849vYydqMuJA1W0lAH/OS9cBVskSm
-	PH2VuoKs3hwXBnnYd/zaR19QIC0QuZ3AJ7aXHjZAywZ+avyIyqU3gXcFHRvcql4FCVO4/z1hhbd
-	BJkQYQKQfzXINbRU3mk7le9JXPuL9N+31BEjiAvy1liCN/4w1QAwGzgEuLh7wgoUsEP6KvvdbZ+
-	VA6BV0mPrCiL9O5o4mKiUM6nElgU4w5Q5/nphgS8+BjjdXWGYq8vfiUifm5sQkCpe3vV4
-X-Received: by 2002:a05:6870:3190:b0:47c:f23c:31ff with SMTP id 586e51a60fabf-50c8d17d423mr4603217fac.11.1797608660420;
-        Fri, 18 Dec 2026 07:44:20 -0800 (PST)
+        bh=htgAp+c9UJYw4cja7RsHk65/Pb7IT1PobttcgJzBnSA=;
+        b=FUoaiHOk8YWmWG2vasIqUqb3jPuK+eiyExqwdKrNvKW4L432ri282uH6k3USvdBKgG
+         xk8FiW7+Os7qFF3B8Wxfikkjbtwe+AC5/mMLjOGsLvw8FlGO0kLNZFfSa2gJwCGQPGrP
+         25pBDzmU5kJaVjgDw99Co2MluujJ0DWnC9vzLUEXOGzSDTbPF+Ozv3a7FON2h4W2UUm9
+         +vkvrlzfuEg6vrjKhWucVAZeqAO76iOb3jxl/VSCgLtKM7kJ8Td7b1hGnyVLlQJ+6vt5
+         rL3R0sE1kEptRl/D9x4iYztPFZpY4knt+HMcO79ra8CQcWBEPCp+3Mfrea8PTUNKyzUN
+         sRvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797608698; x=1798213498;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=htgAp+c9UJYw4cja7RsHk65/Pb7IT1PobttcgJzBnSA=;
+        b=f35nWII+hhCb4KujRnjIqhLpHMdwi437mJX0tyz6WFtpgH94VbG5gD4BIX3/8kW14W
+         2x/clxgl3Nr52hJrSGrWnfzS1ry6Mm+CgRFIJkKW7Tnj0Ee/SX/6CLX9DnzISR2JIpJT
+         v1de2DppXokr+KR50KSG6IoUpNiNIvYn/gHr7EcyrCjp7fVRCONkG0AL1XMlfTouMkCm
+         Jyb/lCp/rgg4eNpQvKgPXEGQ3Vw9tucweVWoIy+rPc9DfrpojolugD+rv0jhxRgUUWNV
+         7Ql0kQaOWY0C9+JYLL0o5fVbnlHc0sq1qF3s23OKrV1CiG/3eoRmhIitz/uRKQ4pyfCo
+         AQuQ==
+X-Gm-Message-State: AB4q+uEI03LLvkErnXBzJ+VROpXxilmj3EJCWyh9fBLrpJU4pezSQGW6
+	3SyIVBsFs9PLjmnSXD8qN/AJ0KZf73e/OGEAWbz+EFA5O0afx4sU+w3Y1kPkTIdZGYo=
+X-Gm-Gg: AZFdTZfWcEWEvf4iTVc783jqYWRdzABCkLygPr0WtJWp/jPeaTZyBZu8T/UU+uQr9Zz
+	XMIapRYJMkf8R7MI3Heb3aVAHyvjLD16+JA28aNZes4IjqeYUrYpeHjRaUgnTZOqkNLParoTvzw
+	BOAU9ebZGD90mhhV9fM3d8tYM+OWnwuHy93PZ8X7wP+IxpMwLEsEpjCfQ2o2Rz1BG7Xyif3xe4m
+	wTTSD6tmigHWxbViJQEhg5mB63ORHyyxe+xRz4PaORoDSz7OlDfbFW7DRJFxXbVSukL4GnJaDY9
+	b9DCw7EF+tZZDs9ZCiIDr6yXoggluV7L/JrajHPrE8FUBIzapzPS/Yq7lwohBV+Y5RynvMbbmpX
+	P5VJKaU19siJCZy981Iv4YNH3GzVd1aKaSOkq/8umLrRto2exrQQ8pEuJVyxemBBlUrL0GNWrui
+	Ep3K1OJ4K+fQVrqm9hniKtxYkrd2rgDxPKxqoU+b4YetOOMZRe0ZJJVUtg4Sr0Njc8y5toPYimO
+	+i3f8FanFsbmn4TaCg+GXzfe+zzEQ3ns5oFucKphVsN/+kEvgmzqf4LORIjdar7nVXhyv/yLPPt
+	w188bwYjnADNWbzF9Kr5y21sZB2ILWzwf9zwk8KknjAZEUOojJmH/lHJMjxwmEiqzz41AOVf9I1
+	Xz7TlwiBY9G394tEo6n9ZjRsX9ckMI6R4AeowpycyqXEAxLXstkPO3vsl5I2pbdP/NUet
+X-Received: by 2002:a05:6808:17a3:b0:580:33ec:97c5 with SMTP id 5614622812f47-58271d25ee6mr4298377b6e.47.1797608698127;
+        Fri, 18 Dec 2026 07:44:58 -0800 (PST)
 Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-50af7968018sm6467399fac.17.2026.12.18.07.44.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:44:19 -0800 (PST)
-Message-ID: <4d8534e6-46af-44b1-8a15-39a75a9a4db9@kernel.dk>
-Date: Fri, 18 Dec 2026 08:44:18 -0700
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043d4c39bsm9103897b6e.9.2026.12.18.07.44.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:44:57 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: linux-block@vger.kernel.org, Ming Lei <tom.leiming@gmail.com>
+Cc: Caleb Sander Mateos <csander@purestorage.com>, 
+ Josef Bacik <josef@bacik.io>, Shao Mingyin <shao.mingyin@zte.com.cn>
+In-Reply-To: <cover.1797605771.git.tom.leiming@gmail.com>
+References: <cover.1797605771.git.tom.leiming@gmail.com>
+Subject: Re: [PATCH v2 0/7] ublk: make QUIESCE_DEV and STOP_DEV wait for
+ the right requests
+Message-Id: <179760869632.24837.18366110348790091776.b4-ty@b4>
+Date: Fri, 18 Dec 2026 08:44:56 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,46 +98,44 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] block: don't take i_rwsem in blkdev_llseek()
-To: =?UTF-8?B?RnLDqWTDqXJpYyBOYXNz?= <frederic.nass@clyso.com>
-Cc: linux-block@vger.kernel.org, Ming Lei <tom.leiming@gmail.com>,
- "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Luis Chamberlain <mcgrof@kernel.org>, Tal Zussman <tz2294@columbia.edu>,
- Tian Xun Ng <luckilystar08@gmail.com>, =?UTF-8?Q?Th=C3=A9ophile_Bastian?=
- <contact@tobast.fr>, Ilya Dryomov <idryomov@gmail.com>,
- ceph-devel@vger.kernel.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261218080359.19123-1-frederic.nass@clyso.com>
- <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
- <CAFgQXt8x9cFFNYbzDEPFhu6v0Z44+bA=nzsJ-6VJjW-VRB=JVw@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAFgQXt8x9cFFNYbzDEPFhu6v0Z44+bA=nzsJ-6VJjW-VRB=JVw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/18/26 8:02 AM, Fr?d?ric Nass wrote:
-> Hi Jens,
+On Fri, 18 Dec 2026 16:24:31 +0100, Ming Lei wrote:
+> QUIESCE_DEV cancels the io commands of ublk server with one scan, and
+> ublk_wait_for_idle_io() is meant to run before it. It never waits, so a
+> command which comes back after the scan is left pending, and the device
+> doesn't get QUIESCED. After b79225a8965f, Shao Mingyin found two more
+> of these cases [1].
 > 
-> What follows is an LLM response to your message.
+> Josef Bacik found that a FUA write waiting for its post-flush stays in
+> flight after ublk ends it: STOP_DEV of a recoverable device hangs for
+> ever, and QUIESCE_DEV fails with -EBUSY [2]. He also found that the
+> quiesce cancel can take away the commands of a new server.
 > 
-> On Fri, Dec 18, 2026 at 07:00:18AM -0700, Jens Axboe wrote:
->> What follows below is an LLM review of the patch.
 > [...]
->> The last sentence doesn't hold for block devices on current kernels.
->> Since da06e3c51794 ("fs: don't needlessly acquire f_lock", v6.15),
->> generic_file_llseek_size() only takes f_lock when
->> file_seek_cur_needs_f_lock() says so:
-> 
-> This was true from v6.15 to v7.4-rc2, but it no longer is. The
-> condition quoted in the review was the wrong way round in
-> da06e3c51794, and that was fixed by
->
->   1448959fe3d0 ("fs: fix the SEEK_CUR f_lock condition")
 
-Agree, problem is the for-7.5/block base is -rc2, hence it doesn't have
-that commit. Not an issue once merged.
+Applied to for-7.5/block, thanks!
 
+[1/7] ublk: pin ublk char device over the quiesce cancel
+      commit: 6ba9f090d5376e523a39e37ea00b20d01fbc7f16
+[2/7] ublk: don't wait for a completed flush data request in STOP_DEV
+      commit: 6e20d7392e86ea14c6a3e20a83cce9c2220106ec
+[3/7] ublk: don't skip a completed flush data request in ublk_cancel_cmd()
+      commit: a302f0c1a03d626d07a5058f6493350ad47f563e
+[4/7] ublk: let the cancel helpers take a drained flag
+      commit: 7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
+[5/7] ublk: drain the requests owned by ublk server before quiesce cancels
+      commit: 86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
+[6/7] selftests: ublk: test that QUIESCE_DEV drains ublk server's requests
+      commit: 68e73540f64167db5061e8e53e215c1a61fa3e7e
+[7/7] selftests: ublk: test STOP_DEV, QUIESCE_DEV and kill with emulated FUA writes
+      commit: af99002452cb66ecddb6d348c5718c9b04598e8a
+
+Best regards,
 -- 
 Jens Axboe
+
+
+
