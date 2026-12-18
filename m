@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606997;
-	b=E/iasDXA3xQ8G3XBnQYUqxp1jQ9tQCVnH+8CWF1kQw2LqbVSWEuFoJ6yUj8YGbM+jKWt
-	 D5L6gkToSG34Xd6Wda+I85u1FnTwjppINrpfuBt913S3rb8i2ulCi/crMefRjxD66nDDh
-	 C0uo8Lc9l5ELGF9/IE2dt38f+H+TbWMH2ZbeCx8rLL3scblzZgoXQ/f0j555xk9nL43GP
-	 glWHu7ToCiyUReDzI0KQBsV1NbTVI0R9ZSxz6weyWp5zuiK4OnTqASaZIcmjY58Vm49xo
-	 LI/y0QlT+m7ETCfnMPV7oXy+NysNPmPbBsA2BMPmuegy9bWwyq7I+zXNuIKph3ZQbYw==
+	t=1797607000;
+	b=mwlFfW/PbHhsVs/O/pQ7aLPaRlo/Dp5dTOIWBYDPwwKgWoLrrG2N6dm0t3+gR3tuaC9N
+	 DN93u7+bF++Cxcnad+OkdoA/904XEKYFeRHttb4sqOX0pqqZWMwezmi1j4zTiEI3igEC8
+	 vv6z7VLwwbCCS8MTYbT67wjeMjpW+AizJ4c1y58EtZ8sUSy+4eis4FNphh0SRXrKz6C7R
+	 q4lIGJTqt4Kj7GtKzBq5i6alBBkDej76EFhAueUyQdCOyGBx2zkWNEWCbB625apC5nS7Z
+	 h2oMjHQahO93iRJW60NZ1oIPnGMjBK6gfKDzMtW6zCk7jpVssoFFhb+qZO1ql7Hu6jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lpbgdKdevcSiVC22Mcu+m2FqA1I7vWHj+5vrnsSms7U=;
-	b=218R/pDq8Yr23kDqKrq5g3YnevGkpS7RtDw3VOhjLty9jouhAjRr58OdDSPy08qRl3Da
-	 pAlCgC26MJL7p9c6guexu9vIrW9elMbKaKX2nJfjZ3cX5e3ve623zufvt9o0uN46xNF2B
-	 SWNhWh+dw3FnxFn5qJJScvUIZk3Shw7nTMVgEErs77+x89PJeJZvyyAlO3l0BSdb1SUyf
-	 S8ZXfYL0XudRAgoJlYITp/W39CvkwpAQRf6RqqR8KCrt/MZMU3a+NfvDxMOL8aEjFAcao
-	 lmCCLrkxRHyh1a7hZxT29JpCAaZj1nFngU5lac/9d3rwvi+eerrdUnA6ZO3foAbJgQA==
+	bh=s+w3AUyf68lE3bNF6SJq0O3ooav22m1LWgvKRGqylk4=;
+	b=p5II+p0RBb8rT3DBZzDevHWqlZ+F5sPke3WKs3CRAbcE6CeYef4lAuLASBYeQ0MA9+yW
+	 MqufVXdTLx7jRD/Nc+P3yxMcqQvffaLg3ebe+/TaBg3eYMC3EfRExQ1UX7LA28DwAkILo
+	 kfDk6BBZik7CTrqrDfFpKN1yUO4C6fQmOvtls5RwscaOMvgH7wEux5wu3ntJbunMiYnFL
+	 LOjCOrYiphPVZ2ts/rbJ5y9WWE+p17TpLlsaXORuGoFlguSPtGQD7qTcb9HEfJo5d1+Xx
+	 MwGLa83cncG4ifi0T1dfzSfwv5DhF8jESXYwQCLTrhXm7L39RlI2l4BPw84Bfd9p86w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nf2rBQP8;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNHmnGvf;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A55606A689
-	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A55606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B18606A6A4
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B18606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nf2rBQP8
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-864aea1604bso871564a34.2
-        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:16:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNHmnGvf
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-86621a2b4b8so700279a34.1
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:16:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797606986; x=1798211786; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797606998; x=1798211798; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lpbgdKdevcSiVC22Mcu+m2FqA1I7vWHj+5vrnsSms7U=;
-        b=nf2rBQP8EOnThPeQUDlKdMMszveGGzamKD83BlbawoS0Gr8SRj9WRxFrKyeek+IXSa
-         BAdYfFX5LZ0ifXCWTxerNjsohRfYON5L3U5VkC8Vomc37HFaevJ1+AzzaRe6YDMMgrNV
-         MLSD5DFG3vL273c6o1Z5zhKUtpN3eRumLivkxO8a4+tJVHdB91xaytuWIaAw3SUXhHOR
-         5YYA325T4Z1EF2+Mizt/rmPff5Ml2NRh4pDe5Xu6ymRyEXgwwKL/ikL2AiEGXkF3WUlE
-         4VrPPJaYyNEIH2B8y/DW2MZAsOoqNmpcePHamKCLTXUNsRF6MxBKvbQO1YWippZNyRwm
-         VQHQ==
+        bh=s+w3AUyf68lE3bNF6SJq0O3ooav22m1LWgvKRGqylk4=;
+        b=MNHmnGvfIphaw2qKh4uSPs/ZL6GiHlptrha0llxWJ+uxXaHrdghE48VCGDjxOq3pql
+         pHdT7v3bMsXcoGM/mMtgQ6UPiey3ZuzYZ7eoE23pXMj8k2rkPmPUGt0PQDQ4EaSgaOKv
+         iab9vJklmMxPxIiqZ5Jx0Xa40K3m+enE4o4ZsUbvHYxYmhe8EykiQzFMFHVnztjqUCDR
+         0fYH8ADf7l/ir0w4ALLXRXbqTkPiT8Vw3UUy6ZRirkbkNzY3bhuTbQh/SlqCQrVe8TWj
+         fD1WBP041B9cZQe6OO/lqSb+7IcZTB//5i6LUDnCspm3Q4iZiVBR8seoAamZUNOUEUGV
+         46KQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606986; x=1798211786;
+        d=1e100.net; s=20260707; t=1797606998; x=1798211798;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lpbgdKdevcSiVC22Mcu+m2FqA1I7vWHj+5vrnsSms7U=;
-        b=laaP6KD8B5JmDVGF3iaz0nARgWzRN09lJTBx7eeUp6Bp/0NX4uIcB2pYl41VcAMNpp
-         P9gDUW+91pAbd5ICgEuLvjaKNnZM87g0wIUQIObWjerlnxAGr/snxP49cc4VmY7Pi/s7
-         oVCUxKVg/gDOIHKFsvTZJtIfqwlZg+C/t736n7SjPbSnCrNX6XiXuk0R3Iph1mC7Xbf8
-         D3MlW+7GqUC3xVFWbTZx6m/qrNAmje/W+WbXZv0vYH2Y4TG5tkB5xY3P5oamUmK6MXUZ
-         egWgPWnKU4QZ/qmBJ8E7p6KTyHSHg3LVUq4MzcG9PDRLgkSn4G1HNGwvR0zvZMySVN02
-         +gbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYgehe9FuAYGaBKtYFnw8OBRz/RT6c6CZhII79h5SJSfIa/CXiK9uq0znBNeCArZ/KetbyhqF9ebQotw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuhkP3bSvlmHmBMPfaG8A7wPXtS8EsJes4YlcXcLBFkwCwqoWI
-	hTM4CpYZl9B1LTaW3jA11ackc6KWz1WFbVypUrUjmdJE7pEzql5Y0ezo
-X-Gm-Gg: AZFdTZcv8FHr4XWkyvNJH4b55RXkk17/OlNz2ESd8Puoy7mgMdwn95G/Jb2FYFVYaBt
-	wYdx0X5GEVTQ7UEv0NfyeVdUGQPz6eZn6pwNXxKUiCTflrVjD0G2G0dlYBnSJBTSlGV6ntvqPMV
-	8AjUxp7jxTX8U+LNZWUqpBthDP+K9RsLpQQz/NLl5dUo6Jh2qHaCvbERFxVFEVZ+Yj206/898Lm
-	TcVZB6VByOZnzZIOnmhM2eFsXpBny5Z+89Dtvz9lz7snGpNuqEHE8rRsZLYK7yMCIXheVqTvSR8
-	0BFvvJa2ddskV71VGoysEoEr4Qt7l5LYA6ythkp1hMOQvwat0H/NuK3tpAfihI8bWMECtR6A+ds
-	WULKv2oCpzh415yqs4wVgdQZrLUkZX4m+7bD3vKlP6zRMaRuGgcJRKTe5I6nfXu0GPoJ+wOi8+q
-	uvOBqSMdpKSUfZQG06UP8jCY3A9AT0HI+D89M5PfTg/4REgaCENtNo/5jMY3DjGOUOKuEi84/xc
-	/a6m/QTPUETR1l+HeCdtYQZ8BD27gkDWyrXbc62My2fMNM5RcIgBUNPBpmOOyF6INZpH/BCASJv
-	wXq5WstuzvBhEHrWBxyjUc4feBNg3iX0e5o0nir66Fpy5VyxNkMM989Lqhw7HfEyWH+biG7LJCY
-	fauHiaZICrrFIf+C59L67kjXUwRLMDF/GtIWoqMfZycF0SDnSjopJ6X6vt19Ny5tXR9VnCC+oLA
-	9AV1ucno+NagT3+UXfhdf97Be40bcmJYeupwSWvyw=
-X-Received: by 2002:a05:6830:2308:b0:862:9ae0:8911 with SMTP id 46e09a7af769-866303dd90dmr4407698a34.6.1797606986095;
-        Fri, 18 Dec 2026 07:16:26 -0800 (PST)
+        bh=s+w3AUyf68lE3bNF6SJq0O3ooav22m1LWgvKRGqylk4=;
+        b=TVQ4kHp4M2pUClYIIYvVt3FLZH1mbIEvGlpfglKisZY7lYTMKIuvby4dlJgP/KUBd9
+         bHcw8+58MZ1EIJCEDFHvFmlpVGl3WempLZUBgyeymi/s3J9HSP/8znOPhUhFQXx1/YdW
+         87ZkYCeaab+e4gWMpj6dhHb7tBpl34RLEO7JDEbz88sjssDITnqmnSmTLIhJjaUgeK6v
+         54wTAN97uC5Y8Aoh0WSfKkF9gMZ6btthPSEM8Lnogq4hEJL3tHeLSsbjpbFa4ZDQQk3E
+         BpAGu0sC96IvW0JLBskitr0RbUswcuBvPFsLtsXXLBUUas0UUH7Xoh4sZtc+IqhPp9cI
+         yOEg==
+X-Forwarded-Encrypted: i=1; AL+hErEULC1k25wxhamG2NVKvIy84SequqGVE6hCwv5DEIgFTSPtM6APxSH2vt/EDdSHoLgKwi5twZk5wFfR+Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEqd7YmRErJ87zoFguiLwrWf0eR5wUv0ob0um8D6cpoZmJsr0E
+	MhyVVt7acC/feMs2CczIoWNPgh0+NM5p7T+ED+csD6m1t8+IGsz15FTSURyuQOeuUFrz0w==
+X-Gm-Gg: AZFdTZdhZcRvNDdX6K9XYdPBls4rBSMxSEtwH9YYmIS+WZSiECabTdMRYXREneiz+lo
+	8t9wm7k0ekulGPB0YeeA0kxiVKfxP8V2Uf0CPv5u9lemehDnH9NrRgWjgVIkKpYNGezC54FvnYg
+	l+Ib0Im40EKIhGNENM2nBCPYn9qoxeaHjcok7ml8mnZBGMnFLo7Xs6dUnAekJ8EFVzA1dND8SZW
+	BEXKyr4T/mowTJoYLOHzeu83JBl+zQebHnGw9y9hGaSkFynaT5Q4nytcWq6tY+HRO2UDa3W5DvC
+	e9ncz32/M1Nvlr3I4LO0L82h9mxVGtsUNx9k2CPzHtpjVQYhlhAxY5pljI0eC3eSkrlpn7ti/cv
+	OHXhg1ojcMP4ftLF0z9soIJiKZ+XcwrqZAaJ7JlRPSIAiG8EYKJ3Ao47xDiV52v6xBXndT2T6xI
+	rQK8yjXGQYqbhoF+36cOlaYHR8Es3A+2rKWHU5yHLIHp1V4pTc7B+tnSKkClT7JkE25fuhO9oCy
+	twZhldPqP3HkRJ5U6yvJf20d804UX3VgCeciYe6U8DW41Eh1Z1qFMpL1K2TOL+0DZn7ZYq3wGhx
+	yHWlrwPlNzmsPRNyg3PbQ/ffinaVWHa968MV4YEjbkMoTQ2yS+mJ9X8RJUVsDGS42Z3rn3nrgmP
+	jYdg6NwAtWAQMw5UA24/TQDxtK1OgWX82invlhh+YbvplhjXhO4HxmTHznUhTsHr8dDFkVv2ZrE
+	Vm8YsJICEhWQjoJsFyIwWkqmY+YZWAZQBiItRfNDI=
+X-Received: by 2002:a05:6830:2304:b0:864:4466:cd0b with SMTP id 46e09a7af769-86630497b47mr4522990a34.22.1797606997951;
+        Fri, 18 Dec 2026 07:16:37 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961ab882sm12000639a34.18.2026.12.18.07.16.21
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961ab882sm12000639a34.18.2026.12.18.07.16.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:16:25 -0800 (PST)
+        Fri, 18 Dec 2026 07:16:37 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>,
 	linux-block@vger.kernel.org
@@ -88,9 +88,9 @@ Cc: Ming Lei <tom.leiming@gmail.com>,
 	Josef Bacik <josef@bacik.io>,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/7] ublk: don't wait for a completed flush data request in STOP_DEV
-Date: Fri, 18 Dec 2026 16:24:33 +0100
-Message-ID: <7c2c48e8129e8b2287a6df88830c87f14862137d.1797605771.git.tom.leiming@gmail.com>
+Subject: [PATCH v2 5/7] ublk: drain the requests owned by ublk server before quiesce cancels
+Date: Fri, 18 Dec 2026 16:24:36 +0100
+Message-ID: <e0db3e1227ec5d27e80f77666f8cd9ccc0678e00.1797605771.git.tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797605771.git.tom.leiming@gmail.com>
 References: <cover.1797605771.git.tom.leiming@gmail.com>
@@ -105,76 +105,211 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On a recoverable device, STOP_DEV quiesces the queue and waits, with
-ub->mutex held, until no request is started.
+UBLK_U_CMD_QUIESCE_DEV cancels the io commands with one scan, and ublk
+server can only close ublk char device after it got all of them back.
+ublk_wait_for_idle_io() is supposed to wait before that scan, but it
+never does: blk_mq_tagset_busy_iter() only walks started requests and
+ublk_count_busy_req() only counts the ones which aren't started.
 
-On a device with volatile cache but no FUA, a FUA write is done as the
-data, then a post-flush. Without I/O scheduler, the write keeps its tag
-after ublk ends the data, and stays MQ_RQ_IN_FLIGHT, since ublk doesn't
-end it through blk_mq_complete_request(). The post-flush can't be
-dispatched while the queue is quiesced, so STOP_DEV hangs for ever:
+So the scan can run while ublk server still owns requests. The command
+it sends for such a request later (COMMIT_AND_FETCH_REQ, NEED_GET_DATA)
+is neither completed by a new request, because of ->canceling, nor
+canceled, and ublk server hangs. If all tags are busy, no command is
+canceled at all and the device stays live.
 
-  kublk add -t loop -r 1 img
-  echo none > /sys/block/ublkb0/queue/scheduler
-  fio --name=w --filename=/dev/ublkb0 --rw=randwrite --bs=4k \
-      --direct=1 --ioengine=io_uring --iodepth=8 --sync=dsync \
-      --time_based --runtime=60 &
-  kublk stop -n 0
+Fix it in ublk_ctrl_quiesce_dev() only:
 
-Mark a request complete before ending it, as blk_mq_complete_request()
-does, and wait only for the requests in flight. A batched request has
-no ->end_io, so it is never a flush data request. This also keeps the
-timeout handler, which kills the server of an unprivileged device, off
-such a write.
+- quiesce the queue and wait until no request is in flight, then set
+  ->canceling before unquiescing. A request stays in flight as long as
+  ublk server owns it or task work is queued for it, so every fetched
+  command is held by the driver now. If the wait fails, nothing has
+  been changed.
 
-Fixes: bbae8d1f526b ("ublk_drv: consider recovery feature in aborting mechanism")
+- cancel with 'drained' set: after the drain a request in flight is on
+  its way from ublk_prep_req() to __ublk_abort_rq(), and skipping its
+  command would leave it pending for ever.
+
+- synchronize_rcu() before the cancel, so that a command stored just
+  before its request went idle is visible to the scan.
+
+The io path isn't touched.
+
+This changes what QUIESCE_DEV needs from ublk server: one idle command
+per queue before, and now all the requests it owns have to be completed
+within the timeout, or -EBUSY is returned. One idle command never made
+the cancel safe. A server stuck on a request can still be killed, and
+recovery then aborts or reissues the request. New I/O waits during the
+drain; it waited before too, since ->canceling was set before the wait.
+
+Fixes: b465ae7b2524 ("ublk: add feature UBLK_F_QUIESCE")
 Cc: stable@vger.kernel.org
-Suggested-by: Josef Bacik <josef@bacik.io>
-Reported-by: Josef Bacik <josef@bacik.io>
-Closes: https://lore.kernel.org/linux-block/1797484374.ab37f673ca09@bacik.io/
+Reported-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Closes: https://lore.kernel.org/linux-block/20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn/
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
- drivers/block/ublk_drv.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/block/ublk_drv.c      | 91 +++++++++++++----------------------
+ include/uapi/linux/ublk_cmd.h | 10 ++--
+ 2 files changed, 40 insertions(+), 61 deletions(-)
 
 diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index f974b23d05a6..d3459f11c695 100644
+index efb226707b7b..78efe90f41f3 100644
 --- a/drivers/block/ublk_drv.c
 +++ b/drivers/block/ublk_drv.c
-@@ -1567,8 +1567,14 @@ static inline struct ublk_uring_cmd_pdu *ublk_get_uring_cmd_pdu(
- 	return io_uring_cmd_to_pdu(ioucmd, struct ublk_uring_cmd_pdu);
+@@ -5431,37 +5431,23 @@ static int ublk_ctrl_set_size(struct ublk_device *ub, const struct ublksrv_ctrl_
+ 	return ret;
  }
  
+-struct count_busy {
+-	const struct ublk_queue *ubq;
+-	u16 nr_busy;
+-};
+-
+-static bool ublk_count_busy_req(struct request *rq, void *data)
++static bool ublk_has_inflight_rq(struct ublk_device *ub)
+ {
+-	struct count_busy *idle = data;
++	bool idle = true;
+ 
+-	if (!blk_mq_request_started(rq) && rq->mq_hctx->driver_data == idle->ubq)
+-		idle->nr_busy += 1;
+-	return true;
++	blk_mq_tagset_busy_iter(&ub->tag_set, ublk_check_inflight_rq, &idle);
++	return !idle;
+ }
+ 
+-/* uring_cmd is guaranteed to be active if the associated request is idle */
+-static bool ubq_has_idle_io(const struct ublk_queue *ubq)
+-{
+-	struct count_busy data = {
+-		.ubq = ubq,
+-	};
+-
+-	blk_mq_tagset_busy_iter(&ubq->dev->tag_set, ublk_count_busy_req, &data);
+-	return data.nr_busy < ubq->q_depth;
+-}
+-
+-/* Wait until each hw queue has at least one idle IO */
 +/*
-+ * Mark the request complete before ending it, as blk_mq_complete_request()
-+ * does: a flush data request isn't freed here but waits for its post-flush,
-+ * and mustn't look in flight meanwhile.
++ * Wait until no request is in flight; the caller keeps the queue quiesced.
++ * A request stays in flight while ublk server owns it or task work is
++ * queued for it, so afterwards every fetched command is held by the driver.
 + */
- static void ublk_end_request(struct request *req, blk_status_t error)
+ static int ublk_wait_for_idle_io(struct ublk_device *ub,
+ 				 unsigned int timeout_ms)
  {
-+	blk_mq_set_request_complete(req);
- 	local_bh_disable();
- 	blk_mq_end_request(req, error);
- 	local_bh_enable();
-@@ -1665,6 +1671,8 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
- 	else if (likely(!blk_should_fake_timeout(req->q))) {
- 		if (blk_mq_add_to_batch(req, iob, false, blk_mq_end_request_batch))
- 			return;
-+		/* see ublk_end_request() */
-+		blk_mq_set_request_complete(req);
- 		__blk_mq_end_request(req, BLK_STS_OK);
- 	}
+ 	unsigned int elapsed = 0;
+-	int ret;
  
-@@ -3026,7 +3034,8 @@ static bool ublk_check_inflight_rq(struct request *rq, void *data)
- {
- 	bool *idle = data;
+ 	/*
+ 	 * For UBLK_F_BATCH_IO ublk server can get notified with existing
+@@ -5470,34 +5456,15 @@ static int ublk_wait_for_idle_io(struct ublk_device *ub,
+ 	if (ublk_dev_support_batch_io(ub))
+ 		return 0;
  
--	if (blk_mq_request_started(rq)) {
-+	/* see ublk_end_request(): a completed request may wait for a flush */
-+	if (blk_mq_rq_state(rq) == MQ_RQ_IN_FLIGHT) {
- 		*idle = false;
- 		return false;
+-	while (elapsed < timeout_ms && !signal_pending(current)) {
+-		u16 i, queues_cancelable = 0;
+-
+-		for (i = 0; i < ub->dev_info.nr_hw_queues; i++) {
+-			struct ublk_queue *ubq = ublk_get_queue(ub, i);
+-
+-			queues_cancelable += !!ubq_has_idle_io(ubq);
+-		}
+-
+-		/*
+-		 * Each queue needs at least one active command for
+-		 * notifying ublk server
+-		 */
+-		if (queues_cancelable == ub->dev_info.nr_hw_queues)
+-			break;
+-
++	while (ublk_has_inflight_rq(ub)) {
++		if (signal_pending(current))
++			return -EINTR;
++		if (elapsed >= timeout_ms)
++			return -EBUSY;
+ 		msleep(UBLK_REQUEUE_DELAY_MS);
+ 		elapsed += UBLK_REQUEUE_DELAY_MS;
  	}
+-
+-	if (signal_pending(current))
+-		ret = -EINTR;
+-	else if (elapsed >= timeout_ms)
+-		ret = -EBUSY;
+-	else
+-		ret = 0;
+-
+-	return ret;
++	return 0;
+ }
+ 
+ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
+@@ -5524,19 +5491,25 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
+ 	if (ub->dev_info.state != UBLK_S_DEV_LIVE)
+ 		goto put_disk;
+ 
+-	/* Mark the device as canceling */
+-	mutex_lock(&ub->cancel_mutex);
+-	blk_mq_quiesce_queue(disk->queue);
+-	ublk_set_canceling(ub, true);
+-	blk_mq_unquiesce_queue(disk->queue);
+-	mutex_unlock(&ub->cancel_mutex);
+-
+ 	if (!timeout_ms)
+ 		timeout_ms = UINT_MAX;
++
++	/*
++	 * Commands are canceled once, so drain the requests owned by ublk
++	 * server first: a command sent for one of them later would never
++	 * be canceled. Stay quiesced until ->canceling is set, so none is
++	 * handed out in between; a failed drain changes nothing.
++	 */
++	blk_mq_quiesce_queue(disk->queue);
+ 	ret = ublk_wait_for_idle_io(ub, timeout_ms);
+-	/* no release, so no new ublk server, until the cancel is done */
+-	if (!ret)
++	if (!ret) {
++		mutex_lock(&ub->cancel_mutex);
++		ublk_set_canceling(ub, true);
++		mutex_unlock(&ub->cancel_mutex);
++		/* no release, so no new ublk server, until the cancel is done */
+ 		file = ublk_get_ch_file(ub);
++	}
++	blk_mq_unquiesce_queue(disk->queue);
+ 
+ put_disk:
+ 	ublk_put_disk(disk);
+@@ -5548,7 +5521,9 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
+ 	 * No ublk char device means no server, and nothing to cancel.
+ 	 */
+ 	if (file) {
+-		ublk_cancel_dev(ub, false);
++		/* make a command stored before its request went idle visible */
++		synchronize_rcu();
++		ublk_cancel_dev(ub, true);
+ 		fput(file);
+ 	}
+ 	return ret;
+diff --git a/include/uapi/linux/ublk_cmd.h b/include/uapi/linux/ublk_cmd.h
+index 33b25dd13965..0cbcf9521180 100644
+--- a/include/uapi/linux/ublk_cmd.h
++++ b/include/uapi/linux/ublk_cmd.h
+@@ -354,9 +354,13 @@ struct ublk_shmem_buf_reg {
+  *
+  * This feature is only available when UBLK_F_USER_RECOVERY is enabled.
+  *
+- * Note, this command returns -EBUSY in case that all IO commands are being
+- * handled by ublk server and not completed in specified time period which
+- * is passed from the control command parameter.
++ * Note, this command waits until ublk server has completed all the IO
++ * requests it is handling, and no new request is delivered to ublk server
++ * during the wait. It returns -EBUSY if they aren't completed in specified
++ * time period (in milliseconds, zero means no limit) which is passed from
++ * the control command parameter, or -EINTR if the task issuing the command
++ * is killed during the wait; in both cases the device is left untouched and
++ * keeps working.
+  */
+ #define UBLK_F_QUIESCE		(1ULL << 12)
+ 
 -- 
 2.56.1
 
