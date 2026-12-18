@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606327;
-	b=Ox3PVOMMLu8KWMMata8tai507CinnMrngUKWZeGj18wAmUyNKjYz+0o5nUoNaJhkicw3
-	 ULeqqiyN1fHloqHklUC+QoYwZgH+9fp4acWdvorLsoezMosrnlqmytnelfS7xJ8r/7nY5
-	 2+807tBEB3vhMooY4ttj5P+MVEp08xdm+6TuUKd9whnGWArtumZCmSPgXO6N3lyqh/9XT
-	 6o6Y2Y6eB2xd5uylqwaY4TwmFn8hzn0r4aobEBali/QJSrZAnv5WBPAXzgS8WQSaMrpF/
-	 iWcEnB6jt4hZQJWSkCBgO5XXeDeV4Y2Eetfr48omY1jYtMAnjGDXtn3CX8zo1olLzYA==
+	t=1797606989;
+	b=gzW/Ylae1TOoFCgTbO7AIyXJS/dHkgLbHo/V2a9DBlmiTCNJU/2CNkBhirii/5Tjb6Ax
+	 rLDhLNBhc8baAz14mD9SbOSjhkTJ9UTyVhN2RTmmfryMbxUhPztS6l6Quq8Gj9PW3PDiu
+	 S4+6pBhzDA2UlMR4529RDBLSCgYvGD6JZ8A78Z4zLlRjoI1J9ZoJgRYfMRgjy9ij3JUh5
+	 /HIPG2/Ae1UIbPtA0wnVFe6E+CmeLrJ0pmT/cPqiKFYHg99zHF6/38OpAqbpnHv55alJt
+	 ngcEG8pAovyIqizQg3xbAcoDNhMlSwo8AcQs5QZsMMZ2N1N3gx7oC3jm/+OxZokvxRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jBrgGeM99Wec70MrJnAUNeM3gGw8AUbd4ewI66L6GTA=;
-	b=qZVafxzbGsNOySxsZ3jRJKviM4N7bmNiANlVLdB/NjVD3+IpGGlgqlJ+zikkCEFJel0k
-	 nhOK0hzpZHqPWGeiCHIYgxbhIZyFnuMd28ihQjN+Bm/5LP7cXX4OQS2mP1T/SLkPlfFAP
-	 4mXwDuYsLmYb+xbUQ4Qi419kXGfKxXjwtxd52RLm7KPVJb17m8kKuN/qGBWJFu5F5P0Ko
-	 ZklJqB6tIlVZ52kjwWmGX6/uYesk4EFJ6cpGotjXNN4qg5CLHg4enZFAYgrwjcs6Y+IHC
-	 spG6poS1WfwAVAFOsfXiXm92OzmYjNKZsX63rTZL0+h9OClgyEqBwb7g0aNgNEGeuZw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BqL++0ihKjRzbL/l+604DxU7m/7e9GzdNJV/TPpVBBE=;
+	b=zyAl6HelGugi1ufWIOU9zovOAT9pF5RZi99mZ0G/tWQnclf51UASm0pDbzRP5+R/OMX0
+	 6ckN76nVrBD2z9pdLz35hmEoDn8hSCMyx+lNI+TMJAdVa6xDSHPah+WWL1TEJqjdhPkE9
+	 YzTpDL/v8F+E6VW4ttS/U7Alsc55dc0zJ6oPiQuHlPSpX5Ij2wGYwPCv+ssbsSs2GD8/Q
+	 rwsD7426g4DJTJuz40EUEI9RvLzP88nVHZCMyiyiWD2eHLVDF03qcUMpItDp15NZ6VOLy
+	 gSMaHayK/0rN/ZncaYlbrDwfLT3BKEdsdCqOnlI/iED61oQ2FpierqSgsbQAylWwkVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=SqYoSN8a;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O13b8Hm/";
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9CD606A680
-	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9CD606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B286606A680
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B286606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=SqYoSN8a
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo1469581f8f.3
-        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:05:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O13b8Hm/
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8479f46ecd8so858972a34.0
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:16:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797606325; x=1798211125; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jBrgGeM99Wec70MrJnAUNeM3gGw8AUbd4ewI66L6GTA=;
-        b=SqYoSN8aVrGEft43/K02k8g9U73CsxAMp7TZuVLsKrTIK+tlllzxdVfjnH006h0aKc
-         ezTAU5fyywMyKFuDIXJc03l8PXX3NCr0FsLU2AIjcMYlFAOXCJYERI3FV5kU4WCLYPV3
-         jJRayWN1Q2hQs8QJK3EMFwEsSJgCJI9RSDiA9ABo5Wo7T99MW/qS+yQauFdkrxgXheYh
-         8DTPFATZu0+4XAx2Ht21jyKnKIR/6syAT7NW6a9lYCB83dtEAE1MfWg7VbKiTSIJ1FR2
-         f7a2QxhEVLwYtSpjAhtT975HyTagX1oGCGniRSzXIQ4gfFpVcnafTTIdhkdxYIoCnjZz
-         DCeA==
+        d=gmail.com; s=20260707; t=1797606981; x=1798211781; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BqL++0ihKjRzbL/l+604DxU7m/7e9GzdNJV/TPpVBBE=;
+        b=O13b8Hm/zv3JN9EbwtfMUlUSG9lOCNvlhyU5wqFSoeG4Wo7q2JWsOnCs2ajZiv/rqI
+         P/bleOCFSxOPxy1I8Ah1/4KNN5ET7suMPG83pFRBMEQxrHzws6B7M5oTeYa8rSIju4UA
+         3PLdBjRcwyToErMnBeCQqxN5W/9vsSAEEmL6AeSkZ/NdqcP3DBxtg+vMFtvL2Wcs+g8Z
+         B44oNOXXwqrLxxXILm7fmXl3RE40BzLCjiYlmuYMZU5S630l65kXLrdqptVJcJsA3x1D
+         /TxaeOxQSrz66AKOMtn7xvAsm4rSV3mcw6p6rDtrwxZa9ZJPGWhxTFLugxl2QFJHBLHz
+         kYVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606325; x=1798211125;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jBrgGeM99Wec70MrJnAUNeM3gGw8AUbd4ewI66L6GTA=;
-        b=cSQuKhGLn+nhbYgQsEAYQFdjy2u0SXduUxmaY01z9MXKPs3Px5PbFDRjSHWwUiys+9
-         CvWBqtPwmOjHebzyCEY3OHKXAcTzqndd5y9GUt6Ar0qIU2P2QTYY4jWzAH+05kWjUBPr
-         6IimU4KjjqHJpaSnksyfkMIJ1mezEmJZmKaN9ZEdP7UJyNBL4/8M0HhC9MB2+BkSFyFm
-         3zvgyBaC9pu70jid4owVqO9RHCbwMEp7IZFovdE2J/e+sjeyu5ze2c5CkXx6mPNeO7i4
-         4SbH9z0atcltzdqTkRXUIIeZzCqrHdrpu6f5e8Zz3phr23vItx0mvzf5lUJjHa2kYjEx
-         zm4Q==
-X-Gm-Message-State: AB4q+uFzUs+isGT+RM/WxVwPjidDzfpBr/K73Sv2u+/Kbm3LAvJl1cg6
-	QjMahmki50VvogpbZtrNS3uXYBDMwlK33CrJcVrPelk3XX92GH4qEeExc5fZajvEarE=
-X-Gm-Gg: AZFdTZcONv4XzpIVPepXf70OiOIjaG8u/73yfhOZYmSDFCFz8gFQiqIyEf0d8ZJpC/t
-	5t4X8qOCAhjls3FUb2fDoQIzyJuy6MZaT43d6wMGRR1Qg7kZ2rmXt8f88ApyiFkC35PPAxFuAn9
-	AC1jXXPjxzde2AXcSAN0rTLa3/i+OdHClIHYVPQZVY/4yKSBPaIkNl8xiogAP+UebHtZ+dEEDjn
-	99DS78Uslqp71KEUwVyMsVjJlDO/Ekv+SC7HDgMqulWWNZlv5tneKcUswSO5nKlo7cbTy5FnLbK
-	zbgYHOKP3unT6pwSticC/tudjG9p4IuSvhu7Ckqn7/345SjGWJYET0QjYdwtGe/jSuJRsEOxIeD
-	KIdL7UWM+ObhcFxR8YBalR4tfhWRbQ63M3OWLlHKxTejfUi9kTLo7imkE5xVO0nECwm/UNjl17u
-	vHTQRHYRigxsUbvKo8KY9je+ejd6a0HUFrLgydN5mZzj2XiiJeB3jehp7mH5Q+EgT5fnjH2G+D8
-	xMSkUitZf1YYzS0sebZQfsSBBxb2twbURVlcjTn2FOhALQLB892XmbmEisT2CgNoRKMXWNqPU8w
-	Q0zix+MfJnMM4ltyOMymyiZggXHc2LEucGPyfFc3X8dl3HwG4aFNJ7PnBr20P5XSELyLPYYX6LN
-	LV1m4ENHlP9W+h8ovm/PZO/5n4canXqPJ+c4seRItU7nwYyBC+SS++H0hOCp5S1meyeBPwJWbXO
-	/h2HL87M/uUBj8jW3XQ3PvgB5LhJxw7t5GDKQKyGFjPzUli14puPcV/93eHViY
-X-Received: by 2002:a05:6000:144c:b0:4ec:d913:46cc with SMTP id ffacd0b85a97d-4ecd9134909mr6834770f8f.28.1797606324892;
-        Fri, 18 Dec 2026 07:05:24 -0800 (PST)
-Received: from localhost.localdomain (90.52.65.37.rev.sfr.net. [37.65.52.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1e36sm9549510f8f.59.2026.12.18.07.05.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 07:05:24 -0800 (PST)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Nass?= <frederic.nass@clyso.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org,
-	Ming Lei <tom.leiming@gmail.com>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Ng Tian Xun <luckilystar08@gmail.com>,
-	=?UTF-8?q?Th=C3=A9ophile=20Bastian?= <contact@tobast.fr>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	ceph-devel@vger.kernel.org,
-	regressions@lists.linux.dev,
+        d=1e100.net; s=20260707; t=1797606981; x=1798211781;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BqL++0ihKjRzbL/l+604DxU7m/7e9GzdNJV/TPpVBBE=;
+        b=S1OD1LngFSxOuDSP/mO11VC6MX0jU/0apuk3Ck7RoD8r/O/x7mR8ALdkmwD00mRMdw
+         eiJvsXoH34hllf9sIpckJmxS6RGeYQ+cF0ViRXkOoRXFRt0oyrTZrbw1A77mbfKNUd44
+         WoXH++0Nl7a6zkwHfCaYloGcpBkU1sHrYlih5AyVLBuU/BZUxnhls4J72sWxcbiDPr7A
+         JzHSt942/vN+VkCAKYrdTQN+ZjZH+MshM/gdVlIX8O/77HaRomPlcbBpHzjBLnIxziqf
+         tVk1l1LrTKOSUjLBlIoSEJI8wn6ZBWGJ39yOYx8gkWGVVlhf7viddSYBS8OVOiQ8kFoA
+         a0tg==
+X-Forwarded-Encrypted: i=1; AL+hErGNVyLwlkhbkpQTTREiBE9uFZ9zQhzXJhGVq20hmgdMGzZe6YI4Nx2lglUqXkfFQxq8BcKv+lplSmFQ7g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEK5xRZXb/OJRWbdRYwykjA+PFKI2HaPMXdoF1nFIOvO0g9dIWb
+	ovZUUJ+5RXHS6L5CcAKfK2WSai6qkJOhNGujnFucG0+uOU4U8mpUfMjl
+X-Gm-Gg: AZFdTZdmZg6S1hfjOYwnyajo2URDBKFni3G2+2RiUKyRWBowxnxTc0hvr1N1jMIAajr
+	WlYQGpnl678ux6xkKTA6b9uaEGe8bGHS/fl4uAVgVtlu/LJtsvXtdsuYt9SxubPnHfY9jDfDMAI
+	zVF+U/mB5boVT7AhH65GI8sV8/o4EkKbBt+T/Ctn0iu6wFTNMKDCov7CeNxi3cH/aNjneNmXf+M
+	LoQ0Qj13WodTsPE3ztBTe5+FFIoqVmzpv29D59WaJyvbzI7jcygrNI1W7fnakrLF/c0faqxpyjA
+	btEzu+jPVI+DyrrrYakiLvnsIiPJtoYyqd8T/xn28CSuHVlaXGKYteBBQoufjsGmcxNUgRDVtrl
+	VbTZaebYj3OMuV5RM113NFie+fxtNoY/SPVHqh49dAwY9+ya5DfbTXKW0lYoixYX7iLXTxU61M7
+	2FXwLUm52C2Uf2H8ZpId44Inkv+Oj1kiAKb0oydvVKWE1AtT3VCYJSIv0schEM9w04gnSK1MRq8
+	0UetGfFDLjeIV/HfdUYeQJEPbFzuxlIKdvbjeVAwuL8RytRIch2pyqImPlS9hU/xyoGFXGevbW0
+	Y7AQlwCORgp6OAz31uZv0nVCSMme7hi8oaAIz/kpf/sVQbjVRwa2rM439jkRjJm8nyyfBcEHpBV
+	jui3dCySmG8NHYm8GHjV/AmYTG+WDlM8UBzvFfzQciUt8g+CSzNNxrWJbNSFf+skGStznhdFFiW
+	NBHyX679hth7xmZ+nPfKJIlp0DlEPL7xr9vFYwxekdrX9d18CQBT/Em5NlXdr1zQ==
+X-Received: by 2002:a05:6830:b14:b0:863:6bf9:dde8 with SMTP id 46e09a7af769-86630498be4mr3882670a34.21.1797606981123;
+        Fri, 18 Dec 2026 07:16:21 -0800 (PST)
+Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961ab882sm12000639a34.18.2026.12.18.07.16.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:16:20 -0800 (PST)
+From: Ming Lei <tom.leiming@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Josef Bacik <josef@bacik.io>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] block: don't take i_rwsem in blkdev_llseek()
-Date: Fri, 18 Dec 2026 16:05:19 +0100
-Message-ID: <20261218150519.74965-1-frederic.nass@clyso.com>
-X-Mailer: git-send-email 2.49.0
+Subject: [PATCH v2 1/7] ublk: pin ublk char device over the quiesce cancel
+Date: Fri, 18 Dec 2026 16:24:32 +0100
+Message-ID: <7df73023fbc3e86d76956cbc45a2e1db19f83de6.1797605771.git.tom.leiming@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797605771.git.tom.leiming@gmail.com>
+References: <cover.1797605771.git.tom.leiming@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -106,152 +103,71 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since commit c0e473a0d226 ("block: fix race between set_blocksize and
-read paths"), buffered reads and writes on a block device hold the bdev
-inode's i_rwsem in shared mode across the whole I/O, while
-blkdev_llseek() takes it in exclusive mode.  lseek() on a block device
-therefore has to wait for the buffered reads in flight on that device
-to complete, and readers arriving behind a waiting lseek() have to wait
-in turn.  Processes doing lseek() + read() on the same block device end
-up running one at a time.
+UBLK_U_CMD_QUIESCE_DEV cancels the io commands after dropping
+ub->mutex, and nothing ties the cancel to the ublk server it is meant
+for:
 
-This is visible on any device with noticeable read latency.  With a
-dm-delay target adding 100ms to each read, and N processes each doing
-20 times "dd bs=100k skip=<random> count=1" on it, each process takes:
+- on a device which isn't live, it returns 0 and still cancels. During
+  user recovery that takes the FETCH commands of the new ublk server
+  without setting ->canceling, so END_USER_RECOVERY goes on, and the
+  next request for such a tag dereferences the NULL io->cmd in
+  ublk_queue_cmd().
 
-  N    before this patch    after this patch
-  1          2.1s                 2.1s
-  4          8.3s                 2.1s
-  8         17.3s                 2.2s
+- after the unlock, ublk server may exit and a new one may attach
+  before the cancel runs, with the same result.
 
-While this runs, all but one of the dd processes are blocked in:
+Do as ublk_stop_dev() does: hold a reference of ublk char device,
+taken under ub->mutex, over the cancel. Its release can't run, so no
+new ublk server can attach. Cancel nothing if the device isn't open:
+each command holds a reference of the file, so none is left.
 
-  blkdev_llseek
-  ksys_lseek
-  do_syscall_64
-
-pread() and O_DIRECT reads are not affected.  The problem was first
-reported on an RBD device backed by a slow HDD cluster, after the
-commit was backported to 6.1.y.
-
-blkdev_llseek() does not need the lock.  It only passes the device size
-to fixed_size_llseek().  i_size_read() is safe without i_rwsem, and the
-size of a block device is updated under bd_size_lock rather than
-i_rwsem, so the lock never made the size stable in the first place.
-The lock is a leftover from the time block_llseek() open coded the
-f_pos update under i_mutex: commit 5d48f3a2de56 ("block_dev: switch to
-fixed_size_llseek()") removed the open coded update but kept the mutex.
-
-The file position is handled by generic_file_llseek_size(), and
-relative seeks from threads sharing a file description stay serialized.
-A block device file has neither FMODE_ATOMIC_POS nor ->iterate_shared,
-so file_seek_cur_needs_f_lock() is true for it and SEEK_CUR updates
-f_pos under f_lock.  This relies on commit 1448959fe3d0 ("fs: fix the
-SEEK_CUR f_lock condition"), which is in v7.4-rc3 and was backported to
-6.18.y and 7.3.y.  From v6.15 to that commit the condition was inverted
-and i_rwsem was the only thing serializing SEEK_CUR on a block device,
-so a tree in that range needs 1448959fe3d0 along with this patch.
-Kernels before v6.15 take f_lock for SEEK_CUR unconditionally.
-
-Remove the lock.
-
-The regression was root-caused, and this patch and its tests were
-prepared, with the help of an AI coding assistant (Claude Code).
-
-Fixes: c0e473a0d226 ("block: fix race between set_blocksize and read paths")
+Fixes: b465ae7b2524 ("ublk: add feature UBLK_F_QUIESCE")
 Cc: stable@vger.kernel.org
-Reported-by: Théophile Bastian <contact@tobast.fr>
-Closes: https://lists.ceph.io/hyperkitty/list/ceph-users@ceph.io/thread/P3YST27UQPQ7KREREY6OZUHWADOLIGFX/
-Link: https://lore.kernel.org/linux-block/CAFgQXt9Z6DJ6mrkhDwbeu3Qaj7F2e2oDOre8cecNbDGjeBCmmQ@mail.gmail.com/
-Signed-off-by: Frédéric Nass <frederic.nass@clyso.com>
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
-Changes in v2:
-- Commit message only.  It now says how SEEK_CUR stays serialized and
-  names the commit this relies on, after the review Jens forwarded on
-  v1.  The code is unchanged, so I kept Ming's Reviewed-by.
+ drivers/block/ublk_drv.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-v1: https://lore.kernel.org/linux-block/20261218080359.19123-1-frederic.nass@clyso.com/
-
-SEEK_CUR test: 8 threads each doing 1,000,000 lseek(fd, 1, SEEK_CUR) on
-one shared fd of a loop device, three runs, final offset (8000000 means
-no lost update):
-
-	                                 before      after
-	v7.4-rc7                         8000000 x3  8000000 x3
-	v7.4-rc7, pre-1448959fe3d0 (*)   8000000 x3  4006557, 3887625, 3795021
-	v6.1.187                         8000000 x3  8000000 x3
-
-	(*) with file_seek_cur_needs_f_lock() as it was before that commit
-
-Ming's Reviewed-by was given in the regression report thread linked
-above, where Ng Tian Xun also reported testing the change on x86-64 and
-arm64.
-
-My own tests were done in a KVM guest on v7.4-rc7 (741be8d29b7e) and on
-v6.1.187, the stable release the problem was reported against.
-
-Reproducer (dm-delay adding 100ms to each read, over a sparse loop file):
-
-	truncate -s 2400M /tmp/loop.img
-	L=$(losetup -f --show /tmp/loop.img)
-	dmsetup create slow --table "0 $(blockdev --getsz $L) delay $L 0 100"
-	D=/dev/mapper/slow
-	loop() {
-		RANDOM=$1
-		for _ in $(seq 20); do
-			dd if=$D bs=100k skip=$((RANDOM % 22500)) count=1 \
-				of=/dev/null 2>/dev/null
-		done
-	}
-	time loop 1
-	time (for i in 1 2 3 4; do loop $i & done; wait)
-
-Time per process, before -> after:
-
-	            1 process      4 processes     8 processes
-	v7.4-rc7    2.1s -> 2.1s   8.3s -> 2.1s    17.3s -> 2.2s
-	v6.1.187    2.1s -> 2.1s   8.3s -> 2.1s    19.7s -> 2.2s
-
-Also checked:
-- lseek() results on a loop device for SEEK_SET/SEEK_CUR/SEEK_END with
-  in-range and out-of-range offsets, SEEK_DATA/SEEK_HOLE, and SEEK_END
-  after growing and shrinking the device: identical before and after.
-- 90s of lseek()/read() from 8 threads plus buffered writes, racing with
-  BLKBSZSET, loop device resizes and BLKDISCARD, on a PROVE_LOCKING +
-  KASAN build of the patched v7.4-rc7: no warning, no lockdep or KASAN
-  report.
-- The patch applies as is to linux-6.1.y, linux-6.6.y, linux-6.12.y and
-  linux-6.18.y.
-
-Not tested: blktests, xfstests, 32-bit, architectures other than x86_64.
-
- block/fops.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/block/fops.c b/block/fops.c
-index 084379778..acc60a0b5 100644
---- a/block/fops.c
-+++ b/block/fops.c
-@@ -587,12 +587,8 @@ const struct address_space_operations def_blk_aops = {
- static loff_t blkdev_llseek(struct file *file, loff_t offset, int whence)
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 61a5b69d1910..f974b23d05a6 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -5488,6 +5488,7 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
  {
- 	struct inode *bd_inode = bdev_file_inode(file);
--	loff_t retval;
+ 	/* zero means wait forever */
+ 	u64 timeout_ms = header->data[0];
++	struct file *file = NULL;
+ 	struct gendisk *disk;
+ 	int ret = -ENODEV;
  
--	inode_lock(bd_inode);
--	retval = fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
--	inode_unlock(bd_inode);
--	return retval;
-+	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+@@ -5516,15 +5517,23 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
+ 	if (!timeout_ms)
+ 		timeout_ms = UINT_MAX;
+ 	ret = ublk_wait_for_idle_io(ub, timeout_ms);
++	/* no release, so no new ublk server, until the cancel is done */
++	if (!ret)
++		file = ublk_get_ch_file(ub);
+ 
+ put_disk:
+ 	ublk_put_disk(disk);
+ unlock:
+ 	mutex_unlock(&ub->mutex);
+ 
+-	/* Cancel pending uring_cmd */
+-	if (!ret)
++	/*
++	 * Cancel pending uring_cmd, without ub->mutex: see ublk_stop_dev().
++	 * No ublk char device means no server, and nothing to cancel.
++	 */
++	if (file) {
+ 		ublk_cancel_dev(ub);
++		fput(file);
++	}
+ 	return ret;
  }
  
- static int blkdev_fsync(struct file *filp, loff_t start, loff_t end,
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
 -- 
-2.39.5
+2.56.1
 
