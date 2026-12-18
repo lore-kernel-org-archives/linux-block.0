@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602442;
-	b=2uTJhlgMwQCj5CX4rE3ZgOnmGGfSMCc9iuAA4c2JKatKEmW29Aea4mobbiDP9Uk5voIv
-	 K5jIgqJVa0dFq1zyxCkB2pHUAARoWqvIMYRdtPiX7+f+F230ZquolcZZ5Fev0hKG9KNix
-	 v3Yr9Sf8q8OhiNy4VFJ3Ofmd4apoRK0XQgxB68WwtmUuIdWyjREDYagJDf+KbNM3wY8PQ
-	 Ag5HLcDolrq+A+DJdrIFEzxe+AaoveB9AOnuU4qcaYxVsp/99VbkTnzGu/V1nm1ObFy2N
-	 KF6c4YKeaBVEt8u15IhU/B67Ahpc1/Pt6WZszmPnSPQjq2kjQTP53A1/6lTxidC8Zbg==
+	t=1797602523;
+	b=Qp8ttaWTgCJ8MrtyazpEQ9RayAnq8wWSC/NDl1FMiL0BO88nhBO8+EDJn/I937Szxbn5
+	 LtzEm1sR3yE2QApIXfKp4G98VcesTx8gSg0QffMLTM+WdgrKNVnhYS86CiRWEIj34AE8I
+	 BSBLCBHjc/sUzVyX/GAeX8jLGYVch4fMszrqrnxz2a0aL0arejLZhKWnlehVxARDcdngh
+	 Pj4NLQCQ1/F0VJvJtIPcAQ9FiOGuJNjD7V8mjrioymdmwiKXNhuD/Ktx7eqh2P8XtOsiI
+	 l6XnOR0NkGPchrDqAFAwGCdfSdKDFsg2gLn2GlhZA18FvPGIqV62U54bzVQU17mn3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:To:Cc:References:Subject:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kc4JxA4oLV2cD3I8qO/oFdhUmfplw+Qj25xSsg4iPpI=;
-	b=l0Treoo4SqK8Q7DlPA/HM8KAnXpf82wle0k7PKG9ivxCzzlMlyyIijm7JSzGFhbqRuF8
-	 Hx/4xiK3pSlA8VZdEMslpANRlP53N44mfBQGuN7W7eCCm84F3Fc4BJhHZEbxOtYjYFMPL
-	 dd4e4yZO9tloqe86o6381E8EXYwYeTZbaPTBHKbMNu0VDe8gWwvZMv5KfqDrlJnaGYrSs
-	 /a8HzbAfrKqH3UNvjBFAHj42YZbHya2fWJGjeJuvbUC/ZrnDRAsnygxlRjw4H7XCeN1TU
-	 dxuiKib5elv/MQOYFlpkzf0fB+Yn2gTzblijjnMvWq/pQN2YGY0A4s3aOke+HZ5ISug==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=M6GQMJQJrFRKolLR/3FpKL7/WBZPR37LBfFUzX8gKIg=;
+	b=aEgTLb6TtuFxrMlRYrtXKGlDFkUJGPxh5F0sWfrZWiJsxJtCW/fRFKHrzNIO5m67ccay
+	 9LPwDkO4wbI5k5f9R7eeXDGppfVDh9spaTBZ9nM5x+gY/HL81TslMkOdks2qaQZyxjUSi
+	 ySmoxp0CO3+fTg6rtTXsYrLKH0YFX2QXO0geTDjI1YxQeybO6ud0Upt1ydYF+WQ/cmLrO
+	 GkmX4iVqoK8FsetQ4YPTDLn3l/ONh5H4rDsTnPaSrFyLAdpuG1LKRNVRAvk0Q1sDbn4Hd
+	 loXY8moa9S9kroFRa/xNsm5Dk+kaI0fUA8MErvPKXbu8MNAS1eDQhZCilzr9i19HvPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=crgXRfSw;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gnNDBpHm;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4A8606A32E
-	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 14:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4A8606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36879606A331
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 14:02:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36879606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=crgXRfSw
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3282db206d3so4886860eec.0
-        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 06:00:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gnNDBpHm
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a18d15c4cso3041999eec.1
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 06:02:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797602441; x=1798207241; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kc4JxA4oLV2cD3I8qO/oFdhUmfplw+Qj25xSsg4iPpI=;
-        b=crgXRfSw3695h49/HEBX4oiwo9fXvQGEZNiG80xudV3bwm5d1EIO8aCLxsyFJW6FAz
-         zQTy13f/Ir7tKnshSjHNLiJL+2E+WVDr3H6idAtgtIS5cFOybUpbB2udmvtauJH6NO41
-         Mf9j4zoWuL0dIH2nCgejeMlMlKb8IgLi+0qpoirkimQSMjwS2x080P8fE0dvrLOJikos
-         PuQ5yP4pfromBzi8gaMj6nn3hjWuoXtnZ3PYmOEUVsMtJq//CkHdrjXnTSa354SnjLvu
-         93/pU6vDE8UNTbZeCNjmcCnqU33VVh7s0ZUyH8MUSQ+kg4tFu8TNTzYwpTlyvSvlM8ni
-         EhxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602441; x=1798207241;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797602522; x=1798207322; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kc4JxA4oLV2cD3I8qO/oFdhUmfplw+Qj25xSsg4iPpI=;
-        b=KNI3w/jKeDylJevHbjPTwyNR7fB18h3YDEFoc83ZD3HNZbAQpBxsVJctIDWusF0Wnu
-         11A+wA8DPwFBwYRkLbR047K1GCP51AyiEncKtZP+YhLz7/2IToSv2w/L0W4cNEsenHxL
-         XyNXAuWjH9G5NWUQofhVs/rXNU6H20mOGbd3/zqpQBpdCJIDcCskYjGXVjS/upGJ1njH
-         tEs0BB61gYINH54GinaPuxU86pefkuFjRnC0YRt7V9xAw10UXk98VTPiVTRi/lSqfPB9
-         znrIYs8V68Qn57KOs84h+KdgrPsrUFieftpKX7dAaKk/YvImj/RfvhKkS1Ad1E1SdjGr
-         12Ig==
-X-Gm-Message-State: AB4q+uHdq/sJV1TVpY3acTyodO7GlcWNzBR3v4MplPEYGlq/UrVHKo3h
-	dRZBUhwJgLiG5vKBYBC/dQ+f2HVoqFjAIGwaik45bzhysQasjtmbGqau29roXZoVjMc=
-X-Gm-Gg: AZFdTZfjwx0XSqzAh4LquLecwgqcy2lpFkj420Zn/iWZOa48pPoJhIyPlMt1eqgomqK
-	42DEYoW27lu2GHnwYr4RGCARfwLJD9FOd9HswkR0od7rtuE+PzZLG2K2hG5svFoNYfvSCSK4jdO
-	h88x01kq7fPBI1tekuZpAFKHKnWDNa1t5jMsZhlj+jj6Z/aQc6yQhLUw7uJUtKlbBVZ/SaKc1OT
-	WWncSuiMxqlmP6T6mhmFJDWmN/MyQyREzM/xy2v3NuexX/Eb7SypffCegZi838R72Eo9ppWhRva
-	TIMkMuwrFwHSsFKl0+OTzGNGBXEBgzOOuZA2KixGFtG8NOlJ4ajzxLfcjis700otrELUALs/kis
-	b5pcVsHflFIVkuNgv3/SuYefkVneksS9qG6PTFvj8bKUU8dQRh6djuTUeoEvgjsC6lnjWaoKS43
-	q2lx5rJWyu1C7XQziNwx+55UA+HxmtwsxfuNK511FkVZuN08Rl05oMUMgZQb3YX9b7t/RHfJ28J
-	DEsb9N9CzJBrigB5it7oMPETv8XG5opqlP7wmBS9enJLGKVwvta956okWpFGXt9fUwNrwgdyEUO
-	9y5NDhYO3RNnBj2unVN6ulKnRFp/wkbZWVBJIQnjezVPuiTiCHJx5Wdnv+EL70TAGBNwNkFipCq
-	AArYDRVD/8KxUbfmcgyZCUOMtb/XGmg3PtFP2LmC8xoiiHYeNp0P6gAyacoDaXjZeVANslg==
-X-Received: by 2002:a05:7300:3251:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38a725c77bemr6635341eec.12.1797602440967;
-        Fri, 18 Dec 2026 06:00:40 -0800 (PST)
+        bh=M6GQMJQJrFRKolLR/3FpKL7/WBZPR37LBfFUzX8gKIg=;
+        b=gnNDBpHmljqmmDUEm5sVC92B3mHVhXtZfr5mFvtOyCbm6Klx7C8WPD/XwsGzrhBqUY
+         LSrvbmHyV3CyQXDzgnuHj58Ao5woQfID3rSFb1iKgqvyR3AqRrpvGZ2BGJ6x3/63sdgN
+         USoC8XKMQ5rRhbGLB+12nVcVh1QfQbwy/mxAbj5bhtvlCm01q1VUu2Krvwkjm/YrGN63
+         zs7ePprQT2fcTJS5iquqUaKYd/IFt9QtnesPA6ZpC7XFFzmDNU/jrAuAnbs6TIFycdJi
+         MYg/c+xO25mfmMklBI1O8V1A3PSOrtm5RhqlftmQWW7cDydxX91yO/VlyjZXFa9+ws42
+         vEeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602522; x=1798207322;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M6GQMJQJrFRKolLR/3FpKL7/WBZPR37LBfFUzX8gKIg=;
+        b=cQ3j/re6BRX01QLyPfk0Vl39189gFFcuCjLgVDN+UxM502yUtjfQiOf6Ki7GVdmryd
+         IDvb+WPzDU7kUzGFUDcMLJph1IIDRds+ED5xAsszf/pLyKTqzRlYwCJZ37wMnkSAlszu
+         fwsGDknCRR3DOaOlXRT0VOILA6bE971ZZBsR/C2Zv9dUDlkm/bUoOPCUPr/2t3bWWQ2g
+         t7p1EmXPd2UraGQs/REBsuYNpU4A1MJrUbup/p87Sw/m29+yJAS0jM6EUEjrgyvspUx0
+         hXqM6CbQ2mr5ibUz7wcnAtlJ2PHwWE1zU6hCx9HFOIAxrikem9iCUrnEr3byiQ1hNpH8
+         /6vA==
+X-Gm-Message-State: AB4q+uFXfE683c1z4FAplEn7U2UQcsVfEKo/X2bBoCaWPmcDJrk8t4XO
+	fTe+l4kALUFgw2NCMDi0K0/4xLwYGtlc0yIqudmf8Yksapic7UE+sMARqbWcmSDQe88=
+X-Gm-Gg: AZFdTZcDmveMAefY7Us4esL07qkN2NdQXNBb29IJR597ipnyXkCl1vgOKWtxZkr1z0q
+	fjsZra7B83iiLqMTFQEkE23vJh9m/7+Wc15una8nwmxloOKdhFPktt6e1268fusIsyOIjD6NWXB
+	gYzvYJXq1QbeBkKRE60zB/50s2R9yMd2tVclnllW9KpyNCrOadDdd/+eQMh4rVSP6EbxNNFMspA
+	Vm/Fb2Z5SGCJO0rEOCbU9S3edUBPu7mHHYK5k2IjYAjdxGyaK7ejYGa+1xnJLZkHZuzNYtSJGSi
+	4reEz/ZKp+nfcjYqhnY9watpFrLq9I9rbCrsh2GYTA+otHot9kVcs0fHrBFxR+MAzIic6ViNGIB
+	qf5SYYC1oMYOChifXk/FXJhJDaFAgH7F0L3SLTmjq6GKhq61BIeW1xuSrVlVwFjWyLFd/vOBxcP
+	itAd7iwDbNP306ecZJLnLjBvgIPnDmY8XKJrxmcLj4SBOQ0ywuYuG2Nd3uBMjloSLtAdIpcGHff
+	CFcCGQX6cNNhfWJie1q6kwUv1kaYh/onw132DA4Y9IRazM+YEku0CMlFjdqwcgfjbBBX+lR+wMN
+	4O9dFKRyf3nUr6u3U10vwhbMELPiwjsIimdrUYa77ltYeYABWxL4FXqjrkGsrYKCIgAeFRKFNMK
+	OzOzDOi1yYYqk7ZQJA8BWsBUwaMOZG8IaIYsrn0bhRaKYQnMeEPriNs4mw4GdCHYrUQHAMA==
+X-Received: by 2002:a05:7300:5b83:b0:386:b351:d5eb with SMTP id 5a478bee46e88-38a84d40137mr2771738eec.7.1797602522065;
+        Fri, 18 Dec 2026 06:02:02 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm32736740eec.9.2026.12.18.06.00.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 06:00:40 -0800 (PST)
-Message-ID: <50b5deea-2652-47b9-b299-49d369aa8195@kernel.dk>
-Date: Fri, 18 Dec 2026 07:00:39 -0700
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm32355997eec.27.2026.12.18.06.02.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:02:01 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Ming Lei <tom.leiming@gmail.com>, Nilay Shroff <nilay@linux.ibm.com>, 
+ Hannes Reinecke <hare@suse.de>, Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: linux-block@vger.kernel.org
+In-Reply-To: <20261215-feat-blk-elv-default-quiesce-v1-1-104482a033d2@linux.dev>
+References: <20261215-feat-blk-elv-default-quiesce-v1-1-104482a033d2@linux.dev>
+Subject: Re: [PATCH] block: skip quiescing the queue for the default
+ elevator
+Message-Id: <179760252133.11636.8255552152816966348.b4-ty@b4>
+Date: Fri, 18 Dec 2026 07:02:01 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -91,96 +98,28 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: tom.leiming@gmail.com
-Cc: linux-block@vger.kernel.org, csander@purestorage.com, josef@bacik.io,
- shao.mingyin@zte.com.cn, stable@vger.kernel.org
-References: <cover.1797567835.git.tom.leiming@gmail.com>
- <6b5da8e27f2e737065e4ae34b73ba06fe128d0a5.1797567835.git.tom.leiming@gmail.com>
-Subject: Re: [PATCH 3/6] ublk: let the cancel helpers take a drained flag
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <6b5da8e27f2e737065e4ae34b73ba06fe128d0a5.1797567835.git.tom.leiming@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-What follows below is an LLM review of the patch.
+On Tue, 15 Dec 2026 00:42:42 -0500, Qiliang Yuan wrote:
+> elevator_set_default() attaches mq-deadline from blk_register_queue(),
+> before add_disk_final() makes the block device openable, so only
+> passthrough requests can reach the queue. Commit 245a489e81e1 ("block:
+> avoid to quiesce queue in elevator_init_mq") relied on this to set up
+> the default elevator with the queue frozen and the dispatch work
+> cancelled, without quiescing it.
+> 
+> [...]
 
-> @@ -2887,9 +2887,14 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
->  	 * then this uring_cmd is canceled next time, or it will be done in
->  	 * task work function ublk_dispatch_req() because io_uring guarantees
->  	 * that ublk_dispatch_req() is always called
-> +	 *
-> +	 * @drained: no request was in flight when ->canceling got set, so no
-> +	 * such task work exists, and a request seen started here is heading
-> +	 * to __ublk_abort_rq() or waits for a post-flush. Don't skip its
-> +	 * command.
->  	 */
->  	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
-> -	if (req && blk_mq_request_started(req) && req->tag == tag)
-> +	if (!drained && req && blk_mq_request_started(req) && req->tag == tag)
->  		return;
+Applied to for-7.5/block, thanks!
 
-The flush data request which waits for its post-flush is skipped here
-for ublk_uring_cmd_cancel_fn() as well, and that caller can't pass
-'drained'. Killing ublk server while emulated FUA writes are running
-hangs for good, with or without this series:
+[1/1] block: skip quiescing the queue for the default elevator
+      commit: 335fb7c7b897d1c31c4c4d09e322d1b973d87865
 
-  kublk add -t loop -q 2 -d 16 -r 1 img
-  echo none > /sys/block/ublkb0/queue/scheduler
-  fio --name=fua --filename=/dev/ublkb0 --rw=randwrite --bs=4k \
-      --direct=1 --ioengine=io_uring --iodepth=8 --sync=dsync \
-      --time_based --runtime=30 &
-  sleep 1.5
-  kill -9 <pid of the kublk server>
-
-The device stays LIVE, the main thread of the server is a zombie and
-one thread keeps running in the io_uring cancel. It hit in the first
-round here, on for-7.5/block and with the whole series applied. With
-the series, debugfs shows for hctx0:
-
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=0}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=1}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=2}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=3}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=4}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=12}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=13}
-  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=14}
-
-Tags 0 and 12-14 are writes which ublk has ended and which wait for
-the post-flush. The server has fetched these tags again, so their
-commands are active, the requests are started and req->tag == tag:
-->cancel_fn() skips them each time io_uring retries. Tags 1-4 are
-owned by the dead server and are only aborted from ublk_ch_release(),
-which needs all commands to be done first. And blk_kick_flush()
-doesn't issue the post-flush while flush data requests are in flight
-(fq->flush_data_in_flight), and nothing completes any more to kick
-it. So nothing gets out of this.
-
-No task work can be queued for a request which ublk has ended, and
-after patch 2 such a request is MQ_RQ_COMPLETE, so the check can be
-narrowed to the requests in flight:
-
- 	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
--	if (!drained && req && blk_mq_request_started(req) && req->tag == tag)
-+	if (!drained && req && blk_mq_rq_state(req) == MQ_RQ_IN_FLIGHT &&
-+	    req->tag == tag)
- 		return;
-
-With that on top of the series, the above gets to QUIESCED and is
-recovered by a new server in 12 of 12 rounds (6 with -r 1, 6 with
--r 1 -i 1), and the ublk selftests still pass. 'drained' is still
-needed for the request on its way from ublk_prep_req() to
-__ublk_abort_rq(), which is in flight when the single scan meets it.
-
-The skip came with f40139fde527 ("ublk: fix race between
-io_uring_cmd_complete_in_task and ublk_cancel_cmd"), so this isn't
-caused by the series. But it is the third path which waits for the
-wrong requests, and test_recover_06 could cover it with a third mode
-which kills the server.
-
-
+Best regards,
 -- 
 Jens Axboe
+
+
 
