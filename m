@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551466;
-	b=GV6fgCuLdupzPtDHMYudv2OHXPco/+Yc1J0HOsgRLM8n10riTb4QBB56HmmtEOAe4EvD
-	 1vlDxCdWiG88tQx+OuIUdchpMpGrr1klxhdM8aJpG2866GLMNY53Rccx5FMY0/7Y63ldZ
-	 R1uPvydihEKT8hgZJYdo/isjoeV6VwhANyb8aP+UJp34aSCiyfCN4ruXgcOLfZA+QbkCa
-	 jHvinOfnlWYJiyOas+Bmj0j1RsArBsNZhbXB7K1sfxxu50/u9oBJr8FWaLXlmfmwoHH3Z
-	 u8PsDLdQf7TvYKQt/RwAfihHLoPmAut3r7sM+8gfwMXq7G/qKZ5Y47pbZVGN/a9rCGg==
+	t=1797555763;
+	b=P69gv/1ESo8pVG6/Vi7xx0M00ucCSIlMrN5UTA52oV4IdHPVmqiIt/7fS7CBdbuDZlpX
+	 ihSIv6Ph6qfFIoogJa6QC/KUtaxXpP8PIa2tAkEIk/TXfDMATeasPvpPpSlNvuhTR5wjX
+	 qVKkWCqs6g21llzCj1cQH/fBhAPKkh6o3cl/uRbJrX5PQTjX92dr5Nl0UGWwMgPDgwqIX
+	 4tzQHtSAlS2DeSRyD3EiIfjsyZAUXa5PqtIYEioZeCjis+pSZU0comFYdRGvwkB5E8YRJ
+	 jljaQaiS5PERzrVPzXQxixHFR5Wgp+jbXKpHcOhn/2JiR024xXA/o9cEI3pJTHYSNSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551466;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VCfcLDKEzcWipTwMkLa52aVeSzzxnBMqk8S5DuFbBaY=;
-	b=Zq/joOB+OCE+/SMegZpIVISf8fvD/hXW+4MERmLxuKKQL4g4Xi+GdZG8009cyl4/ovgt
-	 PRtu3UnnDKKLXk6E7vIpO+CyMWUBGP6NNeh1Xrs+58kfu0/VbUA9CHs9k5dNwxOkh16j+
-	 VBRq9tMifRvXBy9dUbfnJoNBGfO0Fsfg3pNGTZO+5IrxcESnfKce+049lQ40cnJoWl13q
-	 0ZnuPOfO44HGGH9arsi4fa2eekbBWylPvJS8ZNwjHW25RxQrL7wrQaNfrvZMZocF9aYPQ
-	 CKPpuEnOl8ATM8WntUTP7jwTlPK25BA6N5ZRe7L/vRw13iaOIlJcmytobzcUZ4Zcp6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555763;
+	h=DMARC-Filter:Received:Received:Received:Subject:To:References:Cc:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=x33ORfT+D2sRjeqgJGx4KSmhUSPKfLZ2hYK9PMCqFWw=;
+	b=kGlMF2Cw6c24iXDbV4P+HJAIoUASOAemzcBDl4Eu9B293o4lXezH3wZswxeXbDfOmYqV
+	 fvKnxPYc+HotIa3QgKZZXkBvBGpfUziIta2CrbYD8Fe7YIE2LBvmipwneqUC44D9R3Zae
+	 yW+Zub+BRjkAvhAsxVepC0WnKJk4aY7lGFnodX/QVJ3Bwob6nNiIGxQP49QhJ/kibOmQP
+	 y9imRV2qxWfP8sMOY3KfIS9Fo4jRu/El3/K4fCPeywAwJ3emm8293Jz7MOEMq06igYcFO
+	 7rKBjYPEWnE+onKroIMTK4PywRbZZxZRHYK6H2jtjaapKiGXGs/gtqozlXU5BVWFGeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PVTtLhmi;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BDE606A69C;
-	Thu, 17 Dec 2026 23:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BDE606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PVTtLhmi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=VCfcLDKEzcWipTwMkLa52aVeSzzxnBMqk8S5DuFbBaY=; b=PVTtLhmi6J8M8m0/Om0X6KLZwv
-	2bG+3jt0NV9RzAyWB4rxCUKuQkoYaiovE2Z5DmbIqLoM02OqOFvhgkc0N+ULJhsDF/QPhEd31gADV
-	tIdHFilgN24KfvfUbGbnqDC4JNCqZoQoAT3I2zVQJWNm4AHGoWyEBTEw+IO9ne9GUKr4KqMzbpN4v
-	TGyWwfUg+/q2+n5GzwDDV4u3FIkO6LR0j8plcQ+v1Zia4ZFu9TvUEOd1j9ygRwHb0QoSS9WDu4goU
-	hUakenTi0fQ3kbc8Dtnt8EwkV1kvBzM9D7bCmApFKSW1zy2QW1Ebc+LWM/rMHy0YLZNUBIlGJeBzY
-	xIBtLx+g==;
-Received: from [50.53.43.113] (helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeLFZ-00000000mSO-0L7c;
-	Thu, 17 Dec 2026 23:51:05 +0000
-From: Randy Dunlap <rdunlap@infradead.org>
-To: linux-kernel@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org,
-	Doug Gilbert <dgilbert@interlog.com>,
-	linux-scsi@vger.kernel.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>
-Subject: [PATCH v2 4/4] block: move block IO controls from fs.h to blkpg.h
-Date: Thu, 17 Dec 2026 15:51:00 -0800
-Message-ID: <20261217235100.1583480-5-rdunlap@infradead.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217235100.1583480-1-rdunlap@infradead.org>
-References: <20261217235100.1583480-1-rdunlap@infradead.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3EC606A31D
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 01:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E3EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jr8Vz62bPz1yKW
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 09:01:47 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 18AD040561
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 09:02:32 +0800 (CST)
+Received: from [10.174.178.185] (unknown [10.174.178.185])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBXQZgmhiRrILH_BQ--.38928S3;
+	Fri, 18 Dec 2026 09:02:31 +0800 (CST)
+Subject: Re: [PATCH v3] blk-flush: fix a possible deadlock in the nvme timeout
+ path
+To: axboe@kernel.dk, linux-block@vger.kernel.org
+References: <20261116132943.419435-1-yebin@huaweicloud.com>
+Cc: ming.lei@redhat.com, bvanassche@acm.org
+From: yebin <yebin@huaweicloud.com>
+Message-ID: <6B248626.4080303@huaweicloud.com>
+Date: Fri, 18 Dec 2026 09:02:30 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:38.0) Gecko/20100101
+ Thunderbird/38.1.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -80,168 +59,280 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261116132943.419435-1-yebin@huaweicloud.com>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgBXQZgmhiRrILH_BQ--.38928S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3XF4rWryrZw45CrW5tw1kZrb_yoWDGFyfpF
+	W5XayYkr4rXr10qr4xJw4UAwn3Zw4ftF17AFWSkr13Arn8GrZakFyrJry0qF45Ar93Ar47
+	WFs8KrZrZFyqv37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUyEb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6x
+	kF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02
+	F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4I
+	kC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzVAYIcxG8wCF04k20xvY
+	0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I
+	0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAI
+	cVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcV
+	CF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIE
+	c7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1CPfJUUUUU==
+X-CM-SenderInfo: p1hex046kxt4xhlfz01xgou0bp/
 
-David wrote in 2012 in fs.h
-(607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
-  probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+Hi Jens,
 
-Move the block IO controls from fs.h to a more appropriate place
-in blkpg.h.
+Friendly ping on this patch. It has been reviewed and is ready for
+picking up when you have a chance.
 
-After this move, I did multiple cross-ARCH builds and found 3 drivers
-that need to include blkpg.h. They are patched separately (prior to
-this patch).
+Thanks,
+Ye Bin
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
----
-v2: address sashiko comments:
-  - include <linux/types.h> in bpkpg.h for __u64
-  - include <linux/blkpg.h> in fs.h when ifndef __KERNEL__
-    to prevent userspace breakage
+On 2026/11/16 21:29, Ye Bin wrote:
+> From: Ye Bin <yebin10@huawei.com>
+>
+> When processing nvme_timeout():
+>
+> [  206.734601][ T8184] nvme nvme0: I/O tag 512 (1200) opcode 0x0 (I/O Cmd) QID 3 timeout, aborting req_op:FLUSH(2) size:0
+> [  206.736112][    C0] nvme nvme0: Abort status: 0x0
+> [  208.094637][ T8184] nvme nvme0: I/O tag 512 (1200) opcode 0x0 (I/O Cmd) QID 3 timeout, reset controller
+>
+> [root@localhost ~]# cat /proc/8184/stack
+> [<0>] msleep+0x37/0x50
+> [<0>] blk_mq_tagset_wait_completed_request+0x6f/0xe0
+> [<0>] nvme_cancel_tagset+0x79/0xa0
+> [<0>] nvme_dev_disable+0x55c/0x7e0
+> [<0>] nvme_timeout+0x25b/0x1530
+> [<0>] blk_mq_handle_expired+0x210/0x2c0
+> [<0>] bt_iter+0x2bb/0x360
+> [<0>] blk_mq_queue_tag_busy_iter+0x9f8/0x1f30
+> [<0>] blk_mq_timeout_work+0x5dc/0x7d0
+> [<0>] process_one_work+0xa08/0x1d00
+> [<0>] worker_thread+0x698/0xeb0
+> [<0>] kthread+0x408/0x540
+> [<0>] ret_from_fork+0xa4d/0xdd0
+> [<0>] ret_from_fork_asm+0x1a/0x30
+>
+> The above issue may happen as follows:
+> nvme_timeout  // tag 512 request's flush request the first timeout
+>    iod->aborted = 1;
+>    abort_req = nvme_alloc_request(dev->ctrl.admin_q, &cmd,
+>           BLK_MQ_REQ_NOWAIT, NVME_QID_ANY);  // Abort tag 512 flush request
+>    blk_execute_rq_nowait(abort_req->q, NULL, abort_req, 0, abort_endio);
+>       // Abort request completion, will no wait
+>          ....
+>   ****'abort_req' not complete***
+>          ....
+> nvme_timeout  // tag 512 request's flush request the second timeout
+>   if (!nvmeq->qid || (iod->flags & IOD_ABORTED))
+>     nvme_req(req)->flags |= NVME_REQ_CANCELLED;
+>     goto disable;
+>       ...
+>     **** tag 512 request's flush request end ****
+>          nvme_try_complete_req  // PATH[1]
+>           blk_mq_complete_request_remote(req);
+>            WRITE_ONCE(rq->state, MQ_RQ_COMPLETE);
+>             ...
+>              nvme_end_req(req);
+>               blk_mq_end_request(req, status);
+>                __blk_mq_end_request(rq, error);
+>                 if (rq->end_io)
+>                  rq->end_io(rq, error);
+>                   flush_end_io(rq, error);
+>                   // The timeout process holds the reference count.
+>                   // so request keep MQ_RQ_COMPLETE state
+>                    if (!refcount_dec_and_test(&flush_rq->ref))
+>                     fq->rq_status = error;
+>                     return;
+>     **** tag 512 flush request is MQ_RQ_COMPLETE state ****
+> disable:
+>    nvme_dev_disable(dev, false);
+>      nvme_cancel_tagset(&dev->ctrl);
+>        blk_mq_tagset_busy_iter(&dev->tagset, nvme_cancel_request,
+>                                &dev->ctrl);
+>          nvme_cancel_request
+>            if (blk_mq_request_completed(req)) // PATH[2]
+>              return true;
+>       blk_mq_tagset_wait_completed_request(&dev->tagset);
+>         while (true)
+>           blk_mq_tagset_busy_iter(tagset,
+>                            blk_mq_tagset_count_completed_rqs, &count);
+>              blk_mq_tagset_count_completed_rqs();
+>              // request is MQ_RQ_COMPLETE state
+>                 if (blk_mq_request_completed(rq))   // return true
+>                   (*count)++;
+>           if (!count) // So the value of 'count' is never 0, loop endless
+>               break;
+>           msleep(5);
+>
+> The root cause is that a flush request is moved to MQ_RQ_IDLE only when its
+> reference count drops to zero, which was introduced by commit 9f16a66733c9
+> ("block: mark flush request as IDLE when it is really finished"). When the
+> last reference is held by the timeout work itself (PATH[1] and PATH[2]),
+> flush_end_io() returns early and leaves the request in MQ_RQ_COMPLETE, so
+> blk_mq_tagset_wait_completed_request() called from the same timeout path
+> never observes count == 0 and loops forever.
+>
+> Mark the flush request MQ_RQ_IDLE as soon as its completion is processed,
+> before waiting for the remaining references. Reference counting still
+> prevents the request from being freed or reused until the last reference is
+> dropped, so its tag cannot be reallocated underneath a holder.
+>
+> flush_end_io() is also invoked from blk_mq_put_rq_ref() when a tag iterator
+> drops its reference, including for flush requests that are still in flight.
+> That path must not change the request state, otherwise the timeout handler
+> would no longer see an in-flight flush request (blk_mq_req_expired()
+> requires MQ_RQ_IN_FLIGHT) and blk_mq_queue_inflight()/nvme_cancel_tagset()
+> would skip it. Use a separate helper for that path that only drops the
+> reference.
+>
+> Fixes: 9f16a66733c9 ("block: mark flush request as IDLE when it is really finished")
+> Signed-off-by: Ye Bin <yebin10@huawei.com>
+> ---
+> v2 -> v3:
+>    - Don't mark the flush request IDLE unconditionally in flush_end_io():
+>      that path is also entered from blk_mq_put_rq_ref() for a request that
+>      may still be in flight, which would hide it from the timeout, cancel
+>      and inflight paths and reintroduce the bug fixed by 9f16a66733c9.
+>    - Split out flush_end_io_put_ref(); only the completion path now marks
+>      the request IDLE, so blk_mq_tagset_wait_completed_request() no longer
+>      spins when an iterator holds the last reference.
+>    - Add blk_flush_put_rq_ref() for the iterator path, which only drops the
+>      reference and leaves the request state untouched.
+>    - Correct the commit message.
+>    - Fix grammar, drop leading spaces, trim the call trace and shorten the
+>      source comment.
+>
+>   block/blk-flush.c | 63 ++++++++++++++++++++++++++++++++++++-----------
+>   block/blk-mq.c    |  2 +-
+>   block/blk.h       |  1 +
+>   3 files changed, 50 insertions(+), 16 deletions(-)
+>
+> diff --git a/block/blk-flush.c b/block/blk-flush.c
+> index 38bd4ae5d9e7..ba6f3119b389 100644
+> --- a/block/blk-flush.c
+> +++ b/block/blk-flush.c
+> @@ -198,19 +198,18 @@ static void blk_flush_complete_seq(struct request *rq,
+>   	blk_kick_flush(q, fq, cmd_flags);
+>   }
+>
+> -static enum rq_end_io_ret flush_end_io(struct request *flush_rq,
+> -				       blk_status_t error,
+> -				       const struct io_comp_batch *iob)
+> +/*
+> + * Drop a reference to a flush request and, if it was the last one, run the
+> + * final cleanup. The caller must hold fq->mq_flush_lock.
+> + */
+> +static enum rq_end_io_ret flush_end_io_put_ref(struct request *flush_rq,
+> +					       blk_status_t error)
+>   {
+>   	struct request_queue *q = flush_rq->q;
+>   	struct list_head *running;
+>   	struct request *rq, *n;
+> -	unsigned long flags = 0;
+>   	struct blk_flush_queue *fq = blk_get_flush_queue(flush_rq->mq_ctx);
+>
+> -	/* release the tag's ownership to the req cloned from */
+> -	spin_lock_irqsave(&fq->mq_flush_lock, flags);
+> -
+>   	if (!req_ref_put_and_test(flush_rq)) {
+>   		/*
+>   		 * Remember the status of the flush for whoever drops the last
+> @@ -219,17 +218,10 @@ static enum rq_end_io_ret flush_end_io(struct request *flush_rq,
+>   		 */
+>   		if (error != BLK_STS_OK)
+>   			fq->rq_status = error;
+> -		spin_unlock_irqrestore(&fq->mq_flush_lock, flags);
+>   		return RQ_END_IO_NONE;
+>   	}
+>
+>   	blk_account_io_flush(flush_rq);
+> -	/*
+> -	 * Flush request has to be marked as IDLE when it is really ended
+> -	 * because its .end_io() is called from timeout code path too for
+> -	 * avoiding use-after-free.
+> -	 */
+> -	WRITE_ONCE(flush_rq->state, MQ_RQ_IDLE);
+>   	if (fq->rq_status != BLK_STS_OK) {
+>   		error = fq->rq_status;
+>   		fq->rq_status = BLK_STS_OK;
+> @@ -257,10 +249,51 @@ static enum rq_end_io_ret flush_end_io(struct request *flush_rq,
+>   		blk_flush_complete_seq(rq, fq, seq, error);
+>   	}
+>
+> -	spin_unlock_irqrestore(&fq->mq_flush_lock, flags);
+>   	return RQ_END_IO_NONE;
+>   }
+>
+> +static enum rq_end_io_ret flush_end_io(struct request *flush_rq,
+> +				       blk_status_t error,
+> +				       const struct io_comp_batch *iob)
+> +{
+> +	struct blk_flush_queue *fq = blk_get_flush_queue(flush_rq->mq_ctx);
+> +	enum rq_end_io_ret ret;
+> +	unsigned long flags;
+> +
+> +	/* release the tag's ownership to the req cloned from */
+> +	spin_lock_irqsave(&fq->mq_flush_lock, flags);
+> +
+> +	/*
+> +	 * Mark the request IDLE as soon as its completion is processed. If an
+> +	 * iterator holds the last reference (e.g. the timeout handler that is
+> +	 * running nvme_timeout()), leaving it in MQ_RQ_COMPLETE would make
+> +	 * blk_mq_tagset_wait_completed_request() loop forever. Reference
+> +	 * counting still prevents the request from being reused.
+> +	 */
+> +	WRITE_ONCE(flush_rq->state, MQ_RQ_IDLE);
+> +
+> +	ret = flush_end_io_put_ref(flush_rq, error);
+> +	spin_unlock_irqrestore(&fq->mq_flush_lock, flags);
+> +	return ret;
+> +}
+> +
+> +/*
+> + * Called when a tag iterator drops its reference to a flush request. It must
+> + * not change the request state: the iterator may be looking at a request that
+> + * is still in flight.
+> + */
+> +enum rq_end_io_ret blk_flush_put_rq_ref(struct request *flush_rq)
+> +{
+> +	struct blk_flush_queue *fq = blk_get_flush_queue(flush_rq->mq_ctx);
+> +	unsigned long flags;
+> +	enum rq_end_io_ret ret;
+> +
+> +	spin_lock_irqsave(&fq->mq_flush_lock, flags);
+> +	ret = flush_end_io_put_ref(flush_rq, BLK_STS_OK);
+> +	spin_unlock_irqrestore(&fq->mq_flush_lock, flags);
+> +	return ret;
+> +}
+> +
+>   bool is_flush_rq(struct request *rq)
+>   {
+>   	return rq->end_io == flush_end_io;
+> diff --git a/block/blk-mq.c b/block/blk-mq.c
+> index 5ae22d556540..1bb75de288c1 100644
+> --- a/block/blk-mq.c
+> +++ b/block/blk-mq.c
+> @@ -1688,7 +1688,7 @@ static bool blk_mq_req_expired(struct request *rq, struct blk_expired_data *expi
+>   void blk_mq_put_rq_ref(struct request *rq)
+>   {
+>   	if (is_flush_rq(rq)) {
+> -		if (rq->end_io(rq, 0, NULL) == RQ_END_IO_FREE)
+> +		if (blk_flush_put_rq_ref(rq) == RQ_END_IO_FREE)
+>   			blk_mq_free_request(rq);
+>   	} else if (req_ref_put_and_test(rq)) {
+>   		__blk_mq_free_request(rq);
+> diff --git a/block/blk.h b/block/blk.h
+> index 0e38e4b88cf5..c190ecd9bd66 100644
+> --- a/block/blk.h
+> +++ b/block/blk.h
+> @@ -45,6 +45,7 @@ struct blk_flush_queue {
+>   };
+>
+>   bool is_flush_rq(struct request *req);
+> +enum rq_end_io_ret blk_flush_put_rq_ref(struct request *req);
+>
+>   struct blk_flush_queue *blk_alloc_flush_queue(int node, int cmd_size,
+>   					      gfp_t flags);
+>
 
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: David Howells <dhowells@redhat.com>
-Cc: linux-block@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>
-
- Documentation/userspace-api/ioctl/ioctl-number.rst |    3 
- include/uapi/linux/blkpg.h                         |   43 +++++++++
- include/uapi/linux/fs.h                            |   49 -----------
- 3 files changed, 45 insertions(+), 50 deletions(-)
-
---- linux-next-20261209.orig/include/uapi/linux/blkpg.h
-+++ linux-next-20261209/include/uapi/linux/blkpg.h
-@@ -4,9 +4,52 @@
- 
- #include <linux/compiler.h>
- #include <linux/ioctl.h>
-+#include <linux/types.h>
- 
-+#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
-+#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
-+#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
-+#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
-+#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
-+#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
-+#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
-+#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
-+#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
-+#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
-+#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
-+#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
- #define BLKPG      _IO(0x12,105)
- 
-+#if 0
-+/* Some people are morons.  Do not use sizeof! */
-+
-+#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
-+#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
-+/* This was here just to show that the number is taken. */
-+#endif
-+/* A jump here: 108-111 have been used for various private purposes. */
-+#define BLKBSZGET  _IOR(0x12,112,size_t)
-+#define BLKBSZSET  _IOW(0x12,113,size_t)
-+#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
-+#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
-+#define BLKTRACESTART _IO(0x12,116)
-+#define BLKTRACESTOP _IO(0x12,117)
-+#define BLKTRACETEARDOWN _IO(0x12,118)
-+#define BLKDISCARD _IO(0x12,119)
-+#define BLKIOMIN _IO(0x12,120)
-+#define BLKIOOPT _IO(0x12,121)
-+#define BLKALIGNOFF _IO(0x12,122)
-+#define BLKPBSZGET _IO(0x12,123)
-+#define BLKDISCARDZEROES _IO(0x12,124)
-+#define BLKSECDISCARD _IO(0x12,125)
-+#define BLKROTATIONAL _IO(0x12,126)
-+#define BLKZEROOUT _IO(0x12,127)
-+#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
-+/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
-+/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
-+#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
-+/* 143-145 are used by storage element management for zoned block devices. */
-+
- /* The argument structure */
- struct blkpg_ioctl_arg {
-         int op;
---- linux-next-20261209.orig/include/uapi/linux/fs.h
-+++ linux-next-20261209/include/uapi/linux/fs.h
-@@ -14,6 +14,7 @@
- #include <linux/ioctl.h>
- #include <linux/types.h>
- #ifndef __KERNEL__
-+#include <linux/blkpg.h>
- #include <linux/fscrypt.h>
- #endif
- 
-@@ -272,54 +273,6 @@ struct file_attr {
- #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved */
- #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
- 
--/* the read-only stuff doesn't really belong here, but any other place is
--   probably as bad and I don't want to create yet another include file. */
--
--#define BLKROSET   _IO(0x12,93)	/* set device read-only (0 = read-write) */
--#define BLKROGET   _IO(0x12,94)	/* get read-only status (0 = read_write) */
--#define BLKRRPART  _IO(0x12,95)	/* re-read partition table */
--#define BLKGETSIZE _IO(0x12,96)	/* return device size /512 (long *arg) */
--#define BLKFLSBUF  _IO(0x12,97)	/* flush buffer cache */
--#define BLKRASET   _IO(0x12,98)	/* set read ahead for block device */
--#define BLKRAGET   _IO(0x12,99)	/* get current read ahead setting */
--#define BLKFRASET  _IO(0x12,100)/* set filesystem (mm/filemap.c) read-ahead */
--#define BLKFRAGET  _IO(0x12,101)/* get filesystem (mm/filemap.c) read-ahead */
--#define BLKSECTSET _IO(0x12,102)/* set max sectors per request (ll_rw_blk.c) */
--#define BLKSECTGET _IO(0x12,103)/* get max sectors per request (ll_rw_blk.c) */
--#define BLKSSZGET  _IO(0x12,104)/* get block device sector size */
--#if 0
--#define BLKPG      _IO(0x12,105)/* See blkpg.h */
--
--/* Some people are morons.  Do not use sizeof! */
--
--#define BLKELVGET  _IOR(0x12,106,size_t)/* elevator get */
--#define BLKELVSET  _IOW(0x12,107,size_t)/* elevator set */
--/* This was here just to show that the number is taken -
--   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h. */
--#endif
--/* A jump here: 108-111 have been used for various private purposes. */
--#define BLKBSZGET  _IOR(0x12,112,size_t)
--#define BLKBSZSET  _IOW(0x12,113,size_t)
--#define BLKGETSIZE64 _IOR(0x12,114,size_t)	/* return device size in bytes (u64 *arg) */
--#define BLKTRACESETUP _IOWR(0x12,115,struct blk_user_trace_setup)
--#define BLKTRACESTART _IO(0x12,116)
--#define BLKTRACESTOP _IO(0x12,117)
--#define BLKTRACETEARDOWN _IO(0x12,118)
--#define BLKDISCARD _IO(0x12,119)
--#define BLKIOMIN _IO(0x12,120)
--#define BLKIOOPT _IO(0x12,121)
--#define BLKALIGNOFF _IO(0x12,122)
--#define BLKPBSZGET _IO(0x12,123)
--#define BLKDISCARDZEROES _IO(0x12,124)
--#define BLKSECDISCARD _IO(0x12,125)
--#define BLKROTATIONAL _IO(0x12,126)
--#define BLKZEROOUT _IO(0x12,127)
--#define BLKGETDISKSEQ _IOR(0x12,128,__u64)
--/* 130-136 and 142 are used by zoned block device ioctls (uapi/linux/blkzoned.h) */
--/* 137-141 are used by blk-crypto ioctls (uapi/linux/blk-crypto.h) */
--#define BLKTRACESETUP2 _IOWR(0x12, 142, struct blk_user_trace_setup2)
--/* 143-145 are used by storage element management for zoned block devices. */
--
- #define BMAP_IOCTL 1		/* obsolete - kept for compatibility */
- #define FIBMAP	   _IO(0x00,1)	/* bmap access */
- #define FIGETBSZ   _IO(0x00,2)	/* get the block size used for bmap */
---- linux-next-20261209.orig/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ linux-next-20261209/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -87,8 +87,7 @@ Code  Seq#    Include File
- 0x10  00-0F  drivers/char/s390/vmcp.h
- 0x10  10-1F  arch/s390/include/uapi/sclp_ctl.h
- 0x10  20-2F  arch/s390/include/uapi/asm/hypfs.h
--0x12  all    linux/fs.h                                                BLK* ioctls
--             linux/blkpg.h
-+0x12  all    linux/blkpg.h                                             BLK* ioctls
-              linux/blkzoned.h
-              linux/blk-crypto.h
-              linux/blkdev.h
