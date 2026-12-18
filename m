@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797606209;
-	b=a8fK2M17gYxcTvoUVf5h8ZSCqpiunYkZGYF1Kt17p4GIk8t8GSQW2fSCa1XhpBZOcGzx
-	 OeQmIMNZEWTDiVxVY+FGWOGVmPW9SXh9II7+CnuZhRxZYPP+2+3v1Fs6zE1lMIyyuglL4
-	 uh5Th8fV2ez/BKUA6WI2qlstWaj7mgfuL4yALMc0Qr32UiNU3cDXgHu0HmW9hASvmOxZy
-	 +eMNcX5TIexHWWTknW6bd/ap0npWWK2WPXP/RqWUOFcqGo8PhS1xEuCJKSbFzZtG0qFdQ
-	 K9VVUR3j6xZPgT0UQFNRz6LgTuCuBptZODefMDQOqxILP88JP0szSAdShdYBIS3JvQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606209;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797606229;
+	b=ylggrrmWupmuK881B7wil39y/ZnJbGc5r/MPi2DXnHHrZNV3+zaGGGtMKMCnJX2fA5tP
+	 8j8fQ1/5UHAZFQ4PKguNn8kLZtkloXD4gpXwXWf0c1sYkzGgElqUckfutNUzhjUX0P4dH
+	 OUeJTiXZ2kF7jVZZ74ZfDOb5ANdhxyIoyD6B1EtGXM9k9EnJN8ESrY6HEiMuLP+miztVG
+	 Ck9GyxMlsBTv2HfHI5V3e0Oe5iplTblNaS+SUPkJ6hTLDySWzjKqz/0a9RoDdHXTGHhBr
+	 EJ5QD4ltyE08O6lDG3IOT40h3aiq6jd/VYDn9EjID60lX2PfiZmho+Wv0Li/IblEBBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-	b=NUQNNFwiJusEG1lPbM761039y2JxuDamzSf9CLAXqxcTWgstHertk4RiJUvMX2NRZIAI
-	 nooHOU8Tl3Mkyq/HbwfiXi8RFMtTBtjB9SN62KEoNx1yLH3DzvP8t0uCeN3HEJpnJXYEn
-	 wjSnzhnBIIWmpHhaNk3VV0RLXDG7yAhUgPMusARcTDS0DC3SNwn5EmVwx1qkHK4WNo7UL
-	 dvXFRKJeFGVZY54iA4rs2G3IKUO+olJ9xYaquEUiSBrHTnz7h4nHVzGZ6o6vLybJpCSu9
-	 MDZoxPYeUbU9Zpl/I3dMUnsMoGg1WTnfd/gua7a+iCpjIWWJlxhgK/U8wkpzy5Zr3IA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JLOxrCNb;
-	arc=fail smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=EwsH2Vdc4bBjpCuSgDZoSZv6WrplbYGEoq8pioHjtog=;
+	b=eVhybFsZCjOWucOQMxsKJHCdGdcKAKYG8lWr4mlAkFHumqnBniO+CrNl4c+ghr7Aow2n
+	 F9ezR+oqUpQT89gQ23J2NcDRPJfkkK8LYnvHwFRe4kto4zdsalDxNEP8drvZFD+BuIqPn
+	 pof5sQw2JLHH1F1Z63PA6WkHRmNdyDGW33StxU2dGToNxQn8JkbwK1D8MzYvYbI5ZuesW
+	 RdVrZ4Pa+Gtc6DxB1LC2WMnoKbuiFpRgv+peP1NMyRMpbYv82hqpGbFlnqwY8DzXL6oX3
+	 5fY+wF2CeuE6j7L6HNtIOt3xYP2yVAGQa9xk68DBUJcpH5jMX/artHB+XdtXFPiRN0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AutW/Bxh";
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E35606A331
-	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E35606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31850606A32E
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 15:03:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31850606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JLOxrCNb
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so2335753a12.3
-        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:03:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797606207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mHMcCwFdEBGjIzU+qPU7Wyi1Wu6DRrbJ+UEpjp8RYQ/YF0WeKCj9MN/Sfeb0Qc73+L
-         3/31vNaHB8bN0taUJdHa2lsalEJbXPOUkBlsZN8svit4bWAW7T4+T7f+xKcgXnutBmGB
-         kK0BEdRmsLgSZR9Pokm6gdOzyKeAb26IVxgIXdw3neBf61ujN19YMpZ6jB8/nYy8FmQO
-         Bl9AaIc2V3ZSk5MGLnE1D/Q9GRtmAD8zoIfgyB5lHazm91ze47FALCePc3X8LDMcg+qp
-         P6ME5E8mBpOeG9Dihyr0vHNKkircCxYSlF3xBneMelQJPbEf3J1MLlLlFjL95x0TQKwT
-         k+rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-        fh=qycz4vJEcZuTC4LLSgu+r4Ywm4A/lfz5S7rD55A5Lj0=;
-        b=byt14+uysc1CTO+neuYv5VUHl0MbIIRojbehbW60ekgXy5y9xP+8NQkRcUp69sRdBZ
-         thdtqGo0Uy2GOs9rOXDH4ieeKv588EeTyUvjIyXuliqtVV/6gjC1ZdrEFi4JxeC2vMj+
-         862r6zZYCgelQmMmHvDCR/FsqI+yt1bN94E4PIYi6D8imimS4K3QgFdYWdnldL/fmUa1
-         3wuJzIUw3aoaAUfjLAwDDeKj+s6wAETxpIPvLrGO9t+8oDYOVn8Di4xBMQRTvPC0WC/9
-         J+8MhCEyHJrfuwyQ5byo+G3oSQSzfehJWQ7CkuIAXrhu/Lj161WtYENhDGPuP9RwrrOM
-         wDXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AutW/Bxh
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so2573040a12.0
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 07:03:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797606207; x=1798211007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797606227; x=1798211027; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-        b=JLOxrCNbuPQWZX5wNNNdWdlizdGeeJ6D/TO6jYYZ1jxePxZnLZfTVdcwbxCuhVpVmd
-         +8YEGJ9dXbMedO4wH/ogmN123gqsJWZH6feUehbZu7rvjU85kJD4PRSl7Pk+hTrGZNxl
-         +ksvei9pgc0Gqz3fq+gDcZvwiRmTTo8NpqIwlka+tVBoLXm+OYjIPVthoGFulhDPhov9
-         VarW1T2k5uJYi8aSJ2GX12RjIYlys2CN3mYVWBIZZf7oRSfHH+GhYUgOt/aRd5YvnAoZ
-         57uXaoc9nSjGSxVUyagdTKQHy3AXaEup7H3z1gPHlKaE/EidOQYYvedHSG2cmvX99ZC4
-         WMgw==
+        bh=EwsH2Vdc4bBjpCuSgDZoSZv6WrplbYGEoq8pioHjtog=;
+        b=AutW/BxhSpfZv2p+BqwS93kJlP1ItalWQJ0G1AofziFJkXKHw688kMLOxY1si0dNjj
+         za6h/yTL4wHG6IN0TvvgU6NtM0fPsS0rTOhXhpCAgJYqLTHGPOn4mwThZL01ojvpYE6h
+         qCkFnSKdpvvW4hlbyxcg4HjVH3hRYGVALLZ4GBYIkPQsnqGFYktKuwxw1eTZBK1oa8GJ
+         tHNtQ+1a2suHLx1jvnzoy+eb+gp3gGjXh5NejmQDuxKDWb0vQ0vKaDkHxcvhkWB/Ff/z
+         9e/OF+r0uOYNZESbCmnLeQUNu3f9X9YafzBvNsq1jykhOa5ix24riQe+s2L0vdAoVJxZ
+         KJGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606207; x=1798211007;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797606227; x=1798211027;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-        b=zrLGLjA/gsAFaaEpvImn2b7hVIr0HPbKX3ALOnLkS/WncrgucZuCwIjSAbOR2V/wdf
-         NasLc2423+AojUZM5SjRUsjmSedB7Uh99ZMUhTQqy+uLOIIOqo36HLI6cIlxzUeZcOvN
-         Z9kq+7x+23l8I8JkTew2Z7oReGiojhMSTtnXjNNQ0+yXPkOjb8oMtQnTx2NBclzD7URK
-         vzf0C9OdW2O9hvWcKiUfbC9SfwdWOQXbwlgusq32mAh+9YtKjJrT4AQ4KtQBAv1CO1CC
-         LuIYPHk4piNOb5OIKyejmLpKm0c7QJwvy0ClpZiwX3pJP4NZa2MbfuONdiv+diN8x3q3
-         zPPg==
-X-Gm-Message-State: AB4q+uE0JV/Arymt3EvQRvmO0TmePwNjSeZzXJy2d+VbeB9n+4XCVCKk
-	K/7wVR54VfIvxPVCbRUUzCjwpVjOK+6UE9fWTtTyaKJG9TAv7gb2WkCJUXHauqHeQ1CfZFH1pCU
-	uPILaYw64XQ1VAwIX6sKthUxyboZf+wu0Y1qp82RvQg==
-X-Gm-Gg: AZFdTZfeS8ZrM8gW1iWAzZcONK6zGTCs9IRyPZgKKEUWOz8kowGijbwRlB0YSX7cz2S
-	UL8fDiY1UkZ1PdFvjM/rDt2tmrw9LiTWCrrtFgnJx3biS6sH0JO7wihKGqwtWnc/osAiqktxvLd
-	IvrZY9KoLHcANH3JyfRojnIUc84V7oTso96GKF3aXIykWRmjNnqDy3HDujfeLZcLEPqhGU3Ns+G
-	v1DszVIedvtubeur5TYb7NJFse/pJjphyLFDNuArVq3zqYZ6mBuUilIHN3IXWxiKIIyuIrH+Uuc
-	aILndqKXnWApOY2OAKJXEgKCnzsaU0V9+dDlUUn7/LkxpxAB8QD+qbVqBRWMI09R0YNie3gQDFM
-	mC4TzN3T3bL/Pb/0MDOYQnK9+179VsMONCjUOxHlSmaijWKv1eENF2ipCNz5iTLers2L30/uUcI
-	4ds4df3LCo5Vz9MY3GP4jSvBD7Yyl4wXe1DMtPbalFX41pKSPZr6n7PyCQWKrx7R0ukft2
-X-Received: by 2002:a05:6402:c50b:20b0:6cb:3a38:6f35 with SMTP id
- 4fb4d7f45d1cf-6ccaf496c4dmr1197364a12.9.1797606206560; Fri, 18 Dec 2026
- 07:03:26 -0800 (PST)
+        bh=EwsH2Vdc4bBjpCuSgDZoSZv6WrplbYGEoq8pioHjtog=;
+        b=lM3kFkJkN5YTPkMoXANCvoMbSFfpJYbS1q9FGDv+V0lyZHztYSYMu0Z4Jmq/8hsDxG
+         nvtGE9kDeTf4XIhWof9WbS1blYhMpj54KWlzqvtc+Onc852ogIUINs0HdexqTEbmUFsl
+         TvdB2P+mVJv7uG/rVt3JTrUvz4lkJNg+4JFyc2sMu/ctODJLxYc+QbC8DEt9q0FBUaTm
+         aMHx9EVmojfq8N5W2UxGPKYqebTmF/ADvAANTf8S5pmpzsUudhgrp4/gIAKe8A67R5RT
+         ypk7XeDXO3UELrGjXu438PM13ZPxdsEU3FAcdbstqYydKkqajjXsCLwnGzOk4LdaW2vW
+         t5BQ==
+X-Gm-Message-State: AB4q+uG3sBVjxUr08/IcbyNBgsSsa+aOQsYGkqpA4VDvtUNl7nHWS6/B
+	YkMRafp5dNRka0wlMmv/vPhTDjqIANc4955RIxTYpiw9y1dGQTM4IdTR
+X-Gm-Gg: AZFdTZc82vf1uMAzrNsSzB/GOeBHxpJTMlUFT6gTVzmF8FEUlJXxKRygHPKqP8mJinN
+	PAkxSyWhUzxUCTTTU7vt0XHlmgT6ic8+C5ilpcvsnWfadfOl9kXtx04I1fEwCR5xmcqNKbVa1Oh
+	aEw+fi5jib+AGuj6oOkRF5F3ooQnxWWOibgeEpTlhPsA5pj1NZ81bUuxm2nqObWONVQOE2ZlBJU
+	GU65hXw/tTcvyQlL5IwZsDwdav29logyz9DSnQay92ZJ4sUvDrsJnDc3Nw5vdVx8qkRD49ZPsUB
+	XFpqywYNah9FLlgwT8sPj+ghi8DTELYTf+UkGGb/kFQKvI1fnd5I04QS5DmzEWlX9o3j2FdOiI/
+	ZzZcrtL31lzFX9adthm9k77Sv9cTTGwrZmSO4ioPBspBX+4Ff31s01UX+D5y2zR6raoMagtVv3w
+	nJK7VJKqcppjuCMHbZOtjm6wTlE50/j4ZSqWUFsXivtplUUEPiD08O+XCm2VBoiQHWiWlxAdUg7
+	kfKNUNrsEvlfXANDXr5Z1EqgL9dl3+QdQ+eLctsbCLyfX2+EDImzakL8UrSzQys+CN9WD73HNQz
+	pL0kOBuCrez4Jd5BHqPZbXnDq9+XnuECjR7ZaJXdnr32S4D3O+I5k0SP+zFOU9AcGvK37beVOJ9
+	mkczZqyTi9MBneg9/XfOxtQPjYQ6EtDQ+8dnhohxn15FrxGv8jYZ4FEoXU5AIG+QYraJJrQDwj9
+	MTWe3Zo8EhRPeZXvg=
+X-Received: by 2002:a05:6402:234b:b0:6bd:78a:2fdc with SMTP id 4fb4d7f45d1cf-6ccacbb23e0mr1693690a12.5.1797606227284;
+        Fri, 18 Dec 2026 07:03:47 -0800 (PST)
+Received: from fedora-laptop ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8fa90f3d4sm3312406a12.1.2026.12.18.07.03.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:03:46 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:13:12 +0100
+From: Ming Lei <tom.leiming@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, csander@purestorage.com, josef@bacik.io,
+	shao.mingyin@zte.com.cn, stable@vger.kernel.org
+Subject: Re: [PATCH 3/6] ublk: let the cancel helpers take a drained flag
+Message-ID: <ayVNiKVAzpu0vqvx@fedora-laptop>
+References: <cover.1797567835.git.tom.leiming@gmail.com>
+ <6b5da8e27f2e737065e4ae34b73ba06fe128d0a5.1797567835.git.tom.leiming@gmail.com>
+ <50b5deea-2652-47b9-b299-49d369aa8195@kernel.dk>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -104,86 +99,31 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218080359.19123-1-frederic.nass@clyso.com> <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
-In-Reply-To: <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
-From: =?UTF-8?B?RnLDqWTDqXJpYyBOYXNz?= <frederic.nass@clyso.com>
-Date: Fri, 18 Dec 2026 16:02:58 +0100
-X-Gm-Features: Aa3M54q9Am7ASui89YnH42NPP7QU_nHRd9nO2h4-VrrOT71-6i6odn9biKh7VpE
-Message-ID: <CAFgQXt8x9cFFNYbzDEPFhu6v0Z44+bA=nzsJ-6VJjW-VRB=JVw@mail.gmail.com>
-Subject: Re: [PATCH] block: don't take i_rwsem in blkdev_llseek()
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Ming Lei <tom.leiming@gmail.com>, 
-	"Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Tal Zussman <tz2294@columbia.edu>, Tian Xun Ng <luckilystar08@gmail.com>, 
-	=?UTF-8?Q?Th=C3=A9ophile_Bastian?= <contact@tobast.fr>, 
-	Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org, 
-	regressions@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <50b5deea-2652-47b9-b299-49d369aa8195@kernel.dk>
 
-Hi Jens,
+On Fri, Dec 18, 2026 at 07:00:39AM -0700, Jens Axboe wrote:
+> The flush data request which waits for its post-flush is skipped here
+> for ublk_uring_cmd_cancel_fn() as well, and that caller can't pass
+> 'drained'. Killing ublk server while emulated FUA writes are running
+> hangs for good, with or without this series:
 
-What follows is an LLM response to your message.
+Confirmed, it hangs in the first round here too, and the device stays
+LIVE.
 
-On Fri, Dec 18, 2026 at 07:00:18AM -0700, Jens Axboe wrote:
-> What follows below is an LLM review of the patch.
-[...]
-> The last sentence doesn't hold for block devices on current kernels.
-> Since da06e3c51794 ("fs: don't needlessly acquire f_lock", v6.15),
-> generic_file_llseek_size() only takes f_lock when
-> file_seek_cur_needs_f_lock() says so:
+> -	if (!drained && req && blk_mq_request_started(req) && req->tag == tag)
+> +	if (!drained && req && blk_mq_rq_state(req) == MQ_RQ_IN_FLIGHT &&
+> +	    req->tag == tag)
+>  		return;
 
-This was true from v6.15 to v7.4-rc2, but it no longer is. The
-condition quoted in the review was the wrong way round in
-da06e3c51794, and that was fixed by
+The change is right: task work is only queued for a request in flight,
+and a request ended by ublk is complete after patch 2. With it the
+reproducer gets to QUIESCED and is recovered in 12 of 12 rounds.
 
-  1448959fe3d0 ("fs: fix the SEEK_CUR f_lock condition")
-
-in v7.4-rc3, with backports in 6.18.y and 7.3.y. Since that commit
-file_seek_cur_needs_f_lock() returns true for a file that has neither
-FMODE_ATOMIC_POS nor ->iterate_shared, so SEEK_CUR on a block device
-updates f_pos under f_lock.
-
-The patch is based on v7.4-rc7, which has that commit. block-7.4 and
-for-7.5/block are based on -rc1 and -rc2 and don't have it, so I
-suppose the review was run against one of them.
-
-> So with this applied, relative seeks from threads sharing one fd can
-> lose updates.  8 threads each doing 1,000,000 lseek(fd, 1, SEEK_CUR)
-> on one fd of a null_blk device, starting from offset 0, three runs
-> each:
-
-The same test on a loop device gives these final offsets over three
-runs (8000000 means no lost update):
-
-                            without the patch   with the patch
-  v7.4-rc7                  8000000 x3          8000000 x3
-  v7.4-rc7, old cond. (*)   8000000 x3          4006557, 3887625,
-                                                3795021
-  v6.1.187                  8000000 x3          8000000 x3
-
-  (*) file_seek_cur_needs_f_lock() put back to what it was before
-      1448959fe3d0
-
-So the review's result is reproducible, but only on a tree that has
-da06e3c51794 without 1448959fe3d0. For stable: 6.1.y, 6.6.y and 6.12.y
-don't have da06e3c51794 and take f_lock unconditionally, and 6.18.y and
-7.3.y have both commits.
-
-> Can the commit message say what actually happens, and that the
-> SEEK_CUR serialization goes away?
-
-It doesn't go away on a tree with 1448959fe3d0, but the commit message
-should say that and name the commit, instead of the vague "where
-needed". I'll send a v2 with only the commit message changed.
-
-One thing to be aware of: if the patch goes into a branch that is still
-based on -rc1 or -rc2, SEEK_CUR on a block device is only serialized
-again once that branch is merged with -rc3 or later.
-
-For transparency: as for the patch itself, this was checked and the
-tests were run (KVM guest in our lab) with the help of an AI coding
-assistant (Claude Code).
+V2 will have it as a standalone patch after patch 2, with
+Fixes: f40139fde527, and test_recover_06 gets a third mode which kills
+the server. That mode fails without the fix.
 
 Thanks,
-Fr=C3=A9d=C3=A9ric
+Ming
