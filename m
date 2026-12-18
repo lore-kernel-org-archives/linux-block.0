@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580026;
-	b=Gm7P4jG9gziIM+DtWAu6DHiJjcG7/eUYhXGlyDQaxhTmUny/weiPgeUVSFlRdwgSJSnw
-	 ile2IoUtCy2vJuAa28Z1gc1htXuGepda2JCgQbc1ypKvdnOkTK0oMWH7KFjkd9QiTUurO
-	 M/2IUyAUXI7TPSyY0bDucpxoQ+H29HM3jb6Hgw3FtLIdGrdvCTUCrGPUQ3rdbqt5SSQ/F
-	 rIP21+Gi3t0w7RzZ6jdZDCF5xLbfkuhSBZ57di1kWYdEnrmBFGvOiurU6PueyTIdE3+V6
-	 wOYN/Ae8Avcg5wl3bmVrNvdGGgIVceTWLLuHlLISKDPle+OdhAafCCliZBIXEbdUjJw==
+	t=1797581053;
+	b=jOA2LSBb18ftyobbsVMia5hoU7m+o95ztbF5e5XM7oXjRrz24izTrBxLoBPTIVS7sgQQ
+	 dpzBTQdd1iHbaVm0wEx2s8awc8se7NlYrQoWolvnfK/UEc7+K7VY3qibCITXtViEqDzoI
+	 1nvvFgkD99vM5jisTGd+RZ4aVjabNsStyOIKsR55oei2SVRxCwYCgqkcsLzNlxJ4XyXZq
+	 Z4QFqkP1vNsKPS7BuikszJ3RBgqRylBpNnopGOYckkOIUHSsCtO/XxMKNCGu0HcGIxi5O
+	 DiZWZmzvgQmxEpSvU/6ZsGyVf+rBp1VuovJYI0Ixeoihzywi3lkUWljgNbmIW1PpSIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580026;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QqSK60lpr868z5cmcf3Zj8sT0jK3QaGrpq+BVgtmU5I=;
-	b=coNGckobcYmetmCCT6h7F9dEPdJ8uuoGvu+wotyOlviPzRnv7EDRrd+PvbGOjDsqRjTz
-	 ShuvffRYU8/NWiUBYJ0orFj1kibLl4gBuuHr2UhYP9inBgc3MSW3WSbFqNX+7/7zZLm0u
-	 pZxT+gEsv67chbdgH17UnjsXvazV00KJrrZNtgh3AUgJAYSSAdBhnMQrvrx+HUnD5B8XA
-	 Nol4sojTCdmDQNVd9rCy+EX6m7w8DGuSMOZ8v8cJchYl2V+26j4vbPSIs1qYsyiJw645m
-	 qB2TvBmY1K0WtQgVw6QFoMcvx2Z85hx03LiBEwhUm61zogf90f2jfu3FWLFwfsobH9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581053;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fipnbuDJES53aRh0SQfz7IrutDcSGuC7zyvAPqFUF9Y=;
+	b=NV300k0CapNJnea5QZih5PBVkLD9lvq4eIkjwYsjFlPwBj3m0cMBJ2R9woaO1W7I9PNJ
+	 sg3EBOV5op4YQzADTYH2YYbpd/vm6wuheshmOzy/9/HPHBRvpMIuoz8QiNVPGY+cNfZge
+	 AnOL0xauoa8Sgtf7sjPlinWvQ+n35YnpwaaNIXnfF4dnnx371XoQth1Ah+aqNgOI1u32R
+	 IMBwiLVuPcqWQez0nEt8Snx295OEFKnFnN6E32SECvqpmu0ptlHaXddeTKdAWLD+XaMZP
+	 mcEiDBGen2QXittYT3ShNuQKd039NyuNjCQIoFlRx1Re9Xv49w4S1tRVv1h2XRo+oiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEzetS7b;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Zhywg4SU;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB8C1606A334;
-	Fri, 18 Dec 2026 07:47:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB8C1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB450606A32D
+	for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 08:04:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB450606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PEzetS7b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797580027; x=1829116027;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=JT4hgb8/2ra0lPQ+5Pf2FogK7GAgb+ksi+q7GwqhtuA=;
-  b=PEzetS7bWMME33teuvOog8zayaEU7MwW1maRxlgk4xW5FY11mtPR72BL
-   PjDIfTYr9HKlQ/9VcHC65Golk25iu/RCwjySCN5C7jAX50lIrt2b68vpO
-   6+7hqCz6nSIUFKXNuUQYjAX96dmq30L803YvZigodSx2BphzkDtxcF3AE
-   U/5o6n/sXe78kH8TyMHzp+kIYTBT6jKsZoWQ7g4m7P3obiP6+RAbmx4zv
-   fJiZEdgf8UoBpmLTE9wkXyhgiO2PBjb6BKDWA+/JiSVuPqy3K3qArT+0K
-   y3n/+XvnMH6PR1ZJPsAsBkpGKB97tgl9AEbirc6XW17OPeR8UH7FBpmmW
-   Q==;
-X-CSE-ConnectionGUID: FvZ/GlEfSmyPeSFPNUBFxA==
-X-CSE-MsgGUID: T25DIk8rRvqnqdU13y0nzg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1491303"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1491303"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:46:55 -0800
-X-CSE-ConnectionGUID: EUpl3zY5RKeYtrVKDHeYwA==
-X-CSE-MsgGUID: Jmio4eeNQteFvfMz9RzzBQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19625420"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 17 Dec 2026 23:46:52 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeSfy-000000004Uj-0WSM;
-	Fri, 18 Dec 2026 07:46:50 +0000
-Date: Fri, 18 Dec 2026 08:46:23 +0100
-From: kernel test robot <lkp@intel.com>
-To: Fengnan Chang <changfengnan@bytedance.com>, Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
-Cc: oe-kbuild-all@lists.linux.dev, Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	linux-raid@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] md: add polled clone and suspend deferral
- infrastructure
-Message-ID: <20261218083939.V4BMAFzH-lkp@intel.com>
-References: <20261217065839.3994629-3-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Zhywg4SU
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso248243f8f.1
+        for <linux-block@vger.kernel.org>; Fri, 18 Dec 2026 00:04:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797581051; x=1798185851; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fipnbuDJES53aRh0SQfz7IrutDcSGuC7zyvAPqFUF9Y=;
+        b=Zhywg4SUmNDb4+pQiSr7TN7xLYZoMXmmjLSoUdtKOvJ4n0tQdRzMQIB9S2E41HoHuV
+         98hxphiSsoeoY0Dw6d1NcEPZbwGesL7V7j7W9nEir+cdn1f2tqsttJ8GZ2N4DKHq/RHi
+         lssfi6quObCYPnZXuuWrmhpqkvgLSNqwkK5359RDduzKrU4XlDRCGKy3PUawwGp0a9FC
+         JvoET8Zj8aoWQQ7w+0UOQOAQOsM1uJMIIz74j/bSBnCrEhHtbyulVtRYPbsveQjYGfvq
+         +viJZx4z/GJAaTcCZ7Bmc87T0SH/fENaTY0+03DDyGa3vTHuEzcB49XuBFKKm6pQyTZk
+         z0CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797581051; x=1798185851;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fipnbuDJES53aRh0SQfz7IrutDcSGuC7zyvAPqFUF9Y=;
+        b=M61rzvSdf6s3wWP3n9953y+2jDDLsE6zOTbCULTWNSi8WoEWdeSnwB6LBy4tvXsWcU
+         C9DkR8lnMIDGDA1Y6O6BX41uqB/7L+xcf6KZyBatLYLJvfqkKyAVc5DA49WOoeu6dBhS
+         NKRlfoWLBQZsDHuPiLLjWYHRqtEK/+t6TZeb+JqvbDLmh3yY714hNpYtquRN2G3u6N7h
+         nfga7EsK2X0AIpfPMND8rMx33/D1sjkpWZXoGR5mwwqU0wZNGFldnebqOx7eLthEVVoW
+         zLGDcwbAuWcqREHS2Gug48C5/tCOFHUs4Hptdl81wpeRTve6I223aQVFjFKOdbu1E4uz
+         MQ0Q==
+X-Gm-Message-State: AB4q+uFCXr05tm0jnMvv8l3rQ4iWLepjJ1X5iiN2pHOj16s1lA8e7amR
+	vz2zjfQjlnZW63rLaDAI3l7gKawbOvYs8mDY2m3JSQ0PukP9RbYzZPQeiE4HNpPpyjo=
+X-Gm-Gg: AZFdTZcX2YzkuXSc70uVERK1koPS9qv8I10lS/nYxfRUwTZjY1jI61kpqCRJ2c6a8ZH
+	I+pvlekU6PhEPp0ef3+zsREqSy4I2jP3d2m95U8LqsCvWzZr2Ng0ooSkrvY9fbApkPGHVSlN5Rf
+	Zlq2CqSogfRRwgsamTGwjOdOaMoBu/DJY9wRju+j+bjO/Q6JxLM687OFX5qy/VDDbEcNWAajNLT
+	i6SpGgJDRh2RVhHHT3GkBv7aImwfclAhBMI9P3lCBw2isErAg7NB0PB6F8tVLH+FuWiErqU76+G
+	bgfagRaUUg6RaT/h0HJwP0cgQdEZcwVww6P9TLYQg5v5gtmCyv4g0duEn8GsSxQnM2mze1YJKh0
+	y58CrUcd16oYPKOlDXAdpCUMYOfqiB7qdV8lWH0/fma3ogzAbFkpuc+HLTD2kfM+SXp29Pm04gP
+	IJx6mhopJtE+cKcSRQ8z18DCrs7gKx9NTT9AU6tN/rx6h/8D7fSzH8EZq/NyUdiLjgFLuWMQSTi
+	k7aFa5z6zSOux4cPPfN1KXQ8qZc8N+E6RtKYCT0U4+rd1QK4cSgFmtrcoOe2xAeyBj6qytelR5a
+	oBXBAM6mPjRrdFOJCmz8HGjUfe3dIP80hqQ2O8lyqN1IPxQ27vZKLLlXOdUq2fWYUUqmXHmwTl2
+	EB1Vf4L36KWg3iaQwbPJUb0rAk9rRddp6S4qAj0r8ekLm+FsOWZ/OFvZ2xfIpk3QVzytoMD3vnT
+	CJgzecqlMjyxM7M2Vzm9A4cQrdC5Moaa8rvh3hHSg=
+X-Received: by 2002:a05:600c:4e8a:b0:4bd:95ad:c44a with SMTP id 5b1f17b1804b1-4bd9e0f30a4mr73156615e9.5.1797581049375;
+        Fri, 18 Dec 2026 00:04:09 -0800 (PST)
+Received: from localhost.localdomain (90.52.65.37.rev.sfr.net. [37.65.52.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec982a2dcbsm7332785f8f.57.2026.12.18.00.04.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 00:04:09 -0800 (PST)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Nass?= <frederic.nass@clyso.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	Ming Lei <tom.leiming@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Ng Tian Xun <luckilystar08@gmail.com>,
+	=?UTF-8?q?Th=C3=A9ophile=20Bastian?= <contact@tobast.fr>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	ceph-devel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] block: don't take i_rwsem in blkdev_llseek()
+Date: Fri, 18 Dec 2026 09:03:59 +0100
+Message-ID: <20261218080359.19123-1-frederic.nass@clyso.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -86,61 +106,126 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217065839.3994629-3-changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Fengnan,
+Since commit c0e473a0d226 ("block: fix race between set_blocksize and
+read paths"), buffered reads and writes on a block device hold the bdev
+inode's i_rwsem in shared mode across the whole I/O, while
+blkdev_llseek() takes it in exclusive mode.  lseek() on a block device
+therefore has to wait for the buffered reads in flight on that device
+to complete, and readers arriving behind a waiting lseek() have to wait
+in turn.  Processes doing lseek() + read() on the same block device end
+up running one at a time.
 
-kernel test robot noticed the following build warnings:
+This is visible on any device with noticeable read latency.  With a
+dm-delay target adding 100ms to each read, and N processes each doing
+20 times "dd bs=100k skip=<random> count=1" on it, each process takes:
 
-[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+  N    before this patch    after this patch
+  1          2.1s                 2.1s
+  4          8.3s                 2.1s
+  8         17.3s                 2.2s
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Fengnan-Chang/block-fall-back-to-IRQ-queue-when-poll-tag-allocation-would-sleep/20261217-065837
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261217065839.3994629-3-changfengnan%40bytedance.com
-patch subject: [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
-config: s390-randconfig-r2302-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218083939.V4BMAFzH-lkp@intel.com/config)
-compiler: s390-linux-gcc (GCC) 9.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218083939.V4BMAFzH-lkp@intel.com/reproduce)
+While this runs, all but one of the dd processes are blocked in:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218083939.V4BMAFzH-lkp@intel.com/
+  blkdev_llseek
+  ksys_lseek
+  do_syscall_64
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/md/md.c:9716:25: sparse: sparse: cast from restricted blk_status_t
->> drivers/md/md.c:9716:25: sparse: sparse: cast to restricted blk_status_t
+pread() and O_DIRECT reads are not affected.  The problem was first
+reported on an RBD device backed by a slow HDD cluster, after the
+commit was backported to 6.1.y.
 
-vim +9716 drivers/md/md.c
+blkdev_llseek() does not need the lock.  It only passes the device size
+to fixed_size_llseek().  i_size_read() is safe without i_rwsem, and the
+size of a block device is updated under bd_size_lock rather than
+i_rwsem, so the lock never made the size stable in the first place.
+The file position is handled by generic_file_llseek_size(), which takes
+f_lock for SEEK_CUR where needed.  The lock is a leftover from the time
+block_llseek() open coded the f_pos update under i_mutex: commit
+5d48f3a2de56 ("block_dev: switch to fixed_size_llseek()") removed the
+open coded update but kept the mutex.
 
-  9703	
-  9704	static void md_end_polled_clone(struct bio *clone)
-  9705	{
-  9706		struct md_poll_io *io = container_of(clone, struct md_poll_io,
-  9707						     bio_clone);
-  9708		struct md_poll_io *head = io->poll_head;
-  9709		struct bio *orig_bio = head->orig_bio;
-  9710	
-  9711		if (likely(!head->poll_next)) {
-  9712			if (unlikely(clone->bi_status) && !orig_bio->bi_status)
-  9713				orig_bio->bi_status = clone->bi_status;
-  9714		} else {
-  9715			if (unlikely(clone->bi_status))
-> 9716				cmpxchg(&orig_bio->bi_status, 0, clone->bi_status);
-  9717			WRITE_ONCE(io->poll_done, true);
-  9718			if (!atomic_dec_and_test(&head->poll_remaining))
-  9719				return;
-  9720		}
-  9721	
-  9722		/* An active poller finishes the group after returning from bio_poll(). */
-  9723		if (xchg(&orig_bio->bi_cookie, BLK_QC_T_NONE) == MD_POLL_READY)
-  9724			md_finish_polled_group(head);
-  9725	}
-  9726	
+Remove it.
 
+The regression was root-caused, and this patch and its tests were
+prepared, with the help of an AI coding assistant (Claude Code).
+
+Fixes: c0e473a0d226 ("block: fix race between set_blocksize and read paths")
+Cc: stable@vger.kernel.org
+Reported-by: Théophile Bastian <contact@tobast.fr>
+Closes: https://lists.ceph.io/hyperkitty/list/ceph-users@ceph.io/thread/P3YST27UQPQ7KREREY6OZUHWADOLIGFX/
+Link: https://lore.kernel.org/linux-block/CAFgQXt9Z6DJ6mrkhDwbeu3Qaj7F2e2oDOre8cecNbDGjeBCmmQ@mail.gmail.com/
+Signed-off-by: Frédéric Nass <frederic.nass@clyso.com>
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+---
+This is the formal submission of the diff from the regression report
+linked above, as Ming asked there.  The code change is the same.  Ming's
+Reviewed-by was given in that thread.  Ng Tian Xun also reported testing
+it there on x86-64 and arm64.
+
+My own tests were done in a KVM guest on v7.4-rc7 (741be8d29b7e) and on
+v6.1.187, the stable release the problem was reported against.
+
+Reproducer (dm-delay adding 100ms to each read, over a sparse loop file):
+
+	truncate -s 2400M /tmp/loop.img
+	L=$(losetup -f --show /tmp/loop.img)
+	dmsetup create slow --table "0 $(blockdev --getsz $L) delay $L 0 100"
+	D=/dev/mapper/slow
+	loop() {
+		RANDOM=$1
+		for _ in $(seq 20); do
+			dd if=$D bs=100k skip=$((RANDOM % 22500)) count=1 \
+				of=/dev/null 2>/dev/null
+		done
+	}
+	time loop 1
+	time (for i in 1 2 3 4; do loop $i & done; wait)
+
+Time per process, before -> after:
+
+	            1 process      4 processes     8 processes
+	v7.4-rc7    2.1s -> 2.1s   8.3s -> 2.1s    17.3s -> 2.2s
+	v6.1.187    2.1s -> 2.1s   8.3s -> 2.1s    19.7s -> 2.2s
+
+Also checked:
+- lseek() results on a loop device for SEEK_SET/SEEK_CUR/SEEK_END with
+  in-range and out-of-range offsets, SEEK_DATA/SEEK_HOLE, and SEEK_END
+  after growing and shrinking the device: identical before and after.
+- 90s of lseek()/read() from 8 threads plus buffered writes, racing with
+  BLKBSZSET, loop device resizes and BLKDISCARD, on a PROVE_LOCKING +
+  KASAN build of the patched v7.4-rc7: no warning, no lockdep or KASAN
+  report.
+- The patch applies as is to linux-6.1.y, linux-6.6.y, linux-6.12.y and
+  linux-6.18.y.
+
+Not tested: blktests, xfstests, 32-bit, architectures other than x86_64.
+
+ block/fops.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/block/fops.c b/block/fops.c
+index 084379778..acc60a0b5 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -587,12 +587,8 @@ const struct address_space_operations def_blk_aops = {
+ static loff_t blkdev_llseek(struct file *file, loff_t offset, int whence)
+ {
+ 	struct inode *bd_inode = bdev_file_inode(file);
+-	loff_t retval;
+ 
+-	inode_lock(bd_inode);
+-	retval = fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+-	inode_unlock(bd_inode);
+-	return retval;
++	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+ }
+ 
+ static int blkdev_fsync(struct file *filp, loff_t start, loff_t end,
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.39.5
+
