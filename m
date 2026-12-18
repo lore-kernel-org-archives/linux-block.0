@@ -1,196 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797618705;
-	b=OByVMLBqXEC27nalhBqJ3EoYtkhs3oPriu/YF0mv3HKjynjn7DprIxxpP3P5CxmxxWkV
-	 5IGml3np9QvF0ZfNwoA5k/X0E4w0vNDptEMuMEW3kXRgU1T52ZNvGwcnQCA/D6CWnqUKa
-	 3y+lENibuae79Gcs2vMw6Zs5RbWBW/6OPQ2R8fwgK8q2D9Y0cgV8jfn82nC7CVV0U40yl
-	 LMXp4a0yudG8Ff3Dtb0qVhEWM8Q8mVdofRZHHQgLOSkwS1ox18auLgi1+PyCZsS1y7XYi
-	 czwKWUQAAPLyCQVyl14U4zSFoFuEseBN67EhtzTGowVAl6RF7idTKcpn2P8VlTB59tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618705;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=LLnm3ZvS2Ronk8Vp0F+bCxAE1NdGe8IgCDTTUMD0rzk=;
-	b=1F8XR8VeXkS3FATCsHLlLmZXhg8P2RDDCspu8ZF2Wu2yyYZQhdap92KS8Ki8Y6ll2Oae
-	 SaCVUX2LS3d1hXXj8ifW19uh5G1ZLnhkjiv38WOgf7UCILH4uCEdbdKKrE04REbiHgVG4
-	 VOvv/ZMGlSrHdrHhXNGhMaE9nozM2UDOd06FnqAfY9B2QnVZhoIDnPFGU84+lj2Vf3bcB
-	 xRKEy3/KP37KF0Tp/Wyw4SNKfeLOZsd1gn86423jt7hFUgRbqkXfH5r+1ZerzpF3vkKcb
-	 dA66cpptp1ckChi4gLtg6L0+cCBwdvU+nmQ8q0RzKOZDFpBXnLdNXs7L7zIy7Up+++w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TtsabcF2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797619846;
+	b=PAgMPzKW+Y4B9Ijqwf8iXeppswxDAuzjDimqxyAawd4OWZknPnrc3waC8FKYphXxTQCp
+	 NT3WRkMniwFwviNUUFm2BrBoX7HAliPpKsHChhMg2RRYwR1P+gyaUbJWsOH3DwGc0nHe0
+	 C3mOJ0L5K1rgJDBjM9Mr52kgUdUKISjZLDVXe69PaH2Y5AoR/Oe4gEz786s6olKldi6xW
+	 mpVTYWz4RMziSht64a0WGDS3rdLzhMSXF5z+EV49kxp55Lqjmhr/wecIEuCqSAOz4O76Q
+	 0GOxOsLegWHR4CFS4tVTf8wOEdIliFZVWIZJvvcrKVSx3TZQnZSMu9UmI4f36t5tTWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619846;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=1oIvegtGdM/ivmUtIhngKR1kjRYmAihtggW75XOZUGo=;
+	b=OG+w1mzm7TPdecMOwe5cpYGUMky8liSY5Oc5gPHdJwDS0G76GDcBXxa33AN4PXlNjme4
+	 fXn5G7WzxkrS9ZVtlB8xpT+HIS/+3BrQlmjEP3pi7dDoVDoyHtWOZPfHWZCk0BqUR5eJ+
+	 Z9bcMHyiaAyqj1pI0GhxnLB+7iQUtWSZCiUbJmetiCKCHZ2SWwk1nZnB7YbkPB8b5vYvJ
+	 3iHFz5aj+UbKoqGsBcbuJK7QCB+7BtboQyy3vquUffTk7Xf3XdrHDtEFIMsk/yXF5E80U
+	 qBBuUl7c3oK3e8DVrZ71XU8tIFwt8VjItTUAQGiUKTANCn2L/6B1pdKSt5p3DrrabVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZWHJjin;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308D2606A332;
-	Fri, 18 Dec 2026 18:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 308D2606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00315606A32D;
+	Fri, 18 Dec 2026 18:50:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TtsabcF2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797618705; x=1829154705;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-id:content-transfer-encoding:
-   mime-version;
-  bh=LLnm3ZvS2Ronk8Vp0F+bCxAE1NdGe8IgCDTTUMD0rzk=;
-  b=TtsabcF2fvkO5QtpKp+eSeI3NdDwfND6HlQz6xxCNYZtvgFUZnGkuLNp
-   tqO8in1GZWtoVE3sj762NjpaQqrIcEIoHj5YnKWHqMc0PMldeumrtgO1J
-   0wsiK2rtMcoEibLOUE/Bjs11g4SkH79VcCdncW6dxRe1Bu2gaPjOp9kqd
-   xgUqgJ9uFkftWVeSJJroxQE0a+DSxtzSruO4gbJHQhKVsophhqBohOIGr
-   amrj1HBrXroCqIVzGIbEFH++fqk2H4jUZCZdBty7F6toQsxcwyDiXgbXK
-   3jkiK0CeAIR4aI6yuwJHizFRLhwfFMgDuuMASpFnli/+KOexuB4YcEDav
-   Q==;
-X-CSE-ConnectionGUID: ffrwSdRiRFqfkNPEk1gr8Q==
-X-CSE-MsgGUID: L86W5fwgTeS+uiPQK8gT0A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6832276"
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="6832276"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:31:45 -0800
-X-CSE-ConnectionGUID: Y56fhG+bRNSFEuxPCfIvXQ==
-X-CSE-MsgGUID: Jtoy0+dvTmSLrzRdUcSPgA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="18373984"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:31:44 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 10:31:44 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 10:31:44 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.49) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 10:31:41 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DzE+Y9J0Gm4gLQRro8B4sJR0cWs67gI6Au1z+jsyGAVCX3WCr25FmnajLeGJSlmF06iNkHZebL63+gHwCc6TFMRHVrGVORph7qGCGAAq185MfE89Hrw8wXM6BMHsiblZ6zuwlOo8k4kKwJDd6JmsZ0MjBMYm0ZkYsCIJ5lE+Nx7I0yQvjUSBvv39WRvHG7a1MCF3nwQh7dZEKsHQHtRSxg2mHx+KLmur4szYjSdIru4L68aGbo8R3CsyU7C9uhD1S4QB/8Wq1WLxNBTErBpdbzzIYM5l/m75UlL+uoJHQDYT43lzUeRY2lCRVhuvb6hxZpMH8rEy2VIeeEMc9qKisQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LLnm3ZvS2Ronk8Vp0F+bCxAE1NdGe8IgCDTTUMD0rzk=;
- b=Gwt3y1h6bWSEqcYGgQa5s6jZUul5WwmJwtfVL15cT9bLCVR2vmu+Rt4/E9ZYYnlTI8PDFAdgyaqZv1Zr8Cfe0K34gUEPfupAmK1hs57n7te9ty7Az3rzVPThibW3+xEsWqp18UGK+Vt6KPHsd8Jo87Sp0Olk16Vew8hLI2emwws4yMJp8VTKo0VHZNEAJg8V+m65N2xOiD6cL0rXAXZjB3HSX5OAXKiC0BMEGpLqQDNDDrovAD4BxO9eVIW6lQk6NZ2GxImbniOOUanhMZyVZpv3YkFZCKY6UH7MAuOzXYH6ZWl+nOu93bSBOTJ4Ke7m8/aSqv9C4PLU+hng0VTltg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- (2603:10b6:170:10a::16) by SA1PR11MB8394.namprd11.prod.outlook.com
- (2603:10b6:806:37c::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 18:31:25 +0000
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 18:31:25 +0000
-From: "Summers, Stuart" <stuart.summers@intel.com>
-To: "leon@kernel.org" <leon@kernel.org>
-CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Yang,
- Fei" <fei.yang@intel.com>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, "Roper, Matthew D"
-	<matthew.d.roper@intel.com>, "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
-	"Tauro, Riana" <riana.tauro@intel.com>, "Vijay, Anoop C"
-	<anoop.c.vijay@intel.com>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "Brost, Matthew" <matthew.brost@intel.com>,
-	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Thread-Topic: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Thread-Index: AQHdjailFFarsGLNlESD9BGe72qxELdiYMSAgAC/4oA=
-Date: Fri, 18 Dec 2026 18:31:25 +0000
-Message-ID: <e48544e397b5cf891cc54b044e46d3cfea68a9b4.camel@intel.com>
-References: <20261216215837.89235-5-stuart.summers@intel.com>
-	 <20261216215837.89235-8-stuart.summers@intel.com>
-	 <20261218070437.GF32164@unreal>
-In-Reply-To: <20261218070437.GF32164@unreal>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.44.4-0ubuntu2 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|SA1PR11MB8394:EE_
-x-ms-office365-filtering-correlation-id: 966ba7b5-a9ac-4808-5269-08df5d351f5d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|4143699003|5023799004|11063799006|56012099006|38070700021|18002099003|22082099003|261022105027099003|261026121527099003|261022075727099003|261021135927099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|261028144727099003|10067099003;
-x-microsoft-antispam-message-info: eyM8x394qM6djIWVfYgdNfT87iTD7WctmL6ZMaD0ZEcp5GHPQMtoYi0B5NJ4sC9Zlzz82R7qcpl4FYegZyNFBhX5BNrrCi/7H8sgKesMk4wHK3JRmq5m3XGxTis4z53zXq4ie2T1lJ56iS6IufpT+9Mgc1MJ4BD8ImREkn+lUhHOAiD5v/TKbJ+IvyOtFigYlpT31NtQEANc4rMOMYBNOTrSBPw+9mw5MA5e/2vBtVkVGhonR9TBPdllg00sQPpy1nDNZpekuq7EeadeMqZj29kSqnI3ESEMkcAc8o/jxf2ZCUtY8vKz3FGZ2xQTiRRAM5cp7MTlxM+KPOP2iAHic8WAkRZxd7j9s8oEaLovNDweh+ooxEdWgcxD9KKWWOpkBj2cDx3WaXC4Y2HNcoP6wejE8kdjC0f5R1bI9QsTpLnA/f9/71qscbzblV+SsrX6kdp5HBvRwH+t5D1m1MNIDlHTW6dJ9ruSRjFotYAfVzlvSrPwi7TGdfa8cLRGhzkzScmAuWi1YvfM8+LCt2glpCLsOE0ReRmZTTR4kUx1Nl31r0nlkVw+mPMW14BXKXRxy+oerbeRlZtgjcpQFPDPl81wgV05AiblxzB2q0qSS6qVNdEMc24e7vZNaP0DzFB0706k9tsIS/gbXfAvOUMjYkVLkW3YxG1Z9PfKIBNG1izlxnWHRIjSnYJk4N2eAKmlwrXNebcLJRShg95bE8DUMaXbRDz4uXZlybwNb0bOIEs=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AT6PR11MB072844.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(4143699003)(5023799004)(11063799006)(56012099006)(38070700021)(18002099003)(22082099003)(261022105027099003)(261026121527099003)(261022075727099003)(261021135927099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?N28yd1U4L1d3ZVdpVkk2aUlZREJ1QXV1Wld2NUUzeFh4R29xVUQyY3M2NEcy?=
- =?utf-8?B?MXFVREFpdStvaGRUU3Q4dnNyNzdDbWVqS1VkcUY4NTNzY0daWUtPK0dXc0k1?=
- =?utf-8?B?b3V1VGNOVUtQalU2MHNXdE13b0IrMUJlUXV6dlFaZlR2MVZhOW42S1U2R3dp?=
- =?utf-8?B?cE5NQnpRVk1IRGZRTkdFc29nUHZDbVBwaGxCYnpuSjRFSEV1NnpGTjMvaXN5?=
- =?utf-8?B?M0lVTnkzYXdPYVRiQzFUY2cvUjgyNE1ueFNERW9XRWtmRG1uNXpKcWUyM3Z3?=
- =?utf-8?B?OUF0Q3ZXcnZtMW12c0xPbXRRa21TeWJjSEIrSEtTWHdQbVZ5VzI3MnhiYUE1?=
- =?utf-8?B?Y1lrRFpmUTlxbkNVQnBaS002Z3UxT3NVRUk2TlVJSEtmd0pHVURMVnhCUEFM?=
- =?utf-8?B?dCtGbmdDTE9XOUlJOExiK3NJTkV1MDk0Qm5sWjJTT1NuendkZ0RjOWszOGZL?=
- =?utf-8?B?Um5sY2gxdnh3SkZQZi81RnRocW5JMGVVbG9nMEdIQzVlSUwyZFp4MHphODhO?=
- =?utf-8?B?T2xuTWxqaWdPbHVFUGJtZmc3RFdNR29WZUNDc3k2a3VvNzllYVgrYVJOT1N6?=
- =?utf-8?B?K054UVpDRHowWnN0b1UvZUJDcDRUK1ByWGU0OW9lUmxOempwN09WODQ1ZHRy?=
- =?utf-8?B?V1AzME1GYld6eldYNFJDQ2U2WUErOVBvRDE1Qzk4Q3VuWExZVmdlL1FPQml5?=
- =?utf-8?B?TTVxSVcxMU9HYnJPTExvMFQ0bUhmUnV1WDNvSExzMkRaOUhxc2cxUGpzMHg3?=
- =?utf-8?B?bkN3N0MxMWhUSmNFYWhHazdzMDBjQnpicVpvV3NndGpUdzNjR0JVZklXbTht?=
- =?utf-8?B?L0tMbDV2TXhoOUFNUFZlQzRvRFdNTFl4eHY0T0EySmRHOUZ1bS9iNlZDOWxS?=
- =?utf-8?B?TW56cGtzYkxJOE5vS09rRjYzaVRlWDhHU3RnbVZ6QU5SaWswN25UQmIrTGlh?=
- =?utf-8?B?OG5FQ0JweEZqNmpKaGU1M2xLSTNoS09lUEIvTTYzVUdsZUhDOFdTbmxiSEtP?=
- =?utf-8?B?VXo1aUV4NXc3eWxHZkUyUlNSalNIUERiSHFwWVBoOHBYRzV0WFFPZWppc2Fm?=
- =?utf-8?B?aVBnQ1BSL3hwbXdkTmwzdTVYTE9HanBGREpxOHk2SDFQcDlmdDVPTCt3YTdj?=
- =?utf-8?B?REFOS0xocW85emF1dDlJWjNaTkhnb1dsY0JYOUg5VHBxQVRCaHJ2bk5zUkdx?=
- =?utf-8?B?VFZ3RjcxdHYvMDY3b3RmRG9Fd0p5cHY1dTd4SVJtWWxLMW5heUY2NTJPN0Ji?=
- =?utf-8?B?b2xRQnAwSjNZd1JBd2IvbXRMUlRsNXg0a1ZwKzk2TXRobnphQTByUzE3UmxJ?=
- =?utf-8?B?RWFrb3dqdWVMc1FiOWdWOUg2RCtXSjdZVUdBSkhHejFWd0ZLY3FzaEE0Nllo?=
- =?utf-8?B?NjlsV0hCaEJpOU5mdnFNa1NHWXRMaUdONEl1dHdxMTJjcjFuV0F5bjVSeWxa?=
- =?utf-8?B?bkxhdU1MQTU5MVZOZUpSSUFUczNsT1ZzNVF4c2NzTENuam9GTzRFbGJyNk5K?=
- =?utf-8?B?b2lHbmFyYUthUW1XRWYxL2xlcU9IT21OdmhWNjdnM3pOc0FVUlA1UGtPQ1pz?=
- =?utf-8?B?Si9MbXI2S1poLzJsMkdwcTdlZ0YvV0RiMHpjT3RwNGw0eW4xZ05tYjBUZTZX?=
- =?utf-8?B?UUwzZjM3clBNdHZTdU4vN1N1SlRqcWo4VjFBQkJXazdvSVFHMzh2UENyZmt5?=
- =?utf-8?B?dSs1NDlMQlZvWHorZXRYYjlQd3VxeHZrNFZtam5OMHh4c3dpeG5SUGpxUDk2?=
- =?utf-8?B?TXN4cFc0TGFLM2FPOW1wRkZ1OHp3VWhNd0hlRjZQbUg4SmRUNW92UGJ6elhE?=
- =?utf-8?B?bDd1anptUVlxVE1sWVRMUFFwbGoyUWFRUFVtd2l3empEa3R0eitqQXZpNDBU?=
- =?utf-8?B?SzkyTkNEb3dCSTBNQmJqSDJaRjhBU0UyVUcvUHVnUm9HT2JhbUFFZWZ6NHph?=
- =?utf-8?B?cHVyK3BIejlIOEprQThVaUxONWdLSHNEVmI0WTFnd29RYllPWk9reDhzYnVr?=
- =?utf-8?B?ZWJaYjZFczNJRWxQQXZacUNmK1J0OCswb2lGalB5NC9vdzFGdUs4ZFZZMElD?=
- =?utf-8?B?SWR5NjN3ald1M0JnQjAydUZLeFI0TDNmdEFFeXdKY1liQ3ErYll0UXBrSUt1?=
- =?utf-8?B?U0FKa3h4elVyT3RGTldkZEUxelNSemNNbFFsRjNRaFBWVmxwSXdSOTMybTFl?=
- =?utf-8?B?K1RFWS9tU2E2aS9mQUs4MXc5dS9NZ0hCa2pCcTlGbkhERUVIeS85WVlGakVi?=
- =?utf-8?B?cXRSRmN0bWhCL0Z6Ymc3OStuZkl4MzFKMXlLNVhLd2Y2SjJmdW1HVVEvTTVR?=
- =?utf-8?B?aXNyZVgzUFJralQ1Ukg5aWhwYms1VktTeXdEdlQrbU5yaUFHV1RzN1lMRWRQ?=
- =?utf-8?Q?uo2NI/fSwd1A5ArU=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <1039A3DFCAE59046976603C84E8A91B7@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZWHJjin
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9867E1F000D9;
+	Fri, 18 Dec 2026 18:50:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797619845;
+	bh=1oIvegtGdM/ivmUtIhngKR1kjRYmAihtggW75XOZUGo=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=NZWHJjinPeOzaFt8erT5KKSygQRSo/65bQ7RTaa0nG1G/kN6A+C9Qrzs//8kmX8qv
+	 oz7iZZeYJ+uLYYTsv4Jt5wwe897ZkwPcUQAnW0Qsn4Sx8yYiTux4f//SgzRh0ynIrf
+	 srqmpMzPkaHZnLfJHOwIUS+1St6L/0HprCd2tF0MfV3VgcomlUNnatNfz/jXaaQavC
+	 lstf5b6tZBfNRCEOb6ppBGT7UvECHRGyFjJ17TPcvM4xEXHJwJyoYXe6c3q/szswSd
+	 tlIIoZqkjLHjPhoq7/qvyoC1pAq20yRnfz4M/gAaG89mEWt/pOnmM6jMzrxQE2bQgy
+	 Zaih/K5/uSZSQ==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 462EBCE1207; Fri, 18 Dec 2026 10:50:45 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:50:45 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Fengnan Chang <changfengnan@bytedance.com>
+Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
+	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
+	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
+ RCU-only fast path to bio_associate_blkg()
+Message-ID: <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261208092216.GC1809@lst.de>
+ <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
+ <20261211032049.455048-1-changfengnan@bytedance.com>
+ <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+ <20261215090414.1567292-1-changfengnan@bytedance.com>
+ <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
+ <20261216072454.2659889-1-changfengnan@bytedance.com>
+ <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop>
+ <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop>
+ <20261218031459.1132752-1-changfengnan@bytedance.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -200,80 +73,290 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: PTFrC+wloTCXbcIPxOLaBR4dkm1GFAhqNdXZDNRy+VmriSBSiIgH1+pQzaHOSOWiHvJWPVMT2vvg3iAgyrYdKEVBQKGWHiRRTbH9LxhxFUtXq2KMy3YgnpyoC+uKMOjJixSjiQZom/r9VKPwJUoF0VwxW4MCFF/IohQ+OnjixG/sWSfzwF5lwTyNMMP2uk7xMqBAcJ3LAPxHQVK3gL7yb/ECpbiVMgn6k1CvCfNHsn6yAFSAniP4V81GMaobrVYVX2OX8YPeCgFtBpeoDry5LB8k9B1q8s+f/WRFftyPu9htYJ88McaCiiMxd3xNKV7YGECLtlF0Z26AtekoJc+bPQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 966ba7b5-a9ac-4808-5269-08df5d351f5d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 18:31:25.0408
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: mnzflbXLYZK+mpuNbMwiqnyYzlBo3bb9BiNu61M5thJisOY53w+Jvw3wdU46T9oCtUjP4MCZNLZ2X6C+k/0//4uBITWh5mdGjxsSGZp1sAo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB8394
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218031459.1132752-1-changfengnan@bytedance.com>
 
-T24gRnJpLCAyMDI2LTEyLTE4IGF0IDA5OjA0ICswMjAwLCBMZW9uIFJvbWFub3Zza3kgd3JvdGU6
-DQo+IE9uIFdlZCwgRGVjIDE2LCAyMDI2IGF0IDA5OjU4OjQwUE0gKzAwMDAsIFN0dWFydCBTdW1t
-ZXJzIHdyb3RlOg0KPiA+IFBDSV9QMlBETUFfTUFQX0JVU19BRERSIG1hcHBpbmdzIHVzZSB0aGUg
-cHJvdmlkZXIncyBidXMgYWRkcmVzcw0KPiA+IGRpcmVjdGx5LA0KPiA+IHdpdGggbm8gSU9WQSBh
-bGxvY2F0aW9uIG9yIGRtYV9jYXBhYmxlKCkgY2hlY2suIEEgY2xpZW50IHdpdGggYSBETUENCj4g
-PiBtYXNrDQo+ID4gbmFycm93ZXIgdGhhbiB0aGUgcHJvdmlkZXIncyBCQVIgYnVzIGFkZHJlc3Mg
-aXMgaGFuZGVkIGFuIGFkZHJlc3MNCj4gPiBpdCBjYW5ub3QNCj4gPiByZWFjaCwgYW5kIHNpbGVu
-dGx5IHRydW5jYXRlcyBpdC4NCj4gPiANCj4gPiBSZXR1cm4gRE1BX01BUFBJTkdfRVJST1IgaWYg
-dGhlIGNsaWVudCBjYW4ndCBzdXBwb3J0IHRoZSBhZGRyZXNzDQo+ID4gd2lkdGgNCj4gPiByZXF1
-ZXN0ZWQuDQo+ID4gDQo+ID4gU2lnbmVkLW9mZi1ieTogU3R1YXJ0IFN1bW1lcnMgPHN0dWFydC5z
-dW1tZXJzQGludGVsLmNvbT4NCj4gPiAtLS0NCj4gPiDCoGJsb2NrL2Jsay1tcS1kbWEuY8KgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB8IDE2ICsrKysrKysrKysrLS0tLS0NCj4gPiDCoGRy
-aXZlcnMvZG1hLWJ1Zi9kbWEtYnVmLW1hcHBpbmcuYyB8wqAgOSArKysrKysrLS0NCj4gPiDCoGRy
-aXZlcnMvaW9tbXUvZG1hLWlvbW11LmPCoMKgwqDCoMKgwqDCoMKgIHwgMTYgKysrKysrKysrKysr
-Ky0tLQ0KPiA+IMKgaW5jbHVkZS9saW51eC9wY2ktcDJwZG1hLmjCoMKgwqDCoMKgwqDCoCB8IDE5
-ICsrKysrKysrKysrKysrKysrLS0NCj4gPiDCoGtlcm5lbC9kbWEvZGlyZWN0LmPCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgIHzCoCA2ICsrKysrLQ0KPiA+IMKgbW0vaG1tLmPCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB8wqAgNiArKysrKy0NCj4g
-PiDCoDYgZmlsZXMgY2hhbmdlZCwgNTggaW5zZXJ0aW9ucygrKSwgMTQgZGVsZXRpb25zKC0pDQo+
-IA0KPiA8Li4uPg0KPiANCj4gPiBpbmRleCA4NzNkZTIwYTIyNDcuLjk0MjY3NGQ5YzA1OCAxMDA2
-NDQNCj4gPiAtLS0gYS9pbmNsdWRlL2xpbnV4L3BjaS1wMnBkbWEuaA0KPiA+ICsrKyBiL2luY2x1
-ZGUvbGludXgvcGNpLXAycGRtYS5oDQo+ID4gQEAgLTIwMiwxNCArMjAyLDI5IEBAIHBjaV9wMnBk
-bWFfc3RhdGUoc3RydWN0IHBjaV9wMnBkbWFfbWFwX3N0YXRlDQo+ID4gKnN0YXRlLCBzdHJ1Y3Qg
-ZGV2aWNlICpkZXYsDQo+ID4gwqAgKiBwY2lfcDJwZG1hX2J1c19hZGRyX21hcCAtIFRyYW5zbGF0
-ZSBhIHBoeXNpY2FsIGFkZHJlc3MgdG8gYSBidXMNCj4gPiBhZGRyZXNzDQo+ID4gwqAgKsKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGZvciBhIFBDSV9Q
-MlBETUFfTUFQX0JVU19BRERSDQo+ID4gdHJhbnNmZXIuDQo+ID4gwqAgKiBAcHJvdmlkZXI6wqDC
-oFAyUCBwcm92aWRlciBzdHJ1Y3R1cmUNCj4gPiArICogQGRldjrCoMKgwqDCoMKgwqDCoGNsaWVu
-dCBkZXZpY2UgcGVyZm9ybWluZyB0aGUgRE1BDQo+ID4gwqAgKiBAcGFkZHI6wqDCoMKgwqDCoHBo
-eXNpY2FsIGFkZHJlc3MgdG8gbWFwDQo+ID4gKyAqIEBzaXplOsKgwqDCoMKgwqDCoGxlbmd0aCBv
-ZiB0aGUgcmFuZ2UNCj4gPiDCoCAqDQo+ID4gwqAgKiBNYXAgYSBwaHlzaWNhbGx5IGNvbnRpZ3Vv
-dXMgUENJX1AyUERNQV9NQVBfQlVTX0FERFIgdHJhbnNmZXIuDQo+ID4gKyAqDQo+ID4gKyAqIFN1
-Y2ggYSB0cmFuc2ZlciBieXBhc3NlcyBJT1ZBIGFsbG9jYXRpb24gYW5kIERNQSBhZGRyZXNzDQo+
-ID4gdHJhbnNsYXRpb24sIHNvDQo+ID4gKyAqIG5vdGhpbmcgZWxzZSBlbnN1cmVzIHRoYXQgdGhl
-IHByb3ZpZGVyJ3MgYnVzIGFkZHJlc3MgZml0cw0KPiA+IHdpdGhpbiB0aGUNCj4gPiArICogY2xp
-ZW50J3MgRE1BIG1hc2suDQo+ID4gKyAqDQo+ID4gKyAqIFJldHVybjogdGhlIGJ1cyBhZGRyZXNz
-LCBvciAlRE1BX01BUFBJTkdfRVJST1IgaWYgQGRldiBjYW5ub3QNCj4gPiByZWFjaCBpdC4NCj4g
-PiDCoCAqLw0KPiA+IMKgc3RhdGljIGlubGluZSBkbWFfYWRkcl90DQo+ID4gLXBjaV9wMnBkbWFf
-YnVzX2FkZHJfbWFwKHN0cnVjdCBwMnBkbWFfcHJvdmlkZXIgKnByb3ZpZGVyLA0KPiA+IHBoeXNf
-YWRkcl90IHBhZGRyKQ0KPiA+ICtwY2lfcDJwZG1hX2J1c19hZGRyX21hcChzdHJ1Y3QgcDJwZG1h
-X3Byb3ZpZGVyICpwcm92aWRlciwgc3RydWN0DQo+ID4gZGV2aWNlICpkZXYsDQo+ID4gK8KgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBwaHlzX2FkZHJfdCBwYWRk
-ciwgc2l6ZV90IHNpemUpDQo+ID4gwqB7DQo+ID4gLcKgwqDCoMKgwqDCoMKgcmV0dXJuIHBhZGRy
-ICsgcHJvdmlkZXItPmJ1c19vZmZzZXQ7DQo+ID4gK8KgwqDCoMKgwqDCoMKgZG1hX2FkZHJfdCBh
-ZGRyID0gcGFkZHIgKyBwcm92aWRlci0+YnVzX29mZnNldDsNCj4gPiArDQo+ID4gK8KgwqDCoMKg
-wqDCoMKgaWYgKGFkZHIgKyBzaXplIC0gMSA+IG1pbl9ub3RfemVybyhkbWFfZ2V0X21hc2soZGV2
-KSwNCj4gPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBkZXYtPmJ1c19kbWFfbGltaXQpKQ0K
-PiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gRE1BX01BUFBJTkdfRVJS
-T1I7DQo+IA0KPiBMaWtlIGV2ZXJ5b25lIGVsc2UsIEkgYWdyZWUgd2l0aCB0aGUgaWRlYS4gSG93
-ZXZlciwgSSBoYXZlIGEgZmVlbGluZw0KPiB0aGF0DQo+IHRoaXMgY2hlY2sgaXMgaW4gdGhlIHdy
-b25nIHBsYWNlLiBJdCB3b3VsZCBiZSBuaWNlciB0byBlbnN1cmUgdGhhdA0KPiB0aGUgc3VwcGxp
-ZWQNCj4gcGFkZHIgaXMgdmFsaWQvcmVhY2hhYmxlIGZyb20gdGhlIHN0YXJ0Lg0KPiANCj4gVGhp
-cyBpcyBlc3BlY2lhbGx5IHByb2JsZW1hdGljIGJlY2F1c2UgcGNpX3AycGRtYV9idXNfYWRkcl9t
-YXAoKSBpcw0KPiB1c3VhbGx5DQo+IGNhbGxlZCBpbiBhIGxvb3AgYW5kIG1heSBmYWlsIG9uIHRo
-ZSBmaW5hbCBpdGVyYXRpb25zLCBsZWF2aW5nIG5vDQo+IG9wcG9ydHVuaXR5DQo+IHRvIGZhbGwg
-YmFjayB0byB0aGUgQ1BVIHBhdGguDQoNClllYWggSSBkaWQgb3JpZ2luYWxseSBoYXZlIHRoaXMg
-aW4gdGhlIGNhbGxlciBsYXllciwgYnV0IHRoZSBjb2RlIGlzIGENCmxpdHRsZSBoZWF2aWVyICht
-b3JlIHN1YnN5c3RlbXMgaW1wYWN0ZWQpIGFuZCBJIHdhcyB0cnlpbmcgdG8ga2VlcCB0aGlzDQpj
-b25jaXNlIHNvIHdlIGF0IGxlYXN0IGhhZCBhIGNvbmNlbnN1cyBvbiB0aGUgcHJvYmxlbSBzdGF0
-ZW1lbnQgaGVyZS4NCg0KSWYgeW91J2QgcmF0aGVyIEkgZXhwYW5kIHRoYXQgYmFjayB0byB0aGUg
-Y2FsbGVyLCBJIGNhbiBkbyB0aGF0IGluIHRoZQ0KbmV4dCByZXYuDQoNClRoYW5rcywNClN0dWFy
-dA0KDQo+IA0KPiBUaGFua3MNCj4gDQo+ID4gKw0KPiA+ICvCoMKgwqDCoMKgwqDCoHJldHVybiBh
-ZGRyOw0KPiA+IMKgfQ0KPiANCj4gVGhhbmtzDQoNCg==
+On Fri, Dec 18, 2026 at 03:14:59AM +0000, Fengnan Chang wrote:
+> Hi Paul,
+> 
+> Thanks for putting this patch together so quickly!  I tried it out on
+> v7.4-rc5 (just needed a one-line context tweak on
+> rcu_read_unlock_special(), since v7.4-rc5 doesn't have notrace there
+> yet) with both gcc 8.3 (same compiler as my earlier v7.4-rc4 email) and
+> gcc 12.2.
+
+Thank you for the speedy testing!  (And if you didn't know better, you
+might think that I wrote my first line of code back in 1973 or something.
+Plus this was an easy change.)
+
+> Just to be clear up front: this is only one NVMe I/O-heavy benchmark on
+> a single x86_64 box, so we'll definitely need more testing across other
+> workloads, configs, and architectures before drawing broad conclusions.
+
+Partial information earlier is a good thing.  Especially given that I
+may be a bit slow to respond over the next two weeks.
+
+> === Test setup and numbers ===
+> 
+> For both gcc 8.3.0 and gcc 12.2.0 (x86_64, CONFIG_DEBUG_INFO_NONE=y,
+> CONFIG_FRAME_POINTER=y, CONFIG_PREEMPT_LAZY=y,
+> CONFIG_PREEMPT_DYNAMIC=y), I compared three kernels:
+> 
+> - c0: stock v7.4-rc5 (CONFIG_PREEMPT_RCU=y)
+> - rcuinline: c0 + your inline patch (exact same .config)
+> - rcunp: stock v7.4-rc5 with CONFIG_PREEMPT_DYNAMIC=n while keeping
+>   CONFIG_PREEMPT_LAZY=y (only difference vs c0 is -PREEMPT_DYNAMIC and
+>   -PREEMPT_RCU)
+> 
+> Machine & workload: 2x Xeon Platinum 8457C, cgroup v2 (+io on),
+> t/io_uring 4K random reads (fixed files/buffers) on NUMA node 0 NVMe
+> drives:
+> - ssd1: raw polled/IRQ and XFS polled/IRQ (CPU 30)
+> - ssd2: same Solidigm SSD as in my earlier email, raw IRQ (CPU 30)
+> - raw-2c2d-irq: 2 pinned cores x 2 drives running together (ssd1 on
+>   CPU 30 + ssd3 on CPU 31, matching our 1-thread-per-drive setup)
+> 
+> I booted each kernel twice via kexec in forward and reverse order (6
+> boots per compiler, 3 x 5s runs + a 5s perf stat window per case per
+> boot, plus perf record on the first pass; 0 dmesg errors).  I computed
+> IOPS directly from /sys/block/<dev>/stat so we don't lose precision to
+> t/io_uring's 0.01M rounding (all single-drive numbers stayed within
+> 0.005M of t/io_uring's output).
+> 
+> -- GCC 8.3.0 (same compiler as my earlier v7.4-rc4 email) --
+> 
+> IOPS (2-boot average, vs c0; boot-to-boot variation 0.00-0.96% on 8/9
+> cases, 1.76% on xfs-irq rcunp):
+> 
+> Case                           c0 (MIOPS)   rcuinline         rcunp
+> ssd1-raw-1c-poll-qd512 root      2.667      2.874 ( +7.77%)   2.828 (+6.06%)
+> ssd1-raw-1c-poll-qd512 nonroot   2.503      2.773 (+10.80%)   2.681 (+7.12%)
+> ssd1-raw-1c-irq-qd256 root       1.624      1.661 ( +2.25%)   1.651 (+1.60%)
+> ssd1-raw-1c-irq-qd256 nonroot    1.563      1.629 ( +4.21%)   1.608 (+2.87%)
+> ssd2-raw-1c-irq-qd256 root       1.321      1.345 ( +1.81%)   1.342 (+1.59%)
+> ssd2-raw-1c-irq-qd256 nonroot    1.277      1.321 ( +3.45%)   1.317 (+3.15%)
+> raw-2c2d-irq-qd256 nonroot*      3.237      3.333 ( +2.98%)   3.311 (+2.29%)
+> xfs-1c-poll-qd512 nonroot        1.828      1.933 ( +5.70%)   1.934 (+5.79%)
+> xfs-1c-irq-qd256 nonroot         1.127      1.185 ( +5.07%)   1.175 (+4.23%)
+
+OK, so CONFIG_PREEMPT_RCU=y rcu_read_{,un}lock() is as fast or maybe
+even a bit faster than that of CONFIG_PREEMPT_RCU=n on your setup.
+Which suggests that we don't really need my experimental commit
+allowing CONFIG_PREEMPT_RCU to be set manually for kernels built with
+CONFIG_PREEMPT_LAZY=y.  So I will drop it.  Happy to avoid documenting
+that one!
+
+So why not just get rid of CONFIG_PREEMPT_RCU=n?  Because there is
+great benefit to having non-preemptible RCU readers on systems that have
+sufficient memory, but are not well-endowed with it.  Which covers more
+systems than it used to, given recent increases in memory prices.
+
+Is rcunp paying the price for the sub-word increment and decrement of the
+preempt_count per-CPU variable?  Or is there some other rcunp penalty,
+for example, the preempt_enable() macro's testing of scheduler state?
+
+> *Per-drive numbers on raw-2c2d-irq-qd256 (nonroot, gcc 8.3):
+>   ssd1 (CPU 30, CPU-bound):  1.519 -> 1.594 (+4.88%) -> 1.572 (+3.48%)
+>   ssd3 (CPU 31, near cap):   1.717 -> 1.740 (+1.29%) -> 1.739 (+1.24%)
+
+Just to make sure that I understand this one, on each line, baseline
+precedes the first "->", rcuinline is between the two instances of "->",
+and rcunp is after the final "->", correct?  If so, the performance
+increase is most notable when CPU is the bottleneck, as one would expect.
+
+> perf stat per-I/O counters (gcc 8.3, 2-boot average; ic-miss =
+> L1-icache-load-misses):
+> 
+> Case                           kernel     cyc/IO (d)      insn/IO (d)     IPC   br/IO (d)     ic-miss (d)
+> ssd1-raw-1c-poll-qd512 root    c0         1151.3          4371.7          3.80   857.8         7.86
+>                                rcuinline  1079.4 ( -71.9) 4185.4 (-186.3) 3.88   822.7 (-35.1) 5.72 ( -2.14)
+>                                rcunp      1097.4 ( -53.9) 4227.8 (-143.9) 3.85   834.4 (-23.4) 4.84 ( -3.02)
+> 
+> ssd1-raw-1c-poll-qd512 nonroot c0         1237.5          4606.1          3.72   905.2        13.45
+>                                rcuinline  1119.6 (-117.9) 4417.2 (-188.9) 3.95   871.7 (-33.5) 6.21 ( -7.24)
+>                                rcunp      1160.1 ( -77.4) 4377.6 (-228.5) 3.77   868.7 (-36.5) 10.18 ( -3.27)
+> 
+> ssd1-raw-1c-irq-qd256 root     c0         1906.8          4598.0          2.41   893.5        26.71
+>                                rcuinline  1862.1 ( -44.7) 4468.9 (-129.1) 2.40   869.9 (-23.6) 28.65 ( +1.94)
+>                                rcunp      1874.2 ( -32.6) 4419.2 (-178.8) 2.36   865.3 (-28.2) 32.93 ( +6.22)
+> 
+> ssd1-raw-1c-irq-qd256 nonroot  c0         1981.4          4803.1          2.42   935.8        34.07
+>                                rcuinline  1899.3 ( -82.1) 4610.1 (-193.0) 2.43   902.0 (-33.8) 30.89 ( -3.18)
+>                                rcunp      1923.9 ( -57.5) 4549.9 (-253.2) 2.36   896.2 (-39.6) 41.39 ( +7.32)
+> 
+> ssd2-raw-1c-irq-qd256 root     c0         2341.6          4617.0          1.97   903.7        19.30
+>                                rcuinline  2302.0 ( -39.6) 4484.4 (-132.6) 1.95   879.4 (-24.3) 22.96 ( +3.66)
+>                                rcunp      2303.4 ( -38.2) 4432.3 (-184.7) 1.92   874.3 (-29.4) 22.69 ( +3.39)
+> 
+> ssd2-raw-1c-irq-qd256 nonroot  c0         2423.4          4833.1          1.99   948.0        21.70
+>                                rcuinline  2345.4 ( -78.0) 4629.6 (-203.5) 1.97   912.1 (-35.9) 24.48 ( +2.78)
+>                                rcunp      2351.3 ( -72.1) 4569.2 (-263.9) 1.94   906.4 (-41.6) 25.80 ( +4.10)
+> 
+> raw-2c2d-irq-qd256 nonroot     c0         1915.7          4143.9          2.16   803.5        32.37
+>                                rcuinline  1851.4 ( -64.3) 4026.2 (-117.7) 2.17   783.7 (-19.8) 30.52 ( -1.85)
+>                                rcunp      1863.7 ( -52.0) 3981.4 (-162.5) 2.14   779.4 (-24.1) 37.75 ( +5.38)
+> 
+> xfs-1c-poll-qd512 nonroot      c0         1693.2          5694.2          3.36  1102.6        37.56
+>                                rcuinline  1601.8 ( -91.4) 5507.7 (-186.5) 3.44  1069.4 (-33.2) 12.75 (-24.81)
+>                                rcunp      1601.7 ( -91.5) 5456.2 (-238.0) 3.41  1064.3 (-38.3) 23.97 (-13.59)
+> 
+> xfs-1c-irq-qd256 nonroot       c0         2746.3          6030.3          2.20  1160.2       100.97
+>                                rcuinline  2615.6 (-130.7) 5818.0 (-212.3) 2.22  1122.7 (-37.5) 89.92 (-11.05)
+>                                rcunp      2637.1 (-109.2) 5758.3 (-272.0) 2.18  1117.1 (-43.1) 95.52 ( -5.45)
+> 
+> -- GCC 12.2.0 comparison (same box, same 6-boot test) --
+> 
+> GCC 12.2 generates tighter code for out-of-line __rcu_read_unlock()
+> (shrink-wrapping the frame pointer and folding the decrement into one
+> subl/jne), so baseline PREEMPT_RCU costs less to begin with (~2.4-2.8%
+> in perf report vs ~3.4-5.0% on gcc 8.3).  Boot-to-boot variation was
+> 0.01-0.97% across all 9 cases (one caveat on the gcc 12.2 run: perf stat
+> counters had a uniform ~2.1% offset from ~105 ms of perf startup/exit
+> time, which I fixed in the gcc 8.3 run above using perf's time_running):
+> 
+> Case                           c0 (MIOPS)   rcuinline        rcunp           insn/IO (in/np)   ic-miss (in/np)
+> ssd1-raw-1c-poll-qd512 root      2.719      +1.62%           +3.71%          -44.7 /  -91.8    +3.99 / -0.86
+> ssd1-raw-1c-poll-qd512 nonroot   2.582      +4.18%           +6.60%          -85.4 / -152.3    +4.03 / -0.65
+> ssd1-raw-1c-irq-qd256 root       1.614      +1.82%           +2.64%          -59.8 / -112.8    +2.24 / -9.83
+> ssd1-raw-1c-irq-qd256 nonroot    1.563      +3.03%           +4.06%          -90.4 / -159.5    +2.27 / -9.15
+> ssd2-raw-1c-irq-qd256 root       1.333      +0.43%           +1.55%          -59.6 / -113.4    +6.82 / -5.30
+> ssd2-raw-1c-irq-qd256 nonroot    1.288      +1.80%           +3.42%          -99.5 / -171.2    +7.51 / -4.75
+> raw-2c2d-irq-qd256 nonroot*      3.247      +1.85%           +2.20%          -51.5 /  -97.4    +7.13 / -2.85
+> xfs-1c-poll-qd512 nonroot        1.849      +6.44%           +5.94%          -97.9 / -155.1    -5.06 / -4.97
+> xfs-1c-irq-qd256 nonroot         1.141      +4.27%           +4.09%         -101.8 / -170.5    -5.76 / -3.62
+> 
+> (*gcc 12.2 2c2d per-drive: ssd1 1.517 -> 1.564 [+3.14%] -> 1.573 [+3.75%];
+>  ssd3 1.731 -> 1.743 [+0.72%] -> 1.745 [+0.83%].)
+
+And here, rcunp to wins compared to rcuinline, but XFS goes the other way.
+
+> In perf report (nonroot), __rcu_read_lock() and __rcu_read_unlock()
+> dropped to 0% in every case on both compilers.
+> 
+> What stood out from these runs:
+> 
+> - Both compilers show steady wins: rcuinline sped up all 9 cases on
+>   both gcc 8.3 and gcc 12.2 (including the 2-core/2-drive run).  On the
+>   non-polled IRQ cases, it gets back ~72-78% of !PREEMPT_RCU's
+>   instruction savings on gcc 8.3 (118-212 vs 163-272 insn/IO) and
+>   ~53-60% on gcc 12.2 (52-102 vs 97-171 insn/IO).
+> 
+> - End-to-end IOPS vs !PREEMPT_RCU moves around quite a bit with code
+>   layout and L1 icache misses:
+>   - On gcc 8.3, rcuinline actually matched or beat rcunp on 8/9 cases,
+>     mostly because its L1 icache misses were lower than rcunp on most
+>     cases (even hitting +10.8% on ssd1-poll nonroot where icache misses
+>     dropped -7.2/IO, well above the ~3.8% direct RCU share in perf).
+>   - On gcc 12.2, the opposite happened on raw/SMP: rcuinline bumped up
+>     L1 icache misses (+2.2 to +7.5/IO) while rcunp lowered them (-0.7
+>     to -9.8/IO), so rcunp stayed ahead on raw/SMP while rcuinline
+>     matched or edged past rcunp on XFS (where icache misses went down).
+>   - So the solid, compiler-independent part is the instruction drop
+>     (~50-78% of !PREEMPT_RCU depending on compiler), and keeping the
+>     inlined code small really helps avoid L1i/layout swings.
+
+Very good, still suggests removing __no_caller_saved_registers and
+dropping the Kconfig patch.
+
+> === Code size and a few things I noticed in the patch ===
+> 
+> vmlinux ELF sizes (size -A; x86_64, 0 warnings on both compilers):
+> 
+>   gcc 8.3.0                 .text (bytes)      delta vs base        __bug_table      vmlinux Total
+>   c0                        17,370,120         -                    160,080          32,110,061
+>   rcuinline                 17,529,992         +159,872 (+0.92%)    160,000          32,254,329 (+140.9 KiB vs c0)
+>   rcuinline (no nocsr)      17,529,992         +159,872 (0 B vs in) 160,000          32,254,337 (+8 B vs in)
+>   rcunp                     17,398,856          +28,736 (+0.17%)    159,568          32,117,986 (+7.7 KiB vs c0)
+>   c0 (PROVE_LOCKING=y)      19,160,616         -                    255,072          46,143,048
+>   rcuinline (PROVE_LOCKING) 19,398,248         +237,632 (+1.24%)    341,920 (+34.0%) 46,442,207 (+292.1 KiB vs c0)
+> 
+>   gcc 12.2.0                .text (bytes)      delta vs base        __bug_table      vmlinux Total
+>   c0                        17,521,544         -                    170,528          32,144,589
+>   rcuinline                 17,685,512         +163,968 (+0.94%)    170,512          32,291,943 (+143.9 KiB vs c0)
+>   rcuinline (no nocsr)      17,685,512         +163,968 (0 B vs in) 170,512          32,291,951 (+8 B vs in)
+>   rcunp                     17,550,280          +28,736 (+0.16%)    169,936          32,158,342 (+13.4 KiB vs c0)
+>   c0 (PROVE_LOCKING=y)      19,193,512         -                    268,896          46,025,907
+>   rcuinline (PROVE_LOCKING) 19,447,464         +253,952 (+1.32%)    349,328 (+29.9%) 46,346,814 (+313.4 KiB vs c0)
+> 
+> A few things that jumped out when looking at the generated code (same
+> on both gcc 8.3 and gcc 12.2):
+> 
+> 1) __no_caller_saved_registers vs barrier():
+>    barrier() only tells the compiler about memory, not registers, so
+>    barrier() isn't what's getting in the way.  The real catch is that
+>    gcc (both 8.3 and 12.2) only uses __no_caller_saved_registers on the
+>    callee side (rcu_read_unlock_special); callers still follow the
+>    normal C ABI and spill registers just like a regular call.
+> 
+>    When I rebuilt without __no_caller_saved_registers, vmlinux .text
+>    didn't change by a single byte on either compiler: 2,720 of 2,721 .o
+>    files on gcc 8.3 (and 2,661 of 2,662 on gcc 12.2) had bit-identical
+>    .text, and only kernel/rcu/tree.o changed (rcu_read_unlock_special
+>    418 B vs 457 B on gcc 8.3, 407 B vs 417 B on gcc 12.2, plus +8 B in
+>    .return_sites).  To actually avoid caller spills and shrink the
+>    inlined unlock path on x86 under gcc, we'd probably need an inline
+>    asm call to a callee-saved thunk (taking void and reading current
+>    inside the slow path), like preempt_schedule_thunk in
+>    arch/x86/include/asm/preempt.h or
+>    scripts/gcc-plugins/stackleak_plugin.c.
+
+I am going to take the lazy way out and suggest that this is a job that
+the compiler should be doing, perhaps with some attribute as a hint.
+If there is a strong need for it, I am happy to consider a patch.
+But this cannot be the only section of inlined code that would benefit
+from this sort of compiler support!
+
+>    One more small thing: on gcc 12.2 x86_64, rcu_preempt_read_enter()
+>    (WRITE_ONCE(..., READ_ONCE(...) + 1)) turns into 3 instructions /
+>    17 bytes (mov; add; mov), while rcu_preempt_read_exit() folds into
+>    one 8-byte "subl $1, 0x4fc(%reg)".  Tightening that up might also
+>    shave off part of the ~160 KiB .text growth.
+
+Huh.  Saving the intermediate result for the return value results in
+smaller code???  Not the strangest thing I have seen, but...
+
+Any specific suggestions for tightening this at the source-code level?
+Or are you instead suggesting that the compilers more aggressively
+optimize this case?
+
+> 2) CONFIG_PROVE_LOCKING=y bloat:
+>    Inlining the two WARN_ON_ONCE() checks adds +232 to +248 KiB to
+>    .text and +78.5 to +84.8 KiB (+30-34%) to __bug_table (+292 to
+>    +313 KiB total).  It's probably better to keep __rcu_read_lock() and
+>    __rcu_read_unlock() out of line when CONFIG_PROVE_LOCKING (or
+>    CONFIG_RCU_STRICT_GRACE_PERIOD) is turned on.
+
+Or put those checks into an unconditionally external function, sort of
+like __rcu_read_lock_strict() in the current patch's __rcu_read_lock().
+Except that I am not all that worried about code size when
+CONFIG_PROVE_LOCKING or CONFIG_RCU_STRICT_GRACE_PERIOD are enabled.
+
+> 3) static inline vs static __always_inline on __rcu_read_unlock():
+>    With plain static inline, gcc didn't always inline
+>    __rcu_read_unlock(): it emitted duplicate 47-48 B out-of-line
+>    static copies in 15 built-in .o files on gcc 8.3 (including hot ones
+>    like kernel/sched/fair.o, kernel/bpf/hashtab.o, mm/memory.o,
+>    mm/huge_memory.o, net/ipv6/route.o, lib/iov_iter.o) and 8 built-in
+>    .o files on gcc 12.2, plus modules (btrfs.ko with 7-8 copies,
+>    bnxt_en, nf_tables).  Switching it to static __always_inline (when
+>    not out of line for PROVE_LOCKING) would match rcu_read_lock().
+
+Very well, I am making both __rcu_read_lock() and __rcu_read_unlock()
+__always_inline.
+
+> 4) Your updated Kconfig patch in the follow-up email
+>    (<6c6ddd3a-e3f5-4127-9b34-01e39a4bd052@paulmck-laptop>):
+>    "if RCU_EXPERT && !PREEMPT_RT && PREEMPT_LAZY" with the original
+>    "default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)" fixes the
+>    default-off issue and looks clean to me.  Looking at both gcc 8.3
+>    and gcc 12.2, polishing the inline path feels cleaner than adding
+>    another Kconfig knob, though again this is just one NVMe test and
+>    we'll need more testing on other workloads too.
+
+I have this one marked "EXP", as in "experimental" and will drop it
+unless someone comes up with a good reason for it.
+
+Again, thank you for your testing!
+
+							Thanx, Paul
