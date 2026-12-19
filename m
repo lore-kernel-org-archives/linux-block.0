@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663041;
-	b=eYK2Cqd1eFYWAe1IWaAJfWGgRbQg9+kmGZO0nVh73mwZGeMYlXVs/RPHbApJvg8HZmxK
-	 repCan64IePahqTYc0j8+c2qX6us4P8idltUY7VnJtryvhKPUCLONsg/Qh3iStzCIthsw
-	 Znq3sOJQp6BYHmAW4hXtJpmwpslWmokrZCoXttHnujaXL9Okp/Q8cwL2SbM6fqhIMWJVL
-	 S1UzQxi3VVwR4Wop9Vdcs3o2mybVgywa/NwNOWvjvwJy0o51oUCpkxz10W2Nqz/2UXtk5
-	 nHGUXru1KAMQducCFoFTa13ggpz+Ye44ONvWMoht1/H5nky86l+vOJvD8hto3YWpN5g==
+	t=1797667359;
+	b=iGJEm7D3FCt9KqtEJ7GYJ1JzOxaSTs9s12r7odRwh1+cdLiDxbkiDYnq2eG8S6itacAL
+	 yd6f0ANqJOnDaMrzkWK3dhhOx+G14C5UToy5yBemqDoP7ZKbyWM6oZzz9M2YMvtuPjAgJ
+	 Pqp9lYqctCHgFiNy8opnDkEslINcnKdIeYTcM4Uogq6O+mwlXG6fLinomdCDwnVznWoVH
+	 o7v5mLH9pOjPh86zLVCyq6k3dvm5Y3vEb3RbnmgM1XblkFTqH4CFUyFi2zN8ry/1yMH9l
+	 25W3dXJ9CcmeBPu90pkSqFFgdis3/GS3L49tqpQ0OEfMIt36XgijQSur4GJ2il2Es9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663041;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OqrdyDCtkPaAyh2Tr7xAIl7tvzGIE4o2o+MnngVmtXs=;
-	b=SFAJNltoPnVN9FCIZ/vNtJh7OvEtu05dRvkAM/eH3Ek6Zi5N90FkJg02GMtajrGRfnEZ
-	 FEmlSv5HcGhLPHeXnqRxWPNjgrJuMsBdVoOlZHO4y0fuaL6T3eDAgz2vFwLa33w8zRph9
-	 sXkh7H2sIGLnTC07Yb8YNLWVNqa2qAEfi+vs7XazavK3h3IK66N2J2aB+dkinWl4pu8Gz
-	 Vqb6BZG2v5q4YEvWOeHuF70PGRB/u27WaCi99L4SCd5A3Wa3NKabTxTlfAfuZgzD+cQzK
-	 ralpbtiayoxgt1ieMpJorbBPEpHgHu5V6SkHURrsw14ejd+iAFpS1djANesFX3inY6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gEPKvKsgE7vr9nrKLb+xYBrpR/zzAmfSHaqX3NA5djI=;
+	b=tjPS6ldEtsdcn9+ORD3aQ8ZpLYWBG4FzoLde7UkwlvLhjhcORdIiPHT7B+B2W7h0rZ6W
+	 cax3mO4rdXvgrl5lTRrokV/T0L/JkY0bCLYQYIZDOMAWBtX9jOmAediq4pgciK3V2om8E
+	 GWZhHtnpVcRUBADNQrQnI9Y0I/oII8osQFuZGTvjwpcatqYkNHkl4rh3xvXqN2wja8EQS
+	 Dy+93hYY/j7m6SPQ9+XO7uERO1lWYJw6XgjaNHzsc4Qe8phE+d0kXAvoCtiOwkKqtqmip
+	 GjaDTvwGbaKL+4pzD1COj5MqcyNaeF5fKETUFghIoMqJvVuIMOBc6hF1pXKqXYDZGcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RmSofhe3;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GoLzppVj;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353F6606A336
-	for <linux-block@vger.kernel.org>; Sat, 19 Dec 2026 06:50:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353F6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81494606A32F
+	for <linux-block@vger.kernel.org>; Sat, 19 Dec 2026 08:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81494606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=RmSofhe3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797663030; bh=OqrdyDCtkPaAyh2Tr7xAIl7tvzGIE4o2o+MnngVmtXs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RmSofhe3VQx31RvUcPI/f2eT8c+DnDyQSO48e/oRGRrfNXxgqY7IF/mlPH1a5Bmdy
-	 OR9SrJ6NSPgJdwZYVMlHltO701+i7lL+5bV52vMeA/P13hlVfoyAqRaUfB57C73CBy
-	 vtzSvkYkplhVcmt06dH0pDWzgI3sog0lVfX5MXuY=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id C9A80068; Sat, 19 Dec 2026 14:50:26 +0800
-X-QQ-mid: xmsmtpt1797663028tasg5vkcs
-Message-ID: <tencent_AFF2DF4D64B83F62CF13DCEE4BD2AA2C3008@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJQ6Sfm5w8eYWtzxFei69KBexcclC200q/OUvT9UDUy/tz3OhisZ
-	 SIus6LXihtivaRId1Iur8ADq+iIP1C/rfbDxXogBFqUCMTozuC4qnVyFyiT87DKHRkxbW/J+8mTW
-	 TbtWBexw+uBIsShTf4uS8m6CfFNy/kw9dn0Ck22fqaBXRXPhNANACe+NLmf0Qo4Aiy09F6wWjzuu
-	 9YoM/sRhzFt24ZK0b4zG7bFlCfPa6T/Qmq8Z9oE8X69YrwlZ/ngxNizLkJVI/6SWOdp+HveKgVM6
-	 AlkcsIigiQWXFNDGTgji0gL/hGYk2edD6Dk+SGygS9AUj85n6ToAR1/u+lnLMMx3U4EY0YvwjB5M
-	 iluyuXeB+fvF4NgDxRHlHyg7ZBO367/2oV8ykJyBr6VziUqxCgLZ/KxLNKMqwTV7N6KGTbBe+ZtR
-	 NGyv3AV/PmPhFN4gMR5bhhmhMzNAq8ur8mdR/LoI/E45+Os20zWPy6HnSeD6lCBLeI7yfs1uBwUQ
-	 mA42k7UN4BOFhab+54DKGmhRsbJVczRmyI/K+1KWeY8UWWE0615/bA0dNWrh9X1N8hvGkRSbyJEn
-	 cVWOSaUFY/9KV+mIiG19XOXm9gvD9pUjrBD2MBLsT3mBZLJer5a+ClZFpxUE7AsFgk3aoVJupQTA
-	 Kn4tdczbO8cIZGN3hDiYba+ye0SiVcnDPwW8lonrtRIvbTwq9ta2AZO/KLcVLbNWi11aU3u0C3su
-	 +O35ofwTJi5BNtItAmqJBqk6kn8bUnoyk2aSowqjHoB0KDyscMUvp9L3Jfsx9oM9zj+HrIEO2NUR
-	 nBtlEItlhSqRLAOpg2JcbdM6K34R1GmLg1fgNePtG6aOIfk3OelWe0T+RKF4+crN75ianmf6+Tpq
-	 zWKT8jdase9AAnSxAowB2PlkqdPhSxIqA5jPFxsShJl69r0xiwy9TGA4Hyw5x6Gu+/UGDbCNTV/a
-	 bVMU8EuCfNNQ5YytBlPwvre1XZ/r3QzqiHKTAWX4qkMH/wfrkYPgR2Mni8nTYtFFF2H3L7K0Ht1P
-	 ncNZKnj82hZtK/6hG+AXSeKhniAA4eVG6Wd65yXJit13dPkPY+dxj2n13Pi/p5q0evElN6IPAC3b
-	 AYsSc0
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Shuai Liu <847807867@qq.com>
-To: Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GoLzppVj
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9b386a93aso158794a91.0
+        for <linux-block@vger.kernel.org>; Sat, 19 Dec 2026 00:02:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797667358; x=1798272158; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gEPKvKsgE7vr9nrKLb+xYBrpR/zzAmfSHaqX3NA5djI=;
+        b=GoLzppVjExaNHIR7VteAQvzgPWTz6RitjGmCWGyBq0DJBKbx4KQFVtu/p+FOloO8M1
+         kK1/tZQAD19uDsrcZV2A5x7HV2u1d4ezsbds5bsUOP24rtSeyNmU1NqYurxdScVAZBRr
+         MMJq5NN0b0OHykdoO5be5cqr7jEf4ycvutCODC4PoqtmAoue6GhOFFrGLsfikRsCQj78
+         w8kYVs3OmWvlWdPZporeeFQ6eC4Wmh2KtDk+BPxV4MbRHQEQ0g3Eg9Kjz4YInd2hmuQd
+         pZb+BSyJL86Eev7LNBlulwBll6yJXZr+v3bGl8erwpIy/PvdFRjTbSSK+jaySkoP172U
+         agHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797667358; x=1798272158;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gEPKvKsgE7vr9nrKLb+xYBrpR/zzAmfSHaqX3NA5djI=;
+        b=tYaNZHSi/ppohVHLtqY1HzWyJl4vGnRzdTkIiJnMe6Lh+9EiwQv8+35QN9LxUw9SFu
+         HoTN/P682rNT3ozJF0p0yZuvopryaTOtZ5G+PTHSc+82j27k9KFSVCojZgeaVB3Nx+GZ
+         wrAitQ6uUIVEOMA2yGyeQbKwoAn1x1Itr9JH+rck8cPDjg0S8/9XbxTkXM0nDdlHZSfy
+         6aLKXMuBIpFXKejOy1ebhMnsjMOfShJrDCznC0mBUdeRqsaZRy0nr24JkJrJDkPzbkJZ
+         w6LrHKe/hhWsOxQFq/P2ccN6PqeQ9FhxYszFQ+d/UW61YTvh8VefbSwUy2U8ZJQrgqZN
+         9JBw==
+X-Gm-Message-State: AB4q+uGvIGEnndQHKeMWiDL7JjGpUXxuzt2GCuDykidNCDIglV1SI9cr
+	tbLFSSZB2bJrNwnB4cPeSWoqXncgfQdGMpnhDuNebJy6lz0qawQPvCETknQU61astsWt8/NYmq9
+	oOKrfs2E=
+X-Gm-Gg: AZFdTZcUpSE/cd1P9tie83ENxyW+SHc/Ga11YeAVZvkpv39Cq2cI9KINYl4tAg7INfI
+	yXOPtguhair0eM37NUPlGB4V7fMN33t38NvqXUKW3FIOF5Du31aNZTLpmXpKaH6QmWDDT5BKgFz
+	39h1O/tD/UpNj0r40KEXjkIMYBVKS2gexzboJDlMULRMA2leKf1VuQ37J51jVQG9+R3befyBp48
+	Lu6PyNDp9dp9O1Xi2t2DfwDxIotHasCDHr3shWlmkw33NOyugCcor/XHGj8QVgVIBubiT+c+Vg0
+	FqhdvcckXWlWb5O3rF/TAuj3cIIePA3iW4+XblNLLgdVossosWvi0SShcdeXRiYclhThPV8HQiC
+	Gg0J7RDfeuaBwkSKV+J9BqulyITD+EfFeD9YlIvBmzuDZ1PaXthVtXSTF/YaLr8QMvn+kqnJmEq
+	fUJ2KAWLFEo+1OBFsn+JENSVRiZsiaz7bo3LTMoU5htwxgxjqhXa6nhdPz3q7a9/jNQmq4yaPiU
+	zkWWm8d51TJoxk1DpA/oaxFchpG2K3NpdKimiyvQRSHkEw7PvmYwuuYpKpAvkKKCYFbnTIjOLHn
+	d6f85Mis1ju5MmOrfYPg1k0QDSbDox0Dh+w4uzv8UarmVxfcvbQbtug=
+X-Received: by 2002:a17:90a:2cc5:b0:3b9:b515:3032 with SMTP id 98e67ed59e1d1-3b9b51531e6mr546876a91.20.1797667357691;
+        Sat, 19 Dec 2026 00:02:37 -0800 (PST)
+Received: from localhost ([116.132.239.96])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db76246sm3254931a91.4.2026.12.19.00.02.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:02:37 -0800 (PST)
+From: Julian Sun <sunjunchao@bytedance.com>
+To: axboe@kernel.dk
 Cc: linux-block@vger.kernel.org,
-	nbd@other.debian.org,
-	syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com,
-	syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com,
-	Eric Dumazet <edumazet@google.com>,
-	Deepanshu Kartikey <kartikey406@gmail.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	847807867@qq.com
-Subject: [PATCH 2/2] nbd: defer socket shutdown to a workqueue
-Date: Sat, 19 Dec 2026 14:50:26 +0800
-X-OQ-MSGID: <20261219065026.1886021-2-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219065026.1886021-1-847807867@qq.com>
-References: <20261219065026.1886021-1-847807867@qq.com>
+	hch@lst.de
+Subject: [PATCH] block: pre-sync bdev outside disk->open_mutex before partition scan
+Date: Sat, 19 Dec 2026 16:02:31 +0800
+Message-Id: <20261219080231.623450-1-sunjunchao@bytedance.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -89,86 +95,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nbd_mark_nsock_dead() calls kernel_sock_shutdown(), which takes the
-socket lock via inet_shutdown(), while holding &nsock->tx_lock and,
-transitively, the block layer chain (q_usage_counter, elevator_lock,
-set->srcu, cmd->lock).  Combined with generic edges on the other side --
-a setsockopt() on the same socket records sk_lock -> cpu_hotplug_lock
-(TCP_TX_DELAY static branch enable), and cgroup_attach_task_all()
-records cpu_hotplug_lock -> cgroup_threadgroup_rwsem while fs_reclaim
-links threadgroup_rwsem to block IO -- lockdep reports a false "possible
-deadlock in cgroup_attach_task_all" cycle.
+disk_scan_partitions() sets GD_NEED_PART_SCAN and opens the disk via
+bdev_file_open_by_dev() -> bdev_open(), which calls bdev_disk_changed()
+-> sync_blockdev(disk->part0) while holding disk->open_mutex. When the
+whole-disk page cache has a large dirty backlog on a slow device, this
+can hold disk->open_mutex for minutes and stall concurrent openers. We
+observed this in production, where smartd hit hung task warnings waiting
+on disk->open_mutex while systemd-udevd ran BLKRRPART.
 
-Move the shutdown to system_percpu_wq, carrying its own file reference
-so the socket stays alive even if user space closes the fd in the
-meantime.  Fall back to a synchronous shutdown if the allocation fails.
+Following the same pattern as commit b849dd84b6cc ("bdev: Reduce time
+holding bd_mutex in sync in blkdev_close()"), pre-sync disk->part0 in
+disk_scan_partitions() after bd_prepare_to_claim() and before setting
+GD_NEED_PART_SCAN, skipping unopened or dead disks. bdev_disk_changed()
+still syncs under disk->open_mutex for final consistency.
 
-Reported-by: syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=95c9d8eea222a3da64f8
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Verified on mainline (v7.4-rc7): the disk->open_mutex stall reproduces
+under BLKRRPART on a throttled disk with dirty data and is eliminated by
+this patch.
+
+Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
 ---
- drivers/block/nbd.c | 34 +++++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ block/genhd.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index 249045fd5cb3..ef1a0066a4c2 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -77,6 +77,11 @@ struct link_dead_args {
- 	int index;
- };
- 
-+struct sock_shutdown_args {
-+	struct work_struct work;
-+	struct socket *sock;
-+};
-+
- #define NBD_RT_TIMEDOUT			0
- #define NBD_RT_DISCONNECT_REQUESTED	1
- #define NBD_RT_DISCONNECTED		2
-@@ -303,6 +308,16 @@ static int nbd_disconnected(struct nbd_config *config)
- 		test_bit(NBD_RT_DISCONNECT_REQUESTED, &config->runtime_flags);
- }
- 
-+static void nbd_sock_shutdown_work(struct work_struct *work)
-+{
-+	struct sock_shutdown_args *args = container_of(work,
-+					struct sock_shutdown_args, work);
-+
-+	kernel_sock_shutdown(args->sock, SHUT_RDWR);
-+	fput(args->sock->file);
-+	kfree(args);
-+}
-+
- static void nbd_mark_nsock_dead(struct nbd_device *nbd, struct nbd_sock *nsock,
- 				int notify)
- {
-@@ -316,7 +331,24 @@ static void nbd_mark_nsock_dead(struct nbd_device *nbd, struct nbd_sock *nsock,
- 		}
+diff --git a/block/genhd.c b/block/genhd.c
+index 69204d44adae..a00908bc9b6d 100644
+--- a/block/genhd.c
++++ b/block/genhd.c
+@@ -383,6 +383,15 @@ int disk_scan_partitions(struct gendisk *disk, blk_mode_t mode)
+ 			return ret;
  	}
- 	if (!nsock->dead) {
--		kernel_sock_shutdown(nsock->sock, SHUT_RDWR);
-+		struct sock_shutdown_args *args;
+ 
++	/*
++	 * Flush pre-existing dirty data before setting GD_NEED_PART_SCAN so
++	 * neither this caller nor a racing opener holds disk->open_mutex across
++	 * bulk writeback in bdev_disk_changed().  bdev_disk_changed() still
++	 * syncs under disk->open_mutex for final consistency.
++	 */
++	if (disk_openers(disk) && !test_bit(GD_DEAD, &disk->state))
++		sync_blockdev(disk->part0);
 +
-+		/*
-+		 * Take the socket lock via inet_shutdown() only from a
-+		 * workqueue: this path runs under tx_lock and other block
-+		 * layer locks, and recording sk_lock -> cpu_hotplug_lock
-+		 * (e.g. from a later setsockopt() on the same socket) with
-+		 * those locks in the chain closes lockdep cycles.
-+		 */
-+		args = kmalloc_obj(struct sock_shutdown_args, GFP_NOIO);
-+		if (args) {
-+			args->sock = nsock->sock;
-+			get_file(args->sock->file);
-+			INIT_WORK(&args->work, nbd_sock_shutdown_work);
-+			queue_work(system_percpu_wq, &args->work);
-+		} else {
-+			kernel_sock_shutdown(nsock->sock, SHUT_RDWR);
-+		}
- 		if (atomic_dec_return(&nbd->config->live_connections) == 0) {
- 			if (test_and_clear_bit(NBD_RT_DISCONNECT_REQUESTED,
- 					       &nbd->config->runtime_flags)) {
+ 	set_bit(GD_NEED_PART_SCAN, &disk->state);
+ 	file = bdev_file_open_by_dev(disk_devt(disk), mode & ~BLK_OPEN_EXCL,
+ 				     NULL, NULL);
 -- 
-2.43.0
+2.39.5
 
