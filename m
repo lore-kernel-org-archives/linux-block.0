@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797649044;
-	b=S3JZY1KzRwJzcFDAPAU3+wuHd8EU55yDoQm/yWux2BzRz2DQfTKA5byFg0oIDbjhXseb
-	 WeshbbFK0v9TKrhll3Xq3vWGCqKcbPVVAu0WzyLyZSA4p57Icq6l+3XKCgg+FPvG7s1Gq
-	 Scc6Tk/H71AdQLktR+KwiJoNVo9ZzREGjq9udBV2LZYx/2as26KUJetFdsgwRDjx1O+ad
-	 BGkz+wCdewqrB+Ec+4hfB89//HtLxX2MS+2DlN1+bTiQdCQgeibnhHYxZwsSnak4eo4aH
-	 ZkyUOB8MnkuwtjmpLxMW1ylyeFjxsZa7E8TuYx+mwMjJAs132C1HFPMXZhod2du8uaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797649044;
-	h=DMARC-Filter:DKIM-Signature:Cc:Content-Transfer-Encoding:In-Reply-To:
-	 To:Message-Id:Mime-Version:X-Mailer:References:From:Subject:Date:
-	 X-Original-From:X-Lms-Return-Path:Content-Type;
-	bh=fNvnxrPMCR2zae5dD7QXCbiuhGfScrdVn5lKSeIJ//o=;
-	b=de8IkpHSXSF8Nw6ALGkcaq61r3uXMvsgKLFdC57n0rNfLpiqISJwzaSMOEdGgKzkb4nQ
-	 LwAlGi0FD59lWFqz5gF1MVJ0uVM5iziW7R4jw/A5eBINozPpByGsMSwrek/Ra1xST3XYd
-	 29w/QT/dxswyGm/ZpcCi0Xk4kdcNxorKFO0yauevnU8OfS6H4OfmAkVDgIb52iHuL+H5s
-	 dhPuzCBf3VrfwcAi0eQKdQO4+S1tS7X1Tnaa6hpcxIrt+AKTxI+haN0JZPPx92OpTZrYK
-	 XzsGji7pdaWIjpE9uaPxhjJfl81fCjk/9XXK4sF8MgDGrkEvCgfEpEl8NRzOJLnDw+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mWr2VU0P;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797653864;
+	b=EKNo0q28OpC96bGM4624iPOmqd7VcY47OnyHgB6ru+mejeXizXgukSWM3M75bit3iiXE
+	 2uzv0G8j1x9CKUs9olfXG7pW+iNQ/roUNYXU1KXMvyANYvhVuUNPZmHb5XZ2gnZJu9hYu
+	 w9a+iC7TeiJTF4tLENidlmIhVUYodI2qDrwqWsO7YZNBmuFvUQcdgjO2VeAjxwcyUK6Jd
+	 AQkkxN44sJVc+LEYbw7pWExVif/x249m3dv527u7iLYsPvYBk2t6yjXOT4ua0oZ096820
+	 8gGgJc9QJkjIoRyhnZT1LCTYyRKTxeVt0TostCVF/3g5EkWfmGLkXeoocQlKWnDwzxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797653864;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
+	b=mLmWYMw0Bk1fQf6W8MbJuQNw8H2/VzAMXsFKsvOB83ssejDvvx+YwyrgMspGIoUKZ1yG
+	 GKsSGOc6+r2deUg+K0jRnleU+0rpzZyYc+MNpsx+fTp1A5EheqqLGetKDc2nBiwC7Q96J
+	 zEYoifcZ5qRGVJVrzAB/Hr1WRaeSc8pyIb10EJTrZi37IPjhXB904N1keCEgyKRiTQgoo
+	 QzHWZjKBTXIg3/8sOH58qfxCR94QyD/zJXtZn2qg+mjwPLZQrtCktKgp7X4HbouXkT7EJ
+	 X3N6F2CKiC0Ab3dfwhcPezsU2Y+P5ugdvZHeGPaAcSJJ92SgZi/gc8HUAqi/6BMXAow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="FBS/t/pi";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011030.outbound.protection.outlook.com [52.103.66.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD55606A32F
-	for <linux-block@vger.kernel.org>; Sat, 19 Dec 2026 02:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD55606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A893B606A32F;
+	Sat, 19 Dec 2026 04:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A893B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mWr2VU0P
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797649038; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=fNvnxrPMCR2zae5dD7QXCbiuhGfScrdVn5lKSeIJ//o=;
- b=mWr2VU0PWmC8tc4jqbpc/gHIoPMD9GngeVgfreaxglOOcYgZf5Ph8Z8KdmEU8+N2j2St7I
- H7A4ns/SxYOIIbKD00/F+nKgnEk5m8zOtujX7+yjUqzrysfhIyf7J8mrXgCUQ+0dA40CwH
- c0L1WQCEk/HGjo10Jq2T/gwrPDVwWrr2Ey2keLuSJ2nB8HsQVWkNchC5sbWUtl64oJ2Kn7
- liCZE3yA7CP2tvHJGyhtUVwlUePBQa39UDYf9qds7bshw4m9uK4r5O+XsW4w74XkcwSp7S
- 9TS7LxLnfTBj3dzR/94KACHIp+ue9NIaApKurCozpqeyh7VATdupbVcwgJwkuw==
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Message-Id: <20261219025700.1474945-1-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FBS/t/pi
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MATUqGhyBvjA+8mpeNcUQhgoe9GvgrLRFrXwPcTbVmKuIpXe2f7BEB8RiJFiECJ2cofHIn7XhJG0qVEZ3XpFwRgE6We5aav2SWJ1kTn57NqMu2prH4NviCskcZrEvPGKk8KMXgaTqr0kZnmq0bzeN+gPMA2uZQBATWWjl1z+pOFQWULOoxK2RQi9Mf7p8z6CAJ8YzfJGGkKHkNImqsF73QLA0pcgbvZcS+WOBVA2zAQfQ8acpI4Z7XsE8A4aTPPpJ4/YQtVq2x/QvsavJIWHDKlPQNy8MG876rBA9ExUdt58ok9HwtCb4EUvh9OernMbIiljhd2EDU0bcmZgst3RKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
+ b=iG3LDDk99fxC6+4JPp2OXZ+w1HsdR8UN01/z5qiU09nD5LiCm9GiWQOEoRvRuImrB/5y641NABk7Y1z/SnuL0K7yMxvA23sg8DyDMZrjAtqErgZzXHOC81FqDrhQOuTDjgjbami8P4dXYJET6BmJZS4JbAb6kYs9Pv9azItGZfrJWYF4YNorikEfTAig6mgFSFgGX0Yu25suPCnkt4UsBCwZmvUOMXvKUySGQINDnOSdNXnWu8rtXzVuN2lFWfwgqOrmGnKlIryRX5+OG4bVkzCRcEqS48apTobWc3ef2uHJK8J++IXh7tcSGubdd5WXXpvj2mm4LRbCspIDu8zATw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
+ b=FBS/t/piMRVCsaUq6oyQv4C35P5WBgrJiQtPL4/6p2kROhhGJQMkRaOn8kS9VNSwa0p7d6cd1ozslFxqDiz4Q21Er3qkqrShjU1tGdu32QW+0cjkBFpZe7v+fVNzRRxud5fwQEraKtzKPBPga50fKxma4nuaQkYMR4EzNCaxbcCRe17RQziTG5MPXDGZFe9ZvyKa0BnAsH5k9InlAIyum61kiKEKYpG/WF2VjQ7tR8m9JUhkPx1wm9aEUKpZ08Ai3ILj/wx3j77cs617DsCEPyBtmsYUsvECbOnatqkch3RkbJjgF/HrS67Qc9XXKD/yy2UT7NKUL9c2QhEY1xxKJA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY5PR01MB18371.jpnprd01.prod.outlook.com (2603:1096:405:3e3::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Sat, 19 Dec
+ 2026 04:17:34 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.010; Sat, 19 Dec 2026
+ 04:17:34 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH v3 00/14] virtio: support devices that own their virtqueue
+	 memory
+Message-ID:
+ <OS3PR01MB10251222A3F95BD099CA23FB6E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <graf@amazon.de>
+Cc: <fan.jiaming@hotmail.com>, <jaspwise@amazon.co.uk>, 
+	<mst@redhat.com>, <jasowangio@gmail.com>, 
+	<eperezma@redhat.com>, <xuanzhuo@linux.alibaba.com>, 
+	<virtualization@lists.linux.dev>, <nh-open-source@amazon.com>, 
+	<stefanha@redhat.com>, <pbonzini@redhat.com>, 
+	<parav@nvidia.com>, <pasic@linux.ibm.com>, 
+	<linux-kernel@vger.kernel.org>, <airlied@redhat.com>, 
+	<kraxel@redhat.com>, <dmitry.osipenko@collabora.com>, 
+	<gurchetansingh@chromium.org>, <olvaffe@gmail.com>, 
+	<maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>, 
+	<tzimmermann@suse.de>, <simona@ffwll.ch>, 
+	<dri-devel@lists.freedesktop.org>, <axboe@kernel.dk>, 
+	<linux-block@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, 
+	<nvdimm@lists.linux.dev>, <rusty@rustcorp.com.au>
+In-Reply-To: <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+	<OS3PR01MB10251716E797CDB6D391C33DFE75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	<2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
+Date: Sat, 19 Dec 2026 04:17:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0002.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::11) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <2efe4348-9051-4341-890d-c1942daa7e35@milk.local>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -60,153 +109,260 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5
-References: <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop> <20261216072454.2659889-1-changfengnan@bytedance.com> <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop> <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop> <20261218031459.1132752-1-changfengnan@bytedance.com> <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-Date: Sat, 19 Dec 2026 02:57:00 +0000
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b25f28d+07ea10+vger.kernel.org+changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY5PR01MB18371:EE_
+X-MS-Office365-Filtering-Correlation-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|55001999006|51005399006|24021099003|25010399006|8060799015|19110799012|6090799003|15080799012|5072599009|41001999006|22091999003|25031999004|24121999003|23021999003|12091999003|40105399003|1602099012|10035399007|56899033|440099028|3412199025|4302099013|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?cTh2cFZtTjFvSjhlSndOdUtKbGQvN2x3NFJiYXJXV3pvV0MrNXAvaXRORTNk?=
+ =?utf-8?B?MmNBYTlNS1V6YzQ2Wng1cVVvSU9CV25CbXlaWk5JLzljMEVmRjZQNHZKditE?=
+ =?utf-8?B?WFVkNVhyVHEySDFCaVRwSms5SWdMRUNZM0ZRY0Q2ZDJrSE1XamJacS9ON0dQ?=
+ =?utf-8?B?K1A4M3RyaFR3SWxQQkZ1UTFWWWNKUTgzZklFVzNQcjI2cUFuajJ2MWxVT3Mz?=
+ =?utf-8?B?cWZiM3h1MmVIeTdOckxOMk1lSXhrM2s1eldreGJMOEF3WUk1TXhlRXBaMS9S?=
+ =?utf-8?B?eHNpcy9COEhPb3VnRDA2V3hNL283SUFoejdoSVlHeVY0TXN2V0IyazdUa2Ro?=
+ =?utf-8?B?MVpvbXhRUGZ6d3RpNTU1YXhHNVNpZFNaWkxtUEZTZDdKczMrUkR4ZmplTmE4?=
+ =?utf-8?B?WFFMM2t1TXFHaWg5aEhBVEhIU3dIYzdYMVJ6cU14U1ZWMkVydUtOWTFxbWZU?=
+ =?utf-8?B?aDBVUzAxRmJTaHhLcFBJdXBpakZDQSt2c2hBV3pJaXFGd2w4Qk5XVFUvdjNB?=
+ =?utf-8?B?bWd0bEZRcGs4UGFyNUNiZUpMSjhuYWhnaU05Z3B5dVU4bzRHckdzNUF0dFU3?=
+ =?utf-8?B?SFBqTkdkWWlFZnMzQlg1U1E4QWZ6dGRXeFZuZTM1S2FiK1NjR3hNbXA2WDJR?=
+ =?utf-8?B?M1ZhMWRiVmR1Y2hUYXBkcGNkVzc2T05Qc25NcDZCaWttYmZhRGxQTVZZUEJo?=
+ =?utf-8?B?UVo1RHVQUXN6Zk56bWE3VFVYMzZxMWZzN0kwMHJISlhPaFQvZXUzNlRaRHE3?=
+ =?utf-8?B?cmdxUStXTEdKaXJuSERHNGFqV1FDK1kvc2dYSjM0WW52SWEva0MramhDYjlY?=
+ =?utf-8?B?Q1Btb1YreEZWN3Q4dHVpZFdML083d0c4MElPTlAvSWw3UE1PaFNhdzFZd2gr?=
+ =?utf-8?B?bnBCd0xra0pVT0VXSk4wVEFISzltUDJadjI1Zng3ZHpMMzByS1REYk1HTmRj?=
+ =?utf-8?B?bzNtNWVVQXhhV3ZGYXZIUzdqY0lzVHVnbS8xUFJKc1B4dllrWGhyNkJvcWxQ?=
+ =?utf-8?B?bzZ6eUw3Q3Z1blRIYjlZTFI0L2NoY05vSnpMVHUyR1IzODBveDN1bmVxZW9J?=
+ =?utf-8?B?dDRLZE9PU2IzalZKa2N0MG9hdEpibFF6cjFPY2pWQ0tRbnU5clo4bitVTmpp?=
+ =?utf-8?B?S1F1RXpzallLdFBkeWFzaHQvcTBoeXFUK1JMVEVWaWZpRW5Oa3JNZWVxczRT?=
+ =?utf-8?B?Q0RabndkcnNPVzM4U3pHUndwbzZ0VFAxenloZVRha2lQR1VXQlFteUZCd2tm?=
+ =?utf-8?B?STk0SkU0REY5SHVOaTB2a0tnRFAweHYvazZHVmR6OVd3OGNDbjhTczd6dUNF?=
+ =?utf-8?B?Q1pTem42RzdIdDZuSUgrWFJsb1N0bFh2eVdNU3lvc3lVOXNHd0NIQVV1UmxB?=
+ =?utf-8?B?NWIyTXB5SDk3MmxQOEFsZUpRSkFNcWRQMjNSb3FEaThGRTFJY2lwRG1ZQldZ?=
+ =?utf-8?B?ZVJVbUwvaHFNQVh1TElmcUVXbTVrUno3VFdQTTc3UytoLzZBNU1KMmJ6QnVw?=
+ =?utf-8?B?N254MW8vanVRcUZlQUR1QzZrRC9xU3Q3dEphd1BERVBzVWhkTHZJdFNMR2dQ?=
+ =?utf-8?B?RlpablYrUlUrODJhdTNTdkRxRE9QUHhDQ25USXpnd3BmazVpMzFEV0dDMXF2?=
+ =?utf-8?Q?dl0LcEGRXx+ICHwUr+rShc8ORlaJotJYCzFvVp37CoJI=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cnJ5RzNyWllUYTVtVklzQTl1ay9Bdlh0TlR6dVZVNTRCcFUyV3VZd21OZ25h?=
+ =?utf-8?B?bDdLMytDZktFbTk1bFhPQ0djWWZLajB1WTg4dVk2Y0lVZjhUQldKTnhHWWlD?=
+ =?utf-8?B?Q29GR2tvNUZtOXdiVW0ydFBVOWJXY0UzQmU4dWphM1k0WTNjSjJOWjVEN1gv?=
+ =?utf-8?B?WFNudWxBNmpDb0VNekpMU3BrWVVNdlBKQUMrVHFYYTNzNEpjeWZ1ZU1IM1gz?=
+ =?utf-8?B?ZEtkQjlBMmtzcG5hZEVCTmJ5SUFBeW8zL01aZHdwRFVtbUpqS1pMVHJzLzdI?=
+ =?utf-8?B?ZFdFOXY5WHBWdGFGRktWMUdZMnlWNzh6WjRhdTZCbW1xT1NTNGtxR0Yyekw1?=
+ =?utf-8?B?RldDclNPN0ZNd0NValZ1OXNBcjY5OXhOSHVKZ0g0c1RuK2ZZVFRWT29mOFZ6?=
+ =?utf-8?B?WWNFN3BBWkMzSC9JZkpaTlYzdzVIRmtHNHlsRGp5S1hhRFhWbHkyTU96U29m?=
+ =?utf-8?B?Q2pLUUlmTEdPRWdYT0dwVjM0My9Lai9EOWxJWURjai9EK1J5eXhLOURzY013?=
+ =?utf-8?B?V1QwT1V0UmZHdGt0ckJpR2MvNmdFTE9FVktQNU83c2hCNUlwTTBPdW5HMDdz?=
+ =?utf-8?B?MzBWMGpoVGwzUWw1d21vTERTcC9KSWxHZkdHMGJ5eXIxTENlcHVSU0M4VmxE?=
+ =?utf-8?B?cnhOMkhLOEVtaWNJcU5Ocy9GeDYzOWVtdFJMaTV5NHI4Rm5hUzFENWVZY0Jj?=
+ =?utf-8?B?NFR4YlRGdTdwWkJKY2xDRk5xVlRTV0FVbEptOFdPc05NYllqSHptelJYRWVy?=
+ =?utf-8?B?c3duU3NoeEpIZnRaV0E1cXMwa0dYQVFIM1BZLzR2OENmNjBEWU8zQnpjTWI4?=
+ =?utf-8?B?S1lhbm1VcmpibDNMVkZGT2UyRWpaMFJDbHFSYVpQNE5Xak5neXpGSVJ6c1lv?=
+ =?utf-8?B?M3lYQmJOYWEyaVdGQndPY1ZtazJWYTZWVFFLT3Flc1ZzRm1BeGUxb0xXUmJr?=
+ =?utf-8?B?aTB6NXNKN1Q5bFMzcDJnZEoyQ1BYcEsyeHhoYWZmRHFER2tHaVk5SXRIZmJt?=
+ =?utf-8?B?Y040UnpEcHJmZ0R0eFpxSmozNWNOMkpKN3UrdWZuS0FnVGFZMVgxMS95RTUv?=
+ =?utf-8?B?RTdtZE1pUW1KOTNaL3djRmUzUXd1YnhZcXlZQ0JZZU9kTkhjWURwcGJhWHM2?=
+ =?utf-8?B?cGUxOUxBeXJRTldYSHhYVGdzd0xHdEZLTG40d3dHcVlsRlpTNnRPRnZGdmVy?=
+ =?utf-8?B?RjdHUTYyZHcvTFZzdTZCcmVXaHl1d0xTdnhWTVRKMzUyVmFRd1lhYUxMdUxr?=
+ =?utf-8?B?RWt2NWkxc2RJREdCaURPOC82UmoxRWoxWVI0S2k5NjNBbllsenR3SGRHcnYw?=
+ =?utf-8?B?b21SVy9rWitiTGE5OTlGK3JTcVlmUng2ek9DS3pYdGZaalNCdGJpVmI0b3hI?=
+ =?utf-8?B?aGtuWThZTXk2QkJQdUlDQTNxTTlXd21pZ2NaWDFmdno3QmVubkEyaEIvSXdT?=
+ =?utf-8?B?YW9jT0NycmNCa05yd3FxcUhGbUFqY0FsQSsxaDhaUXJvemFPdkpqcitlSzFq?=
+ =?utf-8?B?TVYrcVZ0ZllTWm45SHRyUFRJUjhkN1d6cGtlbVY5eWFndWJETm1FRWRqUWRU?=
+ =?utf-8?B?MVR4QVh2Sk1JaDRoZHlKaWYzYnlWcUtxSmpNTWdyN0w4a3Y1dmNVS3NqaG13?=
+ =?utf-8?B?QVo3c3k2ajVOcW1SZmprZjBWYTdxeHZHbkFQWHFVT1puQWtZenorL3R1c2l1?=
+ =?utf-8?B?WXJGbzFKMEd3ZTUxanlnR2ZVemtXeWF1UEQzV3hteDdyRTZGM3ZoOWtXVnBY?=
+ =?utf-8?B?VEptMTR0NFZHZ1F6TW83alpaLzhVdDR6bGVMRlNJSURsSFpFRVU4N25OZm83?=
+ =?utf-8?B?WkdIR2hQcWs2dU1NeWd0ZWhPQTMxUTA1b3M5eEo0aGI4L2wrMVNZckdCYlBV?=
+ =?utf-8?B?bTZ4aSt5QVRrNmVFbzJpZy92dW9qZnlSY29PeHIrNVNpd2c9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:17:34.4924
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18371
 
-Hi Paul,
-
-On Fri, Dec 18, 2026 at 10:50:45AM -0800, Paul E. McKenney wrote:
-> On Fri, Dec 18, 2026 at 03:14:59AM +0000, Fengnan Chang wrote:
-> > Thanks for putting this patch together so quickly!  [...]
+> Hi Jiaming,
 >
-> Thank you for the speedy testing!  (And if you didn't know better, you
-> might think that I wrote my first line of code back in 1973 or something.
-> Plus this was an easy change.)
-
-To be honest, the fast turnaround is mostly because I'm using AI tools
-to run the builds and tests, and I review and double-check the results
-afterward.
-
-> > -- GCC 8.3.0 (same compiler as my earlier v7.4-rc4 email) --
-[...]
-> Is rcunp paying the price for the sub-word increment and decrement of the
-> preempt_count per-CPU variable?  Or is there some other rcunp penalty,
-> for example, the preempt_enable() macro's testing of scheduler state?
-
-Neither on this x86_64 config (CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS=y):
-checking the rcunp disassembly, rcu_read_lock() compiles to a single
-full-width 64-bit "incq %gs:__preempt_count", and rcu_read_unlock() to
-"decq %gs:__preempt_count; jne ...; call preempt_schedule_thunk" (since
-PREEMPT_NEED_RESCHED is folded inverted into the MSB of __preempt_count,
-there is no separate read of scheduler state).
-
-In fact, rcunp still retired fewer instructions/IO than rcuinline on 8/9
-cases with gcc 8.3 and 9/9 with gcc 12.2.  On gcc 8.3, rcuinline came out
-ahead on IOPS mostly because of code layout / L1i misses (rcunp happened
-to take more L1i misses there, whereas on gcc 12.2 it flipped the other
-way on raw/SMP).
-
-> > *Per-drive numbers on raw-2c2d-irq-qd256 (nonroot, gcc 8.3):
-> >   ssd1 (CPU 30, CPU-bound):  1.519 -> 1.594 (+4.88%) -> 1.572 (+3.48%)
-> >   ssd3 (CPU 31, near cap):   1.717 -> 1.740 (+1.29%) -> 1.739 (+1.24%)
+> On 18.12.26 15:53, Jiaming Fan wrote:
+> >> Virtio drivers use guest memory to back virtqueues and their buffers.
+> >> That means a VMM needs to be able to map guest memory. That is ok in t=
+he
+> >> normal virt case. It gets icky with confidential computing (where we u=
+se
+> >> swiotlb as workaround) and it defeats the purpose of isolated vhost-us=
+er
+> >> backing devices, because they end up with full RAM access to the guest=
+.
+> >>
+> >> So instead, this series proposes an extension to virtio which allows i=
+t
+> >> to give each virtio device its own dedicated memory region to communic=
+ate
+> >> with the host, called DMB (Device Memory Buffer). A trusted hypervisor
+> >> can force DMB to be present, which then enables safer, more isolated a=
+nd
+> >> resilient communication between guest and host.
+> >>
+> >> With DMB, the device provides a shared memory region that both parties
+> >> agree is the full memory map both have access to. All memory offsets
+> >> that previously would have been into guest RAM, are then offsets into
+> >> this shared memory buffer region. One nice property of this is that it
+> >> is a generic mechanism in the virtio transport layer, so higher level
+> >> drivers work unmodified.
+> >>
+> >> The one exception is virtio-gpu, which attaches guest pages to a resou=
+rce
+> >> as its backing. v6 of the specification requires that memory to lie in
+> >> the region, so patch 11 has the driver decline the feature.
+> >>
+> >> Swiotlb could be used instead to create individual pools. But that
+> >> approach has multiple downsides:
+> >>
+> >> 1. Swiotlb is an OS primitive which is not available in all Operating
+> >> Systems. DMB however lives in the virtio transport layer, which means =
+we
+> >> can add support for it in any OS independent of generic layers. This
+> >> helps with Windows support.
+> >>
+> >> 2. We munge DMA space together. DMB provides a separate DMA space per
+> >> virtio device. This means we can for example implement a device in
+> >> vhost-user and give the implementing process only visibility to the DM=
+B
+> >> region, not all of guest memory. That reduces the exposure the
+> >> vhost-user provider has, improving security.
+> >>
+> >> 3. Devices can opt-in. A hypervisor can choose to use standard virtio
+> >> semantics for self-implemented devices (e.g. NSM), while requiring DMB
+> >> for devices implemented by less trustworthy providers. The
+> >> non-trustworthy devices do not get any visibility into the trustworthy
+> >> ones, even with DMB in place for both.
+> >>
+> >> Another option is virtio-iommu. To restrict DMA visibility, virtio-iom=
+mu
+> >> allows the guest to open specific windows into guest memory to the
+> >> device, but it comes with its own bag of problems, such as dynamic
+> >> allocations and complicated device <-> iommu connections that need to =
+be
+> >> represented reliably.
+> >>
+> >> =3D=3D Limitations =3D=3D
+> >>
+> >>    - Only PCI is wired up.
+> >>    - Feature bit 44 and the two registers at offsets 0x40 and 0x42 of =
+the
+> >>      PCI common configuration are provisional: the OASIS technical
+> >>      committee has the specification and has allocated none of them.
+> >>
+> >>    https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspw=
+ise@amazon.co.uk/
+> >>
+> >> =3D=3D Testing =3D=3D
+> >>
+> >> This was run against devices that offer DMB and not
+> >> VIRTIO_F_ACCESS_PLATFORM, with a 16 MiB region on each device. A kerne=
+l
+> >> without patch 12 finds the region and then hangs with nothing in the l=
+og;
+> >> with it, 1536 MiB of O_DIRECT block reads and 160 MiB of TCP traffic
+> >> between two virtio-net devices go through the regions with no allocati=
+on
+> >> failure.
+> >>
+> >> With patch 11 reverted, virtio-gpu accepts the feature on such a devic=
+e
+> >> and the device then fails every resource command; with it, the driver
+> >> declines the feature.
+> >>
+> >> Patches 1 to 5 do not need the rest of the series. Patch 1 makes
+> >> virtio-pci report the capability length it actually mapped, and patche=
+s 2
+> >> to 5 remove an API no driver calls and a stale worked example in a vdp=
+a
+> >> comment. Patch 1 and patch 5 carry Fixes:; patch 5's are older than th=
+is
+> >> series, a failed mapping arriving from a packed ring as -EIO, which fa=
+ils
+> >> an I/O that on a split ring is only back-pressure.
+> >>
+> >> This series was written with an AI coding assistant, which drafted the
+> >> code, the changelogs and this cover letter. All of it was reviewed and
+> >> reworked, and every commit carries an Assisted-by: trailer.
+> >>
+> >> Jasper
+> >>
+> >> v2: https://lore.kernel.org/all/20260818211425.91009-1-graf@amazon.com=
+/
+> >> v1: https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com=
+/
+> >>
+> >> v2 -> v3:
+> >>
+> >>    - Add Acked-by on patches 2 to 5 (Eugenio)
+> >>    - Drop the Fixes: from the vdpa comment patch (Eugenio)
+> >>    - Report the capability length actually mapped (Sashiko)
+> >>    - Decline VIRTIO_F_DMB in virtio-gpu
+> >>    - Update comments and messages to v6 of the specification
+> >>    - Retitle the DMA quirk patch, v6 making the two features independe=
+nt
+> >>    - Reset the high-water mark to zero, as swiotlb does (Sashiko)
+> >>    - Skip removing dmb/ once the device's debugfs directory is gone
+> >>
+> >> v1 -> v2:
+> >>
+> >>    - Remove the unused map sync API (Michael)
+> >>    - Drop the sync operations from virtio_map_ops (Michael)
+> >>    - Drop the stale mask expansion instead of correcting it (Michael)
+> >>    - Treat VIRTIO_F_DMB as implying VIRTIO_F_ACCESS_PLATFORM
+> >>    - Read the region's memory type and accept only a coherent one
+> >>    - Rewrite the region allocator over gen_pool
+> >>    - Return -ENOMEM instead of -EIO from a failed packed ring mapping
+> >>    - Drop the patch validating premapped addresses through the map
+> >>    - Drop the patch reporting a bounded pool's exhaustion as -ENOSPC
+> >>    - Drop the range withheld for a virtqueue's first descriptor chain
+> >>    - Drop the .rst and describe the region in the headers instead
+> > The v1 cover letter reported a livelock and starvation without these tw=
+o patches.
+> > https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com/
+> >
+> > But it seems these two patches were dropped?
+> >
+> > so, what prevents that from happening in v3?
 >
-> Just to make sure that I understand this one, on each line, baseline
-> precedes the first "->", rcuinline is between the two instances of "->",
-> and rcunp is after the final "->", correct?  If so, the performance
-> increase is most notable when CPU is the bottleneck, as one would expect.
-
-Yes, exactly: baseline (c0) -> rcuinline -> rcunp.
-
-> >    One more small thing: on gcc 12.2 x86_64, rcu_preempt_read_enter()
-> >    (WRITE_ONCE(..., READ_ONCE(...) + 1)) turns into 3 instructions /
-> >    17 bytes (mov; add; mov), while rcu_preempt_read_exit() folds into
-> >    one 8-byte "subl $1, 0x4fc(%reg)".  Tightening that up might also
-> >    shave off part of the ~160 KiB .text growth.
 >
-> Huh.  Saving the intermediate result for the return value results in
-> smaller code???  Not the strangest thing I have seen, but...
->
-> Any specific suggestions for tightening this at the source-code level?
-> Or are you instead suggesting that the compilers more aggressively
-> optimize this case?
+> These fixes were only necessary when the DMB region was sized too small,
+> but we then try to prefill more target buffers inside that region than
+> it can hold. The net effect is "device is not functional", with or
+> without the patches. Since they only changed the failure mode, we
+> dropped the patches. (see the "Drop the ..." lines above on v1 -> v2). I
+> expect you should see the same type of behavior with a too small sized
+> SWIOTLB without DMB.
 
-I dug into gcc 12.2's RTL dumps (-fdump-rtl-all) to see what was going
-on.  It turns out saving the intermediate variable isn't what makes
-rcu_preempt_read_exit() fold -- without the "== 0" check, exit also
-emits 3 instructions (mov; sub; mov), and every pure-C READ_ONCE/
-WRITE_ONCE variant of enter (temp var, volatile ++, marking only one
-side) emits mov; add; mov.
+Ah, I see. I agree that the patches don't solve the underlying problem.
 
-What actually happens in gcc 12.2:
-1. READ_ONCE()/WRITE_ONCE() lower to volatile mem/v, so gcc's combine
-   pass refuses to fold load+add/sub+store into a memory RMW for both
-   enter and exit.
-2. In __rcu_read_unlock(), the immediately following "== 0" test lets
-   the cmpelim pass attach a CCZ compare to the sub, and x86's
-   peephole2 pass then folds that CC-setting load+sub+store (even on
-   mem/v) into a single "subl $1, 0x4fc(%reg)".
-3. rcu_preempt_read_enter() has no compare on the result, so cmpelim
-   doesn't attach CC output and peephole2 never fires.  (Even on exit,
-   the fold is somewhat fragile: in vmlinux, ~314 of ~3,450 inlined
-   unlock sites still stayed as mov/sub/mov, mostly when gcc
-   rematerialized %gs:current_task into two different registers for the
-   load and store.)
+DMB adds another reason for allocation failures, but virtio-net still retri=
+es as before.
 
-So at the source level, keeping the marked accesses from commit
-5fcb3a5f04ee ("rcu: Mark accesses to ->rcu_read_lock_nesting") rules out
-plain C "++" (or data_race(++)).  The only clean source-level way I
-found to fold enter on x86 without losing single-CPU atomicity /
-tearing protection is an optional arch override using inline asm, e.g.
-on x86 (falling back to READ_ONCE/WRITE_ONCE under KCSAN/KASAN/KMSAN):
+> There are probably ways to handle this case more gracefully. But I also
+> don't know if this is a real world problem?
 
-    asm_inline volatile("incl %0" : "+m" (current->rcu_read_lock_nesting));
+Maybe whether this is a real problem depends on the capacity of the DMB?
 
-(similar to arch/x86/include/asm/atomic.h's arch_atomic_inc() without
-LOCK_PREFIX, and matching local_inc() / percpu_add_op() using inc).
+So, how is the device supposed to know how much memory the driver needs?
 
-To see whether it is actually worth the arch glue, I tested it on the
-same v7.4-rc5 gcc 12.2 config (together with dropping
-__no_caller_saved_registers, which is 0 B on .text; 0 compiler/objtool
-warnings):
+It seems this was discussed in V1, but it looks like it=E2=80=99s been remo=
+ved in V2
 
-  vmlinux (gcc 12.2)     .text (bytes)    delta vs c0        vmlinux Total
-  c0                     17,521,544       -                  32,144,589
-  rcuinline              17,685,512       +163,968 (+0.94%)  32,291,943
-  rcuinline + x86 incl   17,656,840       +135,296 (+0.77%)  32,263,103
+The device determines the DMB capacity, but memory requirements depend on t=
+he guest driver=EF=BC=8Cnot device
 
-That saves 28,672 B (-28.0 KiB, ~17.5% of the inline .text growth;
--28.2 KiB total), turning all 2,832 inlined rcu_preempt_read_enter()
-sites in vmlinux from 15-19 B (mov; add; mov, clobbering a scratch reg)
-into a single 6-8 B "incl 0x4fc(%reg)" (e.g., bio_associate_blkg drops
-from 462 B to 428 B vs 390 B baseline, and bio_associate_blkg_from_css
-from 1,261 B to 1,193 B).
-
-Interestingly, trying the same idea on rcu_preempt_read_exit() with
-"decl" + "=@cce" actually made code size worse on an 8-object test
-(-950 B vs -1,676 B for incl-only, with mm/memory.o growing +144 B):
-because the single asm_inline lowered the estimated cost of the unlock
-block in GIMPLE, gcc's jump-threading (threadfull1) duplicated a single
-unlock across incoming paths (e.g., 5 decl copies vs 3 subl copies in
-bio_associate_blkg), and on identical unlock tails the asm volatile also
-inhibits cross-jumping/tail-merging.  So leaving exit in C is better.
-
-Whether ~28 KiB on x86_64 is worth an optional arch hook vs keeping
-rcupdate.h 100% arch-independent (since RISC archs need load-add-store
-anyway) is up to you -- I'm fine either way.
-
-> > 3) static inline vs static __always_inline on __rcu_read_unlock():
-[...]
-> Very well, I am making both __rcu_read_lock() and __rcu_read_unlock()
-> __always_inline.
-
-One catch I noticed when testing this: the outer rcu_read_unlock()
-wrapper in include/linux/rcupdate.h is still plain "static inline"
-(unlike rcu_read_lock(), which is already "static __always_inline").
-With only __rcu_read_unlock() marked __always_inline, gcc 12.2 just
-moved the same 8 duplicate 47 B out-of-line copies up to
-rcu_read_unlock() (still leaving 64 out-of-line calls in vmlinux,
-including hot fault paths like do_wp_page / do_anonymous_page /
-do_swap_page).  So rcu_read_unlock() will need __always_inline too.
-
-Happy to test your updated patch whenever you're ready.  Enjoy your
-holidays, and no rush at all!
-
-Thanks,
-Fengnan
+> Alex
