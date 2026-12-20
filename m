@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762809;
-	b=zv6HandaU7SaURvOde2T9aUHoQrqoK/bJhbb+fb/9h0NOdKbnH7+FsLb0BKM+eam39kD
-	 +KzyEiDMMDRQmoa+icP/LK+Tlx6/m0YgTc678Ex2Xhy+rWXVl4Hi602mk5wem7J6qZwUO
-	 4fK4ywtdr7MZigoVeHrrPZcUcKQbeUe0GvH23O/ySO4S/xT/8HyPr9XsOd4Laq0JTEpR7
-	 kNc012uHa4MXi6ll3b+fO1Qa5J6HPnQ7y0n5Fwu3rIZF9o9fYhwoUhEyQ1DPt/nvbN8Xp
-	 DN/weaYqZUuVeJnwAdsUegWUl8umoKJycSoEYSbgpY5iuSYyIqXoBTDOvacflq4DkMA==
+	t=1797768509;
+	b=x2p1x5R7PIQa2zxDhPdixBVgB2tFaEtKU5vDTqV0XzkvHg/69MC1sHWWXdWwYcCNLSzV
+	 gSojqgY+GmDHFmF+Ziuv3PzSEof6vJ4pO4J+MIl1hrffwhdMJYbeo9X5nlTcX/+31cjqD
+	 kMHDU+RFEP7I3jReVtlndSUOGeNtH2ovmkNdyIwhK8/8sUIcTRWkSls7DqO/H9eOi4W42
+	 R6rXQScdxWyxbnRrA9fWrNVonusjAWIciaXF0HUL3KWhiZUHABUuKGQn8eE3niKaG1PxE
+	 IoPQMqN9029l7TfHIggk0J1rvq5BzEHq/CVcSkUZ4Aj4E0N/dpibxFMjDZ4VPhjjdGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fzxXrxWwj//GgogROYyxBu+jCJzI9RHTvbFxiZsgIqI=;
-	b=wZuBGwv9yjkPrAWqPRFKIgiW7sa3dIg16+BGIHBIKHvRekXK2rVt510aHw8TrjwlPBzL
-	 YAsiADk0vdHzNenrdpB7VgMd32Dvp8cZGLJZAZisCE11l4CAaHV8vtDTJgI2dm48/QkDE
-	 z6+/MvvJydebB1sIKz08GlEpl8L+RN9lDRnZD5MQxsuQZFwLqUyjUGVnNWASAPhn3BtiW
-	 vkixqPjqlJyY+Dq/jD5i/H+2Dqxsz0hnr/v/Zw7YiMBLUk8+nfDPwFIBS4ggJNXKLaXkW
-	 ehgy82yByv4UptflnfsQ5MoInV+bfv2bpeeatFX39i0RANuVV3Ge7LqHx2W7gb5vTug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768509;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+	b=YKpT60zbFgABHVSt0CNcF/2kjrOUfS1pSH28p1JFTOA8YNsEXcSOuiemA4Do0aoawinM
+	 MpsH3e4aDUK/HNsmaruaxwHLJUZ/LYuAI31O7JiKstCos0pJr1OVrKhbmjAmIJWG/C0Hk
+	 33I4HLZUUA+MAXb5D8jR2fzebyrFU8pW4CdxSPS+1d2JUAlN/d09JOrQZcRG0bBgye13n
+	 JSKKgobdWNDUiF0oo6xc5VVKKJXq0zv0y2GpRbW6LnBsO6gVsmin39n5tLxdBrn96tc5L
+	 9rNAqLTkq49kL4EX0B0/87lqTCWsx97iQAmWXQfH09wwckNSKW17RHaGKgzQ0xmlMdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3zhbRyE;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Y/fntSpv";
+	arc=none smtp.remote-ip=95.215.58.12
+Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69FF606A683
-	for <linux-block@vger.kernel.org>; Sun, 20 Dec 2026 10:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B69FF606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A514A606A332
+	for <linux-block@vger.kernel.org>; Sun, 20 Dec 2026 12:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A514A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3zhbRyE
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so2307722e87.0
-        for <linux-block@vger.kernel.org>; Sun, 20 Dec 2026 02:33:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797762806; x=1798367606; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fzxXrxWwj//GgogROYyxBu+jCJzI9RHTvbFxiZsgIqI=;
-        b=E3zhbRyEMw6fVlqGLF9gQcHhQRu3hYL1GPo3YcVQ1Y3xJFTohAbfp8ei/gVnYdQaZN
-         3RgBKnh1tN7Lo00cjW+jgQ1ykzD5kOwEtnnRrsLDvsCZ66QwTax0IIPfcLBj/pW5msvp
-         C5mD/7/xpNq1l6OBKRmxAPXd6SBVlbZxzZZN9vYpc8L8a3Y/auNgPivVCSvag/hUJIP+
-         FuD1+TBCTA5Fqqx6MQ1HkKhNj5ucrQcazkVV8lHXk4JMuOvQDy3KjjA/xpvqWCdCpFBG
-         X8707FaKiwCgrIlUfWH68iXYdHHO4RJ8ncbYl5Nbfp5GeijoCpY4mK5NknDfWCLfWLRj
-         QnKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797762806; x=1798367606;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fzxXrxWwj//GgogROYyxBu+jCJzI9RHTvbFxiZsgIqI=;
-        b=xVPOzGKm1ARX1K8OkH26JNdhPjk5H9ILeHBFaos2CxHcQvM7tpTJqQBlfkCHBKPyIF
-         S/Dc0YOTv8ek0hsys65mt1O7QBj3hMkgOc+oX37v/zjjnEQSCSjfeaBnaKRn5NLPcmvt
-         4TB5Fs8gLxorve5mhoSTMnbHxGPTsHDP43o0N4jlq5Mxd4tVWeT5Wv3JZGSxzk5JixAN
-         gAYzf8rCe6DJ63M3/Engfpk6HGTujm5K7cOf9VQjMZCuZ/Z6QTbpVnSdBgZ1vMwW7RbU
-         uhAqcOHxVqUrd+2G5QoHLqiwdXYF6pKux6HLzi4HWsV6dXtk7CSPxENiyNYqYUMiwk6P
-         Sd+A==
-X-Forwarded-Encrypted: i=1; AL+hErEIDWKVO/ewxWWhPeg9H2gFZCJwV5qPp06YNhAZPD5pWDgQJVZHhWd101HMoEwKpfDqcTDhT7e3N74jzw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSljoMHFZH/uyc6e3tVBKqaBDE5kCO0YeDFoSC1Rp4GYSQEIOI
-	ZPuTPooopw3BgUKbhijlI7rHfWm2YyBQPdC9PIMaYAyAtaGw9RIgSHrP
-X-Gm-Gg: AZFdTZdDbsGcvlADN9VEvgc9PVYJwtQFkWYRnQbLMa5yokbod21JmSqH1sSQemQ11ap
-	XSMapVgMVjw5y34kOw9bKXoInQAKh4fBv7gbOJstcppsDTv5wWFJeSGd/LWapSwjYoO3EHJiubS
-	8U0rr+uP4rjUE0UpWbY2kLwSmaYDhD67JNj/HRAYEold+o0pGhyOBo2bxzNNM6t32ImV5IXWfAT
-	UuEeZi+t36hu8egKw5DTdJ9jSSxiAGEfgeUz3QEVmanlzN2GKtlFZe7iZTxfyii3BTZpgOl6E9A
-	/q0zyIz6Bn6lUXxRxUTEKG7VeflYdnm7kjYL8LgKmCbU7LHrSqPnq77qPyCpytcT/v3WRS0E4ZE
-	dV1j27vjtTWcAtTOXgqHTeP5MvHPNVFT4EV9RQ0JNyCHUml1U7NWD+mQkoHbUnBZCnrl2CZC/qt
-	hCPZn6+aejEdWmHgXBP9gpgrz3ZHkv7owgw/xsH/0n1pR6BerKTEoZcnzt5AFvQGhCCCQOXjpu+
-	uyaP8OfTeJRfy9VthQQLxFPEadhCc0PEqAuU7hizW74+qpjkqYMTe6ZqtVQjo++nFnRbLzyP3LT
-	/HxZS8HPGBTdz9ZtWNPCUqD3gAWMAVYRvWJ4pmG/eiJ8R0PZl0QJMvdzJ/8z9BYknIs7
-X-Received: by 2002:a05:6512:234a:b0:5c5:5377:d98b with SMTP id 2adb3069b0e04-5c580a863ebmr766085e87.21.1797762805599;
-        Sun, 20 Dec 2026 02:33:25 -0800 (PST)
-Received: from linux.. ([37.152.182.117])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c03f7170b8sm839351fa.38.2026.12.20.02.33.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 02:33:24 -0800 (PST)
-From: Ali Doosti <01alidoosti@gmail.com>
-To: idryomov@gmail.com
-Cc: dongsheng.yang@linux.dev,
-	ceph-devel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ali Doosti <01alidoosti@gmail.com>
-Subject: [PATCH] rbd: fix a heap OOB read for snapshot names of a format 1 header
-Date: Sun, 20 Dec 2026 10:32:17 +0000
-Message-Id: <20261220103217.165683-1-01alidoosti@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y/fntSpv
+X-Envelope-To: linux-block@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797768506; v=1; x=1798373306;
+ b=Y/fntSpviE0G2npEvkz6IvgLcI0EW3XIpr5ek2n2Y3tXqNowECkVIjTMjjUeUrFmDZbOCLaP
+ ZvpNXVaVwdDF1PzbrKuyd1uv7eyOS8t9z4gLet6is+YhOT6+2Uxwvtb51F+hyuzkHX4uiVWEgps
+ KjbX4Tv63ZrRKAFTa6PYOiPI=
+X-Envelope-To: linux-block@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 16292085af560b36;
+	Sun, 20 Dec 2026 12:08:26 +0000
+X-Mizu-Trace-ID: 16292085af560b36
+X-Migadu-Flow: FLOW_OUT
+From: Igor Korotin <igor.korotin@linux.dev>
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Liam R. Howlett <liam@infradead.org>,
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Christian Brauner <brauner@kernel.org>, Rafael J. Wysocki <rafael@kernel.org>,
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>,
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Krzysztof Wilczyński <kwilczynski@kernel.org>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas Hellström <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian König <christian.koenig@amd.com>, Dave Jiang <dave.jiang@intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Markus Probst <markus.probst@posteo.de>
+Cc: Philipp Stanner <phasta@kernel.org>, Oliver Mangold <oliver.mangold@pm.me>,
+ Uwe Kleine-König <ukleinek@kernel.org>,
+ Benoît du Garreau <benoit@dugarreau.fr>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, driver-core@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-security-module@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-serial@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>
+Subject: Re: [PATCH v24 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+References: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+Message-ID: <1797768503027.bb394381555b4b47b1a5e480fb8a908f@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -97,79 +101,10 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 12:08:26 +0000
 
-rbd_dev_v1_header_info() re-reads the format 1 header object until it
-observes a stable snapshot count, but doesn't do the same for the
-length of the snapshot names region.  The ondisk buffer that ends up
-being handed off to rbd_header_from_disk() is sized for the count and
-names length from the previous iteration, so if the names region grew
-between the two reads while the snapshot count happened to stay the
-same -- say, because a snapshot was renamed to a longer name in the
-meantime -- the memcpy of the names overreads the ondisk allocation:
+For i2c:
 
-    snap_names = kmalloc(snap_names_len, GFP_KERNEL);
-    ...
-    memcpy(snap_names, &ondisk->snaps[snap_count], snap_names_len);
+Acked-by: Igor Korotin <igor.korotin@linux.dev>
 
-Note that the full-read requirement makes the "names region grew"
-case the only possibility on a well-behaved cluster: a header that
-shrank produces a short read and the loop bails out with -ENXIO.
-A misbehaving OSD can trigger the same overread without any race,
-by reporting a snap_names_len larger than the names region it
-actually returns for an iteration where the snapshot count matches.
-
-Capture the names length before re-reading the header and re-read
-until it is stable, as is already done for the snapshot count.
-
-Reproduced with KASAN (clang build of v7.4-rc7) in QEMU against a
-single-node Ceph cluster, with the header object concurrently
-rewritten between two names lengths (100 and 300 bytes, the
-snapshot count held constant):
-
-    BUG: KASAN: slab-out-of-bounds in rbd_dev_header_info
-    Read of size 300 at addr ffff8880012b5e80 by task busybox
-    __asan_memcpy+0x29/0x70
-    rbd_dev_header_info+0x7b4/0x1240
-    rbd_dev_image_probe+0x507/0xa30
-    allocated 228-byte region [ffff8880012b5e00, ffff8880012b5ee4)
-
-With this patch, the same setup produces no KASAN reports over
-hundreds of map attempts.
-
-Fixes: 4156d998409b ("rbd: separate reading header from decoding it")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ali Doosti <01alidoosti@gmail.com>
----
- drivers/block/rbd.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/block/rbd.c b/drivers/block/rbd.c
-index 54892ea50548..633632584699 100644
---- a/drivers/block/rbd.c
-+++ b/drivers/block/rbd.c
-@@ -4869,6 +4869,7 @@ static int rbd_dev_v1_header_info(struct rbd_device *rbd_dev,
- 	u32 snap_count = 0;
- 	u64 names_size = 0;
- 	u32 want_count;
-+	u64 want_names_size;
- 	int ret;
- 
- 	/*
-@@ -4906,10 +4907,11 @@ static int rbd_dev_v1_header_info(struct rbd_device *rbd_dev,
- 			goto out;
- 		}
- 
--		names_size = le64_to_cpu(ondisk->snap_names_len);
- 		want_count = snap_count;
-+		want_names_size = names_size;
- 		snap_count = le32_to_cpu(ondisk->snap_count);
--	} while (snap_count != want_count);
-+		names_size = le64_to_cpu(ondisk->snap_names_len);
-+	} while (snap_count != want_count || names_size != want_names_size);
- 
- 	ret = rbd_header_from_disk(header, ondisk, first_time);
- out:
--- 
-2.34.1
-
+Igor
