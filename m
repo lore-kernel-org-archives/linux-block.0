@@ -1,66 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797804236;
-	b=Z+hvjWAIV+c0OsyifX8Mm+r1dG7HzrdV/LguNb8q3F42K9DbV2zBhv2v28wbliWz+8os
-	 S108x1zg4sFKNLVafQO7xNQM+U5nxvAj+TAk//VARP5oiSC5f3TzLQMBNL1x8R45/9aG6
-	 EAG0Nz10L4s8M+gLZQjG/VPtlxgbI0bFIyLyia/z0/Hs2+S71hef2zrqgcmasAOr0Cxpg
-	 0n4cKTz6cMpyJaj12QN5+69nkmmoqPce77gC5X9rEXuq+GIcroqdg9Ne7YSm81+MPKO7+
-	 GJpxHXnlrGET2NCddXB1helNnvBw79cTrKMbxsiQE3shPUM4xCf75MMPJ7GF44eMt1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797804236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0UJVSu2OzOUZa9r6vY100JsICSY3+uWp9JTemzp6xi0=;
-	b=3IdH+1y/V7ubNu5BYaMX505QFhS3qqFCjIX2rOeXa9MDyYC4aTDotDbCm3kWZwyBqSi6
-	 N217ybIqt2Ui/Bj4yolLTw4EVa66UWNPvi8A5VLAVr8ezxNomuRuKMaquRiwZ9GKeeg3h
-	 uobGAmnkBJGhlCUVw2YZTTTQfEHF+5ETlUoV7q9ZUSetnDaqc3r/Y+BZYtLxQmV8ZW8HP
-	 RVBkLWQqNAQM7S70GlcPvUGGDRwrEedW5K30gZQRRI4p/lIMcJ9SX6EZgwLtRzZti7z1M
-	 glSfZN994IjmWl9CpAeNIva/x5CRv9sQ4P8yG5PddGbiVRQjBBd1hIyOum6dmqmfmiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="mmec8/uM";
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797806254;
+	b=jhTt8Rwc2Jiwh/snJI4lTrBAeK7AxEYxBAQfL2G1SFu29yyn9o8h2OIf54v10PGactWE
+	 onz8NRCNdTf1JP5Tm6Co8bc0g8PnvVtQyiApgy6FizOZjxbIDgx09RScKtr1n7cmLy6MM
+	 znSTUAhz9z31JSTQEfngeZWoxwofZCIhdCLXPojQrRiCeLUbmbuAaGkdghIp+3WPHvQ+r
+	 UAZ3ypjInM2utaGpfmAVFiWtQQw/n7u1v0ayLsigj6Ztcl/vNkUw520LnR+pyGtjUZez5
+	 +vY0xMoEfBvtgnFdxCWBIt8bUvn1/88P8tonADE/iFPp87XhUIGYrChJvhuV9hm9P5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806254;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
+	b=amaMmk64Uib7h1WV+jiZXpmsA16Ib/WGFCR9ugTnyPFAHyVpu4uQ1JdWT/MItDO15WdG
+	 1dUKOxQHXXHQVK1VIslNZRtqjnR1IX/ZTNFKp7Cw488XyOFQYhhEsFfnvYUqhuMty5cdz
+	 hXnAx7E07avN1lz6BAlpbWyJCoXVLv9J6jx3e6XRVEetQ8mVrd/Mc70YndCiZXUhpQiS9
+	 tQF8zgJm9J3Ucqug6VKS/aUmv8aK8fQivY+IaJywUM+5Exnvtd69Pp389ftx12NJv35hf
+	 zeHLYGEehJND9hy0TixiUClO92hBP2H1GYmH3i37/Xo8PHJf3E0omC1pHI651XVnNdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDBYZ2mk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6794E606A31A;
+	Sun, 20 Dec 2026 22:37:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDBYZ2mk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797806254;
+	b=VTNFlSjgzB/YKmJIUMmXrzxTu33ArUPk/sVxV89XAcUbIq+wX3h6sD02tO7E510jggbM
+	 TMkdZn+qQb/+YCYyELiUj6c7vnESesd3oNro7BYlZ/BOy6l0A01ZLovRw1GQ+JQnkvw2k
+	 1kPDHyQiYVmY7mDDo2Zr++TretlutovKQhvHalgu0kftzX72IwSIUVwdlPc5PnVCtBPwM
+	 ZYMpY0UwFefbBtUx3m0Wi7Q8ctgUKnleUdkisgLSQim088IYMz1cbti2U5bMrYDVntn+5
+	 C37T8M8/4YK1JKAc8IKjdF9Z+HQL4Mry+kyjHndqdOs6Cu53StSQU9C7v38UKOTHQvA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797806254;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
+	b=EKZMfCwTuKnr8ir1vG3SPZJzrKs2SMrdsIJuCGapypaHxM4G6h5nU1vFz6G8aIr477kN
+	 BiOhsL9wpy09bPQop4NYHb62BNuTcn5DSNjPf98Bw2SFM1ROVdGzsAipm2x0brVT/Y3Ds
+	 SEEF9sZSgW2dYSFvs74g5g2Cla5uDszaFoLomO165lDDRSBS99j0FzPVAGNRVzGmRcviQ
+	 m9q1jJaB5af05q4eT3TZzCwM7CGRF5zSve5TGr+ZAIzK9TDlhpXH7JkAD2GU7m15iySKA
+	 YROFCS1WYVruroUlzVafyxLA8dh2PvxpD1/a4ntv0EaZikDnsYQonbkfe09bzROG1lA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75594606A31A;
-	Sun, 20 Dec 2026 22:03:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75594606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=mmec8/uM
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jswQG2qLVzlfvpH;
-	Sun, 20 Dec 2026 22:03:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797804227; x=1800396228; bh=0UJVSu2OzOUZa9r6vY100JsI
-	CSY3+uWp9JTemzp6xi0=; b=mmec8/uMvfKWxanKFkijZbtLMnjQWb36qCsOzquw
-	lVGzHOITXKcXnRh3T6zaSyxubgIjD1kISKDACFqOOfw2jkqviZv8/NPXRxwAI8GJ
-	meMmdenIybUgR0uBlGclgwanjIEvHeMATOIqf4h1KOXn2iTyECOvLG+dpof/Q7WR
-	OyswFATBfj/10OEfE8mrm7wTD+/JcEY7Tx98OcIw2kzfAJq6tNWLcsfQ4qfSYk0E
-	4s20zzm+xQ34Ji4Uzbeoy+HPOX+pzMDBrm1xN1oYFIdFn6fSmvNHB3OfXlR7HGJC
-	CB2x0W4CHAXS8dsccv3wiYGEjLNKXp2nElkUMXc4BReWtg==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id N48l7QH-TsAU; Sun, 20 Dec 2026 22:03:47 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jswQB6f4LzlfvpW;
-	Sun, 20 Dec 2026 22:03:46 +0000 (UTC)
-Message-ID: <b70fc3a6-1fbd-494c-a1e0-35d09feac1f4@acm.org>
-Date: Sun, 20 Dec 2026 14:03:42 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 866921F000D9;
+	Sun, 20 Dec 2026 22:37:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797806254;
+	bh=w8iOACG90uNVeQ0g0iAv655VYHzYsyiHHZg7DSf7+MU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TDBYZ2mkAw+kWFvG/SroRHgjgasdZ/7h2N7tLzlvRUAy6tOZh8JT/TDdOY5iiq7dP
+	 WafhEfXttiNgYHytivndeKgPgXIEEu9GmifurFK8OhSxqJaYgn3RC5TxZDki1Uh2ZO
+	 X3VK3tPAmEwIA7dJFNOlpffYqM9Ng5szbLpbfiXF7JpL/V7XA9A+scIVsyTXsg9Uor
+	 XTXhpuItZRSAcSmgC7X/UMwW46vYt5jgp6r+emAdvOTs+3V0SVO0ALTmuYE47PEeTB
+	 7jsIrQBkIumy7UQLfJI1lhwRWtl8ZFreAh25eic0KUbJCHr4/b6edPz7lY86/qdLz6
+	 oU+GWXv2I71RQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 08BAB55DF8;
+	Sun, 20 Dec 2026 22:37:33 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 16:37:31 -0600
+Subject: [PATCH] drbd: Free unused csums/verify tfm in drbd_adm_net_opts()
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -70,100 +82,76 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] block: handle a failed zone write in blk_update_request()
-To: Miroslav Cimerman <mc@raidlab.org>, Jens Axboe <axboe@kernel.dk>,
- Damien Le Moal <dlemoal@kernel.org>
-Cc: Hannes Reinecke <hare@suse.de>, "Martin K. Petersen" <mkp@kernel.org>,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261220213724.168533-1-mc@raidlab.org>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261220213724.168533-1-mc@raidlab.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKpYKGsC/yXMTQ5AMBBA4avIrDVh/MZVxKJlyiBIqyIRd1csv
+ 8V7F1gyTBaq4AJDB1teF484DKAd5NKT4M4bMMI8RozEpFwv5iRJc1FKqbKs1FoXCD7YDGk+v1n
+ d/LZOjdTu7wHu+wH0L586bgAAAA==
+X-Change-ID: 20261220-kbug-l3346-8aab558fff72
+To: Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797806252; l=1608;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=+BsGMQ9JtPKPK2UD/4w9mIR0I4muog7tUL/vvTi7e9M=;
+ b=LYCns5soaTKkkblNaPVukwlUMFQJy46/0nDJMomgEE43vieXahJ+m1yRhBetQIT38IhVzlv3Q
+ 2XrcFG2JaI2DKRt6cGB3KFHX1oNcQlMXyG9Rb+ZhCzhKJoNSqSXeQQy
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 12/20/26 1:37 PM, Miroslav Cimerman wrote:
- > diff --git a/block/blk-mq.c b/block/blk-mq.c
- > index b6b5012a644b..772fbd122604 100644
- > --- a/block/blk-mq.c
- > +++ b/block/blk-mq.c
- > @@ -1057,6 +1057,9 @@ bool blk_update_request(struct request *req,=20
-blk_status_t error,
- >  		trace_block_rq_error(req, error, nr_bytes);
- >  	}
- >
- > +	if (unlikely(error))
- > +		blk_zone_fail_request(req);
- > +
- >  	blk_account_io_completion(req, nr_bytes);
+From: Zijie Zhao <zzjas98@gmail.com>
 
-This approach doesn't seem ideal to me. My concerns are as follows:
+A net-options update can allocate a new csums or verify transform that
+it then does not install because a resync or online verify is running.
+The success path does not free that transform, so it is leaked. Free it.
 
-1. Delayed/duplicate error handling in blk_zone_write_plug_bio_endio():
+Found by a static analysis tool.
 
-    After blk_zone_write_plug_fail_request() aborts plugged bios and sets
-    BLK_ZONE_WPLUG_NEED_WP_UPDATE, blk_zone_write_plug_finish_request()
-    unplugs the zone while the original bio (with raised __bi_remaining)
-    still has BIO_ZONE_WRITE_PLUGGING set, bi_status !=3D BLK_STS_OK, and
-    holds a reference on zwplug.
+Fixes: 0fd0ea064c30 ("drbd: Consider all crypto options in connect and in net-options")
+Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-    If the zone is recovered before the sibling bio completes (via report
-    zones, zone reset, or zone finish =E2=80=94 note that even after a zo=
-ne reset,
-    zwplug remains hashed while the bio holds its reference and
-    disk_check_zone_wplug_dead() revives that same plug for new writes),
-    the delayed blk_zone_write_plug_bio_endio() will run once
-    __bi_remaining reaches 0 and execute disk_zone_wplug_abort() and set
-    BLK_ZONE_WPLUG_NEED_WP_UPDATE a second time, aborting newly plugged
-    writes and invalidating the recovered write pointer tracking.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/block/drbd/drbd_nl.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/block/drbd/drbd_nl.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-    In the common non-chained case (__bi_remaining =3D=3D 1), every faile=
-d
-    plugged write request also does the hash lookup, zwplug->lock
-    acquisition, disk_zone_wplug_abort(), and flag update twice in a row.
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index a1db06d6e0b9..97f9d013fa0f 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -4632,6 +4632,9 @@ int drbd_adm_net_opts(struct drbd_adm_ctx *adm_ctx)
+ 		connection->verify_tfm = crypto.verify_tfm;
+ 		crypto.verify_tfm = NULL;
+ 	}
++	/* Not installed while a resync or online verify is running */
++	crypto_free_shash(crypto.csums_tfm);
++	crypto_free_shash(crypto.verify_tfm);
+ 
+ 	crypto_free_shash(connection->integrity_tfm);
+ 	connection->integrity_tfm = crypto.integrity_tfm;
 
-2. Missed failure cases with `if (unlikely(error))`:
+---
+base-commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
+change-id: 20261220-kbug-l3346-8aab558fff72
 
-    - Partial completion of an emulated zone append
-      (BIO_EMULATES_ZONE_APPEND) with error =3D=3D BLK_STS_OK: a few line=
-s
-      below in blk_update_request(), `bio_is_zone_append(bio) &&
-      error =3D=3D BLK_STS_OK` sets `bio->bi_status =3D BLK_STS_IOERR` wi=
-thout
-      `error` being non-zero, so blk_zone_fail_request() is not called.
-    - Post-flush failure on a REQ_FUA write (RQF_FLUSH_SEQ):
-      blk_zone_write_plug_finish_request() clears RQF_ZONE_WRITE_PLUGGING
-      when the DATA phase finishes, so if the subsequent POSTFLUSH fails,
-      blk_zone_fail_request() will not run on the final
-      blk_update_request().
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
 
-Instead of adding blk_zone_fail_request(), how about calling
-blk_zone_write_plug_bio_endio() (guarded by bio_zone_write_plugging(bio))
-directly when a request finishes a bio, right before bio_endio(bio):
 
-- In blk_update_request(), inside `if (!bio->bi_iter.bi_size)` when
-   `!is_flush || bio->bi_status !=3D BLK_STS_OK`.
-- In blk_complete_request(), inside `if (!is_flush)`.
-
-That way:
-
-- blk_zone_write_plug_bio_endio() runs immediately when the request
-   finishes the bio, regardless of __bi_remaining and before
-   blk_zone_write_plug_finish_request() unplugs the zone.
-- It clears BIO_ZONE_WRITE_PLUGGING and drops the bio's zwplug reference
-   right away, so blk_zone_bio_endio() in bio_endio() becomes a no-op
-   (no duplicate work on the normal path, no stale second abort/flag set
-   when a sibling bio finishes later, and the plug is no longer pinned
-   while waiting on another device).
-- Partial emulated zone append failures (bio->bi_status =3D=3D BLK_STS_IO=
-ERR)
-   and both DATA and POSTFLUSH failures of RQF_FLUSH_SEQ requests are
-   handled automatically.
-- blk_zone_bio_endio() in bio_endio() remains in place for BIO-based
-   zoned devices (DM), zone management BIOs, and BIOs failed before
-   request creation.
-
-Thanks,
-
-Bart.
