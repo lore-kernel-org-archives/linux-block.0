@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797724244;
-	b=uTsmvyzhUuU63tqxGRVyi/hXxH+5H6pdJ0KkVwBmOhdoFjbOI+9BuNEGkZ1UTC8V+Mil
-	 1by52ALTYHZ61GMzsNn+KnokGF89UEDXUj/Eev4vOi52ndvmnUwG6OgYkBll7cVBiy9HE
-	 hC21yjDGhrkP7k1wTSTjlkv2aLaepbKAZtQuIfYZN+lRz7StsX8rmh55IKZfaZil0GWWy
-	 v0qTzRZglKZsEcmDS5GXo8vvyvOXkXmD+T2Nn4S30SbYPdiYhoGIb6xwEFMOE913cJlia
-	 GYlTYwVu/zqU23eCiSc1imqQ4BB53ora8JUql0iCuk/Sdf0k3+oDT/VPmnss6TUuGZQ==
+	t=1797726846;
+	b=E/G07ONvDubFx3ZoYtbgv+ey4/HCw4/RdxcV3nwT18tmkl7ZpIJbkyWLrZBhQI4WHKfs
+	 2bKP5c4RwRzt47ouCqyqd177GBrtPZC57qT+hEqpNOd7+kRn+ObRIrPk9GQNgVA9PFPMv
+	 p3qLYxzXubob2IPF+AhlgQx/Jd1GPVh1qDEYHunZlmXzWPCPDzRRFKOIRDYIPIn3HvT9M
+	 MMvhiqr3pgsvcmP4lPtl0XLoccOiLXi3Ey5YQ0SqHPOug3w3mKgHs5TfmlIuL/QYJP2qw
+	 u5UaSYzSPV5y1C0xXbA+YkJXiX6EBhT3n0iVJHETUNGiFoqPtUxD/CIAkbk/tAIYSJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724244;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ag0FGnk+g5WVEGjb3BeVD/i2gTDogYdB2YFyEDDzaKI=;
-	b=vDFgCWPfuLTiZiCaNWmFt7fyiTbf00R7Kii0kDRGH++kFqkUofPoTBL/MRBKMSEv+eAR
-	 gfqhN1yM7zNpjWcmW+6yWSyGERRZH1x8ZCE1zcpRz5JI+DlkhAcNBsRfhHOEGnvMpZxOX
-	 r2BJfX1TTJytYhgnN0MqvTJ0R6B7DDMfEwOYJmNts2zpmosaI7w9Xj9b6eokPfUcNtyk1
-	 UWgjqf1bBKvPoHv6rnhrGFv7TVv0aET7pmkvH5M6ZHzjYCkhMlZ5xMJ5Z97hENVbDLxMc
-	 ENo4OXvf4tuMi186fA4l5ufj8WsO3rN5kLSAhEbRDH3qmrZ8+JcCWi6Ec18uhoNqZrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To;
+	bh=32DNjZobZ/kFEX1ZTd/kWR6tozFQW8G4aqQKM+NLp2s=;
+	b=ShtIqbcAB9+IceA+G69zYyQb1c7IaGzUwxEa6MWPOC6Jqqkg62tP/M6UuE8aN5I2BWkd
+	 bXVEB0BRbND7kSzkqWanl+U8Aga1OqPx0wAx320xktfUz3IQtQAjTPa9pTzkl+dZpfJwT
+	 jmTyRBqbSjSB9SJWHXE7uBQJ2t3D//EsvoTT+I1g3Ruh3C+xVMGA3h6UKa//2Hy8mxRu7
+	 2uzi3wNPnDvL34ghQslP7sHrAQ7PTkrJIvQfTOZx4tC/0IFbvXTLxC6UETTiEAI7SN2LZ
+	 I9OZbZGfHIH+iYFEcy/T+6o6GJ4T4ncRaRx8FxmN1lTPjJGRlVZH8I86Sgd9GaKKOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7x07mVw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="SYkYz/HU";
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B97606A32F;
-	Sat, 19 Dec 2026 23:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28FE606A32F
+	for <linux-block@vger.kernel.org>; Sun, 20 Dec 2026 00:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28FE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7x07mVw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880E51F000D9;
-	Sat, 19 Dec 2026 23:50:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797724244;
-	bh=Ag0FGnk+g5WVEGjb3BeVD/i2gTDogYdB2YFyEDDzaKI=;
-	h=From:To:Cc:Subject:Date;
-	b=D7x07mVwAml6wXrGTgCyuPcomvGZPAM5Azh0/+65dzcnWPJBp+/5nFdBj+e5DY/uJ
-	 NiR+Gm7S/X4RLzeAQ4jYIREpUwpKPVouGcbUziSAX2qaTUTffb4VA7KZsyJithSrUR
-	 mqzuieGoSzCguJqzJWNcALAyG7PUDEy2PNlUdX+0e2+2lOX3S2SZYHfBEw7Ulf+9Wb
-	 BmoQeBsiWFf/H/125VFfh28MY5QShxXtjSTqymcFmgvO5CkPriU/+2+n44qpepBUan
-	 LDfKqDUNY9nN51dM6GdhwYXeMjYiKsxaTQ+8fhHeAN96euFr/3ysk4qF0ZPfHRaWFr
-	 2xXiDHh6NxzIg==
-From: Sasha Levin <sashal@kernel.org>
-To: Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org
-Subject: [PATCH] drbd: do not sleep under RCU or touch a detached disk after fencing
-Date: Sat, 19 Dec 2026 18:50:42 -0500
-Message-ID: <20261219235042.3708186-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SYkYz/HU
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jsMnz59kSz1XM30r;
+	Sun, 20 Dec 2026 00:33:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	in-reply-to:from:from:content-language:references:subject
+	:subject:user-agent:mime-version:date:date:message-id
+	:content-type:content-type:received:received; s=mr01; t=
+	1797726830; x=1800318831; bh=32DNjZobZ/kFEX1ZTd/kWR6tozFQW8G4aqQ
+	KM+NLp2s=; b=SYkYz/HUFnjpCA2xzbOz/ueqpmcpwzAoZtr5sXiKhUAwDhNaxaP
+	ZD31Jvx1eSjOeWOUEwuZGyerkm78q5NwS4IMLrLHa8lUe2XDt81ZmGTo/JaJ4uL2
+	gZGZOObdAP0CiAIm1RgjgVFYyB/lr2eJvMpSRsJN/hWzTMovhQm5bzn4q7Aaru0X
+	tgbspXt+s8/YeadNR1kMAT4VN14NEf18bMZVfruoygOL4LqAGyRyxzOtVXJgpoCf
+	/QidyHhNpaWsqpi8WLwUVTUXflmCMlbib7hYDbhnkr5FnvFI/Thvg1JjadmQVuNC
+	9kScNmBWs7ZJxkI/Zk5rSMp7EqiqCabNYnA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id wj-zlX6-q3kF; Sun, 20 Dec 2026 00:33:50 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jsMnn4fbBz1XM30h;
+	Sun, 20 Dec 2026 00:33:49 +0000 (UTC)
+Content-Type: multipart/mixed; boundary="------------3GV3oPWAnR5PTdY2E0xPUXzI"
+Message-ID: <9a69efea-40a8-4ee8-be6b-5359ea9c0785@acm.org>
+Date: Sat, 19 Dec 2026 16:33:48 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,102 +70,229 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] 7.3-rc6: GPF in __blk_mq_do_dispatch_sched - kyber returns
+ entry from empty khd->rqs list
+To: Nikolai Dokutovich <ndokutovich@gmail.com>, BC <bencouriel@mail.com>,
+ linux-block@vger.kernel.org
+Cc: regressions@lists.linux.dev, Jens Axboe <axboe@kernel.dk>,
+ Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>
+References: <58cade69-419a-45bb-8a81-01c080dd25ab@mail.com>
+ <3ad24a08cc810be1326ad6ed198f9546.ndokutovich@gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <3ad24a08cc810be1326ad6ed198f9546.ndokutovich@gmail.com>
 
-When the fence-peer handler outdates the peer while I/O is frozen,
-w_after_conn_state_ch() creates a new current UUID for each volume marked
-NEW_CUR_UUID inside rcu_read_lock(). drbd_uuid_new_current() writes the
-metadata synchronously in drbd_md_sync(), so the worker can sleep in an
-RCU read-side critical section during a fenced failover:
+This is a multi-part message in MIME format.
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-  BUG: sleeping function called from invalid context at drivers/block/drbd/drbd_actlog.c:88
-  RCU nest depth: 1, expected: 0
-   #0: (rcu_read_lock){....}-{1:3}, at: w_after_conn_state_ch+0x275/0x520
-   drbd_md_get_buffer+0x40/0x310
-   drbd_md_sync+0xa4/0x1b0
-   w_after_conn_state_ch+0x370/0x520
-   drbd_worker+0x6a1/0x1380
+On 12/19/26 3:17 PM, Nikolai Dokutovich wrote:
+> I have been investigating your Kyber crash report.  I reproduced the same
+> fault signature on master at f9a8dc781b30 in QEMU with a local test hook
+> that forces an out-of-depth bit in a depth-1 kcq_map; ordinary I/O
+> stress did not reproduce it, and I have not established how that state is
+> reached in normal operation.  I am looking at a possible defensive fix,
+> but first I would like to confirm the state at the crash.
+Do the attached patches help?
 
-followed by the "Voluntary context switch within RCU read-side critical
-section!" warning. The loop also holds no local disk reference, so a disk
-detached while the handler runs can make drbd_uuid_new_current()
-dereference a NULL device->ldev, killing the worker with I/O frozen.
+Thanks,
 
-Drop the RCU lock around the call while holding a device reference, as
-conn_md_sync() does, and take a local disk reference, accepting a disk
-that attach has already installed. If there is no disk, change the
-exposed data UUID instead, as resume-io does for a Diskless device, so
-that a later connect or attach refuses the old data generation.
+Bart.
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0001-lib-sbitmap-Ignore-bits-beyond-depth-in-sbitmap_any_.patch"
+Content-Disposition: attachment;
+ filename*0="0001-lib-sbitmap-Ignore-bits-beyond-depth-in-sbitmap_any_.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-Found with slockdep.
+RnJvbSAxMDIxY2MzMDg3ZDZlOWY2MmFiYjZhNTJiNzg4MmE4Yzk2NmQ0Y2U2IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBCYXJ0IFZhbiBBc3NjaGUgPGJ2YW5hc3NjaGVAYWNt
+Lm9yZz4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAxNjowNDo1MyAtMDgwMApTdWJqZWN0OiBb
+UEFUQ0ggMS8zXSBsaWIvc2JpdG1hcDogSWdub3JlIGJpdHMgYmV5b25kIGRlcHRoIGluCiBz
+Yml0bWFwX2FueV9iaXRfc2V0KCkKCnNiaXRtYXBfYW55X2JpdF9zZXQoKSBjdXJyZW50bHkg
+c2NhbnMgc2ItPm1hcFtpXS53b3JkICYgfnNiLT5tYXBbaV0uY2xlYXJlZAphY3Jvc3MgZnVs
+bCBtYWNoaW5lIHdvcmRzIHdpdGhvdXQgbWFza2luZyBvdXQgYml0cyBhdCBvciBiZXlvbmQg
+c2ItPmRlcHRoLgpCeSBjb250cmFzdCwgX19zYml0bWFwX2Zvcl9lYWNoX3NldCgpLCBfX3Ni
+aXRtYXBfd2VpZ2h0KCksIGFuZApzYml0bWFwX2JpdG1hcF9zaG93KCkgYWxsIGJvdW5kIHRo
+ZWlyIHNjYW5zIHRvIF9fbWFwX2RlcHRoKHNiLCBpKS4KCkFzIGEgcmVzdWx0LCBzaHJpbmtp
+bmcgYSBiaXRtYXAgd2l0aCBzYml0bWFwX3Jlc2l6ZSgpICh3aGljaCBsZWF2ZXMgYml0cwpw
+YXN0IHRoZSBuZXcgZGVwdGggaW50YWN0IGluIHRoZSB0YWlsIHdvcmQpIG9yIHNldHRpbmcg
+YW55IG91dC1vZi1kZXB0aApiaXQgY2F1c2VzIHNiaXRtYXBfYW55X2JpdF9zZXQoKSB0byBy
+ZXR1cm4gdHJ1ZSBldmVuIHRob3VnaApzYml0bWFwX2Zvcl9lYWNoX3NldCgpIHZpc2l0cyB6
+ZXJvIGJpdHMgYW5kIHNiaXRtYXBfd2VpZ2h0KCkgaXMgemVyby4gSW4Ka3liZXIsIHRoaXMg
+ZGlzY3JlcGFuY3kgY2FuIGFsc28ga2VlcCBreWJlcl9oYXNfd29yaygpIHJldHVybmluZyB0
+cnVlIGFmdGVyCmt5YmVyX2ZsdXNoX2J1c3lfa2NxcygpIGxlYXZlcyB0aGUgZGlzcGF0Y2gg
+bGlzdCBlbXB0eS4KCk1hc2sgZWFjaCB3b3JkIHdpdGggQklUTUFQX0xBU1RfV09SRF9NQVNL
+KF9fbWFwX2RlcHRoKHNiLCBpKSkgYW5kIHJlYWQKLT53b3JkIGFuZCAtPmNsZWFyZWQgd2l0
+aCBSRUFEX09OQ0UoKSBzbyBzYml0bWFwX2FueV9iaXRfc2V0KCkgbWF0Y2hlcwp0aGUgdmlz
+aWJsZSBkZXB0aCBzZW1hbnRpY3Mgb2YgdGhlIHJlc3Qgb2YgdGhlIHNiaXRtYXAgQVBJLgoK
+Rml4ZXM6IDg4NDU5NjQyY2JhNCAoImJsay1tcTogYWJzdHJhY3QgdGFnIGFsbG9jYXRpb24g
+b3V0IGludG8gc2JpdG1hcCBsaWJyYXJ5IikKLS0tCiBsaWIvc2JpdG1hcC5jIHwgNyArKysr
+KystCiAxIGZpbGUgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpk
+aWZmIC0tZ2l0IGEvbGliL3NiaXRtYXAuYyBiL2xpYi9zYml0bWFwLmMKaW5kZXggM2VjOTVj
+OTVhZTg0Li41OGQwNzgzNzIzNjAgMTAwNjQ0Ci0tLSBhL2xpYi9zYml0bWFwLmMKKysrIGIv
+bGliL3NiaXRtYXAuYwpAQCAtNCw2ICs0LDcgQEAKICAqIENvcHlyaWdodCAoQykgMjAxMy0y
+MDE0IEplbnMgQXhib2UKICAqLwogCisjaW5jbHVkZSA8bGludXgvYml0bWFwLmg+CiAjaW5j
+bHVkZSA8bGludXgvc2NoZWQuaD4KICNpbmNsdWRlIDxsaW51eC9yYW5kb20uaD4KICNpbmNs
+dWRlIDxsaW51eC9zYml0bWFwLmg+CkBAIC0zNDAsNyArMzQxLDExIEBAIGJvb2wgc2JpdG1h
+cF9hbnlfYml0X3NldChjb25zdCBzdHJ1Y3Qgc2JpdG1hcCAqc2IpCiAJdW5zaWduZWQgaW50
+IGk7CiAKIAlmb3IgKGkgPSAwOyBpIDwgc2ItPm1hcF9ucjsgaSsrKSB7Ci0JCWlmIChzYi0+
+bWFwW2ldLndvcmQgJiB+c2ItPm1hcFtpXS5jbGVhcmVkKQorCQl1bnNpZ25lZCBsb25nIHdv
+cmQgPSBSRUFEX09OQ0Uoc2ItPm1hcFtpXS53b3JkKTsKKwkJdW5zaWduZWQgbG9uZyBjbGVh
+cmVkID0gUkVBRF9PTkNFKHNiLT5tYXBbaV0uY2xlYXJlZCk7CisJCXVuc2lnbmVkIGxvbmcg
+bWFzayA9IEJJVE1BUF9MQVNUX1dPUkRfTUFTSyhfX21hcF9kZXB0aChzYiwgaSkpOworCisJ
+CWlmICh3b3JkICYgfmNsZWFyZWQgJiBtYXNrKQogCQkJcmV0dXJuIHRydWU7CiAJfQogCXJl
+dHVybiBmYWxzZTsK
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0002-kyber-Guard-against-empty-request-list-after-kcq-flu.patch"
+Content-Disposition: attachment;
+ filename*0="0002-kyber-Guard-against-empty-request-list-after-kcq-flu.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-Fixes: 43a5182cccae ("drbd: Delayed creation of current-UUID")
-Fixes: 695d08fa94ce ("drbd: rcu_read_[un]lock() for all idr accesses that do not sleep")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-This is for the in-tree 8.4 driver and applies to for-7.5/block.
-398e6c7c2c0e ("drbd: rewrite state machine for DRBD 9 multi-peer
-clusters") in for-7.5/drbd removes w_after_conn_state_ch(); its
-replacement loop already drops the RCU lock around the mint, so the
-conflict resolution is to take the for-7.5/drbd version.
+RnJvbSAzMTBiOGQyZjhkN2NiNDFjOWNjYmNkNTY4M2NmNGVkNzFmYmQ4NTIxIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBCYXJ0IFZhbiBBc3NjaGUgPGJ2YW5hc3NjaGVAYWNt
+Lm9yZz4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAxNjowNTo0MCAtMDgwMApTdWJqZWN0OiBb
+UEFUQ0ggMi8zXSBreWJlcjogR3VhcmQgYWdhaW5zdCBlbXB0eSByZXF1ZXN0IGxpc3QgYWZ0
+ZXIga2NxIGZsdXNoCgpJbiBreWJlcl9kaXNwYXRjaF9jdXJfZG9tYWluKCksIHdoZW4ga2hk
+LT5ycXNbY3VyX2RvbWFpbl0gaXMgZW1wdHkKYW5kIHNiaXRtYXBfYW55X2JpdF9zZXQoJmto
+ZC0+a2NxX21hcFtjdXJfZG9tYWluXSkgcmV0dXJucyB0cnVlLApreWJlciBhY3F1aXJlcyBh
+IGRvbWFpbiB0b2tlbiwgZmx1c2hlcyB0aGUgYnVzeSBrY3FzIGludG8gcnFzLCBhbmQKdGhl
+biB1bmNvbmRpdGlvbmFsbHkgY2FsbHMgbGlzdF9maXJzdF9lbnRyeShycXMsIC4uLikuCgpJ
+ZiBreWJlcl9mbHVzaF9idXN5X2tjcXMoKSBsZWF2ZXMgcnFzIGVtcHR5IChmb3IgZXhhbXBs
+ZSwgaWYgYSBiaXQKaW4ga2NxX21hcCBpcyBvdXQtb2YtZGVwdGggb3IgaXRzIGNvcnJlc3Bv
+bmRpbmcga2NxIGxpc3QgaXMgZW1wdHkpLApsaXN0X2ZpcnN0X2VudHJ5KCkgZmFicmljYXRl
+cyBhIGJvZ3VzIHJlcXVlc3QgcG9pbnRlciBhdApycXMgLSBvZmZzZXRvZihzdHJ1Y3QgcmVx
+dWVzdCwgcXVldWVsaXN0KS4gS3liZXIgdGhlbiB3cml0ZXMgdGhlCmRvbWFpbiB0b2tlbiB2
+aWEgcnFfc2V0X2RvbWFpbl90b2tlbigpLCBjb3JydXB0aW5nIGtoZCwgYW5kIHJldHVybnMK
+dGhhdCBwb2ludGVyIHRvIF9fYmxrX21xX2RvX2Rpc3BhdGNoX3NjaGVkKCksIHdoaWNoIHRy
+aWdnZXJzIGEgR1BGCndoZW4gZGVyZWZlcmVuY2luZyBycS0+cS0+bXFfb3BzLgoKU3dpdGNo
+IHRvIGxpc3RfZmlyc3RfZW50cnlfb3JfbnVsbCgpIGFmdGVyIGt5YmVyX2ZsdXNoX2J1c3lf
+a2NxcygpLAp3YXJuIG9uY2Ugd2l0aCBXQVJOX09OX09OQ0UoIXJxKSwgcmVsZWFzZSB0aGUg
+YWxyZWFkeS1hY3F1aXJlZApkb21haW4gdG9rZW4gdmlhIHNiaXRtYXBfcXVldWVfY2xlYXIo
+KSBzbyB0b2tlbnMgYXJlIG5vdCBsZWFrZWQsCmFuZCByZXR1cm4gTlVMTCBpbnN0ZWFkLiBS
+ZW1vdmUgdGhlIHN0YWxlIGNvbW1lbnQgY2xhaW1pbmcgYSBzZXQKa2NxX21hcCBiaXQgYWx3
+YXlzIHlpZWxkcyBhIHJlcXVlc3QuCgpSZXBvcnRlZC1ieTogQkMgPGJlbmNvdXJpZWxAbWFp
+bC5jb20+CkNsb3NlczogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvbGludXgtYmxvY2svNThj
+YWRlNjktNDE5YS00NWJiLThhODEtMDFjMDgwZGQyNWFiQG1haWwuY29tLwpGaXhlczogYTYw
+ODg4NDVjMmJmICgiYmxvY2s6IGt5YmVyOiBtYWtlIGt5YmVyIG1vcmUgZnJpZW5kbHkgd2l0
+aCBtZXJnaW5nIikKLS0tCiBibG9jay9reWJlci1pb3NjaGVkLmMgfCA1NiArKysrKysrKysr
+KysrKysrKysrLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMjUg
+aW5zZXJ0aW9ucygrKSwgMzEgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvYmxvY2sva3li
+ZXItaW9zY2hlZC5jIGIvYmxvY2sva3liZXItaW9zY2hlZC5jCmluZGV4IDJlZTU1MmFiODEz
+NS4uNWJkNzQ1MTkyOWNhIDEwMDY0NAotLS0gYS9ibG9jay9reWJlci1pb3NjaGVkLmMKKysr
+IGIvYmxvY2sva3liZXItaW9zY2hlZC5jCkBAIC0xMCw2ICsxMCw3IEBACiAjaW5jbHVkZSA8
+bGludXgvYmxrZGV2Lmg+CiAjaW5jbHVkZSA8bGludXgvbW9kdWxlLmg+CiAjaW5jbHVkZSA8
+bGludXgvc2JpdG1hcC5oPgorI2luY2x1ZGUgPGxpbnV4L3NtcC5oPgogCiAjaW5jbHVkZSA8
+dHJhY2UvZXZlbnRzL2Jsb2NrLmg+CiAKQEAgLTc0MSw0OSArNzQyLDQyIEBAIGt5YmVyX2Rp
+c3BhdGNoX2N1cl9kb21haW4oc3RydWN0IGt5YmVyX3F1ZXVlX2RhdGEgKmtxZCwKIAkJCSAg
+c3RydWN0IGt5YmVyX2hjdHhfZGF0YSAqa2hkLAogCQkJICBzdHJ1Y3QgYmxrX21xX2h3X2N0
+eCAqaGN0eCkKIHsKLQlzdHJ1Y3QgbGlzdF9oZWFkICpycXM7CisJdW5zaWduZWQgaW50IHNj
+aGVkX2RvbWFpbiA9IGtoZC0+Y3VyX2RvbWFpbjsKKwlzdHJ1Y3QgbGlzdF9oZWFkICpycXMg
+PSAma2hkLT5ycXNbc2NoZWRfZG9tYWluXTsKIAlzdHJ1Y3QgcmVxdWVzdCAqcnE7CiAJaW50
+IG5yOwogCi0JcnFzID0gJmtoZC0+cnFzW2toZC0+Y3VyX2RvbWFpbl07Ci0KIAkvKgogCSAq
+IElmIHdlIGFscmVhZHkgaGF2ZSBhIGZsdXNoZWQgcmVxdWVzdCwgdGhlbiB3ZSBqdXN0IG5l
+ZWQgdG8gZ2V0IGEKIAkgKiB0b2tlbiBmb3IgaXQuIE90aGVyd2lzZSwgaWYgdGhlcmUgYXJl
+IHBlbmRpbmcgcmVxdWVzdHMgaW4gdGhlIGtjcXMsCiAJICogZmx1c2ggdGhlIGtjcXMsIGJ1
+dCBvbmx5IGlmIHdlIGNhbiBnZXQgYSB0b2tlbi4gSWYgbm90LCB3ZSBzaG91bGQKLQkgKiBs
+ZWF2ZSB0aGUgcmVxdWVzdHMgaW4gdGhlIGtjcXMgc28gdGhhdCB0aGV5IGNhbiBiZSBtZXJn
+ZWQuIE5vdGUgdGhhdAotCSAqIGtoZC0+bG9jayBzZXJpYWxpemVzIHRoZSBmbHVzaGVzLCBz
+byBpZiB3ZSBvYnNlcnZlZCBhbnkgYml0IHNldCBpbgotCSAqIHRoZSBrY3FfbWFwLCB3ZSB3
+aWxsIGFsd2F5cyBnZXQgYSByZXF1ZXN0LgorCSAqIGxlYXZlIHRoZSByZXF1ZXN0cyBpbiB0
+aGUga2NxcyBzbyB0aGF0IHRoZXkgY2FuIGJlIG1lcmdlZC4KIAkgKi8KIAlycSA9IGxpc3Rf
+Zmlyc3RfZW50cnlfb3JfbnVsbChycXMsIHN0cnVjdCByZXF1ZXN0LCBxdWV1ZWxpc3QpOwot
+CWlmIChycSkgewotCQluciA9IGt5YmVyX2dldF9kb21haW5fdG9rZW4oa3FkLCBraGQsIGhj
+dHgpOwotCQlpZiAobnIgPj0gMCkgewotCQkJa2hkLT5iYXRjaGluZysrOwotCQkJcnFfc2V0
+X2RvbWFpbl90b2tlbihycSwgbnIpOwotCQkJbGlzdF9kZWxfaW5pdCgmcnEtPnF1ZXVlbGlz
+dCk7Ci0JCQlyZXR1cm4gcnE7Ci0JCX0gZWxzZSB7Ci0JCQl0cmFjZV9reWJlcl90aHJvdHRs
+ZWQoa3FkLT5kZXYsCi0JCQkJCSAgICAgIGt5YmVyX2RvbWFpbl9uYW1lc1traGQtPmN1cl9k
+b21haW5dKTsKLQkJfQotCX0gZWxzZSBpZiAoc2JpdG1hcF9hbnlfYml0X3NldCgma2hkLT5r
+Y3FfbWFwW2toZC0+Y3VyX2RvbWFpbl0pKSB7Ci0JCW5yID0ga3liZXJfZ2V0X2RvbWFpbl90
+b2tlbihrcWQsIGtoZCwgaGN0eCk7Ci0JCWlmIChuciA+PSAwKSB7Ci0JCQlreWJlcl9mbHVz
+aF9idXN5X2tjcXMoa2hkLCBraGQtPmN1cl9kb21haW4sIHJxcyk7Ci0JCQlycSA9IGxpc3Rf
+Zmlyc3RfZW50cnkocnFzLCBzdHJ1Y3QgcmVxdWVzdCwgcXVldWVsaXN0KTsKLQkJCWtoZC0+
+YmF0Y2hpbmcrKzsKLQkJCXJxX3NldF9kb21haW5fdG9rZW4ocnEsIG5yKTsKLQkJCWxpc3Rf
+ZGVsX2luaXQoJnJxLT5xdWV1ZWxpc3QpOwotCQkJcmV0dXJuIHJxOwotCQl9IGVsc2Ugewot
+CQkJdHJhY2Vfa3liZXJfdGhyb3R0bGVkKGtxZC0+ZGV2LAotCQkJCQkgICAgICBreWJlcl9k
+b21haW5fbmFtZXNba2hkLT5jdXJfZG9tYWluXSk7CisJaWYgKCFycSAmJiAhc2JpdG1hcF9h
+bnlfYml0X3NldCgma2hkLT5rY3FfbWFwW3NjaGVkX2RvbWFpbl0pKQorCQlyZXR1cm4gTlVM
+TDsKKworCW5yID0ga3liZXJfZ2V0X2RvbWFpbl90b2tlbihrcWQsIGtoZCwgaGN0eCk7CisJ
+aWYgKG5yIDwgMCkgeworCQl0cmFjZV9reWJlcl90aHJvdHRsZWQoa3FkLT5kZXYsCisJCQkJ
+ICAgICAga3liZXJfZG9tYWluX25hbWVzW3NjaGVkX2RvbWFpbl0pOworCQlyZXR1cm4gTlVM
+TDsKKwl9CisKKwlpZiAoIXJxKSB7CisJCWt5YmVyX2ZsdXNoX2J1c3lfa2NxcyhraGQsIHNj
+aGVkX2RvbWFpbiwgcnFzKTsKKwkJcnEgPSBsaXN0X2ZpcnN0X2VudHJ5X29yX251bGwocnFz
+LCBzdHJ1Y3QgcmVxdWVzdCwgcXVldWVsaXN0KTsKKwkJaWYgKFdBUk5fT05fT05DRSghcnEp
+KSB7CisJCQlzYml0bWFwX3F1ZXVlX2NsZWFyKCZrcWQtPmRvbWFpbl90b2tlbnNbc2NoZWRf
+ZG9tYWluXSwKKwkJCQkJICAgIG5yLCByYXdfc21wX3Byb2Nlc3Nvcl9pZCgpKTsKKwkJCXJl
+dHVybiBOVUxMOwogCQl9CiAJfQogCi0JLyogVGhlcmUgd2VyZSBlaXRoZXIgbm8gcGVuZGlu
+ZyByZXF1ZXN0cyBvciBubyB0b2tlbnMuICovCi0JcmV0dXJuIE5VTEw7CisJa2hkLT5iYXRj
+aGluZysrOworCXJxX3NldF9kb21haW5fdG9rZW4ocnEsIG5yKTsKKwlsaXN0X2RlbF9pbml0
+KCZycS0+cXVldWVsaXN0KTsKKwlyZXR1cm4gcnE7CiB9CiAKIHN0YXRpYyBzdHJ1Y3QgcmVx
+dWVzdCAqa3liZXJfZGlzcGF0Y2hfcmVxdWVzdChzdHJ1Y3QgYmxrX21xX2h3X2N0eCAqaGN0
+eCkK
+--------------3GV3oPWAnR5PTdY2E0xPUXzI
+Content-Type: text/x-patch; charset=UTF-8;
+ name="0003-lib-sbitmap-Add-KUnit-test-for-sbitmap_any_bit_set-b.patch"
+Content-Disposition: attachment;
+ filename*0="0003-lib-sbitmap-Add-KUnit-test-for-sbitmap_any_bit_set-b.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-An attach that runs while the fence-peer handler finishes is not
-serialized with this work (attach holds adm_mutex, the worker does
-not); one that has passed its UUID check but not yet installed the
-disk still loses the new UUID. I left that alone.
+RnJvbSA1M2NhOWEzNGIxN2I0ZDY5NDgzNTYxNWFjMGVjNmNlYmMxMzk4NDU3IE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBCYXJ0IFZhbiBBc3NjaGUgPGJ2YW5hc3NjaGVAYWNt
+Lm9yZz4KRGF0ZTogU2F0LCAxOSBEZWMgMjAyNiAxNjoxMDoyOSAtMDgwMApTdWJqZWN0OiBb
+UEFUQ0ggMy8zXSBsaWIvc2JpdG1hcDogQWRkIEtVbml0IHRlc3QgZm9yIHNiaXRtYXBfYW55
+X2JpdF9zZXQoKQogYmV5b25kIGRlcHRoCgpWZXJpZnkgdGhhdCBzYml0bWFwX2FueV9iaXRf
+c2V0KCkgaWdub3JlcyBiaXRzIGF0IG9yIGJleW9uZCBzYi0+ZGVwdGgKbGVmdCBzZXQgYWZ0
+ZXIgc2hyaW5raW5nIHdpdGggc2JpdG1hcF9yZXNpemUoKSwgYW5kIGFncmVlcyB3aXRoCnNi
+aXRtYXBfZm9yX2VhY2hfc2V0KCkgd2hlbiAtPmNsZWFyZWQgbWFza3MgdGhlIG9ubHkgaW4t
+cmFuZ2Ugc2V0IGJpdAp3aGlsZSBhbiBvdXQtb2YtZGVwdGggYml0IHJlbWFpbnMgc2V0Lgot
+LS0KIGxpYi90ZXN0cy9zYml0bWFwX2t1bml0LmMgfCA0MSArKysrKysrKysrKysrKysrKysr
+KysrKysrKysrKysrKysrKysrKysKIDEgZmlsZSBjaGFuZ2VkLCA0MSBpbnNlcnRpb25zKCsp
+CgpkaWZmIC0tZ2l0IGEvbGliL3Rlc3RzL3NiaXRtYXBfa3VuaXQuYyBiL2xpYi90ZXN0cy9z
+Yml0bWFwX2t1bml0LmMKaW5kZXggZTEyY2YwMDM2ODUzLi45YmJlY2U2Mjg0ZmQgMTAwNjQ0
+Ci0tLSBhL2xpYi90ZXN0cy9zYml0bWFwX2t1bml0LmMKKysrIGIvbGliL3Rlc3RzL3NiaXRt
+YXBfa3VuaXQuYwpAQCAtMzA1LDYgKzMwNSw0NiBAQCBzdGF0aWMgdm9pZCBzYml0bWFwX3Rl
+c3RfaXRlcmF0ZV9zZXQoc3RydWN0IGt1bml0ICp0ZXN0KQogCXNiaXRtYXBfZnJlZSgmc2Ip
+OwogfQogCitzdGF0aWMgdm9pZCBzYml0bWFwX3Rlc3RfYW55X2JpdF9zZXRfYmV5b25kX2Rl
+cHRoKHN0cnVjdCBrdW5pdCAqdGVzdCkKK3sKKwlzdHJ1Y3Qgc2JpdG1hcF9pdGVyX2N0eCBj
+dHggPSB7IC50ZXN0ID0gdGVzdCB9OworCXN0cnVjdCBzYml0bWFwIHNiOworCisJLyoKKwkg
+KiBNaW1pYyBLeWJlcidzIGtjcV9tYXAgc2hhcGUgd2hlbiBoY3R4LT5ucl9jdHggPT0gMSAo
+c2hpZnQgPT0gaWxvZzIoOCkpOgorCSAqIGFmdGVyIHNldHRpbmcgYml0IDcgYW5kIHNocmlu
+a2luZyB0byBkZXB0aCAxLCBiaXQgNyBzdGF5cyBzZXQgYmV5b25kCisJICogc2IuZGVwdGgg
+aW4gbWFwWzBdLndvcmQuICBzYml0bWFwX2FueV9iaXRfc2V0KCkgbXVzdCBzdGlsbCByZXR1
+cm4KKwkgKiBmYWxzZSBzbyBpdCBhZ3JlZXMgd2l0aCBzYml0bWFwX2Zvcl9lYWNoX3NldCgp
+LgorCSAqLworCUtVTklUX0FTU0VSVF9FUSh0ZXN0LCBzYml0bWFwX2luaXRfbm9kZSgmc2Is
+IDgsIGlsb2cyKDgpLCBHRlBfS0VSTkVMLAorCQkJCQkJTlVNQV9OT19OT0RFLCBmYWxzZSwg
+ZmFsc2UpLCAwKTsKKwlzYml0bWFwX3NldF9iaXQoJnNiLCA3KTsKKwlLVU5JVF9FWFBFQ1Rf
+VFJVRSh0ZXN0LCBzYml0bWFwX2FueV9iaXRfc2V0KCZzYikpOworCisJc2JpdG1hcF9yZXNp
+emUoJnNiLCAxKTsKKwlLVU5JVF9FWFBFQ1RfRkFMU0UodGVzdCwgc2JpdG1hcF9hbnlfYml0
+X3NldCgmc2IpKTsKKwlzYml0bWFwX2Zvcl9lYWNoX3NldCgmc2IsIHNiaXRtYXBfaXRlcl9j
+b2xsZWN0LCAmY3R4KTsKKwlLVU5JVF9FWFBFQ1RfRVEodGVzdCwgY3R4Lm5yX3Zpc2l0ZWQs
+IDBVKTsKKworCS8qCisJICogVmVyaWZ5IHdvcmQgJiB+Y2xlYXJlZCAmIG1hc2s6IHNldCBh
+biBpbi1yYW5nZSBiaXQgMCwgdGhlbiBtYXNrIGl0CisJICogdmlhIHNiLm1hcFswXS5jbGVh
+cmVkIHdoaWxlIG91dC1vZi1kZXB0aCBiaXQgNyByZW1haW5zIHNldC4KKwkgKi8KKwlzYml0
+bWFwX3NldF9iaXQoJnNiLCAwKTsKKwlLVU5JVF9FWFBFQ1RfVFJVRSh0ZXN0LCBzYml0bWFw
+X2FueV9iaXRfc2V0KCZzYikpOworCXNiaXRtYXBfZGVmZXJyZWRfY2xlYXJfYml0KCZzYiwg
+MCk7CisJS1VOSVRfRVhQRUNUX0ZBTFNFKHRlc3QsIHNiaXRtYXBfYW55X2JpdF9zZXQoJnNi
+KSk7CisKKwkvKiBHcm93aW5nIGJhY2sgZXhwb3NlcyBiaXQgNyBhZ2FpbjsgYml0IDAgcmVt
+YWlucyBjbGVhcmVkLiAqLworCXNiaXRtYXBfcmVzaXplKCZzYiwgOCk7CisJS1VOSVRfRVhQ
+RUNUX1RSVUUodGVzdCwgc2JpdG1hcF9hbnlfYml0X3NldCgmc2IpKTsKKwlLVU5JVF9FWFBF
+Q1RfRVEodGVzdCwgc2JpdG1hcF93ZWlnaHQoJnNiKSwgMVUpOworCUtVTklUX0VYUEVDVF9G
+QUxTRSh0ZXN0LCBzYml0bWFwX3Rlc3RfYml0KCZzYiwgMCkpOworCUtVTklUX0VYUEVDVF9U
+UlVFKHRlc3QsIHNiaXRtYXBfdGVzdF9iaXQoJnNiLCA3KSk7CisKKwlzYml0bWFwX2ZyZWUo
+JnNiKTsKK30KKwogc3RhdGljIHZvaWQgc2JpdG1hcF90ZXN0X2ZyZWVfY2xlYXJzX2FsbG9j
+X2hpbnQoc3RydWN0IGt1bml0ICp0ZXN0KQogewogCXN0cnVjdCBzYml0bWFwIHNiOwpAQCAt
+MzY3LDYgKzQwNyw3IEBAIHN0YXRpYyBzdHJ1Y3Qga3VuaXRfY2FzZSBzYml0bWFwX3Rlc3Rf
+Y2FzZXNbXSA9IHsKIAlLVU5JVF9DQVNFKHNiaXRtYXBfdGVzdF9yZXNpemUpLAogCUtVTklU
+X0NBU0Uoc2JpdG1hcF90ZXN0X3NldF9jbGVhcl9iaXQpLAogCUtVTklUX0NBU0Uoc2JpdG1h
+cF90ZXN0X2l0ZXJhdGVfc2V0KSwKKwlLVU5JVF9DQVNFKHNiaXRtYXBfdGVzdF9hbnlfYml0
+X3NldF9iZXlvbmRfZGVwdGgpLAogCUtVTklUX0NBU0Uoc2JpdG1hcF90ZXN0X2ZyZWVfY2xl
+YXJzX2FsbG9jX2hpbnQpLAogCUtVTklUX0NBU0Uoc2JpdG1hcF90ZXN0X3F1ZXVlX2ZyZWVf
+Y2xlYXJzX3dzKSwKIAl7fQo=
 
- drivers/block/drbd/drbd_state.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/block/drbd/drbd_state.c b/drivers/block/drbd/drbd_state.c
-index f1a5d899fd54a..52b6e69c98fa3 100644
---- a/drivers/block/drbd/drbd_state.c
-+++ b/drivers/block/drbd/drbd_state.c
-@@ -2037,6 +2037,25 @@ struct after_conn_state_chg_work {
- 	struct drbd_state_change *state_change;
- };
- 
-+static void new_current_uuid_after_fencing(struct drbd_device *device)
-+{
-+	bool has_disk = false;
-+
-+	if (get_ldev_if_state(device, D_ATTACHING)) {
-+		scoped_guard(spinlock_irq, &device->resource->req_lock)
-+			has_disk = device->ldev;
-+		if (has_disk)
-+			drbd_uuid_new_current(device);
-+		put_ldev(device);
-+	}
-+	if (!has_disk) {
-+		drbd_set_ed_uuid(device, get_random_u64());
-+		drbd_warn(device,
-+			  "Lost the local disk while fencing; please tear down before attempting to re-configure.\n");
-+	}
-+	clear_bit(NEW_CUR_UUID, &device->flags);
-+}
-+
- static int w_after_conn_state_ch(struct drbd_work *w, int unused)
- {
- 	struct after_conn_state_chg_work *acscw =
-@@ -2082,10 +2101,14 @@ static int w_after_conn_state_ch(struct drbd_work *w, int unused)
- 			rcu_read_lock();
- 			idr_for_each_entry(&connection->peer_devices, peer_device, vnr) {
- 				struct drbd_device *device = peer_device->device;
--				if (test_bit(NEW_CUR_UUID, &device->flags)) {
--					drbd_uuid_new_current(device);
--					clear_bit(NEW_CUR_UUID, &device->flags);
--				}
-+
-+				if (!test_bit(NEW_CUR_UUID, &device->flags))
-+					continue;
-+				kref_get(&device->kref);
-+				rcu_read_unlock();
-+				new_current_uuid_after_fencing(device);
-+				kref_put(&device->kref, drbd_destroy_device);
-+				rcu_read_lock();
- 			}
- 			rcu_read_unlock();
- 			spin_lock_irq(&connection->resource->req_lock);
--- 
-2.53.0
-
+--------------3GV3oPWAnR5PTdY2E0xPUXzI--
