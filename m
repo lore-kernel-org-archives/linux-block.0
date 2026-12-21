@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849440;
-	b=C78G/irW4FS5y0Cd7ElQtri8zEHmT+e68mWSDKhZtplv3wtIcjOl6ApMBoRJKzSVXlLR
-	 BKfdJLL7IbzAGlkWxWOYrn+IrBzgbMnnDRDTaCywZuvHmeQ/RvCbBL6dZ/ZwKA8ugXd0I
-	 LyuQQEj4+uGdgQ9O9jBYJR6eTxpr5UETxCSsucU+W0lBRn/HUXvPG2PVMa1jqG9JghLGx
-	 ISvpGG9ct5N6aWeXsQIGQh5alA7vlPEOWpLYfl1Yd4wBFjn3HNsscLxmRQMxAIrHwVbZT
-	 baXWTpiZPxKdZ0NeNu/HHlyZ8IwajbrakhE3ZsL65cv8Dlyu/iLVFkbpO/DPNDrl4lA==
+	t=1797852799;
+	b=OaxX2q1dBBz4gIL7XmZ92oIrjAFP5Ve5nNYLLp/fA1hfR5eGPElw0u+Z52TPOXC+DpNB
+	 FAcs8YWoJmRaMe9LQM82xNriir7X/+TRFXSEJXkHHYnZBqDqv/hc3ghMm8I8JylbgEYIR
+	 XSzbriIKN7vYKTLwVa6GIux3zdQUXZE0SKsCG75UHRWBNllmkTpMMYXnRJ57ey/qSYAae
+	 sphW0NOx2wI+Z/4oCFlIAUW13c0iZgkoGAyIuyxOj9rCq2YXhKTV5E63fV55r3rdcGYdG
+	 b9Mkp8hE5twClYKYwdEdweS+nCZiaQRfM3FWfInXPhxy7VzYabvQBx16gZMQOhfNr8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TD4UfvTtNtMMGNLwJjCfpRWJu4maUg/p4GcJSU0YUpw=;
-	b=4g4u6LLqegfYl+wH5pFtrTk7W7o7FUTUwVopN4gH3eqERopuciK2GyP6qZRHPMtlIVIP
-	 gUCIPRE2uYfqCg85ihd3SrAKDdOYmcoDJqjHlHX0S+l3QWRYItR+mnbj580rOieVNWjHC
-	 RjfAw8ZfRm19GZnUKAaaJAnOOhL18rgI8pJt5EyvO28N48lmCYA3oNWu9jiP4fV9nLcfF
-	 KBOL/P851jlEy290xJwR7DILiXyCzF4uWZwLKnNlZIOeUGIeq/QYqUydc8U5ewIJrdbK3
-	 WJKGJ16mLFtAS9+xpGecsklSkvzAk41m5dp2wyje7ij1ehR+/j6EE7P1JqxHoe+d0qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852799;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=neAJzRYxuAqkSYL7RkQNVeDYp488p8DhSURu4a0mhic=;
+	b=JBlmsOzcIfMunRJTeh+6ebL1v6nfixoO5lomny1PNG1OhCH5Hd9mqW2I9kWKqV8VoU0W
+	 fmcVflgsnd0WN/7+1+9ohFum5f8hK2oLpLmEMBJxNjKpKLjogrttqke9AntNQw8TYoYEN
+	 sVnupvJzw0hXvYkJDpmK2LJTAIxvt0I2UIZTxSbuMewKIxIzuO1rm6vz+9v5KXVZGJPAi
+	 ODm6zuGAwUeF5hY3QuXw0XHilSPpp03116lB02sfWxJ3/T6yYeO8PEdLMUasDzKrL88FD
+	 kJSYU/gBesbrSoCqwmJF2/w+eFRYNvKt58B9+meB/ptaahf3vip/d9QeS0BdU2x3GVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgnOFw3v;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8959606A334
-	for <linux-block@vger.kernel.org>; Mon, 21 Dec 2026 10:37:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8959606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgnOFw3v
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71e022635e7so2149948eaf.2
-        for <linux-block@vger.kernel.org>; Mon, 21 Dec 2026 02:37:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797849439; x=1798454239; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TD4UfvTtNtMMGNLwJjCfpRWJu4maUg/p4GcJSU0YUpw=;
-        b=bgnOFw3vlj1if7qmfU6hxT0wBmoRmUppow4yBDG/uRcLOIiqrhcbe+ScbqJCZHPkiB
-         bR45SyykSNNe7095krbaCqVBeydD94+pntn3XVve3fsrHoIqYEuAWAymr3h/W5yY0fqk
-         yoCKMMq6sBteVZ6MxhqewTaoz1TTe6NGVxGqvf/ti/Iz/2MIMz8HB98HIbkyT9JswUEu
-         SSIuBi3sc/l9DGruRv48WwMFIzJSVnikBaMRBXhJEX5/BjpuUz+jdT5SmUHk2wuyLNQn
-         xJP1QhIYYgCNCR0IrEQJ8jfroeYXccOxSBinbjNGPImLFt6HkblYaiP+Krgj9ruhSWlh
-         RM0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797849439; x=1798454239;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TD4UfvTtNtMMGNLwJjCfpRWJu4maUg/p4GcJSU0YUpw=;
-        b=hft1SYw89yQVe/e+942WOLQDb46ys2bgEMpQWDIgNjE+0TqkAzXz4pmajC+7DWNFB2
-         ZXM1zycNWsqDNXHgFZwo8hCzlLVPPnf+fYn4m35DOKrgM8pYQgF+FsQbfSbVwiHSW02f
-         CLKqE8bkzsqNAQHWpKKcqtdtGRSbMqjbCOgECx9aot6o1yR3OOXu82vnMuPJmiL8GZZN
-         I/XBDYt+4hK+JMrkeNOeHyUENSGGK6i4Pg9EEB1i6VveOEHXyFRCFoadZtTYheU4oDU9
-         779y9NnELase57rv0eK5XauHxQmZsKm2Ct4dmEm2GzQYnWwKJ+mFQamCnIeY6ChEEqBt
-         7wIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoq810NDXyjbG0/H2yNZnev8TFRnQKytilYQDObwSVUKXxp/GKbto3DMra3GGRe8SOHwbxQRFUVXubuQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmFBClBCn1upga0e9bGoVjSq6lZiMomGV6GAgK6EqEVUZfaUIW
-	WSoeEDAfMJLxTKG15kvmQ6SFYnwwsMvh3NuOqp+up8kL4ZmmV406op6T
-X-Gm-Gg: AZFdTZcGe2+XC+PU3Ffl+Jykb0TmuYaNVycPNRiunR0LeiJxxdEcmMaKFZ4RCwpPe8s
-	gHnE1IVsE4ymtx14PnbSBREJro7JoPXWxdLxkwQPSosQ/AC4X3/dAiH+Q2wVEM4nr130oca62Ui
-	ib4Cx1KkpWDKc3WySClyLIVZMngcuzNw2Yo2qP7bvmgARa1Pyaw9TG2rCQwPls3sIOcY36kKhK9
-	IIGKFNvakEQW0v6YXAfk+lRzK+44uMNJkZ31k3BCzUmhNa807T5y//TPba82SOIqRK3JBO9dAWK
-	0y4N5TUmhg7YEedooc2j/8Z2i9TOF7nvX7dJ04FgKg7vcWgN7aFjd/AB+QNcw8PQNjcLYk31Bu8
-	OcsNyHsn9RBT5Q04spydkG7qv0Bw/jhi7OXZNUeFnw1O3HrKXIs7RJKVEbPY7w8yrAbvMfPoFdY
-	qZSVbINDO3wlar/GqMOFs+YAKUZ7J+8Opl4MC/Sm1Cuq6LEknspDo59sxUHVcAQk4Sog0bNhrtF
-	g9skhdfI2QasuMvHIFZibf5Gw8N8GnZUgDTQ/1qpieWhX0O91vKwzXYDA5Eu9gTEmLOAfIN5Fz2
-	bdeobIHPI6ROoTh8VsrCpoS7lhfjlXfHBKgr1si1SrbL22Puer7RvCQ6U9xgdPSUDDJRHSqogmf
-	TrtZz3OGcf76RuwElFkhWaFhbtUELd5ZCa/Z2CmZxbofO4QkNazconmju35PimcmM7cymhsmgS6
-	kWX0ptF6fiDB8WpRs=
-X-Received: by 2002:a05:6820:2d05:b0:727:f320:2109 with SMTP id 006d021491bc7-72ec99b9b52mr4935351eaf.15.1797849438687;
-        Mon, 21 Dec 2026 02:37:18 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6b8164fcsm5083548eaf.13.2026.12.21.02.37.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:37:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:37:10 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: Ferry Meng <mengferry@linux.alibaba.com>
-Cc: Shuah Khan <shuah@kernel.org>, linux-block@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests: ublk: fix kublk crash on a missing option
- argument
-Message-ID: <aykBVh5icQFRN6H_@fedora-laptop>
-References: <20261221080816.43599-1-mengferry@linux.alibaba.com>
+	dmarc=fail header.from=csu.edu.cn;
+	spf=(null) smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11964606A31A;
+	Mon, 21 Dec 2026 11:33:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11964606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.67.66.37] ) by ajax-webmail-app2
+ (Coremail) ; Mon, 21 Dec 2026 19:33:05 +0800 (GMT+08:00)
+Date: Mon, 21 Dec 2026 19:33:05 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: dlemoal@kernel.org, axboe@kernel.dk
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] block: kernel BUG in blk_mq_end_request() from concurrent
+ zero-length zone-management requests
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -99,48 +51,74 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221080816.43599-1-mengferry@linux.alibaba.com>
+Message-ID: <704fba57.d5f1.1a298606d15.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygAXwtByDilr1b2DAA--.18643W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcEAmsjytkKOAACsr
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-On Mon, Dec 21, 2026 at 04:08:16PM +0800, Ferry Meng wrote:
-> Check optind before dereferencing argv[optind]. Report only the
-> offending option to avoid passing a NULL pointer to fprintf().
-
-The fix looks good, and the ublk selftests pass with it.
-
-While you are at it, two more problems are in the same code, both from
-the same commit. Could you fix them all?
-
-1) An unknown option followed by a value is accepted silently:
-
-	kublk add -t null --queus 4
-
-returns 0 and creates a device with two queues. main() saves the pair
-as target option, but nothing checks it: null and loop have no
-->parse_cmd_line(), and the stripe and fault_inject parsers ignore
-unknown names. I'd suggest to:
-
-- fail in main() if the target has no ->parse_cmd_line() and
-  tgt_argc > 1
-
-- add a '?' case to ublk_stripe_cmd_line() and
-  ublk_fault_inject_cmd_line() which exits with failure
-
-2) '--opt=value' eats the next argument:
-
-	kublk add -t stripe --chunk_size=4096 file1 file2
-
-The '?' case always takes argv[optind] as the value, so file1 is
-dropped. If argv[optind - 1] contains '=', it can be stored alone
-without consuming the next argument; getopt_long() in the target
-parser handles that form already.
-
-Please run the whole ublk selftests with 1), since a test passing a
-stray option would start to fail.
-
-Thanks,
-Ming
-
--- 
-Ming
+SGksCgoKSSBhbSByZXBvcnRpbmcgYSBrZXJuZWwgQlVHIGluIHRoZSBnZW5lcmljIGJsb2NrIGxh
+eWVyIHJlcHJvZHVjZWQgb24KTGludXggNy4zLjEuIFdoZW4gdHdvIHRocmVhZHMgY29uY3VycmVu
+dGx5IGlzc3VlIEJMS09QRU5aT05FIGlvY3RscyBvbgp0aGUgc2FtZSB6b25lIG9mIGEgem9uZWQg
+YmxvY2sgZGV2aWNlLCB0d28gemVyby1sZW5ndGggUkVRX09QX1pPTkVfT1BFTgpiaW9zIGNhbiBi
+ZSBtZXJnZWQgaW50byBhIHNpbmdsZSByZXF1ZXN0LCBjYXVzaW5nIGJsa19tcV9lbmRfcmVxdWVz
+dCgpCnRvIHRyaWdnZXIgQlVHKCkgYXQgYmxvY2svYmxrLW1xLmM6MTE2MSB1cG9uIGNvbXBsZXRp
+b24uCgoKQW5hbHlzaXM6CkluIGJsb2NrL2Jsay16b25lZC5jLCBibGtkZXZfem9uZV9tZ210KCkg
+Y3JlYXRlcyBhIHplcm8tbGVuZ3RoIGJpbyBwZXIKem9uZSB3aXRoIGBvcCB8IFJFUV9TWU5DYCAo
+d2l0aG91dCBSRVFfTk9NRVJHRSksIGFuZApibGtkZXZfem9uZV9yZXNldF9hbGwoKSB1c2VzIHRo
+ZSBzYW1lIHBhdHRlcm4uIE1lYW53aGlsZSwgcnFfbWVyZ2VhYmxlKCkKaW4gYmxvY2svYmxrLmgg
+ZXhjbHVkZXMgUkVRX09QX0ZMVVNILCBSRVFfT1BfV1JJVEVfWkVST0VTLCBhbmQKUkVRX09QX1pP
+TkVfQVBQRU5ELCBidXQgZG9lcyBub3QgZXhjbHVkZSBvcF9pc196b25lX21nbXQoKS4gQmVjYXVz
+ZQpibGtfcnFfc2VjdG9ycyhycSkgaXMgMCBmb3IgYSB6ZXJvLWxlbmd0aCB6b25lLW1hbmFnZW1l
+bnQgcmVxdWVzdCwKYmxrX3RyeV9tZXJnZSgpIGluIGJsb2NrL2Jsay1tZXJnZS5jIHNhdGlzZmll
+cwpgYmxrX3JxX3BvcyhycSkgKyBibGtfcnFfc2VjdG9ycyhycSkgPT0gYmlvLT5iaV9pdGVyLmJp
+X3NlY3RvcmAgYW5kCmJhY2stbWVyZ2VzIHRoZSBzZWNvbmQgY29uY3VycmVudCB6ZXJvLWxlbmd0
+aCBiaW8gaW50byB0aGUgc2FtZSByZXF1ZXN0LgoKCkR1cmluZyBjb21wbGV0aW9uLCBibGtfbXFf
+ZW5kX3JlcXVlc3QoKSBjYWxscwpgYmxrX3VwZGF0ZV9yZXF1ZXN0KHJxLCBlcnJvciwgYmxrX3Jx
+X2J5dGVzKHJxKSlgIHdpdGggbnJfYnl0ZXMgPT0gMC4KSW4gYmxrX3VwZGF0ZV9yZXF1ZXN0KCks
+IHRoZSBsb29wIGNvbnN1bWVzIHRoZSBmaXJzdCB6ZXJvLWxlbmd0aCBiaW8KYW5kIHRoZW4gYnJl
+YWtzIGltbWVkaWF0ZWx5IGF0IGBpZiAoIW5yX2J5dGVzKSBicmVhaztgLCBsZWF2aW5nIHRoZQpz
+ZWNvbmQgemVyby1sZW5ndGggYmlvIG9uIHJlcS0+YmlvIGFuZCByZXR1cm5pbmcgdHJ1ZS4gVGhp
+cyBjYXVzZXMKYmxrX21xX2VuZF9yZXF1ZXN0KCkgdG8gaGl0IEJVRygpIGF0IGJsb2NrL2Jsay1t
+cS5jOjExNjEuCgoKQXMgYSBjb250cm9sIG9uIHRoZSBzYW1lIGNsZWFuIGtlcm5lbCwgZWl0aGVy
+IHJ1bm5pbmcgYSBzaW5nbGUgdGhyZWFkIG9yCnNldHRpbmcgL3N5cy9ibG9jay9yZXByb3pvbmUv
+cXVldWUvbm9tZXJnZXMgdG8gMiBhbGxvd3MgdGhlIHJlcHJvZHVjZXIKdG8gY29tcGxldGUgd2l0
+aG91dCB0cmlnZ2VyaW5nIHRoZSBCVUcuIEl0IG1heSBiZSB3b3J0aCBjaGVja2luZyB3aGV0aGVy
+Cm9wX2lzX3pvbmVfbWdtdCgpIHNob3VsZCBiZSBleGNsdWRlZCBpbiBycV9tZXJnZWFibGUoKSBh
+bmQvb3Igd2hldGhlcgp6b25lLW1hbmFnZW1lbnQgYmlvcyBzaG91bGQgY2FycnkgUkVRX05PTUVS
+R0UuCgoKVGhpcyBjYW4gYmUgcmVwcm9kdWNlZCBvbjoKSEVBRCBjb21taXQ6IDc5YTkwNzYwOWQ1
+M2Q1Y2Q2NDViNDJjMTE1NTBkMjk1ZDQzYWJmOTkKZ2l0IHRyZWU6IHN0YWJsZS9saW51eCAodGFn
+IHY3LjMuMSkKa2VybmVsIHZlcnNpb246IDcuMy4xICMxIFNNUCBQUkVFTVBUX0RZTkFNSUMgKFFF
+TVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvVnR0ZHpq
+bkIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy82aHVXd3dCMwprZXJu
+ZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcveXBlVk1BdjcKQyByZXByb2R1Y2Vy
+OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvYlFBa2FOS3YKCgpbICAgMTMuOTU1NDQxXSAtLS0t
+LS0tLS0tLS1bIGN1dCBoZXJlIF0tLS0tLS0tLS0tLS0KWyAgIDEzLjk1NTQ1NV0ga2VybmVsIEJV
+RyBhdCBibG9jay9ibGstbXEuYzoxMTYxIQpbICAgMTMuOTU1NDc0XSBPb3BzOiBpbnZhbGlkIG9w
+Y29kZTogMDAwMCBbIzFdIFNNUCBLQVNBTiBOT1BUSQpbICAgMTMuOTU4NDc1XSBDUFU6IDEgVUlE
+OiAwIFBJRDogMjMgQ29tbToga3NvZnRpcnFkLzEgTm90IHRhaW50ZWQgNy4zLjEgIzEgUFJFRU1Q
+VChsYXp5KQpbICAgMTMuOTYwMDM4XSBIYXJkd2FyZSBuYW1lOiBRRU1VIFVidW50dSAyNC4xMCBQ
+QyAoaTQ0MEZYICsgUElJWCwgMTk5NiksIEJJT1MgMS4xNi4zLWRlYmlhbi0xLjE2LjMtMiAwNC8w
+MS8yMDE0ClsgICAxMy45NjIwNDNdIFJJUDogMDAxMDpibGtfbXFfZW5kX3JlcXVlc3QrMHhjMWEv
+MHhlYTAKWyAgIDEzLjk3OTEyN10gQ2FsbCBUcmFjZToKWyAgIDEzLjk3OTY2N10gIDxUQVNLPgpb
+ICAgMTMuOTgwMTMwXSAgPyBfX3Nhbml0aXplcl9jb3ZfdHJhY2VfcGMrMHgyMC8weDUwClsgICAx
+My45ODEwMjZdICBibGtfY29tcGxldGVfcmVxcysweGIyLzB4ZjAKWyAgIDEzLjk4MTk0MF0gIGhh
+bmRsZV9zb2Z0aXJxcysweDE3Zi8weDViMApbICAgMTMuOTgyNzAxXSAgPyBfX3BmeF9ydW5fa3Nv
+ZnRpcnFkKzB4MTAvMHgxMApbICAgMTMuOTgzNTIwXSAgcnVuX2tzb2Z0aXJxZCsweDIyLzB4MzAK
+WyAgIDEzLjk4NDIxM10gIHNtcGJvb3RfdGhyZWFkX2ZuKzB4NDAxLzB4OTIwClsgICAxMy45ODQ5
+ODVdICA/IF9fcGZ4X3NtcGJvb3RfdGhyZWFkX2ZuKzB4MTAvMHgxMApbICAgMTMuOTg1ODYwXSAg
+a3RocmVhZCsweDNjMS8weDRlMApbICAgMTMuOTg2NTAxXSAgPyBfX3BmeF9rdGhyZWFkKzB4MTAv
+MHgxMApbICAgMTMuOTg3MjMxXSAgcmV0X2Zyb21fZm9yaysweDNhMS8weDdmMApbICAgMTMuOTg3
+OTQxXSAgPyBfX3BmeF9yZXRfZnJvbV9mb3JrKzB4MTAvMHgxMApbICAgMTMuOTg4NzU2XSAgPyB3
+cml0ZV9jb21wX2RhdGErMHgyOS8weDgwClsgICAxMy45ODk1NTldICA/IF9fc2FuaXRpemVyX2Nv
+dl90cmFjZV9wYysweDIwLzB4NTAKWyAgIDEzLjk5MDQ1OV0gID8gX19zd2l0Y2hfdG8rMHg3Yjkv
+MHgxMDcwClsgICAxMy45OTEyMDddICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwClsgICAxMy45
+OTE5MTddICByZXRfZnJvbV9mb3JrX2FzbSsweDFhLzB4MzAKWyAgIDEzLjk5MjY3NV0gIDwvVEFT
+Sz4KWyAgIDEzLjk5MzExOV0gTW9kdWxlcyBsaW5rZWQgaW46ClsgICAxMy45OTM3NzVdIC0tLVsg
+ZW5kIHRyYWNlIDAwMDAwMDAwMDAwMDAwMDAgXS0tLQpbICAgMTMuOTk0ODI2XSBLZXJuZWwgcGFu
+aWMgLSBub3Qgc3luY2luZzogRmF0YWwgZXhjZXB0aW9uIGluIGludGVycnVwdAoKClBsZWFzZSBs
+ZXQgbWUga25vdyBpZiB5b3UgbmVlZCBhbnkgYWRkaXRpb25hbCBpbmZvcm1hdGlvbiBvciB0ZXN0
+aW5nLgoKCkJlc3QgcmVnYXJkcywKTGluZ2NoZW4gS29uZwpDZW50cmFsIFNvdXRoIFVuaXZlcnNp
+dHkKCg==
