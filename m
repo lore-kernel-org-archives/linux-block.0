@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852799;
-	b=OaxX2q1dBBz4gIL7XmZ92oIrjAFP5Ve5nNYLLp/fA1hfR5eGPElw0u+Z52TPOXC+DpNB
-	 FAcs8YWoJmRaMe9LQM82xNriir7X/+TRFXSEJXkHHYnZBqDqv/hc3ghMm8I8JylbgEYIR
-	 XSzbriIKN7vYKTLwVa6GIux3zdQUXZE0SKsCG75UHRWBNllmkTpMMYXnRJ57ey/qSYAae
-	 sphW0NOx2wI+Z/4oCFlIAUW13c0iZgkoGAyIuyxOj9rCq2YXhKTV5E63fV55r3rdcGYdG
-	 b9Mkp8hE5twClYKYwdEdweS+nCZiaQRfM3FWfInXPhxy7VzYabvQBx16gZMQOhfNr8w==
+	t=1797853805;
+	b=vMEbAYKWI0bxKM3dTwC2QnVuNF2DeWxkPIRlq2iQl0abGaQYCqgo8wYH8nzqOM1NLJCl
+	 cWe9a2LOhI/rv758Z0EdbGEPD+iptBZSMpwi5Joe7J8vGqd5ObgWf42P38fWM8RMgy25S
+	 QEGg+/X0QDIH881B6EhehdUNQUkjbQmxlfKF3/RB1Zh3Lp6yBNTQ3act+UbE5uxRo9xHI
+	 qYIHBMW9GGbxOnJflWmTXkBrDQMZ2lVZ0rhPIGcGvno+env/vgrwc7v1GWzjcGHKqJXHt
+	 phIxVM93JcInEg4bCjq9vbb5bHT2XVQWJHv/0nQY/Dra6a/4vn4zvTOL+6c6BUkXWFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852799;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=neAJzRYxuAqkSYL7RkQNVeDYp488p8DhSURu4a0mhic=;
-	b=JBlmsOzcIfMunRJTeh+6ebL1v6nfixoO5lomny1PNG1OhCH5Hd9mqW2I9kWKqV8VoU0W
-	 fmcVflgsnd0WN/7+1+9ohFum5f8hK2oLpLmEMBJxNjKpKLjogrttqke9AntNQw8TYoYEN
-	 sVnupvJzw0hXvYkJDpmK2LJTAIxvt0I2UIZTxSbuMewKIxIzuO1rm6vz+9v5KXVZGJPAi
-	 ODm6zuGAwUeF5hY3QuXw0XHilSPpp03116lB02sfWxJ3/T6yYeO8PEdLMUasDzKrL88FD
-	 kJSYU/gBesbrSoCqwmJF2/w+eFRYNvKt58B9+meB/ptaahf3vip/d9QeS0BdU2x3GVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853805;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=4RPkMPY35fyGq8C/YEkJ6lAJwCZhcTjtcValSja6vsk=;
+	b=mIiSm3jstDgHmiRcRaRTMfHDLpCWmqWBikFhygvhf+taCq382YStzaJtpexR98aMvm0Y
+	 mgy/STwV9Bfrx1aX3Hbm32jZudCOFvaXJxjwBUnR5iWgIypaqqf3sMDBa1FuemuApaR06
+	 b1tBI+pWue2ilonB2nF59f9bUjh+HgXpYhqnnkhDZ/RXu4FTyuyNxwzRS6xW8NKUtSOl1
+	 Dj7xX2pBXDhp7uUDQ5V6GGJlQFXnT6q/MIgYeJTuNYm7S10ck0jZIAYMYCjbUosP7I4e2
+	 1vWPaGK5L/IkAaFMm3EDsfdfzDyYY/BKpvfpSJIrNtlqB4CgQwTDUrDIJB80k11G6OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=csu.edu.cn;
-	spf=(null) smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11964606A31A;
-	Mon, 21 Dec 2026 11:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11964606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.67.66.37] ) by ajax-webmail-app2
- (Coremail) ; Mon, 21 Dec 2026 19:33:05 +0800 (GMT+08:00)
-Date: Mon, 21 Dec 2026 19:33:05 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: dlemoal@kernel.org, axboe@kernel.dk
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] block: kernel BUG in blk_mq_end_request() from concurrent
- zero-length zone-management requests
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2754F606A31A;
+	Mon, 21 Dec 2026 11:50:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2754F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-03 (Coremail) with SMTP id rQCowADHU19nEilrw+OSAA--.5973S2;
+	Mon, 21 Dec 2026 19:49:59 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: Josef Bacik <josef@toxicpanda.com>
+Cc: linux-block@vger.kernel.org, nbd@other.debian.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] nbd: use refcount_set_release() /
+ refcount_inc_not_zero_acquire() for config_refs
+Date: Mon, 21 Dec 2026 11:33:28 -0000
+Message-ID: <179785280884.659214.3777342501581088215@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,74 +52,68 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <704fba57.d5f1.1a298606d15.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygAXwtByDilr1b2DAA--.18643W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcEAmsjytkKOAACsr
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+X-CM-TRANSID:rQCowADHU19nEilrw+OSAA--.5973S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZrWfCryxJw4rCrWDWry7Awb_yoW8Wr4Dpr
+	4UCF4Dt3yktFs5JrWDA3y8Wr13JasxA34xGry5G3s5Zr9xC34Syr1kKryxJFyUAr9xJFW5
+	AFZ5Wa4IyF97GFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
+	17McIj6I8E87Iv67AKxVWxJVW8Jr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
+	MxkIecxEwVAFwVW8KwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20x
+	vEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
+	14v26r4UJVWxJr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0x
+	ZFpf9x07bOjgsUUUUU=
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-SGksCgoKSSBhbSByZXBvcnRpbmcgYSBrZXJuZWwgQlVHIGluIHRoZSBnZW5lcmljIGJsb2NrIGxh
-eWVyIHJlcHJvZHVjZWQgb24KTGludXggNy4zLjEuIFdoZW4gdHdvIHRocmVhZHMgY29uY3VycmVu
-dGx5IGlzc3VlIEJMS09QRU5aT05FIGlvY3RscyBvbgp0aGUgc2FtZSB6b25lIG9mIGEgem9uZWQg
-YmxvY2sgZGV2aWNlLCB0d28gemVyby1sZW5ndGggUkVRX09QX1pPTkVfT1BFTgpiaW9zIGNhbiBi
-ZSBtZXJnZWQgaW50byBhIHNpbmdsZSByZXF1ZXN0LCBjYXVzaW5nIGJsa19tcV9lbmRfcmVxdWVz
-dCgpCnRvIHRyaWdnZXIgQlVHKCkgYXQgYmxvY2svYmxrLW1xLmM6MTE2MSB1cG9uIGNvbXBsZXRp
-b24uCgoKQW5hbHlzaXM6CkluIGJsb2NrL2Jsay16b25lZC5jLCBibGtkZXZfem9uZV9tZ210KCkg
-Y3JlYXRlcyBhIHplcm8tbGVuZ3RoIGJpbyBwZXIKem9uZSB3aXRoIGBvcCB8IFJFUV9TWU5DYCAo
-d2l0aG91dCBSRVFfTk9NRVJHRSksIGFuZApibGtkZXZfem9uZV9yZXNldF9hbGwoKSB1c2VzIHRo
-ZSBzYW1lIHBhdHRlcm4uIE1lYW53aGlsZSwgcnFfbWVyZ2VhYmxlKCkKaW4gYmxvY2svYmxrLmgg
-ZXhjbHVkZXMgUkVRX09QX0ZMVVNILCBSRVFfT1BfV1JJVEVfWkVST0VTLCBhbmQKUkVRX09QX1pP
-TkVfQVBQRU5ELCBidXQgZG9lcyBub3QgZXhjbHVkZSBvcF9pc196b25lX21nbXQoKS4gQmVjYXVz
-ZQpibGtfcnFfc2VjdG9ycyhycSkgaXMgMCBmb3IgYSB6ZXJvLWxlbmd0aCB6b25lLW1hbmFnZW1l
-bnQgcmVxdWVzdCwKYmxrX3RyeV9tZXJnZSgpIGluIGJsb2NrL2Jsay1tZXJnZS5jIHNhdGlzZmll
-cwpgYmxrX3JxX3BvcyhycSkgKyBibGtfcnFfc2VjdG9ycyhycSkgPT0gYmlvLT5iaV9pdGVyLmJp
-X3NlY3RvcmAgYW5kCmJhY2stbWVyZ2VzIHRoZSBzZWNvbmQgY29uY3VycmVudCB6ZXJvLWxlbmd0
-aCBiaW8gaW50byB0aGUgc2FtZSByZXF1ZXN0LgoKCkR1cmluZyBjb21wbGV0aW9uLCBibGtfbXFf
-ZW5kX3JlcXVlc3QoKSBjYWxscwpgYmxrX3VwZGF0ZV9yZXF1ZXN0KHJxLCBlcnJvciwgYmxrX3Jx
-X2J5dGVzKHJxKSlgIHdpdGggbnJfYnl0ZXMgPT0gMC4KSW4gYmxrX3VwZGF0ZV9yZXF1ZXN0KCks
-IHRoZSBsb29wIGNvbnN1bWVzIHRoZSBmaXJzdCB6ZXJvLWxlbmd0aCBiaW8KYW5kIHRoZW4gYnJl
-YWtzIGltbWVkaWF0ZWx5IGF0IGBpZiAoIW5yX2J5dGVzKSBicmVhaztgLCBsZWF2aW5nIHRoZQpz
-ZWNvbmQgemVyby1sZW5ndGggYmlvIG9uIHJlcS0+YmlvIGFuZCByZXR1cm5pbmcgdHJ1ZS4gVGhp
-cyBjYXVzZXMKYmxrX21xX2VuZF9yZXF1ZXN0KCkgdG8gaGl0IEJVRygpIGF0IGJsb2NrL2Jsay1t
-cS5jOjExNjEuCgoKQXMgYSBjb250cm9sIG9uIHRoZSBzYW1lIGNsZWFuIGtlcm5lbCwgZWl0aGVy
-IHJ1bm5pbmcgYSBzaW5nbGUgdGhyZWFkIG9yCnNldHRpbmcgL3N5cy9ibG9jay9yZXByb3pvbmUv
-cXVldWUvbm9tZXJnZXMgdG8gMiBhbGxvd3MgdGhlIHJlcHJvZHVjZXIKdG8gY29tcGxldGUgd2l0
-aG91dCB0cmlnZ2VyaW5nIHRoZSBCVUcuIEl0IG1heSBiZSB3b3J0aCBjaGVja2luZyB3aGV0aGVy
-Cm9wX2lzX3pvbmVfbWdtdCgpIHNob3VsZCBiZSBleGNsdWRlZCBpbiBycV9tZXJnZWFibGUoKSBh
-bmQvb3Igd2hldGhlcgp6b25lLW1hbmFnZW1lbnQgYmlvcyBzaG91bGQgY2FycnkgUkVRX05PTUVS
-R0UuCgoKVGhpcyBjYW4gYmUgcmVwcm9kdWNlZCBvbjoKSEVBRCBjb21taXQ6IDc5YTkwNzYwOWQ1
-M2Q1Y2Q2NDViNDJjMTE1NTBkMjk1ZDQzYWJmOTkKZ2l0IHRyZWU6IHN0YWJsZS9saW51eCAodGFn
-IHY3LjMuMSkKa2VybmVsIHZlcnNpb246IDcuMy4xICMxIFNNUCBQUkVFTVBUX0RZTkFNSUMgKFFF
-TVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvVnR0ZHpq
-bkIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy82aHVXd3dCMwprZXJu
-ZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcveXBlVk1BdjcKQyByZXByb2R1Y2Vy
-OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvYlFBa2FOS3YKCgpbICAgMTMuOTU1NDQxXSAtLS0t
-LS0tLS0tLS1bIGN1dCBoZXJlIF0tLS0tLS0tLS0tLS0KWyAgIDEzLjk1NTQ1NV0ga2VybmVsIEJV
-RyBhdCBibG9jay9ibGstbXEuYzoxMTYxIQpbICAgMTMuOTU1NDc0XSBPb3BzOiBpbnZhbGlkIG9w
-Y29kZTogMDAwMCBbIzFdIFNNUCBLQVNBTiBOT1BUSQpbICAgMTMuOTU4NDc1XSBDUFU6IDEgVUlE
-OiAwIFBJRDogMjMgQ29tbToga3NvZnRpcnFkLzEgTm90IHRhaW50ZWQgNy4zLjEgIzEgUFJFRU1Q
-VChsYXp5KQpbICAgMTMuOTYwMDM4XSBIYXJkd2FyZSBuYW1lOiBRRU1VIFVidW50dSAyNC4xMCBQ
-QyAoaTQ0MEZYICsgUElJWCwgMTk5NiksIEJJT1MgMS4xNi4zLWRlYmlhbi0xLjE2LjMtMiAwNC8w
-MS8yMDE0ClsgICAxMy45NjIwNDNdIFJJUDogMDAxMDpibGtfbXFfZW5kX3JlcXVlc3QrMHhjMWEv
-MHhlYTAKWyAgIDEzLjk3OTEyN10gQ2FsbCBUcmFjZToKWyAgIDEzLjk3OTY2N10gIDxUQVNLPgpb
-ICAgMTMuOTgwMTMwXSAgPyBfX3Nhbml0aXplcl9jb3ZfdHJhY2VfcGMrMHgyMC8weDUwClsgICAx
-My45ODEwMjZdICBibGtfY29tcGxldGVfcmVxcysweGIyLzB4ZjAKWyAgIDEzLjk4MTk0MF0gIGhh
-bmRsZV9zb2Z0aXJxcysweDE3Zi8weDViMApbICAgMTMuOTgyNzAxXSAgPyBfX3BmeF9ydW5fa3Nv
-ZnRpcnFkKzB4MTAvMHgxMApbICAgMTMuOTgzNTIwXSAgcnVuX2tzb2Z0aXJxZCsweDIyLzB4MzAK
-WyAgIDEzLjk4NDIxM10gIHNtcGJvb3RfdGhyZWFkX2ZuKzB4NDAxLzB4OTIwClsgICAxMy45ODQ5
-ODVdICA/IF9fcGZ4X3NtcGJvb3RfdGhyZWFkX2ZuKzB4MTAvMHgxMApbICAgMTMuOTg1ODYwXSAg
-a3RocmVhZCsweDNjMS8weDRlMApbICAgMTMuOTg2NTAxXSAgPyBfX3BmeF9rdGhyZWFkKzB4MTAv
-MHgxMApbICAgMTMuOTg3MjMxXSAgcmV0X2Zyb21fZm9yaysweDNhMS8weDdmMApbICAgMTMuOTg3
-OTQxXSAgPyBfX3BmeF9yZXRfZnJvbV9mb3JrKzB4MTAvMHgxMApbICAgMTMuOTg4NzU2XSAgPyB3
-cml0ZV9jb21wX2RhdGErMHgyOS8weDgwClsgICAxMy45ODk1NTldICA/IF9fc2FuaXRpemVyX2Nv
-dl90cmFjZV9wYysweDIwLzB4NTAKWyAgIDEzLjk5MDQ1OV0gID8gX19zd2l0Y2hfdG8rMHg3Yjkv
-MHgxMDcwClsgICAxMy45OTEyMDddICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwClsgICAxMy45
-OTE5MTddICByZXRfZnJvbV9mb3JrX2FzbSsweDFhLzB4MzAKWyAgIDEzLjk5MjY3NV0gIDwvVEFT
-Sz4KWyAgIDEzLjk5MzExOV0gTW9kdWxlcyBsaW5rZWQgaW46ClsgICAxMy45OTM3NzVdIC0tLVsg
-ZW5kIHRyYWNlIDAwMDAwMDAwMDAwMDAwMDAgXS0tLQpbICAgMTMuOTk0ODI2XSBLZXJuZWwgcGFu
-aWMgLSBub3Qgc3luY2luZzogRmF0YWwgZXhjZXB0aW9uIGluIGludGVycnVwdAoKClBsZWFzZSBs
-ZXQgbWUga25vdyBpZiB5b3UgbmVlZCBhbnkgYWRkaXRpb25hbCBpbmZvcm1hdGlvbiBvciB0ZXN0
-aW5nLgoKCkJlc3QgcmVnYXJkcywKTGluZ2NoZW4gS29uZwpDZW50cmFsIFNvdXRoIFVuaXZlcnNp
-dHkKCg==
+nbd_alloc_and_init_config() pairs smp_mb__before_atomic() with
+refcount_set(&nbd->config_refs, 1). Because refcount_set() expands to
+non-RMW atomic_set(), smp_mb__before_atomic() does not order it per
+Documentation/atomic_t.txt (it collapses to a compiler barrier on
+architectures whose __smp_mb__before_atomic() is empty).
+
+Switch to refcount_set_release() in nbd_alloc_and_init_config() and
+pair it with refcount_inc_not_zero_acquire() in nbd_get_config_unlocked().
+
+Not build- or runtime-tested on hardware (verified patch context
+against current mainline).
+
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+--- a/drivers/block/nbd.c
++++ b/drivers/block/nbd.c
+@@ -443,16 +443,8 @@
+ 
+ static struct nbd_config *nbd_get_config_unlocked(struct nbd_device *nbd)
+ {
+-	if (refcount_inc_not_zero(&nbd->config_refs)) {
+-		/*
+-		 * Add smp_mb__after_atomic to ensure that reading nbd->config_refs
+-		 * and reading nbd->config is ordered. The pair is the barrier in
+-		 * nbd_alloc_and_init_config(), avoid nbd->config_refs is set
+-		 * before nbd->config.
+-		 */
+-		smp_mb__after_atomic();
++	if (refcount_inc_not_zero_acquire(&nbd->config_refs))
+ 		return nbd->config;
+-	}
+ 
+ 	return NULL;
+ }
+@@ -1738,8 +1730,7 @@
+ 	 * So nbd_get_config_unlocked() won't see nbd->config as null after
+ 	 * refcount_inc_not_zero() succeed.
+ 	 */
+-	smp_mb__before_atomic();
+-	refcount_set(&nbd->config_refs, 1);
++	refcount_set_release(&nbd->config_refs, 1);
+ 
+ 	return 0;
+ }
+
