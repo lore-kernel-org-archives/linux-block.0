@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951413;
-	b=kiZ9CzuaFNhY673pZIsOBMZyL02wgaojXjkMBEfKmqFM8b14lNW/4QbocnbMByPVnmxq
-	 cDuWmzKq/CaPMPaWTv71PnSvnK3JPQ9tTq2FpE8I3nQ9XmYD1P8uX3W7Cx336vh1vccS9
-	 EZ56gyVv77kOz4wTekRn/uzEt2YQuE4ZpNhaeQLrXfTvG1/B/E1BTpZrIByxR0QsNGmTR
-	 I08JSjIAKC3l6XFFQN10I8ugHitvIvEI39/BZCpXbfnf2PBawptcAGJVpM23FPEWlC/mS
-	 L3dI2q79eJjAJs8hM89qolEL/46FnD9iPRffzq+vqfXEh7Z3Xtkho5tiqeq9pkA4TzQ==
+	t=1797951771;
+	b=gJfZDat6rFUUXMm0giQJVzHi2H8x9cAourz7kejFX0IrmMMEQnUbx9kroMa9gSBkPFSH
+	 qmKy6inFQw6tbNbXoLTT9UukVh7RRNXhtruwRcW8/WFJYadUtMuagGYS2/mLN6z/wm6r4
+	 6hJ+nuuHdcxphTRTWdTZ3mahnT7JuLNT3vkblcWSI8B6n/jfcHxon8rEIAFWO6UwQTI3o
+	 XAOHqhA5qaSnREQ0evFQSzM3XJwHY/cD/l7DNU8Pd4TdwHSk1BT0Ig7Sra/devOR4S10E
+	 2TE3XfCgTzxI1sjMSiw7zwi9aIh7vA4vkKhFpHif0AcBYQcPZAKnep+54catvSEdrcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DNc173ZspcCdRCAWJn8c4GcOGUZFH6JG2cT6koSkd5k=;
-	b=i6E/gySBz/NoXbRxrq43uuD+QeDplme9Pr2Bb9DP2lO9X7fi7UkJ8VYbIBn4xDpZWWVq
-	 DK5/Wi1AvRvEJrMY/nw4Ywbnduv++akMZOXyyT9y4O7m7jkMWyn7JD1qNx3xi7XthVq7U
-	 4DL/4EA9H+3Lv01XyKig8qMeMjaNUstI1b2vstOSMdE+uS5WvN/CUcBCoacQcbl3U6cyY
-	 MAVZjXS+WM2YPcO5/tX3UpQBN/fBvH2/3d1XCQi+8Q+IR9ThyXO9t7KrjpyViT5JUxaCD
-	 mDYlGXJljLhKI36Btm539prO7gVB0ZRosgYCha5KJymWhUxqxWy8TvN1ZwMiprMQAWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951771;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=;
+	b=xUMY1mCEFs3bqOD4qIVLyoDzT2hJuuzeP83RtDqvPlnrjew63wyXuwRzuYZjP9+cD3Cf
+	 dNoqK1ne6hn6GEXmel5tfUWpfdTNpWpSwRepRbVojZCLsmssGsFuzojZe9dah8nF6Mz9n
+	 CjePxcvcEtsPaV5JVaEiKmh0t4V1XmL5utUe86FYMvahwdmYWRyYn5Fa0xt8UGGele0zL
+	 4T6TFgD8KpcP8X3B2hbbCv9B/xeGmZ4hIzmFbf4bCrmdJsEGGajXc7tsqkSkd5S9RiTCf
+	 NaHMVTQ3lOj2hHo0olNrh5VIl3ED9+p++WQbGihlAJSDXzC263EfVCkmdLrK3y/Lxmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=DXZDk3t2;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+Gl2lWh;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F45606A31A
-	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 14:56:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F45606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F502606A31A;
+	Tue, 22 Dec 2026 15:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F502606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=DXZDk3t2
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jtyrb3p4kz1XLwX5;
-	Tue, 22 Dec 2026 14:56:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797951405; x=1800543406; bh=DNc173ZspcCdRCAWJn8c4GcO
-	GUZFH6JG2cT6koSkd5k=; b=DXZDk3t2HVhHrP62Fz2mpnK0KoYetJF0tTITcNiq
-	Dqn++SYuVOs6EXt3KyDfkjWLOn4Ke8ffTzFLZzkqIev6QLmyswCCwMZR16W6DKt2
-	7WmyGAZznyI06OXIJQCFSUiBm0ylmKucbSUlHej8bK4s1ag/3w5S+6C/TaTZPEVs
-	H3dCKLRKaigBtUI3Tw8Vjdb60qLamdIGz3NeH8qED3Cdj9o/lnZiKiPxcRsj+kTZ
-	F3fxcR9B+ArOwdkjAUUkCbVYNrj0FMp9moEfuw2jfIV0OxlEOIurueFHJOlTPGt3
-	CLLb3AbdKuUevcgEozLH7YvcoTY8b5wcF5rziO8431GM/g==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id P2Ps8b-JIZjn; Tue, 22 Dec 2026 14:56:45 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jtyrY1Mcfz1XLyNK;
-	Tue, 22 Dec 2026 14:56:45 +0000 (UTC)
-Message-ID: <0e039555-01a5-4148-9da9-d4edce041dd4@acm.org>
-Date: Tue, 22 Dec 2026 06:56:44 -0800
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+Gl2lWh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=; b=G+Gl2lWhqa4ZGMhcCi1724YacW
+	HbOH0+o2G4cnfgMXug9Z/XXlFSWpUgYiCekfq1YyStf9vp/1YbVM0T3b1GLapbIKRc5K9EiDY/n0o
+	C46Cf+bNiHq8o9wRLyEbFWyNZgMlrStktUmyvC0VQIm51KuGn9nHheyT6olzsYASFbosNPHlCFy+B
+	/IDO0uY3VHMuyR3bkVgcfqsiySCq6GXMuNMIqC16o2UDJb4OJp2/4oQ7TqiqWgP3qY/70QNdBVvA2
+	S03oTudKpNB2yM01VWdD4ehIb+iCAkNEGnEDqiDExURrCLYnm6lyPONoDK4iK+oUqjnqZ9gB96iSx
+	vFCgl+jw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1Nz-0000000AtbQ-2qXS;
+	Tue, 22 Dec 2026 15:02:43 +0000
+Date: Tue, 22 Dec 2026 07:02:43 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Jianyue Wu <wujianyue000@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block
+ devices for hibernation
+Message-ID: <ayqRE0ku6lXhipsu@infradead.org>
+References: <20261222121146.209419-1-wujianyue000@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -70,57 +73,14 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] block: prevent merging of zone management commands
-To: Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- linux-block@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>, Lingchen Kong <klc666@csu.edu.cn>
-References: <20261222102733.261762-1-dlemoal@kernel.org>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261222102733.261762-1-dlemoal@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222121146.209419-1-wujianyue000@gmail.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On 12/22/26 02:27, Damien Le Moal wrote:
- > Operations that can be merged is checked using the new helper
- > op_is_mergeable().
+I don't think this has any business in the block layer.  Fix the
+hibernation support to allow specifying a specific device instead of
+picking a random one, and warn when none is specified.  After a very
+long grace period we might than be able to phase out the current buggy
+auto selection.
 
-"is checked" -> "are checked".
-
- > bio_mergeable() is moved from block/blk-mq-scheduler.h into 
-block/blk.h to
-
-s/blk-mq-scheduler.h/blk-mq-sched.h/
-
- > Reported-by: Lingchen Kong <klc666@csu.edu.cn>
-
-Please add a Closes: tag for the bug report (checkpatch warns without
-it):
-
-Closes: 
-https://lore.kernel.org/linux-block/704fba57.d5f1.1a298606d15.Coremail.klc666@csu.edu.cn/
-
- > Fixes: 6c1b1da58f8c ("block: add zone open, close and finish operations")
-
-REQ_OP_ZONE_RESET (introduced in 2d253440b5af ("block: Define zoned
-block device operations") and submitted as zero-length BIOs without
-REQ_NOMERGE since 6a0cb1bc106f ("block: Implement support for zoned
-block devices")) and REQ_OP_ZONE_RESET_ALL (e84e8f066395 ("block: add
-req op to reset all zones and flag")) were also not excluded from
-rq_mergeable() before 6c1b1da58f8c. Should the Fixes: tag point to
-2d253440b5af (or 6a0cb1bc106f) instead?
-
- > + * Check if a BIO or request is mergeable based of the operation 
-code. If this
- > + * helper returns true for a BIO or a request, this does not 
-necessarilly imply
-
-Two small typos: "based of" -> "based on" and "necessarilly" ->
-"necessarily".
-
-The code changes look good to me.
-
-Thanks,
-
-Bart.
