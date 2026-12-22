@@ -1,114 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885859;
-	b=hyRsRwHmwngn86i0isjP0UIEZER8vp6X9JflzOZcFjk0PVmJhp5cn5XnznoDOB7iPZvx
-	 gy5RiRxbfqwOx+bXP9BoU3gkp+1KXQ6xCdb3aVIXp/yrRh8P2GvzR9oCHKupYUSjUszZi
-	 tKxLanIxryv0yZux8kIMacUg53WXDRme6cZ0jZ5h7sbjkVY1ME5D80pnkPjQGdX4seW39
-	 +w/215e8kBS5Qk2HalmDy2wv8JPFHRJEdT+dVy5YzzyDHLLujFX+zckVVR0Ftzxwyyxq5
-	 LhJSqCXNwg7Daec2yDW8cf3cWWJZFLYmvbLXxJ+AsorPQrpHmyn1uOfUAHuUAIDK5xQ==
+	t=1797897795;
+	b=r5IcCjWP+6X0dmkI4/HV8G80KXdQi8mHtdPK8/edUGdcCfcu+cRlkeJ+c/xRjhFvfVa7
+	 lfku/TwytjuN/o0369E2s8GzZwh3ZMDC3hfe/E87AbJA92S2tHbAJzznY7dTnk/5MfLDW
+	 5+23BCTUn1lJlAgnhPKpF6umiaiAYPv67aXRDP2RABCNKyydt8u1dzeevbmG3yUoPvEwT
+	 FGo6c1PwIKLrgnA43hFk0LdMW7FxW8dAExyK6fXa7U7m6V9XuidR1JZhfqwAzBTldgHl4
+	 2E3YcDOmdVLZkP4BKCAzo8donRXGCYdIRt8+4kJQ7VcCuMJIxYggbVVMMgo6yVd/v+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885859;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o5GmArdqu/w74z76XYpRdPOXp5yEwd46Tg7MJNJB4ng=;
-	b=27tBbXF9VNCbSew1/4mDo5BwJpkINJMqnB3QcR8/QMbrmew2+7SxngsbLlsY4mzJfaLy
-	 3C7DeCatusfQHF7kltDY54G3VxLffkmgHUSDsYO+f1Ta5GOqPQUo2/KdFxhRlGBvmQZDm
-	 sLJNsP8AAWZA/CJbWJIRzf4T0BHntF9tKeZSVuXpwSlknuoe2XyAFHa8RIHxi68uJjxGh
-	 0Q/4qfhAjtCN1txA3yPuowEYapYsd/cJAewolWHlShvO6GTZFKNeGiEpxU/pMM7BxATUb
-	 RrgiFnT2zV0S8Stgi7Nb157iMcAqMHLefBc2mBo7GR2zXJXrTQ0mcSlEITHEs1HftgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897795;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
+	b=4ewc1K0wKCXq960x0PbBF6ST9U0Oe8WarDRs0pAdqd8GTG5+0ME6wx7XXbDQLhNZv3Ej
+	 OlgsC8LEA/Pj8t7LTOmi+aO0JDpaX/YA5K/j6dwWw1z+hom0RGTzMLCQjNeYAywWPzl37
+	 +/cHX+Sp7tGQB4P2C6pbVVHsAH9q2dcfykI0Rw1GWoO5PMyFziLkmbX7QEPDmm8SnbrYo
+	 9JrzfkmCglorNBGWTbLrBDDwBp0OzpFWLGt/ubohay+eNd9eynH321Gj13T0XEWf0+zYz
+	 BrwU9PsHr86isWn1NPNy/NPMOKJmah3HJcxTcq0VgOST/NUk97gSeYEEDJQtyuIGqpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PsEwIgp5;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f094c2KQ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=YnHpQe+B;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8656606A333
-	for <linux-block@vger.kernel.org>; Mon, 21 Dec 2026 20:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8656606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D101A606A334
+	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 00:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D101A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PsEwIgp5;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f094c2KQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797885858;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o5GmArdqu/w74z76XYpRdPOXp5yEwd46Tg7MJNJB4ng=;
-	b=PsEwIgp5qtYAAR+5GVXduk02D1Zm5/XWe4UxdUTUr+27mApOweaR8IYL87SN6uZZ0eIqZi
-	mesGF85LKNVVvXZC4pnATzhir+cpZrTrjll5yRcfA+DuGZ/Nky3MNGnfkll+aAETjyer1a
-	lWcF7X3UxQp+qPr9lcjXKan+tpuvyF4=
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-5-gcZsSENlNVadSRmiUOGuRA-1; Mon, 21 Dec 2026 20:44:15 +0000
-X-MC-Unique: gcZsSENlNVadSRmiUOGuRA-1
-X-Mimecast-MFC-AGG-ID: gcZsSENlNVadSRmiUOGuRA_1797885855
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aa164ef9bso291650eec.1
-        for <linux-block@vger.kernel.org>; Mon, 21 Dec 2026 12:44:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=YnHpQe+B
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-952c36154ceso16914885a.0
+        for <linux-block@vger.kernel.org>; Mon, 21 Dec 2026 16:03:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797885855; x=1798490655; darn=vger.kernel.org;
+        d=ziepe.ca; s=google; t=1797897794; x=1798502594; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=o5GmArdqu/w74z76XYpRdPOXp5yEwd46Tg7MJNJB4ng=;
-        b=f094c2KQRewRhnpdFje/xhmv/wyEH7VacaPfcx4TMYVy9oMa9OL/yV96N1ubGR/BYJ
-         MtnkXcAwFniAfA/pO9GOua0Br19gzXAxCkExttswNGFCapFFQBZXD9tc8kY9ruSXq14o
-         FgAuZqdhGp0nL8z76SvSY6d3ZE/NXQ1lt15b1FuTLMG960XG0czieBY/z7dpHw7DDWe9
-         HxJ2oRHuNR2Rlp/C50r6mBFFLl/6uagpQM0M91V/dpU0H1LoHQrUZxoCtILViZylx259
-         74zJe1a8S5+/hUtEH6BqVHUldbae8bxCuASGM6R65xW/opOws8TvDBAdFfFdcwTvQt4a
-         RmBQ==
+        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
+        b=YnHpQe+BlDa16qDU728XeP8wDFuu4h26EPfJsLCelcdb8HUPkirxFfSt9/LOaWEbgQ
+         mmDlCcmCa1Q7KHyRAOPJegisddzEG9WLTN7TNYxylHe95Sj1IKaPK+bIlONx+T5ZyBFj
+         eRm1aGabxE8Ym6yDGyzMPR95qMFX0qG7RMCpxBsWt0BBZu3N/bwYbGH0xlSsQzdktpUO
+         qv5pOdTCPE3dhZnI/N1+OllPrtlZgx3bYweFAjvgedz0yQrvIJN8n8B1fQC0f6vV4lcu
+         Ll69c0QfWlJOyF8S6C21n+hKnh7+2XfwasiC8udXSL3ZTjgGrl2WdJaFEQ2AqINxkLgs
+         b+rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797885855; x=1798490655;
+        d=1e100.net; s=20260707; t=1797897794; x=1798502594;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=o5GmArdqu/w74z76XYpRdPOXp5yEwd46Tg7MJNJB4ng=;
-        b=IGIP+4V2z37r8st1M/qML4OGJc6av0eeUI9ug8d+3CYf05k0fCi/vvfo+Y7OffBulU
-         5eJpjHkXW0s2p1A/StEGRTfZC9mCnIWWUL1gqFNkkKeQFcKPDRPBwH6pEYaTRmPW6I+a
-         AuFq58Pw3bJOGxT+g2vPoarNv33FXaW/agA97YyKnYOJwEbNQuml69n2MykL51aNlGnE
-         wci9rOucvmVkLzzZJ3Jl2sW64P5RBA/izba59ARnvojv+vOiwns9d23gqZUQGMfF7iUg
-         bUWrq6JsxrQ63SiArgSsFZWL3++j3jbUY2r1ZpW7yfohfI4hiLtA1c3cNhnTpNDPpzta
-         H3wA==
-X-Forwarded-Encrypted: i=1; AL+hErEIJFuuycbXMM7gVsDSUs9ORqyjXwoVRutEatbc3LjQFxm6EbjX57hmb0g60FwOSsVAcvUjVIEe34F/fw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6qiH+YNEsbpaExSy8bIRZSYDGWeRRlRVc7ibc4hiGaCnVRLbe
-	plF1QSZTWesDb+bHjSIEDBsTxl4PqIdSwPB6wqLrrvsgxp9X1GLYkPah57UYeN0a+KwFUJF/uTw
-	NJK5K+EY9FW+5mKXIaVnbXihb/qlZ8lBCwC/9M9ysgZRYG2nIhddgT8kENcnYco8QuROFPik=
-X-Gm-Gg: AZFdTZdXy6OgRlmPNaF7M8C4IxR4qj2cygbLA2PQoEWFMw6ECWe47gCz1A0iE2y6GI0
-	3uTiXbFxYpRMiuJj1nzT7zEtCWYdzoEZpkE43BoQhw7TpQ3HscVByRqH9/u7EJm44V5mS7HxjBZ
-	gPAxU137hXQTXeOn3elzACn3LEDnrgfF3qziYQYZW3Ua10BEwcsQSQiwle7vW3n5FfZv39ByX3X
-	Rfkm4UBVF7/dwwdhSCHWUL8lbr/yrM7UqbIYWReegiuxm/KFVDoQM7rimHckpHAOiVCrq0WUrAj
-	NUs2GsSBuqN+ocAaHOydnmH0epsNpcnQda07vk5uupvZKQA2Qbcam/ddModcMkbAzvQvi3h9zLT
-	5P0eXTYQRq1Vu1Xlvj/er0gCQQjgZaJgoaZnnd0ovFjTdMgS10Igm0HstsZc=
-X-Received: by 2002:a05:7300:7c10:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38a9cfd8fd5mr12660070eec.30.1797885854452;
-        Mon, 21 Dec 2026 12:44:14 -0800 (PST)
-X-Received: by 2002:a05:7300:7c10:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38a9cfd8fd5mr12660029eec.30.1797885853894;
-        Mon, 21 Dec 2026 12:44:13 -0800 (PST)
-Received: from redhat.com ([2405:201:6012:7863:e8ed:cf86:c15c:eff8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm28878104eec.7.2026.12.21.12.44.10
+        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
+        b=GXXZ1vJCOZxWJk5U+udl1nk38s0npFlsk4tJ20/70PNZHAFtaZMsJV2jYJjA3l6f1c
+         Oh63FsFNBu3RGOdzHHnLlc6JYxm0FDuuM8uYbp7WZCZLW1PNonk5FDV3AK1ox0nYE9aW
+         Xv9hanj0+CrGXLdaHnQ2+jFB4/+N6thuo+Du2LGT2EvBQqOS/c1VT3t/misGcXwO+lTy
+         J+f6r8lqlNIdwVZTsjpZL7p7pHiAErNOgLMFUlPSIf//QpH5rYjcWM9rnj3h05ZaTBtl
+         sieFs5ghxrcu65SAimvL1XZZO+AtTbwTMMzBrGsxZFtHi8Gq3U8ohTMfa/ShT7mpdHab
+         ZSlA==
+X-Forwarded-Encrypted: i=1; AL+hErGvrWkYePeomYsy4wQCWRqHmHn+00ywUlI8ekBjhd9ji1Uv8lX6EllFMGcN2Qhu8Cw4qmjMOAp6QOPx/A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkz/F1QnFlb4AXNZuqnPnJoNPotYuOHHvn6x3kvu/LpHJG4hTu
+	jmS85PWkvz7xGDg2Cyz9nE8jdc8V0mbgA/crqbqOam6stYSzN82Bw7zS/YNP9Jph5hk=
+X-Gm-Gg: AZFdTZdiegbHOjWatIgNkrFul0bBGNxJd5AqnPBsN2q1WUn7ABz4mVK9/csOii5EUC2
+	TggTBfKJ8/vgV4GOZ4c1u46WGt3FXEHCdRhrJOYs55KJnSqvsI42SazhEf/8DjonyCXn1EdQaeW
+	zo/buWv3N3GU4FbfL7hIha3xneZerFcd3NYEoxdSduLYH1S6erU4vJ0lcXs/mTMwtnTrAbVej5N
+	DPq1wBztzskdNzmzNicXknyWQ60WETmq0LkXvVdYABUHJnkL8JnV6yCUhjvNGxMXI7k0tYUSj9K
+	w6j3bI6esO3PcRWVMJf9zAjym6ugdI8k5HT1881FaCKNcT7YEWz3By2UHcu3iBwtAUNvkIjb4rD
+	seKg3Aklduv0oyP5gN53cDbUEtPxpj7NIdERzMATMQ8oLxTQTsTyJF90RvjTSg8aBpx5k1OMdyM
+	rXSVtPiOWTK9ZCW35OulcGjeRe2bgD/KBywlZ802e/uVMAkGHShXae2kTblKLJeHgck4M+JdsEL
+	mmEwTTJWPTWpNNYVInkoJcEGTMQtZpmMnxJPSaGRuFQH4aMyANh5lE+G7ZRZsqsqxwObVE4WW5t
+	ObSP/K57964Wz+b5TvjtTCxzDQT7yYXJ7mVvrwjfjnDjASEJp4d83RSIHOPt9lhOA5+rGKQ5ZE0
+	K9+alRMeUrX0co+kDlPLzQ9jPT2nJiQMF+r27K9eB9UwuR239Kdq2LA==
+X-Received: by 2002:a05:620a:31a2:b0:949:68b6:db42 with SMTP id af79cd13be357-9562b3666d1mr34304385a.23.1797897793548;
+        Mon, 21 Dec 2026 16:03:13 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm666795285a.25.2026.12.21.16.03.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 12:44:13 -0800 (PST)
-Date: Tue, 22 Dec 2026 02:14:06 +0530
-From: Utkarsh Singh <utsingh@redhat.com>
-To: Ming Lei <tom.leiming@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Ming Lei <ming.lei@clyso.com>,
-	linux-block@vger.kernel.org,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Yoav Cohen <yoav@nvidia.com>, Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH V2 0/4] ublk: support logical block size bigger than
- PAGE_SIZE
-Message-ID: <aymPluwa7T45t6rN@redhat.com>
-References: <20261209044821.1293652-1-tom.leiming@gmail.com>
+        Mon, 21 Dec 2026 16:03:12 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xfnLT-00000001i2e-3hyK;
+	Mon, 21 Dec 2026 20:03:11 -0400
+Date: Mon, 21 Dec 2026 20:03:11 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Summers, Stuart" <stuart.summers@intel.com>
+Cc: "robin.murphy@arm.com" <robin.murphy@arm.com>,
+	"helgaas@kernel.org" <helgaas@kernel.org>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"Roper, Matthew D" <matthew.d.roper@intel.com>,
+	"Brost, Matthew" <matthew.brost@intel.com>,
+	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
+	"leonro@nvidia.com" <leonro@nvidia.com>,
+	"Tauro, Riana" <riana.tauro@intel.com>,
+	"Yang, Fei" <fei.yang@intel.com>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"m.szyprowski@samsung.com" <m.szyprowski@samsung.com>,
+	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
+	"lukas@wunner.de" <lukas@wunner.de>,
+	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
+	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
+	"Vijay, Anoop C" <anoop.c.vijay@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"logang@deltatee.com" <logang@deltatee.com>
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261222000311.GJ134039@ziepe.ca>
+References: <20261217184021.GA2764435@bhelgaas>
+ <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
+ <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -118,94 +121,48 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209044821.1293652-1-tom.leiming@gmail.com>
+In-Reply-To: <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
 
-On Wed, Dec 09, 2026 at 05:48:14AM +0100, Ming Lei wrote:
->From: Ming Lei <ming.lei@clyso.com>
->
->Hi Jens,
->
->The block layer has supported logical block size bigger than PAGE_SIZE
->since v6.15, up to 64K if the kernel is built with transparent hugepage,
->but ublk still rejects logical_bs_shift > PAGE_SHIFT.
+On Fri, Dec 18, 2026 at 06:11:48PM +0000, Summers, Stuart wrote:
+> On Thu, 2026-12-17 at 20:33 +0000, Robin Murphy wrote:
+> > On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
+> > > [+cc other P2PDMA and DMA mapping folks]
+> > 
+> > Thanks Bjorn.
+> > 
+> > > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> > > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
+> > > > directly,
+> > > > with no IOVA allocation or dma_capable() check. A client with a
+> > > > DMA mask
+> > > > narrower than the provider's BAR bus address is handed an address
+> > > > it cannot
+> > > > reach, and silently truncates it.
+> > > > 
+> > > > Return DMA_MAPPING_ERROR if the client can't support the address
+> > > > width
+> > > > requested.
+> > 
+> > The general principle seems sound, however I'm not sure what the
+> > current 
+> > expectations are WRT whether devices with significant DMA limitations
+> > are expected to be supported for P2P at all...
+> 
+> Yeah I think generally this should be true. Our device is a bit
+> unorthodox in that we have half of the device that supports 52-bit PA
+> and the other half that supports only 46-bit PA. We have deployments
+> planned to take advantage of both of these and we want to make sure
+> larger addresses aren't going to the 46-bit capable half.
 
-Tested the full series on x86_64 (8 CPUs, 7.4.0-rc2 based kernel with 
-THP enabled):
+It is sad that people are still making narrow width PCI devices, but I
+also think erroring out in the P2P subsystem makes sense vs passing an
+unusable dma_addr_t back.
 
-  - Patches 1-2 (rq_affinity): test_generic_19.sh PASS. Verified via
-    ftrace that with rq_affinity=2 all completions land on the
-    submitting CPU, not the queue thread's. Multi-queue stress (4 queues,
-    4 fio jobs, randrw, crc32c verify, 15s) also passed.
+Also agree that PCI spec compliant switches have to forward the full
+address without limitation, and spec compliant devices have to support
+a full 64 bit address decode on their BARs. So it is only the
+initiator that needs to be checked.
 
-  - Patches 3-4 (large block size): test_params_01.sh PASS.
-    UBLK_F_LARGE_BLOCK_SIZE advertised in features. Created a live 64K
-    logical block loop device via ublksrv and ran fio randwrite+verify
-    (64k bs, crc32c, 256M) successfully.
-
-Tested-by: Utkarsh Singh <utsingh@redhat.com>
-
->
->Patches 1-2 are Yoav's "ublk: honor rq_affinity on request completion"
->V4[1], which takes feature bit 21 and hasn't landed yet. They are
->included here so that both feature flags are allocated in order. Patch 1
->is rebased over the short completion fixes and the quiesce cancel
->change, without any change to the lines it adds or removes.
->
->Patch 3 follows the block layer limit, makes sure that max_sectors
->covers both one page and one logical block, and adds the read-only
->feature flag UBLK_F_LARGE_BLOCK_SIZE so that userspace can tell if the
->limit is followed before setting parameters.
->
->Patch 4 covers the logical block size limits in the SET_PARAMS selftest,
->and teaches 'kublk features' about the new flag.
->
->The series is on top of "ublk: fix completion of short READ/WRITE" V4.
->
->V2:
->	- include Yoav's rq_affinity patches and move
->	  UBLK_F_LARGE_BLOCK_SIZE to bit 22, since bit 21 is used by
->	  UBLK_F_SUPPORT_RQ_AFFINITY (Caleb Sander Mateos)
->	- fold the two max_sectors checks into one in patch 3 (Caleb
->	  Sander Mateos). The PAGE_SECTORS floor can't be dropped:
->	  logical_bs_shift may be as small as 9, and then max_sectors
->	  less than PAGE_SECTORS triggers the WARN_ON_ONCE() on
->	  max_hw_sectors in blk_validate_limits()
->	- cover max_sectors smaller than one page in patch 4
->
->V1: https://lore.kernel.org/linux-block/20261208102350.744321-1-tom.leiming@gmail.com/
->
->[1] https://lore.kernel.org/linux-block/20261028131829.45803-1-yoav@nvidia.com/
->
->Thanks,
->Ming
->
->Ming Lei (2):
->  ublk: allow logical block size up to BLK_MAX_BLOCK_SIZE
->  selftests: ublk: cover logical block size limits in SET_PARAMS
->
->Yoav Cohen (2):
->  ublk: honor rq_affinity on request completion
->  selftests: ublk: add rq_affinity test
->
-> drivers/block/ublk_drv.c                      | 87 +++++++++++++++----
-> include/uapi/linux/ublk_cmd.h                 | 18 ++++
-> tools/testing/selftests/ublk/Makefile         |  1 +
-> tools/testing/selftests/ublk/kublk.c          |  7 +-
-> .../testing/selftests/ublk/test_generic_19.sh | 49 +++++++++++
-> .../testing/selftests/ublk/test_params_01.sh  | 27 ++++++
-> 6 files changed, 173 insertions(+), 16 deletions(-)
-> create mode 100755 tools/testing/selftests/ublk/test_generic_19.sh
->
->
->base-commit: 537338f3ca7edc90776bd6d48cb4b38dc3da7aee
->prerequisite-patch-id: 46482a779de204cd0fe467f09e49cffcdf10364e
->prerequisite-patch-id: 5f94901c47a7222350bcb64862a84b0f1de7b966
->prerequisite-patch-id: c94841b21d9fd1e78dd4c6a1fd8fc7a74bf8dab6
->prerequisite-patch-id: 182ae5059fed7a64089dff8ea56cc6d41a466b48
->prerequisite-patch-id: 8da03edddb06ad0bcdf478c3c9dfe6eaae0566cd
->-- 
->2.56.1
->
->
+Jason
