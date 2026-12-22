@@ -1,108 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941525;
-	b=2jkSj4f/9P6uR2If3vPgjH9Nv+Uz2CQr23M8FqcbIivvnETiCbAiGow5b4f97GJvR56O
-	 LJ4efNpiA+jWSb9MM3wKRLE1S0qtoTqJ7X2Q7FVpHewc4HorvmGbfC+I4nNpjQS7GkxFp
-	 bNFeoigbTN817UMLJsdpz/4Ovs3DWgeoc/LvVdStJW+GOTf2v0zcfcBtwUiGoKE3QqlBH
-	 GGy8qpk8sW3zYRTA0DKKfOWNuUrpmdB33BNGO/KYZXD2k6O6KF8kpmXIUsm9E591A6Ots
-	 vSYh36hJCY6FhKCdlqGnMf2IQkA4mrCUv/b2JghD5IKzjHorHzVbPc3cPE81PE/VLSQ==
+	t=1797951413;
+	b=kiZ9CzuaFNhY673pZIsOBMZyL02wgaojXjkMBEfKmqFM8b14lNW/4QbocnbMByPVnmxq
+	 cDuWmzKq/CaPMPaWTv71PnSvnK3JPQ9tTq2FpE8I3nQ9XmYD1P8uX3W7Cx336vh1vccS9
+	 EZ56gyVv77kOz4wTekRn/uzEt2YQuE4ZpNhaeQLrXfTvG1/B/E1BTpZrIByxR0QsNGmTR
+	 I08JSjIAKC3l6XFFQN10I8ugHitvIvEI39/BZCpXbfnf2PBawptcAGJVpM23FPEWlC/mS
+	 L3dI2q79eJjAJs8hM89qolEL/46FnD9iPRffzq+vqfXEh7Z3Xtkho5tiqeq9pkA4TzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941525;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SPc6ZqKIpshiYt+cNEZ5SgjObKpUmZv477/TJJBDLZg=;
-	b=bFucvfIjXLkBmZQQxcrl0w1SWJmHCs8XAFF3gLVNqf9iMFVy5AckuoNTnCdSXPSn1tFI
-	 4OQoJ9EhE/CkXCOBCJmNYd9kUZGhse5IDX4tGf6736WN+66BiHch2lnPXKOCxvRnupKXX
-	 rZZByWeP3wiuJKqANIESbGzx3tnXsIl+JQK3HGyBik1D0InxIU2OCLdfo5PVwfS3q1m6Y
-	 2h0BQo17LsyctCEvjX8/NKMt9raW+tKQ98GcrfubmfJzEiReHMRZaJ20nllIkydru+Lne
-	 JGgO4Gp5DZIybZ0okdnSahZha80bjJd0f/M9Lx4LCJCNlq391y21dbBKtvPelo0cLJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DNc173ZspcCdRCAWJn8c4GcOGUZFH6JG2cT6koSkd5k=;
+	b=i6E/gySBz/NoXbRxrq43uuD+QeDplme9Pr2Bb9DP2lO9X7fi7UkJ8VYbIBn4xDpZWWVq
+	 DK5/Wi1AvRvEJrMY/nw4Ywbnduv++akMZOXyyT9y4O7m7jkMWyn7JD1qNx3xi7XthVq7U
+	 4DL/4EA9H+3Lv01XyKig8qMeMjaNUstI1b2vstOSMdE+uS5WvN/CUcBCoacQcbl3U6cyY
+	 MAVZjXS+WM2YPcO5/tX3UpQBN/fBvH2/3d1XCQi+8Q+IR9ThyXO9t7KrjpyViT5JUxaCD
+	 mDYlGXJljLhKI36Btm539prO7gVB0ZRosgYCha5KJymWhUxqxWy8TvN1ZwMiprMQAWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVqjoRZE;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=DXZDk3t2;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301B8606A339
-	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 12:12:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301B8606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F45606A31A
+	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 14:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F45606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVqjoRZE
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so331703b3a.0
-        for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 04:12:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797941524; x=1798546324; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SPc6ZqKIpshiYt+cNEZ5SgjObKpUmZv477/TJJBDLZg=;
-        b=SVqjoRZEiGuc39ke1vSae3oqi9z7rZ/WdnKEjUDJ3e4ENqonX+oTA7eISH71WTm4n9
-         uGHryd/1DF16WcvvGLMbykxiX2rGcNE1OX7IJZXSjsybj5JW004zbHk4GQ9aCuAJKepy
-         z+oV/J3aZjUTjnt5LevFwbqCs6KPrp/a7+mH5rJy2tfiXra7utnumCMVUhW7w5YFxpZB
-         JU3PjfWFOw1qAuj0wofWnw5CZaSXHqQ9V/FbZnDa4TqNTN3FwMFVrQmiVlw7IClStRu5
-         6dH9ufzxPyrlBvx9J1Ef0xKJJ72hkbUm/lXgi14zHttdQGcEmbtWp2n6KR3QGjiqsgtZ
-         XEbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797941524; x=1798546324;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SPc6ZqKIpshiYt+cNEZ5SgjObKpUmZv477/TJJBDLZg=;
-        b=MOxuzW7QIlrt7Ji/Ly7kfDlpu4DpzIuRhAGfdV1LmPv/FeujqWbVcACrwREl7UxQtz
-         OGsx+jJgug1zA031NAoN1spSNrAsGLufixTimwY+Yz0b07nL836LXXzaJNU8DCiSMNg4
-         jFhXvQ7XRymXLmRjx1yuiN3k9WILb6sGpIOu2+L16MxY2iyy2TsbSVv0Kq437oxh9zBh
-         eoWac0YyXszwHj1nil7YV/AZ4jFZ2f2ayFS0ZMPCWTlWN1Ch7X08DvfmQcu8fhKjKzmm
-         QhTLul+rHpyQiNdvfu0TlX58qLVt3uvvsao8CoWI7UPo43HloxkR1J58S2CplRPpbMGf
-         Fvtw==
-X-Forwarded-Encrypted: i=1; AL+hErGcB+8goTEHmn5c6DMZjJ4biWM4Y4jZCH6Q8GhB3qQ9lULRVnn7x8+kENY56TrSzLJbC7w6EHlFNkJLrw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1MRvh7jfk83LxWVwEDct7IICwtF7UZqpJsyGRROguElUMYswv
-	ltyoBPJ4VEb6NEhkEXZmGRGKXUp9edQhzOKANspqwHyvjSLYMzXR3SIc
-X-Gm-Gg: AZFdTZdbd0faMXdd4r1JrcnHX7jh2WJGSlmqTvVv9ocEQeYCwUV5q3oyzzU+mqWFW4t
-	xZM2vMQBwebn18gy3eIDRoyQ3zADGJTrO7gXzFtIULfp/fxP0f0CLyxKo2TQcZpfBFB/Y30RqNr
-	UxPpi1ZbZfnV0F5+xLZYsnmi4uiLfMLurmcFkyLxJJq0yu9QBIRTDYMP91D10orOx/wobYCCLW0
-	sWW2a4lDgjgJypFyHsBTg0tIexQeBwyxIlb2MwuSw9PIZn9MdAgHbdvRC3mZbsFCnkSP+M5QFgy
-	KlDhvCgaYZ7DuhJP3pnXoM2y/5lYagqtYr8xiN1hs5IdTUfLpKCo54nyQ98Vt769pPAHRyMQMW7
-	/HK60YAoUQ+A6cTXTzOwOolPTZhJBxHuakhHBQsIq9Elkfzxsai0GQMPTHJUOJqXHmVaDjGFRk+
-	6jVpKLTJ6S6Y3NXglWIcbIcKZTk2BRG2BcjV1QM19VEFUzkL6FSqeYe1yKmghfHd6cGTbWrIdE8
-	GwEm5Ut4ekESUNVJi5nLOzf3hCRGZGWPzRWpbXUt2fcKJTKpOOfW3f8V9JyRheJwWj8HS4PA3TP
-	IdtE0YGSm54kMJKm6afdDyOA0cYkroaZf5Rc5EK3/jYIbqRSUzxTeZ0ua5wcbs7Hynd6jpi6iuI
-	eXAr20ZBWPVbXbmjgyd1R
-X-Received: by 2002:a05:6a00:99e:b0:8e4:c8c5:df06 with SMTP id d2e1a72fcca58-8f274d8acc2mr1734006b3a.43.1797941524422;
-        Tue, 22 Dec 2026 04:12:04 -0800 (PST)
-Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm8288943b3a.52.2026.12.22.04.12.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:12:03 -0800 (PST)
-From: Jianyue Wu <wujianyue000@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>
-Cc: Jianyue Wu <wujianyue000@gmail.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/2] mm/swap: skip non-persistent block devices for hibernation
-Date: Tue, 22 Dec 2026 20:11:46 +0800
-Message-ID: <20261222121146.209419-3-wujianyue000@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222121146.209419-1-wujianyue000@gmail.com>
-References: <20261222121146.209419-1-wujianyue000@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=DXZDk3t2
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jtyrb3p4kz1XLwX5;
+	Tue, 22 Dec 2026 14:56:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797951405; x=1800543406; bh=DNc173ZspcCdRCAWJn8c4GcO
+	GUZFH6JG2cT6koSkd5k=; b=DXZDk3t2HVhHrP62Fz2mpnK0KoYetJF0tTITcNiq
+	Dqn++SYuVOs6EXt3KyDfkjWLOn4Ke8ffTzFLZzkqIev6QLmyswCCwMZR16W6DKt2
+	7WmyGAZznyI06OXIJQCFSUiBm0ylmKucbSUlHej8bK4s1ag/3w5S+6C/TaTZPEVs
+	H3dCKLRKaigBtUI3Tw8Vjdb60qLamdIGz3NeH8qED3Cdj9o/lnZiKiPxcRsj+kTZ
+	F3fxcR9B+ArOwdkjAUUkCbVYNrj0FMp9moEfuw2jfIV0OxlEOIurueFHJOlTPGt3
+	CLLb3AbdKuUevcgEozLH7YvcoTY8b5wcF5rziO8431GM/g==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id P2Ps8b-JIZjn; Tue, 22 Dec 2026 14:56:45 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jtyrY1Mcfz1XLyNK;
+	Tue, 22 Dec 2026 14:56:45 +0000 (UTC)
+Message-ID: <0e039555-01a5-4148-9da9-d4edce041dd4@acm.org>
+Date: Tue, 22 Dec 2026 06:56:44 -0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -112,53 +70,57 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] block: prevent merging of zone management commands
+To: Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ linux-block@vger.kernel.org
+Cc: Christoph Hellwig <hch@lst.de>, Lingchen Kong <klc666@csu.edu.cn>
+References: <20261222102733.261762-1-dlemoal@kernel.org>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261222102733.261762-1-dlemoal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-RAM-backed block devices such as zram and brd provide a valid
-struct block_device, so hibernation currently treats them as eligible
-swap targets.
+On 12/22/26 02:27, Damien Le Moal wrote:
+ > Operations that can be merged is checked using the new helper
+ > op_is_mergeable().
 
-If a non-persistent swap device is selected automatically when resume=
-is not set, or selected explicitly through resume= or
-SNAPSHOT_SET_SWAP_AREA, hibernation writes the snapshot image into RAM.
-The write can fail under memory pressure, or appear to succeed and power
-off while losing the image on power loss.
+"is checked" -> "are checked".
 
-Skip swap areas backed by bdev_non_persistent() devices in
-find_first_swap() and __find_hibernation_swap_type(). Active
-non-persistent swap devices such as zram remain usable as normal swap
-while the hibernation image is written to a persistent block swap
-device.
+ > bio_mergeable() is moved from block/blk-mq-scheduler.h into 
+block/blk.h to
 
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
----
- mm/swapfile.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+s/blk-mq-scheduler.h/blk-mq-sched.h/
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 29a53951b628..0cf40c6bae93 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -2300,7 +2300,8 @@ static int __find_hibernation_swap_type(dev_t device, sector_t offset)
- 	for (type = 0; type < nr_swapfiles; type++) {
- 		struct swap_info_struct *sis = swap_info[type];
- 
--		if (!(sis->flags & SWP_WRITEOK))
-+		if (!(sis->flags & SWP_WRITEOK) ||
-+		    (sis->bdev && bdev_non_persistent(sis->bdev)))
- 			continue;
- 
- 		if (device == sis->bdev->bd_dev) {
-@@ -2487,7 +2488,8 @@ int find_first_swap(dev_t *device)
- 	for (type = 0; type < nr_swapfiles; type++) {
- 		struct swap_info_struct *sis = swap_info[type];
- 
--		if (!(sis->flags & SWP_WRITEOK))
-+		if (!(sis->flags & SWP_WRITEOK) ||
-+		    (sis->bdev && bdev_non_persistent(sis->bdev)))
- 			continue;
- 		*device = sis->bdev->bd_dev;
- 		spin_unlock(&swap_lock);
--- 
-2.43.0
+ > Reported-by: Lingchen Kong <klc666@csu.edu.cn>
 
+Please add a Closes: tag for the bug report (checkpatch warns without
+it):
+
+Closes: 
+https://lore.kernel.org/linux-block/704fba57.d5f1.1a298606d15.Coremail.klc666@csu.edu.cn/
+
+ > Fixes: 6c1b1da58f8c ("block: add zone open, close and finish operations")
+
+REQ_OP_ZONE_RESET (introduced in 2d253440b5af ("block: Define zoned
+block device operations") and submitted as zero-length BIOs without
+REQ_NOMERGE since 6a0cb1bc106f ("block: Implement support for zoned
+block devices")) and REQ_OP_ZONE_RESET_ALL (e84e8f066395 ("block: add
+req op to reset all zones and flag")) were also not excluded from
+rq_mergeable() before 6c1b1da58f8c. Should the Fixes: tag point to
+2d253440b5af (or 6a0cb1bc106f) instead?
+
+ > + * Check if a BIO or request is mergeable based of the operation 
+code. If this
+ > + * helper returns true for a BIO or a request, this does not 
+necessarilly imply
+
+Two small typos: "based of" -> "based on" and "necessarilly" ->
+"necessarily".
+
+The code changes look good to me.
+
+Thanks,
+
+Bart.
