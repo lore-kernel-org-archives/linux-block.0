@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955313;
-	b=aG4Y9Io7tb+Gw5lYDcaiITAnaXoKxifxYKu/PUcZNok9u/18hHw75j17PtPpJvBF6xsm
-	 BQJG0Q80y4PcXa4OWOcewSgz8OJmtVFXtExlrUnowsg7Awzaa2uHV1uXxCK/b9VdnG12p
-	 291FPgZGp7Za0GF+riCe0IckAbJG4yWlAwX0ZIk0HLQqPPmdnMNlocPLw65VI8RfUn/6q
-	 c5XgWyf/VI/MyqgtGlGXmLdIG3oySul6f2BtxmzttYR4nF/XSNiWNlgful+xla/upgz7c
-	 smtwpPVoY/vBb/Br5m8QTQo0bJSeQJKpb1vjIXNwqAUxOWrMfMpEF2F2wXBTyZbreGw==
+	t=1797958468;
+	b=TdGnos2Ahc2NIfPW8ujZpre2AyV40bDpJ6Q8r2jdwn59pEwMUSC3nruk9UdgW+vZvzGA
+	 rblsq2l+gTW6Lg/iB5AoMPbPxFenlpFzF38z0IVwopR9sJr5KdhAQ7kVy+Kxlr8XnpFLv
+	 X4FumjLOzcC3/w+71xdKbXmIZRkeXfEEvmq868uaTOmegrDByDeBBA0OkvvHuFXwZyhhp
+	 IJFwk2uRFhJhz3X+5Rp8XFGhDxvbaO6OC4perq1nMxuoR5QPRGmRlp8WT3LeEJjM+mfMi
+	 2qaGGs0Uq/vUCWOmR8wn2QCtLMQW8/qWXtxUzfEvnfxXgfMs5WAFl+sbpO8EQtLxrGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955313;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:Cc:Subject:Message-Id:To:Mime-Version:
-	 X-Original-From:In-Reply-To:From:Content-Type:References:Date;
-	bh=k2/P+iGbIBA9GbBO9hRDpPbyD0pkyvtkDH/ZjeM5ZR8=;
-	b=0W3c9VrFIH0Bspcuqavf+wH8SodLocV5QjI7hQKZTIdkI/TFWqYy0vXcN1VRgxKjQU2d
-	 sAhYBmCbCFiDRcye+mFzjKSIycQIiS9vZO51cydCkC9G+gPpBXoK7Kq1xErCtlZmzcSYy
-	 ForpN25DcsOOaaPkJCPjlVWbvmfJHmiE38VZeK/GVlMVCh6KHqm67rC+I4y4yIpz7lppG
-	 C0eiz+WqpArycjP17y+gMD/v0U9w6kGgveO7CwNHkjA6dS5Y0pXfmGitVFf3n/mHvtTvk
-	 ZbeX+toMNdjvVOIaJpS6dathEgB0bmqeh8yc1Q8AN/QC08cF7BVdZlSrTcZ8BhChAzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958468;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sCeEOitqBZXEnO7U/DcXOhmJK3VS79jCQTfViVjaHVc=;
+	b=CdDlO+qSkx7TIJ1gdx/YBPoKZ43oN5E2tgOzlOzW1HYWDrrq8p3PUTkTVgTU01nsW93b
+	 7GgsLxmPNIGUO3C6IByDkBQ2Paf3FatSZdqPAWWuT7h/wGn9kB3Tj0bSDizs0eHSP0nRv
+	 xkxeWhCTXM/8iMFRrh3RRVlzgzqRai2DDpdQ0wPHsrv/tkAe3p2TgnsF0ie7bPjSjIhmr
+	 FHgIzDS0WtGXIHMDX43RamYCN2pt4o6DM5/sYiaguGSNGPgbXxeSb5qRTdgMfyCP++6Hv
+	 p9L7MSmNHUEeLCYVZLuiCqbturgKcpmGern9uPfeIhjtlXX+R0cloI5lC/M32yfIhDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="VBYr/9ju";
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZEW8Hyn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17DA606A336
-	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 16:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17DA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C508C606A31A;
+	Tue, 22 Dec 2026 16:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VBYr/9ju
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797955307; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=k2/P+iGbIBA9GbBO9hRDpPbyD0pkyvtkDH/ZjeM5ZR8=;
- b=VBYr/9julGApruDcO55wyxdIaTTja3LbIVNtxQJnVgZfiaJN7XIcZvQFpQtctHk2Dn1L03
- CUJXpuL8bRclK/UZmG603rxbI3UpMQ9vTmx7booVdGTfFpITzKef4DpPVz+bc9gh+Mqf2v
- sSGR19rhR6NkDFmc9nEyamG64XVHPm5rWn3S9JZ50nZXvPMnipZ74ZyTd/CPxgBpKkhcrn
- 34kIuXEA0quSePXrPuXDVQmj5xeOrLvI8CExd0MjKftNYmdd4iANpDOsRrhKudMZj1uUV/
- 5PdIWiCEG7Rn5nfnx+mZsvBdiiOm9KJnwWmWXrcOjcmL52CnsyaojU/W+e2Q6A==
-X-Lms-Return-Path: <lba+26b2a9ee9+dfc576+vger.kernel.org+maxing.lan@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Cc: "Jens Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, 
-	"Yu Kuai" <yukuai@fygo.io>, "Tejun Heo" <tj@kernel.org>, 
-	"Josef Bacik" <josef@bacik.io>, <linux-block@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] blk-wbt: cap wb_recent_wait() boost to wb_normal under close_io()
-Message-Id: <20261223000117.881452-1-maxing.lan@bytedance.com>
-To: "Jan Kara" <jack@suse.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZEW8Hyn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064311F000D9;
+	Tue, 22 Dec 2026 16:54:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797958468;
+	bh=sCeEOitqBZXEnO7U/DcXOhmJK3VS79jCQTfViVjaHVc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VZEW8Hynyd6WRXN2DW3lNw04q+sG6W68uhE6U3dRMQz9IulCHG9L/PV22gSGA2/aM
+	 n8c54KkdL8BG04prf8UYaxYtnn1nPQHWPyrytdfJmPVp/gqJYFI8e+hm1xNqALhmM/
+	 wsmbGQWEAUfmRc/Gdiy8Cm/kSaKM9G6dm8o2no8+ALC6C3WcygHZJx/jBnrVmmhneh
+	 AeoPvxuPU9d+8bXIsoqaVIK0dHvxTfPNCS+tsPBc/J4QHmxgufp7aYfXKF7PFFQ5T8
+	 sHJ2YSxXiV+OWJWKqwc+BcN6HKyFSiYn32vDDz3G/2+nzpdOi+Rp+7gaUwKonnXCLW
+	 DnrDEO8f38RQQ==
+Date: Tue, 22 Dec 2026 09:54:26 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Keith Busch <kbusch@meta.com>, linux-block@vger.kernel.org,
+	linux-nvme@lists.infradead.org, axboe@kernel.dk, mkp@kernel.org,
+	anuj20.g@samsung.com, cachen@purestorage.com, joshi.k@samsung.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] block: stop integrity walks at the end of the
+ payload
+Message-ID: <ayqrQnce6m6l4jVl@kbusch-mbp>
+References: <20261217162413.3308252-1-kbusch@meta.com>
+ <20261217162413.3308252-2-kbusch@meta.com>
+ <20261222071215.GA8115@lst.de>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -60,37 +60,41 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-In-Reply-To: <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-References: <20261222112038.1308046-1-maxing.lan@bytedance.com> <jcm7wiif6fanc7lm7ewnt4rolsafo2hnr6cnacyxbbozncxoer@y453ray2gkls>
-Date: Wed, 23 Dec 2026 00:01:17 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222071215.GA8115@lst.de>
 
-On Tue, Dec 22, 2026 at 12:35:50PM +0100, Jan Kara wrote:
-> This makes some sense. But I'm wondering: Are you using blk-wbt somewhere
-> in production? Because I thought it's mostly replaced by other finer
-> grained IO controllers these days... Anyway feel free to add:
->
-> Reviewed-by: Jan Kara <jack@suse.cz>
+On Tue, Dec 22, 2026 at 08:12:15AM +0100, Christoph Hellwig wrote:
+> On Thu, Dec 17, 2026 at 08:24:03AM -0800, Keith Busch wrote:
+> > From: Keith Busch <kbusch@kernel.org>
+> > 
+> > Passthrough attaches the integrity payload to the first bio only, but
+> > counting the integrity segments and mapping them for DMA walk the whole
+> > bio chain and dereference a NULL payload on a second bio. User space can
+> > build such a request with a vectored command whose buffers have
+> > different page maps, like system memory followed by p2pmem, since bio
+> > extraction stops at the pgmap change. Stop the walks at the first bio
+> > without a payload.
+> 
+> This feels like it is going the wrong way.  Either we need to limit
+> the passthrough code to a single bio for I/O with metadata, or the
+> passthrough code needs to ensure the metadata is properly attached to
+> all bios.  Otherwise we'll have to deal with special cases like this
+> everywhere.
 
-Hi Jan,
+I'm kind of okay with the first suggestion. Multi-bio passthrough with
+metadata clearly never worked before, so making this a limitation now
+won't break anyone. I'd still prefer to offer greater flexibility if we
+can reasonably accommodate it, though. Oh, and the segment counting
+function gets deleted entirely later on in this series (this was just
+for stable), so that's one less special case.
 
-Thanks for the review and the Reviewed-by!
-
-Yes, we still run blk-wbt widely on general-purpose and mixed-workload
-hosts. While cgroup io.cost and io.latency are a better fit where
-per-device cost models and per-service IO policies are actively tuned,
-maintaining those configurations across heterogeneous hardware and
-diverse workloads adds significant operational overhead.
-
-In those environments, blk-wbt remains valuable as an out-of-the-box,
-zero-configuration safety net to keep heavy background buffered
-writeback from degrading foreground synchronous read latency. That is
-also why this edge case matters in practice: under sustained buffered
-writes, wb_recent_wait() bypasses close_io() and lets async writeback
-expand to max_depth even while reads are active.
-
-Thanks,
-Xing
+I don't think we can reasonably attach passthrough metadata to multiple
+bios for a couple reasons: many nvme devices can do SGL data, but
+support only single segment metadata. We don't merge segments across
+bios, so splitting will make it impossible for them to use. But also,
+knowing how to split the metadata into different bios isn't necessarily
+straightforward for passthrough commands because the operations can be
+opaque to the driver stack, so it's not necessarily following a well
+known interval format like a read or write operation.
