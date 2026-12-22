@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905819;
-	b=OgTcucaxMpeKQ6aw/3rN8I0gfWR461i4Z0Y61vsvx1K4LuGbNzGohNSXWB14KLj6MbSH
-	 6cYEIVm7K+1riIOQumSOZCYx/6iarVkrbFzUahPPqjUPGnbYP2lJLl1i0ZLyNaarjeau5
-	 ayvSziXgjkPkItMPbeZR7FJcunEffi69Pq/vZQOl1cjOH8MLKVMPKpUCCoWfjqj6Gn7Ef
-	 g4K0MudAbNLW82RwUPx3mziduxvWhRptH2h1MH88tgLrqXhiZNOTC3RS7eji5KjYN51pN
-	 hB8Lpr3pPxW3Aswh40uwkgbpzD+B75ZtBy+LjmoRawhppTYGlAUPfdbZAErsnz8M2/g==
+	t=1797908239;
+	b=h/NR8OZxYzZjhpvpGhbRZtedq1cwjAQ1rNIqT6WaD4CqeBadDtfSoCvUau4L0WOFsKAf
+	 vztErDjoCz7VWhfv1ZLD2WFyE1jinqGOHL5YL9g6RBashVgU3QA7NJtGU8U9AfzDI8WqN
+	 nxhu2uU/bh6kvmu5yctSpndaVntKmBJ3yvKjM0UooME2gGT6+lUfT4uapN7yA6UuoFkIE
+	 62zRfV6JXyxS37Wd9DxUG5lXNaq6xqzY9OHQSZY+SoJlWYrJ2MtcT2p1WAYx42gwE+Pqp
+	 Zq3v+d3nMNtgmnxbXzRS4lumUToyO+Vz0FU14O5+OGTHD/IJLr+JSwIGVbtg6EcmBTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905819;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4R4C73T5v4oWSz0gEzOM1eBHEvDKKw3oD18W+q95m00=;
-	b=QzytU+yGzw/vvn1G+1wTqwdiG+45GhvDTkP6LJKiyh7Yck045l0KMogi2Gs4ru+EkUav
-	 17sUADg8NKo1cmvuYL8yla/3E6TulEozsJhl7HRjzHOL1riQQK0o1oxNx8fvHpAP/bvyq
-	 wRmqFw67e8p13LY7PzttLQEpQI5DhPGPRW1XD5xySpvYGK/er7Wzf4H/O8voc4ryRp6vE
-	 MS4EwLDlfcz+JvT2JWF7164WlT94O6JhILidOKjATh2bLWIm0qCxJdYHM+i7hHApJS2cg
-	 S5GSm1C1O8d572xowNSvLTpzLU/TyuFmANoI1MN9dwh72q62cfO8NKOGWwcY53F0Djw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908239;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
+	b=NuSr4MxSu+ZCxZfIqTapuW3ExfOtOCzinV/NDLAnxx9GjuMX7/0biuUvaxfrB8T82Odw
+	 VlsCa6r46lVL6DTFXy5gcDszFG6QfX9QwatTq+98UPvCtvqGQQkwMEF+DS2mLMv1zUvv3
+	 qS1vze7Y1ik8FnCDL95vBmw5mOkxdbhj7XYuVmaFro6yp5tvN3TfDspiexFBghabqjbaY
+	 eUfBwJt9APPTJ9OJyU+kwR3L9WGDhZ9LwgQJBm2jKqhEeVhkmaKPuokfRnUXKIt/7AwFG
+	 w0tFdEnZWZA6dBMICbE1riE8wLNUHhrQxHxo94LNXFNitfP+XsWS7VJPYTtfwI4O3vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTrYa+78;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="O+/6p9S8";
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0A3606A31A;
-	Tue, 22 Dec 2026 02:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80391606A333
+	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 02:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80391606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTrYa+78
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC2A1F000D9;
-	Tue, 22 Dec 2026 02:16:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797905819;
-	bh=4R4C73T5v4oWSz0gEzOM1eBHEvDKKw3oD18W+q95m00=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=XTrYa+78Ucrr6jjEInNXN9do392ZHVOW1UbTgv9Ql6Otn4vkVszk4dl0fnzyb+NcU
-	 0A+GkcXQEGXy9HNXn8qlQkUup22E4aXDBVe3ZXLCZInE4Pn39bZ9WNhGOpngy42yZp
-	 WrTDeEaFnl6d8wcWHETaFOwXY00oHCCvtT/pSIphyTpVe9LF+568zL2Jnla2qbEch4
-	 +H3x8bDZkbpLgKwb8LeAhMFUsGGe23SMIHRzSTRiw/fBo+hGY4nSurXPKlMxW8iUQG
-	 BvD/LiW+N6E9QQqmK22gFug3XoPBEvzZ5zKzah/gmH1h5vnyk9N1WtOqKrtTgEahC7
-	 sImXOfqK5iJwA==
-Message-ID: <4d077789-ccc2-4f87-b0be-a527aa57ab0f@kernel.org>
-Date: Tue, 22 Dec 2026 11:16:56 +0900
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=O+/6p9S8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797908231; bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
+	h=From:To:Cc:Subject:Date;
+	b=O+/6p9S8c/QOGf9jbF3auiIZ/x7xHHBlUt1FciU4N+68NUhGL1wsWRn0r5nGFk3F3
+	 xi7RlYuJwnFbGrGl9JYa1p0hr7mpk+ihpaq7kk9BooZaycCBlgD0/QlyV6siELU8nh
+	 5tNNlVyhc/dGzbm1bG1UErslQ0mzAa5faEecOyl4=
+Received: from server36.. ([2001:da8:b000:6213:5e7c:5217:a5c:3fbf])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id E489307A; Tue, 22 Dec 2026 10:57:08 +0800
+X-QQ-mid: xmsmtpt1797908228txqlf9ovr
+Message-ID: <tencent_CE30CAB98F2FBBFE2D38F4F37D9EB80D940A@qq.com>
+X-QQ-XMAILINFO: NirymN0fup0HOVHSkGtfibbldaE6LGBLM3KTKruWmcZIi+t/lImBoQ/HJSKQfJ
+	 Wf9SF/wrK1jPkxJkXBr2GFP1ASmNOe5ca1EA6JkvA7SasD9oIGY/XvywRf2LPGBvYBPqQNNCO2aG
+	 VU51FwnUk0fWsNE7x2n17LA8XH9fcx9zh23nT3cth6KRg6q3H4IrkdDmzqt/EhkV5b834J57pu5C
+	 nXZksddO3/9p2/AQVAYw4EVmEa46dBc74wUXHCvR1P6eUi3eczStGLw55tH8CMTrRE/NRlbrIRs9
+	 SO/BFjG4d88rQoiQJRboHzygxgmrz9XQro/IPjGs/go3v6ubEFG4IKLO9kQWMrhDgGTkBF1sBucr
+	 YuxeBwvxZxMoEF8j3GQG3dJTuMtPoCiW1l+jWn7AINq87b/OWCUGX5QqJSIsAXeyEC97c05B7GgV
+	 /p7vNk0kiALUbB+zYWf3R4amnUkLg2xZZL5ItNIrtrdHEje21Bml8VRT14EpXmwmJVEVvENzrlzp
+	 nyoglzeA5wMLT02Y4oAlS+fwyacYDm5FI5zpSb2EhocxorI6V3yBBlAQWwEWE6d9EDDbsXmUvVTL
+	 cZsfgtTYzdBUQhwbbBC3eH9Bt+H54Pn46oW1eGiBQEneswqexIIMnq4NcpyDIwhKtrBzl8acGc3z
+	 vJLBNLLjXMySlI27+lg8qMg5BBSRKB3/s7wbm3rqTGDeSjbHPAywnTz0m8s5Y2gKERwDq8iWOttu
+	 yLUiTspJ06Q31WhcSoWdHT7fa7clazlaCu5tTSz3p6imC9m+KRhVh8G1gCEKUml2OWwaUWHcqiOu
+	 hJvaQvWmWVB67PYpJFhydPC+7fiCvjM7YPlYnNOIyv0uaofsPRiDb+4x9V4NJwY0Xm8QAWnOpwhP
+	 4reUrhD67B1zO/dvnJ61ljBU2XVCx7vv3NgEKpqTyKpmeylqNe1FS4JpnvrdfRqU+E0H9GkAQRee
+	 mtl5LPWkbWcfQ9ec9i8O3newiRe7lNUEjVHJPRG/OOEs2oc3Jp3ghGoyKJGOCPMF2KaPw9rqdjfJ
+	 puBtxgOadFLYmrZgWynhkaa5BvdqctYBhLROJR/6OklEpxMRkVTxs+e2Szs4PPGZgamHUjvJQ3Op
+	 1ZSPD+
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Syh-Xiong <1850029304@qq.com>
+To: philipp.reisner@linbit.com,
+	lars.ellenberg@linbit.com,
+	christoph.boehmwalder@linbit.com,
+	axboe@kernel.dk
+Cc: drbd-dev@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] drbd: fix net_conf TOCTOU and use-after-free in maybe_pull_ahead()
+Date: Tue, 22 Dec 2026 10:57:06 +0800
+X-OQ-MSGID: <20261222025706.801626-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,65 +81,175 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] block: handle zone write plug errors when the bio
- fails
-From: Damien Le Moal <dlemoal@kernel.org>
-To: Miroslav Cimerman <mc@raidlab.org>, Jens Axboe <axboe@kernel.dk>
-Cc: "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>,
- Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222005327.375214-1-mc@raidlab.org>
- <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
-Content-Language: en-US
-Organization: Western Digital Research
-In-Reply-To: <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/22/26 10:44, Damien Le Moal wrote:
->>  /*
->>   * Set a zone write plug write pointer offset to the specified value.
->>   * This aborts all plugged BIOs, which is fine as this function is called for
->> @@ -1687,7 +1699,15 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
->>  		goto queue_bio;
->>  
->>  	if (!blk_zone_wplug_prepare_bio(zwplug, bio)) {
->> +		/*
->> +		 * The BIO may end late, after a recovery of the write pointer.
->> +		 * Handle the failure now. The BIO did not plug the zone, so
->> +		 * detach it from the zone write plug.
->> +		 */
->> +		disk_mark_zone_wplug_need_wp_update(zwplug);
-> 
-> Why the abort? The BIOs already plugged are *before* the newly received one
-> being handled. So I do not see why everything already plugged needs to be
-> aborted. The original code was actually doing an abort in
-> blk_zone_write_plug_bio_endio() but that function is used for BIOs that were
-> issued too, and in that case abort is needed. But it should not be needed for a
-> BIO that has not been issued yet.
-> 
-> Marking the zone as needing a wp update is fine I think as that will force the
-> user to do recovery to correct its view of the wp.
+maybe_pull_ahead() obtains connection->net_conf via rcu_dereference(),
+reads on_congestion, then drops the RCU read lock before continuing.
+The remaining net_conf fields, cong_fill and cong_extents, are
+dereferenced later, after get_ldev_if_state(), while nc is no longer
+protected by RCU.
 
-Note that marking the zone write plug as needing an update here will actually
-also fail *all* plugged BIOs since blk_zone_wplug_prepare_bio() checks that
-flag. So that is not great either since that would fail all these plugged BIOs
-that would likely be just fine otherwise. Though I like the idea of processing
-the failure directly here as that avoids the already existing abort.
+Configuration updates (drbd_nl_chg_net_opts_doit(),
+drbd_nl_connect_doit(), receive_protocol(), receive_SyncParam() and
+w_after_conn_state_ch()) replace connection->net_conf with
+rcu_assign_pointer() and free the old object after the RCU grace period
+(kvfree_rcu_mightsleep() or synchronize_rcu() + kfree()).  Once
+maybe_pull_ahead() calls rcu_read_unlock(), that grace period can
+complete and the old net_conf may be reclaimed before it is used again,
+resulting in a slab-use-after-free.  Even without reclamation, the
+congestion decision can mix fields from different net_conf versions.
 
-Since you are able to recreate this issue, can you see if simply clearing the
-plugging flag and doing the zone write plug put is enough?
+There is also a check-then-use TOCTOU window: the congestion policy
+checked via on_congestion, the thresholds used for the decision, and
+the resulting state transition are not serialized against net_conf
+replacement.  A concurrent configuration update can disable the
+configured policy (for example, switching on_congestion to OC_BLOCK)
+or change the thresholds after maybe_pull_ahead() has checked them,
+yet the stale snapshot is still used to call start_new_tl_epoch() and
+_drbd_set_state(C_AHEAD/C_DISCONNECTING).
 
-> 
->> +		bio_clear_flag(bio, BIO_ZONE_WRITE_PLUGGING);
->>  		spin_unlock_irqrestore(&zwplug->lock, flags);
->> +		disk_put_zone_wplug(zwplug);
->>  		bio_io_error(bio);
->>  		return true;
->>  	}
+Fix both issues:
 
+- Snapshot on_congestion, cong_fill and cong_extents while still inside
+  the RCU read-side critical section and use only those local copies
+  afterwards.  This prevents any dereference of nc after
+  rcu_read_unlock() and keeps all decision inputs consistent with a
+  single net_conf version.
 
+- Replace connection->net_conf under connection->resource->req_lock at
+  all net_conf update sites.  maybe_pull_ahead() is called with req_lock
+  held and keeps it until _drbd_set_state() has completed, so the
+  configuration cannot change between the check and the action: a
+  concurrent update either happens before this call sees the pointer or
+  waits until the state transition is finished.  This closes the
+  check-then-use window and makes the policy decision and state change
+  atomic with respect to configuration updates.
+
+The new lock order is existing mutexes -> req_lock; no code path takes
+conf_update or data.mutex while holding req_lock.
+
+Fixes: 607f25e56ee0 ("drbd: fix drbd epoch write count for ahead/behind mode")
+
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+ drivers/block/drbd/drbd_nl.c       |  4 ++++
+ drivers/block/drbd/drbd_receiver.c |  4 ++++
+ drivers/block/drbd/drbd_req.c      | 18 ++++++++++++------
+ drivers/block/drbd/drbd_state.c    |  2 ++
+ 4 files changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index 6f5d059394b3..88468615bf2a 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -2515,7 +2515,9 @@ int drbd_nl_chg_net_opts_doit(struct sk_buff *skb, struct genl_info *info)
+ 	if (retcode != NO_ERROR)
+ 		goto fail;
+ 
++	spin_lock_irq(&connection->resource->req_lock);
+ 	rcu_assign_pointer(connection->net_conf, new_net_conf);
++	spin_unlock_irq(&connection->resource->req_lock);
+ 
+ 	if (!rsr) {
+ 		crypto_free_shash(connection->csums_tfm);
+@@ -2677,7 +2679,9 @@ int drbd_nl_connect_doit(struct sk_buff *skb, struct genl_info *info)
+ 		mutex_unlock(&adm_ctx->resource->conf_update);
+ 		goto fail;
+ 	}
++	spin_lock_irq(&connection->resource->req_lock);
+ 	rcu_assign_pointer(connection->net_conf, new_net_conf);
++	spin_unlock_irq(&connection->resource->req_lock);
+ 
+ 	conn_free_crypto(connection);
+ 	connection->cram_hmac_tfm = crypto.cram_hmac_tfm;
+diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
+index 3799b8dece37..b0291f321e64 100644
+--- a/drivers/block/drbd/drbd_receiver.c
++++ b/drivers/block/drbd/drbd_receiver.c
+@@ -3567,7 +3567,9 @@ static int receive_protocol(struct drbd_connection *connection, struct packet_in
+ 	new_net_conf->after_sb_2p = convert_after_sb(p_after_sb_2p);
+ 	new_net_conf->two_primaries = p_two_primaries;
+ 
++	spin_lock_irq(&connection->resource->req_lock);
+ 	rcu_assign_pointer(connection->net_conf, new_net_conf);
++	spin_unlock_irq(&connection->resource->req_lock);
+ 	mutex_unlock(&connection->resource->conf_update);
+ 	mutex_unlock(&connection->data.mutex);
+ 
+@@ -3819,7 +3821,9 @@ static int receive_SyncParam(struct drbd_connection *connection, struct packet_i
+ 				peer_device->connection->csums_tfm = csums_tfm;
+ 				drbd_info(device, "using csums-alg: \"%s\"\n", p->csums_alg);
+ 			}
++			spin_lock_irq(&connection->resource->req_lock);
+ 			rcu_assign_pointer(connection->net_conf, new_net_conf);
++			spin_unlock_irq(&connection->resource->req_lock);
+ 		}
+ 	}
+ 
+diff --git a/drivers/block/drbd/drbd_req.c b/drivers/block/drbd/drbd_req.c
+index 70f75ef07945..327396bb8f9f 100644
+--- a/drivers/block/drbd/drbd_req.c
++++ b/drivers/block/drbd/drbd_req.c
+@@ -987,11 +987,17 @@ static void maybe_pull_ahead(struct drbd_device *device)
+ 	struct drbd_connection *connection = first_peer_device(device)->connection;
+ 	struct net_conf *nc;
+ 	bool congested = false;
+-	enum drbd_on_congestion on_congestion;
++	enum drbd_on_congestion on_congestion = OC_BLOCK;
++	u32 cong_fill = 0;
++	u32 cong_extents = 0;
+ 
+ 	rcu_read_lock();
+ 	nc = rcu_dereference(connection->net_conf);
+-	on_congestion = nc ? nc->on_congestion : OC_BLOCK;
++	if (nc) {
++		on_congestion = nc->on_congestion;
++		cong_fill = nc->cong_fill;
++		cong_extents = nc->cong_extents;
++	}
+ 	rcu_read_unlock();
+ 	if (on_congestion == OC_BLOCK ||
+ 	    connection->agreed_pro_version < 96)
+@@ -1007,13 +1013,13 @@ static void maybe_pull_ahead(struct drbd_device *device)
+ 	if (!get_ldev_if_state(device, D_UP_TO_DATE))
+ 		return;
+ 
+-	if (nc->cong_fill &&
+-	    atomic_read(&device->ap_in_flight) >= nc->cong_fill) {
++	if (cong_fill &&
++	    atomic_read(&device->ap_in_flight) >= cong_fill) {
+ 		drbd_info(device, "Congestion-fill threshold reached\n");
+ 		congested = true;
+ 	}
+ 
+-	if (device->act_log->used >= nc->cong_extents) {
++	if (device->act_log->used >= cong_extents) {
+ 		drbd_info(device, "Congestion-extents threshold reached\n");
+ 		congested = true;
+ 	}
+@@ -1024,7 +1030,7 @@ static void maybe_pull_ahead(struct drbd_device *device)
+ 
+ 		if (on_congestion == OC_PULL_AHEAD)
+ 			_drbd_set_state(_NS(device, conn, C_AHEAD), 0, NULL);
+-		else  /*nc->on_congestion == OC_DISCONNECT */
++		else  /*on_congestion == OC_DISCONNECT */
+ 			_drbd_set_state(_NS(device, conn, C_DISCONNECTING), 0, NULL);
+ 	}
+ 	put_ldev(device);
+diff --git a/drivers/block/drbd/drbd_state.c b/drivers/block/drbd/drbd_state.c
+index adcba7f1d8ea..e8ba447f593c 100644
+--- a/drivers/block/drbd/drbd_state.c
++++ b/drivers/block/drbd/drbd_state.c
+@@ -2076,7 +2076,9 @@ static int w_after_conn_state_ch(struct drbd_work *w, int unused)
+ 		old_conf = connection->net_conf;
+ 		connection->my_addr_len = 0;
+ 		connection->peer_addr_len = 0;
++		spin_lock_irq(&connection->resource->req_lock);
+ 		RCU_INIT_POINTER(connection->net_conf, NULL);
++		spin_unlock_irq(&connection->resource->req_lock);
+ 		conn_free_crypto(connection);
+ 		mutex_unlock(&connection->resource->conf_update);
+ 
 -- 
-Damien Le Moal
-Western Digital Research
+2.34.1
+
