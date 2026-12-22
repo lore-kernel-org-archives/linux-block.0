@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908239;
-	b=h/NR8OZxYzZjhpvpGhbRZtedq1cwjAQ1rNIqT6WaD4CqeBadDtfSoCvUau4L0WOFsKAf
-	 vztErDjoCz7VWhfv1ZLD2WFyE1jinqGOHL5YL9g6RBashVgU3QA7NJtGU8U9AfzDI8WqN
-	 nxhu2uU/bh6kvmu5yctSpndaVntKmBJ3yvKjM0UooME2gGT6+lUfT4uapN7yA6UuoFkIE
-	 62zRfV6JXyxS37Wd9DxUG5lXNaq6xqzY9OHQSZY+SoJlWYrJ2MtcT2p1WAYx42gwE+Pqp
-	 Zq3v+d3nMNtgmnxbXzRS4lumUToyO+Vz0FU14O5+OGTHD/IJLr+JSwIGVbtg6EcmBTA==
+	t=1797909681;
+	b=cWVXq8DY1FnznJB/b32US7xtd8xzhNxm2fgunASU0EmM6NlJ/DoM8eptd0Zx7sck4Su8
+	 OqgTI90zcacSGjBh3hkdd8Ts5+u8vGfWauYdKZomfNU2foMn6wFCRG596YbWHYKhyjU0Z
+	 2UTXMudNMec/+00Fx9i0fAIfAOfWRdoRmJ+4ak8fSO+dk1601gsTPLGQbzsFE74v1Sgha
+	 boJuuFwt4UfoIFwSbbto20vtRL40kA2Qys5pBofpRBXtO+K39OiS/JilSsWL9yIs2GKzY
+	 KTMIhQoNil0ai06X316zesV7XMuS2ZBoLIDKptS2XI55OTxri0PW/snzpv3a8tHrf7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908239;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
-	b=NuSr4MxSu+ZCxZfIqTapuW3ExfOtOCzinV/NDLAnxx9GjuMX7/0biuUvaxfrB8T82Odw
-	 VlsCa6r46lVL6DTFXy5gcDszFG6QfX9QwatTq+98UPvCtvqGQQkwMEF+DS2mLMv1zUvv3
-	 qS1vze7Y1ik8FnCDL95vBmw5mOkxdbhj7XYuVmaFro6yp5tvN3TfDspiexFBghabqjbaY
-	 eUfBwJt9APPTJ9OJyU+kwR3L9WGDhZ9LwgQJBm2jKqhEeVhkmaKPuokfRnUXKIt/7AwFG
-	 w0tFdEnZWZA6dBMICbE1riE8wLNUHhrQxHxo94LNXFNitfP+XsWS7VJPYTtfwI4O3vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797909681;
+	h=DMARC-Filter:DKIM-Signature:From:X-Original-From:X-Lms-Return-Path:
+	 To:Cc:Content-Transfer-Encoding:Subject:Message-Id:Date:Mime-Version:
+	 Content-Type;
+	bh=wu49SfqY5i1MHsjlXdp3LSwRVu09A0Hv5bdwjFN7vXw=;
+	b=tGcuzWqB+/x1MSQSPdBrqnTb1S0ZfwFwF3P1+oUVSd9HKvf2AWiaPLQ1YjgZ1yDtH0FO
+	 +mRs10fkXzcNmj/0KZjGqYa48s03nkmtTpGOd374qCyEIoryxrlm32164091ZsNBaXU+6
+	 TX2ANuokbF2jJjX1BAd03IoqiFtwWt4sJpFiOI3OI2qfMLRvgG+zhs14ptbzkTCJiIRte
+	 x+lXK/J/9d+bOYunZk76ra6LtR5wnqz52zI7Y0Mep2HYnjrtIwARZUZW2TH9zcCFTcDYY
+	 NvrB2OsxAtw+08wcqpEeQx4WU25RCwNcAZlp4xY7tCCAH+05HD4msqR5YPy6vMay6lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="O+/6p9S8";
-	arc=none smtp.remote-ip=203.205.221.233
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=TNRQEFe4;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80391606A333
-	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 02:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80391606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5255D606A31A
+	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 03:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5255D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=O+/6p9S8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797908231; bh=JrBIqDJ8sfW0FOWHxdsqsymm7iDWiXTHZcv5ATwn5VI=;
-	h=From:To:Cc:Subject:Date;
-	b=O+/6p9S8c/QOGf9jbF3auiIZ/x7xHHBlUt1FciU4N+68NUhGL1wsWRn0r5nGFk3F3
-	 xi7RlYuJwnFbGrGl9JYa1p0hr7mpk+ihpaq7kk9BooZaycCBlgD0/QlyV6siELU8nh
-	 5tNNlVyhc/dGzbm1bG1UErslQ0mzAa5faEecOyl4=
-Received: from server36.. ([2001:da8:b000:6213:5e7c:5217:a5c:3fbf])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id E489307A; Tue, 22 Dec 2026 10:57:08 +0800
-X-QQ-mid: xmsmtpt1797908228txqlf9ovr
-Message-ID: <tencent_CE30CAB98F2FBBFE2D38F4F37D9EB80D940A@qq.com>
-X-QQ-XMAILINFO: NirymN0fup0HOVHSkGtfibbldaE6LGBLM3KTKruWmcZIi+t/lImBoQ/HJSKQfJ
-	 Wf9SF/wrK1jPkxJkXBr2GFP1ASmNOe5ca1EA6JkvA7SasD9oIGY/XvywRf2LPGBvYBPqQNNCO2aG
-	 VU51FwnUk0fWsNE7x2n17LA8XH9fcx9zh23nT3cth6KRg6q3H4IrkdDmzqt/EhkV5b834J57pu5C
-	 nXZksddO3/9p2/AQVAYw4EVmEa46dBc74wUXHCvR1P6eUi3eczStGLw55tH8CMTrRE/NRlbrIRs9
-	 SO/BFjG4d88rQoiQJRboHzygxgmrz9XQro/IPjGs/go3v6ubEFG4IKLO9kQWMrhDgGTkBF1sBucr
-	 YuxeBwvxZxMoEF8j3GQG3dJTuMtPoCiW1l+jWn7AINq87b/OWCUGX5QqJSIsAXeyEC97c05B7GgV
-	 /p7vNk0kiALUbB+zYWf3R4amnUkLg2xZZL5ItNIrtrdHEje21Bml8VRT14EpXmwmJVEVvENzrlzp
-	 nyoglzeA5wMLT02Y4oAlS+fwyacYDm5FI5zpSb2EhocxorI6V3yBBlAQWwEWE6d9EDDbsXmUvVTL
-	 cZsfgtTYzdBUQhwbbBC3eH9Bt+H54Pn46oW1eGiBQEneswqexIIMnq4NcpyDIwhKtrBzl8acGc3z
-	 vJLBNLLjXMySlI27+lg8qMg5BBSRKB3/s7wbm3rqTGDeSjbHPAywnTz0m8s5Y2gKERwDq8iWOttu
-	 yLUiTspJ06Q31WhcSoWdHT7fa7clazlaCu5tTSz3p6imC9m+KRhVh8G1gCEKUml2OWwaUWHcqiOu
-	 hJvaQvWmWVB67PYpJFhydPC+7fiCvjM7YPlYnNOIyv0uaofsPRiDb+4x9V4NJwY0Xm8QAWnOpwhP
-	 4reUrhD67B1zO/dvnJ61ljBU2XVCx7vv3NgEKpqTyKpmeylqNe1FS4JpnvrdfRqU+E0H9GkAQRee
-	 mtl5LPWkbWcfQ9ec9i8O3newiRe7lNUEjVHJPRG/OOEs2oc3Jp3ghGoyKJGOCPMF2KaPw9rqdjfJ
-	 puBtxgOadFLYmrZgWynhkaa5BvdqctYBhLROJR/6OklEpxMRkVTxs+e2Szs4PPGZgamHUjvJQ3Op
-	 1ZSPD+
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Syh-Xiong <1850029304@qq.com>
-To: philipp.reisner@linbit.com,
-	lars.ellenberg@linbit.com,
-	christoph.boehmwalder@linbit.com,
-	axboe@kernel.dk
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH] drbd: fix net_conf TOCTOU and use-after-free in maybe_pull_ahead()
-Date: Tue, 22 Dec 2026 10:57:06 +0800
-X-OQ-MSGID: <20261222025706.801626-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=TNRQEFe4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797909675; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=wu49SfqY5i1MHsjlXdp3LSwRVu09A0Hv5bdwjFN7vXw=;
+ b=TNRQEFe4/9D6r+2KqKNGYm4EfxRyzPl1avz8YldltR/Ol05WtdWTa+HxQiC5mQwblySRVk
+ DXRTT0drP41kwnUDo5GGt/Z1+wx4zaH499lxi/Rc3Burq0pjoOHpj1Zpq8tJBeUeIk6M7v
+ 7hZ/cseGUbfryPTyK2pu7Pp7WzS0gC7o4fkt+bpHinAn1FIWHPW5hjesykoSdffDWUTgta
+ NscM7yPf6HH5sY18P+ypyDyn0hal//Zn9XxTbwVphGOxTiyZXXyZz0vNLSzkRtLzWmM4ZK
+ tsOmSjMG0Sa4h7xtDlLYP03JZRpEtTVwyqcpN80o+Anqz795bkdhsLjesBQ1FQ==
+From: "Xing Ma" <maxing.lan@bytedance.com>
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+X-Lms-Return-Path: <lba+26b29eca9+51285f+vger.kernel.org+maxing.lan@bytedance.com>
+To: "Jens Axboe" <axboe@kernel.dk>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Yu Kuai" <yukuai@fygo.io>, 
+	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@bacik.io>, 
+	"Jan Kara" <jack@suse.cz>, <linux-block@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Content-Transfer-Encoding: 7bit
+Subject: [PATCH v2] blk-wbt: cap wb_recent_wait() boost to wb_normal under close_io()
+Message-Id: <20261222112038.1308046-1-maxing.lan@bytedance.com>
+Date: Tue, 22 Dec 2026 11:20:38 +0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -80,176 +63,134 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
-maybe_pull_ahead() obtains connection->net_conf via rcu_dereference(),
-reads on_congestion, then drops the RCU read lock before continuing.
-The remaining net_conf fields, cong_fill and cong_extents, are
-dereferenced later, after get_ldev_if_state(), while nc is no longer
-protected by RCU.
+In get_limit(), wb_recent_wait() currently shares the REQ_HIPRIO branch
+and unconditionally raises the writeback depth limit to max_depth.
+Under sustained buffered writes, foreground writers regularly sleep in
+balance_dirty_pages(), keeping wb_recent_wait() (last_bdp_sleep + HZ)
+true almost continuously.
 
-Configuration updates (drbd_nl_chg_net_opts_doit(),
-drbd_nl_connect_doit(), receive_protocol(), receive_SyncParam() and
-w_after_conn_state_ch()) replace connection->net_conf with
-rcu_assign_pointer() and free the old object after the RCU grace period
-(kvfree_rcu_mightsleep() or synchronize_rcu() + kfree()).  Once
-maybe_pull_ahead() calls rcu_read_unlock(), that grace period can
-complete and the old net_conf may be reclaimed before it is used again,
-resulting in a slab-use-after-free.  Even without reclamation, the
-congestion decision can mix fields from different net_conf versions.
+When recent read activity is present (close_io(), within 100ms of a
+read bio submission or completion), non-REQ_HIPRIO buffered writeback
+therefore bypasses close_io() and receives max_depth (~2x wb_normal and
+4x wb_background) whenever max_depth > 2 -- for default_depth=16 and
+blk_queue_depth() == 1023, that is 767 vs 384 at step -6, 31 vs 16 at
+step -1, 16 vs 8 at step 0, 8 vs 4 at step 1, and 4 vs 2 at step 2.
 
-There is also a check-then-use TOCTOU window: the congestion policy
-checked via on_congestion, the thresholds used for the decision, and
-the resulting state transition are not serialized against net_conf
-replacement.  A concurrent configuration update can disable the
-configured policy (for example, switching on_congestion to OC_BLOCK)
-or change the thresholds after maybe_pull_ahead() has checked them,
-yet the stale snapshot is still used to call start_new_tl_epoch() and
-_drbd_set_state(C_AHEAD/C_DISCONNECTING).
+Split wb_recent_wait() out of the REQ_HIPRIO branch in get_limit():
 
-Fix both issues:
+- Keep REQ_HIPRIO (REQ_SYNC | REQ_META | REQ_PRIO | REQ_SWAP) at
+  max_depth.  As in the existing !wb_recent_wait() path, non-swap
+  REQ_HIPRIO shares WBT_RWQ_BG with lower-limit async writeback (only
+  REQ_SWAP uses WBT_RWQ_SWAP), so capping async writeback at wb_normal
+  extends that wait-queue sharing to dirty-throttled writeback; giving
+  REQ_HIPRIO its own wait queue is orthogonal.
+- When wb_recent_wait() and close_io() are both true, cap the limit at
+  wb_normal instead of max_depth.  Dirty-throttled writers retain ~2x
+  wb_background depth while roughly halving async writeback depth
+  competing with reads when max_depth > 2 (for default_depth=16,
+  step 0..4 gives 8->4->2->2->1 since calc_wb_limits() sets
+  wb_normal == max_depth for max_depth <= 2).  When reads stay within
+  min_lat_nsec, LAT_OK still scales scale_step negative (up to
+  wb_normal = 3/8 of queue_depth).
+- When wb_recent_wait() is true and !close_io(), retain max_depth so
+  buffered writeback without recent read activity is unchanged.
 
-- Snapshot on_congestion, cong_fill and cong_extents while still inside
-  the RCU read-side critical section and use only those local copies
-  afterwards.  This prevents any dereference of nc after
-  rcu_read_unlock() and keeps all decision inputs consistent with a
-  single net_conf version.
+Leave wbt_rqw_done() unchanged: under wb_recent_wait(), it continues to
+use limit = wb_normal (regardless of blk_queue_write_cache()) and wakes
+waiters once inflight < wb_normal and wb_normal - inflight >=
+wb_background / 2 (or !inflight).
 
-- Replace connection->net_conf under connection->resource->req_lock at
-  all net_conf update sites.  maybe_pull_ahead() is called with req_lock
-  held and keeps it until _drbd_set_state() has completed, so the
-  configuration cannot change between the check and the action: a
-  concurrent update either happens before this call sees the pointer or
-  waits until the state transition is finished.  This closes the
-  check-then-use window and makes the policy decision and state change
-  atomic with respect to configuration updates.
+Tested in KVM (8 vCPU, 8 GiB RAM, ext4 on virtual NVMe with
+nr_requests=1023, wbt_lat_usec=2000, vm.dirty_background_bytes=128M,
+vm.dirty_bytes=512M; strictly interleaved A/B pairs; paired delta is
+median of per-pair ratios):
 
-The new lock order is existing mutexes -> req_lock; no code path takes
-conf_update or data.mutex while holding req_lock.
+- 6000 MiB write-to-drain (2x 3000 MiB 512KB buffered psync over
+  separate 1500 MiB files + end_fsync + sync) with concurrent 15 IOPS
+  4KB direct randread (QD=1) and 20 IOPS 4KB fsync (5 pairs; 99-100%
+  of wbt_timer windows in step <= 2):
+  * write-cache=on: read mean 16.67 -> 9.08ms (paired -39.5%, 5/5),
+    read P95 65.80 -> 42.73ms (-38.2%, 5/5); fsync P95 168.8 -> 135.3ms
+    (-17.4%, 5/5), mean 43.3 -> 45.3ms (+4.9%); drain 5.36 -> 5.11s
+    (paired 0.0%, range -4.6%..+4.7%), write P99 17.2 -> 16.9ms (-1.7%);
+    wbt_timer inflight avg step -1: 19.9 -> 13.9, step 0: 10.2 -> 7.1.
+  * write-cache=off: read mean 18.04 -> 11.21ms (paired -26.6%, 5/5),
+    read P95 68.68 -> 57.93ms (-37.0%, 5/5); fsync P95 179.3 -> 141.6ms
+    (-31.3%, 4/5), mean 46.7 -> 45.3ms (-2.7%); drain 5.36 -> 5.18s
+    (paired +1.4%, range -23.0%..+5.3%), write P99 17.2 -> 17.8ms
+    (+1.2%); inflight avg step -1: 18.4 -> 13.2, step 0: 11.9 -> 7.4.
+- 15s-overlap write-burst then read (2x 512KB writers 0..23s, 4KB direct
+  randread QD=8 rate_iops=400 8..23s, write-cache=on, 3 pairs):
+  read mean 13.25 -> 10.83ms (-18.3%, 3/3), P95 78.12 -> 58.98ms
+  (-24.5%, 3/3); device writes paired +1.2% (-4.7%..+7.8%).
+- 30s trickle-read (15 IOPS) and 20s 4x 4KB random buffered writes +
+  15 IOPS reads (write-cache=on, 3 pairs each):
+  read mean 17.99 -> 10.96ms (-25.0%, 3/3) and 1.28 -> 0.93ms (-24.3%,
+  3/3), P95 66.85 -> 47.97ms and 4.29 -> 2.80ms, at the cost of paired
+  median device writes -6.1% (-8.8%..+0.7%) and -5.7% (-9.2%..+8.6%).
 
-Fixes: 607f25e56ee0 ("drbd: fix drbd epoch write count for ahead/behind mode")
-
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
+Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
- drivers/block/drbd/drbd_nl.c       |  4 ++++
- drivers/block/drbd/drbd_receiver.c |  4 ++++
- drivers/block/drbd/drbd_req.c      | 18 ++++++++++++------
- drivers/block/drbd/drbd_state.c    |  2 ++
- 4 files changed, 22 insertions(+), 6 deletions(-)
+Changes since v1:
+- Drop the wbt_rqw_done() change so write-cache devices do not fall back
+  to limit = 0 drain-to-zero stalls while wb_recent_wait() is active.
+- Drop the scale_step > 0 gate (rq_depth_throttled()) and blk-rq-qos.{c,h}
+  changes; cap wb_recent_wait() at wb_normal whenever close_io() is true
+  instead of introducing a cliff at scale_step 0 <-> 1.
+- Re-measure with strictly interleaved A/B pairs across write-cache=on
+  and write-cache=off, write-to-drain, fsync, write-burst, and random
+  write workloads.
+- Expand Cc list to active block/writeback reviewers.
 
-diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-index 6f5d059394b3..88468615bf2a 100644
---- a/drivers/block/drbd/drbd_nl.c
-+++ b/drivers/block/drbd/drbd_nl.c
-@@ -2515,7 +2515,9 @@ int drbd_nl_chg_net_opts_doit(struct sk_buff *skb, struct genl_info *info)
- 	if (retcode != NO_ERROR)
- 		goto fail;
+v1: https://lore.kernel.org/linux-block/20261202003837.3486664-1-maxing.lan@bytedance.com/
+
+ block/blk-wbt.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/block/blk-wbt.c b/block/blk-wbt.c
+index 953d400fd0137..2d7e97c48b7df 100644
+--- a/block/blk-wbt.c
++++ b/block/blk-wbt.c
+@@ -542,22 +542,22 @@ static inline unsigned int get_limit(struct rq_wb *rwb, blk_opf_t opf)
+ 		return rwb->wb_background;
  
-+	spin_lock_irq(&connection->resource->req_lock);
- 	rcu_assign_pointer(connection->net_conf, new_net_conf);
-+	spin_unlock_irq(&connection->resource->req_lock);
+ 	/*
+-	 * At this point we know it's a buffered write. If this is
+-	 * swap trying to free memory, or REQ_SYNC is set, then
+-	 * it's WB_SYNC_ALL writeback, and we'll use the max limit for
+-	 * that. If the write is marked as a background write, then use
+-	 * the idle limit, or go to normal if we haven't had competing
+-	 * IO for a bit.
++	 * At this point we know it's a buffered write. Allow REQ_HIPRIO
++	 * (sync, metadata, prio, or swap writes) up to max_depth.
++	 * When a task recently waited in balance_dirty_pages(), cap
++	 * non-hiprio writeback at wb_normal while close_io() sees recent
++	 * read activity so sustained buffered writes do not bypass read
++	 * protection, and keep max_depth otherwise.  For other writes,
++	 * use wb_background if marked REQ_BACKGROUND or under close_io(),
++	 * and wb_normal otherwise.
+ 	 */
+-	if ((opf & REQ_HIPRIO) || wb_recent_wait(rwb))
++	if (opf & REQ_HIPRIO)
+ 		limit = rwb->rq_depth.max_depth;
+-	else if ((opf & REQ_BACKGROUND) || close_io(rwb)) {
+-		/*
+-		 * If less than 100ms since we completed unrelated IO,
+-		 * limit us to half the depth for background writeback.
+-		 */
++	else if (wb_recent_wait(rwb))
++		limit = close_io(rwb) ? rwb->wb_normal : rwb->rq_depth.max_depth;
++	else if ((opf & REQ_BACKGROUND) || close_io(rwb))
+ 		limit = rwb->wb_background;
+-	} else
++	else
+ 		limit = rwb->wb_normal;
  
- 	if (!rsr) {
- 		crypto_free_shash(connection->csums_tfm);
-@@ -2677,7 +2679,9 @@ int drbd_nl_connect_doit(struct sk_buff *skb, struct genl_info *info)
- 		mutex_unlock(&adm_ctx->resource->conf_update);
- 		goto fail;
- 	}
-+	spin_lock_irq(&connection->resource->req_lock);
- 	rcu_assign_pointer(connection->net_conf, new_net_conf);
-+	spin_unlock_irq(&connection->resource->req_lock);
- 
- 	conn_free_crypto(connection);
- 	connection->cram_hmac_tfm = crypto.cram_hmac_tfm;
-diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index 3799b8dece37..b0291f321e64 100644
---- a/drivers/block/drbd/drbd_receiver.c
-+++ b/drivers/block/drbd/drbd_receiver.c
-@@ -3567,7 +3567,9 @@ static int receive_protocol(struct drbd_connection *connection, struct packet_in
- 	new_net_conf->after_sb_2p = convert_after_sb(p_after_sb_2p);
- 	new_net_conf->two_primaries = p_two_primaries;
- 
-+	spin_lock_irq(&connection->resource->req_lock);
- 	rcu_assign_pointer(connection->net_conf, new_net_conf);
-+	spin_unlock_irq(&connection->resource->req_lock);
- 	mutex_unlock(&connection->resource->conf_update);
- 	mutex_unlock(&connection->data.mutex);
- 
-@@ -3819,7 +3821,9 @@ static int receive_SyncParam(struct drbd_connection *connection, struct packet_i
- 				peer_device->connection->csums_tfm = csums_tfm;
- 				drbd_info(device, "using csums-alg: \"%s\"\n", p->csums_alg);
- 			}
-+			spin_lock_irq(&connection->resource->req_lock);
- 			rcu_assign_pointer(connection->net_conf, new_net_conf);
-+			spin_unlock_irq(&connection->resource->req_lock);
- 		}
- 	}
- 
-diff --git a/drivers/block/drbd/drbd_req.c b/drivers/block/drbd/drbd_req.c
-index 70f75ef07945..327396bb8f9f 100644
---- a/drivers/block/drbd/drbd_req.c
-+++ b/drivers/block/drbd/drbd_req.c
-@@ -987,11 +987,17 @@ static void maybe_pull_ahead(struct drbd_device *device)
- 	struct drbd_connection *connection = first_peer_device(device)->connection;
- 	struct net_conf *nc;
- 	bool congested = false;
--	enum drbd_on_congestion on_congestion;
-+	enum drbd_on_congestion on_congestion = OC_BLOCK;
-+	u32 cong_fill = 0;
-+	u32 cong_extents = 0;
- 
- 	rcu_read_lock();
- 	nc = rcu_dereference(connection->net_conf);
--	on_congestion = nc ? nc->on_congestion : OC_BLOCK;
-+	if (nc) {
-+		on_congestion = nc->on_congestion;
-+		cong_fill = nc->cong_fill;
-+		cong_extents = nc->cong_extents;
-+	}
- 	rcu_read_unlock();
- 	if (on_congestion == OC_BLOCK ||
- 	    connection->agreed_pro_version < 96)
-@@ -1007,13 +1013,13 @@ static void maybe_pull_ahead(struct drbd_device *device)
- 	if (!get_ldev_if_state(device, D_UP_TO_DATE))
- 		return;
- 
--	if (nc->cong_fill &&
--	    atomic_read(&device->ap_in_flight) >= nc->cong_fill) {
-+	if (cong_fill &&
-+	    atomic_read(&device->ap_in_flight) >= cong_fill) {
- 		drbd_info(device, "Congestion-fill threshold reached\n");
- 		congested = true;
- 	}
- 
--	if (device->act_log->used >= nc->cong_extents) {
-+	if (device->act_log->used >= cong_extents) {
- 		drbd_info(device, "Congestion-extents threshold reached\n");
- 		congested = true;
- 	}
-@@ -1024,7 +1030,7 @@ static void maybe_pull_ahead(struct drbd_device *device)
- 
- 		if (on_congestion == OC_PULL_AHEAD)
- 			_drbd_set_state(_NS(device, conn, C_AHEAD), 0, NULL);
--		else  /*nc->on_congestion == OC_DISCONNECT */
-+		else  /*on_congestion == OC_DISCONNECT */
- 			_drbd_set_state(_NS(device, conn, C_DISCONNECTING), 0, NULL);
- 	}
- 	put_ldev(device);
-diff --git a/drivers/block/drbd/drbd_state.c b/drivers/block/drbd/drbd_state.c
-index adcba7f1d8ea..e8ba447f593c 100644
---- a/drivers/block/drbd/drbd_state.c
-+++ b/drivers/block/drbd/drbd_state.c
-@@ -2076,7 +2076,9 @@ static int w_after_conn_state_ch(struct drbd_work *w, int unused)
- 		old_conf = connection->net_conf;
- 		connection->my_addr_len = 0;
- 		connection->peer_addr_len = 0;
-+		spin_lock_irq(&connection->resource->req_lock);
- 		RCU_INIT_POINTER(connection->net_conf, NULL);
-+		spin_unlock_irq(&connection->resource->req_lock);
- 		conn_free_crypto(connection);
- 		mutex_unlock(&connection->resource->conf_update);
- 
+ 	return limit;
+
+base-commit: 84b1d659bedade0187d08a00c316bd05a29a33e2
 -- 
-2.34.1
-
+2.39.5
