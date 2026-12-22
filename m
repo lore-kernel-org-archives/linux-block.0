@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930382;
-	b=Xt8+8HCkMM7LO8sZGlmBGujPjz2ftYtttc9Km7LMM3dZhcv2g+5FR9Fxg+ecxDekmdD8
-	 7aKo7SGMYIKDWQVOEEnZjF6Mnj9bgglp3spnnxSe5Q/byqJJJRNuErRQ4L0fqW6vyF+MD
-	 0Cb/PF6PmBGC9b9clRytMG6AihZrdi2ILr+IZGlbhjHIn/0MCRvdSXUiE1M9gqW415dG2
-	 Dxx6onQPQJsIIaMFM6Xcsn3XnTSGCL4oo8XYBX+ssoAC+ZOFW8E64tc7KZz81z3LXp6s8
-	 2o0Z1QXvwEK2wk5gqCu0Up23499jCp4w2Yz/aDuEyjvJ529NOrnK6QEKmx8AH+QmuMw==
+	t=1797930733;
+	b=tbx9WllEXtNO+EEncfHUwrTlPvGFFgzI3Bb9anMqexd4FlWIQW4dda+aTudrwtpLGSVo
+	 WiUgGOy3QzdxZSba5RRgUBVzcaFVdly3WqERk2AZDGUxqqtAzGSqltTTJrAHqISF9x1wZ
+	 pONXltOW/ez1vxvj+25Q9tkwgY4dGKKlJcjs1gqWnXjLYtxGJHS6r4MQuRjWSQMGuVNhB
+	 XtkwaaLmR/n3eqROS2RjbtQIzTZ9ttzoOFgOMsy0vuxt1h3UTQZnej22iRcZKSgv6pDb3
+	 YT4S7Hf2ltclLx99eaWxgVA0BOfMc9hVsZ85gbmIxfwAgAJjrmpsryco0YtYOoK4heA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930382;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jaKEGygkDGH4+YV0ZWUtqYAgctvsqipm51CxtY+WgO0=;
-	b=etwo3/zXXZlC5WyVb6mzIAK0f0G9z7R5FPnfNIqX1I65ZWPH2kFMuRSw1qabHpw2XeXC
-	 GDrltTRcH65UoKII5RB+XEKyx93BexP+FUoEH2ipQePbR/mvsXRZtC3PWqffkG0Urow4V
-	 eJFcvPcfzvaiFVlPSiAzoKDk+5UEz2r/+y8vOlDhf4VJ+f1MG+M1k6nfKiWVPFvXx8GN/
-	 7gq/kxi5jU//FU3uD4QOeUrornPchUQWKDHeApspO38BkWignClPejMgB9NpOAgkYIO2m
-	 OUVYgYxhR55CSZld6DMfkE60t02MaE/qM+LGHlvAl+BQGRjNuhuUVmPY7J5VLgaIZUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797930733;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NYjaXzC5paxhl2vNG+Lsol3egM2NdYGoeKx7QqSlDvM=;
+	b=KrKI3uFN3pNxTymC5qB6ooGKzqFDl3+s/rIp8oHaJ01//zUEh8mpGRa3M5mYjxgA404A
+	 q8kX0xgK/9GkLPlqOzNQaQPu5nEHRHRxr9gA/mqNJlRFaLegV495Rm6P0WCiAqoq/LXhm
+	 Xrh2dp51YyIYESiN9ogLVQy/yYB3u7MMbQG/wAZ9WEtb/86VbUQeR7WHfBDnA/xre9t8L
+	 lTw2MQq9xxhngnaeSS2ZUg32gbv6q4h9Er6xJYXL0ivmkmyqI1BLJGW5pGYcnm2IbsTZp
+	 PLw+jw/5C+rCN7k0HeJ3m2absuMA7aHU16ZxUvYE9hRGdvYBRdFTIKxV3D8QAHFJqfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6aC4fPo;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwnJl3p1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C42606A31A
-	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 09:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E1E606A31A
+	for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 09:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l6aC4fPo
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3282db206d3so1244375eec.0
-        for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 01:06:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797930381; x=1798535181; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jaKEGygkDGH4+YV0ZWUtqYAgctvsqipm51CxtY+WgO0=;
-        b=l6aC4fPoaDnywypzrlrbu2BI10Ipzs92BXdYs/n6lemPDAnNHDYhDLeKk7aY7vwkV0
-         6/9xycyTuNCX8hDf94Hr/Dl3loL0jBqlqfZ1y8PP3QcF2BVqZy75FyCnygR5ofBm2UNq
-         rIzgwsUeY3R5ENhfXqTtIPZIVyLcoVQbTkItISHb4F4ZChFGsl7jWQSi/D+/bpgcvcNH
-         BYvlbPSLRpSIVe9yz3JnTBDABWvggA6ZsT4d1lH2Liwz5GLIyYW6T7O01qWnxozD4M11
-         eqXNXLHu+CFYzE7sb8ycM/hlzPpvMJLMzC80LiPZcS/od3lYlnALFepPR8hjEIt0AmZ4
-         CYJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930381; x=1798535181;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jaKEGygkDGH4+YV0ZWUtqYAgctvsqipm51CxtY+WgO0=;
-        b=GfbuL7FE44RPKoUrAUy+sr/k7pl38IPumwQi4FJmUP9gZsVj7MMTxvYdVLS8TElk3C
-         +tozKw16UCOp+FaB/gA6JXTySMeRsOQ0fJ+eYKBtR5xv31SA+YgpMENkr/7RpLioIwUN
-         ZipA83lj4J7gck+AQ5b/kCbmUO5tMHVDvqWizM5IxtrP8h8+o1uPDW35CKVXtHBxhRN3
-         3Sdc9d6P3E3aW5SOrK/5vS+mEaIWHEMoynYLRbB3WhlWyIuUHjyxijdsjrGpUFYBFwf6
-         s9SHux59NVxouU+Zumxme3001jvAYAkLM8ktk+ZhbFF1RtsYr3FTCnIVf2CvfWLxZ47q
-         ox0g==
-X-Forwarded-Encrypted: i=1; AL+hErFox1WWDPwyUSMC4bKJwZkQsUKOQFwS+Er8ByNttYKb46LIlcZva81HPfroZcNew2giZ5PuatwS882bWQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf3+juwAF8BhooE5DNBNYhdPSNft6fSr5P6zJPpPA9zUBBTJtj
-	sqO74RmtQ7R8YqWZug0NkKxH3G1C+vbMPAuCNU01+TqrWRtzt1F+HitD
-X-Gm-Gg: AZFdTZdUdTrkgInTeyCGZ+4ljxPxm4cxqNMq5iJHdr0ZsDGdxfrHCMw0YTEOdTl/zck
-	F0nDzcv32Gw8vOn9g7djDdX3hLPZqGACRVfW+Mx8f7pv0pcoJ7DRXsyHPMqo//9UDpAP6NijXLc
-	VkL20D9wlxVUCypochb10/J/v8nD7x7Fs4a31MIms3EhWftB7i1CNFUYcJmGZSCohikhNuaNigf
-	eEsmXMmC1Q4cKDu7zcdLFL/MNRKBiW5nwCguNmCInJtiIW0V2lfW+peliASIv8wIcoRJFz5YJSI
-	0+ogzifInrjk5zIurhyjIFDRJbscp93kr3+BkzKI6KDLf7MrpXurSXBsA8W4xRsKo08T1IlJhJy
-	iQ2/NJ4wnpkbAphkzIYDbkYqGsMdvkr6yuLu3sErrN52igf8OxIGybiVf/Fgc11JdnwaU9lHUOw
-	gyBK01ykmYzRvefTJGUU4vIBHMJdrsqGch6M0xScWityAjv6kKfQUwDHdJIG2Z7madlXdVWEGAc
-	x5j3ogj9ldbHvY3hHTFCDhdD8lD5kgDsASifTa/ftgpB1SOW0q+ubGafNfBIFosyasR6P+TFWUa
-	tmltsfSdCdC7QuBv7ZdmNq2WZuGw2ml/DtQpguEX6mGJEN/gKSrVkcFCi/7/SqruNSfhZXQJ0Dm
-	XefSzTPZA1D+7DfOI2YvWi1N4c9zDrsGjNvwJmNvZghtXZU0MRg8v
-X-Received: by 2002:a05:7300:d70b:b0:38a:9f0f:35df with SMTP id 5a478bee46e88-38b27aebe58mr2052242eec.28.1797930380684;
-        Tue, 22 Dec 2026 01:06:20 -0800 (PST)
-Received: from greatness.localdomain ([117.205.38.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm31335751eec.16.2026.12.22.01.06.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:06:20 -0800 (PST)
-From: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-To: zwwe1f@gmail.com
-Cc: hch@lst.de,
-	kbusch@kernel.org,
-	kch@nvidia.com,
-	linux-block@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	shinichiro.kawasaki@wdc.com,
-	Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Subject: Re: [PATCH blktests] nvme/085: test a file namespace on overlayfs
-Date: Tue, 22 Dec 2026 09:06:01 +0000
-Message-ID: <20261222090601.197534-1-soumyadipsaha1990@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221-blktests-nvme-085-v1-1-zwwe1f@gmail.com>
-References: <20261221-blktests-nvme-085-v1-1-zwwe1f@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwnJl3p1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285E81F000DA;
+	Tue, 22 Dec 2026 09:12:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797930732;
+	bh=NYjaXzC5paxhl2vNG+Lsol3egM2NdYGoeKx7QqSlDvM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fwnJl3p1YZC6iXLutxd05NL1iqMo4ZBJdCZvdePu66I3N7X9rE+NOm+fo2R3dDvtb
+	 7ak/SA4PpGNf4o7FA8jxSZyU5UIZYQC01aS0IPJKG959RUNubjTpuqqoZIQ8IRV9gL
+	 cj1W81sru67kPOQdy5fTN8jcv1qXVHZ0ZB2KM0b1XniJmhkKpnPQjqiU4jrY/UQZ/Y
+	 AFYJW3mn3cgNjJljCdoVgWyPMVFnY7ddbFYbQ+5KD+W/YNsbCmUic6tITV/GzIFlX6
+	 Su47VXAK9jY70bOfJziNoLC3RakzDUJBL9REEGteH0+qVxAqUjKTcEjl3pWG4Xsuep
+	 zhT9Vv34nmeIw==
+Message-ID: <cec66c0c-8496-48b7-a430-20129608bb28@kernel.org>
+Date: Tue, 22 Dec 2026 18:12:10 +0900
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -103,24 +51,134 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] block: prevent merging of zone management commands
+To: Christoph Hellwig <hch@lst.de>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+ Lingchen Kong <klc666@csu.edu.cn>
+References: <20261222075026.182352-1-dlemoal@kernel.org>
+ <20261222082731.GA12499@lst.de>
+ <e78b04b4-7d1b-47b9-b7dc-2c177cb9b117@kernel.org>
+ <20261222090223.GA15158@lst.de>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261222090223.GA15158@lst.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-20 16:53 UTC, Chung-Wei Lan wrote:
-> Back a namespace with a file on overlayfs and check that the host shows
-> it, with the size of the file and a logical block size of st_blksize,
-> capped at 4k.
+On 12/22/26 18:02, Christoph Hellwig wrote:
+> On Tue, Dec 22, 2026 at 05:44:03PM +0900, Damien Le Moal wrote:
+>> On 12/22/26 17:27, Christoph Hellwig wrote:
+>>> I think the subject is a bit misleading - this prevents merging of
+>>> all opcodes except for a small opt-in list. 
+>>>
+>>>>  	if (rq->cmd_flags & REQ_NOMERGE_FLAGS)
+>>>>  		return false;
+>>>>  	if (rq->rq_flags & RQF_NOMERGE_FLAGS)
+>>>>  		return false;
+>>>
+>>> The checks could move into the switch below because they only make
+>>> sense when merging is otherwise allowed.
+>>>
+>>> But we should probably refactor this to have a well-documented helper in
+>>> blk_types.h next to the operations that does the mergable decision purely
+>>> on the opcode that could be reused in other places as well, and then call
+>>> that here, and if true the flags checks.
+>>>
+>>> And I suspect we also need to use in the horrible spread out other bio
+>>> based and scheduler related merge decisions, but trying to pinpoint down
+>>> all that logic keeps driving me crazy.
+>>
+>> Actually, it is not that bad (I checked it). The inefficient stuff in there is
+>> that non-mergeable BIOs are no cought by bio_mergeable() as that one only checks
+>> for any of the REQ_NOMERGE_FLAGS being set (REQ_NOMERGE | REQ_PREFLUSH |
+>> REQ_FUA). So for non-mergeable operations we endup needing a couple of function
+>> calls that are useless as they fail to merge.
+> 
+> But what about thinks like blk_try_merge?  Which right now looks like
+> it could merge random things?
 
-Tested on x86_64 in a virtme-ng guest with NVMET_TRTYPES="loop tcp", on
-nvme-7.5 (aa83af9da4f6) without and with "nvmet: use vfs_getattr_nosec()
-for the size and block size of file-ns" (v3).
+I have this:
 
-Without the fix, both transports fail as described:
+diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
+index 1a5812fa4052..3ef08155d83d 100644
+--- a/include/linux/blk_types.h
++++ b/include/linux/blk_types.h
+@@ -451,6 +451,25 @@ enum req_flag_bits {
+ #define REQ_NOMERGE_FLAGS \
+        (REQ_NOMERGE | REQ_PREFLUSH | REQ_FUA)
 
-  +the host hides the namespace
-  +logical block size 512, expected 4096
-  +size 0, expected 1073741824
++/*
++ * Check if a BIO or request is mergeable based of the operation code. If this
++ * helper returns true for a BIO or a request, this does not necessarilly imply
++ * that the BIO or request can be merged. The final decision on merging also
++ * depends on the BIO or request flags, the use of priority, etc.
++ */
++static inline bool op_is_mergeable(enum req_op op)
++{
++       switch (op) {
++       case REQ_OP_READ:
++       case REQ_OP_WRITE:
++       case REQ_OP_DISCARD:
++       case REQ_OP_SECURE_ERASE:
++               return true;
++       default:
++               return false;
++       }
++}
++
 
-With the fix, both pass: 5/5 runs each, and also with
-nvme_core.multipath=N.
+Whis is used to refactor rq_mergeable:
 
-Tested-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
+@@ -181,20 +189,15 @@ static inline bool bvec_gap_to_prev(const struct
+queue_limits *lim,
+
+ static inline bool rq_mergeable(struct request *rq)
+ {
++       if (!op_is_mergeable(req_op(rq)))
++               return false;
++
+        if (rq->cmd_flags & REQ_NOMERGE_FLAGS)
+                return false;
+        if (rq->rq_flags & RQF_NOMERGE_FLAGS)
+                return false;
+
+-       switch (req_op(rq)) {
+-       case REQ_OP_READ:
+-       case REQ_OP_WRITE:
+-       case REQ_OP_DISCARD:
+-       case REQ_OP_SECURE_ERASE:
+-               return true;
+-       default:
+-               return false;
+-       }
++       return true;
+ }
+
+and also added this:
+
+diff --git a/block/blk.h b/block/blk.h
+index fb79cbdc5288..cafdc6d23330 100644
+--- a/block/blk.h
++++ b/block/blk.h
+@@ -141,6 +141,14 @@ static inline bool biovec_phys_mergeable(struct
+request_queue *q,
+        return true;
+ }
+
++static inline bool bio_mergeable(struct bio *bio)
++{
++       if (!op_is_mergeable(bio_op(bio)))
++               return false;
++
++       return !(bio->bi_opf & REQ_NOMERGE_FLAGS);
++}
++
+
+That hunk should take care of all the first attempts to merge BIOs like the
+elevator using blk_try_merge().
+
+-- 
+Damien Le Moal
+Western Digital Research
