@@ -1,101 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798035228;
-	b=XzCe1HAy0eAnDysEarOYPGEX1g1/DoSVSM0FIKJMXLwRcw7pEdhZR876Y8pIDtlKbMR/
-	 F7I9/gyfMlE7Y+/eww95K28eK/FX+EGhSH/9/0kTzxsls0KnhNnYsZMvVVirrOttVBzUh
-	 6FZjhdx/9B8drQ0wmOXnGOaduYGRZA+ay3qWVBs8FhobDVCDx3CP7HKOJuzgNXCuIKrd+
-	 MWK9uC0hBf5HfgCRErXvA10H1j0h3iUiuhVi++9z6purL0RlSJwUkCRqP1GZFr89xyg12
-	 bd4lEa54Pb1BBG+YQuS+piTx5EELiPE9gKyoVLOXuVPJz9CmTKBNHVVFljD3GVJA1fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035228;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
-	b=T5NzKj9GYQG2kVXAbH4UPy0DDoXqY1rJoK3h0KX5yxmV3qBV7G9ujyQKaLPhmHC2nzEx
-	 isLUdj6OnYYzkYajPQOvVx57shXD/7BWSOTRm+dELlflm+OV0z6WZcQIGwwUbDnPJSIke
-	 SDpnytY3ZlYKFzGaVelaR2grijEk98CZ6DnfdBwEoQeXUVVsCT7VfVvRanTFzoUlm0B7T
-	 3DUHHFbZubT2j0H8ObWfpmxWYvaTbW8yICWwBTZ6SxqOeAxDIWYbVHShfKXM4l04jVWde
-	 a0TfF+GQ47rzf2XfP953S+ECA/0iUbhwWg/IViJ2HlbYK+62XcyFs+SL/fev+rLX/7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ml7toxol;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798035659;
+	b=LYu9s9EVWKXIbCyTcoVUkXRFobQf9xQgTzcgk5GsE3NpH07sUDeZtl5FGLHOHtMO/2o8
+	 Xh+vf4P0QkyN4y3sAABSpTnmu9KY5EIWyWo87aGzAysqD94jAaNKhnz5GuLdYktKmI63D
+	 jT80o164Mn4EjdgaKHETWNRTrQ1oe/GnW9+aJHPRFLFA3dJF1xauUXXYIEWiY0eK0GfqA
+	 evNywd9RhtQZhGHCKE9nxz79RTYocroebfosyYrFDhBVH4fvKOoACWOv5KuS693sAF6p3
+	 lweBfoYGnCU4XuT9Of0darnxT96oKUDFzIxCbOCrq+t+mJv6auopWJp5Fhp202JF2PQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035659;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=90Umf066W8/E8rCFKPUIN7+mRrBVKSUNx+4nKABbXiM=;
+	b=iq+HCaS/u+MfHlYdgUhzIS2VbvNYbwN8rsVolFiTy4pwFeI2WG1F0Vtp0OPta3p98v1s
+	 nUatOK7qgMZBIteQODRVQ81G71RRtBKyLyGNT51J17hJ80Eeydaw+YsqxtW7CLehTs4Ne
+	 8Pq2bgCaUk768WrHTY4VEL76Mhndj53E4OSd/2KTRETvirbb3Z8rRrvo+FwvpI3Xjb8C+
+	 wCYul9jkOqG5Xo5rGGBNvb0rvd03W1wDUFuiRPuG+xLYUbzDgdSqNIeS21McbGeZY+Ex6
+	 len++mopgDl/YkH1M7oa1oBDodPM4wrqk8JFWXDo0HXZVWneKPuczoMw1DowhH2FrZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hsnsF7Df;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA34B606A333
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 14:13:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA34B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05C2606A31A
+	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 14:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ml7toxol
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6d3b66201ceso1415391a12.1
-        for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 06:13:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798035226; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hmoQko3/valf6MyOODlSEW4J80EKJnItMjwfMNm2ngIaqhvIr+f3Bud4YS2YNiCmpU
-         G/7E2vj5Anb7k9Q4c7fBvqPQYao5xJLeNPW80QObsdAhWdzuGOj4O/WWia/cgR4mz/k7
-         X0XISOxDgkxbW9vEreS1vH90rSkPgXj8k/cRO456damWctkwC9RtqiUHLvb0MNaAfC7J
-         2kIBAca2kT88mgz5l9Z9NaFtmU1GpIHxiCNr/6e5zGHi9eq1gjzejnbPwoArrpkIJ+EU
-         uqP5UJyqVvx2MO+bvavyxZsVKVBZigxbQ0XD8Vw68yGxVCLcIcItjD9qCSoZyorVcww6
-         aYKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
-        fh=v88qzvpNT8JvJk+Z9YkjlU2NpF/4iXGB+U/kgK271TM=;
-        b=eBb1zmLd7hUVYJ8F4f2hUW39WMfrRvIvAFDHAqZpLxrO7Eew2Nu8Nu30DwURUz/eS1
-         DXwq62j4PpgP1yDlz8S/pEdGMLTQDVmcUELDK5QnXCYoADxTEUEqsVpRgPMbL39Ikffx
-         gTKIZ632y8Cgk3xNmd2OnzOkZLKOKNkBAaXMAEDSPbYkybF1FZw57wDBN+aQAJSeadc0
-         bfGkc/HfYHkLRD5NyE+3z0g19NYqpSpMVgjCkMBO4bNErtoANOsbGDYIaAamE1qgoJVe
-         4w/Yt6bqUAiC0NOAcGfwI4y89I5NrTgYoQa3/GngenOFv2/08XC9nma6H11iW63A2Ey3
-         9htQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798035226; x=1798640026; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
-        b=ml7toxolzThqIu1lTZLsqIC3NGqgLUSFeATe+povm+mVhIG+aOL/xO/Qvm4mNGDQp8
-         QM1C2Ki5Nvtq4qv2eNCTFdTW67XPID8jwV2Meu4+b+YoYD70i0hszupCpUG3O8zdfBbJ
-         QDfJL+roK4FFdQRqOnjojWV3m7IFvSc98tWd/hiHa979zMRgzzQBVhc4H04+HhM7eSPR
-         g63yKPtVOodI/NxopQGFOlWB+/prgk3CxITPckvhecpxThXhPSLvuPM0Xy5yCcsfhtCx
-         t8dDcu3tflWEbNNxeLLkpu4NzMP55yvs1z1kVQMQqbXE7hDZNWZ5NDHL1ltA6FNfROJv
-         0zhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035226; x=1798640026;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
-        b=v3p2AJWYx+k9zsm/n00HlJUL/4ONHOzmyGGZ5uAXNMdOinaPIkG+CQktASAqR28gpp
-         xj7jANRQGaXOH8OZIys8nJj3FPm52Elef45z8TCj8F84jxFhpWwkstxI5A2ssx834q+G
-         i/JhMuT4fQznDim/6IZad3hWzdXbtWtj7WcPXrBSKp0QJilTbTv7qEx3rZLnj9ffDaE4
-         N1PndQWKpkEj5bTUKF3E0o+RDeybkOWVdyAZXBPKqfCfUPVClcTqRZjTadUyo0lzGbEt
-         8zC0Mw8fINpJ27Oob31L6YBFgWN5NWu82SEcklQNxQdVhHNrQmUar7fv1iqtBfOQ2owZ
-         mf8A==
-X-Forwarded-Encrypted: i=1; AL+hErEVrHPkxO+Oal3/8egqOQKJpmyTKB+Tfea1OResh1mFctHok5lVw/K1d9kKevpGC/9kLgkYkbtvyLY1FA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJErSBlPk5huVkM7hVVXcQTlb+0gADFtlFVCACV+Hs24Opj/Cb
-	El8U4tU6vXf9CsXcxO64plmXQ0rDpk9+miKV3aI/U7C6ERdCkUpDci8ZIM3YXo1AAV0CrwrwmFk
-	YUJtPTiZllsZOqhoG5CV/kg6NkA369qvBDVB6IGOg2Q==
-X-Gm-Gg: AZFdTZd+DaL5yRaKMmHP8hE1ebiePs/kYcnyGbKmgyY2o+8JWBeGcoTssznV1xoekOp
-	IiTlQSdKGi5yyj6/+pl5+5f5Iti8KpnDgD+bNeseB9IwODZQGfgIhB4xa3OcgKSalV9erKAYZrZ
-	cnx/J+o9+yrXTabAs//MLy5LtZpGaJm4I295tKrLNudLOERq+o2Cz3psesFwPnh3VsohFbmENyh
-	71dSamSnIdsJOw9L0fi8JCg5i8cYSQcC87y0hcEeTG729j7Ns8xqri3vdYme1kQEdi77TXvzNp2
-	NiEd3At654reuMQz6MYcfz2oHtx0jZjpqS0facEfJVFdi2Xbdh6dvFcdd4RD2nLsAnDx4JtMDr/
-	zA00nji7Qwl7aS7dmYxvNbVePS1YS4/q5rxjhm+LAB3vpAI3dYd7ZlN63YevtcQQQwrBFDJ9IKz
-	qa2ZIQ/X/CdGALYetrX6F9xhpFbRB8IVzZnAYYDMLQ
-X-Received: by 2002:a05:6402:c54b:b0:6c5:4786:5794 with SMTP id
- 4fb4d7f45d1cf-6d2fef25aaemr2348990a12.11.1798035225949; Wed, 23 Dec 2026
- 06:13:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hsnsF7Df
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BND0IUG3593901;
+	Wed, 23 Dec 2026 14:20:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=90Umf0
+	66W8/E8rCFKPUIN7+mRrBVKSUNx+4nKABbXiM=; b=hsnsF7DfH8EITvEuaRzVAt
+	3t7fyULa8U8fpjCvJWwRw34631LIQVgRIJ4DFklnQiC3+ac/hOw8D4N0DfZJ/sAo
+	Z0XIiPEj61UYRymR5tkt7E/rKRcx0MwIASG3iM6VF3UWKiHY91aiglguHZ7fO5YE
+	CoX+8iuS9gUlJsrkfrpx9DnUQWPiMAFpPeRjFaC34DHsYLFyruOj+UN27yWfQn/+
+	5ICVufQt18MG2w16cLeXc2D/sLaG5BZG77oPfZFkkdNo5yKmUn8gupLHDV45vWoF
+	Heuf9orVqHHyvaiggduLOkt9KOc5QFBXg9calTlstIK4EVNbo0See+MM9HngS0Bw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jqeefptta-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 14:20:50 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCYU0k2179668;
+	Wed, 23 Dec 2026 14:20:49 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqswtku2b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 14:20:49 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BNEKmtr5702406
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 14:20:48 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7170F58056;
+	Wed, 23 Dec 2026 14:20:48 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4B3DD58065;
+	Wed, 23 Dec 2026 14:20:46 +0000 (GMT)
+Received: from [9.61.17.191] (unknown [9.61.17.191])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 23 Dec 2026 14:20:45 +0000 (GMT)
+Message-ID: <8721dc6a-80d2-46c2-ba20-72f9215a4e15@linux.ibm.com>
+Date: Wed, 23 Dec 2026 19:50:44 +0530
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -105,80 +86,83 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
-In-Reply-To: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
-From: Philipp Reisner <philipp.reisner@linbit.com>
-Date: Wed, 23 Dec 2026 15:13:34 +0100
-X-Gm-Features: Aa3M54odzDwFigq9kIDXh4YOZYXtnn_sGatE1CER6V8NES-Mp5CWurKt1pYCnWI
-Message-ID: <CADGDV=X6K5v17BwZ3BFJA-Nmif406bnFCEFyMJQchRq6M24=NQ@mail.gmail.com>
-Subject: Re: [PATCH] drbd: Free unused csums/verify tfm in drbd_adm_net_opts()
-To: zzjas98@gmail.com
-Cc: lars.ellenberg@linbit.com, christoph.boehmwalder@linbit.com, 
-	axboe@kernel.dk, drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] blk-mq-sched: preserve nr_requests and async_depth
+ across nr_hw_queues updates
+To: muness@gmail.com, Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, Yu Kuai <yukuai3@huawei.com>,
+        Ming Lei <ming.lei@redhat.com>
+References: <20261223-preserve-nr-requests-v2-1-5f98daf7747f@gmail.com>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261223-preserve-nr-requests-v2-1-5f98daf7747f@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=d9NgWhjE c=1 sm=1 tr=0 ts=6b2bd8c2 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=pGLkceISAAAA:8
+ a=VnNF1IyMAAAA:8 a=wolUQ0DjrIV74tCB1EMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: yWA3K4z_vHabzy_UxYDaBJlMj8no33tH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1MyBTYWx0ZWRfX7cI1Lepew73G
+ RmTCG3XZ7YRCclL1iCmJWHYhhyvtsmjfiM4Swoo70rPYBFBbhGLAKem5HShzuS8aw92nbAsfc3a
+ wMyJmel81lILpOAL2A7w9bhZZHZr/bmUdZ8Al58e7WkXkv67ue16Q1Zsri3RtWy2M6vXi/+JvPm
+ DylEdBhCo5f/unrSIACJw+/R3EoKDYY2XwMclca/9NEpJVZFYhPVECubtkUFW0H5OkcEQhIEi30
+ FU1tjrJUIV6X6XVEzJllrdqxnscaXIR5pL+8RTvverIV8uQHhFDCNpihyqsUnCqVoEntZrBZpWa
+ 5te2nEhFAE50muIjZqnwjKGb9vh2VVA10qx8/Xcy6aE/hbxf+q4UzQ9gwRH6LFzXBZgNU154bAa
+ Lr2EY0Ql+kZ10OHqL529vHy+xBiW/jBUzCld9E3gT+gNehnOmU79zDleLNGSlzrL4Ox/UnkpZVf
+ AXPRuVp9vgz9esB5e+g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1MyBTYWx0ZWRfX8Fuggdaqzzcn
+ ZnNh/XEklvVcVNfJJJ9De/bDoJV2W9CsKE+nQKFAsuegoDbRTivwOHBf1Hqm5dfrCMOzNpsayCm
+ +SFwdwWyKezwEaKrEcj2j3AA8TChDNM=
+X-Proofpoint-GUID: 9CHOML3G3awk0mkbOUgV90V2NnLmahbw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1011 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230053
 
-Hi Zijie,
+On 12/23/26 2:00 PM, Muness Castle via B4 Relay wrote:
+> From: Muness Castle<muness@gmail.com>
+> 
+> When __blk_mq_update_nr_hw_queues() reallocates scheduler resources for
+> queues that already have an I/O scheduler attached,
+> blk_mq_alloc_sched_res_batch() calls blk_mq_alloc_sched_res(), which
+> always sizes scheduler tags using blk_mq_default_nr_requests(set). On
+> reattach, blk_mq_init_sched() overwrites q->nr_requests with
+> et->nr_requests, and each scheduler's ->init_sched() resets
+> q->async_depth back to the default derived from q->nr_requests. This
+> silently reverts userspace queue/nr_requests and queue/async_depth
+> tuning after events such as controller resets, queue-count changes, or
+> resume.
+> 
+> Pass nr_requests into blk_mq_alloc_sched_res(). Keep
+> blk_mq_default_nr_requests(set) for explicit scheduler switches in
+> elevator_change(), and pass q->nr_requests from
+> blk_mq_alloc_sched_res_batch() so the existing queue depth is preserved
+> across nr_hw_queues updates.
+> 
+> To also preserve a user-configured queue/async_depth, save
+> q->async_depth in elv_change_ctx before switching the elevator to none
+> in blk_mq_elv_switch_none(), and restore min(ctx->async_depth,
+> q->nr_requests) followed by ->depth_updated() after reattaching in
+> elv_update_nr_hw_queues(). Guard queue_async_depth_store() with
+> down_read_trylock(&set->update_nr_hwq_lock), matching
+> queue_requests_store() and elv_iosched_store(), so reading
+> q->async_depth in blk_mq_elv_switch_none() is serialized against
+> concurrent sysfs writes and writers get -EBUSY rather than a spurious
+> -EINVAL while the elevator is transiently detached.
+> 
+Maybe the above paragraph should also add the reasoning,
+"blk_mq_elv_switch_none() reads q->async_depth outside elevator_lock and
+so we need to serialize concurrent update to q->async_depth in
+queue_async_depth_store() with down_read_trylock(&set->update_nr_hwq_lock)".
 
-Applied to the out-of-tree module, thanks. It is commit 4f43aa8d6405 on
-drbd-9.2 and will reach master with the next merge from there. It will be
-part of 9.2.22 and 9.3.6.
+Other than above, this looks good to me:
 
-https://github.com/LINBIT/drbd/commit/4f43aa8d6405
-
-Best regards,
-Philipp
-
-
-On Sun, Dec 20, 2026 at 11:37=E2=80=AFPM Zijie Zhao via B4 Relay
-<devnull+zzjas98.gmail.com@kernel.org> wrote:
->
-> From: Zijie Zhao <zzjas98@gmail.com>
->
-> A net-options update can allocate a new csums or verify transform that
-> it then does not install because a resync or online verify is running.
-> The success path does not free that transform, so it is leaked. Free it.
->
-> Found by a static analysis tool.
->
-> Fixes: 0fd0ea064c30 ("drbd: Consider all crypto options in connect and in=
- net-options")
-> Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
-> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
-> ---
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
->
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=3D1):
->   drivers/block/drbd/drbd_nl.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/block/drbd/drbd_nl.c | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-> index a1db06d6e0b9..97f9d013fa0f 100644
-> --- a/drivers/block/drbd/drbd_nl.c
-> +++ b/drivers/block/drbd/drbd_nl.c
-> @@ -4632,6 +4632,9 @@ int drbd_adm_net_opts(struct drbd_adm_ctx *adm_ctx)
->                 connection->verify_tfm =3D crypto.verify_tfm;
->                 crypto.verify_tfm =3D NULL;
->         }
-> +       /* Not installed while a resync or online verify is running */
-> +       crypto_free_shash(crypto.csums_tfm);
-> +       crypto_free_shash(crypto.verify_tfm);
->
->         crypto_free_shash(connection->integrity_tfm);
->         connection->integrity_tfm =3D crypto.integrity_tfm;
->
-> ---
-> base-commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
-> change-id: 20261220-kbug-l3346-8aab558fff72
->
-> Best regards,
-> --
-> Zijie Zhao <zzjas98@gmail.com>
->
->
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
