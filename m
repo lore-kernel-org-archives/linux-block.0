@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997176;
-	b=2/8z0sVedeqwfE03dGBK5gZGJ0+vs9ds8tODGF4BBl2Hn3n3AItAQ48G02LYdZ467Kbl
-	 NgZt7Z60LO3vRP6tD3DzGql3uPSyumiLwXZyfTPs2K9eUpz0piaZMQzGTmFnCAs0UMyGM
-	 hm/CV7yzcW995RRnn4geax35UORuZ/KoFlcZmcjkHQzUkh+xB7MRuxGI+w7nOm2cA9FJE
-	 At+l229actOMwIZjEavqWuwcQnqYvW6H1lbRPfMFyw6bAu7G5u7vdzPs40dCkslHRooR2
-	 Fja1S0uVEmCKj1wBL6t4ns97zdr98MpzUiYLm3XcME+rixpDmel1X61DhUVw7EICw/Q==
+	t=1797997178;
+	b=oTUEJvHaqM5aOs4uE8fJs3FaW1laDaAA9nk3p6bqioQbzbX5YzGJ77fCfmdb6xS+dF9y
+	 TsCApLe6q4m0LBUgl0PJiHMo/5BuUQMaBateHKO4U4yZOyvEacmBm8zWHRgP6Qjz5pPXk
+	 koIa0rzBA/VGysaQRxjH1ixUOqDk3W4OB2jJptEkG/4BbTOrmcBEI7ONnsODNjCTEd80l
+	 zROwzloxRIpB7BbKZOgrbDcgEMRMMfpiw8/1H1ITQZOgjcC69BGJHZZWG60DtBOQ1wFLa
+	 TX+9lnSW5IKqEMp6boh/2d+Au3VPxKQDU1X2SZYcy7yh7ouF+NySYvniLqkg4QPMy1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997178;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=HWk4dSQa0ch1nE1cUtPuTgw9EIVWe5K8zzy9h205Dp4=;
-	b=fh4nXv2KSB/WwxyRD4+4gCUI3h87mKcvDdTt9sv8tdgc325G8WD2vGlSAKgsyWkEahNc
-	 MobtrD8JW216khV5RuKwPieqK7oYRXbhjQx8Mo66OfxQAQfqJyAht7nep6tFDviJbwyVy
-	 WfVCLe/PGDs6bALCbeOa/8phNPLUJBX58sJzCJuoIp61vB09Gn7Gyhg1AZBiMNw1uLV46
-	 nZnL2W7jpnTzP/zXE2Zgkyah7ROxWYITTQgVwHZGkVAz5mUHvYDRNsQfQeocX/G75aBbO
-	 I4ZmN+iCbrVYR5GXS1ipdyvglUH5oRpguBZPSh7jimBNxMsUEnfkQxcx907lbeh0HRQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=QK1aMlT3kg2yt6v/Hw3UTQU6OnyEUxjolMq2TNjEEDo=;
+	b=rdopo0S3ePs76aNnL38YWywni/Rlx84YlOJ3Myiin33q7QfC/OkJu4ZmGR+mL4qBqJ16
+	 Iu2Bfz93d3HaEwHoyv9BzXVWzI5Go6DbZz+BWGu+Lj0azHr0CJ0I5YLuF//wTqv8/T3DC
+	 HwI4r+PAjPJE0j22WGwBWJHZ54Htrvpto2W/qRuppzYfHGO9M25idwp1nDwFr9kA+Wx9p
+	 Fw2GqqgUe6zid/io11ApgEJLF2rs8UQzMEy9wK4SBsiME1ESjlnu5wpqkYprBsrAtyxNA
+	 KSxCrfPYxkQ4+2oHbYqjBs1vg6Hp/28iqYGlpPgJIZ9c4BEdsg7YEp57gCHSyJOmT9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rPDwAHOw;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=G2EbY0Gn;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D573D606A31A
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 03:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D573D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC3E606A31A
+	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 03:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC3E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rPDwAHOw
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38d0f7f4e85so96918eec.1
-        for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 19:39:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=G2EbY0Gn
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so3146252c88.1
+        for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 19:39:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797997175; x=1798601975; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797997177; x=1798601977; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HWk4dSQa0ch1nE1cUtPuTgw9EIVWe5K8zzy9h205Dp4=;
-        b=rPDwAHOwuc9FdmaSbiZVjqkuyPJdVW9v1E91EeePWFI9BfmIpobx5UeYeRPJsqwxba
-         LX4LSfKi2bTWcR1CwGAisXns0IXY8YKjeBUyF1XoVRBHBlenxestorreYgeCJ67ZaLa7
-         N+rP22Fs8eQ3R9zlyFOj5UgYUOBIXNy5o2fiYSbREchcPWxvsKuQjVXZP+1HNG8TDT/1
-         SOlkKHtZzczPdGE4wpWM4UF/+AZlXESTX+Al9Pv2fV3gg69PtpuLLfqPvuIz3ENxAOJZ
-         a30sV/O7efFsddqwqTB/W6iYhBHP3AK5tri0dq55cTnBQTuCg+5t0vIhT/8pdTGKX6/k
-         m8bw==
+        bh=QK1aMlT3kg2yt6v/Hw3UTQU6OnyEUxjolMq2TNjEEDo=;
+        b=G2EbY0Gn9dpS/0Fwo9xHpJPhJBa//uwq8YnKUVc9bPq6Ma020xOhGFJt4l5n6GL3qt
+         QJuyZDjqkjDFnjYsfnlCbCXg2qhxe5YQx7MQlrFVz2ZaB372k+lEC4iTt9+TpcjXZCtm
+         cp0v5w1oAxrF1x5YJ4ry4sK0awpL7QGKy7Q7d84R69Y3LBMhzyaT12W5kRTS86XLVl+d
+         FOMXxcuMAZG3KhNhXuXB/0x5QSOKr0EogavzQj82hZ7w0WbbYKGuS/xh78graqROQkx/
+         uBPTAFf3PcDX3DAvy1vlk54BE1m9H0vEg4fsvBCqVWHecjcopQxG1MMSC9ewCUpyU72H
+         5OOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997175; x=1798601975;
+        d=1e100.net; s=20260707; t=1797997177; x=1798601977;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HWk4dSQa0ch1nE1cUtPuTgw9EIVWe5K8zzy9h205Dp4=;
-        b=yaPlzxlkXqXq2f64zC3Gj0cXIWCbjhXGTuggK41+IEpop3FNhc8ni0zNvGCvRs37Iv
-         E8Okd+hMOHjrV9gN9KMR9v0i+yCxdWxuAV8uLVPlsOBD7Y7vcfHcQVRWtabAfUN5uzco
-         v3nM1/m91GJA5LiKqlD6sGvdqZZWxqGazyDNigq2wyXgqCIjiL14AufMxGaAaZ3HqHYf
-         a0Qk06UkYtREppnuvSwN+ySfArd6vPZXO0T25AihlfYodUVUGQYAhod6fkV3cvhdgmUP
-         hoykeTdTroHzn7/Ho5GU3dOMKPe4ZnxicodnuHVMfUHRormZLK0qogVl+JztvhXXicvh
-         qYmA==
-X-Gm-Message-State: AB4q+uEJVZo8aa6b5lq+KLgLEgKUkAA/g10vhp6ekrvGnrHsdnE1yj6O
-	D4VRLNthQODz1DPNzBdMkScLqQi13RnXqHL88PzAx+1P3poKVh8CodFL+1WECaWeJ3rr3nFao4l
-	k3eWaCqs=
-X-Gm-Gg: AZFdTZfVcN6csy+NZfJwUtlDd0YAH5QXLzCdxyDxq4X+e/bpPExbzlRnGLAl8cObJjP
-	jFfhJDlt3OZaczRX3d+uSTzNRh/SoY/TnqXdjiPlfFFJRMQs1yB+FTI/O58Ckv0GFgrq0h09IBb
-	3F1FEisXNLb8raaNECEg81VfK66CwbjRqK3J3NbLhrNfXO78ZUBa1EzS5KVNUi2Qg0y9d5euJge
-	pDb0rhgi4Dgq9hCKX0bnLlkHzVghIXxgD11uRJdWgDieF5Yl4wgYXrHLDwiJe9AN+T9NU3yiZRT
-	c/N9UH1qNZptkB0X2AxwY1UevAeBT35yze9bpWQ9gOtQI2Bio0uNYMfSokhl2BSKsLJCoZr40A1
-	vRxuVGl43fqpz9AyDa0hLTLliULiE8MGqFqKA8SYYREC+YKfXlDBqRh0lZxt2Qz8DWGGMwDp7GB
-	neRNuKFRIPZ9haHVW1wRPv5onQ4XHP/PXxOHjmDbVcPYurXOEhMJOylvLnuBsGjohrlO5xKfoXx
-	uCdzvHSUk5HJVDrqCaor11Z0tHUjioG1TZvYUJKI5cHhV1aERRohB/eK+tVR6IDJ2ujwdftx3Th
-	2ExO2f4FB+E8oYJFO3xIy3tUcEQ9XaKPCgSuLfhiofNU9a7EjvDWx3490qwVnKbrGG0MH2Z1Ayr
-	nIV6h4CubDVjt4JIvHD6X2gZcpW2VsNUp8R5Sgy7JMYibFDErEfGLspwmPoo5kQSkY8IEGy14
-X-Received: by 2002:a05:7301:4206:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-38ad4b287d2mr5838139eec.15.1797997174856;
-        Tue, 22 Dec 2026 19:39:34 -0800 (PST)
+        bh=QK1aMlT3kg2yt6v/Hw3UTQU6OnyEUxjolMq2TNjEEDo=;
+        b=IKPtV6wRDrvwKNayBG10KQjO7ZG5Cou1WZpsocPNDCU7lq11PBpj/R/vG9kPABy7Gc
+         Q81wOqW3V2L9i7uD3UZ9wdEgC1VpDA0hcPhbsnHNbJiMGtPZ+H3vYNVsPVqF60hx3hnL
+         m9UHfWQ4J8XnFGhqmYpaXCeXmHWJ1aocsuiRlTTio6QupjEKI3OnR6xOv/sRxficWE7X
+         2EmGkgNIRZV096gLdVZfePDXwxBECdg71fI0Ye/XLKUf94tcFCqMl8c8DDEExxVME1se
+         Y0Re7H8oVtNUk6iWb4+LKcdyxDvpMjWHe/2CoxvIcfHrwcdkRu+nTIG+kwuYBJrjpGYk
+         HAmw==
+X-Forwarded-Encrypted: i=1; AL+hErFroEnWMZkeoFbOof0gVmyCYop6F8RoKNW3roVEJ1w4VfWO6uCg+J/G2HInMjfQPIJQSddGzr7pYjh+AQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsh+ZsbDFM1UqJjymJyA5PsJ6soJBZwRDJKy9+lRug17hYj9Mv
+	4PbjnrqsBdcyH/1EnuOhUjGzmQh4Ny0ExRbYNcO2EfHEad5/wyCeoPdFg621vl7lyws=
+X-Gm-Gg: AZFdTZc5PuZSmrE8NrA7+XbRlWbix1sKkgpd/3gzJ8L+IKfSaC//DVV5Pl2uvOTxngo
+	InmEf/8xQAG8XItL5y5bsKumV/4NfYKYCMOovk0No8eWm1Xd6+PCYoQqPupFkoswuM6lgeIgBWu
+	0cDyAA1a7zzIkYwwTbefqLIAtwGLgZBf7t8RnwQzIHJmFbsGNE7HA3Y0ZPVvL34dJOzuqyyvCHv
+	4EJPYQkPUXnPcQleBFa1bjMrHyVXD6soOspGHsnNBd9gWscDzxS0+NhnLpcpH/N67HGJS2mazvt
+	nLMo+1qwtB86WhEJxcQH4QDP41XD5kTYmiV+3U4wRZg8KhLvkKIBsis1Xs4eOh22d4ip8ApPkua
+	11hVpHxKWolVb78kcBMoQa3C1nYvZCe3nECwu2nCqXImMoiLJMfl+fL6nJYFkl8tmTl3vDmf9kb
+	+br5oR194DFZpoYvBI9dEGUfsivvRAYK91vZ9kwAZbdyiTnKnCoQ2O7UCi8gZBOu6E3r9ZxtGi0
+	AfcpJ6i0uGfuZYw+zLyOoqGuPRZCtge5lb28G/w6VBZ2FDrS3kOPWL8ykvcl4FIsyMX28owZPb/
+	Kydh1+EhJk03gf9PNg6eSoSWjogDpT25681k6jV4FMX512agAp7t2FrzFIZp3TuAC2wYiHFDR6o
+	x0Xmc/9Hv/xhdQRel0shIsmQ6bzAsX7VWYbjwbSiHcNWKXxYbF7CPn181Wkle6yrdynwUXJQD
+X-Received: by 2002:a05:701a:6990:20b0:1b6:21e8:bb7 with SMTP id a92af1059eb24-1c9b93e26f0mr3930275c88.26.1797997176891;
+        Tue, 22 Dec 2026 19:39:36 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm32445455eec.4.2026.12.22.19.39.34
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm40366790c88.10.2026.12.22.19.39.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:39:34 -0800 (PST)
+        Tue, 22 Dec 2026 19:39:36 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: linux-block@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, Lingchen Kong <klc666@csu.edu.cn>
-In-Reply-To: <20261222232005.301339-1-dlemoal@kernel.org>
-References: <20261222232005.301339-1-dlemoal@kernel.org>
-Subject: Re: [PATCH v3] block: prevent merging of zone management commands
-Message-Id: <179799717413.12187.11183540535182404995.b4-ty@b4>
-Date: Tue, 22 Dec 2026 20:39:34 -0700
+To: Xing Ma <maxing.lan@bytedance.com>
+Cc: Christoph Hellwig <hch@lst.de>, Yu Kuai <yukuai@fygo.io>, 
+ Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
+ Jan Kara <jack@suse.cz>, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261222112038.1308046-1-maxing.lan@bytedance.com>
+References: <20261222112038.1308046-1-maxing.lan@bytedance.com>
+Subject: Re: [PATCH v2] blk-wbt: cap wb_recent_wait() boost to wb_normal
+ under close_io()
+Message-Id: <179799717606.12294.8215050949325263062.b4-ty@b4>
+Date: Tue, 22 Dec 2026 20:39:36 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,29 +105,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Wed, 23 Dec 2026 08:20:05 +0900, Damien Le Moal wrote:
-> Lingchen reported a problem with zone management commands (e.g.
-> REQ_OP_ZONE_OPEN) getting merged because these commands are not excluded
-> from merging by rq_mergeable() and the BIOs for these commands are not
-> flagged with REQ_NOMERGE.
+On Tue, 22 Dec 2026 11:20:38 +0800, Xing Ma wrote:
+> In get_limit(), wb_recent_wait() currently shares the REQ_HIPRIO branch
+> and unconditionally raises the writeback depth limit to max_depth.
+> Under sustained buffered writes, foreground writers regularly sleep in
+> balance_dirty_pages(), keeping wb_recent_wait() (last_bdp_sleep + HZ)
+> true almost continuously.
 > 
-> Prevent this by refactoring rq_mergeable(). Simplify the function to
-> return true only for operations that we can merge, unless the commands
-> are flagged with REQ_NOMERGE_FLAGS or RQF_NOMERGE_FLAGS. This change
-> includes all the exclusion cases in the previous version (e.g. passthrough
-> commands). Operations that can be merged are checked using the new helper
-> op_is_mergeable(). The use of this helper is also added to bio_mergeable()
-> so that we can catch earlier in the code that a BIO is not mergeable,
-> before attempting to merge it with a request. The definition of
-> bio_mergeable() is moved from block/blk-mq-sched.h into block/blk.h to
-> be together with rq_mergeable().
+> When recent read activity is present (close_io(), within 100ms of a
+> read bio submission or completion), non-REQ_HIPRIO buffered writeback
+> therefore bypasses close_io() and receives max_depth (~2x wb_normal and
+> 4x wb_background) whenever max_depth > 2 -- for default_depth=16 and
+> blk_queue_depth() == 1023, that is 767 vs 384 at step -6, 31 vs 16 at
+> step -1, 16 vs 8 at step 0, 8 vs 4 at step 1, and 4 vs 2 at step 2.
 > 
 > [...]
 
 Applied to block-7.5, thanks!
 
-[1/1] block: prevent merging of zone management commands
-      commit: 0873a3344f879a9b618fe19504a40343557ee94a
+[1/1] blk-wbt: cap wb_recent_wait() boost to wb_normal under close_io()
+      commit: e592f40751d7928595536dbb3afb7af13b9f3596
 
 Best regards,
 -- 
