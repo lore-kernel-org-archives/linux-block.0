@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798014402;
-	b=X7hV83zc4KpMqQkgIh29IqLuQ04D2I/oC4gGWaHHiQkZ8CgZY+PBDq5MN1trYXKEwwij
-	 h9zm96OeEMMMOlNzLzSbQBn9hXVkusqpXNVTUwdfu5/igXNH6HtmC61EQUH+mnQetQIqL
-	 JTZK5pziz2mLlceT9II/0HmIhcwLEF1gL+6wg5Xlasy+e5K+GE+g7lOnhfTwLE+zfINfB
-	 XpHN4np21A8P8VzcArbzX/3ZHxmYT80ZikZlq087WHTlbji6kpIEwCRJQGWkOpSIHLjPh
-	 +Kj423pSelwr4A+LQwOcLGBJl7GaCchKxHpbY5SvUIGtAl1wK4Q6FBO5tllElIhakuA==
+	t=1798014662;
+	b=Il877Ktc2wJLZIgkpC608OnAgD3gbRneVOlkikSdI9zorkEGLM4T335jp6tEr/gytE78
+	 oNd2MDcZAoAykaH+8asuUKwoD0gwr6dyilUnzZsC0CI4TXRrMmOqV6ialJOOjUFVmPJ9U
+	 y84ve0m+Ift9qDZrUYxVfWkVYTv8pb0My0Dyn2PWy7HvutlgFdYyz7UFszJwRF1x3t+7M
+	 OtR1hAAXyWxEOUAwIaATJuMD5yHdk7zp2SmVDifXW/KCieKFaArAZS4LoDTyDWFSC8YQp
+	 Rxh+BE2TJIw3CSLC47MPgpQRXLwkYNirI3hgjQpYMTGt1atZ3+aHKJcfofFPWIKwnXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014662;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NvKEolkMDWwraE9MYJcqm3BdK2FxCGfEhlEtFVfj/1U=;
-	b=XQqOyNmwkh9ab8bsnaVkdnGgf3jZLX+vNvJhwPBHzDsl2YWBZVhJMKweYzMMuPiXvdiZ
-	 rhJCWggJ1txvEtW9rfLm3WPdU5aw1ivvIpjQZQDvuv5BcYFrph1ChGtcPFHhfYo6j/nbC
-	 2zosQS9sTVsxB58faR8HFWXhhEyFRHWpxbgDt+C7qpsAHNJUIdaXgtyy8iYfOGKZZnFD/
-	 kd+cLfPT+N5Ux+QUAPXyO+JxcCoXLX5PLMusJVWXqQXdT9lmsvgAq6AXoSRQ8YDDBh8RA
-	 0dd847GxIenOgjm5HZvmDX8vYn3QI4KJL7lFZVtk6shTSxxl218gbfKaEeKhyD0dq7Q==
+	bh=hssq25RSpKIgRAKJwST2FcPIMpq6Gw9oHS5AvM0NoY0=;
+	b=PXONS3ZEgM0GZ1eFS3hul7dKMGr5wc9w3ypawhms2fJmOQYjzV9z9EKCAkKwHKVseNKx
+	 os7rAM8Pp9RPgtvK/gsvQZy+zy8HGLWOXHk5D+felhTqRfnkiWiQKwpAdj/Cu+DaCZeuW
+	 kx7Ya9rbsYg3+YehNu7RTJ1RvotGFGkSYRMdeBVkPRCw/+Qph4Xl04YWnQszU5n8pUP7e
+	 jssUCpiEg86IYZ/Ql6Ta1lhImTBkKZUSXiWtYmYpKU9Q1EwG6o+J02z2cNp6DoOlZW9ee
+	 tHE80ihagFclNHhXD0Vpoy7edx18eutJCx23pPUlrUEWI+MXJ7m47Ys5byB/5fPdKQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RamN1O2S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOl5YO+c;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799FD606A31A;
-	Wed, 23 Dec 2026 08:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557A1606A31A
+	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 08:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RamN1O2S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOl5YO+c
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798014402;
-	b=wHNVPKijnkrb35DzoaE0+MQekffqBeVvmTn6s99xYPcJ5JYlMEIjt2EoFB2IwizOSR1h
-	 XBs3d3DdP10XTGMm2dk+dOCLKfVX5lLrBAmRgMKUAotKDiUL2IHvIxWkN4zwR4T5yz/Vx
-	 5uuDkh55pYOAvPy0bkLo/4jGII4Cxka/oK7LpL4jY0QBOolqSD0PMAkpVMiHCfwnPWFzZ
-	 shbO/HXBnaw3vr769LYxHKTMNcB8XnLWfXeTNcIXnzAelWwMUORy7bNb4+lpr49NEeP/g
-	 741lfbNbyrNa+nyMiHWtGU1JEeB79zShjG7UeT0HCnH/GwInUdJby8Qv5mlZcG8P6pg==
+	t=1798014662;
+	b=G5f402mC8je51C/66S1bRXzlygfc0TmCytjFV4PqSx5l0Mm8Qup7jjqsXKa+OkYyDQ0k
+	 uKZvpnZPe74B/KiqUzGYE7m43EGBXLaHH+2OtqYvWzrHzytZDIKS2IcTaaxTSKmCKGxLg
+	 4s+c6POY5NV0ZrtADIYCCjTcedJgFmCy3dZ3ILvZ5Asnixbod9BvTW1Jg7HlMa2LxVZY8
+	 0dncPONMduxODebqTM19LH6GxNaNIKidwVC8ADk1nxdGz+mfBhZBa3XOzUQRp10s+T/7p
+	 72lNFu8lkzfvmei/eKIOuwwORDFynVAobnzXhOfYOkL7jfRIwNdjMo7vJjRDMHDzESA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798014402;
+	c=relaxed/relaxed; t=1798014662;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NvKEolkMDWwraE9MYJcqm3BdK2FxCGfEhlEtFVfj/1U=;
-	b=AalfHXzbHKH/UgFF0iTkxAsK804u/4u0BNOXEt/LA3R6arDGRvHX8Tpo3XWQ6fgCf7Yc
-	 0WlRbvh3Ou1ymh8YAvWE6uopiJ1dw6fNcbEDkatchlqDZBVsZ26+NdN7mU5+tIXYKfefz
-	 42zt1rT3Sdukfgu3HgFdoZBZQgz3wTCYhORInSKsGjbMu+0XQnA4kh49Q+Hogh/DWA3uP
-	 87qH5jZY0n3cg7d6jYKzs9bsUngy+TmGdxvV048s8IjT0c5AlZbWerNptzxg4tnLdSsXt
-	 Kefb9xY+69cxGhFWzo9NbVkYbxCTtIz3XYWKJ15sc1WEwsZEny1F346TqAehHYwS8vg==
+	bh=hssq25RSpKIgRAKJwST2FcPIMpq6Gw9oHS5AvM0NoY0=;
+	b=YmOMPwH/TJ2EM+ExM8vPWn0IghQFL3NinHTYbKFU7pOyU970ux9XDgoAg2w9glkMe1if
+	 eFjHigZxNZruq04khcXQ955oLgoGhxoY7LgAA4kpsMZ68GWf7IZxz4CHT/B6ikCYpnFIM
+	 sPsUD7Ac1w1rc6NEZbs67kKudwAb8Ear9aFgfrk5L2OdkfHzbHGvluJ+KcYnOMFQIQeiW
+	 3vqiKOeAuVJhM5IIG6Dqg7x49/w1zTXz21ALduZAGfg8TNFie+KNn+cpKtX/QrRX561GZ
+	 oCzMNJwOgHhYZ0+FbRBfI9K6qC/0IgdhSd74Db+yzQQ/dVv3lz39bChK9Xbtul8hTmQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5B7241F000D9;
-	Wed, 23 Dec 2026 08:26:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 501C41F000DA;
+	Wed, 23 Dec 2026 08:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014402;
-	bh=NvKEolkMDWwraE9MYJcqm3BdK2FxCGfEhlEtFVfj/1U=;
+	s=k20260515; t=1798014662;
+	bh=hssq25RSpKIgRAKJwST2FcPIMpq6Gw9oHS5AvM0NoY0=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RamN1O2SoJU69nH7bjEFMvf7H0heXbBbSrFQid5+peRQpZvY7ILzrP8mFYsv9+s79
-	 7Smz6ii9BA9I+CWdul6PY8tKVRF5SkTOJL5x6BsPtbk4/HLxelqdtBti+AeuKfg5gc
-	 06jMlbg78apQFpVMI9tvk6wswsCashxGQfB9LyLyw7jyi29qPeXeY9Tq1DmtlEBvSz
-	 BMe8RQHWah5ljmpBgRB7EwEtGj2W3bp0wG0EMCWtfBZvuF9vr15jBBN1uEGkZpN/Wk
-	 4AAeJa1RB4DJuCCIZSphTyZyppDI0okv2seYMhSmU9sGr5ECjzomd/oB+ZcTi8dsJ9
-	 DoGe8pR62In8g==
+	b=KOl5YO+csUEgm5mp+8J6ZffCSHaQye63FKHVUzGMsQp0yJ0qI9ib6mkxFaJzeD12q
+	 pvZOGMUt/GRlfHHR0LOA+lC52e5gQ+uSmDn6fpdrkFQfvPnivOlne+4/ylNZGB646Y
+	 5eGplCe8lU/6pXmzDTovtEn1gsvvMxf11+Gb/pFnPuck4wxa3GkxojElKgqZXeC9jj
+	 piN7Rq8uM6G9ODaL0blK7zb3C4H5h4Y+Nxg2j04KUWRNAcH25o014oRoc3iDky1Z1C
+	 0nfA7LLhHBjnyHKMlRDGMhGPbtt0q7VKD14R8g20jDdZ8+aEa/MVruesepXlRP2mlO
+	 3REg73SYGRrWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B222F56E87;
-	Wed, 23 Dec 2026 08:26:40 +0000 (UTC)
-From: Ivan Bush via B4 Relay <devnull+zzallirog.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 10:26:40 +0200
-Subject: [PATCH v2] block, bfq: fix null pointer dereference in
- bfq_end_wr_async()
+	by lkml.kernel.org (Postfix) with ESMTP id D302656E86;
+	Wed, 23 Dec 2026 08:31:00 +0000 (UTC)
+From: Muness Castle via B4 Relay <devnull+muness.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 03:30:58 -0500
+Subject: [PATCH v2] blk-mq-sched: preserve nr_requests and async_depth
+ across nr_hw_queues updates
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -84,139 +84,230 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAL+FK2sC/3WNyw6CMBBFf4XM2jG2KIgr/8Ow6GMKY6BoC6gh/
- LuAa5cnOffcCSIFpgiXZIJAI0fu/AJyl4Cpla8I2S4M8iAzIWWK2j2RvMVXQD80DZ4KaZVVxTn
- VDpbVI5Dj91a8lT+Og76T6dfMatQc+y58tstRrN7/+ihQYJ6ZLDfHQmjlrlWruNmbroVynucvA
- WDTs8AAAAA=
-X-Change-ID: 20261223-bfq-end-wr-null-592dada983bf
-To: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
-Cc: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
- Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, 
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Ivan Bush <zzallirog@gmail.com>
+Message-Id: <20261223-preserve-nr-requests-v2-1-5f98daf7747f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMGGK2sC/4WNSw6CQBBEr0J67Rim+Ux05T0MCxhbaCMfp2GiI
+ XN3BzyAqdVLXlWtIOSYBM7JCo48C49DBDwkYLt6aEnxLTJgiqVGRDU5ihVPanDK0WshmUU1xqY
+ F6jrPyECsRunO7332Wv1YluZBdt62NqNjmUf32X+93rw/F16rGCRzyjNryqy4tH3Nz6Mde6hCC
+ F8BEjZyygAAAA==
+X-Change-ID: 20261222-preserve-nr-requests-b7c0521a43e7
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, Nilay Shroff <nilay@linux.ibm.com>, 
+ Yu Kuai <yukuai3@huawei.com>, Ming Lei <ming.lei@redhat.com>, 
+ Muness Castle <muness@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014399; l=4327;
- i=zzallirog@gmail.com; s=20261223; h=from:subject:message-id;
- bh=dosoZWpDJiwdkHxY8e7RS7uFDzGLvVPMiPJM4LAs+jM=;
- b=MYl9jItl5mgwewE6HHrfN8d8iqBnGZePP3AhEamsR2he82HT5/xRSyZ1klt67jolForHvFLXp
- 2JVtRYTMELAALXRZvXcn7EnIPm1ykLVY/7rWGdTqFnvFkziKnlWa/Q0
-X-Developer-Key: i=zzallirog@gmail.com; a=ed25519;
- pk=lZz+81R9r898iMEbjgrAixZS1qFnOWjDZHnIMbutqi4=
-X-Endpoint-Received: by B4 Relay for zzallirog@gmail.com/20261223 with
- auth_id=1972
-X-Original-From: Ivan Bush <zzallirog@gmail.com>
-Reply-To: zzallirog@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014660; l=7616;
+ i=muness@gmail.com; s=default; h=from:subject:message-id;
+ bh=MfdjXnf1MpSMNMxAHUK/fVrj8fqbc2NWNa3/ljZgbH8=;
+ b=vwMkdfZYSjnpc+yhZNE/VZ2RsMOXm6WvkHQNmylrYXnwPRahwyO+Ywjj6CDcb2wVyFwV1i+w1
+ 8YTDB9ZoRF+CtOlnjp62Z9647c6Z9Ax+iwWMpzOXQx7fGmbzx638tn1
+X-Developer-Key: i=muness@gmail.com; a=ed25519;
+ pk=CeuHI1uwRcea/uWSYKXSFiSA5Em8VgDH2xNX6HpjDpo=
+X-Endpoint-Received: by B4 Relay for muness@gmail.com/default with
+ auth_id=1970
+X-Original-From: Muness Castle <muness@gmail.com>
+Reply-To: muness@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Ivan Bush <zzallirog@gmail.com>
+From: Muness Castle <muness@gmail.com>
 
-Writing 0 to the low_latency attribute of bfq oopses if the queue was
-switched to bfq while a removed cgroup had bios in flight, and these
-bios are still not done:
+When __blk_mq_update_nr_hw_queues() reallocates scheduler resources for
+queues that already have an I/O scheduler attached,
+blk_mq_alloc_sched_res_batch() calls blk_mq_alloc_sched_res(), which
+always sizes scheduler tags using blk_mq_default_nr_requests(set). On
+reattach, blk_mq_init_sched() overwrites q->nr_requests with
+et->nr_requests, and each scheduler's ->init_sched() resets
+q->async_depth back to the default derived from q->nr_requests. This
+silently reverts userspace queue/nr_requests and queue/async_depth
+tuning after events such as controller resets, queue-count changes, or
+resume.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000160
-  #PF: supervisor read access in kernel mode
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 1 UID: 0 PID: 206 Comm: sh Not tainted 7.3.9 #1 PREEMPT(full)
-  RIP: 0010:bfq_end_wr_async_queues+0x18/0x70
-  Call Trace:
-   <TASK>
-   bfq_end_wr_async+0x6c/0xb0
-   bfq_low_latency_store+0xfa/0x120
-   elv_attr_store+0x5a/0x80
-   kernfs_fop_write_iter+0x108/0x160
-   vfs_write+0x126/0x190
-   ksys_write+0x65/0xa0
-   do_syscall_64+0xbc/0x300
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
+Pass nr_requests into blk_mq_alloc_sched_res(). Keep
+blk_mq_default_nr_requests(set) for explicit scheduler switches in
+elevator_change(), and pass q->nr_requests from
+blk_mq_alloc_sched_res_batch() so the existing queue depth is preserved
+across nr_hw_queues updates.
 
-Since commit 5e9220389920 ("blk-cgroup: skip dying blkg in
-blkcg_activate_policy()"), blkcg_activate_policy() skips a blkg that
-blkg_destroy() has already unhashed, so such a blkg gets no bfq policy
-data. It stays on q->blkg_list until blkg_free_workfn() runs, that is,
-until the last bio that refers to it is done. When blk-throttle holds
-these bios back for a limit of the parent cgroup, that takes seconds.
-bfq_end_wr_async() walks q->blkg_list and passes blkg_to_bfqg(blkg),
-which is NULL for this blkg, to bfq_end_wr_async_queues().
+To also preserve a user-configured queue/async_depth, save
+q->async_depth in elv_change_ctx before switching the elevator to none
+in blk_mq_elv_switch_none(), and restore min(ctx->async_depth,
+q->nr_requests) followed by ->depth_updated() after reattaching in
+elv_update_nr_hw_queues(). Guard queue_async_depth_store() with
+down_read_trylock(&set->update_nr_hwq_lock), matching
+queue_requests_store() and elv_iosched_store(), so reading
+q->async_depth in blk_mq_elv_switch_none() is serialized against
+concurrent sysfs writes and writers get -EBUSY rather than a spurious
+-EINVAL while the elevator is transiently detached.
 
-A queue that was just switched to bfq has low_latency set, so the first
-0 written to the attribute takes this path.
+Tested with null_blk (hw_queue_depth=64) in QEMU arm64 with
+CONFIG_PROVE_LOCKING=y across submit_queues 1 -> 2 -> 1 for both
+non-shared and shared_tag_bitmap=1 tagsets with mq-deadline (1024/64
+and 32/16), kyber (512/100), and bfq (512/64); an explicit
+mq-deadline -> kyber switch still resets to defaults (128/96), and
+concurrent queue/async_depth writes against submit_queues updates
+return -EBUSY cleanly with no lockdep warnings.
 
-The task dies with q->blkcg_mutex, q->queue_lock and bfqd->lock held and
-interrupts disabled. Every CPU that submits IO to the disk after that
-spins on bfqd->lock in bfq_bio_merge() with interrupts disabled. If it
-is the system disk, the machine hangs.
-
-Skip the blkgs that have no bfq policy data. They have no async queues
-whose weight raising could be ended.
-
-Fixes: 5e9220389920 ("blk-cgroup: skip dying blkg in blkcg_activate_policy()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ivan Bush <zzallirog@gmail.com>
----
-Reproducer (cgroup v2, as root):
-
- 1. Create a cgroup P with "+io" in cgroup.subtree_control, and a
-    cgroup C in it.
- 2. Write "none" to queue/scheduler of the disk.
- 3. Write "MAJ:MIN rbps=4096" to P/io.max.
- 4. Drop the page cache and let a task in C read a large file from the
-    disk with buffered reads. Its readahead waits in blk-throttle.
- 5. After 0.7 s kill the task with SIGKILL and remove C. cgroup.stat of
-    the root cgroup shows nr_dying_subsys_io 1.
- 6. Write "bfq" to queue/scheduler.
- 7. Write "0" to queue/iosched/low_latency. This write oopses.
-
-Tested on v7.3.9 in a QEMU guest with 2 CPUs and an emulated NVMe disk,
-with PROVE_LOCKING, PROVE_RCU and DEBUG_OBJECTS enabled:
-
- - without the patch: oops at the first attempt in 3 boots out of 3
- - with the patch: 3 attempts out of 3 pass
- - stress with the patch: 144 cycles in 6.5 minutes, no warnings. A
-   cycle throttles the writes of a cgroup, kills the writer, removes the
-   cgroup, lifts the limit, switches to bfq and writes 0 to low_latency,
-   while other cgroups do IO and are created and removed.
-
-The CachyOS build of v7.3.9 oopses the same way in 4 boots out of 4.
-
-Affected, by code inspection: master, 7.4.y, 7.3.y, 7.2.y, 6.18.y, 6.12.y
-and 6.6.y. In 6.1.y blkg_destroy() takes the blkg off q->blkg_list, so
-that branch is fine. The patch applies as is down to 7.2.y; 6.18.y,
-6.12.y and 6.6.y need a one-line context change.
+Signed-off-by: Muness Castle <muness@gmail.com>
 ---
 Changes in v2:
-- Sign off with my name.
-- Trim the commit message and the notes.
-- No code changes.
-- Link to v1: https://patch.msgid.link/20261223-bfq-end-wr-null-v1-1-76c67c491baf@gmail.com
----
- block/bfq-cgroup.c | 4 ++++
- 1 file changed, 4 insertions(+)
+- Preserve user-configured queue/async_depth across nr_hw_queues updates
+  by saving q->async_depth in elv_change_ctx before elevator_set_none()
+  and restoring it via ->depth_updated() after reattach (per Jens Axboe's
+  review).
+- Serialize queue_async_depth_store() with down_read_trylock() on
+  set->update_nr_hwq_lock so saving q->async_depth in
+  blk_mq_elv_switch_none() cannot race with concurrent sysfs writes.
+- Re-tested in QEMU arm64 with CONFIG_PROVE_LOCKING=y across custom
+  nr_requests/async_depth combinations and concurrent sysfs race stress.
+- Link to v1: https://patch.msgid.link/20261222-preserve-nr-requests-v1-1-12e7943c7635@gmail.com
 
-diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
-index 6039c63..a9c8eef 100644
---- a/block/bfq-cgroup.c
-+++ b/block/bfq-cgroup.c
-@@ -953,6 +953,10 @@ void bfq_end_wr_async(struct bfq_data *bfqd)
- 	list_for_each_entry(blkg, &q->blkg_list, q_node) {
- 		struct bfq_group *bfqg = blkg_to_bfqg(blkg);
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org
+---
+ block/blk-mq-sched.c |  9 +++++----
+ block/blk-mq-sched.h |  3 ++-
+ block/blk-mq.c       |  1 +
+ block/blk-sysfs.c    |  6 ++++++
+ block/elevator.c     | 12 +++++++++++-
+ block/elevator.h     |  2 ++
+ 6 files changed, 27 insertions(+), 6 deletions(-)
+
+diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
+index d7b45778732b..2ef2f2fca7ea 100644
+--- a/block/blk-mq-sched.c
++++ b/block/blk-mq-sched.c
+@@ -552,12 +552,12 @@ struct elevator_tags *blk_mq_alloc_sched_tags(struct blk_mq_tag_set *set,
+ int blk_mq_alloc_sched_res(struct request_queue *q,
+ 		struct elevator_type *type,
+ 		struct elevator_resources *res,
+-		unsigned int nr_hw_queues)
++		unsigned int nr_hw_queues,
++		unsigned int nr_requests)
+ {
+ 	struct blk_mq_tag_set *set = q->tag_set;
  
-+		/* a blkg that was dying when bfq was activated has no bfq data */
-+		if (!bfqg)
-+			continue;
-+
- 		bfq_end_wr_async_queues(bfqd, bfqg);
+-	res->et = blk_mq_alloc_sched_tags(set, nr_hw_queues,
+-			blk_mq_default_nr_requests(set));
++	res->et = blk_mq_alloc_sched_tags(set, nr_hw_queues, nr_requests);
+ 	if (!res->et)
+ 		return -ENOMEM;
+ 
+@@ -595,7 +595,8 @@ int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
+ 			}
+ 
+ 			ret = blk_mq_alloc_sched_res(q, q->elevator->type,
+-					&ctx->res, nr_hw_queues);
++					&ctx->res, nr_hw_queues,
++					q->nr_requests);
+ 			if (ret)
+ 				goto out_unwind;
+ 		}
+diff --git a/block/blk-mq-sched.h b/block/blk-mq-sched.h
+index 5678e15bd33c..c085b49cb590 100644
+--- a/block/blk-mq-sched.h
++++ b/block/blk-mq-sched.h
+@@ -28,7 +28,8 @@ struct elevator_tags *blk_mq_alloc_sched_tags(struct blk_mq_tag_set *set,
+ int blk_mq_alloc_sched_res(struct request_queue *q,
+ 		struct elevator_type *type,
+ 		struct elevator_resources *res,
+-		unsigned int nr_hw_queues);
++		unsigned int nr_hw_queues,
++		unsigned int nr_requests);
+ int blk_mq_alloc_sched_res_batch(struct xarray *elv_tbl,
+ 		struct blk_mq_tag_set *set, unsigned int nr_hw_queues);
+ int blk_mq_alloc_sched_ctx_batch(struct xarray *elv_tbl,
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index b33d9ddae4b9..b1bb5382e61c 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -5227,6 +5227,7 @@ static int blk_mq_elv_switch_none(struct request_queue *q,
+ 		 * taken above later.
+ 		 */
+ 		ctx->type = q->elevator->type;
++		ctx->async_depth = q->async_depth;
+ 		elevator_set_none(q);
  	}
- 	bfq_end_wr_async_queues(bfqd, bfqd->root_group);
+ 	return 0;
+diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
+index 520972676ab4..af4684ef5191 100644
+--- a/block/blk-sysfs.c
++++ b/block/blk-sysfs.c
+@@ -145,6 +145,7 @@ static ssize_t
+ queue_async_depth_store(struct gendisk *disk, const char *page, size_t count)
+ {
+ 	struct request_queue *q = disk->queue;
++	struct blk_mq_tag_set *set;
+ 	unsigned int memflags;
+ 	unsigned long nr;
+ 	int ret;
+@@ -159,6 +160,10 @@ queue_async_depth_store(struct gendisk *disk, const char *page, size_t count)
+ 	if (nr == 0)
+ 		return -EINVAL;
+ 
++	set = q->tag_set;
++	if (!down_read_trylock(&set->update_nr_hwq_lock))
++		return -EBUSY;
++
+ 	memflags = blk_mq_freeze_queue(q);
+ 	scoped_guard(mutex, &q->elevator_lock) {
+ 		if (q->elevator) {
+@@ -170,6 +175,7 @@ queue_async_depth_store(struct gendisk *disk, const char *page, size_t count)
+ 		}
+ 	}
+ 	blk_mq_unfreeze_queue(q, memflags);
++	up_read(&set->update_nr_hwq_lock);
+ 
+ 	return ret;
+ }
+diff --git a/block/elevator.c b/block/elevator.c
+index 502858417175..81e3c050c2b8 100644
+--- a/block/elevator.c
++++ b/block/elevator.c
+@@ -676,7 +676,8 @@ static int elevator_change(struct request_queue *q, struct elv_change_ctx *ctx)
+ 
+ 	if (strncmp(ctx->name, "none", 4)) {
+ 		ret = blk_mq_alloc_sched_res(q, ctx->type, &ctx->res,
+-				set->nr_hw_queues);
++				set->nr_hw_queues,
++				blk_mq_default_nr_requests(set));
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -725,6 +726,15 @@ void elv_update_nr_hw_queues(struct request_queue *q,
+ 		mutex_lock(&q->elevator_lock);
+ 		/* force to reattach elevator after nr_hw_queue is updated */
+ 		ret = elevator_switch(q, ctx);
++		if (!ret) {
++			/*
++			 * ->init_sched() set the default async_depth for
++			 * q->nr_requests, put back what the queue had.
++			 */
++			q->async_depth = min(ctx->async_depth, q->nr_requests);
++			if (ctx->type->ops.depth_updated)
++				ctx->type->ops.depth_updated(q);
++		}
+ 		mutex_unlock(&q->elevator_lock);
+ 	}
+ 	blk_mq_unfreeze_queue_nomemrestore(q);
+diff --git a/block/elevator.h b/block/elevator.h
+index b55b7e7ec977..1b26710d2954 100644
+--- a/block/elevator.h
++++ b/block/elevator.h
+@@ -54,6 +54,8 @@ struct elv_change_ctx {
+ 	struct elevator_type *type;
+ 	/* store elevator resources */
+ 	struct elevator_resources res;
++	/* async_depth to restore after an nr_hw_queues update */
++	unsigned int async_depth;
+ };
+ 
+ struct elevator_mq_ops {
 
 ---
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-bfq-end-wr-null-592dada983bf
+base-commit: e46edab31f2e4aed7a7b44218c351b8e986f92f4
+change-id: 20261222-preserve-nr-requests-b7c0521a43e7
 
 Best regards,
 --  
-Ivan Bush <zzallirog@gmail.com>
+Muness Castle <muness@gmail.com>
 
 
