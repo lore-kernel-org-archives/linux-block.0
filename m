@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798035147;
-	b=VjSsLAY/AIEqv/8ejpLNKkL4P6yONqsFnnf8Ys7rajOVsYh6M2WGhWTcxPJVMumdk8dc
-	 67U7ap8Lmiog4R9RNvj2rUs7NOvItsaM3XHD/pRYv/sY+BrLeJ/PWgV89ZyRBLcD1NjoU
-	 ixtnHTtuoZcCJC0iCBfABf0Y4hRRHYv9HjVKqgTFlVBHZKTubBHQ+Fiqo446RGkarmJhJ
-	 hAE7aozmWghvjwK2+GkjHGGW/AyouQRtcHEphEPNIIdrty7IJ+QF4onKxjmDdkwzywumd
-	 fwOq1Cwzma9P4o5X0OWWNS8/4DIcuqgthmd88YoEIIsGbVLHgShXc5dtcix1jDzJLDQ==
+	t=1798035228;
+	b=XzCe1HAy0eAnDysEarOYPGEX1g1/DoSVSM0FIKJMXLwRcw7pEdhZR876Y8pIDtlKbMR/
+	 F7I9/gyfMlE7Y+/eww95K28eK/FX+EGhSH/9/0kTzxsls0KnhNnYsZMvVVirrOttVBzUh
+	 6FZjhdx/9B8drQ0wmOXnGOaduYGRZA+ay3qWVBs8FhobDVCDx3CP7HKOJuzgNXCuIKrd+
+	 MWK9uC0hBf5HfgCRErXvA10H1j0h3iUiuhVi++9z6purL0RlSJwUkCRqP1GZFr89xyg12
+	 bd4lEa54Pb1BBG+YQuS+piTx5EELiPE9gKyoVLOXuVPJz9CmTKBNHVVFljD3GVJA1fg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
-	b=upDlzNEra5dztnuAO+Sa605ch9AQLTNtJYocs/4HD6FaUZm17qUsp/hGKMqSyqaHhmwM
-	 GULoNNUUb/K6Nb+ztDoZyBCHwtaE2FN/Z43mRDHlfsag1zvYQ7y9A1wYlVS0RSuWAfkAI
-	 fYjwoMaiP9GlQh0i4PoOrQkjNQmH13kqSuqk3bo40+E0Yw9Ps9TdNkHALPk6zstDnA3GF
-	 E2RCF5IrUaPybjUnWAlZDd0tsZ31tnhFlD7qhuAjhAgE6ee+uhtffiRUOsKSCSRiZji2E
-	 W2sWYAdXw1eUmqunoerX2TDSjK61/Wn8VfJ+Skt4R5+rK+SDLdM/PxabBmJtachImSQ==
+	bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+	b=T5NzKj9GYQG2kVXAbH4UPy0DDoXqY1rJoK3h0KX5yxmV3qBV7G9ujyQKaLPhmHC2nzEx
+	 isLUdj6OnYYzkYajPQOvVx57shXD/7BWSOTRm+dELlflm+OV0z6WZcQIGwwUbDnPJSIke
+	 SDpnytY3ZlYKFzGaVelaR2grijEk98CZ6DnfdBwEoQeXUVVsCT7VfVvRanTFzoUlm0B7T
+	 3DUHHFbZubT2j0H8ObWfpmxWYvaTbW8yICWwBTZ6SxqOeAxDIWYbVHShfKXM4l04jVWde
+	 a0TfF+GQ47rzf2XfP953S+ECA/0iUbhwWg/IViJ2HlbYK+62XcyFs+SL/fev+rLX/7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=sWFa0kkc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ml7toxol;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56876606A31F
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 14:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56876606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA34B606A333
+	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 14:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA34B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=sWFa0kkc
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so2586212a12.0
-        for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 06:12:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798035145; cv=none;
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=ml7toxol
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6d3b66201ceso1415391a12.1
+        for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 06:13:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798035226; cv=none;
         d=google.com; s=arc-20260327;
-        b=Yxsy+fjo0Jy2hFubH1cD8n7YY0LSC20ykwKYng3dTGMtTqY7iAvUakhT+fZFDHiX9f
-         oBGfpY8Q7F51vKtoDEYw9Uiuo+Ik3hvG7lEzqkyrbb1oeB2fE/wQEiJgofQE8Rmeij4p
-         P357/SblpaBqsUHHHLlRlp8K1c23I0P9BbZVqHjxz5iI02AgeVOye1QTQJTiXO7KN+2P
-         2R9roxpoChe7Srtv5/MHDcJMJgu/DbdnvZWixgmBj1ym8Yp229PIiPQiVFmhr5+c5Rpo
-         5bVeoX/eaahLJCWA4m9G+uf1SulfCWjlX4SiECmyAcwlTgt+5tQAFaWouR7RKLlX4JJh
-         mxVA==
+        b=hmoQko3/valf6MyOODlSEW4J80EKJnItMjwfMNm2ngIaqhvIr+f3Bud4YS2YNiCmpU
+         G/7E2vj5Anb7k9Q4c7fBvqPQYao5xJLeNPW80QObsdAhWdzuGOj4O/WWia/cgR4mz/k7
+         X0XISOxDgkxbW9vEreS1vH90rSkPgXj8k/cRO456damWctkwC9RtqiUHLvb0MNaAfC7J
+         2kIBAca2kT88mgz5l9Z9NaFtmU1GpIHxiCNr/6e5zGHi9eq1gjzejnbPwoArrpkIJ+EU
+         uqP5UJyqVvx2MO+bvavyxZsVKVBZigxbQ0XD8Vw68yGxVCLcIcItjD9qCSoZyorVcww6
+         aYKw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
-        fh=FiGn4eWLuLI8kuBbG3KvnSc6QugWGzwNLZfos6hYfZs=;
-        b=kc9sf1smnXT/ov7vGmtt8ONUqaWpAqQikFZl6ORnFpSzIfpmH98CdNQm20xb4jpJYJ
-         HAQPXj7hTNjb5m2kTO/U1kezDvq10duaevgduAbWLQ26glx+OiMU/M2M3nY5u8cjsRvw
-         rKP+yil+Zui0R5If5dPwcDMdw0LiQ0LaCuuk1a+AQSBgHNYpe7iyTadLAie5X28gtqgc
-         EWM5esljLom/epzhjGxBM+7g85kLn+Iq/BiqYnXd+uJl0OsVD2zC7teh/88oDxyPKz0h
-         Tu89MsdnWzUs9TvZQP4QMbU8nnZGCMkWLRvL5fy2rsAspvtF/iKKZqpMm3MjDtGHuT0k
-         Rnrg==;
+        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+        fh=v88qzvpNT8JvJk+Z9YkjlU2NpF/4iXGB+U/kgK271TM=;
+        b=eBb1zmLd7hUVYJ8F4f2hUW39WMfrRvIvAFDHAqZpLxrO7Eew2Nu8Nu30DwURUz/eS1
+         DXwq62j4PpgP1yDlz8S/pEdGMLTQDVmcUELDK5QnXCYoADxTEUEqsVpRgPMbL39Ikffx
+         gTKIZ632y8Cgk3xNmd2OnzOkZLKOKNkBAaXMAEDSPbYkybF1FZw57wDBN+aQAJSeadc0
+         bfGkc/HfYHkLRD5NyE+3z0g19NYqpSpMVgjCkMBO4bNErtoANOsbGDYIaAamE1qgoJVe
+         4w/Yt6bqUAiC0NOAcGfwI4y89I5NrTgYoQa3/GngenOFv2/08XC9nma6H11iW63A2Ey3
+         9htQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798035145; x=1798639945; darn=vger.kernel.org;
+        d=linbit.com; s=google; t=1798035226; x=1798640026; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
-        b=sWFa0kkcnnr7cO0+mYbc5d2CwdCO7/08UFkAJXY6iI5s76LO4H+QBraewM49g31k5r
-         ExQZ5jQ9fyZEW/Ilh8mJUesbdewFCo9kuu70sEw5hz27pBWxRHhsT511ynFjkUyz5g83
-         8xOv0aXYOeCKce74IL7On1jhGFfBOQqAbphrmAUMXUoiiOE9YMQ67Ew8g1hk0cr+EFZu
-         H6SFpLlM8FP012P+B/rUjYhFY8S5Py2COeHiiRLd7ESd1DKA1YX6rKv717f8xyGdSrQZ
-         YuV0tQbmfgs6lpHZAzJNfIzih8uQWX25l3lB6xTggpKVKl99zCwkG8z18IKzLyQiuuke
-         hBew==
+        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+        b=ml7toxolzThqIu1lTZLsqIC3NGqgLUSFeATe+povm+mVhIG+aOL/xO/Qvm4mNGDQp8
+         QM1C2Ki5Nvtq4qv2eNCTFdTW67XPID8jwV2Meu4+b+YoYD70i0hszupCpUG3O8zdfBbJ
+         QDfJL+roK4FFdQRqOnjojWV3m7IFvSc98tWd/hiHa979zMRgzzQBVhc4H04+HhM7eSPR
+         g63yKPtVOodI/NxopQGFOlWB+/prgk3CxITPckvhecpxThXhPSLvuPM0Xy5yCcsfhtCx
+         t8dDcu3tflWEbNNxeLLkpu4NzMP55yvs1z1kVQMQqbXE7hDZNWZ5NDHL1ltA6FNfROJv
+         0zhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035145; x=1798639945;
+        d=1e100.net; s=20260707; t=1798035226; x=1798640026;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
-        b=g9h5JEXKz5A/t08QUdz1/bohd+D/EeECDfFwrg1FefWFgtjHD8VFMa8gdWGlvwXU9b
-         WXkV2S7vT55XyuEIf9/VAKb4aEHrPkrXsTf3S0wNPHkFd7Ou3C+8JkXMooO8zAmiWrr3
-         JWqV9VHahaM03MvZsEvJywLflZPHupTHmGxX+mnV0m/OHXNT/UGOS1tMy71X9wcGrKIy
-         2oAjBGDoQHeLFaigggsAXUxQljWoxr63K8TntOLUNuQbiX/nsIeXV2RkxK4GuJMEewI4
-         kTvdjKJ1IeDWGIYVZSUWsU/uPxjrUVorfSHXfd+5Crnt3NvPPz7FxyAiT/y2hBaHlUG0
-         3w+w==
-X-Forwarded-Encrypted: i=1; AL+hErFmOFlDGD9s/5K2KrWzxB54DMn789vro+l4dqEcm4zt6U8nGLYHbTDIhoERrAgmmwzavY/rLF9J8vCD1Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdPk786z4FpkNFMnj9CQUHTRRbf2Cjt+9xpsjvhetXAohKJgp4
-	m+nadFLPgE/fb64nP+N360Swvs20au+Nd7D0FmfUVWNSoYvolKjtKx/QDVc7qdICruAoGPFXrSk
-	KMcFAjwWxdDJfemOlCVdRcX1Ba/Df3vii36gyViwE/A==
-X-Gm-Gg: AZFdTZdXBT7fPv2K6KLrEqEt84y1wKc71wsVEktGtqKweD/oAFkscDNk3MvFgoSXgOZ
-	TYnpXF3FV46FsZkDp8317uUBpindpkrc6l480zt22sMiDPBU9872Q4gd8ly+muRcxuBEhy61Rzm
-	O8JWxXr8lIRrcCX+b0uNVZUwrIaw9RtImc8GwpPZF8gjJatyolqAErXdZKvd+0Tzol1ADK5Zg9p
-	pl0tf4wY93KC5S7p6W9JLIljb56Ib3ZQvrJ27VE8BL7pIMHIJ9Y0RoUa04vjb2ibAVv+/DSCcid
-	M0u3hdCVro3HSsIbzhJI2w6s1okWkvkFPx9EHBeNHHZatclUd4jPEMxT8wvdzBNwn31grlbThxQ
-	pyTHZc9FOzaLFNd1kt+xmud7if5dVkvpB5NaMoupUDM7QYkHqhr4SZolgJTVzVn7CDT19YvtmML
-	uzRzxjQl0EvEgxjMiV/UiAoB6aeFrRS60QgMqdFxspX0Np7/jWcd+b2qLK8zl4sw==
-X-Received: by 2002:a05:6402:234c:b0:6d2:9149:4415 with SMTP id
- 4fb4d7f45d1cf-6d300086841mr3422993a12.29.1798035144692; Wed, 23 Dec 2026
- 06:12:24 -0800 (PST)
+        bh=tcFoY+Qzz8G1qU6uDQhfvSvP0A/ZJXkOyoV9a4IKJ8o=;
+        b=v3p2AJWYx+k9zsm/n00HlJUL/4ONHOzmyGGZ5uAXNMdOinaPIkG+CQktASAqR28gpp
+         xj7jANRQGaXOH8OZIys8nJj3FPm52Elef45z8TCj8F84jxFhpWwkstxI5A2ssx834q+G
+         i/JhMuT4fQznDim/6IZad3hWzdXbtWtj7WcPXrBSKp0QJilTbTv7qEx3rZLnj9ffDaE4
+         N1PndQWKpkEj5bTUKF3E0o+RDeybkOWVdyAZXBPKqfCfUPVClcTqRZjTadUyo0lzGbEt
+         8zC0Mw8fINpJ27Oob31L6YBFgWN5NWu82SEcklQNxQdVhHNrQmUar7fv1iqtBfOQ2owZ
+         mf8A==
+X-Forwarded-Encrypted: i=1; AL+hErEVrHPkxO+Oal3/8egqOQKJpmyTKB+Tfea1OResh1mFctHok5lVw/K1d9kKevpGC/9kLgkYkbtvyLY1FA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJErSBlPk5huVkM7hVVXcQTlb+0gADFtlFVCACV+Hs24Opj/Cb
+	El8U4tU6vXf9CsXcxO64plmXQ0rDpk9+miKV3aI/U7C6ERdCkUpDci8ZIM3YXo1AAV0CrwrwmFk
+	YUJtPTiZllsZOqhoG5CV/kg6NkA369qvBDVB6IGOg2Q==
+X-Gm-Gg: AZFdTZd+DaL5yRaKMmHP8hE1ebiePs/kYcnyGbKmgyY2o+8JWBeGcoTssznV1xoekOp
+	IiTlQSdKGi5yyj6/+pl5+5f5Iti8KpnDgD+bNeseB9IwODZQGfgIhB4xa3OcgKSalV9erKAYZrZ
+	cnx/J+o9+yrXTabAs//MLy5LtZpGaJm4I295tKrLNudLOERq+o2Cz3psesFwPnh3VsohFbmENyh
+	71dSamSnIdsJOw9L0fi8JCg5i8cYSQcC87y0hcEeTG729j7Ns8xqri3vdYme1kQEdi77TXvzNp2
+	NiEd3At654reuMQz6MYcfz2oHtx0jZjpqS0facEfJVFdi2Xbdh6dvFcdd4RD2nLsAnDx4JtMDr/
+	zA00nji7Qwl7aS7dmYxvNbVePS1YS4/q5rxjhm+LAB3vpAI3dYd7ZlN63YevtcQQQwrBFDJ9IKz
+	qa2ZIQ/X/CdGALYetrX6F9xhpFbRB8IVzZnAYYDMLQ
+X-Received: by 2002:a05:6402:c54b:b0:6c5:4786:5794 with SMTP id
+ 4fb4d7f45d1cf-6d2fef25aaemr2348990a12.11.1798035225949; Wed, 23 Dec 2026
+ 06:13:45 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -105,156 +105,80 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217030831.193-1-dangyuyan0427@gmail.com>
-In-Reply-To: <20261217030831.193-1-dangyuyan0427@gmail.com>
+References: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
+In-Reply-To: <20261220-kbug-l3346-v1-1-fc81d0684e8c@gmail.com>
 From: Philipp Reisner <philipp.reisner@linbit.com>
-Date: Wed, 23 Dec 2026 15:12:12 +0100
-X-Gm-Features: Aa3M54oqrHFjVuxJGDEmHe7DdTSfk80ly426cX_T46DpFxaflCOieQabd7aKbzk
-Message-ID: <CADGDV=VRdL_y+BqJYTwj0DtdGrLovR_Z07f=f2evz3Or55Dr6A@mail.gmail.com>
-Subject: Re: [PATCH next v3] drbd: fix peer_device conf and rs_plan_s memory
- leak in drbd_create_device()
-To: dangyuyan0427@gmail.com
-Cc: christoph.boehmwalder@linbit.com, lars.ellenberg@linbit.com, 
+Date: Wed, 23 Dec 2026 15:13:34 +0100
+X-Gm-Features: Aa3M54odzDwFigq9kIDXh4YOZYXtnn_sGatE1CER6V8NES-Mp5CWurKt1pYCnWI
+Message-ID: <CADGDV=X6K5v17BwZ3BFJA-Nmif406bnFCEFyMJQchRq6M24=NQ@mail.gmail.com>
+Subject: Re: [PATCH] drbd: Free unused csums/verify tfm in drbd_adm_net_opts()
+To: zzjas98@gmail.com
+Cc: lars.ellenberg@linbit.com, christoph.boehmwalder@linbit.com, 
 	axboe@kernel.dk, drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Yuyan,
+Hi Zijie,
 
-Thanks for the patch. Christoph has applied it to the out-of-tree module.
-It is commit 5c14331ee519, on drbd-9.2 and on master. It will be part of
-9.2.22 and 9.3.6.
+Applied to the out-of-tree module, thanks. It is commit 4f43aa8d6405 on
+drbd-9.2 and will reach master with the next merge from there. It will be
+part of 9.2.22 and 9.3.6.
 
-https://github.com/LINBIT/drbd/commit/5c14331ee519
+https://github.com/LINBIT/drbd/commit/4f43aa8d6405
 
 Best regards,
 Philipp
 
 
-On Thu, Dec 17, 2026 at 4:08=E2=80=AFAM Yuyan Dang <dangyuyan0427@gmail.com=
-> wrote:
+On Sun, Dec 20, 2026 at 11:37=E2=80=AFPM Zijie Zhao via B4 Relay
+<devnull+zzjas98.gmail.com@kernel.org> wrote:
 >
-> In drbd_create_device(), create_peer_device() allocates a default
-> peer_device->conf (32 bytes) and peer_device->rs_plan_s (128 bytes via
-> adjust_resync_fifo()) inside drbd_create_peer_device_default_config().
+> From: Zijie Zhao <zzjas98@gmail.com>
 >
-> However, if a subsequent step in drbd_create_device() fails (for example
-> idr_alloc(&resource->devices, ...) returning -ENOSPC when a duplicate
-> volume number is requested with a new minor, or
-> idr_alloc(&connection->peer_devices, ...) failing), both the
-> out_remove_peer_device and out_no_peer_device rollback paths directly
-> call kfree(peer_device) instead of free_peer_device(), leaking both
-> peer_device->conf and peer_device->rs_plan_s:
+> A net-options update can allocate a new csums or verify transform that
+> it then does not install because a resync or online verify is running.
+> The success path does not free that transform, so it is leaked. Free it.
 >
->   BUG: memory leak
->   unreferenced object 0xff11000028301dc0 (size 32):
->     comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
->     backtrace:
->       __kmalloc_cache_noprof+0x55a/0x720
->       drbd_create_peer_device_default_config+0x45/0x110 drivers/block/drb=
-d/drbd_nl.c:4822
->       create_peer_device+0x24a/0xa20 drivers/block/drbd/drbd_main.c:4363
->       drbd_create_device+0x14b8/0x3410 drivers/block/drbd/drbd_main.c:456=
-9
->       drbd_adm_new_minor+0x451/0x8b0 drivers/block/drbd/drbd_nl.c:8192
->       drbd2_do+0x63/0x230 drivers/block/drbd/drbd_nl_drbd2.c:1967
+> Found by a static analysis tool.
 >
->   unreferenced object 0xff11000039011d00 (size 128):
->     comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
->     backtrace:
->       __kmalloc_noprof+0x5aa/0x850
->       fifo_alloc+0x22/0xf0
->       adjust_resync_fifo.isra.0+0xc4/0x680
->       drbd_create_peer_device_default_config+0x95/0x110
->       create_peer_device+0x24a/0xa20
->       drbd_create_device+0x14b8/0x3410
->
-> Additionally, in drbd_create_peer_device_default_config(), if
-> adjust_resync_fifo() fails, the freshly allocated conf is returned
-> without being freed.
->
-> Use the existing free_peer_device() helper in both rollback paths of
-> drbd_create_device(), and free conf on error in
-> drbd_create_peer_device_default_config().
->
-> Fixes: 0375d719bbc3 ("drbd: rework module core for DRBD 9 transport and m=
-ulti-peer")
+> Fixes: 0fd0ea064c30 ("drbd: Consider all crypto options in connect and in=
+ net-options")
 > Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
-> Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
-> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 > ---
-> Changes in v3:
->   - Add Fixes tags for both affected commits and Christoph's Reviewed-by =
-tag.
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
 >
-> Changes in v2:
->   - Resend via git send-email with intact tab indentation and no line
->     wrapping (v1 was whitespace-mangled by webmail).
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=3D1):
+>   drivers/block/drbd/drbd_nl.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/block/drbd/drbd_nl.c | 3 +++
+>  1 file changed, 3 insertions(+)
 >
-> Reproduction & Verification Notes:
->   1. Create a resource via DRBD2_CMD_RESOURCE_NEW ("r0", node_id=3D0).
->   2. Create a connection via DRBD2_CMD_CONNECTION_NEW ("r0", peer_node_id=
-=3D1).
->   3. Create a device via DRBD2_CMD_DEVICE_NEW ("r0", volume=3D0, minor=3D=
-0).
->   4. Request a duplicate volume with a new minor via
->      DRBD2_CMD_DEVICE_NEW ("r0", volume=3D0, minor=3D1), which bypasses
->      pre_doit and fails at idr_alloc(&resource->devices, ...) with -ENOSP=
-C.
->   5. Tear down the resource via DRBD2_CMD_RESOURCE_DOWN ("r0") and run
->      kmemleak scan.
->
->   Before patch: kmemleak reports unreferenced 32-byte (peer_device->conf)
->   and 128-byte (peer_device->rs_plan_s) objects on every failed call.
->   After patch: kmemleak reports 0 leaks under the exact same reproducer.
->
->  drivers/block/drbd/drbd_main.c | 4 ++--
->  drivers/block/drbd/drbd_nl.c   | 4 +++-
->  2 files changed, 5 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
-n.c
-> index e5fb543c3..090ef0148 100644
-> --- a/drivers/block/drbd/drbd_main.c
-> +++ b/drivers/block/drbd/drbd_main.c
-> @@ -4662,7 +4662,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_a=
-dm_ctx *adm_ctx, unsigned int
->
->                 idr_remove(&connection->peer_devices, device->vnr);
->                 list_del(&peer_device->peer_devices);
-> -               kfree(peer_device);
-> +               free_peer_device(peer_device);
->                 kref_put(&connection->kref, drbd_destroy_connection);
->         }
->         idr_remove(&resource->devices, vnr);
-> @@ -4679,7 +4679,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_a=
-dm_ctx *adm_ctx, unsigned int
->  out_no_peer_device:
->         list_for_each_entry_safe(peer_device, tmp_peer_device, &peer_devi=
-ces, peer_devices) {
->                 list_del(&peer_device->peer_devices);
-> -               kfree(peer_device);
-> +               free_peer_device(peer_device);
->         }
->
->         __free_page(device->md_io.page);
 > diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-> index 1e879a3f7..9db0e9f9d 100644
+> index a1db06d6e0b9..97f9d013fa0f 100644
 > --- a/drivers/block/drbd/drbd_nl.c
 > +++ b/drivers/block/drbd/drbd_nl.c
-> @@ -4825,8 +4825,10 @@ int drbd_create_peer_device_default_config(struct =
-drbd_peer_device *peer_device)
+> @@ -4632,6 +4632,9 @@ int drbd_adm_net_opts(struct drbd_adm_ctx *adm_ctx)
+>                 connection->verify_tfm =3D crypto.verify_tfm;
+>                 crypto.verify_tfm =3D NULL;
+>         }
+> +       /* Not installed while a resync or online verify is running */
+> +       crypto_free_shash(crypto.csums_tfm);
+> +       crypto_free_shash(crypto.verify_tfm);
 >
->         drbd_set_peer_device_conf_defaults(conf);
->         err =3D adjust_resync_fifo(peer_device, conf, NULL);
-> -       if (err)
-> +       if (err) {
-> +               kfree(conf);
->                 return err;
-> +       }
+>         crypto_free_shash(connection->integrity_tfm);
+>         connection->integrity_tfm =3D crypto.integrity_tfm;
 >
->         RCU_INIT_POINTER(peer_device->conf, conf);
+> ---
+> base-commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
+> change-id: 20261220-kbug-l3346-8aab558fff72
 >
+> Best regards,
 > --
-> 2.47.0
+> Zijie Zhao <zzjas98@gmail.com>
+>
+>
