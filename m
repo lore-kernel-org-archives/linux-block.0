@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029116;
-	b=utsBCgxddgM6C+hpMHjMDLGSTDb2e7gZVEJsgLN7Sjlv2OuVteX9wCwPP8AmSwN4QqVR
-	 fh8A7soJfu2pDj6XGw2FHl6t7+fdPCkAyXDFWzvkP9RqRxUoQ7vP0pDqfX2QfEOthsfgr
-	 u9kei6Mui3nVZTEahAaiyYm+GaG9hSbGbWFCfKf5XKKf1c+YVUSIcipIeArrX2EHlOull
-	 wbF3fRJ1jvMlzKAwYLkuLVRZsRzGuQ9HjVWYHRoU1xMJ1YRRZRmQGl6EOBLsUcbTK08cn
-	 iPBLktm5fZafNRpcl0RpGbx2T8qNH0aemzn4ze1aU4ZAMrWQdT/zn32fZi8+bLa0hTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029116;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798035147;
+	b=VjSsLAY/AIEqv/8ejpLNKkL4P6yONqsFnnf8Ys7rajOVsYh6M2WGhWTcxPJVMumdk8dc
+	 67U7ap8Lmiog4R9RNvj2rUs7NOvItsaM3XHD/pRYv/sY+BrLeJ/PWgV89ZyRBLcD1NjoU
+	 ixtnHTtuoZcCJC0iCBfABf0Y4hRRHYv9HjVKqgTFlVBHZKTubBHQ+Fiqo446RGkarmJhJ
+	 hAE7aozmWghvjwK2+GkjHGGW/AyouQRtcHEphEPNIIdrty7IJ+QF4onKxjmDdkwzywumd
+	 fwOq1Cwzma9P4o5X0OWWNS8/4DIcuqgthmd88YoEIIsGbVLHgShXc5dtcix1jDzJLDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HflFCRLQrPzXKFoOZgc1x15Vt7/bxKveFSZgiuKHplQ=;
-	b=Zbrt0oPRo783m3Ug0Rp5h8ve+mAGJ94U+WZuIszr+fnqgHE+z3AdSea2/W5c+GhPQS57
-	 C5RW3LQF+JKY1nHBOPamU3W0v10bfrcVbPbY6Y7X2Ti942ifSUW3ZnpXpMlCrNYfTQ9ON
-	 l944jzTiGX6nvEl57u2XGqf7XpkgiqZZEzri0rLZ1/Y7Ml0EzIXT7qH3Qepga+EQf56RC
-	 nen8CHje+2LLw3U58xTf5DwznoIsVgmyA2u6p1BuA5yqhs4SbI9guw/FeYYAJ28dSxxpD
-	 LhUioePIbWQlCPioM+hodLo5CaMDuycchrhdMohus9pxqbq9Shyh+YTLrsNL8cby+DA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=AJdt1onn;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+	b=upDlzNEra5dztnuAO+Sa605ch9AQLTNtJYocs/4HD6FaUZm17qUsp/hGKMqSyqaHhmwM
+	 GULoNNUUb/K6Nb+ztDoZyBCHwtaE2FN/Z43mRDHlfsag1zvYQ7y9A1wYlVS0RSuWAfkAI
+	 fYjwoMaiP9GlQh0i4PoOrQkjNQmH13kqSuqk3bo40+E0Yw9Ps9TdNkHALPk6zstDnA3GF
+	 E2RCF5IrUaPybjUnWAlZDd0tsZ31tnhFlD7qhuAjhAgE6ee+uhtffiRUOsKSCSRiZji2E
+	 W2sWYAdXw1eUmqunoerX2TDSjK61/Wn8VfJ+Skt4R5+rK+SDLdM/PxabBmJtachImSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=sWFa0kkc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3086B606A31A
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 12:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3086B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56876606A31F
+	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 14:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56876606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=AJdt1onn
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c59a3761303so292290966b.3
-        for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 04:31:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=sWFa0kkc
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so2586212a12.0
+        for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 06:12:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798035145; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Yxsy+fjo0Jy2hFubH1cD8n7YY0LSC20ykwKYng3dTGMtTqY7iAvUakhT+fZFDHiX9f
+         oBGfpY8Q7F51vKtoDEYw9Uiuo+Ik3hvG7lEzqkyrbb1oeB2fE/wQEiJgofQE8Rmeij4p
+         P357/SblpaBqsUHHHLlRlp8K1c23I0P9BbZVqHjxz5iI02AgeVOye1QTQJTiXO7KN+2P
+         2R9roxpoChe7Srtv5/MHDcJMJgu/DbdnvZWixgmBj1ym8Yp229PIiPQiVFmhr5+c5Rpo
+         5bVeoX/eaahLJCWA4m9G+uf1SulfCWjlX4SiECmyAcwlTgt+5tQAFaWouR7RKLlX4JJh
+         mxVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+        fh=FiGn4eWLuLI8kuBbG3KvnSc6QugWGzwNLZfos6hYfZs=;
+        b=kc9sf1smnXT/ov7vGmtt8ONUqaWpAqQikFZl6ORnFpSzIfpmH98CdNQm20xb4jpJYJ
+         HAQPXj7hTNjb5m2kTO/U1kezDvq10duaevgduAbWLQ26glx+OiMU/M2M3nY5u8cjsRvw
+         rKP+yil+Zui0R5If5dPwcDMdw0LiQ0LaCuuk1a+AQSBgHNYpe7iyTadLAie5X28gtqgc
+         EWM5esljLom/epzhjGxBM+7g85kLn+Iq/BiqYnXd+uJl0OsVD2zC7teh/88oDxyPKz0h
+         Tu89MsdnWzUs9TvZQP4QMbU8nnZGCMkWLRvL5fy2rsAspvtF/iKKZqpMm3MjDtGHuT0k
+         Rnrg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798029114; x=1798633914; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HflFCRLQrPzXKFoOZgc1x15Vt7/bxKveFSZgiuKHplQ=;
-        b=AJdt1onnMB5EvWoqbY6Wm9GNjPFuO6xpkr8+IuJGcLva8QzgNr1BkPIPDLWdrzcNGE
-         RVR2b8rHIFkEv1R5l4OH1LyMw1n0S5E0lqPttZnREtHs2CtXIj43ckTagih5iMn9IDwA
-         2jD8hHf51VCVNR1qwfHte2f2B/E4wVj1A/z5yQNSOZ2MJBmI2aenT4QGlT6D2gpHqfwe
-         Rdj+mVlN9DRpUbgetkgXJ7rgoO3csGIcbIqhs2qgzuNwFvqL9ChzCetFT79RUeQ20Ict
-         DcqFEfIqtF8gmzAow5gkvXNfaoj0dha/a+2s9zviby11Gy5G6ugQQAyEV5AWYP1/nsc4
-         G9aA==
+        d=linbit.com; s=google; t=1798035145; x=1798639945; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+        b=sWFa0kkcnnr7cO0+mYbc5d2CwdCO7/08UFkAJXY6iI5s76LO4H+QBraewM49g31k5r
+         ExQZ5jQ9fyZEW/Ilh8mJUesbdewFCo9kuu70sEw5hz27pBWxRHhsT511ynFjkUyz5g83
+         8xOv0aXYOeCKce74IL7On1jhGFfBOQqAbphrmAUMXUoiiOE9YMQ67Ew8g1hk0cr+EFZu
+         H6SFpLlM8FP012P+B/rUjYhFY8S5Py2COeHiiRLd7ESd1DKA1YX6rKv717f8xyGdSrQZ
+         YuV0tQbmfgs6lpHZAzJNfIzih8uQWX25l3lB6xTggpKVKl99zCwkG8z18IKzLyQiuuke
+         hBew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798029114; x=1798633914;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HflFCRLQrPzXKFoOZgc1x15Vt7/bxKveFSZgiuKHplQ=;
-        b=HJRHOoEh7g5qGx7bZcKmnbkodn7jEALWf+TZgM3QfZDgChKWMnPJ60AkHdUoSBnOls
-         i8NN0cabFb/FXNtFmkeTpwnCIw6e0h/52UeMeFaoylu6kBGTeWSqGSXSCpFzVMumv1kK
-         Bj4dU9XnrE4fkZqFfQ1GzIKJmCmAnoSpf4TQK0YULYByzsx+C3NuA184STyqrNtTW90z
-         O8sMvpRx2OwA6fRAy9B8vHCjbl4sTw3mxmNqFU/uk/jRGfC9ODaDkwLpCld/5S1NeIEd
-         HoLGOUVg7CkVrUFvR34Eua4ZtSHuqCK75VNYiUWnJpp7I/jGjYwUgNvx55pYOVamc0DI
-         ycxA==
-X-Forwarded-Encrypted: i=1; AL+hErH+AURzBF44LO++1QAgsO+lmu5zI0MBEycoyMYNX0EfXTuZVWZgJMAGnGmadF92MsMppaJVLNwoZHdlVw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrbTt+SbW+CVgS3KHHxBSrep06QDxInQw4XSjkqEsG+704bmHP
-	qTvRk982aLjmYezJB7QOBNl65AcHiKIWcZiTA718LskqZKacezmPu4MhmqQcKGsu180=
-X-Gm-Gg: AZFdTZeJYE60nh/iWZIexrxPBmnA1yRM2rKqmBKgXuzl5ilx7oCzdeqxH2tNEuno5PC
-	Hkz2G4lpM+cKlsiJtEB4iehlsW2gUl6/Ss4nNmiJjsiSRiFEjjM69ldfkPJGmOlmA6n14MZh7BI
-	Wuv9yzGUbk2BYoYFEeBfiexjdCLhI9/LFMglakbwaQb5Q+vnwHoJjXwLBJ4LT1Xuu3P9aUiv+Yk
-	4Cvq2MoBJ4uxuPIwIFELh/MpYoVBABkn886f/tL4+56nEHL0fUUbEifBgzBAWMHXl5SUzq6QfRa
-	9diSH1XYZmPJmOkToQuIcwmhEsrwJvF9p/TpiD8K4zOYzEFf0dogSBp2zFf+xPXcBZX05+b46/v
-	DFWwEwrEvWC+TauPd4eXaaPeS3YDPChxg3bqeBvoAZEvgP+WjUz4ACFdkP4ExqjYW2t4UxsAIQN
-	hVFr3YOebAHfWBaOPEazhkygEVyEtZheFd585oDB4GnQknC7uKtBsBaTGiVeMvflQ9ZhLshtlH9
-	2Lqtu1qm+gSMvWrhcLe4rtWH4/+QRGFXOr/Ib9L3OGds1Ki8LU87Tc2ZFTbVNVLT37QVQJtf/En
-	WeA1Fuq/wKL30qShvo/L6poK2Y5mSKEQGcKAPDA8uGtIgklOayRDPyMCHvIRWcP00Ec0S3p6K/i
-	/EOyof4usIgIxyLcDdzEi7aLEEUu3iG79/ta9QU49E6x7ch7xoMeHUcQkOH++xI/2Lq6TJEoRbb
-	ewPmb21Lo=
-X-Received: by 2002:a17:906:d54c:b0:c59:9709:f352 with SMTP id a640c23a62f3a-c59ea82d96fmr470881966b.46.1798029114600;
-        Wed, 23 Dec 2026 04:31:54 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24625346fsm10925696b3a.27.2026.12.23.04.31.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 04:31:53 -0800 (PST)
-Message-ID: <b9622b7d-aaeb-4fa3-877a-93822934124f@clyso.com>
-Date: Wed, 23 Dec 2026 13:31:49 +0100
+        d=1e100.net; s=20260707; t=1798035145; x=1798639945;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PFoR4Uiemg+3lq7c84DEBQErHjDwiRR3iggp5LUwKfg=;
+        b=g9h5JEXKz5A/t08QUdz1/bohd+D/EeECDfFwrg1FefWFgtjHD8VFMa8gdWGlvwXU9b
+         WXkV2S7vT55XyuEIf9/VAKb4aEHrPkrXsTf3S0wNPHkFd7Ou3C+8JkXMooO8zAmiWrr3
+         JWqV9VHahaM03MvZsEvJywLflZPHupTHmGxX+mnV0m/OHXNT/UGOS1tMy71X9wcGrKIy
+         2oAjBGDoQHeLFaigggsAXUxQljWoxr63K8TntOLUNuQbiX/nsIeXV2RkxK4GuJMEewI4
+         kTvdjKJ1IeDWGIYVZSUWsU/uPxjrUVorfSHXfd+5Crnt3NvPPz7FxyAiT/y2hBaHlUG0
+         3w+w==
+X-Forwarded-Encrypted: i=1; AL+hErFmOFlDGD9s/5K2KrWzxB54DMn789vro+l4dqEcm4zt6U8nGLYHbTDIhoERrAgmmwzavY/rLF9J8vCD1Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdPk786z4FpkNFMnj9CQUHTRRbf2Cjt+9xpsjvhetXAohKJgp4
+	m+nadFLPgE/fb64nP+N360Swvs20au+Nd7D0FmfUVWNSoYvolKjtKx/QDVc7qdICruAoGPFXrSk
+	KMcFAjwWxdDJfemOlCVdRcX1Ba/Df3vii36gyViwE/A==
+X-Gm-Gg: AZFdTZdXBT7fPv2K6KLrEqEt84y1wKc71wsVEktGtqKweD/oAFkscDNk3MvFgoSXgOZ
+	TYnpXF3FV46FsZkDp8317uUBpindpkrc6l480zt22sMiDPBU9872Q4gd8ly+muRcxuBEhy61Rzm
+	O8JWxXr8lIRrcCX+b0uNVZUwrIaw9RtImc8GwpPZF8gjJatyolqAErXdZKvd+0Tzol1ADK5Zg9p
+	pl0tf4wY93KC5S7p6W9JLIljb56Ib3ZQvrJ27VE8BL7pIMHIJ9Y0RoUa04vjb2ibAVv+/DSCcid
+	M0u3hdCVro3HSsIbzhJI2w6s1okWkvkFPx9EHBeNHHZatclUd4jPEMxT8wvdzBNwn31grlbThxQ
+	pyTHZc9FOzaLFNd1kt+xmud7if5dVkvpB5NaMoupUDM7QYkHqhr4SZolgJTVzVn7CDT19YvtmML
+	uzRzxjQl0EvEgxjMiV/UiAoB6aeFrRS60QgMqdFxspX0Np7/jWcd+b2qLK8zl4sw==
+X-Received: by 2002:a05:6402:234c:b0:6d2:9149:4415 with SMTP id
+ 4fb4d7f45d1cf-6d300086841mr3422993a12.29.1798035144692; Wed, 23 Dec 2026
+ 06:12:24 -0800 (PST)
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -94,100 +105,156 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] rbd: add "full-force" unmap option
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
- Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222005849.455903-1-dlzhangak@isoftstone.com>
- <1797901134.6B29CB49.002.4jtcFl1Vgwz4Dnw@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1797901134.6B29CB49.002.4jtcFl1Vgwz4Dnw@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261217030831.193-1-dangyuyan0427@gmail.com>
+In-Reply-To: <20261217030831.193-1-dangyuyan0427@gmail.com>
+From: Philipp Reisner <philipp.reisner@linbit.com>
+Date: Wed, 23 Dec 2026 15:12:12 +0100
+X-Gm-Features: Aa3M54oqrHFjVuxJGDEmHe7DdTSfk80ly426cX_T46DpFxaflCOieQabd7aKbzk
+Message-ID: <CADGDV=VRdL_y+BqJYTwj0DtdGrLovR_Z07f=f2evz3Or55Dr6A@mail.gmail.com>
+Subject: Re: [PATCH next v3] drbd: fix peer_device conf and rs_plan_s memory
+ leak in drbd_create_device()
+To: dangyuyan0427@gmail.com
+Cc: christoph.boehmwalder@linbit.com, lars.ellenberg@linbit.com, 
+	axboe@kernel.dk, drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Daolong,
+Hi Yuyan,
 
-Thanks for v3. It applies cleanly to current testing (52117d176e39). I
-tested it there with a KASAN + lockdep kernel and a vstart cluster with
-1 MON and 2 OSDs, against the unpatched base.
+Thanks for the patch. Christoph has applied it to the out-of-tree module.
+It is commit 5c14331ee519, on drbd-9.2 and on master. It will be part of
+9.2.22 and 9.3.6.
 
-Patch 1: with an injected failure of either allocation in
-ceph_osdc_unwatch(), and a second device keeping the client alive, a 
-resize of the unmapped image gives a KASAN use-after-free in 
-rbd_watch_cb() on the base. With your patch the linger is gone after the 
-unmap and there is no report.
+https://github.com/LINBIT/drbd/commit/5c14331ee519
 
-Patches 2 and 3: "full-force" returned within 0.6s in all of these 
-cases, with no KASAN report and a clean rmmod of rbd and libceph afterwards:
-- all daemons stopped, with writes, clone reads or reads of a read-only
-   mapping in flight, or with a mounted ext4 being written;
-- a "force" remove, a plain remove and a header refresh that were 
-already hung, all released by a second "full-force" write;
-- a lock request notify, or the "osd blocklist" command, in flight;
-- writes held back by the pauserd/pausewr flags.
-It also waited correctly for a watch callback that was still running, 
-and for lock work that had already passed the RBD_DEV_FLAG_ABORTING 
-check (both with injected delays). A second device on the same client 
-kept its data in a loop of 30 map / write / resize / "full-force" 
-rounds. Plain "force" behaves as on the base again.
+Best regards,
+Philipp
 
-The remaining points are about the documentation and the changelog.
 
- > +		Because "full-force" skips network unlock and unwatch so any
- > +		aborted in-flight writes remain fenced, any held exclusive
- > +		lock and watch stay on the OSD until the watch times out,
- > +		after which the next lock owner will blocklist the client
- > +		address -- terminating any other mappings sharing the same
- > +		ceph_client unless mapped with "noshare".
-
-1) The next lock owner can be the same host. On a healthy cluster, with 
-A and B mapped through one client, I did "<A> full-force" and then 
-mapped A again. krbd broke the lock of its own client and blocklisted 
-itself: the map of A failed with ESHUTDOWN and writes to B failed with EIO:
-
-   rbd: rbd0: breaking header lock owned by client4160
-   rbd: rbd1: encountered watch error: -107
-
-With "force" on the base the same sequence works, and with your patch it
-works if A was mapped with "noshare" the first time. Please say in the 
-ABI text that this also happens on a healthy cluster, and that mapping 
-the image again on the same host fails and takes the other mappings down 
-with it.
-
-2) The lock does not stay only until the watch times out. After the 
-timeout "rbd status" shows no watcher, but the lock stays until the next 
-owner breaks it.
-
-3) "aborted in-flight writes remain fenced" is too strong. I stopped the
-OSDs, started a 4M write, did "full-force" (the write failed with EIO) 
-and resumed the OSDs. With another device keeping the client alive, the 
-data was in the image afterwards in 3 of 3 runs without exclusive-lock 
-and in 3 of 3 runs with it. Nothing blocks these writes until a new lock 
-owner blocklists the client, and without exclusive-lock nobody does 
-that. I would say that writes which failed with EIO may still reach the 
-image.
-
- > -	spin_lock(&rbd_dev_list_lock);
- > -	list_del_init(&rbd_dev->node);
- > -	spin_unlock(&rbd_dev_list_lock);
- >  	device_del(&rbd_dev->dev);
-
-4) With the list_del_init() moved to the end, a second plain remove that
-comes in while the first one is tearing down the image now gets 
--EINPROGRESS instead of -ENOENT. That looks fine to me, but it also 
-changes removes that do not use "full-force", so please mention it in 
-the changelog.
-
- > -	ceph_osdc_flush_notifies(&rbd_dev->rbd_client->client->osdc);
- > +	ceph_osdc_wait_notifies_ctx(rbd_dev->abort_ctx);
-
-5) This was the last caller of ceph_osdc_flush_notifies(), so it can be
-removed.
-
-Thanks,
-Xiubo
+On Thu, Dec 17, 2026 at 4:08=E2=80=AFAM Yuyan Dang <dangyuyan0427@gmail.com=
+> wrote:
+>
+> In drbd_create_device(), create_peer_device() allocates a default
+> peer_device->conf (32 bytes) and peer_device->rs_plan_s (128 bytes via
+> adjust_resync_fifo()) inside drbd_create_peer_device_default_config().
+>
+> However, if a subsequent step in drbd_create_device() fails (for example
+> idr_alloc(&resource->devices, ...) returning -ENOSPC when a duplicate
+> volume number is requested with a new minor, or
+> idr_alloc(&connection->peer_devices, ...) failing), both the
+> out_remove_peer_device and out_no_peer_device rollback paths directly
+> call kfree(peer_device) instead of free_peer_device(), leaking both
+> peer_device->conf and peer_device->rs_plan_s:
+>
+>   BUG: memory leak
+>   unreferenced object 0xff11000028301dc0 (size 32):
+>     comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
+>     backtrace:
+>       __kmalloc_cache_noprof+0x55a/0x720
+>       drbd_create_peer_device_default_config+0x45/0x110 drivers/block/drb=
+d/drbd_nl.c:4822
+>       create_peer_device+0x24a/0xa20 drivers/block/drbd/drbd_main.c:4363
+>       drbd_create_device+0x14b8/0x3410 drivers/block/drbd/drbd_main.c:456=
+9
+>       drbd_adm_new_minor+0x451/0x8b0 drivers/block/drbd/drbd_nl.c:8192
+>       drbd2_do+0x63/0x230 drivers/block/drbd/drbd_nl_drbd2.c:1967
+>
+>   unreferenced object 0xff11000039011d00 (size 128):
+>     comm "repro_drbd2_lea", pid 9396, jiffies 4294950542
+>     backtrace:
+>       __kmalloc_noprof+0x5aa/0x850
+>       fifo_alloc+0x22/0xf0
+>       adjust_resync_fifo.isra.0+0xc4/0x680
+>       drbd_create_peer_device_default_config+0x95/0x110
+>       create_peer_device+0x24a/0xa20
+>       drbd_create_device+0x14b8/0x3410
+>
+> Additionally, in drbd_create_peer_device_default_config(), if
+> adjust_resync_fifo() fails, the freshly allocated conf is returned
+> without being freed.
+>
+> Use the existing free_peer_device() helper in both rollback paths of
+> drbd_create_device(), and free conf on error in
+> drbd_create_peer_device_default_config().
+>
+> Fixes: 0375d719bbc3 ("drbd: rework module core for DRBD 9 transport and m=
+ulti-peer")
+> Fixes: 4e54202c982a ("drbd: rework the netlink core for DRBD 9")
+> Signed-off-by: Yuyan Dang <dangyuyan0427@gmail.com>
+> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com>
+> ---
+> Changes in v3:
+>   - Add Fixes tags for both affected commits and Christoph's Reviewed-by =
+tag.
+>
+> Changes in v2:
+>   - Resend via git send-email with intact tab indentation and no line
+>     wrapping (v1 was whitespace-mangled by webmail).
+>
+> Reproduction & Verification Notes:
+>   1. Create a resource via DRBD2_CMD_RESOURCE_NEW ("r0", node_id=3D0).
+>   2. Create a connection via DRBD2_CMD_CONNECTION_NEW ("r0", peer_node_id=
+=3D1).
+>   3. Create a device via DRBD2_CMD_DEVICE_NEW ("r0", volume=3D0, minor=3D=
+0).
+>   4. Request a duplicate volume with a new minor via
+>      DRBD2_CMD_DEVICE_NEW ("r0", volume=3D0, minor=3D1), which bypasses
+>      pre_doit and fails at idr_alloc(&resource->devices, ...) with -ENOSP=
+C.
+>   5. Tear down the resource via DRBD2_CMD_RESOURCE_DOWN ("r0") and run
+>      kmemleak scan.
+>
+>   Before patch: kmemleak reports unreferenced 32-byte (peer_device->conf)
+>   and 128-byte (peer_device->rs_plan_s) objects on every failed call.
+>   After patch: kmemleak reports 0 leaks under the exact same reproducer.
+>
+>  drivers/block/drbd/drbd_main.c | 4 ++--
+>  drivers/block/drbd/drbd_nl.c   | 4 +++-
+>  2 files changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/block/drbd/drbd_main.c b/drivers/block/drbd/drbd_mai=
+n.c
+> index e5fb543c3..090ef0148 100644
+> --- a/drivers/block/drbd/drbd_main.c
+> +++ b/drivers/block/drbd/drbd_main.c
+> @@ -4662,7 +4662,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_a=
+dm_ctx *adm_ctx, unsigned int
+>
+>                 idr_remove(&connection->peer_devices, device->vnr);
+>                 list_del(&peer_device->peer_devices);
+> -               kfree(peer_device);
+> +               free_peer_device(peer_device);
+>                 kref_put(&connection->kref, drbd_destroy_connection);
+>         }
+>         idr_remove(&resource->devices, vnr);
+> @@ -4679,7 +4679,7 @@ enum drbd_ret_code drbd_create_device(struct drbd_a=
+dm_ctx *adm_ctx, unsigned int
+>  out_no_peer_device:
+>         list_for_each_entry_safe(peer_device, tmp_peer_device, &peer_devi=
+ces, peer_devices) {
+>                 list_del(&peer_device->peer_devices);
+> -               kfree(peer_device);
+> +               free_peer_device(peer_device);
+>         }
+>
+>         __free_page(device->md_io.page);
+> diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+> index 1e879a3f7..9db0e9f9d 100644
+> --- a/drivers/block/drbd/drbd_nl.c
+> +++ b/drivers/block/drbd/drbd_nl.c
+> @@ -4825,8 +4825,10 @@ int drbd_create_peer_device_default_config(struct =
+drbd_peer_device *peer_device)
+>
+>         drbd_set_peer_device_conf_defaults(conf);
+>         err =3D adjust_resync_fifo(peer_device, conf, NULL);
+> -       if (err)
+> +       if (err) {
+> +               kfree(conf);
+>                 return err;
+> +       }
+>
+>         RCU_INIT_POINTER(peer_device->conf, conf);
+>
+> --
+> 2.47.0
