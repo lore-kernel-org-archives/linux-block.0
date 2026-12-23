@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000200;
-	b=bPZB6buQEWwBuHxY38cz/AHS7N/4Nc96q150l65ol+KthPZKwoakpFCH9Me7sY0GluEc
-	 xVd/iOtqOKv7untY8CnnT/Bgp79ZSY+8zi/jqVft6VhDc1MT0Ehvo55Rfsw9aYiqoukrm
-	 R075KJvHT5vUL60hjyTfJj5pxzJnK/4NK8qVHmD+LTzceBdKv9iL1p+8JqQu4LeqVJqQk
-	 VY8yBriiXAmbeZRfkaWG0hBz6xj+yP+Enq8BSrio+n6rh++vpvTCz3ymlAm6KUjk3JgDY
-	 HfFb1B3lj/3UBvsD/fwDtgtI1t5RYb4B2II9g2LqdHVE7ySHIHbvytAA7nTJD9HgYeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xv6lFMp74OfKVMitZtjyU9sCug+oFpMPCKEI6q+zSVo=;
-	b=uYUxxlcCYvbcvArENeKR4iDtoOf+htpZVcDJzFgYKg1wuUaiiFdFfFzYzH/sEzsiVBU7
-	 Co9qekniik9v/jbKZClqG0CsuqJJ6CSvo1JFksChuIULh0gLfNz6mUtls08V/b3y2BewF
-	 FKH/xuftYvA/UmadrEh62tJ9LTQtr70dfz0ZezELW2jn16aI6d8VXvu2nAYM/yhR9rd63
-	 22UIz3dtHXMpSw5GPLRP8g339Hj8muikOhRSJ5qZXdxLzx59MnF7xX0caK+kThcY3Cp3N
-	 pDNOlTEsFaIq29mPT0Pj5VmNYns5Nkf2PN6UEjHtanCuOaBwHyrmKgDSQwN3/vHoxKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SGFimzBv;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798000810;
+	b=sDawcUpdFr+tGSKEUGRuwjsRB2dwDTt+7XsmK1xHKY2r1aKycJKGoSffytey5jzHohFB
+	 REXX2YNlubtfIdtHglKYitzBR+vBmIjC3IZrwijaCWxqROuI5WvLvJIoszBa6MjwmK/XT
+	 7TgCRZHAsXauyRkEtWDCILHHfBqoroKQ9lo9BFbxVyaD4igmk7oGefrYoVWMrwQX+n6rR
+	 tKgoRfDbGXFHM8M6WKSBK0AVEf0dCMvanjziZYx/KHNr8Jpr3EvK5KqH3JgRqfImKunSJ
+	 J9noiLatZ7yliwm02YdyzO3k84Law0XYfVDOhXeMGBPc6ln0U1cAT2zUie5noJdJwsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000810;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=neIPiQFuqbiu1ngsSBgt8tM+ZzQGhmawS+9ZocVFNdQ=;
+	b=j53mHblCM45tyUsV9AHyItywgeuYcmR8jnsOG3Ji1iL/LlZiQa5M1OXgKEGgpXQq8zku
+	 nqB/GuVUG6pH+xcYN+pWZc3kBOIDAR5/c6ymtMZTUIe94ag4cpwYxJQY+c41kt1XP1aMn
+	 Ba4X8GkVSBWGLcSRUGGJfxV2xiHQpN4SrwfTVgcqgUubejLtYp1u1SbbcCbg4HnQn7Eox
+	 uEzBsTL5i7qm6cj66QzD2I62C9tGf6xuCIzznE9KffYVlFiEHazO+x9/JqtdfMCitY90G
+	 96BgdZRE4TKOZEz9FULsX4xtLzw0luOm5p3ZeM87rqNLrHInXl83b3Z/rTLHsRVWgoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=jm60QTCy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954C9606A681;
-	Wed, 23 Dec 2026 04:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954C9606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4A2606A31A;
+	Wed, 23 Dec 2026 04:40:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=SGFimzBv
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jvJtt6lKHzlfvpq;
-	Wed, 23 Dec 2026 04:29:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798000189; x=1800592190; bh=xv6lFMp74OfKVMitZtjyU9sC
-	ug+oFpMPCKEI6q+zSVo=; b=SGFimzBvMh3/5e39ojqOlab8JGx0qn9L5w1cKYa2
-	RrcjM0yTlkl2u9/aBRcibLAmszg1xekxkV3wjzeu/M4S/2nCwEzbWz4KH91sHQI2
-	9H5YHzrvbbZoyLggRAhHK1GlEB2xXu4iBxm2e0DLR5OoEixgZRaykGCKjnaYPu6G
-	n9OTdyUIxKIgtuUi6dJYS7xQYZ26LdRsvLAEGK/pLOnLp4nT6Kb2Zu2Yc1yKHiUV
-	HZaW4BnSp3ZRYf7vwIGFde3qNCj6ixLcwsaiHhzOuwh+wamv3sre6jDbENdk+gIB
-	/4DcwB2uF9g5kXD9OEfVJwFDRsaeywiEz8WM86+y3A684w==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id W5oGgnk8FvBb; Wed, 23 Dec 2026 04:29:49 +0000 (UTC)
-Received: from [172.16.36.126] (unknown [128.92.140.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jvJth4nXpzlfvpW;
-	Wed, 23 Dec 2026 04:29:48 +0000 (UTC)
-Message-ID: <344a25bf-ef20-423b-b9dd-4f82a8fb6228@acm.org>
-Date: Tue, 22 Dec 2026 20:29:47 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=jm60QTCy
+ARC-Seal: i=1; a=rsa-sha256; t=1798000806; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KOcFOqW8NH+hj0DATazo9+6bKvl7dcnY+y7+Ri4Kc9v9QjRIQOgZeeXSymWyy8Qsai8N23Kin8SzoSEn1sqdFE2Y30c/TDgVC6tcbbp/40pcASpc2zLog3rSK0Ly5r+FOGNfT9bOHxY2E95gXTGlgjKEd5P0MiSG1erPbICZBMw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798000806; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=neIPiQFuqbiu1ngsSBgt8tM+ZzQGhmawS+9ZocVFNdQ=; 
+	b=j10HWvBjITD8H6T/5fC6LaSr9odc6mPU+aJ5PELnjxANLFnif0fRuQNw6StI82eThFG2tSdqa0WPXH4bsXVftMjJ7wNz0nX6fJDRLmZ5eD1IbZU1U500QNpnjKDgf6fK9TSKg9ei+YfNzGiuLc/kp5GNVD2MZZuerhL/7b3R5Ps=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=jm60QTCyy1YdpFkuEPhvRjsEdChzLcD/uOIwEB7cV/l/U+zLs7DeyCcxoA9PtQbWbXcMtxGqWF1NuOrHSJdj5sPcRH0I2i0ortfZAUV2qaLwhNee8Zpl52D23qL4a5ll4Fe+FIz/KkHdUw8ZMt5VgzmbEARlmb8i+PmAEbIF5tQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=neIPiQFuqbiu1ngsSBgt8tM+ZzQGhmawS+9ZocVFNdQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798000803803637.3726599185617;
+	Tue, 22 Dec 2026 20:40:03 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: linux-crypto@vger.kernel.org,
+	linux-block@vger.kernel.org
+Subject: Re: blk-crypto-fallback: use the AES-XTS library
+Date: Tue, 22 Dec 2026 20:39:56 -0800
+Message-ID: <20261223043956.50558-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261215191736.GA3183571@google.com>
+References: <20261215150315.17138-1-laveeshb@laveeshbansal.com> <20261215191736.GA3183571@google.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -70,123 +66,17 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [LSF/MM/BPF TOPIC] UFS driver architecture: defining block and
- SCSI boundaries
-To: Jaemyung Lee <ldc.jml@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
- lsf-pc@lists.linux-foundation.org, linux-scsi@vger.kernel.org,
- linux-block@vger.kernel.org,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Alim Akhtar <alim.akhtar@samsung.com>, Avri Altman <avri.altman@wdc.com>,
- Bean Huo <beanhuo@iokpp.de>, Hannes Reinecke <hare@suse.de>,
- Jiang Jianjun <jiangjianjun3@huawei.com>,
- Andreas Hindborg <a.hindborg@kernel.org>
-References: <2026121929-emboss-arrogance-86d4@gregkh>
- <20261223031622.197626-1-jaemyung.lee@samsung.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261223031622.197626-1-jaemyung.lee@samsung.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On 12/22/26 7:16 PM, Jaemyung Lee wrote:
-> The experience with ub shows how much of SCSI we might end up
-> implementing again. Even a successful transition can take years.
-> The old IDE driver and libata supported many of the same PATA devices
-> for over a decade.
+On Tue, Dec 15, 2026 at 07:17:36PM +0000, Eric Biggers wrote:
+> It has to wait until the rest of the architecture-optimized AES-XTS code is
+> migrated into the library.
 
-Why to reimplement the SCSI core? An important goal of the Linux kernel
-as a project is *not* to duplicate code. Is the above perhaps a proposal
-to duplicate the SCSI core into every SCSI driver? That doesn't make
-sense to me.
+Hi Eric
 
-> Given that cost, shouldn't we start assessing now whether such a
-> transition will be necessary?
+I can take on migrating the arm64 AES-XTS code into the library if you
+haven't already started on it.
 
-I think we should preserve the UFS driver user space ABI. I haven't seen
-a good reason yet in this e-mail thread why to modify that ABI.
-
-> On Fri, Dec 18, 2026 at 07:17:58AM -0800, Bart Van Assche wrote:
-> In the original RUFS RFC thread [1], Bart Van Assche wrote:
->> Huh? As long as I was attending JEDEC meetings I insisted on using
->> commands already standardized by T10 and *not* introducing new commands.
->>
->> I do not want to give UFS vendors the freedom to introduce new commands
->> without coordinating with a standards body that has more experience with
->> the introduction of new commands, e.g. T10.
-> 
-> I fully agree with your concern. Vendors should not be free to introduce
-> their own commands without coordination with the relevant standards bodies.
-> We should reuse existing T10 commands wherever possible, regardless of
-> how the Linux driver is implemented.
-> 
-> What I would like to discuss is the evolution of the standard itself.
-> 
-> UFS 4.1, section 11.2, leaves room for UFS Native Commands but defines
-> none. I'm not suggesting we implement support for undefined commands.
-> Even if JEDEC defines them, that alone wouldn't justify a separate
-> Linux driver.
-> 
-> But as UFS finds more uses beyond mobile devices, I'd hesitate to
-> base the long-term design of the Linux UFS driver on the assumption
-> that JEDEC and T10 will always evolve in step.
-> 
-> Given your experience at JEDEC, I'd be interested in your view on
-> how much effort it takes to keep the two standards aligned and
-> whether that will remain practical in the long term.
-
-My experience at JEDEC is that I haven't seen any good proposals for new
-commands in JEDEC. As an example, UFS FBO (File Based Optimization) is
-something that has been proposed in JEDEC and that is not supported by
-any other type of storage device I know of. However, I think that FBO is
-strictly inferior to ZBC (Zoned Block Commands), ZNS (Zoned Namespaces)
-and FDP (Flexible Data Placement).
-
-Additionally, introducing new storage commands is only a small part of
-the effort. The much bigger effort is to add support for the new
-interface in the block layer and the more than 50 filesystems supported
-by the Linux kernel. Adding support for a major new interface (e.g. ZBC,
-ZNS or FDP) to Linux kernel filesystems is such a huge effort that it
-may not be worth it to deviate from the traditional, zoned or FDP
-approaches.
-
-> These are reasonable solutions to real problems. But keeping UFS
-> under SCSI has a maintenance cost too. As UFS evolves, how far
-> should we keep extending the SCSI core to accommodate it? Is that
-> the best long-term approach for both UFS and SCSI?
-
-Hmm ... why would the SCSI core have to be modified if UFS evolves? If
-UFS devices only accept SCSI commands, no changes in the SCSI core
-should be needed, isn't it?
-
-> If we eventually do need a separate driver, how much harder will
-> the transition be if we wait until then to start evaluating it?
-> 
-> I'd like to look at that question now, together with the people who
-> have built and maintained UFS and SCSI. If we can address these
-> issues within SCSI without adding unnecessary complexity to either
-> subsystem, I'd be happy to work in that direction. If we agree that
-> a transition is needed, I'm prepared to do my share of the
-> development, testing and long-term maintenance.
-> 
-> Would you be open to broadening the LSF/MM/BPF discussion along those
-> lines? I realize this may mean rewriting the proposal, and I'd be
-> happy to do that.
-I think the above questions are the wrong questions. The question that
-should be raised is whether anyone can come up with a new block device
-interface that is interesting enough to convince filesystem developers
-to spend 10 years to implement that new interface. I think 10 years is
-about how long it took between the introduction of ZBC / ZNS and mature
-support in multiple Linux kernel filesystems.
-
-A proposal for a new block device interface that supports NAND devices
-better than the ZBC, ZNS and FDP standards would be a very interesting
-topic for the LSF/MM/BPF summit in my opinion. Creating a new UFS driver
-in which the SCSI core is included and that breaks the UFS user space
-ABI is probably something nobody outside your employer is enthusiast
-about.
-
-Bart.
+Thanks
+Laveesh
