@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011281;
-	b=nx893xJQcbGLxX673BkSMCivyV9+yffJFDEvS4LWVUKHu6FMw2fw1vdb7WOm39dEAWf4
-	 AdDB5uP/fn9uFjFXuMT9nPyR9xIoHAwD0O/vG6UhnIbbmk+D0LDeHUp0lXG0nhI/1bWqc
-	 Hl1ElwE7gdMN0NlMgc4+0cmzgKe7ijgysxXrcWmvugkXCzP7ubT6esLmUiFeH3Dx6UGmO
-	 uzaAjbFyhJB0gUslFMZ2nszkuJUaLWQewopatATnIX0Q2eV4hAzca6LG5kM+4/TgpMj39
-	 q1Y4zhwYNHTQ6Vd9ovmuUYZMz4mgYFkIQHE4TjGeG9CQF4Mv7XXsUGs0SVO2cPIRmwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ioHE62xfyav+pjnzs1LlSXtpuFxR+udf+SgbNGnvSIg=;
-	b=UVzMJViNncmajuiBuDCDY4kJpTJJ29QRlMnHEDQiptZ/6j6ZBepJvcOXvbdOVFe4TKCM
-	 xpPoouIyX0vP0arz2vH5snhrZ+JLlGkMijfG5XppLYwTUURzWgrQRZPB6mCI8ITkpsXD/
-	 P6rKmjjeo4P5ZbX9uzbpNfp6edRaj7ffqnUZQLW8vr7/GzcXkoeOUdurlQ5BmAgIHsqxZ
-	 pzyi7FV1GgcMPBo5uTqKJjC+KawGpiUJSAASeLrM2Kq8wywiNwgte2XKoS2v/IqOlxyC6
-	 pi5s5UiQ02Nue0OvEYZoZeIEHzEos3gNzLu7fSbbpyz+2b+yNaLmE3Ef6DF+4i3EXHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG0cg6DH;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798014402;
+	b=X7hV83zc4KpMqQkgIh29IqLuQ04D2I/oC4gGWaHHiQkZ8CgZY+PBDq5MN1trYXKEwwij
+	 h9zm96OeEMMMOlNzLzSbQBn9hXVkusqpXNVTUwdfu5/igXNH6HtmC61EQUH+mnQetQIqL
+	 JTZK5pziz2mLlceT9II/0HmIhcwLEF1gL+6wg5Xlasy+e5K+GE+g7lOnhfTwLE+zfINfB
+	 XpHN4np21A8P8VzcArbzX/3ZHxmYT80ZikZlq087WHTlbji6kpIEwCRJQGWkOpSIHLjPh
+	 +Kj423pSelwr4A+LQwOcLGBJl7GaCchKxHpbY5SvUIGtAl1wK4Q6FBO5tllElIhakuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014402;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NvKEolkMDWwraE9MYJcqm3BdK2FxCGfEhlEtFVfj/1U=;
+	b=XQqOyNmwkh9ab8bsnaVkdnGgf3jZLX+vNvJhwPBHzDsl2YWBZVhJMKweYzMMuPiXvdiZ
+	 rhJCWggJ1txvEtW9rfLm3WPdU5aw1ivvIpjQZQDvuv5BcYFrph1ChGtcPFHhfYo6j/nbC
+	 2zosQS9sTVsxB58faR8HFWXhhEyFRHWpxbgDt+C7qpsAHNJUIdaXgtyy8iYfOGKZZnFD/
+	 kd+cLfPT+N5Ux+QUAPXyO+JxcCoXLX5PLMusJVWXqQXdT9lmsvgAq6AXoSRQ8YDDBh8RA
+	 0dd847GxIenOgjm5HZvmDX8vYn3QI4KJL7lFZVtk6shTSxxl218gbfKaEeKhyD0dq7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RamN1O2S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799FD606A31A;
+	Wed, 23 Dec 2026 08:26:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RamN1O2S
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798014402;
+	b=wHNVPKijnkrb35DzoaE0+MQekffqBeVvmTn6s99xYPcJ5JYlMEIjt2EoFB2IwizOSR1h
+	 XBs3d3DdP10XTGMm2dk+dOCLKfVX5lLrBAmRgMKUAotKDiUL2IHvIxWkN4zwR4T5yz/Vx
+	 5uuDkh55pYOAvPy0bkLo/4jGII4Cxka/oK7LpL4jY0QBOolqSD0PMAkpVMiHCfwnPWFzZ
+	 shbO/HXBnaw3vr769LYxHKTMNcB8XnLWfXeTNcIXnzAelWwMUORy7bNb4+lpr49NEeP/g
+	 741lfbNbyrNa+nyMiHWtGU1JEeB79zShjG7UeT0HCnH/GwInUdJby8Qv5mlZcG8P6pg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798014402;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NvKEolkMDWwraE9MYJcqm3BdK2FxCGfEhlEtFVfj/1U=;
+	b=AalfHXzbHKH/UgFF0iTkxAsK804u/4u0BNOXEt/LA3R6arDGRvHX8Tpo3XWQ6fgCf7Yc
+	 0WlRbvh3Ou1ymh8YAvWE6uopiJ1dw6fNcbEDkatchlqDZBVsZ26+NdN7mU5+tIXYKfefz
+	 42zt1rT3Sdukfgu3HgFdoZBZQgz3wTCYhORInSKsGjbMu+0XQnA4kh49Q+Hogh/DWA3uP
+	 87qH5jZY0n3cg7d6jYKzs9bsUngy+TmGdxvV048s8IjT0c5AlZbWerNptzxg4tnLdSsXt
+	 Kefb9xY+69cxGhFWzo9NbVkYbxCTtIz3XYWKJ15sc1WEwsZEny1F346TqAehHYwS8vg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D0C606A33C
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 07:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D0C606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG0cg6DH
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso2822115eec.0
-        for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 23:34:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798011280; x=1798616080; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ioHE62xfyav+pjnzs1LlSXtpuFxR+udf+SgbNGnvSIg=;
-        b=yG0cg6DHJQSv2EQ5ZWdglfpWKZFObC2GQhHU3JrfVaHiSKbEFVhfOjF6Yc1EW24Flg
-         DTtz+0WQfnZZB+SWXwBrcWoy/DjMaCP/gf7hWfgmrEbGJ9OpnUNufSabFdorT1Izm/hK
-         VOpprdlvkC4MF68F5hzjRT53CJefWPMj/pHD01DUDamIeBVRa/ALKmYcJnavd5/cPgD5
-         KOKZhaf80dnDNdD6DEMyjfc0OWIQzSkzqSxEjk2vKHCowVWd+lQKvPr8NtXwSXpz0Zoz
-         SPh0zuVL401cSkds2dz6RupBIyTMl13ARQQfqJK58ZxEwqiAUg3VlwUEZBxc/IGNwliI
-         PDrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798011280; x=1798616080;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ioHE62xfyav+pjnzs1LlSXtpuFxR+udf+SgbNGnvSIg=;
-        b=NzatECZF6OqDclpB895RV4TA1CBZ8EVxAJGr2CIsXOBhcudRqriIIHt8DZPOaI9QPs
-         gz4ErjbTa5yDafjnZDIZYhoUEaWGf7yHJw+9yNV19hWVaTkxFp2acFEC0xTxYgkEHoMO
-         TwRv49NNKsi+09+M+C6LjgkL6/4q97Ibi5zwzqEAv8y4Y/zjiECYSU+Ag5CVTWiPlyzM
-         5VonywPAM7pcDLYtvmgn9B65Ghc8c0C08q/ED9i+P32e8G5rM1az3XeOy/pOOLvuyElZ
-         1nZRHmLy1/oqep4tSRVBvv/ol77hJxWiKfN94+TdprhZ5gHbP9DXKU2CkeX4rzFpfuwu
-         vYPg==
-X-Forwarded-Encrypted: i=1; AL+hErEKgXQwFQECtuDVvWALPt4qm0BLRVm4niGH+tChMd5BK7obrDzDQX3Mr+xiTzLcgFKp9z7SWLfn+rQLtw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpPiapExQM76YAyB/p0J6u4V+wfFpruJ7dGHdpxUudphoYe3nr
-	SSCz2Fum7OF08bAuGJ3oZ+HWuqIa5BUMhZNTFTyCfWRLMM7IrqDZJZcA
-X-Gm-Gg: AZFdTZf2jqP6QFekIWW5CwMS3gsJmt8Tef69oclDJB7Zf/E4UfIocmjb8SpEMUczh7s
-	V4faBisUVsrpjWHsOou7+B09qVX4FFoyC4Stdhy5sH4nDa+PeviwbdcIZ+GuUrXIQfo94xihBjw
-	BAn7sxmCGWYsGIBEIy9ebkYHiinEfhcUuq3/clECmOUmqekFvMGUB7//BULa09EC0FA/+me+TNa
-	9n6eSkuWGunZZg1/r2RuMMx0CmCuGjAtlku9sxU1KU9U27cHh8EPi7n17ihZfnYdF4Q1uUA/U09
-	m4Pe7Y+Vj56jyKZxKeXyeG2R7HvuHKcyi6eoIcsJYxK1rwuSu7iTN60APzxw+9FUC3hp5eOnlLt
-	bi0DJfty/WkBtiddfCtO4ihJQXtHcuwuoNOI4IR7hhJupS8zevhDDkAlmCuGU2FtKRDdyt1dh97
-	7qsUK4SzFvFXkRYukGhFkTagfxwX+e1rTIWcgmwNmDOipPFBYld93TAan7NAKyNq+/awCP8YmRJ
-	w2r3Q4fgmmf8CkNeGL4SKL6bxDnFHTlppar86Vlf8/Bh7/r2bjSFdLPGS12bplivRem9z5tUQp4
-	d4Fqa1pSAc0JbffgKMZrq3ht83u88vEMt8zE4geUyOQX
-X-Received: by 2002:a05:7301:e8e:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38b277e6468mr7639507eec.14.1798011280107;
-        Tue, 22 Dec 2026 23:34:40 -0800 (PST)
-Received: from jm-X870 ([2001:e60:112c:7e44:d170:748f:54de:f870])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm14609851eec.15.2026.12.22.23.34.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:34:39 -0800 (PST)
-From: Jaemyung Lee <ldc.jml@gmail.com>
-X-Google-Original-From: Jaemyung Lee <jaemyung.lee@samsung.com>
-To: Bart Van Assche <bvanassche@acm.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
-	lsf-pc@lists.linux-foundation.org,
-	linux-scsi@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Avri Altman <avri.altman@wdc.com>,
-	Bean Huo <beanhuo@iokpp.de>,
-	Hannes Reinecke <hare@suse.de>,
-	Jiang Jianjun <jiangjianjun3@huawei.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>
-Subject: Re: [LSF/MM/BPF TOPIC] UFS driver architecture: defining block and SCSI boundaries
-Date: Wed, 23 Dec 2026 16:34:33 +0900
-Message-ID: <20261223073433.218324-1-jaemyung.lee@samsung.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <344a25bf-ef20-423b-b9dd-4f82a8fb6228@acm.org>
-References: <344a25bf-ef20-423b-b9dd-4f82a8fb6228@acm.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5B7241F000D9;
+	Wed, 23 Dec 2026 08:26:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798014402;
+	bh=NvKEolkMDWwraE9MYJcqm3BdK2FxCGfEhlEtFVfj/1U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RamN1O2SoJU69nH7bjEFMvf7H0heXbBbSrFQid5+peRQpZvY7ILzrP8mFYsv9+s79
+	 7Smz6ii9BA9I+CWdul6PY8tKVRF5SkTOJL5x6BsPtbk4/HLxelqdtBti+AeuKfg5gc
+	 06jMlbg78apQFpVMI9tvk6wswsCashxGQfB9LyLyw7jyi29qPeXeY9Tq1DmtlEBvSz
+	 BMe8RQHWah5ljmpBgRB7EwEtGj2W3bp0wG0EMCWtfBZvuF9vr15jBBN1uEGkZpN/Wk
+	 4AAeJa1RB4DJuCCIZSphTyZyppDI0okv2seYMhSmU9sGr5ECjzomd/oB+ZcTi8dsJ9
+	 DoGe8pR62In8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B222F56E87;
+	Wed, 23 Dec 2026 08:26:40 +0000 (UTC)
+From: Ivan Bush via B4 Relay <devnull+zzallirog.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 10:26:40 +0200
+Subject: [PATCH v2] block, bfq: fix null pointer dereference in
+ bfq_end_wr_async()
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -112,99 +83,140 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAL+FK2sC/3WNyw6CMBBFf4XM2jG2KIgr/8Ow6GMKY6BoC6gh/
+ LuAa5cnOffcCSIFpgiXZIJAI0fu/AJyl4Cpla8I2S4M8iAzIWWK2j2RvMVXQD80DZ4KaZVVxTn
+ VDpbVI5Dj91a8lT+Og76T6dfMatQc+y58tstRrN7/+ihQYJ6ZLDfHQmjlrlWruNmbroVynucvA
+ WDTs8AAAAA=
+X-Change-ID: 20261223-bfq-end-wr-null-592dada983bf
+To: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
+Cc: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
+ Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, 
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Ivan Bush <zzallirog@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014399; l=4327;
+ i=zzallirog@gmail.com; s=20261223; h=from:subject:message-id;
+ bh=dosoZWpDJiwdkHxY8e7RS7uFDzGLvVPMiPJM4LAs+jM=;
+ b=MYl9jItl5mgwewE6HHrfN8d8iqBnGZePP3AhEamsR2he82HT5/xRSyZ1klt67jolForHvFLXp
+ 2JVtRYTMELAALXRZvXcn7EnIPm1ykLVY/7rWGdTqFnvFkziKnlWa/Q0
+X-Developer-Key: i=zzallirog@gmail.com; a=ed25519;
+ pk=lZz+81R9r898iMEbjgrAixZS1qFnOWjDZHnIMbutqi4=
+X-Endpoint-Received: by B4 Relay for zzallirog@gmail.com/20261223 with
+ auth_id=1972
+X-Original-From: Ivan Bush <zzallirog@gmail.com>
+Reply-To: zzallirog@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Bart Van Assche wrote:
-> Why to reimplement the SCSI core? An important goal of the Linux kernel
-> as a project is *not* to duplicate code. Is the above perhaps a proposal
-> to duplicate the SCSI core into every SCSI driver? That doesn't make
-> sense to me.
+From: Ivan Bush <zzallirog@gmail.com>
 
-No. I cited ub as a warning, not as a model to follow. If we end up
-reimplementing most of the SCSI core and sd in a UFS driver, I would
-consider that a strong argument against taking this approach.
+Writing 0 to the low_latency attribute of bfq oopses if the queue was
+switched to bfq while a removed cgroup had bios in flight, and these
+bios are still not done:
 
-What I'd like to find out is how much of that work blk-mq already
-does today, how much UFS actually needs from SCSI, and how much we
-would have to implement again. I'm asking this about UFS, not
-proposing a change to every SCSI driver.
+  BUG: kernel NULL pointer dereference, address: 0000000000000160
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP
+  CPU: 1 UID: 0 PID: 206 Comm: sh Not tainted 7.3.9 #1 PREEMPT(full)
+  RIP: 0010:bfq_end_wr_async_queues+0x18/0x70
+  Call Trace:
+   <TASK>
+   bfq_end_wr_async+0x6c/0xb0
+   bfq_low_latency_store+0xfa/0x120
+   elv_attr_store+0x5a/0x80
+   kernfs_fop_write_iter+0x108/0x160
+   vfs_write+0x126/0x190
+   ksys_write+0x65/0xa0
+   do_syscall_64+0xbc/0x300
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
 
-> I think we should preserve the UFS driver user space ABI. I haven't seen
-> a good reason yet in this e-mail thread why to modify that ABI.
+Since commit 5e9220389920 ("blk-cgroup: skip dying blkg in
+blkcg_activate_policy()"), blkcg_activate_policy() skips a blkg that
+blkg_destroy() has already unhashed, so such a blkg gets no bfq policy
+data. It stays on q->blkg_list until blkg_free_workfn() runs, that is,
+until the last bio that refers to it is done. When blk-throttle holds
+these bios back for a limit of the parent cgroup, that takes seconds.
+bfq_end_wr_async() walks q->blkg_list and passes blkg_to_bfqg(blkg),
+which is NULL for this blkg, to bfq_end_wr_async_queues().
 
-I agree. I'm not asking to change the ABI on existing systems.
-That's why I said we might have to maintain ufshcd for a very long
-time, even if we decided to use a different driver on new platforms.
+A queue that was just switched to bfq has low_latency set, so the first
+0 written to the attribute takes this path.
 
-> My experience at JEDEC is that I haven't seen any good proposals for new
-> commands in JEDEC. As an example, UFS FBO (File Based Optimization) is
-> something that has been proposed in JEDEC and that is not supported by
-> any other type of storage device I know of. However, I think that FBO is
-> strictly inferior to ZBC (Zoned Block Commands), ZNS (Zoned Namespaces)
-> and FDP (Flexible Data Placement).
+The task dies with q->blkcg_mutex, q->queue_lock and bfqd->lock held and
+interrupts disabled. Every CPU that submits IO to the disk after that
+spins on bfqd->lock in bfq_bio_merge() with interrupts disabled. If it
+is the system disk, the machine hangs.
 
-FBO lets the host ask the device to optimize the layout of data
-that has already been written. ZBC and ZNS constrain how the host
-writes data, while FDP lets the host give placement hints at write
-time. These address different parts of the problem.
+Skip the blkgs that have no bfq policy data. They have no async queues
+whose weight raising could be ended.
 
-I don't want to argue which is better. I agree that getting a new
-interface supported across the block layer and filesystems would be
-a major effort. But my question is about the driver below the existing
-block interface.
+Fixes: 5e9220389920 ("blk-cgroup: skip dying blkg in blkcg_activate_policy()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ivan Bush <zzallirog@gmail.com>
+---
+Reproducer (cgroup v2, as root):
 
-> Hmm ... why would the SCSI core have to be modified if UFS evolves? If
-> UFS devices only accept SCSI commands, no changes in the SCSI core
-> should be needed, isn't it?
+ 1. Create a cgroup P with "+io" in cgroup.subtree_control, and a
+    cgroup C in it.
+ 2. Write "none" to queue/scheduler of the disk.
+ 3. Write "MAJ:MIN rbps=4096" to P/io.max.
+ 4. Drop the page cache and let a task in C read a large file from the
+    disk with buffered reads. Its readahead waits in blk-throttle.
+ 5. After 0.7 s kill the task with SIGKILL and remove C. cgroup.stat of
+    the root cgroup shows nr_dying_subsys_io 1.
+ 6. Write "bfq" to queue/scheduler.
+ 7. Write "0" to queue/iosched/low_latency. This write oopses.
 
-I agree that UFS has to follow the SCSI architecture model and the
-semantics of the SCSI commands it adopts. However, compliance with
-those standards does not mean that the Linux SCSI core can remain
-unchanged as UFS evolves.
+Tested on v7.3.9 in a QEMU guest with 2 CPUs and an emulated NVMe disk,
+with PROVE_LOCKING, PROVE_RCU and DEBUG_OBJECTS enabled:
 
-Take START STOP UNIT as an example. Nothing about the command changed.
-What we needed was a way for the PM path to fail the command rather
-than wait for recovery while holding a lock that recovery needed.
-That required a change to the SCSI core [1].
+ - without the patch: oops at the first attempt in 3 boots out of 3
+ - with the patch: 3 attempts out of 3 pass
+ - stress with the patch: 144 cycles in 6.5 minutes, no warnings. A
+   cycle throttles the writes of a cgroup, kills the writer, removes the
+   cgroup, lifts the limit, switches to bfq and writes 0 to low_latency,
+   while other cgroups do IO and are created and removed.
 
-In the other direction, ufshcd needs to send a NOP OUT during
-recovery. That's a UFS management operation, not a SCSI command,
-but it shares the transfer slots with SCSI I/O. The SCSI core now
-provides a reserved command path [2] that ufshcd uses for this [3].
+The CachyOS build of v7.3.9 oopses the same way in 4 boots out of 4.
 
-I think both changes make sense. The SCSI core already leaves a
-number of decisions to low-level drivers, and making the core more
-flexible can benefit other drivers too.
+Affected, by code inspection: master, 7.4.y, 7.3.y, 7.2.y, 6.18.y, 6.12.y
+and 6.6.y. In 6.1.y blkg_destroy() takes the blkg off q->blkg_list, so
+that branch is fine. The patch applies as is down to 7.2.y; 6.18.y,
+6.12.y and 6.6.y need a one-line context change.
+---
+Changes in v2:
+- Sign off with my name.
+- Trim the commit message and the notes.
+- No code changes.
+- Link to v1: https://patch.msgid.link/20261223-bfq-end-wr-null-v1-1-76c67c491baf@gmail.com
+---
+ block/bfq-cgroup.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-But what I'd like to discuss is where we draw the line.
+diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
+index 6039c63..a9c8eef 100644
+--- a/block/bfq-cgroup.c
++++ b/block/bfq-cgroup.c
+@@ -953,6 +953,10 @@ void bfq_end_wr_async(struct bfq_data *bfqd)
+ 	list_for_each_entry(blkg, &q->blkg_list, q_node) {
+ 		struct bfq_group *bfqg = blkg_to_bfqg(blkg);
+ 
++		/* a blkg that was dying when bfq was activated has no bfq data */
++		if (!bfqg)
++			continue;
++
+ 		bfq_end_wr_async_queues(bfqd, bfqg);
+ 	}
+ 	bfq_end_wr_async_queues(bfqd, bfqd->root_group);
 
-If we keep moving policy decisions into the low-level driver or letting
-it bypass common policies, how much of the benefit of sharing those
-policies do we retain? Is that a good direction for SCSI itself?
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-bfq-end-wr-null-592dada983bf
 
-I'm not claiming that a separate UFS driver is already the better
-choice. But I think we should weigh the cost of keeping the two
-layers in sync against the cost of implementing and maintaining a
-separate driver.
+Best regards,
+--  
+Ivan Bush <zzallirog@gmail.com>
 
-> I think the above questions are the wrong questions. The question that
-> should be raised is whether anyone can come up with a new block device
-> interface that is interesting enough to convince filesystem developers
-> to spend 10 years to implement that new interface. I think 10 years is
-> about how long it took between the introduction of ZBC / ZNS and mature
-> support in multiple Linux kernel filesystems.
 
-I'd be interested in that discussion too, but I see it as a separate
-topic.
-
-Even if the block interface stays exactly as it is today, I think
-it's worth discussing whether keeping UFS under the SCSI mid-layer
-is still the best long-term choice for both UFS and SCSI.
-
-[1] https://lore.kernel.org/r/20221018202958.1902564-4-bvanassche@acm.org
-[2] https://patch.msgid.link/20251031204029.2883185-6-bvanassche@acm.org
-[3] https://patch.msgid.link/20251031204029.2883185-29-bvanassche@acm.org
-
-Regards,
-Jaemyung
