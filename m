@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998640;
-	b=DOlC6032ALR5lpYqBoDPo9Rsnqiu5hF7diEsOBf+h9y7Py6f120UEqgjSFq3soNogVVV
-	 y7L7Kg7LDjCLUCH9Dx0UfuErO2fKdkxmqDj9JuMhldKbMMVKkQz9HVBIrwFdCub+M1s3o
-	 BB6F21YFsaLDgSG0hlTic0pXpZxcqooZdyORzgU2W65FClt8CRSlISSSff/u5TXB4C/NT
-	 TZ4zt85Nq/ZVtNqk8gZOGCFzxg+wWoYgzUMftqr9wBbvl9xJ6qoARimZvkxhHAUIlXkP7
-	 Pa1YFcQi+92p0emUNJjqAic2isPZn6r3V4BxHwPhpJ+q9pbxVSH7wSKK0R0/4bdU01g==
+	t=1797998691;
+	b=z9UdIL9XAmK32A2IoRgn9cZXSQVHIppzDvzymawQwCwp1mQFL3B4qhFS8WXhPb/9OEu5
+	 GgHjSGhX2T41LbhLmCtET24bXu5JbmPj3q/SnQZQPgjR12Fc1okOlikrsMT7xuLJabNZa
+	 gno7OJdpd74+QU95QY2ZR1YIZmsAvj52oiRnc1N9nUq2j5FwUg92RMISdkUnIAR3+2pO0
+	 g+sp/LoLT5mcp2SxMgx6QcNoJPeAU8SuQ28X/zZea/fGVIlf3Ob3fYaKhOhY4BioImhTq
+	 VrdTHzpMUcqHfFx9dWn2nwi7aHtYFobyyCJPxD24Z3p8qLJl+pXoSBaXgXJk7nesXZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998640;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YkHm8l/pajk+zB0aoR0z9OSgc3huVI+I7/HcrG8fX3c=;
-	b=2YEP2bd2o4NfrXIppBsncb2KRQjADjqUa0sxDbGWAuYIkr+WcHjvHvuvTvNST0CYi9lM
-	 lOV8+87O/gcIshTeXbpoEOEx2wYYwb5oN9v3E7k5V2QDILzeeN0MaFOs5f8Zbk/tfRqwE
-	 JhVmNlYFHqDlrt39qzc5ObxjMsOvW1wIlmV4hqIqO1z1nO5TAfHunH3StOT/hjHvtwJ+m
-	 ZpcSTLL6iXDePuy0q+xxx0133NQn/G6RPbbCwM6d3b5qNKPUXjAwTtlSKbKOVvetmv2fv
-	 Qysg/OpTQ6BjjK6BT4JfnIwC+mh9LlqJ9+FYkyk3osG8Tti8l8w/pFAAnrKI7Mymv4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=xLfDN2RsgLMU8MIzK2zJjOkNwmHRVUTb//1qdewP6gg=;
+	b=yQDtTjNWrSo5MMg2/ZhVRsDnoS4Gb0TrfpGzKZ82IPixInjUxkqpjDhnCbJ1e5Z+WmnA
+	 jCCb3x9saQdL7rrRT9AzqKkGjB7xmOU6bk0TBbRSOxUu/ExaDUVEydLItvhISWeGrC5s9
+	 9QDKhNa5MBrPOgfTiwNxN4+djo7WiPGWC/dg1HBzkmLI8jbw0bt6h6nih4vHZSXWA6teY
+	 fubqgcJSxo83sjyuLWaRGIM8k886cvHk0iGBIYpfxmGlG7OWLVpJk2LLbJeHQ6DCE4UlW
+	 CEuYfQsw/nK9UfCkFGIJB1GCySMLuXzDLoeSeL3U3/6v8uesRriD6yzIfTkL1qC7OJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=v7ybzXBs;
-	arc=none smtp.remote-ip=79.135.106.25
-Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=f77QWS7F;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F320606A334
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 04:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F320606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AFCD606A31A
+	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 04:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AFCD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=v7ybzXBs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1797998635; x=1798257835;
-	bh=YkHm8l/pajk+zB0aoR0z9OSgc3huVI+I7/HcrG8fX3c=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=v7ybzXBsFvsUgKk43e5EWOmJwSqcJs02M4pKEM/JrDTfawKiXTdzJB/pEiv1sTXHo
-	 br5p19vKG6KQ0t6HJFWxSpoSMEW1alj9wVI2XUFs08DwcswXIhHWnh3nApBLIXdn//
-	 /s3IKfBu7fWGLLZ2uI8+rG91jS9L8his5tpx5s3Vb4SuwClP7yL3FpJC9Fjt8EQs6e
-	 nfQ3K8ToYfbCrxd4c1WuSaIrQYxylJTTO96xf8tQ2yDu5JUfrZNe6GFhnlI+qvhGN+
-	 8gYz4SHwbnEsJCUUDRj+KF6xD9nAO6ektFrhBJxPHtTBdp4ko+I2TKT/pOgbaxw1Df
-	 b8dPQYsreMd9g==
-Date: Wed, 23 Dec 2026 04:03:50 +0000
-To: Damien Le Moal <dlemoal@kernel.org>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: Jens Axboe <axboe@kernel.dk>, "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>, Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] block: handle zone write plug errors when the bio fails
-Message-ID: <lT6sJ6fbbHibr646e5A1BGTIzxIynMi_v3xUFdsM0SsMbPH121MaFn7NeyykCLiisRpBiLf5mmKiqo2h4gyhCaRklsL3BBpK3gM-OvRq8Ik=@raidlab.org>
-In-Reply-To: <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
-References: <20261222005327.375214-1-mc@raidlab.org> <79a9a831-cad7-4aab-a309-c73652a6f359@kernel.org>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 5faf98c5884edbef5b880f0c85b4a914078a183b
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=f77QWS7F
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1c00498b961so2391887c88.0
+        for <linux-block@vger.kernel.org>; Tue, 22 Dec 2026 20:04:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797998689; x=1798603489; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xLfDN2RsgLMU8MIzK2zJjOkNwmHRVUTb//1qdewP6gg=;
+        b=f77QWS7FtO84bAFre7tzqL8mZ26tIihVl+OLBrO4Q9X7v6fjyh8Sa5KpjpQbkXnSrY
+         sI5x0FptVkI7I4bp9NH+jsO5GV8F5Xb3isEEnM7qChz6bt32kSbscKWh3tkaXHE+RFrB
+         24JSYK1ady9qhHOT/eTBs4LyuGVWvH72x+XcEw8hWHjGembjqGammo8nuBFZ4LiSfGiZ
+         EDQhL6BynZneImtQpgnIb18kHL28C5jumEqhV9w9JyxswbBrm9gDaTyS+SxMrwL/Hr4X
+         g0hzI3jDnYGg+5h2ZPEXtDmCEdNUOY1ydlrmS/LZRmoqVWVWeu1RZ+4aJkvP4UI91lTR
+         2A9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797998689; x=1798603489;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xLfDN2RsgLMU8MIzK2zJjOkNwmHRVUTb//1qdewP6gg=;
+        b=PIwdu1PcEoeqxaFn9Wc8ln6P/D//d/VtQ4jM8Ih91r1zVcafxtch9x8fU8Z3tW8Lzr
+         g8UGy99rOOnYJKa26NLYdOILjbRju8YgZz/5QI5MD9IFdlt7JDJDzBIMuEseY5WHhRoQ
+         GSc0wGmeKDzoO7l4Pwi1ycYLEsxZy/aZnlAu3MYk37sgfSgcVET3WvV+EUGo6Ie3OCGH
+         ZLmiefAWM05Wuuphs/DWgjT9I7tuQ8C7cIMBaNdtXFALLWwBhds4UJSRxCjqdcxIeDjL
+         4qKVKcDDxNCenPiuuF7IDNY1mhtTeDMsoHkwWioV4Innx/YohH44SLaJIpkpqVbRk/qA
+         U/iw==
+X-Gm-Message-State: AB4q+uFfD5w1tT7t2aVTP5Ulp2T8ioVONzdMT3RAgxllL0MG7AcH5qRI
+	rjtEozQYC0MgOpnI8+A5gVka+PsJ4geqNZpadGyQSdsPLEzZHEwSL7AMtbOEsITqQAM=
+X-Gm-Gg: AZFdTZf6sBdC578ZzfeWk7mVWu/400LdkRBWhMEAtdnoumdHDaVtc7Cg73fAAEhHizE
+	yda+aGfsCRZAUIO3dDKVAMAwKvojdBvFJNBTrxF8hrLob8T6dhn5sPLOzc7MRM44PMjVuc3zIuT
+	WSCf9SeJyBjt/nG6gY9WAmAA8wRyDMBEVl3c93kOpEzi/0ZJio3KOCso94yqmFAs/j3q1n8DI/T
+	2s9z8ZyWRbMbcvnmz2aD5Dd7UkM2MpCVgVQFtphp1wmNvQeB07UJhXA8TQmhc8/lgS2PKI0lyo4
+	j6IiXVRuH54Z1wicCHhtCw+91j1xRByuAts/cRLWbOE1Wyfk2+NE2V0SyiFhD9pWSqKm3QAlzjM
+	qSF+zMEM28J3ceHsCcxTUip8Pu3EBJmZBa1DSvZTCTRU0r0uiBJv3rVOKqeMMuykrCp2NcoOzrX
+	vZFG2Z9fbR/smin8HE3Ub84EZpnuxiJhjzXdIA4gkucKpX5RKXYLYLq8F6i3OPps4Q6SzhLW4ur
+	o23lgbssGLlO/4bQ2U8xNWNzjl3yl+W3pURKEr9ZjKzWpGHuAqTWL18PuBZQQkuaxNr4XEzOx0c
+	ROINGWn9tymHl2M8qheEB0yTpY9FLXebyS/bS/zDH+JV+9IQtDHFoORzpDxKt8+T14o2Eo6QtPB
+	pkbnwtlDmUHep2a0XJ+ZUqFdOKMhrLFGjWKkJF4Ch0E2UuAu91FjrfC71F6gFNAxT1mYcclU+
+X-Received: by 2002:a05:7022:28b:10b0:1c3:4d6e:9718 with SMTP id a92af1059eb24-1c9adab888bmr4351819c88.0.1797998689449;
+        Tue, 22 Dec 2026 20:04:49 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm36735063c88.15.2026.12.22.20.04.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 20:04:49 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: yukuai@fygo.io, Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ bvanassche@acm.org, lucmiccio@gmail.com, paolo.valente@linaro.org, 
+ syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com, 
+ 25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
+In-Reply-To: <20261220094326.940983-1-26031212468@stu.xidian.edu.cn>
+References: <20261220094326.940983-1-26031212468@stu.xidian.edu.cn>
+Subject: Re: [PATCH v4] block, bfq: serialize debug stats with scheduler
+ lock
+Message-Id: <179799868858.30870.6855462026796238306.b4-ty@b4>
+Date: Tue, 22 Dec 2026 21:04:48 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -64,123 +100,28 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Hi Damien,
+On Sun, 20 Dec 2026 17:43:26 +0800, Haoli Zhang wrote:
+> bfq_insert_request() updates debug statistics after dropping bfqd->lock.
+> The request may be dispatched and completed, and bfqq may be freed or moved
+> before bfq_update_insert_stats() dereferences it. q->queue_lock does not
+> serialize all BFQ state read by the helper: bfqq->entity.parent,
+> bfqd->in_service_queue, and the group's state flags are protected by
+> bfqd->lock.
+> 
+> [...]
 
-sorry for the late reply.
+Applied to block-7.5, thanks!
 
-Damien Le Moal <dlemoal@kernel.org> wrote:
+[1/1] block, bfq: serialize debug stats with scheduler lock
+      commit: d4f50f42025e42f90c30cae8bbe92d3645335807
 
-> I do not think that is a good justification for the change. [...]
+Best regards,
+-- 
+Jens Axboe
 
-I agree with you, I put that in the commit message there after I argued
-to Christoph with a point from Bart's v1 comments [1], on why this patch
-is needed besides not sending I/O that is known to fail if sent. I see
-now that it does not make sense to care about that case.
 
-Also, I found that zonefs does not seem to wait for all completions of
-writes sent to a zone before doing zone recovery, is that fine there?
-I guess it is because the block layer aborts all plugged writes, but it
-still is dependent on the zone plugging and abort behavior, which is
-dependent on user behavior. And also given that there are no cloned bios
-sent to a second disk, the bio end is not delayed after the request
-ending, therefore it is not an issue as the window I describe below is
-not there.
 
-> The BTRFS case you are considering here is a bit special because BIOs for
-> different zones on different devices are linked together (clones), but th=
-at does
-> not match your sentence: "the next plugged bio is sent before the failed =
-bio
-> ends". That should never happen for the write BIOs of single zoned device=
- as
-> zone write plugging unplugs the zone only once the current in-flight BIO
-> completes [...]
-
-The "next plugged bio sending before the failed bio ends" happens,
-because the zone unplugging is done when the request ends, not when the
-bio ends (on blk-mq devs). There is a window in which the bio end
-happens later, after the request end. In btrfs, before the clone bio
-ends, there is a window where plugged writes from sequential btrfs
-metadata writes are sent to the failed device, because the bio did not
-end yet (remaining count > 0) so the abort waits for the clone bio end.
-
-btrfs RAID1 on two zoned null_blk devices (252,0 and 252,1), where the
-write to the other mirror takes about 4 ms. Trimmed trace:
-
-  5.004322: block_rq_issue: 252,0 WSM 114688 () 263488 + 224
-  5.004586: block_rq_issue: 252,1 WSM 114688 () 99648 + 224
-  5.004593: block_rq_complete: 252,1 WSM () 99648 + 224 [-5]
-  5.004822: block_rq_issue: 252,1 WSM 114688 () 99872 + 224
-  5.004825: block_rq_complete: 252,1 WSM () 99872 + 224 [-5]
-  ...
-
-After the first write to 252,1 failed, 12 more writes were sent to it
-before the cloned bio (to 252,0) ended.
-
-> So are you referring to "newly issued BIOs" are failed too here ? [...]
-
-The first sentence ("the next plugged bio is sent before the failed bio
-ends") is about the bios that were already plugged when the write
-failed. The second ("If the zone is recovered before the failed bio
-ends, the late abort fails the bios plugged since then, and the zone
-refuses new writes again") was about new bios after a recovery.
-
-> This is not correct, or at least may not always be correct. E.g. ACS says=
- for a
-> flush command that:
->=20
-> ...for all open write pointer zones, all zone resources shall become pers=
-istent
-> zone resources before returning command completion without error.
->=20
-> But ACS is silent about what happens to a zone write pointer when the flu=
-sh
-> fails, which mean that the drive implementation may chose to rewind the w=
-rite
-> pointer to the last know good location. That is what is mandated for defe=
-rred
-> errors:
->=20
-> If an error occurs while the device is writing to the medium in a Sequent=
-ial
-> Write Required zone and that error is reported as a deferred error (see A=
-CS-5),
-> then the device may invalidate cached user data for LBAs in that zone tha=
-t are
-> greater than the LBA reported with the deferred error.
->=20
-> A use should treat a failed flush the same way as a failed write: do a re=
-port
-> zones and look at potential differences between the expected WP and the d=
-rive
-> reported WP.
-
-Thanks for the reference, I did not know that.
-
-> That does not imply changes to your code since the error for a pure flush
-> (bio_bytes =3D=3D 0) will be propagated here. But the comment needs to be=
- soften a
-> liitle.
->=20
-> > +=09=09=09if (bio_bytes && bio_zone_write_plugging(bio))
->=20
-> Swap the conditions here:
->=20
-> =09=09=09if (bio_zone_write_plugging(bio) && bio_bytes)
-
-In v5 I will remove the bio_bytes check and its comment, so a failed
-postflush is handled like a failed write.
-
-Please correct me if I misunderstood something.
-
-I will answer the part about the aborts in a reply to your other mail.
-But I will get to that one tomorrow hopefully, it's already very late
-here.
-
-[1] https://lore.kernel.org/linux-block/b70fc3a6-1fbd-494c-a1e0-35d09feac1f=
-4@acm.org/
-
-Miroslav
