@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798142139;
-	b=PG52iAtdlaK+DiK/uWGR32g78n71/4sXkUVj7F5zDL1724fvxyMcBCJeaeDLqsHuG+Od
-	 +HXy4GkgpOygEzGhKo985EfUVnAllDa4OG43Hyo2OXOcOfYWaac7WAiQhtJbctLVL4RJ2
-	 Fb8+yECa8hf2JzWyDHBUdDLZTz94Q4ke3BGexmXKpUXk9To6kjKLGyfnH9h2t41otz4FK
-	 TkZsAXC2Oa3Dm2C5v1fdA5FY64UPo44U4P7pdqk7vB0ocPHpYI3RgqF6bUfvcuMS/afXO
-	 8AeFF2kaPzSLwKL7e6eYqtPc1GC1UUU4nnRPTf+THabYkesnNWtcf+HFU1Mt7VBHByA==
+	t=1798144425;
+	b=fTnETVYBHRYr0P4X6G4aHxnYqwGB0/6uzEK9QL99ZG7a6CpDvKOkAtVADYXBzkIwmc53
+	 4h+ZST+KbMEtuBTCALA1dun/rFIWaOpypS5BRSovQwyRp2WcyxPCw2mrDxmisAp8lWISi
+	 Ah/enB6QEfgcA4+BZpXANrIcIIX95HC+Azmp9+HuggQNs+vis3/Dzg42lWl3+Frber4/7
+	 qvfZBVImY/8BJgdmVLlgbtRLjVWGJTFRikGu5J9i/N/rWdP4v4fgdiUqs+b/C/qBQACHb
+	 Y1Voxn2goOMXz4L5juBPOy46C7IqjwD7RWrFuJgOHKvUTEOZOb86QiImjpQVCrhg/yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798142139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798144425;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=eR844v+RndVU62cOPYQVRJtxMwWpn/Eqd0swjujx5Xw=;
-	b=Nw3y3Z75xpH3ZmKilW2h0wwJKEGdntTcOSxvYBkxl+aABEP7VnoMBSlrwaBfBB3wrQ4A
-	 JBbNMaQmNzrWuIe3BcYr+ZwOA4ZmreNFw49BuHMiPq3+36e861YuUeRR3HLtjWedPsVr+
-	 Na1MNglVEVUuXTchMgaXzgLEcoM4ZKNMlztoNhaElt3bPh0EmP3vznVDJFc9M9LqZgns4
-	 g1R3hRTDTINWIcBNDC9d7CuGuiwLLEAZpRpq8Juu0dYKjwVgIS74sTvvtMksKWTEtEvSJ
-	 lssAugY3D69ee6AkdED5GYjmSt0yEJDWuV33xUDiz5Bf2yLZHPFYiecwMXJ5eeIpLKQ==
+	 Subject:From:To:Content-Type;
+	bh=8b6hRigxZCjNgePLzjTn6nOOrII+l7RbRkp4sdW/7Bo=;
+	b=r+Edq4FRRlowHCmkwJuiWVQVAhKVFEn6hzsTlO/FTRBxV8od9Q6p+n9F6nW200mSJEJ7
+	 97HUqP8rwHwUffYz9K99+L8taSVZvjC4GK554pXuL4WvznJB32Svy5ALzOOeIqXU1z4fE
+	 DgXCVgMDg4gavugeE3MRb91dEZIYtivPbxrIqfJneEWQROc2BOH9uhZfeLf8vW8a4BSR9
+	 n/xt/zw1JOkmbjOk6a0+CHU82xYcPlutahLkFDfT23GmEM2wkxNHmQgE6JdGcdSAg4h85
+	 dKHJFK8yowmTVayVCcCGWXihHJ8NBvcCaYig9spIBc6QW8bmirsWsUSDY0+aYq4jK4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D4C606A321
-	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 19:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D4C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392D4606A69D
+	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 20:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392D4606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-58891a2cee5so3133328b6e.0
-        for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 11:55:38 -0800 (PST)
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-5804fb82ddeso3115753b6e.2
+        for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 12:33:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798142138; x=1798746938;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eR844v+RndVU62cOPYQVRJtxMwWpn/Eqd0swjujx5Xw=;
-        b=zXPDIpIkFb98RDKidD6hX+uZ258ENRu4LUOXpQA4QkidPohMV2lxbEmBnrfGXo0p7L
-         GR6Ed7KPq3WWmlovs9hvY5K+X5f+9kZXIq6x+SE+mnyfRJnwksrXgcpnnP85Tp7lTrpH
-         V+q1vOxi1QkgLxFNywJ73zQxnNq4lWcHFvcBZnMKZsGO1Kv2o9foxmlj+MXh1OabQx8f
-         oLWqIe93bg5rm66yG1LcRTeDZWfixziLGwjXcPLFImQJt1uLY3gPMqjaQaNYsDFGTB8C
-         XwZTUWRZLqvSaN3Kqbv3w2u6AcJeRaxlrjC009Fp+qJLLBPhwrEhSlinTpOrD8TRFWxr
-         vYEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmEo5wotDLp59CK1B4VFLUvy9lIO/xvK5SWZCVuYKRsjcB/AZZVez5rNy3qEZUyKrkhzECZ0N/qSaHtw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHFn4Nged2vhxeI2C+7PlbEdVR/To7bLfETwX9fUBg7kN26N0+
-	1SFBjPYv9ZWWtu3BndgLMJ9QYvTuThy1UrMHdMXV2ue/tYtJt0wmWpJpdbu9BUiXxOaSnfyc1NQ
-	hVF6vuPXeD5acan6kEylwgApy+RsgEbUte2QLRP1dSAYbR8G/V5ajNOGvCNM=
+        d=1e100.net; s=20260707; t=1798144424; x=1798749224;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8b6hRigxZCjNgePLzjTn6nOOrII+l7RbRkp4sdW/7Bo=;
+        b=0W1XuDqj0rDLObHkZgEp6e0tuS/TD0UTHpB6F8HL9Tfycci+D2y9E3/9Pdjnx7/S0u
+         zGJoIWblthnogvoyHl4L7eSmWJJl04OnUCgxZNEjg7erWrEiMGoOtjuUUCHcxKgvrtyl
+         eMhRA1txAdY2T0LPMAI6ROXTmWMvB1TaEFzoQRfGlUJfRCXABPI9d2HqMLJpqIRjsPNS
+         7INh7otz9j6vZoxLrqU3ws6KlskTBMYbN4gvyLEt/TLCNks3+Aql9kWSqQnOFmp9pPTb
+         qQFkP81VsT0uu4Wo2e2ZQ5bMxa/UiJo7Ft8ADecK3q25DcVQEcyJ7u6BaUlHY3Jlf9Gb
+         UFeA==
+X-Forwarded-Encrypted: i=1; AL+hErGTAGEGsT7TwDDNfbYj5ndByNGsEddYc+dCdYayoeMFSn4Ph4cmbaY3Bka3gNZAc6jAFZEBX5nRHiyfFA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTnNzf4NV/7ahbwTfeBt37FVvSxAN3iXGtYC/nuCjtgi7pEHuw
+	7syIzpAtNAs23U3WGdavllCtMnVqS6fpVYkPiGC9vJh7P6zgWjk0k2qB6MP/Xw/q9ZkQR3CScXM
+	y+8CTTYp1pIXfehPc4X9qwzPmCpsSTCWfQ6C6P1om9yT5N5Kxe4QmHEkLpTQ=
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,133 +58,233 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c4c:b0:4c3:bc6a:a328 with SMTP id
- 5614622812f47-5899cdb9cb3mr9696746b6e.31.1798142138154; Thu, 24 Dec 2026
- 11:55:38 -0800 (PST)
-Date: Thu, 24 Dec 2026 11:55:38 -0800
-In-Reply-To: <20261217065839.3994629-1-changfengnan@bytedance.com>
+X-Received: by 2002:a05:6808:1907:b0:4f8:4a95:9969 with SMTP id
+ 5614622812f47-589a2729261mr9307755b6e.15.1798144424286; Thu, 24 Dec 2026
+ 12:33:44 -0800 (PST)
+Date: Thu, 24 Dec 2026 12:33:44 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2d78ba.814921c8.554b7.0004.GAE@google.com>
-Subject: [syzbot ci] Re: md/raid0: support single- and cross-chunk I/O polling
-From: syzbot ci <syzbot+ci66c1da3979dc0bd6@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, changfengnan@bytedance.com, hch@lst.de, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-raid@vger.kernel.org, magiclinan@didiglobal.com, song@kernel.org, 
-	xiao@kernel.org, yukuai@fygo.io
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Message-ID: <6b2d81a8.0dd17b64.7f3a.0003.GAE@google.com>
+Subject: [syzbot] [dm?] WARNING in mod_delayed_work_on (3)
+From: syzbot <syzbot+bac178fcfc683634f829@syzkaller.appspotmail.com>
+To: agk@redhat.com, axboe@kernel.dk, bart.vanassche@sandisk.com, 
+	bmarzins@redhat.com, dm-devel@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mpatocka@redhat.com, snitzer@kernel.org, 
+	snitzer@redhat.com, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-syzbot ci has tested the following series
+Hello,
 
-[v2] md/raid0: support single- and cross-chunk I/O polling
-https://lore.kernel.org/all/20261217065839.3994629-1-changfengnan@bytedance.com
-* [PATCH v2 1/3] block: fall back to IRQ queue when poll tag allocation would sleep
-* [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
-* [PATCH v2 3/3] md/raid0: support single- and cross-chunk I/O polling
+syzbot found the following issue on:
 
-and found the following issue:
-WARNING in __alloc_workqueue
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+console output: https://syzkaller.appspot.com/x/log.txt?x=10786a87580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=93c288e2e019981d
+dashboard link: https://syzkaller.appspot.com/bug?extid=bac178fcfc683634f829
+compiler:       aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: arm64
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13fc3fd9580000
 
-Full report is available here:
-https://ci.syzbot.org/series/1c8ed009-a598-4722-8f13-8f861b3ba4e2
+The issue was bisected by AI to:
 
-***
+commit 6936c12cf809850180b24947271b8f068fdb15e9
+Author: Mike Snitzer <snitzer@redhat.com>
+Date:   Wed Nov 23 18:51:09 2016 +0000
 
-WARNING in __alloc_workqueue
+    dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded
 
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/5bda56bb-c236-4f0d-b677-a28bf1cef3c0/config
+reasoning:      https://syzkaller.appspot.com/ai_job?id=8d80c7b4-27c4-404e-bc3a-3f143fc0ce4f
 
-pci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
-pci 0000:00:01.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
-pci 0000:00:01.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]
-pci 0000:00:01.0: ROM [mem 0xfebe0000-0xfebeffff pref]
-pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
-pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
-pci 0000:00:02.0: BAR 0 [io  0xc080-0xc09f]
-pci 0000:00:02.0: BAR 1 [mem 0xfebf1000-0xfebf1fff]
-pci 0000:00:02.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
-pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
-pci 0000:00:03.0: BAR 0 [mem 0xfebc0000-0xfebdffff]
-pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
-pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
-pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
-pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
-pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
-pci 0000:00:1f.2: BAR 4 [io  0xc0a0-0xc0bf]
-pci 0000:00:1f.2: BAR 5 [mem 0xfebf2000-0xfebf2fff]
-pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
-pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
-ACPI: PCI: Interrupt link LNKA configured for IRQ 10
-ACPI: PCI: Interrupt link LNKB configured for IRQ 10
-ACPI: PCI: Interrupt link LNKC configured for IRQ 11
-ACPI: PCI: Interrupt link LNKD configured for IRQ 11
-ACPI: PCI: Interrupt link LNKE configured for IRQ 10
-ACPI: PCI: Interrupt link LNKF configured for IRQ 10
-ACPI: PCI: Interrupt link LNKG configured for IRQ 11
-ACPI: PCI: Interrupt link LNKH configured for IRQ 11
-ACPI: PCI: Interrupt link GSIA configured for IRQ 16
-ACPI: PCI: Interrupt link GSIB configured for IRQ 17
-ACPI: PCI: Interrupt link GSIC configured for IRQ 18
-ACPI: PCI: Interrupt link GSID configured for IRQ 19
-ACPI: PCI: Interrupt link GSIE configured for IRQ 20
-ACPI: PCI: Interrupt link GSIF configured for IRQ 21
-ACPI: PCI: Interrupt link GSIG configured for IRQ 22
-ACPI: PCI: Interrupt link GSIH configured for IRQ 23
-iommu: Default domain type: Translated
-iommu: DMA domain TLB invalidation policy: lazy mode
-SCSI subsystem initialized
-ACPI: bus type USB registered
-usbcore: registered new interface driver usbfs
-usbcore: registered new interface driver hub
-usbcore: registered new device driver usb
-mc: Linux media interface: v0.10
-videodev: Linux video capture interface: v2.00
-pps_core: LinuxPPS API ver. 1 registered
-pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
-PTP clock support registered
+AI-generated root cause summary:
+When loading a new multipath table with zero priority groups (no underlying
+devices) onto an existing bio-based device-mapper device,
+dm_table_determine_type() unconditionally overwrites the table's type from
+DM_TYPE_REQUEST_BASED to the live table's DM_TYPE_BIO_BASED (or
+DM_TYPE_DAX_BIO_BASED) type. This bypasses table_load()'s is_valid_type() check
+while leaving struct multipath::queue_mode set to DM_TYPE_REQUEST_BASED and
+md->queue uninitialized for blk-mq. When the device is later suspended or
+removed, multipath_presuspend() -> process_queued_io_list() calls
+dm_mq_kick_requeue_list() on the bio-based md->queue whose requeue_work
+delayed_work struct is zero-initialized, triggering the three workqueue
+warnings.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=bac178fcfc683634f829
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+bac178fcfc683634f829@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
+
 ------------[ cut here ]------------
-workqueue: md_defer is using neither WQ_PERCPU or WQ_UNBOUND. Setting WQ_PERCPU.
-WARNING: kernel/workqueue.c:6151 at __alloc_workqueue+0x1e4b/0x21d0, CPU#0: swapper/0/1
+WARNING: kernel/workqueue.c:2726 at __queue_delayed_work+0x12c/0x144 kernel/workqueue.c:2727, CPU#1: syz-executor335/3797
 Modules linked in:
-CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:__alloc_workqueue+0x1e4e/0x21d0
-Code: 58 8d 39 00 90 0f 0b 90 e9 87 fd ff ff e8 4a 8d 39 00 90 0f 0b 90 e9 79 fd ff ff e8 3c 8d 39 00 48 8d 3d 75 61 31 10 4c 89 f6 <67> 48 0f b9 3a 8b 5c 24 20 81 cb 00 01 00 00 e9 99 e4 ff ff e8 19
-RSP: 0000:ffffc90000067770 EFLAGS: 00010293
-RAX: ffffffff818fa3f4 RBX: 0000000000000000 RCX: ffff888102aa5a00
-RDX: 0000000000000000 RSI: ffff8881088e8d78 RDI: ffffffff91c10570
-RBP: ffffc900000678c0 R08: ffff888102aa5a00 R09: 0000000000000002
-R10: 0000000000000102 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff8881088e8c00 R14: ffff8881088e8d78 R15: ffff8881088e8d18
-FS:  0000000000000000(0000) GS:ffff88818bdf9000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: ffff88823ffff000 CR3: 000000000ff48000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- alloc_workqueue_noprof+0xe3/0x210
- md_init+0x4a/0x160
- do_one_initcall+0x250/0x870
- do_initcall_level+0x10a/0x1a0
- do_initcalls+0x59/0xa0
- kernel_init_freeable+0x29d/0x3e0
- kernel_init+0x22/0x1d0
- ret_from_fork+0x514/0xb70
- ret_from_fork_asm+0x1a/0x30
- </TASK>
+CPU: 1 UID: 0 PID: 3797 Comm: syz-executor335 Not tainted syzkaller #0 PREEMPT 
+Hardware name: linux,dummy-virt (DT)
+pstate: 014020c9 (nzcv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+pc : __queue_delayed_work+0x12c/0x144 kernel/workqueue.c:2726
+lr : mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
+sp : ffff800086a4b9e0
+x29: ffff800086a4b9e0 x28: f9f00000071633c0 x27: 0000000000000131
+x26: 0000000000000000 x25: f2f0000014400e00 x24: f7f0000014412c08
+x23: 0000000000000000 x22: fdf0000004323c00 x21: 0000000000000008
+x20: f5f00000067c9820 x19: 0000000000000008 x18: 00000000ffffffff
+x17: 0000000000000000 x16: 003d687361685f65 x15: fbf000000727729c
+x14: 0000000000000040 x13: fbf0000007277a1c x12: 615f656369766564
+x11: 0000000000000040 x10: ffff8000838d18c0 x9 : 0000000000000001
+x8 : ffffffffffffffff x7 : 0000000000000004 x6 : ffffffffffffffff
+x5 : fff07ffffc1ff000 x4 : ffff8000801154a0 x3 : 0000000000000000
+x2 : f5f00000067c9800 x1 : fdf0000004323c00 x0 : 0000000000000000
+Call trace:
+ __queue_delayed_work+0x12c/0x144 kernel/workqueue.c:2727 (P)
+ mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
+ kblockd_mod_delayed_work_on+0x20/0x30 block/blk-core.c:1168
+ blk_mq_delay_kick_requeue_list+0x2c/0x40 block/blk-mq.c:1661
+ __dm_mq_kick_requeue_list drivers/md/dm-rq.c:180 [inline]
+ dm_mq_kick_requeue_list+0x18/0x24 drivers/md/dm-rq.c:185
+ process_queued_io_list drivers/md/dm-mpath.c:680 [inline]
+ queue_if_no_path.isra.0+0x1e8/0x218 drivers/md/dm-mpath.c:774
+ multipath_presuspend+0x3c/0x4c drivers/md/dm-mpath.c:1752
+ suspend_targets drivers/md/dm-table.c:2157 [inline]
+ dm_table_presuspend_targets+0x48/0x80 drivers/md/dm-table.c:2176
+ __dm_destroy+0x1c8/0x240 drivers/md/dm.c:2756
+ dm_destroy+0x14/0x20 drivers/md/dm.c:2784
+ dev_remove+0x180/0x1c0 drivers/md/dm-ioctl.c:1121
+ ctl_ioctl+0x290/0x5b4 drivers/md/dm-ioctl.c:2221
+ dm_ctl_ioctl+0x10/0x20 drivers/md/dm-ioctl.c:2243
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl fs/ioctl.c:590 [inline]
+ __arm64_sys_ioctl+0xa8/0x100 fs/ioctl.c:590
+ __invoke_syscall arch/arm64/kernel/syscall.c:36 [inline]
+ invoke_syscall.constprop.0+0x50/0x104 arch/arm64/kernel/syscall.c:50
+ el0_svc_common arch/arm64/kernel/syscall.c:123 [inline]
+ do_el0_svc+0x54/0x31c arch/arm64/kernel/syscall.c:130
+ el0_svc+0x38/0x1fc arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0xd0/0x140 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x1a4/0x1a8 arch/arm64/kernel/entry.S:606
+---[ end trace 0000000000000000 ]---
+------------[ cut here ]------------
+WARNING: kernel/workqueue.c:2728 at __queue_delayed_work+0x11c/0x144 kernel/workqueue.c:2758, CPU#1: syz-executor335/3797
+Modules linked in:
+CPU: 1 UID: 0 PID: 3797 Comm: syz-executor335 Tainted: G        W            syzkaller #0 PREEMPT 
+Tainted: [W]=WARN
+Hardware name: linux,dummy-virt (DT)
+pstate: 014020c9 (nzcv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+pc : __queue_delayed_work+0x11c/0x144 kernel/workqueue.c:2728
+lr : mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
+sp : ffff800086a4b9e0
+x29: ffff800086a4b9e0 x28: f9f00000071633c0 x27: 0000000000000131
+x26: 0000000000000000 x25: f2f0000014400e00 x24: f7f0000014412c08
+x23: 0000000000000000 x22: fdf0000004323c00 x21: 0000000000000008
+x20: f5f00000067c9820 x19: 0000000000000008 x18: 00000000ffffffff
+x17: 0000000000000000 x16: 003d687361685f65 x15: fbf000000727729c
+x14: 0000000000000040 x13: fbf0000007277a1c x12: 615f656369766564
+x11: 0000000000000040 x10: ffff8000838d18c0 x9 : 0000000000000001
+x8 : ffffffffffffffff x7 : 0000000000000004 x6 : ffffffffffffffff
+x5 : fff07ffffc1ff000 x4 : 0000000000000000 x3 : 0000000000000000
+x2 : f5f00000067c9800 x1 : fdf0000004323c00 x0 : f5f00000067c9808
+Call trace:
+ __queue_delayed_work+0x11c/0x144 kernel/workqueue.c:2758 (P)
+ mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
+ kblockd_mod_delayed_work_on+0x20/0x30 block/blk-core.c:1168
+ blk_mq_delay_kick_requeue_list+0x2c/0x40 block/blk-mq.c:1661
+ __dm_mq_kick_requeue_list drivers/md/dm-rq.c:180 [inline]
+ dm_mq_kick_requeue_list+0x18/0x24 drivers/md/dm-rq.c:185
+ process_queued_io_list drivers/md/dm-mpath.c:680 [inline]
+ queue_if_no_path.isra.0+0x1e8/0x218 drivers/md/dm-mpath.c:774
+ multipath_presuspend+0x3c/0x4c drivers/md/dm-mpath.c:1752
+ suspend_targets drivers/md/dm-table.c:2157 [inline]
+ dm_table_presuspend_targets+0x48/0x80 drivers/md/dm-table.c:2176
+ __dm_destroy+0x1c8/0x240 drivers/md/dm.c:2756
+ dm_destroy+0x14/0x20 drivers/md/dm.c:2784
+ dev_remove+0x180/0x1c0 drivers/md/dm-ioctl.c:1121
+ ctl_ioctl+0x290/0x5b4 drivers/md/dm-ioctl.c:2221
+ dm_ctl_ioctl+0x10/0x20 drivers/md/dm-ioctl.c:2243
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl fs/ioctl.c:590 [inline]
+ __arm64_sys_ioctl+0xa8/0x100 fs/ioctl.c:590
+ __invoke_syscall arch/arm64/kernel/syscall.c:36 [inline]
+ invoke_syscall.constprop.0+0x50/0x104 arch/arm64/kernel/syscall.c:50
+ el0_svc_common arch/arm64/kernel/syscall.c:123 [inline]
+ do_el0_svc+0x54/0x31c arch/arm64/kernel/syscall.c:130
+ el0_svc+0x38/0x1fc arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0xd0/0x140 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x1a4/0x1a8 arch/arm64/kernel/entry.S:606
+---[ end trace 0000000000000000 ]---
+------------[ cut here ]------------
+WARNING: kernel/workqueue.c:2538 at __queue_work+0x46c/0x620 kernel/workqueue.c:2453, CPU#1: syz-executor335/3797
+Modules linked in:
+CPU: 1 UID: 0 PID: 3797 Comm: syz-executor335 Tainted: G        W            syzkaller #0 PREEMPT 
+Tainted: [W]=WARN
+Hardware name: linux,dummy-virt (DT)
+pstate: a14020c9 (NzCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+pc : __queue_work+0x46c/0x620 kernel/workqueue.c:2538
+lr : __queue_work+0x22c/0x620 kernel/workqueue.c:2511
+sp : ffff800086a4b960
+x29: ffff800086a4b980 x28: f9f00000071633c0 x27: 0000000000000131
+x26: 0000000000000001 x25: fff000007f8c1340 x24: ffff8000837014a0
+x23: f5f00000067c9808 x22: fff000007f8dcca0 x21: fdf0000004323c00
+x20: f5f00000067c9800 x19: fcf00000040ddc00 x18: 00000000ffffffff
+x17: 0000000000000000 x16: 003d687361685f65 x15: fbf000000727729c
+x14: 0000000000000040 x13: fbf0000007277a1c x12: 615f656369766564
+x11: 0000000000000040 x10: ffff800083723d58 x9 : ffff800083723d50
+x8 : f4f0000004404278 x7 : 0000000000000000 x6 : 0000000000000000
+x5 : f4f0000004404250 x4 : 0000000000000000 x3 : 0000000000000000
+x2 : 0000000000000001 x1 : 0000000000000000 x0 : 0000000000000000
+Call trace:
+ __queue_work+0x46c/0x620 kernel/workqueue.c:2453 (P)
+ __queue_delayed_work+0x10c/0x144 kernel/workqueue.c:2737
+ mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
+ kblockd_mod_delayed_work_on+0x20/0x30 block/blk-core.c:1168
+ blk_mq_delay_kick_requeue_list+0x2c/0x40 block/blk-mq.c:1661
+ __dm_mq_kick_requeue_list drivers/md/dm-rq.c:180 [inline]
+ dm_mq_kick_requeue_list+0x18/0x24 drivers/md/dm-rq.c:185
+ process_queued_io_list drivers/md/dm-mpath.c:680 [inline]
+ queue_if_no_path.isra.0+0x1e8/0x218 drivers/md/dm-mpath.c:774
+ multipath_presuspend+0x3c/0x4c drivers/md/dm-mpath.c:1752
+ suspend_targets drivers/md/dm-table.c:2157 [inline]
+ dm_table_presuspend_targets+0x48/0x80 drivers/md/dm-table.c:2176
+ __dm_destroy+0x1c8/0x240 drivers/md/dm.c:2756
+ dm_destroy+0x14/0x20 drivers/md/dm.c:2784
+ dev_remove+0x180/0x1c0 drivers/md/dm-ioctl.c:1121
+ ctl_ioctl+0x290/0x5b4 drivers/md/dm-ioctl.c:2221
+ dm_ctl_ioctl+0x10/0x20 drivers/md/dm-ioctl.c:2243
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl fs/ioctl.c:590 [inline]
+ __arm64_sys_ioctl+0xa8/0x100 fs/ioctl.c:590
+ __invoke_syscall arch/arm64/kernel/syscall.c:36 [inline]
+ invoke_syscall.constprop.0+0x50/0x104 arch/arm64/kernel/syscall.c:50
+ el0_svc_common arch/arm64/kernel/syscall.c:123 [inline]
+ do_el0_svc+0x54/0x31c arch/arm64/kernel/syscall.c:130
+ el0_svc+0x38/0x1fc arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0xd0/0x140 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x1a4/0x1a8 arch/arm64/kernel/entry.S:606
+---[ end trace 0000000000000000 ]---
 
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
 This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
