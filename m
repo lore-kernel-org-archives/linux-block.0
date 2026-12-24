@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060533;
-	b=VEXU07mlEluTDo/GLx2yPWtIqByHut+HAvovmK3cUrWxe+XjWFSwOFEvapCwBZmuCBbd
-	 oo24vQoaomaJ8qxWYzbNNR6G/fcBVznBmhFyR6DKbabpbZOlpJJpRq+r8fOIfdTEEE8Hv
-	 S3xSbqkUQQWNT/rNat2hyqKROjeU2HL1z7kTgtp1BtuswCQ4vV5FmfBh/kFVpeD1R/aCy
-	 NjidfXpGRZEHAbyVqo86B9bcotgFsNqyC4FQ+r03eBjv42GxeDPucC0PcHLcIJ0fUAieV
-	 pf/4hferi/V8Ak48JW7hJ1iMk/qqlz0nNRoayC+NjeCuiutaom3/UbF0cdOGBRDnZLw==
+	t=1798075929;
+	b=NEJBujyryWwekpXX5W4T/RYsW/95i4cQ2UrCjTHVIS0In6gEqjNhD1i6UgsH93+GEtwX
+	 cXifTSEAvejx0xtksMeqZa8ivpM4zZKSHdd7nJLT8zrDgDNPHNZ9BnpnyXZUOXZkzlE7R
+	 Ftq6bSwEAm8ZJAhTUyNNWgqju6bjZqYPbthRjM/w0sJNc5N7rWRskXmrhBrub3z3uaybc
+	 R0VEAeW4M/PCVAC8Z7BNdrvePlJNLQo5LVewf3cwTREmbrG+OiYUinL8FdOQffvppdykl
+	 MRxh02uYlQMgow94iG79l19ZZzPtXVyjnHqbH/JlyK4bCZ5+DTQxf1R++Up1Kbr9k0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060533;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dxD7T1s/l3fjnEvxXCTnXG2Q+sYfbdVmensi1qUOi88=;
-	b=oOGvceCo1mFnDNqJdreSQbT37O9vnnGITi2RetukQmuUekMu7gZhxwoFuB5Fq36fRMOW
-	 R7JgP7qUCA6eQFuvEMeF/Fy5Hz6gzaJEQtGL38qhWqPwiFMbEjsc/ugrqwjky+1MQIfhM
-	 9oBbAgaw42KRGK0jwKoEpdVdm0zqtWTEyLmRPm17MThlhCAJqOay+IPQChhkWhfcQLHqI
-	 B2R1tiYJPbB1iG1sWbhIqormUoPpOV8xGtJh5eAgMy+i29cW9ymKq+gKBYtDNICWrmUPl
-	 kPvMQSotuitRpRwRCAh7qz+1nezOjSUfskw+eYAwd6DXwEoWc3gMY6vjvfIizR3Wzvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075929;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=pNUNvBLbvCi0p98OZeINI/N4alJbPRXYzhxwf8/prLo=;
+	b=Zuq1v0ejAtJkjlf+krkUjs3jBTcpOpCgYHi7rLS3R/ttFWoJeCnEyoj4q20BjNTbzinr
+	 En1U0w/XAMpi9XdpXFp0HazY9tgSu9BHX73+w8zRajap9sFAViJ13QR229fltQpKVXy1T
+	 Y0Xp0pltB3Wbl7Y1zcKAHY0uzUW+ijKZEuRaLGVfjUJ4AG1l9kHqayQlJFVz+FnU5sgn7
+	 ff0+M0CVtaO+fNI+3xmNFQqAxciWYTpmpuMfm6N4f1ajz6pYw8UKfWnUeyCpE9dqIp2oi
+	 nP0ukBLcxxSqA9e3JfHNBKuFmY7elgn7aT/aHZTxa1QXOFMUe3C7yp7XgOAJg65rL2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=MoyiE3KO;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC354606A68D
-	for <linux-block@vger.kernel.org>; Wed, 23 Dec 2026 21:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC354606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=MoyiE3KO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798060530; x=1798319730;
-	bh=dxD7T1s/l3fjnEvxXCTnXG2Q+sYfbdVmensi1qUOi88=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=MoyiE3KOMF/rUGgHReRJ/G4cyiCemnGJBpxC3QwMZjaiiVBDvx5gBlD/B+PNThxk/
-	 4EE/L543KNiVEQc8s1Y/laS8WwQfGFIJ3MbaRG5F4v2EdK7zq4rowTQnfv8WTmIcjk
-	 bZvH6/8dGOh2jTgNand+Ix9Pg8Nx/kDHbhHmk6/7Uvh+XlAzAdhBadHUzmeght/evv
-	 7WmkTBmBtWQ9mhOlEm06VQOnlkUWhR3qKNhEr/2n/DuvqCUOdigd3ebAW1UYOow6PN
-	 DNfLmwYcz5BsISnJDCe2P2RUtcMJ92ooq46wPPTkOYBysveO9ttveOIVwPm8En/9Gt
-	 Y9Z9R4KX4TJDw==
-X-Pm-Submission-Id: 4jvlC41hlyz1DDLP
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Jens Axboe <axboe@kernel.dk>,
-	Damien Le Moal <dlemoal@kernel.org>
-Cc: "Martin K. Petersen" <mkp@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Christoph Hellwig <hch@lst.de>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F435606A333;
+	Thu, 24 Dec 2026 01:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F435606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jvrv34z4xz49l2;
+	Thu, 24 Dec 2026 09:31:59 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Xiubo Li <xiubo.li@clyso.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] block: handle zone write plug errors when the bio fails
-Date: Wed, 23 Dec 2026 21:15:16 +0000
-Message-ID: <20261223211516.2422186-3-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223211516.2422186-1-mc@raidlab.org>
-References: <20261223211516.2422186-1-mc@raidlab.org>
+	linux-kernel@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH v4 1/3] libceph: cancel linger on ceph_osdc_unwatch() allocation failure
+Date: Thu, 24 Dec 2026 09:31:56 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <20261224013158.3127796-1-dlzhangak@isoftstone.com>
+References: <20261224013158.3127796-1-dlzhangak@isoftstone.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -70,161 +65,81 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Thu, 24 Dec 2026 09:31:59 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B2C760F.000 by FangMail milter!
+X-FangMail-Envelope: 1798075919/4jvrv34z4xz49l2/6B2C760F.000/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798075919.6B2C760F.000
+X-FangMail-Outinfo: 1798075919/6B2C760F.000/4jvrv34z4xz49l2/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798075919.6B2C760F.000.4jvrv34z4xz49l2@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2C760F.000/4jvrv34z4xz49l2
 
-A failed zone write aborts the plugged bios and sets
-BLK_ZONE_WPLUG_NEED_WP_UPDATE only when its bio ends. On a blk-mq
-device, the zone is already unplugged when the request ends. If the
-failed bio still waits for other work, the plugged bios are sent to the
-device after the failure, and the device rejects them.
+If ceph_osdc_alloc_request() or ceph_osdc_alloc_messages() fails in
+ceph_osdc_unwatch(), the function returns early without calling
+linger_cancel() or linger_put().  The sole caller,
+__rbd_unregister_watch(), clears rbd_dev->watch_handle unconditionally,
+leaving the linger request registered and leaking the caller's
+reference.  If another mapping keeps the ceph_client alive, a queued or
+incoming watch notification can still invoke rbd_watch_cb() after
+rbd_device has been freed.
 
-This happens with btrfs in two cases:
-- With RAID1, because the original bio waits for its clone.
-- On a single device that needs zone append emulation, because the bio
-  waits for its data checksum.
+Cancel the linger locally and drop the caller's reference on both
+allocation failure paths, while keeping the existing cancellation before
+wait_request_timeout() so a timeout does not drop the reference twice.
 
-With RAID1 on two zoned null_blk devices, 12 more writes were sent to
-the zone after the failed one.
-
-Handle the failure in blk_update_request(), before the request unplugs
-the next bio. Keep handling it at the end of the bio only for bio-based
-devices, which have no request.
-
-If the plug rejects a bio, do not set the flag. The bio never reaches
-the device, so the write pointer does not change.
-
-An emulated zone append that the device completes in parts still ends
-with an error, but on blk-mq the next writes to the zone no longer fail.
-All its data was written, so the write pointer offset is correct.
-
-Found with FuzzyRAID, a fault injection tester for RAID.
-
-Fixes: dd291d77cc90 ("block: Introduce zone write plugging")
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Fixes: 922dab613417 ("libceph, rbd: ceph_osd_linger_request, watch/notify v2")
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
 ---
- block/blk-mq.c    |  5 ++++-
- block/blk-zoned.c | 44 +++++++++++++++++++++++++++++++++++++++-----
- block/blk.h       |  4 ++++
- 3 files changed, 47 insertions(+), 6 deletions(-)
+ net/ceph/osd_client.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index b6b5012a644b..7e574514eaf3 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -1064,8 +1064,11 @@ bool blk_update_request(struct request *req, blk_status_t error,
- 		struct bio *bio = req->bio;
- 		unsigned bio_bytes = min(bio->bi_iter.bi_size, nr_bytes);
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 683695e38ffb..51078600459e 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -4987,8 +4987,10 @@ int ceph_osdc_unwatch(struct ceph_osd_client *osdc,
+ 	int ret;
  
--		if (unlikely(error))
-+		if (unlikely(error)) {
- 			bio->bi_status = error;
-+			if (bio_zone_write_plugging(bio))
-+				blk_zone_write_plug_bio_failed(bio);
-+		}
+ 	req = ceph_osdc_alloc_request(osdc, NULL, 1, false, GFP_NOIO);
+-	if (!req)
+-		return -ENOMEM;
++	if (!req) {
++		ret = -ENOMEM;
++		goto out_cancel;
++	}
  
- 		if (bio_bytes == bio->bi_iter.bi_size) {
- 			req->bio = bio->bi_next;
-diff --git a/block/blk-zoned.c b/block/blk-zoned.c
-index df5eb3ec26d1..8247a946a41e 100644
---- a/block/blk-zoned.c
-+++ b/block/blk-zoned.c
-@@ -942,6 +942,18 @@ static void disk_zone_wplug_update_cond(struct gendisk *disk,
- 		zwplug->cond = BLK_ZONE_COND_ACTIVE;
- }
+ 	ceph_oid_copy(&req->r_base_oid, &lreq->t.base_oid);
+ 	ceph_oloc_copy(&req->r_base_oloc, &lreq->t.base_oloc);
+@@ -4998,17 +5000,22 @@ int ceph_osdc_unwatch(struct ceph_osd_client *osdc,
+ 			      lreq->linger_id, 0);
  
-+/*
-+ * After a failed write, abort all plugged BIOs of a zone write plug and mark
-+ * the plug as needing a write pointer update.
-+ */
-+static void disk_mark_zone_wplug_need_wp_update(struct blk_zone_wplug *zwplug)
-+{
-+	lockdep_assert_held(&zwplug->lock);
+ 	ret = ceph_osdc_alloc_messages(req, GFP_NOIO);
+-	if (ret)
+-		goto out_put_req;
++	if (ret) {
++		ceph_osdc_put_request(req);
++		goto out_cancel;
++	}
+ 
+ 	ceph_osdc_start_request(osdc, req);
+ 	linger_cancel(lreq);
+ 	linger_put(lreq);
+ 	ret = wait_request_timeout(req, opts->mount_timeout);
+-
+-out_put_req:
+ 	ceph_osdc_put_request(req);
+ 	return ret;
 +
-+	disk_zone_wplug_abort(zwplug);
-+	zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-+}
-+
- /*
-  * Set a zone write plug write pointer offset to the specified value.
-  * This aborts all plugged BIOs, which is fine as this function is called for
-@@ -1698,7 +1710,9 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
- 		goto queue_bio;
- 
- 	if (!blk_zone_wplug_prepare_bio(zwplug, bio)) {
-+		bio_clear_flag(bio, BIO_ZONE_WRITE_PLUGGING);
- 		spin_unlock_irqrestore(&zwplug->lock, flags);
-+		disk_put_zone_wplug(zwplug);
- 		bio_io_error(bio);
- 		return true;
- 	}
-@@ -1869,6 +1883,26 @@ void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio)
- 	trace_blk_zone_append_update_request_bio(rq);
++out_cancel:
++	linger_cancel(lreq);
++	linger_put(lreq);
++	return ret;
  }
+ EXPORT_SYMBOL(ceph_osdc_unwatch);
  
-+/*
-+ * Handle a failed write before its request unplugs the next BIO. The failed BIO
-+ * may end much later, so blk_zone_write_plug_bio_endio() is too late for this.
-+ */
-+void blk_zone_write_plug_bio_failed(struct bio *bio)
-+{
-+	struct gendisk *disk = bio->bi_bdev->bd_disk;
-+	struct blk_zone_wplug *zwplug =
-+		disk_get_zone_wplug(disk, bio->bi_iter.bi_sector);
-+	unsigned long flags;
-+
-+	if (WARN_ON_ONCE(!zwplug))
-+		return;
-+
-+	spin_lock_irqsave(&zwplug->lock, flags);
-+	disk_mark_zone_wplug_need_wp_update(zwplug);
-+	spin_unlock_irqrestore(&zwplug->lock, flags);
-+	disk_put_zone_wplug(zwplug);
-+}
-+
- void blk_zone_write_plug_bio_endio(struct bio *bio)
- {
- 	struct gendisk *disk = bio->bi_bdev->bd_disk;
-@@ -1893,13 +1927,13 @@ void blk_zone_write_plug_bio_endio(struct bio *bio)
- 	}
- 
- 	/*
--	 * If the BIO failed, abort all plugged BIOs and mark the plug as
--	 * needing a write pointer update.
-+	 * BIO-based devices have no request, so handle a failed write here. For
-+	 * blk-mq devices, blk_update_request() already handled it.
- 	 */
--	if (bio->bi_status != BLK_STS_OK) {
-+	if (bio->bi_status != BLK_STS_OK &&
-+	    bdev_test_flag(bio->bi_bdev, BD_HAS_SUBMIT_BIO)) {
- 		spin_lock_irqsave(&zwplug->lock, flags);
--		disk_zone_wplug_abort(zwplug);
--		zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-+		disk_mark_zone_wplug_need_wp_update(zwplug);
- 		spin_unlock_irqrestore(&zwplug->lock, flags);
- 	}
- 
-diff --git a/block/blk.h b/block/blk.h
-index 851a1baf902b..6bdfe98a2721 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -556,6 +556,7 @@ static inline bool blk_req_bio_is_zone_append(struct request *rq,
- 	       bio_flagged(bio, BIO_EMULATES_ZONE_APPEND);
- }
- void blk_zone_write_plug_bio_merged(struct bio *bio);
-+void blk_zone_write_plug_bio_failed(struct bio *bio);
- void blk_zone_write_plug_init_request(struct request *rq);
- void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio);
- void blk_zone_mgmt_bio_endio(struct bio *bio);
-@@ -620,6 +621,9 @@ static inline bool blk_req_bio_is_zone_append(struct request *req,
- static inline void blk_zone_write_plug_bio_merged(struct bio *bio)
- {
- }
-+static inline void blk_zone_write_plug_bio_failed(struct bio *bio)
-+{
-+}
- static inline void blk_zone_write_plug_init_request(struct request *rq)
- {
- }
 -- 
-2.53.0
+2.48.1
 
