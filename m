@@ -1,114 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798101009;
-	b=kr0/aS/ag6lRRKGR7pH6vJLQTgOtJagL08+fN0AAs1+RCDFebEx+lcJTzM5ljG7nrd5o
-	 +PcClRnr/veBpSIqnEPSEaDh3WH4azsG0s+EUFTeKXrCP7mNRlPsVhv0yk7zV1++Fj8f3
-	 I5P95F6YgBDf7hj2F4HxiQujMPP/bhvkNKqb0G0NL7RPZUlObVtNaqiGP5EBXLnN3P2qa
-	 CLS6EbjBbj8tZ3XEBrSVniEixNQuvVr5A5NAgPlk8KNnahz4dbqfQJtlClVKTF4mWhM8h
-	 tv8j2L9fSnt5nM1bA0EffLxAaWdBDprtAkLt5Gr1ckq323I8v8RM9YmXD0b1kQ1HZ/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101009;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Wzriw29EiWwOPsN0GYxEM7PP9vnS5wzKJ9CEzwY7fgc=;
-	b=z+2fzLMm8rSq5w9l6ZL2e4DGRYtTAkKpEtbG8fzlv5733JeA/UanW0ImO3uqj4j9/02O
-	 I02gq5lX2jpgYyyHtJ8ft+PUwkXDfpLjpgR99l+LOzHlcqT/7RPQThgcnAc1CLX4sELbR
-	 c4PTsr2eaxUBBFJ0u/sYC+r0GdRdcxIc15Ac8MlTWeCwwFCzVnEU5Wi8ksuHkphRPJMAw
-	 Q8NXnQlVMQ3czYcPbQgp8P8y8vOVhpmFVG6VUtyTQ3+RegD5G5jrJNDYuTgmc2VwWbwym
-	 z9+VPkLjbNhHQqZQVVcLJ9D5B5AaUFZ6eTMeGJc5dMExYTUmLGlZcBMtar0m9yIRCrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=oLu7GIkE;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=MNE8BWeX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
-Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798102774;
+	b=vsd6pkJC46Ruf6oY8oqXWOD5VIijPKRaTDpIY0Nogv8n4HWkxVQVQpViZTszjgAHf5/U
+	 092hKSnZv2nYPdO7zpn5yIumyUOKQAD/qKyjTTJ51xm9bHazh+JnzxHmdGCHf15ICX8xN
+	 I7r6FiMyydOsO/hRImaIo5Q8f3IsFbaupRx1YMfQgMsCC7ViqvVqDsfkfrKW4MJbFeFNe
+	 wVbzXGPw2sA6VdDIs655dEF0YWzAWUJQUbiHo1Q2R+zHUZB9j4DljKu0bXHdMOwVd8fZc
+	 +SmfqrPvet8DOcxDYWe0J7BnAxreSvOdNRbomU155lWpnitBZwIYqLp4bISRmbqRpDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102774;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=TNqc8Ms+/pJ0gjP7Z4AovVq4Lc8e36W/vSFoVMAfRY4=;
+	b=rh1Rh5OXMoDcYCe+PZeY/rDGS32I5vgafnTq1C5P/V2o8fWOaHbunX/BbWYCM78jFQ3+
+	 74niu1BzlZ0vWjbYmzDqvlbJ0P8pABNK81zLD05HT7ubOOmcmzyKxw4Bwt5uIksX8gik1
+	 zdW97kCefLWDe2AhIexVWx2WNxFW2a2ph/Zpy/PLBkOA0rL9anBx81xYeB/3Hlhqi6C8c
+	 Gx105Nf/jyjGMoUdOmETzFTQYkf07F36LWa+/NWZRKSwFhUSc0j1A6TZd1DXIOp9c6Cwk
+	 UmJkAwx7b+fnIMpaMkVcgp1JLmBEmjj0FK8lvCmwyObaZ6gOPWmFI94Q4wajU3ibmfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HoRQDAke;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC17606A31A
-	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 08:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC17606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA818606A31A
+	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 08:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA818606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=oLu7GIkE;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=MNE8BWeX
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1798101009; x=1829637009;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=t4k/ke+sVD8bNpw5SzRlLAZaiYRjfN4h7JniIxIT7/o=;
-  b=oLu7GIkEjCw+2vf+lJbOUrcJx8rlt08/6NNVf5nWegnlw+9e2V4xjQu7
-   e8Bz8xGr1VJLXDlxaEW9Wy2qH5tDU/B7Ni0iNav9XGbjTaaf5ibwj+6jO
-   iqFOZcyARf7JQtf4KR+WdM1fmJ1H9gUznfcRZZo4XY5ANJD79wgHQ95nb
-   6/3FFyZvTvudxJH5F+29iK+Nm+WSBd2BJ+PQ88Jt1pdGhaOXu9an7rzWL
-   4BXyDRKOjGXW+9SVyJGPPKMD3/38hrQmWBnvSjwZkW35SQ6hBGTiWHC5L
-   xPlhUkb81mpBsLubQ8Axs4ywD6/GVsB4795VHsKD1b6oYeJz90GoR8Zgl
-   A==;
-X-CSE-ConnectionGUID: pKpsYB4sSV+/xgXHns0EpQ==
-X-CSE-MsgGUID: dXucRRcvTy6ieYwKIdJxjw==
-X-IronPort-AV: E=Sophos;i="6.29,124,1794844800"; 
-   d="scan'208";a="159917327"
-Received: from mail-centralusazon11011009.outbound.protection.outlook.com (HELO DM5PR21CU001.outbound.protection.outlook.com) ([52.101.62.9])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 24 Dec 2026 16:30:01 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IYFyAlMm86AdTURUqMKPv3cFnAnLvMZL1dCRt4CP3/sibHc1jXRX1QXZjgoQEu1kfbX5VYMOtep6cN+QuH6MbXVY42cAxqJTZvL3xEVlzuxs7rOKpKatA2zADGraIIVwFffs+qVjEsuQzvs6w090JEYFZg6dxNiSJNRdJ+WIFYfx763/oQfCLxu+Cjp8YiWYAKwkyZDwNkbwqiMqUz/96a3U4yTuw8sfS306r3GIFTp8xy1R6PUvSOWic8tc266/EhlU4R8DHmkW/LUfk5OpH3++zjWkTMY8tkQ5KbXcuRI7C9jCAYrIfUAvdCPECMbYM4St+JbUrOmxZYuRDsI8Zw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Wzriw29EiWwOPsN0GYxEM7PP9vnS5wzKJ9CEzwY7fgc=;
- b=iwvE0d3VbepWdGgEAj7HE9OxjpfK2JUac05RTNqwDS10HxMLwAGYrWIsbGCJzAwl2/0qy8r+TwXx3r6hhYcurC7EDNfhgmFRwDlFuLZi2spQrAfSelgEr36YChEpj66NKSq1aDYC7I8FiXHjVWKfjNujDGlGEkEyg2cbzudhzYYFI6LmunBmwBrMK+L6xL2CEiGIwwqx4ptE6C6yo8GIRYOUTtvEbihyp0wthyoNB08SyQv+uY7wu9aQt62Gw4PHSjoGbsM/5X4pOnBNdNfBRUSN46udfwap88iPFD4LJIJ5Eke/U9z/9Hs8ECyYfpF9DPv7P3umnmKyEs4Z+AFezg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Wzriw29EiWwOPsN0GYxEM7PP9vnS5wzKJ9CEzwY7fgc=;
- b=MNE8BWeX1XSuOYygrdO8S2xdSUtL40O8qOFkZbOfucaMCPk7KSi3MWTMLkQxcT2YQHGKzluhtmTWO1Zv5ZwZhpsmqsdxgVqPSJ9MZ5wFe3eV8uHeEkRJiMSu+uzFKHizgL41XrAgIW7N2RyoZ6W69Ap7tDqMcdrZiWyO3lTgj04=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by CH8PR04MB994072.namprd04.prod.outlook.com
- (2603:10b6:610:35c::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
- 2026 08:30:00 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 08:30:00 +0000
-Date: Thu, 24 Dec 2026 17:29:55 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: linux-block@vger.kernel.org
-Cc: Bart Van Assche <bvanassche@acm.org>
-Subject: Re: [PATCH blktests] zbd/014: do not leave cat process reading
- trace_pipe
-Message-ID: <ayzX4Z5Xfvtpk5sr@shinmob>
-References: <20261202082434.2967409-1-shinichiro.kawasaki@wdc.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202082434.2967409-1-shinichiro.kawasaki@wdc.com>
-X-ClientProxiedBy: TY4P301CA0126.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:37e::7) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HoRQDAke
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TN
+	qc8Ms+/pJ0gjP7Z4AovVq4Lc8e36W/vSFoVMAfRY4=; b=HoRQDAkeGY42J48kzF
+	COjUerdakWR/SLPns5wanqIkCrTTe5g4GSTgwbkRav6xFdRQuSqg915Mi1OZshnL
+	/vS2irKCkLyay5bd9cn7wfnDsdqB3gSPJq2ko4nGSbklV8S40qCDy2TaQnWEuoQE
+	w9SNkwz5aptmBIi+lMTKZqcoQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3r2Dk3ixrOFzfQg--.32878S2;
+	Thu, 24 Dec 2026 16:59:17 +0800 (CST)
+From: Yang Xiuwei <yangxiuwei@kylinos.cn>
+To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Cc: Christoph Hellwig <hch@lst.de>,
+	linux-block@vger.kernel.org,
+	Yang Xiuwei <yangxiuwei@kylinos.cn>
+Subject: [PATCH blktests] block/049: accept polled PI I/O that fits in one bio
+Date: Thu, 24 Dec 2026 16:59:14 +0800
+Message-Id: <20261224085914.475579-1-yangxiuwei@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -118,80 +60,418 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|CH8PR04MB994072:EE_
-X-MS-Office365-Filtering-Correlation-Id: d6c41fc7-75f7-4bea-cbdf-08df6198196d
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|376014|1800799024|19092799006|23010399003|366016|18002099003|22082099003|261028144727099003|10067099003|261102123227099003|261021121427099003|261026140227099003|261021135927099003|261022105027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	mPpphocW2qJWTLLaE1KgUnQtC9td9cpbcUADcoa5TL344laOVU6PJnaUPs+/fJpSPGuXtZkg3446UCp5eowjOl5/mamwi+JQb+TjHQnJmY47Tt/WJZUqFqBOeZause5lv84OL1GLbEjyGuIgoclrRsREsWqbBUtx4gMPsV9Xg64JKYnW35WT567VMpYBnvBdoum7ZWuv57P516s5Mc8WEi18YxpBl6vlPURY3Oy3R4VgQ220RRxDfL+dNmJNDIg6JVV69HLgns+cc0vNI4IgPSkuEFoecTd+Ma3c4UYltY3ESEooVOtBX1ROXxLMoRZKDX69lLIPKdtJhtIxngBZ8XBENRVrXmpBw/xjXjC+1UeToBOsovi0wG3abT46xfZQMpdnf3o/4MDwr1ThyQ5CKvQHP1ZKoBQqQDW6u94MuCvG39Kg3+Ek1qYkxkf7YghYO3psdNo1WQXDvgp7Wg71R4VEoiyO0j0fi3AWWNLyZy5v9WfUpyOcmXIWTa4gvsBHoxNl9kJAkHRArHkTq+LOIZdIEYPMxcXMTPBrX7W2qjUYM4e70mXCz0FxHuC0WSGqPGD+EMt/f1EXDiqQKUG+CQzvHLPzZT/1cDuBxftd7NbwmOgISxZB8TBDwgHi+EviOGR4bd088pa8tpAvocIlCpCfyXBadEuIXM7bzOTLSag=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(1800799024)(19092799006)(23010399003)(366016)(18002099003)(22082099003)(261028144727099003)(10067099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021135927099003)(261022105027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?asrodZWBGDXw98nOSUCbdDt3n5ckCUVtzLU2U/TzEAD2n6bsgkuG0j8ZR0XV?=
- =?us-ascii?Q?kqgIrfQvA3CiizltTLGQxjfxVtLdZsPHl/tIpZiPISnxh+qXFenYwA74CBXJ?=
- =?us-ascii?Q?0eJWTPQgjZJwRXj2O/zdGlpmRe16AZ16DoBCoz3TolkI+3lPwdwXtl8QQAKN?=
- =?us-ascii?Q?WS/L8RNlCVCfPKuA+OAumLMN9bnmWPfo0HFDgBR68QaKLu7MqYQuHwvnW3RM?=
- =?us-ascii?Q?I/rjb1tTCzfBegfqUK7H2X2B2xkIetssgSrkIO6yMP+2kGHtABm5w9dSN8cS?=
- =?us-ascii?Q?l+OuNVMWZ0f4qYx+3E3vLp+gy6fdxdIq59nWWf4FAxc5DCfgo8Xx9anbtyVM?=
- =?us-ascii?Q?lHtjFxG1nl9/CANS1uHiHlPTF5ILgFRvb/uegYarGuhblj6emEtY0bpU6kfj?=
- =?us-ascii?Q?UfDgWXBSZxnLgXr+I6Xfu6Jkj2jHfpcRRsLhR4ORhiW1YiAx9y6IrlpKXyyj?=
- =?us-ascii?Q?ZjlOOS/1V2Do7kI0xShpFkqJRium/aXdvsX4g1cZbtvkNcrm9jDnBVm5njrC?=
- =?us-ascii?Q?GQTyhDdUbFyCbd2BN0gcfXG2pMsBNzUSe+nR922h8a6beusNDCarJY1GhcTl?=
- =?us-ascii?Q?Ys6O3JKVb2S4MqJOyORKPusIqR8wTywtUrIP5+5fsbTefKUWTHn086al6Q/T?=
- =?us-ascii?Q?C84q/l04eIZyeehKdJdSHY0ukVBeXHCw7gFcY3oZDvw5mDlqaOh2KfS0IO1L?=
- =?us-ascii?Q?B1/+svxloUIsFzZ/vrUbqOq796yuAaOMOQWl2rUTEmyNLJujDpXwgNXbm3ej?=
- =?us-ascii?Q?WZwPqjd9jK0GSJQ19MnJsv7FHrXoxqLFrpBhc2bMKlvEt49YPiYUv4114Y7Y?=
- =?us-ascii?Q?G47zmRgUzbcNqid7a6VS0UQGRTtrUmBjoAmdzBY2njM1vIcHezc7mPT4bGNv?=
- =?us-ascii?Q?UnCYZe8TrdIdYpL7znQ53szJYC9kQoCImVwY/otnkkbuYiDt4R2iUz2TrHkn?=
- =?us-ascii?Q?Z5EehPNc/HA/AS/ySWzw1a9ctwfM6k901GQOaBjO2bIKu/JAr4fX57V1WkY2?=
- =?us-ascii?Q?YDeVtuiuJEu/rAv69hqqUwARXF6pXmVZPD90vgjY2IBj+DH/bTvPvLq1rWyV?=
- =?us-ascii?Q?oFQ/WnPymYbkfeuQWAM8uRweRrTrgT6D+OFo7CyzYufeIALp7dlq1pFrqZ9i?=
- =?us-ascii?Q?ZEwc8YhSeasgBeqn3WBOQx291rQqN/MGm985VefxGkdeqOM8Y3l2w4jLRsN8?=
- =?us-ascii?Q?cHiXovhxbb7WFhSCcK26oSQioUEdwtshdfzs+LDY8WKWC+tRZXRZAt0bL3Jq?=
- =?us-ascii?Q?93poLW72Hw4ahWER4ihgzN600E6pAe9GOzdcgraHIeqs/aa9M2PDZZvWX60p?=
- =?us-ascii?Q?5k1wF2L5+/VRFCl5q+IXipTCI4Ht3XVWES2f4Fcjeo4Nyrp8i7Ham6/Dlffy?=
- =?us-ascii?Q?LjX23oZNcY/kSK05nzV9s7vFxqXY1bfmJ7Elb+GlasQHg/PDJzn5sNTELpbC?=
- =?us-ascii?Q?ATgyfFkSodlYOvkBtGuu8zTG9VSsw0RvhMNqpI5rv9ripDaCHnRP7LoI8vnE?=
- =?us-ascii?Q?+Fi4v1aKrvDlpgEHGDX3o5U/xgPaLk3/t1R1KxIAwhhTILYXx7bLDdyGHxZU?=
- =?us-ascii?Q?OZXW65rR/MvLlRy2eHtrrw1zqMrOAKl9xQARZ2F9R+93Uqjjx36tC/xUk8rM?=
- =?us-ascii?Q?N2uQgno/eN4Oma50HxfuwuyFjTqAgHhC5O7bpPhJtw9CCQu6ylxz2fns/c8V?=
- =?us-ascii?Q?+UwSlGk10ugN+/9b3fmmW3RsOuAxB5i6ILmLhh2E57FvEw9t/IhkjhhV0A4e?=
- =?us-ascii?Q?Q5mJ9sgXlxKwDYxFyJCMkzrc3jVNuZ0=3D?=
-X-Exchange-RoutingPolicyChecked:
-	U+jVs/dNOKXzlPFrY/CUDtfVjl8Q3pc35fwOq/c+98iJSzH6khQFkSolpVqACG7ImmIF8EMpHidL8HvSJ6s76bC12RrEL4O8ZOB2Rbsw20o9POuntM+xgcLEZamNrQvW06hLBZDtFB0vhvDCWUnTRKkO95L7A8t3VAsrE8/r/DVzLuyFyUO5wi12cJ+NfZnoJFVfNNqPadbla697FCLv+/LdDOngaSr9iJDSWkmGSjM1A1oJlZCOvYlZsMUnAg+qqCXZ7JZUbJjbMIKoHHpDCxc1KkJyA4x83uUDZq7GDX/DXGyUCLEb5vGVdCShhkId5rtc/LdLfSf7+LHeacoZZQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	FxOOTrxa3HL0si9S9gNQxiM/YvhJavv0G+aPMBim2HsojEp6ovLywvpkFUvZgDSd/KDv5kYAE6dCVboFXzidkuL0jJK4EI4vPsFrOWfJT6vqk+rsnSl6rEIhdqy7Buj/vTi1dXO7x5s1hTV03n482qL3J1wsGXlvBp0FXu2zbjDiadNoWb6Drjwe+1nb5plx3TRl3aTXsZCw1WSU1aiCVreLSUAmWAEVPap3Pt61PnmZMnHDaU3Svtkiby3etzjayxTahIhw2BmfCEgdeH6WOgX1QdCmmtRN93BnHmrjfuvbV9wwEowFFV4hbV4hrhA12ZoClbepMSvc1CSwQ1dMtdAO4yshY1GKMgNGzzUgrgIDNgExmeZrEEL/5la6kNjYoWC5nsFnJoe/lEXh5lr6Li7h4HJSuiLy99uLyc9pXghF/EMR5myhekOH6XmUbRpEcJfqG0nlqnag0IwMaV9w8w9+MdChL1+Tg8YkFU0JkDTK3WmuleaxOIY0Rv5k3c/1NMEyul9JoEwoqKVbFU3cNQlcN69IcnJ+VrolPLTERNQZeY8H+rjUmv8/B48fFy7sJoRChEoBi8DdTygm1oPZIWYBah0bNN8A5RIvx1Co7R3MzhK8wkXZg5iWtY52xg0m
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d6c41fc7-75f7-4bea-cbdf-08df6198196d
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 08:30:00.0163
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: I6m/HDUCcRGq/ccf9qsrlRfQmE+nhx6zKW9z29JZS+JF/q6sggMq73tR1CMdQb/5C96uPMvmxAqVScZYcKTnIZpPEYS9BzAvVvpCEsWfiGk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR04MB994072
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3r2Dk3ixrOFzfQg--.32878S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3KFW7WrW5Gr4UCF4rKr1fXrb_yoWDAF15pr
+	WFq34qvFWUKr43G393Ar45CF9xCw45Aw47WrZxC340yr13ZFnIvF4xKF1YqF4kKrZ7WFyU
+	GrsFqa90kr4DXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UUrchUUUUU=
+Sender: yangxiuwei2025@163.com
+X-CM-SenderInfo: p1dqw55lxzvxisqskqqrwthudrp/xtbC6QfWZ2ss3uczLQAA3-
 
-On Dec 02, 2026 / 17:24, Shin'ichiro Kawasaki wrote:
-> When the test case zbd/014 completes, it leaves a 'cat' command process.
-> The test case runs trace_block_io() in the background, and records its
-> PID to kill it later. However, the function runs 'cat trace_pipe' in a
-> nested subshell, so killing only the outer subshell leaves the cat
-> process running. The leftover cat process keeps trace_pipe open, which
-> makes later writes to current_tracer fail with EBUSY. This causes other
-> test cases such as blktrace/002 to fail.
-> 
-> Run the function body without the nested subshell and exec cat, so
-> that the recorded PID is that of cat itself.
-> 
-> Fixes: 2f543de209e3 ("zbd/014: Test recursive bio splitting")
-> Signed-off-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+block/049 currently expects every IOPOLL request with a PI attribute
+to fail with -EOPNOTSUPP. Kernels that map user PI on the async path
+can complete a request that fits in one bio, so that expectation is
+too strict.
 
-FYI, I applied the patch.
+Allow the single-bio write and read to succeed, and check that the
+returned data and PI match. Keep requiring -EOPNOTSUPP for a PI
+request larger than one bio, and for kernels that still reject the
+combination.
+
+Signed-off-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
+---
+Kernel patch:
+https://lore.kernel.org/linux-block/20261224024238.4123964-1-yangxiuwei@kylinos.cn/
+
+ src/metadata-iopoll.c | 281 ++++++++++++++++++++++++++++++++++--------
+ tests/block/049       |  21 ++--
+ 2 files changed, 245 insertions(+), 57 deletions(-)
+
+diff --git a/src/metadata-iopoll.c b/src/metadata-iopoll.c
+index a452b04..be7eb81 100644
+--- a/src/metadata-iopoll.c
++++ b/src/metadata-iopoll.c
+@@ -1,16 +1,28 @@
+ // SPDX-License-Identifier: GPL-3.0+
+ // Copyright (C) 2026 Yang Xiuwei <yangxiuwei@kylinos.cn>
+ /*
+- * IOPOLL direct read with a PI attribute. The fixed kernel completes it
+- * with -EOPNOTSUPP.
++ * Issue io_uring IOPOLL I/O with user PI metadata on a block device.
++ * The device must have 512-byte sectors and 8-byte T10 PI.
++ *
++ * A PI request that fits in one bio may complete or return -EOPNOTSUPP.
++ * A PI request larger than one bio must return -EOPNOTSUPP.
++ *
++ * usage: metadata-iopoll <blockdev>
++ *
++ * exit:  0 = the requests completed as expected
++ *        1 = unexpected completion, data or PI mismatch, timeout, or a
++ *            setup error
++ *        2 = the kernel has no IORING_FEAT_RW_ATTR
+  */
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <signal.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <unistd.h>
++#include <linux/fs.h>
+ #include <liburing.h>
+ 
+ #ifndef IORING_RW_ATTR_FLAG_PI
+@@ -27,16 +39,20 @@ struct io_uring_attr_pi {
+ #endif
+ 
+ #ifndef IO_INTEGRITY_CHK_GUARD
+-#define IO_INTEGRITY_CHK_GUARD  (1U << 0)
+-#define IO_INTEGRITY_CHK_REFTAG (1U << 1)
++#define IO_INTEGRITY_CHK_GUARD	(1U << 0)
++#define IO_INTEGRITY_CHK_REFTAG	(1U << 1)
+ #endif
+ 
+ #ifndef IORING_FEAT_RW_ATTR
+ #define IORING_FEAT_RW_ATTR	(1U << 16)
+ #endif
+ 
+-#define DATA_LEN 4096
+-#define META_LEN 64
++#define LBA_SIZE	512
++#define PI_SIZE		8
++#define DATA_LEN	4096
++#define META_LEN	((DATA_LEN / LBA_SIZE) * PI_SIZE)
++#define BIO_MAX_VECS	256
++#define PI_FLAGS	(IO_INTEGRITY_CHK_GUARD | IO_INTEGRITY_CHK_REFTAG)
+ 
+ static void on_alarm(int sig)
+ {
+@@ -45,68 +61,235 @@ static void on_alarm(int sig)
+ 	_exit(1);
+ }
+ 
+-int main(int argc, char **argv)
++static unsigned short crc_t10dif(const unsigned char *data, unsigned int len)
+ {
+-	struct io_uring ring;
+-	struct io_uring_sqe *sqe;
+-	struct io_uring_cqe *cqe;
+-	struct io_uring_attr_pi pi = {
+-		.flags = IO_INTEGRITY_CHK_GUARD | IO_INTEGRITY_CHK_REFTAG,
+-		.len = META_LEN,
+-		.seed = 1,
+-	};
+-	void *data, *meta;
+-	int fd, ret;
++	unsigned short crc = 0;
++	unsigned int i, j;
+ 
+-	if (argc != 2)
+-		return 1;
++	for (i = 0; i < len; i++) {
++		crc ^= (unsigned short)data[i] << 8;
++		for (j = 0; j < 8; j++) {
++			if (crc & 0x8000)
++				crc = (crc << 1) ^ 0x8bb7;
++			else
++				crc <<= 1;
++		}
++	}
++	return crc;
++}
+ 
+-	signal(SIGALRM, on_alarm);
+-	alarm(10);
++static void fill_pi(const unsigned char *data, unsigned char *meta,
++		    unsigned int len, unsigned int seed)
++{
++	unsigned int i;
+ 
+-	fd = open(argv[1], O_RDONLY | O_DIRECT);
+-	if (fd < 0) {
+-		perror("open");
+-		return 1;
+-	}
+-	if (posix_memalign(&data, 4096, DATA_LEN) ||
+-	    posix_memalign(&meta, 4096, META_LEN)) {
+-		perror("posix_memalign");
+-		return 1;
+-	}
+-	pi.addr = (__u64)(uintptr_t)meta;
++	for (i = 0; i < len / LBA_SIZE; i++) {
++		unsigned char *p = meta + i * PI_SIZE;
++		unsigned short crc = crc_t10dif(data + i * LBA_SIZE, LBA_SIZE);
++		unsigned int ref = seed + i;
+ 
+-	ret = io_uring_queue_init(8, &ring, IORING_SETUP_IOPOLL);
+-	if (ret < 0) {
+-		fprintf(stderr, "queue_init: %s\n", strerror(-ret));
+-		return 1;
++		p[0] = crc >> 8;
++		p[1] = crc;
++		p[2] = 0;
++		p[3] = 0;
++		p[4] = ref >> 24;
++		p[5] = ref >> 16;
++		p[6] = ref >> 8;
++		p[7] = ref;
+ 	}
+-	if (!(ring.features & IORING_FEAT_RW_ATTR))
+-		return 2;
+-	sqe = io_uring_get_sqe(&ring);
++}
++
++static int submit_pi_rw(struct io_uring *ring, int write, int fd, void *data,
++			unsigned int len, struct io_uring_attr_pi *pi)
++{
++	struct io_uring_sqe *sqe;
++	struct io_uring_cqe *cqe;
++	int ret;
++
++	sqe = io_uring_get_sqe(ring);
+ 	if (!sqe)
+-		return 1;
+-	io_uring_prep_read(sqe, fd, data, DATA_LEN, 0);
++		return -ENOMEM;
++
++	if (write)
++		io_uring_prep_write(sqe, fd, data, len, 0);
++	else
++		io_uring_prep_read(sqe, fd, data, len, 0);
+ #ifdef PI_URING_COMPAT
+ 	sqe->__pad2[0] = IORING_RW_ATTR_FLAG_PI;
+-	sqe->addr3 = (__u64)&pi;
++	sqe->addr3 = (__u64)(uintptr_t)pi;
+ #else
+ 	sqe->attr_type_mask = IORING_RW_ATTR_FLAG_PI;
+-	sqe->attr_ptr = (__u64)&pi;
++	sqe->attr_ptr = (__u64)(uintptr_t)pi;
+ #endif
+-	ret = io_uring_submit(&ring);
++
++	ret = io_uring_submit(ring);
+ 	if (ret < 1) {
+ 		fprintf(stderr, "submit: %d\n", ret);
+-		return 1;
++		return ret;
+ 	}
+-	ret = io_uring_wait_cqe(&ring, &cqe);
++	ret = io_uring_wait_cqe(ring, &cqe);
+ 	if (ret < 0) {
+ 		fprintf(stderr, "wait: %s\n", strerror(-ret));
++		return ret;
++	}
++	ret = cqe->res;
++	io_uring_cqe_seen(ring, cqe);
++	return ret;
++}
++
++static int init_ring(struct io_uring *ring)
++{
++	int ret;
++
++	ret = io_uring_queue_init(8, ring, IORING_SETUP_IOPOLL);
++	if (ret < 0) {
++		fprintf(stderr, "queue_init: %s\n", strerror(-ret));
++		return -1;
++	}
++	if (!(ring->features & IORING_FEAT_RW_ATTR)) {
++		io_uring_queue_exit(ring);
++		return 2;
++	}
++	return 0;
++}
++
++static int run_iopoll(int fd)
++{
++	struct io_uring ring;
++	struct io_uring_attr_pi pi = {
++		.flags = PI_FLAGS,
++		.len = META_LEN,
++		.seed = 0,
++	};
++	unsigned char *data = NULL, *meta = NULL;
++	unsigned char *verify = NULL, *meta_rd = NULL;
++	int ret = 1;
++
++	if (posix_memalign((void **)&data, 4096, DATA_LEN) ||
++	    posix_memalign((void **)&meta, 4096, META_LEN) ||
++	    posix_memalign((void **)&verify, 4096, DATA_LEN) ||
++	    posix_memalign((void **)&meta_rd, 4096, META_LEN)) {
++		perror("posix_memalign");
++		goto out_free;
++	}
++
++	ret = init_ring(&ring);
++	if (ret)
++		goto out_free;
++
++	memset(data, 0xaa, DATA_LEN);
++	fill_pi(data, meta, DATA_LEN, pi.seed);
++	pi.addr = (__u64)(uintptr_t)meta;
++
++	ret = submit_pi_rw(&ring, 1, fd, data, DATA_LEN, &pi);
++	if (ret == -EOPNOTSUPP) {
++		ret = 0;
++		goto out;
++	}
++	if (ret != DATA_LEN) {
++		fprintf(stderr, "write cqe %d\n", ret);
++		ret = 1;
++		goto out;
++	}
++
++	memset(verify, 0, DATA_LEN);
++	memset(meta_rd, 0, META_LEN);
++	pi.addr = (__u64)(uintptr_t)meta_rd;
++	ret = submit_pi_rw(&ring, 0, fd, verify, DATA_LEN, &pi);
++	if (ret != DATA_LEN) {
++		fprintf(stderr, "read cqe %d\n", ret);
++		ret = 1;
++		goto out;
++	}
++	if (memcmp(data, verify, DATA_LEN)) {
++		fprintf(stderr, "data mismatch\n");
++		ret = 1;
++		goto out;
++	}
++	if (memcmp(meta, meta_rd, META_LEN)) {
++		fprintf(stderr, "pi mismatch\n");
++		ret = 1;
++		goto out;
++	}
++	ret = 0;
++out:
++	io_uring_queue_exit(&ring);
++out_free:
++	free(data);
++	free(meta);
++	free(verify);
++	free(meta_rd);
++	return ret;
++}
++
++static int run_large_iopoll(int fd)
++{
++	struct io_uring ring;
++	struct io_uring_attr_pi pi = {
++		.flags = PI_FLAGS,
++		.seed = 0,
++	};
++	unsigned char *data = NULL, *meta = NULL;
++	unsigned int len, meta_len;
++	long pagesize;
++	int ret = 1;
++
++	pagesize = sysconf(_SC_PAGESIZE);
++	if (pagesize <= 0)
+ 		return 1;
++	len = pagesize * (BIO_MAX_VECS + 1);
++	meta_len = (len / LBA_SIZE) * PI_SIZE;
++
++	if (posix_memalign((void **)&data, pagesize, len) ||
++	    posix_memalign((void **)&meta, pagesize, meta_len)) {
++		perror("posix_memalign");
++		goto out_free;
++	}
++
++	ret = init_ring(&ring);
++	if (ret)
++		goto out_free;
++
++	memset(data, 0xaa, len);
++	fill_pi(data, meta, len, pi.seed);
++	pi.addr = (__u64)(uintptr_t)meta;
++	pi.len = meta_len;
++
++	ret = submit_pi_rw(&ring, 0, fd, data, len, &pi);
++	if (ret != -EOPNOTSUPP) {
++		fprintf(stderr, "large read cqe %d\n", ret);
++		ret = 1;
++		goto out;
+ 	}
+-	if (cqe->res != -EOPNOTSUPP) {
+-		fprintf(stderr, "cqe %d\n", cqe->res);
++	ret = 0;
++out:
++	io_uring_queue_exit(&ring);
++out_free:
++	free(data);
++	free(meta);
++	return ret;
++}
++
++int main(int argc, char **argv)
++{
++	int fd, ret;
++
++	if (argc != 2)
++		return 1;
++
++	signal(SIGALRM, on_alarm);
++	alarm(10);
++
++	fd = open(argv[1], O_RDWR | O_DIRECT);
++	if (fd < 0) {
++		perror("open");
+ 		return 1;
+ 	}
+-	return 0;
++
++	ret = run_iopoll(fd);
++	if (!ret)
++		ret = run_large_iopoll(fd);
++
++	close(fd);
++	return ret;
+ }
+diff --git a/tests/block/049 b/tests/block/049
+index 5ceefbe..f336645 100755
+--- a/tests/block/049
++++ b/tests/block/049
+@@ -2,19 +2,24 @@
+ # SPDX-License-Identifier: GPL-3.0+
+ # Copyright (C) 2026 Yang Xiuwei <yangxiuwei@kylinos.cn>
+ #
+-# IOPOLL combined with a PI attribute used to oops in bio_poll(). The kernel
+-# rejects that combination with -EOPNOTSUPP.
++# Issue io_uring IOPOLL I/O with user PI metadata.
+ #
+-# Regression test for kernel commit 2a42e6fe1293 ("block: reject polled dio
+-# with user integrity metadata").
++# IOPOLL with a PI attribute used to oops in bio_poll(). Commit 2a42e6fe1293
++# ("block: reject polled dio with user integrity metadata") stopped the oops
++# by returning -EOPNOTSUPP. Later kernels may complete a PI request that
++# fits in one bio.
+ #
+-# Kernels without IORING_FEAT_RW_ATTR are skipped. Kernels that advertise the
+-# feature but lack 2a42e6fe1293 oops in bio_poll().
++# The test accepts both results, so the same case can run on kernels that
++# only have the reject fix and on kernels that allow polled PI I/O:
++# - a PI request that fits in one bio may return -EOPNOTSUPP, or succeed
++#   with matching data and PI
++# - a PI request larger than one bio must return -EOPNOTSUPP
++# - kernels without IORING_FEAT_RW_ATTR are skipped
+ 
+ . tests/block/rc
+ . common/scsi_debug
+ 
+-DESCRIPTION="iopoll dio with user PI metadata returns -EOPNOTSUPP"
++DESCRIPTION="iopoll dio with user PI metadata"
+ QUICK=1
+ 
+ requires() {
+@@ -28,7 +33,7 @@ test() {
+ 	echo "Running ${TEST_NAME}"
+ 
+ 	if ! _init_scsi_debug dif=1 dix=1 dev_size_mb=64 sector_size=512 \
+-			submit_queues=2 poll_queues=1; then
++			delay=0 submit_queues=2 poll_queues=1; then
+ 		return 1
+ 	fi
+ 
+-- 
+2.25.1
+
