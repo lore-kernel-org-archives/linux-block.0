@@ -1,69 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117279;
-	b=Hd6urv9Cl+mWoMKhtwu6WH82FI/vuVC1xbxUQgs185m18KpyTVEDZNxHEzlEAbi19y0N
-	 FQvNlQVwNMYV7VFIQDhZkyQWPfaNWy+fCvGN73Rj9t0zzmH1VY9LE6jcCW8O1sgKXNzwr
-	 AcbTQ9+rqBe2oqf9PuscCd/NbTu0jLdhdjZx+XFXMaOR7c9ONsPTBK0MuDAVKTk79sk1Q
-	 Ge9ng6sWIZgNTmIFwmRaorSfhr5l1AFrd7ib3Nx0UDzZphXWrHD3f1e1bicZRfBqXII4k
-	 5oqijFchLVEw/StphOuW9eTRU+mNumFGX9X8rr0crjreX0ImZ3/gqzGwXwaHyW78Dbw==
+	t=1798126732;
+	b=Px7VXXKrDnOAmvx+9h5j9NWfwaYf76EQZkBVIqFwAiLbtEihqHdb4pSYPn4dIGbPwxHS
+	 ngFu/cvqi6AetqtVAwfnu4qo1Vxk9N0BruIgsuta3HIo9zbqWgRGimgaykE7F45uGq3IY
+	 0MtqKnvbTp627GErp5Ee7m2eH9K+RrX+luFDRjkJORLO/cfw5tlWJuYyBOgm9yzarML6i
+	 E4uGnalx2aJS2BdWDr4P0uVePl0/nWwEbsptOUgodSViwhfCsX4tBOak/4G0rznBR8Z+H
+	 z51hzHSXANCgLoJVfqd6/fXRvSTdMc9QsD0hJBkjDopKRJ1xUcKyOIhEZylJQlKLHMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117279;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ab6LYtE3P4YGE+3gx84+z9jOqE1cbFPRBJ3vGdPMSSU=;
-	b=UtV7WET4eteCmooAFv+/kP2/SEdw6eioUGyRQvHZxZGV8WoTp5zbY4ekD/pxuy4Yu3f0
-	 oVph06pgL4pXzL7GRLTSJh5rprLUEB1FjqA+139EQ+XOsI9P3NPIm7PucSzafMpO6FLA7
-	 aIrUakdBGBJn5FZ9aAnJjG2ZYfUvjLHVgn4T7mrzVqLuspliTYH9/dGGg9KFQ66KgxVuf
-	 87rSiNFOAURZ3VTjkaCVNuzJGKsyTVIDwYfhXDB6+Q+XN5gb7Oze+QM91mKeH3ZICVKUh
-	 giXF9oU3pP1QuxCSbMvElVJVTUpzU5tBrFljv/xCZ1G04KFZrudcGqcFvFnGR0QlAew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=K77TOyENdKIrSDmB7wQ7wNvRS1j9vMtK01qVgb72ESo=;
+	b=WwshqfJ7XRg/RFITN4CLeQEyARa9c9jZK5dpT825xtxBBFG/w6UhWhsbvhOoLUdJMviY
+	 T7uoQDi50+ywmA9gTHpmoY2Q5Kj3PIsRAiJJqUpmvrxqAvDARE9rJuQdEAxDl3CEybIcw
+	 y+Fls1Bse4P7Q76wfwO+GX6rn5bIxHfDjQFsQY/CHKHQg431c0s4WaDti2qO4IzOBgnKA
+	 8hNGP1i/SLf/1IUTHKL98jAgt1l4cFul90CrvvD0XWFYAf8avK0xmgIDATmPcwu8YORiF
+	 ujwsvoRvneyFsGHXrO2n/+SakliYqDZMIh3z5CqGe7iUd7Z189jpPIR9HO3saZ95tYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=zbUKUWdR;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="xM1rH6/J";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0596606A339;
-	Thu, 24 Dec 2026 13:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0596606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9462606A31A
+	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 15:38:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9462606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=zbUKUWdR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798117276; x=1798376476;
-	bh=Ab6LYtE3P4YGE+3gx84+z9jOqE1cbFPRBJ3vGdPMSSU=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=zbUKUWdRvaI8gff8eNfua7oYfuiF2PPchP2twwh6w3/x1r3Bxyxhl8+XSzvDZv3p9
-	 taKOtE2VJpzDAUpNmbIL62OUOyMMneLf75gMvrbElhKc3bKFMKRtt80S/O+bN26LY9
-	 oV1cX/6q6Wnbg1m3Wibyu+T+AQIIyM00Qyh6EeTboIKjpDLe/SiHyjwJ3ooDZ3186n
-	 eH8TAXQTD2QVNUVJ0XRInnkUEidJHOmN+QMAUHV1CXkPFmR4Qr/cLANLIhZKYwYvJk
-	 QxvQY4Z+Sq9UmHDkVZ1OgWyC7uNCy5RWkpLgOgkinIIuYuZXgTxYI/JP/W5w0PPYna
-	 vBbSDqrRHS+3Q==
-X-Pm-Submission-Id: 4jw8BK0PZMz2ScP4
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Jens Axboe <axboe@kernel.dk>,
-	Damien Le Moal <dlemoal@kernel.org>
-Cc: Naohiro Aota <naohiro.aota@wdc.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	David Sterba <dsterba@suse.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Christoph Hellwig <hch@lst.de>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/3] block: reject writes past the zone capacity before plugging the zone
-Date: Thu, 24 Dec 2026 13:01:00 +0000
-Message-ID: <20261224130101.599720-3-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224130101.599720-1-mc@raidlab.org>
-References: <20261224130101.599720-1-mc@raidlab.org>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xM1rH6/J
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso5264289eec.0
+        for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 07:38:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798126731; x=1798731531; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K77TOyENdKIrSDmB7wQ7wNvRS1j9vMtK01qVgb72ESo=;
+        b=xM1rH6/JsPnjiKdcojzxYKFEbl17YrQ81b7lO3ns44M116xAJ4wZ70L51g0/RQ9BL/
+         b+nyoHI4jm/samvjcOS2EdD8Cwv4T5EmbBkfMo7suK0kNV4jSc5WWKvRn3VZ+OIhfLkJ
+         Ii732vrEeie9E08Xc/WyZ4E/0YJn9KFEogXAVxzBsxDlJSVAwjaF3w0y4Qw2d6xs3HQm
+         uaqEeJQFJ0Ao20cxBA7rbOc50iH4wj+TLGRywQh+Zvfx8R8wcGPdaeeOipXEmRD+Ptu5
+         +dv3FGd8s+1MOIjgBQPCHKPrpX+SLLaMBLsouvUz8VJLfT9E6D21ebZ/nfXwUZIulTXV
+         RNiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798126731; x=1798731531;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K77TOyENdKIrSDmB7wQ7wNvRS1j9vMtK01qVgb72ESo=;
+        b=OqM6TnV7phTXJRcWH7mXwWpLEQi6qsaEr8Cl1XQVkO4uH8aiyyw/4hl433vYEiE80z
+         3ruqRAov894QrwCGO8ZnIC4/tlLtUqBHNhXd9ZsYZZoxXFZLv7Wyzn7kfWSTVn+cS2bh
+         iLFnygb4bm2nuIwfTAe8XTiqhpD2Pe7Pg7H0XOVk0aafRiGCSa1HmMXI/VdxQTJWt9sJ
+         NxUf2ddqM8rd1Z19tlbxXtMK34qfkAR7UbHT5sbBgv8fDQ2o6caWmUqE3rpLh3yDzBHH
+         x1CrFtqXIjXH6WNhF6GfaozwOQWlIxpmt2RXp54Hbe0ZYtrK6ujmnaZ0afIqlm1osBmj
+         /Z8Q==
+X-Gm-Message-State: AB4q+uEBue1bimCqh6xe7R7bkUvx+hQL7aqdNG2+yZHvXWHu+tQH/5R7
+	cRVaf0XbTDYVEaohoblhHksE6MqlD6BDM1EoNSSkOk0IeKfyzKvmTA4+ljclV48nqZTeA21EGWr
+	ZBFkc7cI=
+X-Gm-Gg: AZFdTZepSMP7+tmqzcQMpKlwXHF6VhYU3vzz1unT4FZDaj8hbHVg6xsQrKFzoX+bVll
+	rwS/FEgeQ6wGc8Dig3+ivtqfIphJO5gwCPG+mjkJtlzl6zFild9BYARufxC2Zujshj6sMLaOWSq
+	i+6weEZihAMyfDXanYUCUFSPPphzmvIsrDXx017VzyU8/hSZJb5iQt20AMfZaCTJFRm8VhUIBWw
+	1nsOLbLPn0d8PLAwPDY4Ht6VppTfEf6ebXO5c5cmolGFaRrgLpYDYGzXbt7QVB5lQs0bJf5nZ9w
+	N5HSqFWxDY4qcLkuYp+EWFPPycetFd5VgMi9o5I8s2P1c0vJogOUCVlCbUEYFRmH3JvmXEtGV3e
+	lUPfSgToTzZc2EpdZyMEBpzIOq9+E3BI3nLMdy3wEGDIXpi3BnQs6S8+TZhv4NhSkabpNmfB9jo
+	T9EJi6IWMMO30RNvVMGi/YlZIDh4C9pdQenwjIWUzKUsnDc6BRI9pAhbcQNZlSDKt6tiTd8Eiw6
+	Y83pOqqMVkOsylGOtL71+u2ujVANitWbxkocvfC7UbcLuhy4ddLw360jEqZHyx72/1WSmKqWbIu
+	l3d7P+x/9gbbWmfq7UzPMPdB65rSSFsiLkE+X8zcUYcGmLp3zPWkeO6e5i+DEJJmT1x2l/hXvkY
+	YK/0j7u47xQ/velRU1Qjo3ZJ45Huo/2CjDNWkh7Fh1lotBdeRK1mejV0MN1DTkWXa03dIFIxZ
+X-Received: by 2002:a05:7300:6917:b0:38a:c571:98e0 with SMTP id 5a478bee46e88-38b27877a58mr11531055eec.25.1798126731026;
+        Thu, 24 Dec 2026 07:38:51 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm49717087c88.3.2026.12.24.07.38.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:38:50 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Muness Castle <muness@gmail.com>
+Cc: linux-block@vger.kernel.org, Nilay Shroff <nilay@linux.ibm.com>, 
+ Yu Kuai <yukuai3@huawei.com>, Ming Lei <ming.lei@redhat.com>
+In-Reply-To: <20261223-preserve-nr-requests-v3-1-86881bbcd926@gmail.com>
+References: <20261223-preserve-nr-requests-v3-1-86881bbcd926@gmail.com>
+Subject: Re: [PATCH v3] blk-mq-sched: preserve nr_requests and async_depth
+ across nr_hw_queues updates
+Message-Id: <179812673037.143767.2020725260596482109.b4-ty@b4>
+Date: Thu, 24 Dec 2026 08:38:50 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -73,58 +99,32 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-A new zone write plug takes its write pointer offset from the first
-write to the zone. If this write starts past the zone capacity, the plug
-gets a wrong offset and the zone looks full. This write and all later
-writes to the zone fail.
+On Wed, 23 Dec 2026 11:16:59 -0500, Muness Castle wrote:
+> When __blk_mq_update_nr_hw_queues() reallocates scheduler resources for
+> queues that already have an I/O scheduler attached,
+> blk_mq_alloc_sched_res_batch() calls blk_mq_alloc_sched_res(), which
+> always sizes scheduler tags using blk_mq_default_nr_requests(set). On
+> reattach, blk_mq_init_sched() overwrites q->nr_requests with
+> et->nr_requests, and each scheduler's ->init_sched() resets
+> q->async_depth back to the default derived from q->nr_requests. This
+> silently reverts userspace queue/nr_requests and queue/async_depth
+> tuning after events such as controller resets, queue-count changes, or
+> resume.
+> 
+> [...]
 
-If zoned_qd1_writes is enabled, a report zones does not correct the
-offset, because the rejected write does not set
-BLK_ZONE_WPLUG_NEED_WP_UPDATE. The zone then stays unusable until it is
-reset. The same happens if the zone only gets REQ_NOWAIT writes.
+Applied to block-7.5, thanks!
 
-A write past the zone capacity always fails. Reject it before getting a
-zone write plug.
+[1/1] blk-mq-sched: preserve nr_requests and async_depth across nr_hw_queues updates
+      commit: ed11d728cf3c2a9223f8bf2ef2b4970afa7a44f0
 
-Fixes: fe0418eb9bd6 ("block: Prevent potential deadlocks in zone write plug error recovery")
-Suggested-by: Damien Le Moal <dlemoal@kernel.org>
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
- block/blk-zoned.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/block/blk-zoned.c b/block/blk-zoned.c
-index 587b07997585..ea3a46d42c11 100644
---- a/block/blk-zoned.c
-+++ b/block/blk-zoned.c
-@@ -1609,6 +1609,7 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
- {
- 	struct gendisk *disk = bio->bi_bdev->bd_disk;
- 	sector_t sector = bio->bi_iter.bi_sector;
-+	sector_t offset = bio_offset_from_zone_start(bio);
- 	struct blk_zone_wplug *zwplug;
- 	gfp_t gfp_mask = GFP_NOIO;
- 	unsigned long flags;
-@@ -1636,6 +1637,16 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
- 		return false;
- 	}
- 
-+	/*
-+	 * A new zone write plug takes its write pointer offset from the first
-+	 * BIO. So fail a BIO that starts past the zone capacity before getting
-+	 * a plug.
-+	 */
-+	if (offset >= disk_zone_capacity(disk, sector)) {
-+		bio_io_error(bio);
-+		return true;
-+	}
-+
- 	if (bio->bi_opf & REQ_NOWAIT)
- 		gfp_mask = GFP_NOWAIT;
- 
+Best regards,
 -- 
-2.53.0
+Jens Axboe
+
+
 
