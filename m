@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131278;
-	b=gWziSpruvotYl05FUxMvpMSbIA5CpqJCFk/6qMrh+Okn5vATZvZM7AmUqjtlKK67hybj
-	 R0kqq61h5C+dKeltEuhgX+7QAJEA7UnnAsjGMoN5/h7yLZqJxKkAhEdp6Zpmx9DLBNWg6
-	 YP6DO2NjtoOmaWN2p8SCodvkznvmVgy7Rdfam2LffM333nBNnaL6pHp59m9veUHoZy1hd
-	 NrPa0R9IEWK2XMrWI1LcDhijGtSCd6rhKU1lJgtnUHv0Vqd1ujPLob9o2qYTMTOVX3ews
-	 WfNkAFBO+Ybi95PppL1jIpdufKuiRh3EFINYPYk+slD1U2DDQSHWgMUQqAJrK4b7qvw==
+	t=1798131673;
+	b=wTB3F3BVeHjnwCrTZe8O++V8d6R/2DwAOYeGN4jyA8WHYntIXg4N9QWTFSi7x8XRhKhT
+	 Mm2AN6Y0YZg77ZbLIhb4c+LyLR0AgYBIMtxgOeChBU3rRMHfvVAvPqzSRnGU16ME18ITp
+	 jpCKNuNlOqXe515dEZF2aWnNlBtQZlTuAasmiulbnSA/akzvexfNC4rKm5odUrTtvTLJV
+	 XhJ9nQ7Bzd7aYG7YH6U4jKww6nJSQeA4SHb0OZe59nfoDjlKa3dwWs16Q2YOUBYx96HZn
+	 CBUWjdHgDJEuKJ0wHajCJzPke4gY3YVmm3xxhLv3xDnwENWvWxM2TWUdLwgAVZMK+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131673;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zJI7G4R3YqBkAaaUylp2YAo3Jzg3sQMQ0auZO0PJbI8=;
-	b=1CKPd83n8ibr0CIk8wqxgBqDtopUlD9kUXbfC0HZHmonnTtDea0YWTBT43BMP9kEw8o2
-	 NvFi74RXS+IWIhsOSjAKSdtWwbWi+uktLO6NLoH+mg7uPxY077807kQMMI31Hxrc2KNcO
-	 5gtkUR1GIPpm4E1cEYGZzMZj6Jy+VSTP1hdUIJDxH+VG9T0Q5jY4qZIdKvZ0GXhjqwTaV
-	 +hIgVhSrBlaqS/nLgSkxNsTmi9ow/AbVJzKosIKdJVNmmmflkWIOqUghxkVhPeTpigP1B
-	 qOUJRATZjHsFtwdIxXoo34lPwyeaFxkyaDfvb9c39Q23tRW5SjfWs5lDe4R3FdOxNag==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OYDwA41VWyLUOhbcZUyO7oRMlbcxcmu+SQ2v03+7iOg=;
+	b=scCYum8pEtvZaL5n/kwML2BYpHxHCoXH+inNBLoSezN/ggL8CcMarIv/vXcqz2YXQeJd
+	 uHfnALfCaED6NR9Xi0aI4CPLcBf71KhCK0NR5E95M7iQl2rlyxtMkNClPPVVEd08In7z+
+	 pyrT2MHthh+PUnrUbeMj2nrKS1rb+eWLS6ADABwSXPfT6yLhf/dgCUy+phXKC7zZ9bFwV
+	 APENOAbcHS7+3CGG+Zh0Ytp1Ej3ty8D4qnracKLMqsZpvpLVnErTXmb3/Olft0IchS3JZ
+	 BC5pZWYV4w9UPmTdT5gCI6YjOXTyi3fqlScGoCanSvLXDce7ijAzF0fcSj7YaBCdgvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6f5dkNX;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZQilslI/";
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99F0606A31A
-	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 16:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99F0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392EF606A31A
+	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 17:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392EF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6f5dkNX
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f71f594fb7so5721835ad.0
-        for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 08:54:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQilslI/
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f402a8ae66so3311055ad.2
+        for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 09:01:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798131277; x=1798736077; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zJI7G4R3YqBkAaaUylp2YAo3Jzg3sQMQ0auZO0PJbI8=;
-        b=L6f5dkNXnEh5iE9HQnGHtTryWINmYFr/Su8qDwk4E8nA4ekPCvJkV272eoPphxnzwg
-         wQIcOxsJZjr9nO/qo9SsqEWX8s13JQnb7/8ckTy7TPA90kP/MaV6iETWpz3iJBmp6DbV
-         1bWw1iKRwSdAPI5Vu3d9H5cYrGa9wUZbGJb63BXjp3SeqM7IqD56XA4z8ir7P7ACef8H
-         nkjnBRNIv1cC6o38sm+2WPjeiavFrr7Z+Cjlt1KWdTx7i6y1Qn/gnpc08XnTkU3+Xfng
-         TLSUIfxLVWd9HQzyBlErhG6fPPeuYmQJj0hNRvqSi7jmbfQ5cG3DZqudb6uojWZGGJIv
-         pRVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798131277; x=1798736077;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798131672; x=1798736472; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zJI7G4R3YqBkAaaUylp2YAo3Jzg3sQMQ0auZO0PJbI8=;
-        b=mvvBhwGvK1VbQTpGkH2tldTQPyZA98oxBca1Ha9ygATax26e/OGg+Z/8tnaucp4qRV
-         DfEUsaYvOWGd8CW4mBztHlTkRHW5Xz4z6tWvE7HaXsekbE4B3Jqur7uhhA7qgGmjAfoj
-         A6zPjCUc2ishAg3ovA6jZG5VFlRwhffPmmRcetyMv0hSynnDmdlKrJN5zTu36uN4e8CZ
-         AO5dneqX9ItA5RizczW9XM0vFsdF4wjYc1O3W/ZkZrRT77IOtpf1iiI0oPyFEzPRce0f
-         19m3vRFGhu/PdIUFnQivNYfSKl3m5FG8yvofVNjeCpVArKVSjXqtm94Qs81QGsJkoQqg
-         2WEg==
-X-Gm-Message-State: AB4q+uFsQJisX4Zfc8fpB/S4K1EaZX/+7J4Gm/waHctC776b5pIjUyqh
-	sHgLhp/MFBifKWYMv4Vx+gDzKcu+UBWLjkiHOS8WmSxgwg8K+1gKJ8RC
-X-Gm-Gg: AZFdTZcXlzV8K0r20TVpVZAgS4PnldHe323fKKEin9XHRkE549xKrztAXX84Ve5hHdc
-	WC7yWXuQK1tRPi6KiJOQ/3YoZhTLcYb92Oue1O66bZ8tcCZ/YzPCmCmEuNS034uYtOnPD8qDvGo
-	tBEFwpg3Jj1ANgaSqzmYe3OA+eipq9xdC4dfkOhgog5uxLKgRLOFsviXVE5CVu+mlA+amhn8OKM
-	VD4f7OF0VbjiceB3AWwRMVr0QOJItvv/qlg4l8zJ3GVToTSFRvR8R6PahHhIN6YCjAC7PiIx/PA
-	7C8vcFrl4EU1nCxzeeeObZRpQA5o4MwIn+h3Bd2DCEVvmkU/GCxfAeGa9E8jf/Zjr2xENlDe2nl
-	PUBBbDEimvutUnJiTWbcAl96p+W2D7YmmutN8HKghrOH0Ez0J1EX8zWk/mP5DPa2ElD7Papjo/1
-	GsDoF6oiKedc51ry9YsCNlXgGbjwGQrHNESJ9nNNbd8VNoXbr5JG9K2kMzB8rBqI0bySWkdKKdr
-	0w+tfnpmUnsgsXaZllktuqx7v1HYIJtKckzQ+078hShRa2aZCBan4JsoxQWKnNssO5h20iIwWin
-	C5Qo5ZJcyz+C1HKy9zfvjOkDizr2myAdwtAQE6kenLJ67m128FpUvOw2aKYosRSjZUnwUoq030d
-	ufegLkla1yIEejJERTV72FioK/lDJsiQjDagCz3G626m+aM8UxGBHvlW1kM6YJiHStRPD
-X-Received: by 2002:a17:90b:2807:b0:3b9:8f5a:9b2a with SMTP id 98e67ed59e1d1-3bbbaf8b614mr13697992a91.1.1798131277010;
-        Thu, 24 Dec 2026 08:54:37 -0800 (PST)
+        bh=OYDwA41VWyLUOhbcZUyO7oRMlbcxcmu+SQ2v03+7iOg=;
+        b=ZQilslI/59gZfD+rdr+UhEnfPRn9fSRR1Ok9OZcC7GHupxmFULlhkflyXIyA5U2FJC
+         6EwN+T1RsG3afmZVqI6hwyUPa/HlCwnHAlpGFj2RVDx4vw6oA5hxiCQYaqOl342LDy/j
+         o9ME7UARaMvpZVa8wPc6Ye6jiVojl37F19FWdJAh/sELLe4/6Ibf+bD+kfZwznbiH6OG
+         LfH2SxQ64lKhoBdXPWFwpcZ76nAHZM+O4EgdV8HFZ69IWzpOXScxvaSTkxt7FGhnTjC1
+         3bIDAvjMFD1j2ANJUoQsiSulNzjmVkoud+ItOHRomRBjOYzao7CJ1XJBMVFqRqYAfl48
+         oJAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798131672; x=1798736472;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OYDwA41VWyLUOhbcZUyO7oRMlbcxcmu+SQ2v03+7iOg=;
+        b=jaRV8hZXDHCEbXh+ptd3w8ud4NlEbROaxqkc8Ad3UvYck/85QgB6EpT2HOazL++L+u
+         ExrNPtZX53Z36u8pjQ4//yCcQS8VkQyxRhk0qOLBv4MAjodI7SpYTsBNCmUhTcBFXSjY
+         lF4vexsZx6qKOEnMxVEeam/uH5o+F9ysWrqo3KjXvPB7wqW+k86l5hHkJRePbJbjTdk4
+         IiSvFfyMM2YipNd6AAVQG4rk94D0OMNHuoMzwR3KXltknP90bKB08ciKeJVJQV/XbIT2
+         1ftpvH7hbZys4+5QshtP3I8Vc+5Ai4zrzp1WCt+mXOFSvv16la+Z4xkDsYTWjotFPvZM
+         etFw==
+X-Gm-Message-State: AB4q+uGf4O9DKEEvusFNqqLsh9eYTsvJ1wDytL4FyILxkCNLe1RO2NBy
+	ZrWLKfK4+85939TUJBcjygyzDj9+sAi2Au5kOm61ySPTnJdnd8Y0Odrh
+X-Gm-Gg: AZFdTZdwtn0LWWwnSO2LAkZI/ZvyODP+RxkTmecqYrYyumSmy0p5VdLkNG4QVsayMlz
+	R/htiA5+AoD5810V5+KkD6EHrKPFMT9vYvmfzV4y6ungUiHFE2UUPo3Bq9nnRkDLvH3zI2xm1Rk
+	py24YtO/liYq0zF82sbiwqfQIvSYlPcXs9lFS3UumYvq48WsN/6mprZdm1LeKsTijzS6iS4IsaX
+	LW+IacKMvjLTPl9kEcTKYgzbfaVEA0nscM4i1IRVD10YdPwzGaRmRKzzs+tvFO1dkoU6sYDjpTx
+	9r3YXV8C62ey+91nrO7IQpAaVsbuq4LSuFPGcmp6U1PxkhOz4RntSSw9UrZitWKK9299K7ivPpn
+	UCrQEkg+5IvvfJzbcAmddm9ZQBhL3ktPB9Ofp+oi5dy2B28+eAxSLWkccbIEq1kXmwpU+e6FZ6g
+	WGUHifiBTiy3+sDDdy2OedlA8A0o56vLQn1iF5w41csNNVP7F283WZS0It1OeZCD22uUWH6XNw/
+	SPXm98uEB4aYXv5WGkWUVm6eqyZPb1YBlLvlPj/25ZGDPl9gCOb16j7Xspo0i2jHt97mHZppBhl
+	AnHwmN+VHJxJ7uE9BV6eLvrA0cKwiyMPf9WJs1SM3FuINM59wCj7r4HunI6fH8iLphFsRbMXblf
+	aHzte/dPBICAh1eRx08rVxi5k0FYREUHsvjs2z/dCn1a+fTYIL+QuCv4rCFcExzVDYrsnIw==
+X-Received: by 2002:a17:90b:3d92:b0:3bb:9904:9a4c with SMTP id 98e67ed59e1d1-3bbbbce2405mr11402420a91.6.1798131672238;
+        Thu, 24 Dec 2026 09:01:12 -0800 (PST)
 Received: from lima-ssd.tail011d47.ts.net (180-177-200-47.dynamic.kbronet.com.tw. [180.177.200.47])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm24662238a91.13.2026.12.24.08.54.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm26656238a91.10.2026.12.24.09.01.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 08:54:35 -0800 (PST)
+        Thu, 24 Dec 2026 09:01:10 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
 To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 Cc: linux-block@vger.kernel.org,
 	linux-nvme@lists.infradead.org,
 	Christoph Hellwig <hch@lst.de>,
 	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>,
-	Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Subject: [PATCH blktests v2] nvme/085: test a file namespace on overlayfs
-Date: Fri, 25 Dec 2026 00:54:14 +0800
-Message-ID: <20261225-blktests-nvme-085-v2-1-zwwe1f@gmail.com>
+	Keith Busch <kbusch@kernel.org>
+Subject: Re: [PATCH blktests] nvme/085: test a file namespace on overlayfs
+Date: Fri, 25 Dec 2026 01:00:49 +0800
+Message-ID: <20261224170049.7051-1-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ay0F3_4SkUN-YL-5@shinmob>
+References: <20261221-blktests-nvme-085-v1-1-zwwe1f@gmail.com> <ay0F3_4SkUN-YL-5@shinmob>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -99,171 +102,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-overlayfs leaves the i_blkbits of its inodes at 0.  A target that takes
-the block size of a file namespace from the inode reports an LBA data
-size of 0 for a file on overlayfs, and the host hides the namespace:
+On Thu, Dec 24, 2026 at 08:54:40PM +0900, Shin'ichiro Kawasaki wrote:
+> Thanks for the patch. Overall, it looks good to me. I ran the test case
+> on v7.4 kernel with and without the kernel fix. And I confirmed that the
+> result was as expected: it failed without the fix, passed with the fix.
 
-  nvme nvme0: invalid LBA data size 0, skipping namespace
+Thanks for running it on both.
 
-Back a namespace with a file on overlayfs and check that the host shows
-it, with the size of the file and a logical block size of st_blksize,
-capped at 4k.  The kernel fix is "nvmet: use vfs_getattr_nosec() for the
-size and block size of file-ns".
+> One nit comment is short options. For readability and robustness, I suggest
+> to use long options instead of short options, such as,
+>
+>   mkdir -p   ->   mkdir --parent
+>   mount -t   ->   mount --types
+>
+> This guide may make some lines too long, so no need to be strict too much.
+> Please see if it makes sense for the options in the test case.
 
-Tested-by: Soumyadip Saha <soumyadipsaha1990@gmail.com>
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
----
-Changes in v2:
-- Use long options for mkdir, mount, truncate and stat (Shin'ichiro).
-- Skip the test without CONFIG_TMPFS, stop when a mount or truncate
-  fails, and unmount in a cleanup function too.  When v1 was
-  interrupted, both mounts and its temporary directory stayed behind.
-  Sashiko's review of v1 pointed these out.
-- Rebase on master (bf3b597fb2a5).
+It does. v2 [1] uses long options for mkdir, mount, truncate and stat.
 
-What the test checks is the same as in v1, so Soumyadip's Tested-by is
-kept.
+v2 also skips the test without CONFIG_TMPFS, stops when a mount or
+truncate fails, and unmounts when it is interrupted. What it checks is
+the same.
 
-v1: https://lore.kernel.org/r/20261221-blktests-nvme-085-v1-1-zwwe1f@gmail.com
+[1] https://lore.kernel.org/r/20261225-blktests-nvme-085-v2-1-zwwe1f@gmail.com
 
-Tested on arm64 in a virtme-ng guest with nvme-loop, on nvme-7.5
-(aa83af9da4f6) without and with [1], each with native NVMe multipath
-on and off (nvme_core.multipath), 20 runs each.  Without [1] every run
-fails:
-
-  the host hides the namespace
-  logical block size 512, expected 4096
-  size 0, expected 1073741824
-
-Every run with [1] passes.  The guest has the coreutils of Ubuntu
-26.04 (uutils); 3 runs per kernel with GNU coreutils end the same way.
-A failing mount or truncate, or Ctrl-C while the host is connected,
-leaves no mount, temporary directory, subsystem or controller behind.
-make check is clean.
-
-Keith's "nvme: test passthrough metadata with mixed memory data
-vectors" [2] adds its test as nvme/084, so this one stays nvme/085.
-
-Claude Code (Claude Opus 5.5 for v1, Opus 5.6 for v2, an AI coding
-assistant) wrote this test and ran it.  I reviewed it.
-
-[1] https://lore.kernel.org/r/20261221-nvmet-file-blksize-v3-1-zwwe1f@gmail.com
-[2] https://lore.kernel.org/r/20261215171524.2631442-1-kbusch@meta.com
-
- tests/nvme/085     | 92 ++++++++++++++++++++++++++++++++++++++++++++++
- tests/nvme/085.out |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100755 tests/nvme/085
- create mode 100644 tests/nvme/085.out
-
-diff --git a/tests/nvme/085 b/tests/nvme/085
-new file mode 100755
-index 0000000..8846193
---- /dev/null
-+++ b/tests/nvme/085
-@@ -0,0 +1,92 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-3.0+
-+# Copyright (C) 2026 Chung-Wei Lan
-+#
-+# Test a namespace backed by a file on overlayfs. overlayfs leaves the
-+# i_blkbits of its inodes at 0, so a target that takes the block size from
-+# the inode reports an LBA data size of 0 and the host hides the namespace.
-+# The target has to ask the file system, with getattr, for the size and the
-+# block size.
-+#
-+# Regression test for patch "nvmet: use vfs_getattr_nosec() for the size and
-+# block size of file-ns".
-+
-+. tests/nvme/rc
-+
-+DESCRIPTION="test a file namespace on overlayfs"
-+QUICK=1
-+
-+requires() {
-+	_nvme_requires
-+	_have_driver overlay
-+	_have_kernel_option TMPFS
-+	_require_nvme_trtype_is_fabrics
-+	_require_kernel_nvme_target
-+}
-+
-+set_conditions() {
-+	_set_nvme_trtype "$@"
-+}
-+
-+cleanup_nvmet_overlay() {
-+	_cleanup_nvmet
-+	umount --quiet "${TMPDIR}/ovl/merged" "${TMPDIR}/ovl/rw"
-+}
-+
-+test() {
-+	echo "Running ${TEST_NAME}"
-+
-+	_setup_nvmet
-+
-+	local dir="${TMPDIR}/ovl"
-+	local file opts uuid ns bs lbs size fsize
-+
-+	# The layers get a tmpfs of their own: TMPDIR may be on a file system
-+	# that overlayfs can't use as its upper layer.
-+	mkdir --parents "${dir}/rw" "${dir}/merged"
-+	_register_test_cleanup cleanup_nvmet_overlay
-+	mount --types tmpfs tmpfs "${dir}/rw" || return 1
-+	mkdir "${dir}/rw/lower" "${dir}/rw/upper" "${dir}/rw/work"
-+	opts="lowerdir=${dir}/rw/lower,upperdir=${dir}/rw/upper"
-+	opts+=",workdir=${dir}/rw/work"
-+	mount --types overlay --options "${opts}" overlay "${dir}/merged" ||
-+		return 1
-+	file="${dir}/merged/img"
-+	truncate --size="${NVME_IMG_SIZE}" "${file}" || return 1
-+	fsize=$(stat --format=%s "${file}")
-+
-+	# The LBA data size follows st_blksize, capped at 4k.
-+	bs=$(stat --format=%o "${file}")
-+	if ((bs > 4096)); then
-+		bs=4096
-+	fi
-+
-+	# Add the namespace before connecting, so that the host finds it in its
-+	# first scan. --no-wait-ns: a hidden namespace has no device node to
-+	# wait for.
-+	_nvmet_target_setup --blkdev none
-+	uuid=$(_create_nvmet_ns --blkdev "${file}")
-+	_nvme_connect_subsys --no-wait-ns
-+
-+	if _nvmf_wait_for_ns "${uuid}" created; then
-+		ns=$(_find_nvme_ns "${uuid}")
-+		if [[ "$(cat "/sys/block/${ns}/hidden")" != 0 ]]; then
-+			echo "the host hides the namespace"
-+		fi
-+		lbs=$(cat "/sys/block/${ns}/queue/logical_block_size")
-+		if ((lbs != bs)); then
-+			echo "logical block size ${lbs}, expected ${bs}"
-+		fi
-+		size=$(($(cat "/sys/block/${ns}/size") * 512))
-+		if ((size != fsize)); then
-+			echo "size ${size}, expected ${fsize}"
-+		fi
-+	fi
-+
-+	_nvme_disconnect_subsys >> "${FULL}" 2>&1
-+	_nvmet_target_cleanup
-+
-+	umount "${dir}/merged" "${dir}/rw"
-+
-+	echo "Test complete"
-+}
-diff --git a/tests/nvme/085.out b/tests/nvme/085.out
-new file mode 100644
-index 0000000..373fbd2
---- /dev/null
-+++ b/tests/nvme/085.out
-@@ -0,0 +1,2 @@
-+Running nvme/085
-+Test complete
-
-base-commit: bf3b597fb2a5e600044e2e8bccfeac84e29406a2
--- 
-2.53.0
-
+Chung-Wei
