@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131786;
-	b=Wh0+p0xA89GvN8mmusxMIen2W3vbU5I/TTMnsEiGK4cOUK3dxAXbHDdqpOAGr/w6XLhq
-	 izC25B/4cC0c0by7tuav0MbqO0sG+C7RM6aJXyi+83fnRcayeYbJrmEJ95D1WhuVTtFSE
-	 Tjuk6Fdy4pgYpCq1SGHDornDcCw2r/LAEKYAzsPMkStoIvvPFKpIhercjYINjtvChIL99
-	 KAamRiTIoAQxIfG6NWA7aQfXSQKsWeUfAatW5MWgdQduZoFCPtlmn8nxjVutKX6ioYEIt
-	 lnh2gMsVK+4jVAnClcPlfZiQRTbaZ/4lBlF+OVg7SiyXqqKL5hLO5LpB3DvFxpzSmkg==
+	t=1798142139;
+	b=PG52iAtdlaK+DiK/uWGR32g78n71/4sXkUVj7F5zDL1724fvxyMcBCJeaeDLqsHuG+Od
+	 +HXy4GkgpOygEzGhKo985EfUVnAllDa4OG43Hyo2OXOcOfYWaac7WAiQhtJbctLVL4RJ2
+	 Fb8+yECa8hf2JzWyDHBUdDLZTz94Q4ke3BGexmXKpUXk9To6kjKLGyfnH9h2t41otz4FK
+	 TkZsAXC2Oa3Dm2C5v1fdA5FY64UPo44U4P7pdqk7vB0ocPHpYI3RgqF6bUfvcuMS/afXO
+	 8AeFF2kaPzSLwKL7e6eYqtPc1GC1UUU4nnRPTf+THabYkesnNWtcf+HFU1Mt7VBHByA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131786;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/DUyw9XtdzOby+eKViv9EEETpwbks0Z7yP2IuPAdQVE=;
-	b=KO5fnXLNUHFFvCMqmZ0PngxrtaT89FPK2pwdSrND2FUZcFmVAFHaey6iZBW0l1GK7AdM
-	 UAq1yLzH0EkX4XH2mLFU0FLBY7cPLtHjLtqlP3TNo6WGGDv/KZGGxB1MohPJDMQxIkRu7
-	 EbNUiEu7CMyKIQ+ezijqEEh1cenirRDZzbNNSuHrqXYbdgjMzdljELWi8vJIkkY0h5sm+
-	 Wt4UsDEhf1E6Wsm9g7t5kAbrkgTW8l4+31PVsAhmXHrH99OMPqbRQx4TFbNmM3pMqK1Ap
-	 flUWZi+AX7ivHjP4WuYYEvbvpyRfCLaa7uJGt0K7HtcPkfA643ELWVkvOxKJpXbkzIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798142139;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=eR844v+RndVU62cOPYQVRJtxMwWpn/Eqd0swjujx5Xw=;
+	b=Nw3y3Z75xpH3ZmKilW2h0wwJKEGdntTcOSxvYBkxl+aABEP7VnoMBSlrwaBfBB3wrQ4A
+	 JBbNMaQmNzrWuIe3BcYr+ZwOA4ZmreNFw49BuHMiPq3+36e861YuUeRR3HLtjWedPsVr+
+	 Na1MNglVEVUuXTchMgaXzgLEcoM4ZKNMlztoNhaElt3bPh0EmP3vznVDJFc9M9LqZgns4
+	 g1R3hRTDTINWIcBNDC9d7CuGuiwLLEAZpRpq8Juu0dYKjwVgIS74sTvvtMksKWTEtEvSJ
+	 lssAugY3D69ee6AkdED5GYjmSt0yEJDWuV33xUDiz5Bf2yLZHPFYiecwMXJ5eeIpLKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIUA+Gly;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DA9606A31A
-	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 17:03:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIUA+Gly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3377F1F000D9;
-	Thu, 24 Dec 2026 17:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798131786;
-	bh=/DUyw9XtdzOby+eKViv9EEETpwbks0Z7yP2IuPAdQVE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RIUA+Glyd4ey7WglVsZo2lk9WspXvs97PmJdjw9pV6hM1zodJdXV+5ltuZgjNagiV
-	 B0LMKOsMenvzS+TutEww40frbwNOdzv7M8/PKi/Q3I5qwYiZD3qQOK1ixD8Aggmrf0
-	 mgv8TqUuxTothTLaeRpup2dOLNlawl2J1uRhQCPNOdG9qehUDQ7g+ax8wcvZsak141
-	 BJEWVId2vhD49yoKhBfn3M8Y+k5vHd/DeqU0UNzDIDUeZYjY+6JTiwSodqOwEVevpf
-	 tg+0k8T4HSycXGxcjxuYt/+WY/9MHVxLo5pnItWUfHK0zE1n3KJcEiFIJh26SIE5tO
-	 A1K1YZ0RQcZsw==
-Date: Thu, 24 Dec 2026 10:03:04 -0700
-From: Keith Busch <kbusch@kernel.org>
-To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Cc: Keith Busch <kbusch@meta.com>, linux-block@vger.kernel.org,
-	linux-nvme@lists.infradead.org
-Subject: Re: [PATCH] nvme: test passthrough metadata with mixed memory data
- vectors
-Message-ID: <ay1QSP_1bkpK3gWt@kbusch-mbp>
-References: <20261215171524.2631442-1-kbusch@meta.com>
- <ayo3OnRMVCiSXcvJ@shinmob>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D4C606A321
+	for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 19:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D4C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-58891a2cee5so3133328b6e.0
+        for <linux-block@vger.kernel.org>; Thu, 24 Dec 2026 11:55:38 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798142138; x=1798746938;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=eR844v+RndVU62cOPYQVRJtxMwWpn/Eqd0swjujx5Xw=;
+        b=zXPDIpIkFb98RDKidD6hX+uZ258ENRu4LUOXpQA4QkidPohMV2lxbEmBnrfGXo0p7L
+         GR6Ed7KPq3WWmlovs9hvY5K+X5f+9kZXIq6x+SE+mnyfRJnwksrXgcpnnP85Tp7lTrpH
+         V+q1vOxi1QkgLxFNywJ73zQxnNq4lWcHFvcBZnMKZsGO1Kv2o9foxmlj+MXh1OabQx8f
+         oLWqIe93bg5rm66yG1LcRTeDZWfixziLGwjXcPLFImQJt1uLY3gPMqjaQaNYsDFGTB8C
+         XwZTUWRZLqvSaN3Kqbv3w2u6AcJeRaxlrjC009Fp+qJLLBPhwrEhSlinTpOrD8TRFWxr
+         vYEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmEo5wotDLp59CK1B4VFLUvy9lIO/xvK5SWZCVuYKRsjcB/AZZVez5rNy3qEZUyKrkhzECZ0N/qSaHtw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHFn4Nged2vhxeI2C+7PlbEdVR/To7bLfETwX9fUBg7kN26N0+
+	1SFBjPYv9ZWWtu3BndgLMJ9QYvTuThy1UrMHdMXV2ue/tYtJt0wmWpJpdbu9BUiXxOaSnfyc1NQ
+	hVF6vuPXeD5acan6kEylwgApy+RsgEbUte2QLRP1dSAYbR8G/V5ajNOGvCNM=
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,25 +58,133 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayo3OnRMVCiSXcvJ@shinmob>
+X-Received: by 2002:a05:6808:3c4c:b0:4c3:bc6a:a328 with SMTP id
+ 5614622812f47-5899cdb9cb3mr9696746b6e.31.1798142138154; Thu, 24 Dec 2026
+ 11:55:38 -0800 (PST)
+Date: Thu, 24 Dec 2026 11:55:38 -0800
+In-Reply-To: <20261217065839.3994629-1-changfengnan@bytedance.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2d78ba.814921c8.554b7.0004.GAE@google.com>
+Subject: [syzbot ci] Re: md/raid0: support single- and cross-chunk I/O polling
+From: syzbot ci <syzbot+ci66c1da3979dc0bd6@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, changfengnan@bytedance.com, hch@lst.de, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-raid@vger.kernel.org, magiclinan@didiglobal.com, song@kernel.org, 
+	xiao@kernel.org, yukuai@fygo.io
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 22, 2026 at 06:00:38PM +0900, Shin'ichiro Kawasaki wrote:
-> Thanks for the patch. I ran the new test case on v7.4 kernel, and confirmed the
-> null-ptr-deref was recreated. I also applied the kernel fix patch above, and
-> confirmed the null-ptr-deref goes away. Good.
-> 
-> I made two comments in line below. Other than that, the patch looks good to me.
+syzbot ci has tested the following series
 
-Thanks! Your updates look good to me.
+[v2] md/raid0: support single- and cross-chunk I/O polling
+https://lore.kernel.org/all/20261217065839.3994629-1-changfengnan@bytedance.com
+* [PATCH v2 1/3] block: fall back to IRQ queue when poll tag allocation would sleep
+* [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
+* [PATCH v2 3/3] md/raid0: support single- and cross-chunk I/O polling
 
-On the kernel side, I'm going to send out a series just to address fixes
-for stable separate from the rest of the feature in that set. I'm not
-sure where we're going with it though; I think my proposal handles the
-situation, but Christoph suggested we may want to prevent the user from
-submitting such a request in the first place.
+and found the following issue:
+WARNING in __alloc_workqueue
 
-In the meantime, running this test on a capable device will reliably
-crash your host, so it's a good one to run only on test machines where
-that's okay.
+Full report is available here:
+https://ci.syzbot.org/series/1c8ed009-a598-4722-8f13-8f861b3ba4e2
+
+***
+
+WARNING in __alloc_workqueue
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/5bda56bb-c236-4f0d-b677-a28bf1cef3c0/config
+
+pci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+pci 0000:00:01.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+pci 0000:00:01.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]
+pci 0000:00:01.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+pci 0000:00:02.0: BAR 0 [io  0xc080-0xc09f]
+pci 0000:00:02.0: BAR 1 [mem 0xfebf1000-0xfebf1fff]
+pci 0000:00:02.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
+pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+pci 0000:00:03.0: BAR 0 [mem 0xfebc0000-0xfebdffff]
+pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+pci 0000:00:1f.2: BAR 4 [io  0xc0a0-0xc0bf]
+pci 0000:00:1f.2: BAR 5 [mem 0xfebf2000-0xfebf2fff]
+pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+ACPI: PCI: Interrupt link GSID configured for IRQ 19
+ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+SCSI subsystem initialized
+ACPI: bus type USB registered
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+mc: Linux media interface: v0.10
+videodev: Linux video capture interface: v2.00
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+------------[ cut here ]------------
+workqueue: md_defer is using neither WQ_PERCPU or WQ_UNBOUND. Setting WQ_PERCPU.
+WARNING: kernel/workqueue.c:6151 at __alloc_workqueue+0x1e4b/0x21d0, CPU#0: swapper/0/1
+Modules linked in:
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:__alloc_workqueue+0x1e4e/0x21d0
+Code: 58 8d 39 00 90 0f 0b 90 e9 87 fd ff ff e8 4a 8d 39 00 90 0f 0b 90 e9 79 fd ff ff e8 3c 8d 39 00 48 8d 3d 75 61 31 10 4c 89 f6 <67> 48 0f b9 3a 8b 5c 24 20 81 cb 00 01 00 00 e9 99 e4 ff ff e8 19
+RSP: 0000:ffffc90000067770 EFLAGS: 00010293
+RAX: ffffffff818fa3f4 RBX: 0000000000000000 RCX: ffff888102aa5a00
+RDX: 0000000000000000 RSI: ffff8881088e8d78 RDI: ffffffff91c10570
+RBP: ffffc900000678c0 R08: ffff888102aa5a00 R09: 0000000000000002
+R10: 0000000000000102 R11: 0000000000000000 R12: dffffc0000000000
+R13: ffff8881088e8c00 R14: ffff8881088e8d78 R15: ffff8881088e8d18
+FS:  0000000000000000(0000) GS:ffff88818bdf9000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffff88823ffff000 CR3: 000000000ff48000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ alloc_workqueue_noprof+0xe3/0x210
+ md_init+0x4a/0x160
+ do_one_initcall+0x250/0x870
+ do_initcall_level+0x10a/0x1a0
+ do_initcalls+0x59/0xa0
+ kernel_init_freeable+0x29d/0x3e0
+ kernel_init+0x22/0x1d0
+ ret_from_fork+0x514/0xb70
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
