@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220853;
-	b=LXUX5I8UoFA+7z5joy9bdRzFgh4GQ3PMRZi4DodjFBT89bmEDoTTvMZaSs1rUYX8T+P7
-	 7b/NWDe/n1xy8GRSg/mjDgwAPXlejVtdgKIVTY5/uEeTMai6crnrW0aQ5nyc2wTk93Xre
-	 5CPg21L2qOWY9ePtZSz3GPW4l3L52GSOAM6/oj4eGMVXuEJ8qspQUfUj7k1sCNuNhJ3KL
-	 wi9ZlJIrNgjtoSjcDcEKOIdj3+qHiS5YOr3EWxuSzlNnjVxxMnsYKXAlnpbADWTeKJkOw
-	 uIap6vNq81dmaLVajUKaWKvBE7oR5KMLHFEDPjwu3+pWcS0IdtxZ0FURcdOrbjUMb/Q==
+	t=1798220860;
+	b=0FT8OBcLgvXA4u5YNFMDDmL51finQ+mN00Cikc954zoWepcaB4g01+eL+zOpogLyD7hH
+	 7nsOUTqY3qAA+/ASZdzrXafIaLeiF2iZ8TUZKvH6zeMBrpcKr2PiaKQ2BGZxbkfwNRhWg
+	 iNYw4STDqS6VZUVEYy5+KMAaybvdJEOa/Z2o6W9K1CdcbFtZAEfHZGeyGx3ynMxkE2ZwM
+	 2krU4HqLdbn/JF66/daQ/6HhkTjKMdS6/77LtaPCaRdFEKgYA8L67SdDLOSIIVhtebfc8
+	 /mg6xVlW46M416qNryg2n3QFd2ZJHBmgvTtzIuE8Y2lF1C2MMjp9tDEzBgUjPplKuHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220860;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VQvrW4ZWwALWvrGnsO2mSVUkimDtu3xoCUHwyQvqIpU=;
-	b=hdjOy23GfbAbNU3JQcVMTDFYHxJ5XMVMmUd7YEBJEwogDlCmXfAkkyvaLhD7/XFJ5epF
-	 T78nfjXPyCpDL/uupeujHbRCMaJzFwdlzj9jiKo7TcYcPEpr9kIz6WITG5JmivmzUuqtS
-	 GXSjLKih/TgYOo7r3Vul8uFhkNeZHLoSw3wTa246Hb/TUKulYH4ZW5YRPvHOLzUe2Rx2E
-	 s3gwZHo7CtsVralkfrYen560TpbbVIyvssKDO41h4ab6yrum8Gkl0e7aRgS8gCEoUjTi6
-	 DH2oXHCLNYppOsN9J5ef+xKwCn7jEC3PNwV82cUoK6i+5QID65zUHQA6dTTFOa9VkcA==
+	bh=rav/BJ2XJ7anxdFamjf5r0Jfs0BOjAJoB+HH3/Axtf4=;
+	b=amkpZDio8FYw9oc6MSNz71SdBBhd9+Bi3UqKTzlp/e4ay4dgZ+l9vw72Vgm7eddCY/mv
+	 80MnCAKqsKbGLlHanZUo32XWy7eCM+tYyxpC0/d35XNtA8RL60uOieuoI80tI9S2lskCU
+	 F7RDG+kV3vExCPW5jfaf7e8B49P6KpCGABrNG0wHdSE8DMbie7t3fO8wleXqJaD68J3Hn
+	 p9Yq43XcXxPifmD1I+lhUuYqiKBC5HMOGuiG8gaPKwjJHDTYTg48jPETdLhir7nxmrndv
+	 FWsvQMESF4iHvzGq/lOWPD6bbXWlJXjps3OLvnXrX3UOGTLlW3N4VCr57gRC/w6LGRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=APon2PwL;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dpmeQ2e0;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE78606A322
-	for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 17:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CE78606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8173606A321
+	for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 17:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8173606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=APon2PwL
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso33899985e9.0
-        for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 09:47:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dpmeQ2e0
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso26382145e9.3
+        for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 09:47:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798220852; x=1798825652; darn=vger.kernel.org;
+        d=linbit.com; s=google; t=1798220858; x=1798825658; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VQvrW4ZWwALWvrGnsO2mSVUkimDtu3xoCUHwyQvqIpU=;
-        b=APon2PwLVJbT6Rx2BYHfBArK1pc+gMjqfufdvbpPaPFYkjUNauYwcmUfr9WY09g1kE
-         0etBlH8dFXnaG6vDXNgB6msZ1gxkKgQZPiwJ6R44I++7wTKyAL21aV7pFbV27wTpzG9w
-         4HmXbN558gHKIJC1+OpTuGhi+IiFdC/CccYARRkIFPQuwqmf792yXuJouC4C/iTHpUkK
-         aOs8BntdPes7kP8nGosAxythZR/WW28LPH+pNTZyA3/NzaNvWy+i/IYOppW2G1xQy33Y
-         /WOjWL/qspeMHPs4CIDWEwfCD0Fgw7rOiqZTCUh2o+H94YPfawGagM2J//cwdRfHqTvy
-         rZfA==
+        bh=rav/BJ2XJ7anxdFamjf5r0Jfs0BOjAJoB+HH3/Axtf4=;
+        b=dpmeQ2e09nB8UZjavjdC5QD0nYcFIp6JyXQ6qL9UGMPKva4MCf0HIL2tgK7k2BUGo1
+         ew/cp8YHSyqQ4ue8Ooxhr+EfNGgQ1uIfGNFZvlsTK5jLLxLpVUWzZZcQrCuGqXI4j76e
+         CgSetgU8wTBw5c4g/OV0K8Yw4zSqYLdks7B7PegYpftc2D90kdofypK/NRkU9VZOGiQo
+         ZfkZnbbSrKCITs/PlfFcJ2TidwSwoaXcLHHM1tb1zgHYfWfrehnANCr3HPgg6uGn2e9A
+         XFzdBvZCd4jZ24x85eLJstdLI3FI94DxiHL50AKHXlmkvBD1QIf6qpxmkUoJmKPEuYYn
+         HL/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798220852; x=1798825652;
+        d=1e100.net; s=20260707; t=1798220858; x=1798825658;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:mail-followup-to:message-id:subject:cc:to:from:date
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=VQvrW4ZWwALWvrGnsO2mSVUkimDtu3xoCUHwyQvqIpU=;
-        b=SF5MoJHVNyNsGbOWuP2e9PDsJQuim4HQ0CZ9VDmXnfElIpv+S5kzdwkCNIKtMO0k9C
-         mSYfUMFy1fjS4r5OXJaf6J/alR1Chgr6rDvFEaHubqQuGFdKojD9GJCPGcYjgLcFwpRL
-         XftXmbSiECrOkArFEq3qe0cmELiLS6jV0CAecWk9SkqkejLMvhY0KUwd5xK1KhxBqMm1
-         nHh15vP4KsCqPkRMbSLgCsHrKVoWNyO++akJ+dHPBMWGColvCB3bFn/vXqH9TKjvNIPL
-         IxH38cCxTa8ouPmcKNXBVJeprdjOhcSBdg8y5Qw3Y+z2S6/M66C8IOOQUFPfg/Jnn+fp
-         Y0ww==
-X-Gm-Message-State: AB4q+uHf+jesyYvldlbCpoZOF9tRoPzK+LpNVMSVvtXHtuTXXZ3By+av
-	uVdSsOLM3yeB9E8VotJHrIy+dVfIuXwOeNe5UI3mtcADg+TcDcDd5b0wgEJ6N8CytYc=
-X-Gm-Gg: AZFdTZe6nRB8knWw9GNVxued8WODxbcsdI5qXhm9nFJXkC4CySlTilG5caovQau7S4D
-	u0MnOXekLWiHIFeLxiGkG6s2etmJ01yFM+/r8z8Ml/NViwPUDeXlamOgXaBWx79wzVOmx6joZED
-	G/nrhfCh0w/lETAuUDrFWlwmIqr7P7SHai+z65HDLJYSxWxMlrkoh0LAXrQ+0v0kL3AQc2S9bqW
-	b0X3C7SfI1Qb51HjhT4Xa8Z5euvyXeTGh5+SXM69/kf6t/yyv34sV5QpI0dzjpiVuw8tIw3es4N
-	8J4DF6nRWfxbOB1vrg8vgmB26zTDpUZt0aSP51/gD0RB0jqHo6/Ur81TaAoOa87xiU0+PgAhC5m
-	qMhRgbaDQgVTO2RbsgfITPn8ztzp5YzgHH05Ia18fRi1zOkRTJ94gQ/GNjpUFjyAoh9bMCvSRF4
-	VsZaWg/M6ASjJWIxx73TH+aTF+uM9Sf/BbaD/+V8rQEhNhvqYW80icsSF3NX+xR0eXR23zhtiOH
-	O1JeR87fLQxbqYetKA7D4EgP4/kEKpwnoOK4z/rb/JJ+24yLVkKQzYZCmh1jnhfHEbzKRaFQY6y
-	KJQTARfY5t8f1FG0rBcE3pzPa2s/A1gd4eI9+4j4xIcGRjvNRnTTp32CKU/IqkA3P5fsrfWZy6w
-	3UZhkkqEIRXo3BTtAJJkMGg==
-X-Received: by 2002:a5d:64c8:0:b0:4f1:580e:4517 with SMTP id ffacd0b85a97d-4f1580e47f1mr4324171f8f.11.1798220852028;
-        Fri, 25 Dec 2026 09:47:32 -0800 (PST)
+        bh=rav/BJ2XJ7anxdFamjf5r0Jfs0BOjAJoB+HH3/Axtf4=;
+        b=LHWEX1fYpUpWAV7oqbSgkDB8KLfsVJgrwEsefOWRV2d9sr9yH4cCw68LhcAehkPBYK
+         1T0rmPZKbIXDAmWFdm6+in7O/l3VL/u52BSVB2yICFXQsMqduJJsTRjWC1pJn/C43TWE
+         Mu+fqEmshbejgcdhAtqUa51DWRAeenxEx0wzm8U0ui/RLqHZDejtiGwDXtNxhhM/a/4m
+         7xPw8dZFgAXmisty3Wj/RXug2PlWLJzzqvC+wWNBt+PeAvYdrqfilK+RgG8Q7yPPMxXg
+         Ia4aSqgAS3lLZAVIow2h1RiV5bXzkzUbOOwfy8JVZ1uUPyJtfavtiDEzFhaNeTnv0pTc
+         IWUQ==
+X-Gm-Message-State: AB4q+uHlyqYufhj/UN4k12mN+8qPlkNojE30cuPFDY4aQEYpFJQFRO76
+	KKQOFy0tVKDqsOt5nEt5xZ9ST6kPp7d3SaB3Qp9qzqIvOdEbfks90UxEJ7P69WSb9nMJaMtwZjv
+	UxaoOtIJhxysG
+X-Gm-Gg: AZFdTZdxsNhg4RY8QvTSOxJHmKOzsW2+fAXXsXkEZRJXVrlhq5Xm9pn8aZj5jLJJuIe
+	Lpr3iJjsOXXJoMAmPfET6LKwV8+kgTvweV2Vg1pcS3ZOPxl7QvKiQ8n2fv67SHINl0RLKCpzBgE
+	+vwfLXy20mzBcFYanBMR3D9z9PCbmqaKKJkO/nMAlTRhlmVKujEmsmSE7e4g4aZyBtzEWX48r8M
+	0UFGMC31FgGsW8nED+MwBzHlF46ryiW09Fi3z0yxLTfspwvXZxaPWQeBRHhdhq13zdmzFkri1lS
+	s5tonsi8bfLf7bqHF3yVtxfl6jjHn5/P0L80duY4VDeKkHzL7v84BhTRYMLK/ch7VmDY6J3I8k6
+	dNZCfMdhCqEzCIrn1kqoSJwZvIkuDPuZe6rmrbKG6fOE6MktuOyAGkIO69bEGoqnT2v60YDLbYJ
+	DRT3x+/e/4BCslaK1hsdhVZpBdpHyR+2Hw+eIsnTprTMwM3OPwkTMKLegNS4WJGx6lLoRLmSmca
+	eSuDpz6Gm/VQhPubkyaYvUagFb0yOGYHPkKWjYeoxhfHoOGggJ67DlNNjaW3F7P50jJS7tUOCJj
+	iLLA9ejR7FeUZeAynTQZJG0uWttIWlwBbyJcaYlZr1FJihMwLfHlJYnowKDBhXHxuvpcDxfcQ4/
+	/A3yQ1etYDTyK8J6Cx+WIUQ==
+X-Received: by 2002:a05:600d:2:b0:4bd:c114:f2ba with SMTP id 5b1f17b1804b1-4bdcf85bcdbmr166100755e9.4.1798220858418;
+        Fri, 25 Dec 2026 09:47:38 -0800 (PST)
 Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm40277804f8f.58.2026.12.25.09.47.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm80545145e9.9.2026.12.25.09.47.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:47:31 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:47:30 +0100
+        Fri, 25 Dec 2026 09:47:37 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:47:37 +0100
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
@@ -91,9 +92,9 @@ Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
 	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
 	Ming Lei <tom.leiming@gmail.com>,
 	Ville Baillie <ville@vmb-tech.com>
-Subject: [RFC PATCH 8/9] null_blk: report unwritten blocks with SEEK_DATA and
- SEEK_HOLE
-Message-ID: <2dd87f69b375bd2027c6cf345e94a38ea97ce843.1798220518.git.lars.ellenberg@linbit.com>
+Subject: [RFC PATCH 9/9] loop: read the range past the end of the backing
+ file as zeroes
+Message-ID: <4aab309db8c529036f409e84efa754167e1c3662.1798220518.git.lars.ellenberg@linbit.com>
 Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
 	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
 	Mikulas Patocka <mpatocka@redhat.com>,
@@ -118,168 +119,118 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-A memory-backed null_blk device reads unwritten and discarded blocks as
-zeroes and keeps no memory for them, but lseek(SEEK_DATA/SEEK_HOLE)
-cannot see that. Tests of SEEK_DATA users need a device whose holes the
-test controls without a backing file.
+A read of a loop device at or past the end of its backing file fails
+with an I/O error. That range exists when the backing file shrinks
+after setup. Before v6.15 only direct I/O failed there; buffered mode
+returned zeroes. Commit f2fed441c69b ("loop: stop using
+vfs_iter_{read,write} for buffered I/O") moved buffered reads onto the
+direct I/O completion path, and the error comes from commit
+f9de14bc7e7a ("loop: handle short DIO reads"), which needed a way to
+end a read that makes no progress.
 
-Implement ->seek_hole_data() for memory-backed, non-zoned devices. A
-block is data if a read would find its bit set in the data or the cache
-store; SEEK_DATA skips absent pages with an XArray lookup. Bad blocks
-are data, because reads of them fail. Zoned devices are left out: they
-read 0xff past the write pointer. Without memory backing, reads do not
-return zeroes, so those devices do not support the query.
+Treat the range as if the backing file were sparse up to the device
+size: a read that makes no progress at the end of the file completes
+with zeroes. Real I/O errors from the backing file still propagate, and
+the buffer is still zero-filled before completion, so stale memory
+never reaches the reader (commit 306df0716aa2 ("loop: zero fill bio
+instead of return -EIO for partial read")). Writes there already
+succeed and extend the backing file.
 
-The search holds the configfs mutex, because null_del_dev() frees the
-device under it while a file descriptor may still be open, and drops
-the data spinlock every 1024 blocks to check for fatal signals.
+SEEK_HOLE reports that range as a hole, and SEEK_DATA skips it. If the
+file ends inside a sector, a read of that sector still fails.
 
 Assisted-by: LLM
 Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 ---
- drivers/block/null_blk/main.c | 117 +++++++++++++++++++++++++++++++++-
- 1 file changed, 116 insertions(+), 1 deletion(-)
+ drivers/block/loop.c | 33 ++++++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index d439f29e5210..f16ba5702d0a 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -1814,11 +1814,123 @@ static void null_config_discard(struct nullb *nullb, struct queue_limits *lim)
- 	lim->max_hw_discard_sectors = UINT_MAX >> 9;
+diff --git a/drivers/block/loop.c b/drivers/block/loop.c
+index cf44d3a36c7f..52350caf1998 100644
+--- a/drivers/block/loop.c
++++ b/drivers/block/loop.c
+@@ -354,8 +354,10 @@ static int lo_req_flush(struct loop_device *lo, struct request *rq)
+ 
+ /*
+  * Short read or write - if we get some data, advance our request and retry it.
+- * If we get no data, an oversized completion, or a non-sector-aligned
+- * completion, end the request with EIO and zero any remaining read data.
++ * A read that gets no data is at the end of the backing file: the rest of the
++ * device reads as zeroes. End a write that makes no progress, an oversized
++ * completion, or a non-sector-aligned completion with EIO, and zero any
++ * remaining read data.
+  *
+  * Unaligned completions cannot be passed to blk_update_request(), which
+  * advances rq->__sector in SECTOR_SIZE units. Backing files can legitimately
+@@ -364,18 +366,21 @@ static int lo_req_flush(struct loop_device *lo, struct request *rq)
+ static void lo_handle_short_io(struct request *rq)
+ {
+ 	struct loop_cmd *cmd = blk_mq_rq_to_pdu(rq);
++	blk_status_t sts = BLK_STS_IOERR;
+ 
++	if (!cmd->ret && req_op(rq) == REQ_OP_READ)
++		sts = BLK_STS_OK;
+ 	if (!cmd->ret || !IS_ALIGNED(cmd->ret, SECTOR_SIZE))
+-		goto fail;
++		goto end;
+ 	if (WARN_ON_ONCE(cmd->ret > blk_rq_bytes(rq)))
+-		goto fail;
++		goto end;
+ 
+ 	blk_update_request(rq, BLK_STS_OK, cmd->ret);
+ 	cmd->ret = 0;
+ 	blk_mq_requeue_request(rq, true);
+ 	return;
+ 
+-fail:
++end:
+ 	if (req_op(rq) == REQ_OP_READ) {
+ 		struct bio *bio = rq->bio;
+ 
+@@ -384,7 +389,7 @@ static void lo_handle_short_io(struct request *rq)
+ 			bio = bio->bi_next;
+ 		}
+ 	}
+-	blk_mq_end_request(rq, BLK_STS_IOERR);
++	blk_mq_end_request(rq, sts);
  }
  
-+/* Find the first page at or after @idx in the stores that reads look up. */
-+static bool null_next_page(struct nullb *nullb, unsigned long *idx)
-+{
-+	unsigned long data_idx = *idx, cache_idx = *idx;
-+	unsigned long next = ULONG_MAX;
-+	bool found = false;
-+
-+	if (xa_find(&nullb->dev->data, &data_idx, ULONG_MAX, XA_PRESENT)) {
-+		next = data_idx;
-+		found = true;
-+	}
-+	if (null_cache_active(nullb) &&
-+	    xa_find(&nullb->dev->cache, &cache_idx, ULONG_MAX, XA_PRESENT)) {
-+		next = min(next, cache_idx);
-+		found = true;
-+	}
-+	*idx = next;
-+	return found;
-+}
-+
-+static bool null_sector_is_bad(struct nullb_device *dev, sector_t sector,
-+			       sector_t nr_sectors, sector_t *first_bad,
-+			       sector_t *bad_sectors)
-+{
-+	return dev->badblocks.shift != -1 &&
-+	       badblocks_check(&dev->badblocks, sector, nr_sectors,
-+			       first_bad, bad_sectors);
-+}
-+
-+/* True if @*sector starts the wanted data or hole, else advance @*sector. */
-+static bool null_seek_step(struct nullb *nullb, sector_t *sector,
-+			   sector_t unit, sector_t end, int whence)
-+{
-+	bool cache = null_cache_active(nullb);
-+	sector_t first_bad, bad_sectors;
-+	unsigned long idx;
-+
-+	/* As in copy_from_nullb(), the bit of a unit's first sector is its state. */
-+	if (whence == SEEK_DATA) {
-+		idx = *sector >> PAGE_SECTORS_SHIFT;
-+		if (!null_next_page(nullb, &idx)) {
-+			*sector = end;
-+			return false;
-+		}
-+		if ((sector_t)idx << PAGE_SECTORS_SHIFT > *sector) {
-+			*sector = (sector_t)idx << PAGE_SECTORS_SHIFT;
-+			return false;
-+		}
-+		if (null_lookup_page(nullb, *sector, false, !cache))
-+			return true;
-+	} else if (!null_lookup_page(nullb, *sector, false, !cache)) {
-+		/* A read of a bad block fails: data, not a hole. */
-+		if (!null_sector_is_bad(nullb->dev, *sector, unit, &first_bad,
-+					&bad_sectors))
-+			return true;
-+		*sector = round_up(first_bad + bad_sectors, unit);
-+		return false;
-+	}
-+	*sector += unit;
-+	return false;
-+}
-+
-+static loff_t null_seek_hole_data(struct gendisk *disk, loff_t pos,
-+				  int whence)
-+{
-+	struct nullb *nullb = disk->private_data;
-+	sector_t sector, start, end, unit, first_bad, bad_sectors;
-+	bool found = false;
-+	loff_t ret;
-+	int i;
-+
-+	/* null_del_dev() runs under lock and marks the disk dead first. */
-+	mutex_lock(&lock);
-+	if (test_bit(GD_DEAD, &disk->state)) {
-+		ret = -ENXIO;
-+		goto out;
-+	}
-+
-+	unit = min_t(unsigned int, nullb->dev->blocksize, PAGE_SIZE) >>
-+		SECTOR_SHIFT;
-+	start = round_down(pos >> SECTOR_SHIFT, unit);
-+	end = get_capacity(disk);
-+	sector = start;
-+	while (!found && sector < end) {
-+		if (fatal_signal_pending(current)) {
-+			ret = -EINTR;
-+			goto out;
-+		}
-+		spin_lock_irq(&nullb->lock);
-+		for (i = 0; i < 1024 && !found && sector < end; i++)
-+			found = null_seek_step(nullb, &sector, unit, end, whence);
-+		spin_unlock_irq(&nullb->lock);
-+		cond_resched();
-+	}
-+
-+	sector = min(sector, end);
-+	if (whence == SEEK_DATA && sector > start &&
-+	    null_sector_is_bad(nullb->dev, start, sector - start, &first_bad,
-+			       &bad_sectors))
-+		sector = max(first_bad, start);
-+	ret = (loff_t)sector << SECTOR_SHIFT;
-+out:
-+	mutex_unlock(&lock);
-+	return ret;
-+}
-+
- static const struct block_device_operations null_ops = {
- 	.owner		= THIS_MODULE,
- 	.report_zones	= null_report_zones,
- };
+ static void lo_complete_rq(struct request *rq)
+@@ -1802,7 +1807,7 @@ static void lo_release(struct gendisk *disk)
+ 		__loop_clr_fd(lo);
+ }
  
-+/* Zoned devices read 0xff past the write pointer, so only non-zoned ones. */
-+static const struct block_device_operations null_mem_ops = {
-+	.owner		= THIS_MODULE,
-+	.seek_hole_data	= null_seek_hole_data,
-+};
-+
- static int setup_queues(struct nullb *nullb)
+-/* Reads past the end of the backing file fail: report that range as data. */
++/* The range past the end of the backing file reads as zeroes: a hole. */
+ static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int whence)
  {
- 	int nqueues = nr_cpu_ids;
-@@ -2063,7 +2175,10 @@ static int null_add_dev(struct nullb_device *dev)
- 	nullb->disk->major = null_major;
- 	nullb->disk->first_minor = nullb->index;
- 	nullb->disk->minors = 1;
--	nullb->disk->fops = &null_ops;
-+	if (dev->memory_backed && !dev->zoned)
-+		nullb->disk->fops = &null_mem_ops;
-+	else
-+		nullb->disk->fops = &null_ops;
- 	nullb->disk->private_data = nullb;
- 	strscpy(nullb->disk->disk_name, nullb->disk_name);
+ 	struct loop_device *lo = disk->private_data;
+@@ -1820,19 +1825,17 @@ static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int whence)
  
+ 	pos += offset;
+ 	ret = vfs_llseek(file, pos, whence);
++	size = i_size_read(file->f_mapping->host);
+ 	if (ret == -EINVAL || ret == -EOPNOTSUPP)	/* no hole support */
+-		ret = whence == SEEK_DATA ? pos : LLONG_MAX;
++		ret = whence == SEEK_DATA ? pos : size;
+ 	else if (ret == -ENXIO)
+-		ret = LLONG_MAX;
++		ret = whence == SEEK_DATA ? LLONG_MAX : pos;
+ 	else if (ret < 0)
+ 		return ret;
+ 
+-	size = i_size_read(file->f_mapping->host);
+-	if (whence == SEEK_DATA)
+-		ret = max(min(ret, size), pos);
+-	else if (ret >= size)
+-		ret = LLONG_MAX;
+-	return ret - offset;
++	if (whence == SEEK_DATA && ret >= size)
++		return LLONG_MAX;
++	return max(ret, pos) - offset;
+ }
+ 
+ static void lo_free_disk(struct gendisk *disk)
 -- 
 2.53.0
 
