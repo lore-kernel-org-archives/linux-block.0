@@ -1,111 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220860;
-	b=0FT8OBcLgvXA4u5YNFMDDmL51finQ+mN00Cikc954zoWepcaB4g01+eL+zOpogLyD7hH
-	 7nsOUTqY3qAA+/ASZdzrXafIaLeiF2iZ8TUZKvH6zeMBrpcKr2PiaKQ2BGZxbkfwNRhWg
-	 iNYw4STDqS6VZUVEYy5+KMAaybvdJEOa/Z2o6W9K1CdcbFtZAEfHZGeyGx3ynMxkE2ZwM
-	 2krU4HqLdbn/JF66/daQ/6HhkTjKMdS6/77LtaPCaRdFEKgYA8L67SdDLOSIIVhtebfc8
-	 /mg6xVlW46M416qNryg2n3QFd2ZJHBmgvTtzIuE8Y2lF1C2MMjp9tDEzBgUjPplKuHg==
+	t=1798224372;
+	b=uz2LmOe0NvpcuDZonbVyTT9BVVrQfc3u4+mR/5YGgrHtaSROFJ9sZ92k0Kf9NhbFcj1b
+	 F01F3daMXTNNB8Riy65gelyWxl9M4zvhE/PNf0oRx4pHBxBajR47nPij7CO+sApyJrvMr
+	 pzI7988dl+DNOcFPyDBuoinxViwEtiBlr8KDRi4xYtBu8e9RxkRAfvQ8FF0AynOMkPER5
+	 dwAc3RWlZ9NQWj8B+NNabnQbO1I2SZxgaewNy6r6ZAzUyIEqhvqxsy5+yYY1Tcw+jrx9H
+	 yPxBPcroDAKN68r6M5top4Nd0THIassf7ETChZ733haS7hgum/fmP5Sb4hpIYT19gpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224372;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rav/BJ2XJ7anxdFamjf5r0Jfs0BOjAJoB+HH3/Axtf4=;
-	b=amkpZDio8FYw9oc6MSNz71SdBBhd9+Bi3UqKTzlp/e4ay4dgZ+l9vw72Vgm7eddCY/mv
-	 80MnCAKqsKbGLlHanZUo32XWy7eCM+tYyxpC0/d35XNtA8RL60uOieuoI80tI9S2lskCU
-	 F7RDG+kV3vExCPW5jfaf7e8B49P6KpCGABrNG0wHdSE8DMbie7t3fO8wleXqJaD68J3Hn
-	 p9Yq43XcXxPifmD1I+lhUuYqiKBC5HMOGuiG8gaPKwjJHDTYTg48jPETdLhir7nxmrndv
-	 FWsvQMESF4iHvzGq/lOWPD6bbXWlJXjps3OLvnXrX3UOGTLlW3N4VCr57gRC/w6LGRg==
+	 Subject:Message-ID:Mail-Followup-To:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=Ct8wgRqLVX2QHdWeQW2wiz1u/pJuD1O6GqAKxUUPwU4=;
+	b=G0occEpvLZZSdpreIKwzbyc2c4J4Mio6hNLPfFTE+oo7lTKGVeXePCjr1If1gck9kqAB
+	 jS5lnf9Njd/+OBFgM98DieRDFXK7gU8XtMxIGvPyIzd4c3/A9R+MYpaabGECUWYDTgZqw
+	 sBOWpL0XvMskcRBpdbOQ0UKwREtvqn4zsQi/r86bJpLO9bLGGEI8v5ZIPXoV6s9ZLxsh2
+	 sbVEkVuvit9iZnSbUVnX1/4KZ1PKq9+2C9xH35zW/apqCGddbp83Nj+ys45sWiSJ/km7R
+	 oiKfFOYvRZUbOe+bBmD1P//rOKM4MW3t3WPplAFUkRf9ilyiF92PiUoNbm7rsTAX9iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dpmeQ2e0;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=E5gu5adf;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8173606A321
-	for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 17:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8173606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32411606A31F
+	for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 18:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32411606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=dpmeQ2e0
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso26382145e9.3
-        for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 09:47:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=E5gu5adf
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so22912325e9.2
+        for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 10:46:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1798220858; x=1798825658; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rav/BJ2XJ7anxdFamjf5r0Jfs0BOjAJoB+HH3/Axtf4=;
-        b=dpmeQ2e09nB8UZjavjdC5QD0nYcFIp6JyXQ6qL9UGMPKva4MCf0HIL2tgK7k2BUGo1
-         ew/cp8YHSyqQ4ue8Ooxhr+EfNGgQ1uIfGNFZvlsTK5jLLxLpVUWzZZcQrCuGqXI4j76e
-         CgSetgU8wTBw5c4g/OV0K8Yw4zSqYLdks7B7PegYpftc2D90kdofypK/NRkU9VZOGiQo
-         ZfkZnbbSrKCITs/PlfFcJ2TidwSwoaXcLHHM1tb1zgHYfWfrehnANCr3HPgg6uGn2e9A
-         XFzdBvZCd4jZ24x85eLJstdLI3FI94DxiHL50AKHXlmkvBD1QIf6qpxmkUoJmKPEuYYn
-         HL/Q==
+        d=linbit.com; s=google; t=1798224370; x=1798829170; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:mail-followup-to
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ct8wgRqLVX2QHdWeQW2wiz1u/pJuD1O6GqAKxUUPwU4=;
+        b=E5gu5adfmTS2+YPCM5AQKCigRcrgt+ejNG7SyX7OqREIshtMoCQjFCFbVAisEFXBUX
+         dN5VXL1+gwHyfEPA+4Aqh0v344qHmZeLriWRchykpVx8oIIQmvgA2z59SEMa6dyORbd1
+         LXZsCok6xi3ZDEMuTX3cK6m5ZraZ8QuchmB8/FTqjJSx0p6nQoKlx6A42bocHO/x0XFo
+         +RFXT7Z/KMyFYe+JGYlnDLtPfY26D2SieAgCxhbg/O56e3s1lOPddaWEptm6y6SgBMu+
+         ZNP403polmmMTdXkYQLhv63uhgg6q5OQ08ZJtfYGzH/S9Zlwf8p8tkNAXqz7Vek6WtI7
+         pyDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798220858; x=1798825658;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rav/BJ2XJ7anxdFamjf5r0Jfs0BOjAJoB+HH3/Axtf4=;
-        b=LHWEX1fYpUpWAV7oqbSgkDB8KLfsVJgrwEsefOWRV2d9sr9yH4cCw68LhcAehkPBYK
-         1T0rmPZKbIXDAmWFdm6+in7O/l3VL/u52BSVB2yICFXQsMqduJJsTRjWC1pJn/C43TWE
-         Mu+fqEmshbejgcdhAtqUa51DWRAeenxEx0wzm8U0ui/RLqHZDejtiGwDXtNxhhM/a/4m
-         7xPw8dZFgAXmisty3Wj/RXug2PlWLJzzqvC+wWNBt+PeAvYdrqfilK+RgG8Q7yPPMxXg
-         Ia4aSqgAS3lLZAVIow2h1RiV5bXzkzUbOOwfy8JVZ1uUPyJtfavtiDEzFhaNeTnv0pTc
-         IWUQ==
-X-Gm-Message-State: AB4q+uHlyqYufhj/UN4k12mN+8qPlkNojE30cuPFDY4aQEYpFJQFRO76
-	KKQOFy0tVKDqsOt5nEt5xZ9ST6kPp7d3SaB3Qp9qzqIvOdEbfks90UxEJ7P69WSb9nMJaMtwZjv
-	UxaoOtIJhxysG
-X-Gm-Gg: AZFdTZdxsNhg4RY8QvTSOxJHmKOzsW2+fAXXsXkEZRJXVrlhq5Xm9pn8aZj5jLJJuIe
-	Lpr3iJjsOXXJoMAmPfET6LKwV8+kgTvweV2Vg1pcS3ZOPxl7QvKiQ8n2fv67SHINl0RLKCpzBgE
-	+vwfLXy20mzBcFYanBMR3D9z9PCbmqaKKJkO/nMAlTRhlmVKujEmsmSE7e4g4aZyBtzEWX48r8M
-	0UFGMC31FgGsW8nED+MwBzHlF46ryiW09Fi3z0yxLTfspwvXZxaPWQeBRHhdhq13zdmzFkri1lS
-	s5tonsi8bfLf7bqHF3yVtxfl6jjHn5/P0L80duY4VDeKkHzL7v84BhTRYMLK/ch7VmDY6J3I8k6
-	dNZCfMdhCqEzCIrn1kqoSJwZvIkuDPuZe6rmrbKG6fOE6MktuOyAGkIO69bEGoqnT2v60YDLbYJ
-	DRT3x+/e/4BCslaK1hsdhVZpBdpHyR+2Hw+eIsnTprTMwM3OPwkTMKLegNS4WJGx6lLoRLmSmca
-	eSuDpz6Gm/VQhPubkyaYvUagFb0yOGYHPkKWjYeoxhfHoOGggJ67DlNNjaW3F7P50jJS7tUOCJj
-	iLLA9ejR7FeUZeAynTQZJG0uWttIWlwBbyJcaYlZr1FJihMwLfHlJYnowKDBhXHxuvpcDxfcQ4/
-	/A3yQ1etYDTyK8J6Cx+WIUQ==
-X-Received: by 2002:a05:600d:2:b0:4bd:c114:f2ba with SMTP id 5b1f17b1804b1-4bdcf85bcdbmr166100755e9.4.1798220858418;
-        Fri, 25 Dec 2026 09:47:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798224370; x=1798829170;
+        h=content-disposition:content-type:mime-version:mail-followup-to
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ct8wgRqLVX2QHdWeQW2wiz1u/pJuD1O6GqAKxUUPwU4=;
+        b=Ajv6tybPSCdgRaWA1CKCpO79Fcs3TbfGsCFFVADdx7lTjCfs7O2h8S580xayvFl22K
+         93xFIrKXs2zpwvI3OWHcA5HvywB3aI4NyqFT8I9iMn4SxfUPGyXcpbM9szyXktzg9TnO
+         GRrztgcWvbK7AfBo3Nq6FW7ly1CS2G3zZY9/9gNIzPYLwUHa9yz6BqDCZZiyhyJzwgjl
+         t5USA0ZFiaBZC+mFHl+a+qWdxwuMvZEie48H16qOEDI62iFCnEaXaQMgRcNf4aC4CYzQ
+         B1GPEUl6G91LrIXZQojABnmL2z4TP4oWUTyXRzsWS/eCEli8lUVmqJ8713H272p+bNsu
+         YWXA==
+X-Gm-Message-State: AB4q+uEVVNz2fR1OuMsxTfDh34Xij/NDQa7T7yAYVBopdbvCrzDaWHac
+	ojtLI9LiNrJAcL4QGqpkNVkfVyBjMigQ1EH/NLCHPn2NGr+OfooasDzr0S1RojeG0mpWgHjzqvW
+	JopASjR5hZTf4
+X-Gm-Gg: AZFdTZfR+7Kv8qfkpm3+ftO8hAH4hy33qyDTPtJL/STfqSJBnjhjuvzjYbsnhwOiFLh
+	d2nB3rh17bIwZT16Rn66t7ZzWhbDW/0GXRlTBEYEpcWJKg9fZ9UpKrjdM94frgrOFO3SmIk0LJ8
+	T+i67E0alazTWmUtbL3nxbOa+OH14YjsQaGdb8ZSkE8dmJwpBPZhqm2hY6ROf43vYhuLt2qCuTG
+	4hQC3ePYNmcg0IJlZ+YT61aEEh30V5UOUHSOmezfLbXADwE2sRdKORJDRRoqIkb/66rWOuiVc9e
+	jCmz+xKZGA32ohad19ultOf69AxkTMWurRxAoZRCkP5Eng0OSnoIyFEuzZVmybPvCjprZkdG1Cv
+	/yv5aj0hA+z8QJFwb1M9KGhF5kOik9xcyOTX5wXvsnc+s+R6jNpT44+qXDXbHwdftN0hkrp/uGs
+	cTvPA4k9PdwpRrd4C29SiA6Enk/FYNKrK7ch/HtnagGlHHhAi0tBfn7LbmV5XpLiVAHDl8PoiU/
+	Y9pu7h6SBd4NuC+1znt3kEilbjEXc6MLbW+DKDzO/C7ITudjvupcURQQpFV7IuTFiLyqX4GfAmx
+	cgHLWwRFj1PRXM/ymNtBeYAHHRNhX8CtEN157ycN5dpJKvGFo3G8PYP/6fNwvgxFRYlB1FCQBlv
+	Xp8WwQah8C/EBUP8nxinllFIBD+FH/uRqB3tTdPcKoW+/
+X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr225872975e9.19.1798224370608;
+        Fri, 25 Dec 2026 10:46:10 -0800 (PST)
 Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm80545145e9.9.2026.12.25.09.47.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm418438565e9.2.2026.12.25.10.46.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:47:37 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:47:37 +0100
+        Fri, 25 Dec 2026 10:46:10 -0800 (PST)
+Date: Fri, 25 Dec 2026 19:46:09 +0100
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Ville Baillie <ville@vmb-tech.com>
-Subject: [RFC PATCH 9/9] loop: read the range past the end of the backing
- file as zeroes
-Message-ID: <4aab309db8c529036f409e84efa754167e1c3662.1798220518.git.lars.ellenberg@linbit.com>
-Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
-	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Ville Baillie <ville@vmb-tech.com>
-References: <cover.1798220518.git.lars.ellenberg@linbit.com>
+To: linux-block@vger.kernel.org,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+Cc: dm-devel@lists.linux.dev
+Subject: [RFC PATCH blktests 0/4] test SEEK_DATA and SEEK_HOLE on block
+ devices
+Message-ID: <cover.1798222590.git.lars.ellenberg@linbit.com>
+Mail-Followup-To: linux-block@vger.kernel.org,
+	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+	dm-devel@lists.linux.dev
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -117,120 +101,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-A read of a loop device at or past the end of its backing file fails
-with an I/O error. That range exists when the backing file shrinks
-after setup. Before v6.15 only direct I/O failed there; buffered mode
-returned zeroes. Commit f2fed441c69b ("loop: stop using
-vfs_iter_{read,write} for buffered I/O") moved buffered reads onto the
-direct I/O completion path, and the error comes from commit
-f9de14bc7e7a ("loop: handle short DIO reads"), which needed a way to
-end a read that makes no progress.
+These tests cover the kernel series
+"[RFC PATCH 0/9] block: support SEEK_DATA and SEEK_HOLE on block devices":
+https://lore.kernel.org/all/cover.1798220518.git.lars.ellenberg@linbit.com/
 
-Treat the range as if the backing file were sparse up to the device
-size: a read that makes no progress at the end of the file completes
-with zeroes. Real I/O errors from the backing file still propagate, and
-the buffer is still zero-filled before completion, so stale memory
-never reaches the reader (commit 306df0716aa2 ("loop: zero fill bio
-instead of return -EIO for partial read")). Writes there already
-succeed and extend the backing file.
+The kernel series is not merged, and review may still change the
+interface. I post the tests now so that reviewers of the kernel series
+can use them. Please do not merge them before the kernel side is
+settled.
 
-SEEK_HOLE reports that range as a hole, and SEEK_DATA skips it. If the
-file ends inside a sector, a read of that sector still fails.
+1  loop/014: sparse backing file, offset and size limit, stacked loop
+   devices, truncated backing file; a small helper program checks that
+   the file offset of the backing file does not move
+2  dm/004: linear, zero and error targets, stacking, table reload
+3  dm/005: dm-thin with discard, snapshot and external origin
+4  block/054: memory-backed null_blk with discard, bad blocks and
+   write cache
 
-Assisted-by: LLM
-Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
----
- drivers/block/loop.c | 33 ++++++++++++++++++---------------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+On a kernel without SEEK_DATA support for the device, each test is
+skipped.
 
-diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index cf44d3a36c7f..52350caf1998 100644
---- a/drivers/block/loop.c
-+++ b/drivers/block/loop.c
-@@ -354,8 +354,10 @@ static int lo_req_flush(struct loop_device *lo, struct request *rq)
- 
- /*
-  * Short read or write - if we get some data, advance our request and retry it.
-- * If we get no data, an oversized completion, or a non-sector-aligned
-- * completion, end the request with EIO and zero any remaining read data.
-+ * A read that gets no data is at the end of the backing file: the rest of the
-+ * device reads as zeroes. End a write that makes no progress, an oversized
-+ * completion, or a non-sector-aligned completion with EIO, and zero any
-+ * remaining read data.
-  *
-  * Unaligned completions cannot be passed to blk_update_request(), which
-  * advances rq->__sector in SECTOR_SIZE units. Backing files can legitimately
-@@ -364,18 +366,21 @@ static int lo_req_flush(struct loop_device *lo, struct request *rq)
- static void lo_handle_short_io(struct request *rq)
- {
- 	struct loop_cmd *cmd = blk_mq_rq_to_pdu(rq);
-+	blk_status_t sts = BLK_STS_IOERR;
- 
-+	if (!cmd->ret && req_op(rq) == REQ_OP_READ)
-+		sts = BLK_STS_OK;
- 	if (!cmd->ret || !IS_ALIGNED(cmd->ret, SECTOR_SIZE))
--		goto fail;
-+		goto end;
- 	if (WARN_ON_ONCE(cmd->ret > blk_rq_bytes(rq)))
--		goto fail;
-+		goto end;
- 
- 	blk_update_request(rq, BLK_STS_OK, cmd->ret);
- 	cmd->ret = 0;
- 	blk_mq_requeue_request(rq, true);
- 	return;
- 
--fail:
-+end:
- 	if (req_op(rq) == REQ_OP_READ) {
- 		struct bio *bio = rq->bio;
- 
-@@ -384,7 +389,7 @@ static void lo_handle_short_io(struct request *rq)
- 			bio = bio->bi_next;
- 		}
- 	}
--	blk_mq_end_request(rq, BLK_STS_IOERR);
-+	blk_mq_end_request(rq, sts);
- }
- 
- static void lo_complete_rq(struct request *rq)
-@@ -1802,7 +1807,7 @@ static void lo_release(struct gendisk *disk)
- 		__loop_clr_fd(lo);
- }
- 
--/* Reads past the end of the backing file fail: report that range as data. */
-+/* The range past the end of the backing file reads as zeroes: a hole. */
- static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int whence)
- {
- 	struct loop_device *lo = disk->private_data;
-@@ -1820,19 +1825,17 @@ static loff_t lo_seek_hole_data(struct gendisk *disk, loff_t pos, int whence)
- 
- 	pos += offset;
- 	ret = vfs_llseek(file, pos, whence);
-+	size = i_size_read(file->f_mapping->host);
- 	if (ret == -EINVAL || ret == -EOPNOTSUPP)	/* no hole support */
--		ret = whence == SEEK_DATA ? pos : LLONG_MAX;
-+		ret = whence == SEEK_DATA ? pos : size;
- 	else if (ret == -ENXIO)
--		ret = LLONG_MAX;
-+		ret = whence == SEEK_DATA ? LLONG_MAX : pos;
- 	else if (ret < 0)
- 		return ret;
- 
--	size = i_size_read(file->f_mapping->host);
--	if (whence == SEEK_DATA)
--		ret = max(min(ret, size), pos);
--	else if (ret >= size)
--		ret = LLONG_MAX;
--	return ret - offset;
-+	if (whence == SEEK_DATA && ret >= size)
-+		return LLONG_MAX;
-+	return max(ret, pos) - offset;
- }
- 
- static void lo_free_disk(struct gendisk *disk)
+Testing: all four pass on the kernel series and are skipped on an
+unpatched kernel, in an x86_64 qemu guest with KASAN and lockdep
+enabled. That guest kernel has no CONFIG_BLK_DEV_ZONED, so the check of
+a zoned device in block/054 did not run. The expected output assumes
+4 KiB pages; I did not test other page sizes. "make check-parallel"
+reports nothing.
+
+The tests and this text were written with Claude Code, an LLM coding
+assistant.
+
+Lars Ellenberg (4):
+  loop/014: test SEEK_DATA and SEEK_HOLE on loop devices
+  dm/004: test SEEK_DATA and SEEK_HOLE on device-mapper devices
+  dm/005: test SEEK_DATA and SEEK_HOLE on dm-thin devices
+  block/054: test SEEK_DATA and SEEK_HOLE on null_blk devices
+
+ src/.gitignore       |   1 +
+ src/Makefile         |   1 +
+ src/loop-seek-fpos.c |  68 +++++++++++++++++++++++
+ tests/block/054      | 127 ++++++++++++++++++++++++++++++++++++++++++
+ tests/block/054.out  |  45 +++++++++++++++
+ tests/dm/004         | 128 +++++++++++++++++++++++++++++++++++++++++++
+ tests/dm/004.out     |  59 ++++++++++++++++++++
+ tests/dm/005         | 104 +++++++++++++++++++++++++++++++++++
+ tests/dm/005.out     |  49 +++++++++++++++++
+ tests/loop/014       | 103 ++++++++++++++++++++++++++++++++++
+ tests/loop/014.out   |  43 +++++++++++++++
+ 11 files changed, 728 insertions(+)
+ create mode 100644 src/loop-seek-fpos.c
+ create mode 100755 tests/block/054
+ create mode 100644 tests/block/054.out
+ create mode 100755 tests/dm/004
+ create mode 100644 tests/dm/004.out
+ create mode 100755 tests/dm/005
+ create mode 100644 tests/dm/005.out
+ create mode 100755 tests/loop/014
+ create mode 100644 tests/loop/014.out
+
+
+base-commit: bf3b597fb2a5e600044e2e8bccfeac84e29406a2
 -- 
 2.53.0
 
