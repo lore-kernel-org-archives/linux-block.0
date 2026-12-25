@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218292;
-	b=xiBlr2qrcMgdt3KPYjVEnYJGrmLQNAzPVz5NU1tdVPIq17ptyR5ijsAP2m+tNSqWgMPd
-	 CuaO9Xi3QU+3V2/X+WD0H1TlVinZF6qkL3ch9LaFTAWcTndklpcBfqXa5Pb/Uydgq7XAh
-	 TdOANC6xx5myTKRiz862n1+7MW9mLrQ1MCq+d/IojCVRZHYD/vDHMQjWf9+pMJ7+/jjXk
-	 /HOfG32kn6yHZ5vMoMO5f81o+WSW2s/YbXUzd1aKeHRcBo6pbKFYzjjSGfOJ2BNj9wTsw
-	 JbQvSGutRs1DPJf4YtS506nZGUEF0WpVOXiOoLYzAlNccvLGFC0UUUY+s4sm7oklJfQ==
+	t=1798218317;
+	b=xantS4ju1b2A9xfDQXs5n5LAleyQlKCjPE4WUZZUrTbKAsKWAqIedxZWfAl6IUqzp+/m
+	 qa3gXnhnYIGLj1i/WKXAjK1l3Yo+LOelDBk+adxH4LqsZYkhuFFvAB55ZWYXK5pl9bxVH
+	 zWbcKlBmRvFkbhqHyt3xjZGx/WG52JDVM3SvllILPRoEXOZtKluEfz4gzFwg555fzduMC
+	 dNLeN56hPVNSmTGYEdfAHP/JfJx7dveyvQjAtRpb5RTDtoxhJTv041520ep3nnBpAnNJn
+	 URM2ESKoN2pd4qmScqhX0knVp1Jw4Hq1b26efgADvfjCoLazLxl+wNzgNY8BRJ0nA/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218317;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
-	b=qHmhdkb8bLVfGQrLa4X+bnSAPmuGgw/Edut3eGUHSsMhlYWeIYVno276RsGl0cZgyO5U
-	 usQRdo76DXI4aQRvwFUC9SNAyB0Z3F3e05UfkN3PVHd4Rl/axQAJiZGKPHz29yED3z287
-	 r6emPZDV0bMB1ovnjBnAWjtl1DD9v11yvLspKHKeQqr9PMosY28QMpAsUfOFf00RJ5O2t
-	 2lV8eOZ+oSxh1s/axkQjenjJOlHO0GLr71yyEC12CTB4Ud5xy4SF8qiYC3pT4sGhVAPq6
-	 /Uj7OgnDytgCTy+kzOoW7mL4n8YDsoNNaZhhO0H2jKJ+BqyPHGnhcG3pt3QAFrrCZfw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
+	b=3+0J/K0YYdcsJe6Y9u6lN07bQfkS3A34+6DVDWNZBA521MQFbiIUCm9f+hL6h6c/OCVr
+	 57fp/DKAaTW8KRmlHGVM/WG2vMnsdhJqPbu8nKq8tNcbPiMvQrrGlDmcNocdZ7WNa1s+3
+	 1cPAHJn3cCKss1DGv2PLOoItKbkEWJKSZs1hWNvSVdRlGepq2VNyZ4lGzbhlK57MnNnxQ
+	 H5sX8XBUB136hpV7jdkhbxdh4R81tMAdycoFAXt4TXmHGNrcMvzql6StKD2O5uimc6Spm
+	 Qyk2XLMmVo0oPFXOQN2netlXQkFhnuyik/DHvYB5/HqaEI/GBNr9DdmhWNfrKdCDIhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGW5TDAt;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fH2aAxx+;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AECA606A31F
-	for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 17:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AECA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0596F606A322
+	for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 17:05:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0596F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGW5TDAt
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so1655626a91.0
-        for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 09:04:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fH2aAxx+
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f554371927so21535225ad.1
+        for <linux-block@vger.kernel.org>; Fri, 25 Dec 2026 09:05:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798218290; x=1798823090; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
-        b=ZGW5TDAtVBRP8l/S0V5oqn2CgV+0+Njq710OG7pIV60hUqsJUs1LRhjcUQq2zLdPFt
-         DYo5YRovVYNyezdCPyTl8sjFS6xJUsuZv78kMlktZCRvmtjggf0AETCo0fOqQs5OFt1l
-         1Cyn2+5hGR3Kz86FCT3lvFrHmp4WtQjPLKzrie3tcxpcpuu/5i1D/MB4UYhJsu1IUoK+
-         8lQQ9W3l8VI02Phu1InPnqbLrHrPvL2OVy0C4fdnrMChZx+5mw2uTdkGHCy6AMtPH8AU
-         86xcE+8WvpChX/9HbG+Tm1nahvK5ZbOEmNyxYedJPdo5fp0Bw2t3SxQfmrSmisEzMDZC
-         YL8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798218290; x=1798823090;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798218316; x=1798823116; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8CxyS6FcjYdnHeFJjnvXwBCgHB9CaFs41bG4PlG6RVc=;
-        b=S48C4IDLbRb+GHLSxxRBSRuUZNijxKv82kZ8drSBmCyn7tmdqg+fAIngJGHOcuA0b+
-         cUxoF7TZzC+iTTQrFcH2EBhR6flgTiPd/LNSAC9LtqK/DAHEoG/qjbTaobBx5n8zIVXy
-         aYadAxM43svBj2AQ//nJTFYmr99i+7z6vTWNQ5ZfRc39uv0LIyvI9ASqda1/nsXCBdxZ
-         WVrycAI7AtXj4DLxIytmdhaTkk2Zgi8zYXnAm16KsK+GVbBoMx6IeFB99t9PqVJPsxXf
-         sVLGl2JvhtxRxljlU0k5AC8igEP/o6+Z+ot+VzmD9qcs2+Hp7yz5xQzX3w3j+al9rNKs
-         Ibyg==
-X-Forwarded-Encrypted: i=1; AL+hErFAlK0lTJKNF9aK9UlaRaEkk+0BxU0X+tIzOrDbQcgquQx1RBle2+d53xt9nJb2bpG4TE2Z3NVzzoxAqQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWS7Davpd7i2JxDAiPBKm0MVDbQ7OZJas8BFQsAb4cRI4WViTO
-	WmibZgnx4pc6Bc40hIaNxgKDH644aqYdEEuF9LnXnk58+nreT2qH6DKv
-X-Gm-Gg: AZFdTZdz1Gzmq1Yg+/B2nhP6Wd50Ra49DZfCKOc/H/xFWVI+CyNJDIF4u+FkSEbfQhb
-	fYr5fUg9JVJkf4Vw8RranybK0yhAjEyWSlU0jA7GkzdiIJUGglfBQ5OAbc6pGzLtyDpXIFVOxth
-	bhaRnRmRBCsmw0Ive8F+eyGBWdHb1S3war8wyJMTA/zMF2yupxW7kzj8R8qdOf2qF57yZgsN9JA
-	B4rEsnIjWo3YeAVDGegDAPrjYpQMr56HtspClZFzpyQDSuAjqDfFD3X9+CXhpgqlt9OmYp9z0ki
-	FYHcv/vz0/3bKogq4zocigT/4FHtFTv/pfPXdnQM1DoRBaq+v74ShNyVHNPeSNCeMiGHTm0wP1w
-	3HzfDR/VzbZ+7ClMkOSumMhWKo77afR7VVYI22ioBhN+egcLIihAXvv4/GlzKwkfQLB29krJVES
-	7++26c6S/ssy8tBmXCTbYU4XJtsVIyFiZ1q3xVSBb22dWE6vQclDF4bsBE4ct1obuNqkXG2NBgx
-	2g3OIXyERRVPlyErP/3a7uswq231T1sQB+D8IW0aBFlKG8WyYldHiAYG3A5uun6pLcFhKjq7z6o
-	B04iFBWlSE473nwF7X5d5hKhen73pVJ253yRTsO6bO8vVq/13hVY7Yh5z13nYwuemSGVDGC7MDU
-	Jf5RK
-X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id 98e67ed59e1d1-3bbbbbd0e86mr10148435a91.67.1798218290591;
-        Fri, 25 Dec 2026 09:04:50 -0800 (PST)
+        bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
+        b=fH2aAxx+65AITw/XgChOU6B177MagKX3RcXbv0ZkT2CmMwYgp28avXVNTePsw9XxiT
+         i+3sA/g/5rjt6pxcosdd+0mbueszDEcDt/83JmNS+am8uwuWmsyDR7mTrWUr6ceDJrcj
+         SZ05EHB7C2ZfZaKCbcyCJ/m1aMu5bqSn+xW1ScTbSa1G4u+axTP567cUFEKaidiC8ZsE
+         w2UDGirk8ReHRzkJ2YAkaBW9otbGiYSAV0BvVnFg8L3K1GVacE8A6AYFAIzc0Wd+NbKe
+         tOOpRTVClmypU+4oD+pOIZ8zxa3+WthztcBA2fFBBMdth+qdcFO63ms/4VcDlDHoHDwQ
+         A0vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798218316; x=1798823116;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SdPlotF10tdAyqZ7C4vZfXWxmHJW+fwWrfoEmXQz+kY=;
+        b=vhPaQIb7F+8kRTtgPz8SZjmNDuD8h/CUHZSiw1d604Mbc6LT37WNrqYCNZDbEQVy4f
+         SGtt/sIuhTlUqXdMriRXO04B4L9PGsHF9pNemo6+ImYtsnjrn8K83KCUiFgSqy1npysy
+         h86etLzdlhXZ+Ucc5WzT/IHYCOYWAtfQ2GUEaZEpfiC6TdpjHitByczSqF2mQSlJIb9I
+         i1quOWpJalCmMIYm2T5BejrxGwMXhGVUBUAZ0jxs3tW46zEjmNRDyNmhKgAGYjjAMYf3
+         yh/pWYXiC7XcYfiUF+qIWeTYFBZX7e/5M7G5mjBhBUnPc6vNRl+SIqNcJUmDFr65Lhma
+         mUyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFDeufVP/zkGNW0tvRHjGHtvj8uNp9wdWsUEfR/U+ek1jInhRoLeXnIW310zQjjb2+ccj7mW6i2H6t/jg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmV/WmRdrVDBxvu0sj9NQw0O8hSArNpxuPzQHGY0RL62Gj/uXu
+	wUpkU93Rzc0AgKRDBBP0c6Yu1bwiOiHmeJWJAbIFSPur1C30WwgOoJkhCIPDyYMgiEwn91kh
+X-Gm-Gg: AZFdTZfwECjjzJQnUXMHfwiRHmwCmLiM/Ay56viy1vCsCeWEuNuXQlEoP8edO5wB3aw
+	oQgxvcma0/mtQ08z26epbqKupkwak+zP++puLmp4oVQGskZNrkoE3F7HmNTy4UA73c2RAdiq/g8
+	1BE0BUmHWu/SI6TadFZm/LYZcgNAC5t+aE6HVxYlWI5jXi4qKm3eCdcvLpgdWi911cNRPI3bKfa
+	h3ASFn82wZMvmRVLaA8y2AG70TJyeo/Ds6wV4kAcUFJXtoKjzgsbn9t4qK567Q7sWC4BccnkjhL
+	UR0jhbHP92araBza8d5oaHXk/9rnjbKBrVQToe46qXwiCkZYitfXC/ssBHZNXy9edibwEoOvogg
+	4ahHDo5YDUltAu9cMyfpF8E2BHILE4tugRBASTkueF0e+9B2CsJt1dhBSuVt4Vl7zHSK2+fAZ2d
+	BmX/Wc5sRwRX8ltJAt+YyvYtAOSI3gg7XvoRd9S37JcMsvo25DIftlP3QK2eSuzOLN8Gf5BpFwY
+	GXAnHpAB4gDJ82aQCk9dMtmRMY9AUzwXQ6Lim6civokA/V58PJ4CC2/Jz40PPLbtezlRNuihp6F
+	slNh2ejcW6cEfWFofsaVXX4Cqck311HzYHqH/I+TEqHZKN7VMObdFQgeR9j8ybSw+jotIkiDFuq
+	nqPr7
+X-Received: by 2002:a17:902:e74d:b0:2f5:a1a0:2b42 with SMTP id d9443c01a7336-2f76588b4a2mr91109865ad.11.1798218316192;
+        Fri, 25 Dec 2026 09:05:16 -0800 (PST)
 Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm15394068b3a.38.2026.12.25.09.04.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm113069465ad.36.2026.12.25.09.04.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:04:50 -0800 (PST)
+        Fri, 25 Dec 2026 09:05:15 -0800 (PST)
 From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 To: Miguel Ojeda <ojeda@kernel.org>
 Cc: rust-for-linux@vger.kernel.org,
@@ -112,10 +113,12 @@ Cc: rust-for-linux@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-mm@kvack.org,
 	Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-Subject: [PATCH v2 1/2] rust: docs: remove consecutive empty rustdoc lines
-Date: Fri, 25 Dec 2026 22:04:24 +0500
-Message-ID: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
+Subject: [PATCH v2 2/2] rust: docs: pluralize rustdoc section headers
+Date: Fri, 25 Dec 2026 22:04:25 +0500
+Message-ID: <20261225170425.89314-2-mubashirrindbaloch@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
+References: <20261225170425.89314-1-mubashirrindbaloch@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -127,79 +130,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove duplicate empty `///` lines in Rust kernel documentation.
+Use the preferred plural section names `# Examples` and `# Invariants` in
+Rust kernel documentation.
 
 Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.com/Rust-for-Linux/linux/issues/1109
+Link: https://github.com/Rust-for-Linux/linux/issues/1110
 Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 ---
- rust/kernel/block/mq/request.rs  | 1 -
- rust/kernel/debugfs.rs           | 1 -
- rust/kernel/dma.rs               | 1 -
- rust/kernel/dma_buf/dma_fence.rs | 1 -
- rust/kernel/rbtree.rs            | 1 -
- 5 files changed, 5 deletions(-)
+ rust/kernel/debugfs/file_ops.rs  | 2 +-
+ rust/kernel/dma_buf/dma_fence.rs | 2 +-
+ rust/kernel/i2c.rs               | 2 +-
+ rust/kernel/io.rs                | 2 +-
+ rust/kernel/page.rs              | 2 +-
+ rust/kernel/sync/set_once.rs     | 2 +-
+ rust/kernel/uaccess.rs           | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/rust/kernel/block/mq/request.rs b/rust/kernel/block/mq/request.rs
-index 6115f9a..3d5c528 100644
---- a/rust/kernel/block/mq/request.rs
-+++ b/rust/kernel/block/mq/request.rs
-@@ -37,7 +37,6 @@ use core::{
- /// 4. Request is owned by driver with more than one [`ARef`] in existence
- ///    (refcount > 2).
+diff --git a/rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs
+index 47acc48..7a863aa 100644
+--- a/rust/kernel/debugfs/file_ops.rs
++++ b/rust/kernel/debugfs/file_ops.rs
+@@ -20,7 +20,7 @@ use crate::{
+ 
+ use core::marker::PhantomData;
+ 
+-/// # Invariant
++/// # Invariants
  ///
--///
- /// We need to track 1 and 2 to ensure we fail tag to request conversions for
- /// requests that are not owned by the driver.
- ///
-diff --git a/rust/kernel/debugfs.rs b/rust/kernel/debugfs.rs
-index 2beb55d..8cf4833 100644
---- a/rust/kernel/debugfs.rs
-+++ b/rust/kernel/debugfs.rs
-@@ -568,7 +568,6 @@ impl<'data, 'dir> ScopedDir<'data, 'dir> {
-     ///
-     /// The file contents are generated by calling `f` with `data`.
-     ///
--    ///
-     /// `f` must be a function item or a non-capturing closure.
-     /// This is statically asserted and not a safety requirement.
-     ///
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3..3cd8982 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -398,7 +398,6 @@ impl From<DataDirection> for bindings::dma_data_direction {
- ///
- /// `CoherentBox<[T]>`:
- ///
--///
- /// ```
- /// # use kernel::device::{
- /// #     Bound,
+ /// `FileOps<T>` will always contain an `operations` which is safe to use for a file backed
+ /// off an inode which has a pointer to a `T` in its private data that is safe to convert
 diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index 40be89d..d396355 100644
+index d396355..9c1b6b2 100644
 --- a/rust/kernel/dma_buf/dma_fence.rs
 +++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -683,7 +683,6 @@ struct DriverFenceData<'a, T: Send + Sync + FenceContextOps> {
+@@ -275,7 +275,7 @@ impl<T> From<AllocError> for CallbackError<T> {
  ///
- /// let fctx_data = FenceContextData::new();
+ /// When the fence signals, the callback will be invoked.
  ///
--///
- /// let mut fctx = KBox::pin_init(
- ///     FenceContext::new(0, c"dummy_driver", c"dummy_timeline", fctx_data),
- ///     GFP_KERNEL
-diff --git a/rust/kernel/rbtree.rs b/rust/kernel/rbtree.rs
-index 938c1ae..75f1fc5 100644
---- a/rust/kernel/rbtree.rs
-+++ b/rust/kernel/rbtree.rs
-@@ -1176,7 +1176,6 @@ impl<K, V> Iterator for IterRaw<K, V> {
+-/// # Example
++/// # Examples
+ ///
+ /// ```rust
+ /// use kernel::dma_buf::FenceCallback;
+diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
+index b15e73b..047a98b 100644
+--- a/rust/kernel/i2c.rs
++++ b/rust/kernel/i2c.rs
+@@ -237,7 +237,7 @@ macro_rules! module_i2c_driver {
+ ///
+ /// Drivers must implement this trait in order to get a i2c driver registered.
+ ///
+-/// # Example
++/// # Examples
+ ///
+ ///```
+ /// # use kernel::{acpi, bindings, device::Core, i2c, of};
+diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
+index 1dae2dc..fbf17e8 100644
+--- a/rust/kernel/io.rs
++++ b/rust/kernel/io.rs
+@@ -1232,7 +1232,7 @@ impl<'a, T: IoBase<'a>> Io<'a> for T {}
  
- /// A memory reservation for a red-black tree node.
+ /// A view of memory-mapped I/O region.
  ///
--///
- /// It contains the memory needed to hold a node that can be inserted into a red-black tree. One
- /// can be obtained by directly allocating it ([`RBTreeNodeReservation::new`]).
- pub struct RBTreeNodeReservation<K, V> {
+-/// # Invariant
++/// # Invariants
+ ///
+ /// `ptr` points to a valid and aligned memory-mapped I/O region for the duration lifetime `'a`.
+ pub struct Mmio<'a, T: ?Sized> {
+diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
+index 1c0796e..ab1562c 100644
+--- a/rust/kernel/page.rs
++++ b/rust/kernel/page.rs
+@@ -70,7 +70,7 @@ pub const fn page_align(addr: usize) -> Option<usize> {
+ /// This type provides a borrowed version of a [`Page`] that is owned by some other entity, e.g. a
+ /// [`Vmalloc`] allocation such as [`VBox`].
+ ///
+-/// # Example
++/// # Examples
+ ///
+ /// ```
+ /// # use kernel::{bindings, prelude::*};
+diff --git a/rust/kernel/sync/set_once.rs b/rust/kernel/sync/set_once.rs
+index 139cef0..7bb6796 100644
+--- a/rust/kernel/sync/set_once.rs
++++ b/rust/kernel/sync/set_once.rs
+@@ -23,7 +23,7 @@ use core::{cell::UnsafeCell, mem::MaybeUninit};
+ /// - `init == 2` if and only if `value` is initialized and valid for shared
+ ///   access.
+ ///
+-/// # Example
++/// # Examples
+ ///
+ /// ```
+ /// # use kernel::sync::SetOnce;
+diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
+index 9c79309..e4b8267 100644
+--- a/rust/kernel/uaccess.rs
++++ b/rust/kernel/uaccess.rs
+@@ -559,7 +559,7 @@ impl UserSliceWriter {
+     /// Note: The memory may be concurrently modified by hardware (e.g., DMA). In such cases,
+     /// the copied data may be inconsistent, but this does not cause undefined behavior.
+     ///
+-    /// # Example
++    /// # Examples
+     ///
+     /// Copy the first 256 bytes of a DMA coherent allocation into a userspace buffer:
+     ///
 -- 
 2.98.0
 
