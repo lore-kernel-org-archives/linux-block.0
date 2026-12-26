@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.209.25.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293266;
-	b=Bx+H6cLhYwRTI5ZFk2gPx1Y03D4nu+PkcgIe4le2rpFTelN1AgiRnI4TfrlJMUQKB7+A
-	 E7abjaKxHvvZFu8T1+/akH/lZL9UCwQKDq2Ir7s8ouAadl5JaIxdS3/QsAuCWUufQyeX0
-	 idvQN8FGcKDlkimSfQQeGsNM2L0+bSi0Z5bZroe9gclNx08hm7tpc1vLQp73iJgMUiIQu
-	 djsq7HHmrHRbpsn7e43KaJZmYKPX74y59Hd1mu3iNG44V9k52RYlu5QsU2RrGXRkX+Mks
-	 gFBItqM9o2xpQjh7HZlXlEJfN95/EnFxu7Q+ZE4+Ny33f/aZ+ACvgBgWA0wnM2JrAYg==
+	t=1798296579;
+	b=e37osVi4JsfTG3pfBkI8zDcDHhk9h2JTtgHQSaVjrRBLh9b2SKUHcudlD1o8m37x2gHp
+	 +J1QH1ZUsJ9mXVGtJviaA4r7NfGj6/vmONMLj6ujqiT/CpnIOCSPa+eO0oOuXInHVDhLW
+	 kTTOfLy1ydt7eY5t93WqJUztvmlRwDIkoxKbb/kmyV1Aih+Uw/MD8sxNc8FJESv425HMb
+	 r6DJi7fwY+VnQOd1DE7A00GMFjVLPjfT2yrjH5gcs7aG9RaoJ+Iuqxdp66yOE8CMnIAXs
+	 zAuXcN8Q4C/C9YBZC0S38wtvB6z4okIZulGockGNjmOGvph16F87WMrhSVumw/7ugdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=6TD1bGF9xquBHh7wb5ntJPvzR77IR8ER3ZOVzqETDgM=;
-	b=XYu/EBBRLd8tNVGj3KaLYfzvSavRXEdm60e9Nnz4mthj2zIexB6S8y8TaL1bZ0rPMg8S
-	 +Ro8WGIC7ExkA0yLWqK/QWnJ5fp9vH8jp1o5aEekSTO+lUP2ovdXFGX5txRPKqu/6PNwQ
-	 QMEntHUT9sssHiKlE771PBZHSY+UDfmcHFWa4P/T9OUFVI/Q5g5Zf/8Yf+P5T3+6BdNRy
-	 eoelGhIWwg8ftWdC3QebWv8xA1dhhSaNm6zFyu59Epuz/eWhatnClgEcDihQA4QYzLxZ5
-	 SgYZuZX3V7Nnn/q4iP3LV1jbLtwoHt+22k6a9W3xBBftBl1l6dX8nt8mgIUcuA0B/wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798296579;
+	h=DMARC-Filter:Received:X-Titan-User-Uid:DKIM-Signature:X-AuthUser:
+	 Received:Content-Type:Mime-Version:Subject:Feedback-ID:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer:X-F-Verdict:X-Titan-Src-Out:X-CMAE-Score:X-CMAE-Analysis;
+	bh=nw1WDIX/rJf2tQMQ/KdkHLQQt+WqBrBcrdeuzpmYY6A=;
+	b=VQp5b/OiiM3y2AnjcvNJMZigEQPndHJYRnfNPPubVLRrB7XcJiit+zFyfKoDuFa7y1Td
+	 bQNHtAzW/uVCzDRFyJCEXy3TLz/uCsy8r+ZOecEeB9VwiMkSBJwc0RceUP/++K/ygewAd
+	 YewfVe+PrziCHgJOHXL6ImtKzwA2CmzAGL370eROpshlycdgZAGHTAsGBRxpyqb66xLFz
+	 SxrJRsjxS4LIXfLemTYEfCspIllpvrnshnYi7aTMU+cBSM/x6vA+iS8FI5PJlXnNY33Az
+	 59F1jAIho7c5gufV5z0vR1ZVQKke4nKnu9VPxbyu3Xo+lrmdWGLtB6mbTc7VnJpFWTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=klHCp6Fy;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=coly.li;
+	spf=pass smtp.mailfrom=coly.li;
+	dkim=pass header.d=t12smtp-sign004.email header.i=@t12smtp-sign004.email header.a=rsa-sha256 header.s=titan1 header.b=AG6Ptpd7;
+	arc=none smtp.remote-ip=209.209.25.108
+Received: from mail58.out.titan.email (mail58.out.titan.email [209.209.25.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2303606A31F
-	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 13:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2303606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91049606A322
+	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 14:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91049606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=coly.li
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=coly.li
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=klHCp6Fy
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38d387cb0a3so568769eec.1
-        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 05:54:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798293264; x=1798898064; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6TD1bGF9xquBHh7wb5ntJPvzR77IR8ER3ZOVzqETDgM=;
-        b=klHCp6FysnEOdyRMANZb9Mz3qOZiA4wwfUniyHaAjAzCFnpIlGshQb2uNdEqqIxeMI
-         Mtv6Bt5zAl3FRObM8G11nasiAX9T+Iwelei0x9iwGI1uTJjmLWZD38b3pKeu1bbBYfWf
-         HtCVqt15MXImZr9b+QE08ZbybOqwWL73FuJMhSqDbugJMboGwYIqVCgbAeek0C0+aTU1
-         b2muuQg+hrrSmd0+tTk2ZH8sx4JDHh/TXvJb3MBwIHxgmAfCqZ11uGh+ZlWyrDjOTK91
-         MHd1fDw1BcPuM27NYWwe1pNcck/2AFaIE8O441EHe3Dn0cS5d2xQcAwyteLuK+GjGMHm
-         LrlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798293264; x=1798898064;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6TD1bGF9xquBHh7wb5ntJPvzR77IR8ER3ZOVzqETDgM=;
-        b=2dLqIRia6p5X3Y0lIEK7s50b7p1qRkBQEiZD1VYLs8vpEne9wb3wWseH6mHVhB2Dha
-         MgpngE/c8EJBzyGh0CTAr7SIo6aGmdE9sryQQq+opKudvck8GLNd9/bDY1VP4P7KgFGA
-         1kznQXBl3Ca/mmMJ6DveB8BnM9O0VCC4HR5ZzSFPRSnh5DHR5ZtZpJ3T3TlS4RO2cSze
-         e/9UBH3GwLxNlWsZJvqkxQ/c1Zv2+3/Tz/2kM3p4l97Wz3BIhJkn4+gSFawEEZG1kE6a
-         JIAXCtR+Mw5gGDMC6o+3dpoKn6hcMkSd5gOd3vdY4OlwIIg5atdJaYjkUEXejVVKl10X
-         u0EQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAulcCf0GgX0Co3d8oTMZPgvld6Ijea8Nia+YHFsDCfjYXPpPeOhIv8WeIHQxVE5kr7ydXzb01cXNRyg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJ3ZBKm8D8XEc8rH3vlCQxmKecBVcYJ/rY+BwhRP5S7sNzRUPk
-	rR6H5Z0o6ygX+q8cIzhXbo1VCri/HkZ90nEJA2KzlUTQpcgWe+uc3Re10ZtRNW70VjQ=
-X-Gm-Gg: AZFdTZd5t/vd86IE3bzVXQWDHJzqIszuZ08nipSsYa+fBjWtvQ9le1lzBv0UPApVqHT
-	ZXgxUqjErLDkslNZjTWgohtlpJ3AvJv9Rlct+QDO9ncwT3fnIgE9LPlaQpJWkfaRlOhMxqJwUYj
-	cO3oMbp9hk19UhE1GjUl5pcm627aFNqV8SjoixxGmJ2X/f59JYzLViK5Vpe0lRi9E85eXaGXQHn
-	pQej+pU2FvSOe1+tTMKQ3IMmFffxRqO7NZmdtGbEI4P0nyT6HmB4BuYQqijxRrGJxEjXzeBAh+k
-	35G0EPkcaNs1tGv2WVGMYSCO0bOVAMNKM73vAgBZVLr54glD9DOZcA+J9bUmmyQ8YEf9SywxiAy
-	2Dkfav1z/uBFTRlrvEJkNo0XobbmZl3CUGrpPA+6sVePCOijsD1zwaC+GTbUyKSwvQwdbXwgFiP
-	uKl/icuil1hGIwSibX+4RbA8VaUZn7/Q06QVSE0/TUD0Ajr7PP6ChzcyBloecGcIVg6cUcyElfm
-	q9Ka63BsD84fXv9Us/Nnf/7p74M+ViUNOJOxd7kBmKRbqCFXeAtq1ofptR5ou48rGdEK5Vl8z0T
-	JuS9owAeea7Xfh6Vtl2jCvDCa7C2K98CsG/6GaWR1fULQG2N0yNk4Kilvuu7UjKaswkh6wvqSPn
-	5cPqAhFb4zj3xyli4ELkqIYidHA+tphXb0Q9//eYuipZB9a5QkcicWK3pS1040aKqp3xreHm5uc
-	a+NpP+gjqzv4NKE+McLQ==
-X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id 5a478bee46e88-38b27a7cd2dmr23021463eec.12.1798293263541;
-        Sat, 26 Dec 2026 05:54:23 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm68516442eec.4.2026.12.26.05.54.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:54:23 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Damien Le Moal <dlemoal@kernel.org>, Miroslav Cimerman <mc@raidlab.org>
-Cc: Naohiro Aota <naohiro.aota@wdc.com>, 
- Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
- Chaitanya Kulkarni <kch@nvidia.com>, David Sterba <dsterba@suse.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>, 
- Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>, 
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224130101.599720-1-mc@raidlab.org>
-References: <20261224130101.599720-1-mc@raidlab.org>
-Subject: Re: [PATCH v6 0/3] block: fix zone write plug error handling
-Message-Id: <179829326256.252891.9629639361545013754.b4-ty@b4>
-Date: Sat, 26 Dec 2026 06:54:22 -0700
+	dkim=pass (1024-bit key) header.d=t12smtp-sign004.email header.i=@t12smtp-sign004.email header.a=rsa-sha256 header.s=titan1 header.b=AG6Ptpd7
+Received: from localhost (localhost [127.0.0.1])
+	by smtp-out.flockmail.com (Postfix) with ESMTP id 4jxQVM2Y3tz6tlD;
+	Sat, 26 Dec 2026 14:49:31 +0000 (UTC)
+X-Titan-User-Uid: eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..upAPieCLht5JXY-W.u-wZBHNvDopgUCKaelhYXbhXv3tK3akEt9Cfi-IwFzneDwwpUqcT74pye6IO0SY4q8sXxeZvcRxfFjZh9ZdWPzpQugpi.SDjFLtNddZJZW5wRXlMhQw
+DKIM-Signature: a=rsa-sha256; bh=nw1WDIX/rJf2tQMQ/KdkHLQQt+WqBrBcrdeuzpmYY6A=;
+	c=relaxed/relaxed; d=t12smtp-sign004.email;
+	h=subject:cc:references:message-id:to:from:in-reply-to:date:mime-version:from:to:cc:subject:date:message-id:in-reply-to:references:reply-to;
+	q=dns/txt; s=titan1; t=1798296571; v=1;
+	b=AG6Ptpd7dX5t0C/FS1oyhPMoqaV8lh3QS/v8hK55w7Crxbmb3M9RdiEtR6eaw7H8ne0GwSOf
+	y+ZYleX1XecSADP+h5xsPa6oJ1Q7heVCzRtyrq2hqnI/iVLMBt042cpalOmY0bjrOH0pWln/vVL
+	/v/YZ2kagU5MXgR2eIHdcyD8=
+X-AuthUser: i@coly.li
+Received: from smtpclient.apple (unknown [120.245.64.245])
+	by smtp-out.flockmail.com (Postfix) with ESMTPA id 4jxQVK1521z6tkh;
+	Sat, 26 Dec 2026 14:49:28 +0000 (UTC)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -102,35 +59,118 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] badblocks: assign rounded sector bounds in set, clear,
+ and check
+Feedback-ID: :i@coly.li:coly.li:flockmailId
+From: Coly Li <i@coly.li>
+In-Reply-To: <20261226134850.905415-1-congnt264@gmail.com>
+Date: Sat, 26 Dec 2026 22:49:13 +0800
+Cc: Yu Kuai <yukuai3@huawei.com>,
+ Coly Li <colyli@kernel.org>,
+ linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <15905298-2A67-4FB3-B49E-F41AF5604D80@coly.li>
+References: <20261226134850.905415-1-congnt264@gmail.com>
+To: Cong Nguyen <congnt264@gmail.com>,
+ Jens Axboe <axboe@kernel.dk>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-F-Verdict: SPFVALID
+X-Titan-Src-Out: 1798296571160534758.3659401.5124480068989096473@prod-use1-smtp-out1006
+X-CMAE-Score: 0
+X-CMAE-Analysis: v=2.4 cv=WOfGtnsR c=1 sm=1 tr=0 ts=6b2fd3fb
+ a=iJlhxMN6eGp5+sNnLm8e7g==:117 a=iJlhxMN6eGp5+sNnLm8e7g==:17
+ a=IkcTkHD0fZMA:10 a=CEWIc4RMnpUA:10 a=pGLkceISAAAA:8
+ a=is7gpZEhYoliWvGdKpEA:9 a=QEXdDO2ut3YA:10
 
-On Thu, 24 Dec 2026 13:00:58 +0000, Miroslav Cimerman wrote:
-> Patch 1 fixes the zone capacity helper.
-> 
-> Patch 2 rejects a write that starts past the zone capacity before a zone
-> write plug is allocated for it. Without it, patch 3 would leave the zone
-> unusable until a zone reset after such a write.
-> 
-> Patch 3 is the patch from v4. After a failed write, it aborts the
-> plugged bios before they are sent to the device.
-> 
-> [...]
+Hi Cong Nguyuen,
 
-Applied to block-7.5, thanks!
+Thanks for posting the fix. But Ramesh Adhikari has fixed this issue =
+months ago.
 
-[1/3] block: fix the zone capacity helper for a smaller last zone
-      commit: 532a89ed8560acc8a2b202cce4db6758185eb455
-[2/3] block: reject writes past the zone capacity before plugging the zone
-      commit: 58fc1e1784c5d21b4a3938b0674b222e17b7de7f
-[3/3] block: handle zone write plug errors when the bio fails
-      commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3
+Jens,
 
-Best regards,
--- 
-Jens Axboe
+It seems people are interested on fixing badblocks and don=E2=80=99t =
+post the fix or bug report to me directly.
+I will submit the related patches to you, and also post a patch to =
+MAINTAINERS to mark me for badblocks.
 
 
+Thanks.
+
+Coly Li
+
+> 2026=E5=B9=B412=E6=9C=8826=E6=97=A5 21:48=EF=BC=8CCong Nguyen =
+<congnt264@gmail.com> =E5=86=99=E9=81=93=EF=BC=9A
+>=20
+> _badblocks_set(), _badblocks_clear(), and badblocks_check() call
+> rounddown() and roundup() as standalone statements without assigning
+> their return values, so sector alignment when bb->shift > 0 is a =
+no-op.
+>=20
+> Assign the rounded start and end bounds back using round_down() and
+> round_up() with 1ULL << bb->shift (avoiding 64-bit division and 32-bit
+> signed shift UB). In _badblocks_clear(), return true when target <=3D =
+s
+> after rounding to avoid unsigned underflow in target - s when the =
+range
+> does not cover a full aligned block.
+>=20
+> Fixes: 1726c7746783 ("badblocks: improve badblocks_set() for multiple =
+ranges handling")
+> Fixes: db448eb68629 ("badblocks: improve badblocks_clear() for =
+multiple ranges handling")
+> Fixes: 3ea3354cb9f0 ("badblocks: improve badblocks_check() for =
+multiple ranges handling")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
+> block/badblocks.c | 14 ++++++++------
+> 1 file changed, 8 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/block/badblocks.c b/block/badblocks.c
+> index 1d7f14c1d747..58d3d6579c08 100644
+> --- a/block/badblocks.c
+> +++ b/block/badblocks.c
+> @@ -857,8 +857,8 @@ static bool _badblocks_set(struct badblocks *bb, =
+sector_t s, sector_t sectors,
+> /* round the start down, and the end up */
+> sector_t next =3D s + sectors;
+>=20
+> - rounddown(s, 1 << bb->shift);
+> - roundup(next, 1 << bb->shift);
+> + s =3D round_down(s, 1ULL << bb->shift);
+> + next =3D round_up(next, 1ULL << bb->shift);
+> sectors =3D next - s;
+> }
+>=20
+> @@ -1072,8 +1072,10 @@ static bool _badblocks_clear(struct badblocks =
+*bb, sector_t s, sector_t sectors)
+> * isn't than to think a block is not bad when it is.
+> */
+> target =3D s + sectors;
+> - roundup(s, 1 << bb->shift);
+> - rounddown(target, 1 << bb->shift);
+> + s =3D round_up(s, 1ULL << bb->shift);
+> + target =3D round_down(target, 1ULL << bb->shift);
+> + if (target <=3D s)
+> + return true;
+> sectors =3D target - s;
+> }
+>=20
+> @@ -1309,8 +1311,8 @@ int badblocks_check(struct badblocks *bb, =
+sector_t s, sector_t sectors,
+> /* round the start down, and the end up */
+> sector_t target =3D s + sectors;
+>=20
+> - rounddown(s, 1 << bb->shift);
+> - roundup(target, 1 << bb->shift);
+> + s =3D round_down(s, 1ULL << bb->shift);
+> + target =3D round_up(target, 1ULL << bb->shift);
+> sectors =3D target - s;
+> }
+>=20
+> --=20
+> 2.25.1
+>=20
 
