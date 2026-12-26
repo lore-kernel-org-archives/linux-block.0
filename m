@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323752;
-	b=kjBOjXpyGGyEIINda9c0EqKGkqib9k8VRZSYv59Puco47QJiHpXdqL8c8pq9eyfflcP5
-	 oD2OBqGFDR7TlkV4T+m+NlxbgpBlG+I3gvzqMEM8AqCXnWtbw17Jub1q3yBYIbszGTfFo
-	 89JOUTLOyMwO1+b0CVjhB/03EJuiiH7R/Vw2ZpO/biwvWLyNWawr66jKh17ZVtggu7m37
-	 tyPxmh4q20RbPQwNzm+I+H6wnEFFn2WKj4TnNStUDwT7kOgWvYgns//Gw9inZ49Fge9xk
-	 D9d4PogiF7GxMUUuDIONOPnKM/EgRpD7olbzUvlQ6huHm4TrBAg5hssfM1qso8sj3Yg==
+	t=1798323754;
+	b=2abYCqDp1NiZD7OyixVgMzwZtOlNTp0JIrmsqQERZI6kPxYTC8pY5XDV1Kf9GxgPGWb+
+	 ffBdiOBAamO1XCQlHioeU1yH15opHJsSEXSrzBzqZxDXf51NPvmunbo7uiLibwF1343Y1
+	 KbvAYf9UW9NH4NJuQ8mO2w04qZUN0TXUHhuppdly/lJj708mZb24RFFdMqCeO9OaYQI0X
+	 jFQWv3BZSspvyLVSsrwm+Xt4PbhYlNIledAkY/tnQDHtnAlo0OpGeFsF+buERWXAXSglU
+	 E6ov+UBxBIrLGBs10XtpyGI4Ifhpytb8XjJ90+t9IY53NoDxXZv2+vEFOvJNXZu0l1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323754;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tSJtBruSQlsWTIRgGxKJfHKXRz1z+OBEVIP+9cMhKDc=;
-	b=qgTxVPEslYg/UIYJqv+o8xwU2ZUe1dlukGBdMU/FL87YkHa7JXvRXwil8p0RDTSix5fN
-	 mPu+ql+7uv2Rj4f1H2l6ZpzFEEF8sldTPovhAPTKHXKAp2iW0xiYnP6w2DIg8ffSQVYUo
-	 MQGeS9QEbzuFs4rIll5ce7FF9GUdtwe5qRWuozVw/xb8+IDEpb+ad40vKirOjoWdAS0vF
-	 SyROvlEMHRAJptjmWrCmZKq11aPSMqrDxTXQg/jtX3FwJY111TkmRrhFX5T1dNNnMCy1j
-	 9NEFu3Ny4JhcIqhq4yGwXYU/l6L61x6nGFwHQ8Xt6B1gcboz9YH8sJFhHlBhnDwLD1Q==
+	bh=PC4gJSoNeXi3l1jdr5sXXGg8eFb30VfHU2BAtJK6lB8=;
+	b=cvKUuijIb5FROFTajSsvjhuecUkAGT5mDYFF7lKfcubIXBxeHRP0zGNE+XAeVOSM4/uU
+	 YHpUo0fYQiszUbycIMr2OOdgY9wYcze3D/ENkNawsNB2zarRKug1/Tubu2QweT+3aH912
+	 tTictoYbMCQ5lHVRZ5Khw+O+1to6ZSyAOwbLYEhq7klk0nT/0WhPshS11MEUVvyt/7/N4
+	 4dFc6hBi/6OXvrffqjcUsH76xeO2LiAJMqiTvSmyYmW8fs/z8mJM9km68Gc810AzPXm3+
+	 +1tyw7escd3LInCO080EWv1bWb021zRyJXCiCm+h1YR8/JY9uenKhmUtytb4Dda8WKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4XeUaG8;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SgV206QK;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FD4606A32C
-	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 22:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FD4606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD9B606A68A
+	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 22:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FD9B606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4XeUaG8
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4f4095a7aso35498187b3.0
-        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 14:22:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SgV206QK
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4f4095a7aso35498197b3.0
+        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 14:22:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798323751; x=1798928551; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798323753; x=1798928553; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tSJtBruSQlsWTIRgGxKJfHKXRz1z+OBEVIP+9cMhKDc=;
-        b=F4XeUaG835m2f11jWP6m3J9qRzKSrpu0CUys9YYlWOfT+6cs5WWjDR18+SY0MR1XgI
-         FEAO3Ux/w7PrQJxVSccReJV8LGKobwJO82XSPi1mlZLvSYxoLDAPp/vXepCQ+KsVXJhs
-         5snbArYTfEdSM4LqziZUPta+N2MrtEXSwj2D/PWBNw7cIwVd4SbMnftSlqjHHCZKvNdi
-         dUA+LmdtnpOxToc5ayLXQiLC5KHD5HNNmDP8azUOqwsP+87b9AhgQrY5x4jVaLAtQhNN
-         ikE+gIElZi7pd3FFs9I2XCNOtLXwMfs7QCKxmzTRGOx2raItlgOiHJsqW+oUUs4x4Z24
-         pQ9Q==
+        bh=PC4gJSoNeXi3l1jdr5sXXGg8eFb30VfHU2BAtJK6lB8=;
+        b=SgV206QKoxflqqlrut2MsERFkO5dX0aptvt1m0wzNoboXssIfuh0C8A+GQ3VT1PJbj
+         lLlYQuMEnEi8dAOllhzyCjNh7vTE56aZeL05OV4//kWMD+IptSbLJ2fgTEbvAy3kutkB
+         nJfps9ufcpJBXGUS5HjzAaMTN95jvwys6KSJmJu7RNjhWlR/xNOTTmA8YhxjCgYMERAl
+         2IjeCeLT52u7pfBrbFOwb4aiY52EOI/vi5wC6GxanM6A4LvtgX6lRz9GtmUkgYrNWkSY
+         xbjmM6pKklzXpW2i/bn9K0u2hkVqAdDRC6YdHYYxg0Xg6SKo7ONmRrz3cyfKy5T1jzEs
+         X1eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798323751; x=1798928551;
+        d=1e100.net; s=20260707; t=1798323753; x=1798928553;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tSJtBruSQlsWTIRgGxKJfHKXRz1z+OBEVIP+9cMhKDc=;
-        b=NFabqssnu0K3yNKxJP6bxdnbOx3s0HCEvLacmFtANKhpZ+mYMAnQUcfLwpQzFOghUR
-         +xMKpp1BPTdwW7QDWT8vSK/qTndVAzHuQN0KIVuk8P1F0qaWiIYGJT0AGXmEbC8T38Ti
-         R/Lzz0bviVbzUu2uSvhAKJtI9CmwppnX749Tmuz5gYwbaYXtGbRncVVS3F3r8MsZEk+U
-         lxgyghQQSGbRQlZCaySJo4xIoBc28kps5CnZmsypdNzbOQLhv02I97NkqDLXAA49M76d
-         3p/al9yTMboYWGtx5ntlXxGq8HszO8whaIoBau3sAGpZeNaS+6C4JpmwfM0ba61JiSx9
-         iLGw==
-X-Gm-Message-State: AB4q+uHpzmqSt0ANAO0TQZyagOZLC47pj6OVl4stoKemo+AqrTLI2UTG
-	m1nu81618JTJ207LxoOm+feF76yqsZ0yDb2OJxGtyejcyIrQPcy49XC5OwMTSpCFijupQw==
-X-Gm-Gg: AZFdTZe8YHy4TXn2Tx/mAd7vXPDVfgZA7Kt3vQrPR9Fb0WUqDvZyNKanQptfubryo8J
-	Ql8JBnBjC8DbkVsaxpxmyfeLVXdFyVNpV6NPEODkiJhlykcW1Jt2gpuZCUSbcvmMTOAr0m2tfbQ
-	+0W/zEup8rEY2ub4gxtGunR0cCGDQAOE3e5oNWKMEZDdVtxNXYTueYIfnNFB9s5y/6H68iasTFO
-	h8KweBIXb+yHJ/IKGMqh5VbRxn2c3Mnsmg4DgkAIeanDvoBF1HZwzloJbCyWZrtknb+PoVUfFeq
-	yUn7yimOLOypAm3zpCcpUUxTAmEqYqJu2vK8m1DZuvLRWvH14XpB+JP45I1ZbNoeCRDGaf7rMYE
-	WOcLwIUpEOsdLmqPG6LmVy7n5ljS7hwJ6NQUb/Zp5Sv6Pe2GQKdy5eHE4wuRdkQA7kZpyiI7IvL
-	yPPZjfsT2HHJHi4fCAQ9iv9/NFFlx2bvPnxZqQOasqagtVhDTKSgb+l2rm1FXKWhTKtjVP2QO7d
-	Aq/JF77ocP7ojr4VNc0qvCiQ5r9QPNR79fMcxoe4UXkWeueWSDKKQ2u6F2QFLTRJQWQe4Pp+3vb
-	HG+3X3sQ64G3Uhf9DMhD4S3w9DnMBoBhaazK9KEyxCXUJEdfJ8H9lvTaP/dgWp6m+Q==
-X-Received: by 2002:a05:690c:a404:20b0:8b5:6873:5294 with SMTP id 00721157ae682-8b91909aa25mr36840227b3.6.1798323751445;
-        Sat, 26 Dec 2026 14:22:31 -0800 (PST)
+        bh=PC4gJSoNeXi3l1jdr5sXXGg8eFb30VfHU2BAtJK6lB8=;
+        b=0RjXEG7N1v/8IOGhrCe+dyJUSzhl3vSm3wXp1oOPkiwQo8sv1ntdVPzt5n0IBwIox8
+         V8iXovcosgwjotSOD/QQpmGR6Ir0HrZbXSwsRvVz7KIVY8T52V/ygZP4ep71JEq6Q0k5
+         uyAbhcDesXEHBcZ80/96XuWcQV2hyuZNLoB7OpJ71ApMtZ5ZnrnU+dIbpZhA2T4jCcfd
+         35LadM5STHzqoVdHQ5hCoQv7MTbpMhowuM6f9KenZMUm53fMP4VSTNvDrDJqcD6GZKuc
+         6F/jZOAXzZO8n3rYyQCmD20J1fKn+7Hr9qWgTwSkK3xKFWEQkdRLfsl1QjTAy2lt+ANV
+         1uFA==
+X-Gm-Message-State: AB4q+uHkQNXvgdGJ2WtIfB3L/MfImuLg2EImsUSCay4PO+JLPbweu28H
+	GBBEWAi6WrATK0KK6Uvz7VZv064ZpkdpEDE0Qho1Mj5dpjWJLe5y57MxYULwJQCmYmxe0g==
+X-Gm-Gg: AZFdTZfEUpr7hWmImc/YktQ3m0ETf0O2VwveWka2bZdXtNVXmHdSVWyQFyudsMaK/m4
+	myCjbC0mzC1wHKzGBWnmEAnrKM+qTXMX1OHB1U55hxHQl7nmdPLcNLAuaSygBLwurEusGWb9mF3
+	UOIFjbYm65cla/xL3clWlrd/hC1+WFYORPSpEJ2bkKFQBr8DnKG1yuvNYCc/yJW63YjOEQN/iKS
+	RfBbx/fK8bQCqzKaa1x4JE0F/ttMLcEjQuG1Pl9Q6piKGQhtRuiQz5OyUVvRxN4JjHLyl6WVlzj
+	wI9us0JvTg/8Y0mhrTw2VVHt6KigjNT8JZDg7sAuyaFxDZwdJQAhywNyQFEVYumAFe143xrt980
+	acN5yJTm9twzYYmXzm2prHOA6U+4fZAf1UcrtbNpPhz+nQmER/1EK+fIZ6DNmIseT77W/ZWvsqf
+	CwSArjq7ltFIKUQ/yPl4oG0MujJreqXLGwP639lQPfdcIWx+O1j0uZXM/00IT+1AgqRPFDxcQlW
+	/B6iMU1Tlxuz1C0qWdVmyc089LxCPMEyixcVA9UXZCqUXCPywOsB+mXF+ZyGw8OdA6edzsqsK8G
+	S035EMWWdb27cG6wOZmSxEwRfc6gIFF0OdA6obs8C0M=
+X-Received: by 2002:a05:690c:a65c:b0:8b9:4ad:6336 with SMTP id 00721157ae682-8b919218316mr48812367b3.13.1798323753073;
+        Sat, 26 Dec 2026 14:22:33 -0800 (PST)
 Received: from beelink ([187.13.210.239])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef411csm105043337b3.35.2026.12.26.14.22.30
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef411csm105043337b3.35.2026.12.26.14.22.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 14:22:31 -0800 (PST)
+        Sat, 26 Dec 2026 14:22:32 -0800 (PST)
 From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 To: Justin Sanders <justin@coraid.com>,
 	Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] aoe: hold d->lock while aoedev_downdev() tears down the frame lists
-Date: Sat, 26 Dec 2026 19:22:22 -0300
-Message-ID: <20261226222223.1613814-2-qwe.aldo@gmail.com>
+Subject: [PATCH v2 2/2] aoe: limit write frames to MAX_SKB_FRAGS bio segments
+Date: Sat, 26 Dec 2026 19:22:23 -0300
+Message-ID: <20261226222223.1613814-3-qwe.aldo@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226222223.1613814-1-qwe.aldo@gmail.com>
 References: <20261226222223.1613814-1-qwe.aldo@gmail.com>
@@ -99,109 +99,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The retransmit timer used to call aoedev_downdev() with d->lock held.
-Commit cffc873d68ab ("aoe: defer rexmit timer downdev work to
-workqueue") moved that call to the device work item so that it may
-sleep in blk_mq_freeze_queue(), and since then the function only takes
-d->lock to clear DEVFL_UP and DEVFL_DEAD. It drops the lock before it
-walks d->factive[], d->rexmitq, d->targets[] and d->rq_list, and
-downdev_frame() puts every frame back on t->ffree through
-aoe_freetframe().
+skb_fillup() adds one page fragment for every segment of the bio range
+that a write frame covers, without checking the number of fragments.
 
-The I/O paths touch those lists under d->lock, and nothing stops them
-from running at the same time. A response that arrives while a device
-that timed out is being taken down is still processed:
-aoecmd_ata_rsp() looks the frame up with getframe() or
-getframe_deferred(), unlinks it and calls aoecmd_work(), which takes
-requests from d->rq_list; ktiocomplete() returns frames to t->ffree;
-aoecmd_cfg_rsp() may reallocate d->targets through grow_targets(); and
-the retransmit timer moves frames between the same lists.
+The frame size comes from the sector count in the config query response
+and from the interface MTU. With an MTU of 9252 bytes or more a frame
+can carry 18 or more sectors. A direct write made of 512-byte iovecs,
+each in its own page, then needs more than MAX_SKB_FRAGS fragments and
+skb_fill_page_desc() writes past the end of skb_shared_info:
 
-With a target that stops answering while I/O is in flight and then
-answers again, so that late responses meet the aoe_deadsecs timeout,
-a KASAN kernel with CONFIG_DEBUG_LIST reports:
+  BUG: KASAN: slab-out-of-bounds in ata_rw_frameinit+0x108e/0x1620
+  Write of size 8 at addr ffff888007fbcc80 by task kworker/0:0H/11
 
-  list_add corruption. next->prev should be prev (ffff88800b35a010),
-  but was ffff888003164500. (next=ffff888003164200).
-  WARNING: lib/list_debug.c:29 at
-  __list_add_valid_or_report+0xef/0x200, CPU#2: aoe_ktio0/128
-  CPU: 2 UID: 0 PID: 128 Comm: aoe_ktio0 Not tainted 7.4.0+ #1 PREEMPTLAZY
-  RIP: 0010:__list_add_valid_or_report+0xf6/0x200
-  Call Trace:
-   <TASK>
-   aoe_freetframe+0xf3/0x1e0
-   ktio+0x8da/0x1c90
-   kthread+0x1b1/0x3b0
-   ret_from_fork+0x3cf/0x820
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
+When a write frame is set up, end it after MAX_SKB_FRAGS segments of
+the bio. The queue has the default DMA alignment of 511, so every
+segment is a multiple of 512 bytes and the frame still covers whole
+sectors. Read frames, and write frames whose segments are large enough,
+keep the size negotiated with the target.
 
-Here ktiocomplete() and downdev_frame() add to t->ffree at the same
-time. The walk in aoedev_downdev() can also go wrong itself when the
-receive path moves the frame that it has cached as the next entry:
-
-  Oops: general protection fault, probably for non-canonical address
-  0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  Workqueue: aoe_wq aoecmd_sleepwork
-  RIP: 0010:aoe_freetframe+0xd7/0x1e0
-  Call Trace:
-   <TASK>
-   aoedev_downdev+0x206/0xcf0
-   aoecmd_sleepwork+0x1b5/0x260
-   process_one_work+0x917/0x1790
-   worker_thread+0x62f/0x1020
-   kthread+0x382/0x4a0
-
-The second report needed a delay added inside the list walk to trigger
-quickly; the first one came from an unmodified kernel.
-
-Keep d->lock held across the whole list teardown, as the timer path
-did before that commit, and release it before the part that sleeps.
-The call from flush() gets the same protection.
-
-Fixes: cffc873d68ab ("aoe: defer rexmit timer downdev work to workqueue")
+Fixes: 3d5b06051cd5 ("aoe: for performance support larger packet payloads")
 Cc: stable@vger.kernel.org
 Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 ---
-v2: no change.
+v2: bound only the write frames, by counting bio segments when the
+frame is set up, instead of capping d->maxbcnt for the whole device.
+v1 also shrank read frames and page-aligned write frames with an MTU
+above 9251 (pointed out by the Sashiko review of v1).
 
-Testing (QEMU, base a79543c10b20, KASAN, PROVE_LOCKING, DEBUG_LIST; a
-user space AoE target on a veth pair that stops answering under I/O and
-then answers again):
- - unmodified kernel: the list_add corruption above in 1 of 5 runs,
-   35 seconds into that run; the other four ran for 300 to 600 seconds
-   without a report.
- - with mdelay(5) per frame added to the walk in aoedev_downdev(): the
-   general protection fault above within 6 seconds.
- - with this patch: 2400 seconds without the delay (723 device-down
-   events) and 902 seconds with it (248 events), no report and lockdep
-   stays quiet.
+Testing (QEMU, base a79543c10b20 plus patch 1, KASAN; veth pair and a
+user space AoE target that advertises 255 sectors and records the size
+of every frame):
+ - without this patch, MTU 65535: one O_DIRECT pwritev() of 18 iovecs
+   of 512 bytes, each in its own page, gives the KASAN report above.
+ - with this patch, MTU 65535: writes of 16, 17, 18, 32, 64 and 127
+   such iovecs go out in frames of at most 17 sectors; a read of 127
+   sectors and a 64 MiB page-aligned direct write and read use frames
+   of 127 sectors (65024 bytes of data). The data read back matches in
+   every case and there is no report.
+ - with this patch, MTU 9000 and 1500: the same 127-iovec write, the
+   read and the 64 MiB write and read, data matches, no report.
+ - W=1 build of drivers/block/aoe: no new warning.
 Not tested: real hardware or a real AoE target.
 
- drivers/block/aoe/aoedev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/block/aoe/aoedev.c b/drivers/block/aoe/aoedev.c
-index 4eb2e68..ff9b576 100644
---- a/drivers/block/aoe/aoedev.c
-+++ b/drivers/block/aoe/aoedev.c
-@@ -204,7 +204,6 @@ aoedev_downdev(struct aoedev *d)
+ drivers/block/aoe/aoecmd.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/drivers/block/aoe/aoecmd.c b/drivers/block/aoe/aoecmd.c
+index c7f7621..521b017 100644
+--- a/drivers/block/aoe/aoecmd.c
++++ b/drivers/block/aoe/aoecmd.c
+@@ -303,6 +303,28 @@ skb_fillup(struct sk_buff *skb, struct bio *bio, struct bvec_iter iter)
+ 				   bv.bv_offset, bv.bv_len);
+ }
  
- 	spin_lock_irqsave(&d->lock, flags);
- 	d->flags &= ~(DEVFL_UP | DEVFL_DEAD);
--	spin_unlock_irqrestore(&d->lock, flags);
++/*
++ * The number of bytes at @iter that skb_fillup() can attach to one skb.
++ * The segments of a bio are multiples of 512 bytes, because the queue
++ * keeps the default dma_alignment, so this is not zero unless @iter is
++ * empty, and it never exceeds iter.bi_size.
++ */
++static unsigned int
++skb_fillup_room(struct bio *bio, struct bvec_iter iter)
++{
++	struct bio_vec bv;
++	unsigned int bytes = 0;
++	int frag = 0;
++
++	__bio_for_each_segment(bv, bio, iter, iter) {
++		if (frag++ == MAX_SKB_FRAGS)
++			break;
++		bytes += bv.bv_len;
++	}
++
++	return round_down(bytes, 512);
++}
++
+ static void
+ fhash(struct frame *f)
+ {
+@@ -386,6 +408,8 @@ aoecmd_ata_rw(struct aoedev *d)
+ 	f->iter.bi_size = min_t(unsigned long,
+ 				d->maxbcnt ?: DEFAULTBCNT,
+ 				f->iter.bi_size);
++	if (bio_data_dir(buf->bio) == WRITE)
++		f->iter.bi_size = skb_fillup_room(buf->bio, f->iter);
+ 	bio_advance_iter(buf->bio, &buf->iter, f->iter.bi_size);
  
- 	/* clean out active and to-be-retransmitted buffers */
- 	for (i = 0; i < NFACTIVE; i++) {
-@@ -233,6 +232,7 @@ aoedev_downdev(struct aoedev *d)
- 		blk_mq_start_request(rq);
- 		blk_mq_end_request(rq, BLK_STS_IOERR);
- 	}
-+	spin_unlock_irqrestore(&d->lock, flags);
- 
- 	/* fast fail all pending I/O */
- 	if (d->blkq) {
+ 	if (!buf->iter.bi_size)
 -- 
 2.53.0
 
