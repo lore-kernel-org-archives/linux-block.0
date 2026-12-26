@@ -1,92 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798324907;
-	b=b6Qmy+M2vrFXhn9O5fjGQzux1cgKW6ih8skrL7KKnRqWk6C4FdIFtrVwy8MN7saZE3jz
-	 riaHnnDL8PIoJPF8r6/YJIHjUnTWKK3PSvGLhPQiPUBHRCUu31G+6UDSiz5RctTpb14h/
-	 0epEMNIu4rNuiXSeQRFhZ4d6ZgceGVPRjW9uCClDgM2MTG9T05N5r2JS7HwOGzJ02OCLp
-	 ZhshR01Rudj01UfurfJCIopxf001GkD1ObaTQRcz327DhNXoKT8OiDdfHKiVbBTt4XDTE
-	 +IXFp1YZebaMFC/hIDB0H7flUa/0akm2IoRD8/Avn2Xpp9suULlrYuTb1t9xagf87Tw==
+	t=1798328246;
+	b=XTNiL+ws62j5R1PRstVlsHbILebOfvqVeqZZwDr7G7ml06K4ys80ZBSyrVkO5rwqB08Y
+	 RL77g+zLoJurRnCR6wm2OLky3s7jgZkBtqBO4Jnv3r6a5lEtZPXtQsK4/EWylXEVJ1gVO
+	 Yh7L7U11p6ruD4YGkic88Y+yik3P/CPjnuJ+8a9MhiRMf2Uqqf/RIM+pmSCTVE9VMpFl1
+	 Ldk9Qj57N7D5Yq/F8gO376kd9YiUfD3UdkDsnS58UwQ2VbDlKNy/q9cWnbLyHARYgfLNb
+	 aF3Sykov7fTfQj0DE4UIBfvXpt4Kbfgj+tAMAnyynBw0F8//9bZ0W+QraEJChWQ7bzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798324907;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YCiXSNLBg6PQ+J4sbCU9uKFSoe+E0o0I5bk06MD2vCI=;
-	b=M+rFZcBh0R7cKP0oOnou8gjbrxF2qHR7kf6vILFgxYFT97UR6EL6szVLYtWRb3J8Hf4b
-	 aRwb8RQpJxEblGcbBS0CvFVVx8av/PaHYIatikquFbOlen4SXRWoC74ekXZCDRsAR12ik
-	 dBtDuSdId1aXnCFuJ0NwOiouBNj9y+QYB3hXlww9IbOx5gi4BKDSK1qmnZ8WHOZTlUCmS
-	 Bs0V5ERzyE78jk9sHpX05t11TkJlm8zgSf3rCyzatdV5+bb2BjGOh2jveBM8MBacrkknR
-	 uCpWJnsnyo6OO/CQ23oA49exdxUqYWbcnWDYCj8vTYzOD4fXvO/IDiaksmZ9mS1mmyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798328246;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=KRtSy77pLiLKVK59Zo20oInp5pf9XDsMZA1adQWruqc=;
+	b=GhgNzbK98r5WDgWxV+AzhnNTEYTf1o1L/yyKEEnZVcPMjmjnflz0VwdPSeF0S7G0wmaY
+	 8dMw6FdvSKmFggR1M6UEk8gSjgaTwC37CeMlUHmF0iaTJIiR8h6QQvJ0m82YIh2A7p1rX
+	 DJZI652SwxqKo0sc+YEmnvqjMpehnOhQAy2rN1vG9vvOKZ8xzmE3rJmtJMka1l/rHHH1f
+	 f1weG+TMMKoDiSIk0mBhs4jlKaE4tPk5KLgstjibIxH44R8Q+R6cQSSXLeYhb0Cm8MhNU
+	 Eu2cuDm+D0c2nOR8RyH1TudMhd6GS7a08xHGPz10x3QXz238XLEA4OJnWGLriGC37PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZ7ldfWR;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=DRkeZWfK;
+	arc=none smtp.remote-ip=109.224.244.107
+Received: from mail-244107.protonmail.ch (mail-244107.protonmail.ch [109.224.244.107])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47511606A321
-	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 22:41:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47511606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BBE606A31A
+	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 23:37:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BBE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZ7ldfWR
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so1404936f8f.1
-        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 14:41:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798324905; x=1798929705; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YCiXSNLBg6PQ+J4sbCU9uKFSoe+E0o0I5bk06MD2vCI=;
-        b=oZ7ldfWR/U6aiWHEDhIzhLdLlQaFq0QyGxx0YWAIRyGf8rHJ8AY6ZSSaMbUZNMqfxl
-         w0emFVitZSjiuKQrv503prtfJFSWfcMgo/r4sZ+vR4SQOi640QQ9CbLyJ5c8Ir51byF1
-         LS3KWj5Csb1qgqzKIMXFeY1jdKz+YO8kNmieqgkPf5H7us+Rwr5xqqlwPTkjjfJlSXcs
-         4pcfXA3LCR1dmbt1t6j26MoVm19ii8oGkX8kaXcHbPVBD516TB201NfSU1C4rv74M1t9
-         Mpa/EYJsp+BaOu70jg8o+ACovGBGKg1Hg9RulkPPUL5tg527tuVgoPj6ZHOkeMvp29gZ
-         Q53g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798324905; x=1798929705;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YCiXSNLBg6PQ+J4sbCU9uKFSoe+E0o0I5bk06MD2vCI=;
-        b=fPWVE0W0Ap6IZMz6IwlK3WXPpW7kxss/lEhK97GhXz8/txNn/3g+ftaAQ9zLxoRMBJ
-         +GO6DJhIJwpm6ovRXh/ZB5x1Lo5Fp7W5JW/V+kqzMkUx0nDpoPf5d6fG5FHrzOYnid6y
-         2F4740yhrSj/QJFLSRBkelos7Q2cj16rQ/ASJ68O6AALUlKS2QuHEYr+yJYqEP/5D11o
-         /fJQdXU8tLY1dx+LkhX7+Xl96Hi0168IOy3Y4tf4jfZFdRpcHqa6HbeP49vp+nI8f1gn
-         EfnyGrcsaOBT6ilfB73wiN9KsimmR8zS3NAtVC79cBluI70lPm7DVyq3fmkVa9fgBIaj
-         L9HQ==
-X-Forwarded-Encrypted: i=1; AL+hErGPEBVL54uezPJBwQ+1VxlYgaDyAGkcYKYefGKbvlwNPgnKCT9881ZPIcwU6L5qdkOzAdTdgJWd7evq4g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHy57Meu2grSNWITVdSyIH92ZWkMdRpfYw9tfKDA9gICYsqslPB
-	IrzXa1qhUvfbpM/QKZZNatufqVkxbaPSw2AHx95RGYK0Uj0S73BgN+e1
-X-Gm-Gg: AZFdTZchhe97nX+LTpEJlN9+1LeuUEA0jl4jeGeSFUrgrIdfJF6cW/rYyXHmwirmkQ+
-	Ugqq4sNFAQCVimPxxXvmmBTIxfrjBUFdi7ROWqjrezt/cAgll2Yapg4Qp9rKuN+y4KaB05srKHc
-	SHf+QJRDMwoemfq0DUK2752sjYI0USoC4igw2YNQkR3HLTBKVxdaawi13m+Cva/zBGhWRYTSRy0
-	MQFmqwruR29C5Zb7V7MS/dfxUuHhUfQ6+LMhgoWWe7rC0voNy367ybmcSwxmogyc3YV45uvdrQH
-	94LZBLEEmyddRaHjUGUv1iqxQezSPlasdFVL3QF4oXEg/DdjkfocVNaRTDWKSazD6WgVT8ANZfm
-	LfthI5gweTCJQ9Y4N3XPYHsc09ZPPy74Tsmz5QPfvd2iaLyP4cSyQD1HBoJYJ64ITRhLiyuoZMb
-	yLo+9N8uL+SDkTKnHW544KuZe7IW2A4JiF3nJXUqGrDwiRWBrZPtyedZekJlD3flB4+uCpXzT5U
-	+pfrjn2MxHbNUibVIoZylTd7oMnCqVFpzeh2JRksTodAFeerhx80zh18ncvKwB5UC01C9NT2CTy
-	/0mOnMm7C2p9dkZor+CToJtoGS3sGMXPShvbQ39SCI8=
-X-Received: by 2002:a05:6000:2c0c:b0:4f1:4fa6:62b2 with SMTP id ffacd0b85a97d-4f14fa66482mr14576776f8f.20.1798324905513;
-        Sat, 26 Dec 2026 14:41:45 -0800 (PST)
-Received: from beelink ([187.40.48.200])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm47867978f8f.12.2026.12.26.14.41.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 14:41:44 -0800 (PST)
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-To: Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	drbd-dev@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=DRkeZWfK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798328240; x=1798587440;
+	bh=KRtSy77pLiLKVK59Zo20oInp5pf9XDsMZA1adQWruqc=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=DRkeZWfKhtk0lKYlOSPoA3w8McogJ4BtBtMguebj4/ogy3RB0phz0r43tfaKJNr1+
+	 wQ/KyKRKYb/75yTOjB75YK9lUlbHX6Y5nONNEr806Oz6OairBpa9sreJMX9QHj3vzJ
+	 VdFKVhwXxP4FpVZG2R4CLcQ+j6mSTmHhRxS1VxY5joM05nnXZ9a/2N1bLxGjAVECIk
+	 7SM7+61cYGDxSSaqYTDj61t8rTJ1Q+W2pzjNsbL8lOl92axc/zRJxFbHx4DgWWmJ3P
+	 bawbly7thUOdp5qmBpOfBnpEdn2Nv90i4HrlS9/nSK3uYrT76S/TrYZiPj2AlY7MtX
+	 AoAFyuIX5vETw==
+X-Pm-Submission-Id: 4jxfCG0bqrz2Sdyw
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Zizhi Wo <wozizhi@huawei.com>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Nilay Vaish <nilayvaish@google.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	Chung-Wei Lan <zwwe1f@gmail.com>,
+	Niklas Cassel <cassel@kernel.org>,
+	Kyungchan Koh <kkc6196@fb.com>,
 	linux-block@vger.kernel.org
-Subject: [PATCH] drbd: reject a Negotiating peer state that comes before the UUIDs
-Date: Sat, 26 Dec 2026 19:41:23 -0300
-Message-ID: <20261226224123.1682694-1-qwe.aldo@gmail.com>
+Subject: [PATCH v2] null_blk: don't let overwrites bypass the write cache
+Date: Sat, 26 Dec 2026 23:37:09 +0000
+Message-ID: <20261226233709.2815886-1-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
@@ -99,76 +71,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-receive_state() reads device->p_uuid[UI_FLAGS] when the peer reports
-its disk as D_NEGOTIATING. device->p_uuid is only allocated by
-receive_uuids(), and nothing makes the peer send P_UUIDS first.
+With cache_size set, writes should go to the cache first, and a power
+off should discard the cache. But if a block is already on the disk, an
+overwrite of it survives the power off.
 
-A peer that completes the feature handshake and then sends P_STATE
-with the disk state set to D_NEGOTIATING, without a preceding P_UUIDS,
-makes the receiver thread dereference a NULL pointer:
+null_insert_page() currently uses null_lookup_page(), which looks for an
+existing page on the disk if there is no cache page. A write then goes
+straight to the disk.
 
-  KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
-  CPU: 0 UID: 0 PID: 4072 Comm: drbd_r_r0 Not tainted 7.4.0+ #1
-  RIP: 0010:receive_state+0x14cd/0x1780
-  Call Trace:
-   drbd_receiver.cold+0x5fc/0xa95
-   drbd_thread_setup+0x142/0x240
-   kthread+0x3cc/0x4f0
-   ret_from_fork+0x300/0x850
+If a write goes to the cache, look up only the cache pages. If there is
+no memory for a cache page, the write fails.
 
-When no shared secret is configured the packet is accepted from any
-host that can connect to the DRBD port of a node that is waiting
-for its peer; the source address of the incoming connection is not
-compared with the configured peer address.
+A block can be split over two pages of a request. Make space in the
+cache only at the start of a block, so its first part is not evicted
+before the second part is written.
 
-Treat the packet as a protocol error and drop the connection.
-
-Fixes: b411b3637fa7 ("The DRBD driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Fixes: deb78b419dfd ("nullb: emulate cache")
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-Testing (QEMU, base a79543c10b20, KASAN; a user space peer that speaks
-the DRBD protocol, no shared secret configured):
- - without this patch: the Oops above on the first P_STATE.
- - with this patch: 5 boots, 2 attempts each; all 10 are rejected with
-   "peer is Negotiating, but sent no UUIDs", the node goes back to
-   WFConnection, and a well-behaved peer then connects and reaches
-   Connected, UpToDate/UpToDate.
- - a well-behaved peer alone: same result as without the patch.
- - W=1 build of drivers/block/drbd: no warning.
-Not tested: a real DRBD peer on a second node, and a configuration
-with a shared secret.
+Changes in v2:
+ - Don't make space in the cache in the middle of a block. With v1, a
+   block split over two pages could be evicted after its first half was
+   written. The second half could then go to a new cache page, and the
+   first half was lost (Sashiko).
+ - Look up only the cache pages also when there is no memory for a new
+   one. The write now fails and doesn't bypass the cache (Sashiko).
 
-Not covered: device->p_uuid is also freed and cleared by
-drbd_adm_attach() under req_lock, and receive_state() reads it without
-that lock, so an attach that runs at the same time can still race with
-this read. That is a separate, older problem which this patch does not
-change; I found it by reading the code and have not reproduced it.
+v1: https://lore.kernel.org/linux-block/20261226215828.2573356-1-mc@raidlab.org/
 
-The DRBD 9 rework that is in linux-next replaces this code; the patch
-is for mainline as it is now and for stable.
+Reproducer. It prints "new" without the patch and "old" with it:
 
-The test peer is not included; I can send it to the maintainers on
-request.
+  modprobe null_blk nr_devices=0
+  cd /sys/kernel/config/nullb
+  mkdir n0
+  echo 1 > n0/memory_backed; echo 64 > n0/cache_size
+  echo 1 > n0/power
+  echo old | dd of=/dev/n0 oflag=direct conv=sync,fsync
+  echo new | dd of=/dev/n0 oflag=direct conv=sync
+  echo 0 > n0/power
+  echo 1 > n0/power
+  head -c 3 /dev/n0
 
- drivers/block/drbd/drbd_receiver.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/block/null_blk/main.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index 4869434..1495ba9 100644
---- a/drivers/block/drbd/drbd_receiver.c
-+++ b/drivers/block/drbd/drbd_receiver.c
-@@ -4244,6 +4244,10 @@ static int receive_state(struct drbd_connection *connection, struct packet_info
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d439f29e5210..d8e75dce7a7f 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -986,7 +986,7 @@ static struct nullb_page *null_insert_page(struct nullb *nullb,
+ 	u64 idx = sector >> PAGE_SECTORS_SHIFT;
+ 	struct nullb_page *t_page, *cur;
  
- 	real_peer_disk = peer_state.disk;
- 	if (peer_state.disk == D_NEGOTIATING) {
-+		if (!device->p_uuid) {
-+			drbd_err(device, "peer is Negotiating, but sent no UUIDs\n");
-+			return -EIO;
-+		}
- 		real_peer_disk = device->p_uuid[UI_FLAGS] & 4 ? D_INCONSISTENT : D_CONSISTENT;
- 		drbd_info(device, "real peer disk state = %s\n", drbd_disk_str(real_peer_disk));
- 	}
+-	t_page = null_lookup_page(nullb, sector, true, ignore_cache);
++	t_page = __null_lookup_page(nullb, sector, true, !ignore_cache);
+ 	if (t_page)
+ 		return t_page;
+ 
+@@ -1019,7 +1019,7 @@ static struct nullb_page *null_insert_page(struct nullb *nullb,
+ 	null_free_page(t_page);
+ out_lock:
+ 	spin_lock_irq(&nullb->lock);
+-	return null_lookup_page(nullb, sector, true, ignore_cache);
++	return __null_lookup_page(nullb, sector, true, !ignore_cache);
+ }
+ 
+ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page,
+@@ -1161,7 +1161,9 @@ static blk_status_t copy_to_nullb(struct nullb *nullb, void *source,
+ 	while (count < n) {
+ 		temp = null_block_span(nullb->dev, pos, n - count, &sector);
+ 
+-		if (null_cache_active(nullb) && !is_fua)
++		/* Don't evict a half-written block. */
++		if (null_cache_active(nullb) && !is_fua &&
++		    pos == sector << SECTOR_SHIFT)
+ 			null_make_cache_space(nullb, PAGE_SIZE);
+ 
+ 		t_page = null_insert_page(nullb, sector,
+
+base-commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3
 -- 
 2.53.0
 
