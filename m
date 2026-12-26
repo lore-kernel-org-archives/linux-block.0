@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798256964;
-	b=kVeZtGONZoT1lVa6GAY0LkKT0NNH06ZFkxxRqmpj/5vWsKJHP1lJmL7VZgA0kldiiDwe
-	 fGD9FAaHCPP1uIWCJRAB4zyG6gIFd67FRNkrscrxXZP2jzchLiYPksfKRaP5D8Z73lc6O
-	 3sTp7guiGGasOCIlpFm5IvrvHD1tEtkqBCrEDbdQ9rUrFMvzwX4v1AtCFla0q44Sne7df
-	 E6cCwvyiIYX5f8if9TvGNU90cG7uTt3wjINuvqVyOY0k9YP2PCDfAt6ZduUqOW4OVQLMN
-	 lZWqIrAweFjkxDa8MxSNEKbxEeFzAUkYuWyptdH5BbpG/Bm+RRhgiWDsz3G87aRDadQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256964;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=S8+1WSmTc3OLLYM9TxqnB3vVqkA3JTVfUloWQY9IsOM=;
-	b=ZpyRBkKNxib9abpH5CdhZJvRi17amZGFLV7wqNf+skDIwTo3ItuJD79djTycjHr1xjhl
-	 VEKuta4zkDg6t6Xe+3HXQltK8keF8xl6yalLri6WWox9HJlDRkFz0DBYgs9Forjca1GBw
-	 pmsxZVbGIiN9HAavmwW1pQeVO1rE4picjw6jFL6t7gWjFH/0ZNoBW7SX8/GXyLOgx4/Qk
-	 8IOP82fTdOiFxOyFYUQ2kov074tizc394X1tXmAnEyLwu/P2WPDu9jaLSTya0ckS5h9Sa
-	 xAt5wEXvHJTm//vLT634fvj22nTJ0+932ux4pDQtQTy4f/yiuS33jOa+LNPw24Ax3sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=LWzAcEfU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798258310;
+	b=sXfTqkLeGWNNPUpq42f1V9sehMaadX2pSgWtzQcvkrLOKN5Wf7t6BlCPpA5TiGeCc6o2
+	 Rz/TM3XMz5CszZD7CL0Ikecb3nHRObc2h2oUjrbCdJp6ymi6/5FDMSVWl2lyxg3tMkj4j
+	 duZ3J7x5/e0loKbGWQ8BUlhhDQ3uB3e3YhfF3LOuXlQ4OWkScyyMfUMh95upARf6X9gaE
+	 t5g/p9W3GfzBguxo8aK2n4b1auCk34f0XC2ZJKiqu567eQin6bLXW5IM09HMpUSqvrwzN
+	 lLyk3YdusmXltRCMWAqrvtENsgGU3y/EfhVhapSByV6bUPIO1vLDrXhgekj9d2cVNNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798258310;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y5+NRbKXYTmR90uoWW38320OfADevHuf6teqvajQlM8=;
+	b=nP/qE3RABRiG0tqUzpX8tNqhOubCvJLZMV0kBdwHn3TbG55DWVb6g/givMReJiTTaNPg
+	 t94AE8G/wsuqAF8fnyJ93tEdZTg1pF+Ossl85DZbqIZydNYSs+Qb40h+8+0tnm7PTIuiE
+	 uA7BSNfWvnqKJXoG34cmnXRHORplBpztbIrbGjlJUASnZxaPLmDcKenO140BRzXdr5LfF
+	 4/TeOFASAEyWESBaaGalkJVOYV3jkkdssFkZGeECQL9Yxm17vbhvYwTC518VXROkqebiu
+	 Tqtsukd8ZwzEi+IhGx+ex4uGKjI9TNkSToWWeJfLSIpl2+mBnvNOoqtzSTQnjbpW+jA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWh2vtAf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0412D606A31A;
-	Sat, 26 Dec 2026 03:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0412D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93618606A31A;
+	Sat, 26 Dec 2026 04:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=LWzAcEfU
-ARC-Seal: i=1; a=rsa-sha256; t=1798256946; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=MySEIwAgFqfVnMc5z/tPCbfsE5TEIIr/LD/LBKkQU3cfCRtEWLN9bUXgtpb2fNOowZoF9c2wF9hnibRzjTD0z8KqhG2zLI2gxmlAQeoU8zajnemh3h8Ww8jX/YbNfmgqUgyGZkfs8XkhW/037NWmt3vnIENZ41zqhTNAheg5srU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798256946; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=S8+1WSmTc3OLLYM9TxqnB3vVqkA3JTVfUloWQY9IsOM=; 
-	b=GcDwAfWMA/KsTG3kG07kG9uV1I6ExuWqOVAA3cgGHyAqcmPjMSylMbYTEbmhqVyge6BgdS5acdhBGeByUHDPmmYy6RqPrNxl11yneg6gI3+sn5OOnCve1q3+Gz1MRCVHuUTrpPQQS5yoLJzFqZmDVlw7Okg4pfbfRMEakg3ZHZk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=LWzAcEfUx5BQlsNls3V60nbjSdtcpaXZg3JoSw1BdellxFCLviHy0lLe3lOTmnC4H2orrHqIfQ/96IvfBd0/nh0zoxQ12XJUvfVKP2zMl41JueEmuf4ooTseuZJhqxunz+g8ANHXHHrcz4nhb4fhjHSxT3hHtoaR2co9ulK+n8o=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=S8+1WSmTc3OLLYM9TxqnB3vVqkA3JTVfUloWQY9IsOM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798256944292390.2463673983359;
-	Fri, 25 Dec 2026 19:49:04 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Reindl Harald <h.reindl@thelounge.net>
-Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: Linux 7.2 regression - udev setting scheduler
-Date: Fri, 25 Dec 2026 19:48:54 -0800
-Message-ID: <20261226034854.73504-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <077dd42e-cbc9-4c23-a5ef-3d20e4fc7757@thelounge.net>
-References: <077dd42e-cbc9-4c23-a5ef-3d20e4fc7757@thelounge.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWh2vtAf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672211F000D9;
+	Sat, 26 Dec 2026 04:11:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798258310;
+	bh=Y5+NRbKXYTmR90uoWW38320OfADevHuf6teqvajQlM8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KWh2vtAfgdABXwJWrU+cT6ugNHyZa8tcPsRyXMqe+PAVEXtVwymhnCO2KFCz2NNpX
+	 IT1VeuFzNXGJsKDf8Hp54kMnT+3Xf2429U7APPZuZKUDeDUoiGWHBs2lec1rZIjKXr
+	 DPxelWAr4vnXUMg9lUFJZCUnWs3kld69WrkrrMUuyDmytC5BarLYyY+S7vvdytZ5p9
+	 rgpjWCx3WM4iB7cPQ1YMDVhT/GmSfQmujMhLh2jc9RDElE2tXK+kucR4FBlMyh5pqv
+	 mgFlYfXsKzuZPzuNl4KXriEwJ8Rd6dLlURv1U21422tg0MVF1Hp5yfdIJuQ6EX2Sik
+	 hQwKm+mNLGN4Q==
+Message-ID: <0f84a6d6-8c64-4e62-a332-562cf1d74b39@kernel.org>
+Date: Sat, 26 Dec 2026 13:11:46 +0900
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -66,21 +51,52 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/3] block: fix the zone capacity helper for a smaller
+ last zone
+To: Miroslav Cimerman <mc@raidlab.org>, Jens Axboe <axboe@kernel.dk>
+Cc: Naohiro Aota <naohiro.aota@wdc.com>,
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+ Chaitanya Kulkarni <kch@nvidia.com>, David Sterba <dsterba@suse.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>,
+ Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261224130101.599720-1-mc@raidlab.org>
+ <20261224130101.599720-2-mc@raidlab.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261224130101.599720-2-mc@raidlab.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Reindl
+On 12/24/26 22:00, Miroslav Cimerman wrote:
+> The condition in disk_zone_capacity() for checking if a sector is in the
+> last zone does not work in case the last zone is smaller than the rest.
+> 
+>   if (sector + zone_sectors >= get_capacity(disk))
+>           return disk->last_zone_capacity;
+>   return disk->zone_capacity;
+> 
+> Example:
+> 
+>   A         B (last)
+>   |-16 MiB-||-8 MiB-|
+> 
+> With an offset of 15 MiB into A, it returns B's capacity: 15 + 16 >= 24.
+> 
+> Currently, the only caller is btrfs, which calls it only with the start
+> of a zone. Therefore this issue had no effect.
+> 
+> Distinguish the zones by their zone number.
+> 
+> Fixes: c1a79b1a5836 ("block: introduce zone capacity helper")
+> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 
-> the rules are in place since at least 2019 and with 7.2 now fire errors
+Nice catch.
 
-Thanks for reporting this. The fix is commit 603523fd5466 ("block: only
-serialize elevator switches of the same queue"). It is in 7.3.5 and
-later.
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 
-7.2 is end of life so this patch won't be backported to it.
-
-Please feel free to let me know if you still see the regression in the
-newer versions.
-
-Thanks
-Laveesh
+-- 
+Damien Le Moal
+Western Digital Research
