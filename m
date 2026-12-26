@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297232;
-	b=QJ0kB0WlVgVkkzDCIT7eJAPpmDnpLVoLIZ5BM3tagDLIWXBRctqV3Pm9yC6K0ZGmQNMh
-	 NwqOjB1qP7UM06nB8+Aj0DMVA7m1Dax/V2lXnUajIftHBmW35Q8geYhBizk59u8JI0gy3
-	 kInuskkUq/KhVK5+FpIndZlwWpz0JJ2jToTvhRRdTu+Dk+szN0Iaz6Y0L3Ej5xnBktVaz
-	 X729cUWhTXca+vGrTOwBb///504sG5MLNNM+e+DoLo2mvBEfsip7t+wT4Iw8bAmAZjdQP
-	 16Y9ydlaE/tp6Z7TP0mR3nt1JE2KXSxePWy6IisTDkh2PafuZ3T7eJw8KCZ0N6CUmHA==
+	t=1798297263;
+	b=oGxt63cvHY9Z49MalW+s4T/7d3eB0V8OFc0ga8dF4oAPxz8C1OVB5TUb0Y/lPVWd+wxi
+	 yBep1tqyxB+1NSzmR1Ga5H9TwSw238klfkjOApidF1U4GbRYQBZf6in5AuqKZJOZi09u1
+	 cgWudH/hG8rbefHnczXehkVUw/9MH+JbLDgNeW48dp3Y8MhZfOS2yZUxz9i1L2sTAsADC
+	 K8XuP4REKeiZUBJPNWLQ9bZgryiZDH2bnZbtrcjI4wsttzlsCw1XwEx1RdU9DBUxSQX/X
+	 AGMtK45hYoim8kzy+b25QBonpt4V/BNl+rTVthk2ic4zke7QUnAp6+OuUgsnOJJ7+rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:To:Cc:References:Subject:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Q/Yp/mEMmwFnPpabL0PknkhytIQJV0lbPKK6eHyxzp0=;
-	b=BrLf+z/ZdIblLqkxYfAhFMde68JWMzm2JE2YgsCrZD6fHBTOMeMDXKgtXjwdvic8hF2y
-	 /TjgcM0y5BNfU7Fi59ZRCtHqQHGMvDNL4LTvNBOL341s/iur9togiYjGXG5oVvagn5cus
-	 gmL7VQu0F8I2lY7ncOS1X5H87GG0tGWcHFnahGwBr7cKpVAlrvnU9JwEuStFAw9NiWLzr
-	 9BuxlX4oMXQYECYnSCC8N0nQk0xo87Y4bMI2AjdOfUx4fHC20kAqmpQA8rsTkEmYBONd+
-	 j6MBAqDJ4DsoQ2hCi8qpDOe3NXDtjxOyekB/MqYRLgkgm4oXN/gXoIhmitvBw54mkVw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To;
+	bh=ILfKh36vF62yNPLrUSpEkudcOi3VcouCebXsH7Lwr9w=;
+	b=tijR9lRFh5c+pRn1n+jmKSv1gF+76KTPaC9EVwKSyj/oR/krWXNyH7OYObxK39FAgOTE
+	 xJhlAAkpqqMAVWzm9dOUh8Wl0VhA/Ls+om/lFB+twwWgxORMz6IZPz3W7O4jzKjsUwIUX
+	 L/yMQ1buHoPAJhxGvDMHZ3At84eo8XNRisZfiOo6RtztyxSxA/3YEgFRFK7874hf1O+uX
+	 NaqWnCREf1oZIZCy7BxLxZ+xuv5QJ4eFFbUNVUimIiDcFBNUGNZfClnD3AoKiYk5ubGlm
+	 We/E76Mv/LXDUdRnMJbqJC54ZYGoVHw81yYkRGZvLOL2tiBG5QvsUHZG9mkbjm/zjJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="L/WISqU2";
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BGoHZZth;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA0E606A31A
-	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 15:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA0E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B442606A31F
+	for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 15:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B442606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=L/WISqU2
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38aa42d64daso6753312eec.0
-        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 07:00:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BGoHZZth
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so6393899eec.1
+        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 07:01:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798297230; x=1798902030; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q/Yp/mEMmwFnPpabL0PknkhytIQJV0lbPKK6eHyxzp0=;
-        b=L/WISqU2EAMd23Ncgjt3txe5dywXnGd5uXThcFCNtiI3YwYgxnwZtJaECA0A3/HIja
-         sWVGwlRrtEVsnKGpe201WIW1dQl0xKQ4NoLI4q4tnABiTgB0EIqRwMXBWrUto17Yw2dF
-         gehcCRMK0JSQpDfZ45O8Rz63hWElTKw9UULo5QQ7V/tyo6+wm/w5a5BI8G8wRKly4kz3
-         fLJWlHxG9gFTTVpUBy00ONrsB5P8/YnJCxSFH3IIbK2IjWSDH01+/9A5ZnMNjHYrXkTM
-         ZSJvoTU8oNvEopvSUJwLX4zE1+lIioOInREq9bIxfwv3oFw/+V0aISlaqk+jv2reb3db
-         GUwA==
+        d=kernel.dk; s=google; t=1798297262; x=1798902062; darn=vger.kernel.org;
+        h=in-reply-to:from:content-language:references:cc:to:subject
+         :user-agent:mime-version:date:message-id:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ILfKh36vF62yNPLrUSpEkudcOi3VcouCebXsH7Lwr9w=;
+        b=BGoHZZthIZ0tvqEsXMLX9xFPwXY2BSPsNqwidrmAnQf4iDywi2f6mXG3ApQt7gb6kk
+         t5bmv1qEQxlHF7II/p6LNnPnFEhODTdjmoVvnlwfoYrtCaidGXXU1k+XkEjM6opAqyXT
+         J0x/vrbGzSyKNT2F6Iya/QpUHrXmT/Yf3S6MOIHrFNmhOKsxbyNpXym77qpdpdTFHhSB
+         pBVU8jBs04bGtfm03QlToFoO43VI+paczZSuL4LqxgsSyYv5gZ5n4Q7G3Q49ryhJr8bi
+         02HK5uIBhlths5hqUiiXdsVghA2QslNQNrAtNXD34iJAh4ZJQG8nsE5EcW7tK48v/4wi
+         U50g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798297230; x=1798902030;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q/Yp/mEMmwFnPpabL0PknkhytIQJV0lbPKK6eHyxzp0=;
-        b=ExcTfn0GhP/FlxzDs7pT/tYDqMroUlqHrCEHaaHpbsDnSOz+tyQDDReE+8v5Xa6cud
-         PbglXjRYWsYKnoBt/c34IThFxzoms6TJYGHHvMBc6aWzQ6vubLJl2HUpuqv39XMnYSn3
-         PvqnnsvTU3LFpVO+gn2Xh6Te3Z0xDwBVMgXgf/NAq1x1QYiBdKc2YheqGQ9s7Pnns2Hp
-         T93lkUDFYllWVAPbwkNJCzVlEUmG8Wd2x6EX3xbt1M9ruzl48QC7RSktsgpvmIhijs0d
-         sJxqOTKZb484W0f/g2Rw4FGq+P3cGb2595SZ04j7isTALA2OAenpoDo6KSJpuu9dTw4u
-         u5KQ==
-X-Gm-Message-State: AB4q+uG7kREjs6u0lXEhYb8ij1ZZ6ClAc47Xq1omF4pAVq1KvfGdtmng
-	ISYOqgiChfXiVZI7Gi97TzHno/iIYtRVxlmedkxNNw5SYd0BZR+hB6fvvPO+zt7LZ3E=
-X-Gm-Gg: AZFdTZf/CqT8IaLvw+0IiPcj5GvR/xi/RRnKleVpVnW+26RD7MqQkB0w48nughruqgn
-	/T4nvEyI3tOzt1w6MrkjDAFNZY0JIFlnpFNgM66cAsaAcGviQzVhwfX5hlF2ZK4OAkR3L9Dmy0L
-	5beyQGhtR86vmZV+EkNGhCMLNJzm8mXg5MuljQ11A9+WUtV/Tobz4/T71jwceirsDf83fRhhBd0
-	ASPTsvbJCOOueWnslxgY4uaHmdjebJ0dEFbo8fol/raQAkBECmUWcPvGVQ2l94cVNizNTLVRX+S
-	PDLInAJt4PX/QT+0h6x0uzEkYdB9OCDgeonq1M9SqbUm9uKegYkHodAsKF6tM0FcyQ/OX+v04KC
-	JhGUL5SSqbN/IrIAdP8yFN0V4m+Vqo8busRXbMnmYLVcQJs23uGetxSxhG9eT1l7W3fhQWZj+FT
-	3M1IbFM9llTUFWrng38k05dlF4Q+SyaUKRXaWe54LLSl6EbGlzg/5ntSyUU4ttGwSUoW53lBR8B
-	89HEO//1K8NH+YpaucejNuGOi48cunswUvmOoADG1NwmR4JlXTQJ6zi1K0cFgjDjC1cb7f8nOw/
-	9hlQp1LtWttwLcyUJMOLXltd2/qnaqcMFfWIEe+KJSY3TxfNzM9O/v54V70d06Y8t2z66ZWECz9
-	UYliippn16C1Kn4BwsRSJ9OcLEDVZ4IE2+etYnu6s8PghS++Z2qFqlR1AEHcZpKRYP9AUk9vL
-X-Received: by 2002:a05:7300:1888:b0:389:c27a:e550 with SMTP id 5a478bee46e88-38b27835666mr21183915eec.25.1798297229487;
-        Sat, 26 Dec 2026 07:00:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798297262; x=1798902062;
+        h=in-reply-to:from:content-language:references:cc:to:subject
+         :user-agent:mime-version:date:message-id:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ILfKh36vF62yNPLrUSpEkudcOi3VcouCebXsH7Lwr9w=;
+        b=W1p+gMvuKi5uQIujSzDZIdRqz8CA1gl+evOVWSBZrwbIi2FQ89pbetRjV/WP6uahwl
+         WYGW80kbfs8uzrPbzeP+OGA7mnCQIYHVCYJAalNsjIUH6blajbfXBDYmcAEAlUWEseK0
+         lnuKG3X0eWnvPGSCJINu0DflNLTo3fXjPRVEP9o0ZcQVenIL4VaDy92vGCVtRYtlHviQ
+         iYaa5Z9N+bkLYIbWqWlRZ87VWQGQgcTzrnNx/AUqo4m6JywiY1sLJdWAiLJbT3u9IMHF
+         uvqV/CYdOUM+m6axhtH+RoOnF+tKo6UJutPmpqV+0kz0B147fF4RCfNt/se+XzevliNv
+         76JQ==
+X-Forwarded-Encrypted: i=1; AL+hErFq3jnWyXQqDHJtnZ0LITBmaXIaMN9pfmCLS3TmnIeXfxWe8ju/7GOUbtWpB5f0tSvS7oFWmNPQfpIJFg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFP0gOQWMRioyiG2zcaOOr7tQSPoRnfMO5q3XQIL4md9RhPZpHL
+	+RX9gVuaUA63YPFiKASaRSst6M8S4H3dbbNcni9qeRm48u/+hsD6SlWmAkvkE2vs1kg=
+X-Gm-Gg: AZFdTZdnw329nlhoxOfZfwxp1629HpSHVFmJ3QZy8HY7F174SAfMc0kW7DQbE668Gtr
+	yhoeThiV1kMm4IzS/AjF3A8ohH5HBTvxQ6jKXtZJYcpCe116BS3CVxYqKH+KpA9AfwetZdSalvV
+	bhKCtARozAskCrFnJWkRDj3kHpdcEv1PJ5GvD5eT2QhwhZBDLmd/vylkNmkhJ2YmO0a8dDyPROq
+	zAzSbVg6HOyNtn2OQz7JHjxZZKyzseXXg1mQTx1jyHiJLtd3TMQ7k52YYKLCQySe7/2HiBCF3Zo
+	79OEIaHO6ls6DSF4g1cGGq6OcvMK98c71EcE5AomQa2STdn1Z9Q4gJUhfzpD4EHf7+5QCdBkR/u
+	F7ZF1MChkuAu3eTqz4aNhpM8236wXw9056KI6uwhuuQFeLopzcd43FiQ/hWKurzTdim9uIB63py
+	ySrmB8nLiEQMf+1GvGzca2AiRlEJsmQgJLTLU+ZNHex1+EpjcaSgzbufLVoL5hBxCQQ8aSvescr
+	qHXkhiveF8tE7etCS2RNT7RowEG0fuGsU1gzuVJ8+vlt6gR/Mt0PRwerlaZTdb9XQYuQGzkuqOo
+	Y18Hulgbqd14dyYaB6CT4a2GFc0LJHRINDHuzzl53evFsrM+pcyL8cCmyha+ohlkVx2PGPdI9oO
+	F6OxIiBE2yVT4v/pvbx2/8QQkPqINqcRVpaMyv+4BW1Gg9JfRj2xA65YmFLF/6nrPzu3KejOcEm
+	oI6Te17E7qWHTCgw20YQ==
+X-Received: by 2002:a05:7300:f691:b0:36a:1709:458 with SMTP id 5a478bee46e88-38b27aa842cmr22508937eec.27.1798297262108;
+        Sat, 26 Dec 2026 07:01:02 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm24085623eec.7.2026.12.26.07.00.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm25106978eec.2.2026.12.26.07.01.01
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 07:00:28 -0800 (PST)
-Message-ID: <8f7d5ad6-4c52-43e1-b7a6-50faa1d1eaa7@kernel.dk>
-Date: Sat, 26 Dec 2026 08:00:28 -0700
+        Sat, 26 Dec 2026 07:01:01 -0800 (PST)
+Content-Type: multipart/mixed; boundary="------------vbbm0HoF6MqTe50TfoPDU9IH"
+Message-ID: <01cdb6c4-026c-45ad-a1af-ef882cf92167@kernel.dk>
+Date: Sat, 26 Dec 2026 08:01:00 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -92,70 +94,185 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: chenliming@kaihong.com
-Cc: linux-block@vger.kernel.org, stable@vger.kernel.org,
- john.g.garry@linux.dev
-References: <20261225103813.1913953-1-chenliming@kaihong.com>
-Subject: Re: [PATCH] null_blk: reject invalid blocksize in configfs
+Subject: Re: [PATCH] badblocks: assign rounded sector bounds in set, clear,
+ and check
+To: congnt264@gmail.com
+Cc: yukuai3@huawei.com, colyli@kernel.org, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261226134850.905415-1-congnt264@gmail.com>
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261225103813.1913953-1-chenliming@kaihong.com>
+In-Reply-To: <20261226134850.905415-1-congnt264@gmail.com>
+
+This is a multi-part message in MIME format.
+--------------vbbm0HoF6MqTe50TfoPDU9IH
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 What follows below is an LLM review of the patch.
 
-> +	if (blk_validate_block_size(dev->blocksize)) {
-> +		pr_err("invalid block size value\n");
-> +		return -EINVAL;
-> +	}
-> +
->  	return 0;
->  }
+Applied to axboe/block-7.5 (ed11d728cf3c). block/ builds clean.
+Verdict: has issues. The rounding itself is right, but with
+shift > 0 the table is still in the wrong unit for its readers.
 
-This part looks fine. blocksize=0 with memory_backed=1 hangs at power
-on without it, and fails with -EINVAL with it.
+[PATCH 1/1] badblocks: assign rounded sector bounds in set, clear,
+and check
 
-> -	if (g_bs > PAGE_SIZE) {
-> +	if (blk_validate_block_size(g_bs)) {
-> +		pr_warn("invalid block size\n");
-> +		pr_warn("defaults block size to %u\n", SECTOR_SIZE);
-> +		g_bs = SECTOR_SIZE;
-> +	} else if (g_bs > PAGE_SIZE) {
->  		pr_warn("invalid block size\n");
->  		pr_warn("defaults block size to %lu\n", PAGE_SIZE);
->  		g_bs = PAGE_SIZE;
+> _badblocks_set(), _badblocks_clear(), and badblocks_check() call
+> rounddown() and roundup() as standalone statements without assigning
+> their return values, so sector alignment when bb->shift > 0 is a no-op.
 
-This changes what an oversized bs= does. blk_validate_block_size()
-rejects anything above BLK_MAX_BLOCK_SIZE, which is PAGE_SIZE without
-CONFIG_TRANSPARENT_HUGEPAGE and 64K with it. So without THP the
-"else if" branch can't be reached any more, and bs=8192 now gives a
-512 byte device where it used to be clamped to PAGE_SIZE. I see that
-here on x86-64 without THP:
+True, and the three Fixes: tags point at the right commits (all
+v6.7-rc1). But before that rewrite the code converted to blocks
+(s >>= bb->shift ...), it did not align sectors. The readers of the
+table still expect blocks: badblocks_show() prints
+BB_OFFSET << shift and BB_LEN << shift, md's super_1_sync() writes
+the entries to the bad block log unscaled, and super_1_load() shifts
+them up by sb->bblog_shift when it reads them back.
 
-  null_blk.bs=8192
-  null_blk: invalid block size
-  null_blk: defaults block size to 512
+> -		rounddown(s, 1 << bb->shift);
+> -		roundup(next, 1 << bb->shift);
+> +		s = round_down(s, 1ULL << bb->shift);
+> +		next = round_up(next, 1ULL << bb->shift);
+>  		sectors = next - s;
 
-With THP, bs=8192 is still clamped to 4096 but bs=131072 gets 512.
-Checking the two in the other order keeps the existing clamp:
+The table now holds aligned sectors, and the readers shift them
+again. Reproduced with a test module (attach/bbtest.c, shift = 3,
+badblocks_set(bb, 1000, 4, 1)) in a VM, base against patched:
 
-	if (g_bs > PAGE_SIZE) {
-		... g_bs = PAGE_SIZE;
-	} else if (blk_validate_block_size(g_bs)) {
-		... g_bs = SECTOR_SIZE;
-	}
+  base:     table offset=1000 len=4   show "8000 32"
+  patched:  table offset=1000 len=8   show "8000 64"
 
-g_bs is an int, so a negative value is caught by the first test, as it
-is today.
+Full output is in results/bbtest-base.txt and
+results/bbtest-patched.txt. An md v1.x array would write 1000/8 to
+its log and load it back as sector 8000, 64 sectors. I did not run
+that through md itself (no mdadm here, RAID1 not in the config), so
+the md part is from reading super_1_sync()/super_1_load(): not
+reproduced.
 
-The commit message describes the min3(dev->blocksize, ...) loops, which
-are gone in the block tree since "null_blk: keep each copy within one
-logical block". The hang is still there (null_block_span() returns 0
-for pos 0, and null_handle_discard() is unchanged), but the text should
-match the code it's applied to. The QEMU command line and the test
-environment section can go below the --- line or be dropped.
+So the mismatch exists since v6.7 and the patch neither causes nor
+fixes it. It fixes the rounding only, and the commit message reads
+as if shift > 0 works afterwards. I'd ask for a v2 that makes set,
+clear, check, show and the md log agree on one unit.
+
+> +		s = round_up(s, 1ULL << bb->shift);
+> +		target = round_down(target, 1ULL << bb->shift);
+> +		if (target <= s)
+> +			return true;
+>  		sectors = target - s;
+
+The early return is needed and correct (without it target - s
+wraps). The effect for md with shift > 0 is a behaviour change: a
+set now marks the whole block, and a clear smaller than a block is
+a no-op that returns true (clear(1001, 2) in the test). That matches
+the comment in the code, but the commit message doesn't mention it
+and gives no sign of a test with shift > 0.
+
+The switch from rounddown()/roundup() to round_down()/round_up()
+with 1ULL is fine, the value is always a power of two.
+
+Only md can set shift > 0, from sb->bblog_shift of a superblock that
+already has MD_FEATURE_BAD_BLOCKS. null_blk and nvdimm always use 0.
+I couldn't check here which shift mdadm writes.
+
+Do you want this as is, as an improvement on its own, or a respin
+that settles the unit? I wrote patch-1.md for the second.
+
+Placement: block-7.5 is fine once it is right. It is an old bug
+(v6.7), reachable only with a nonzero md bblog_shift, so low
+severity and no hurry.
 
 -- 
 Jens Axboe
 
+--------------vbbm0HoF6MqTe50TfoPDU9IH
+Content-Type: text/x-csrc; charset=UTF-8; name="bbtest.c"
+Content-Disposition: attachment; filename="bbtest.c"
+Content-Transfer-Encoding: base64
+
+Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAKLyogYmFkYmxvY2tzIHdpdGgg
+c2hpZnQgPiAwOiB3aGF0IGxhbmRzIGluIHRoZSB0YWJsZSwgYW5kIHdoYXQgcmVhZGVycyBz
+ZWUgKi8KI2luY2x1ZGUgPGxpbnV4L21vZHVsZS5oPgojaW5jbHVkZSA8bGludXgvYmFkYmxv
+Y2tzLmg+CiNpbmNsdWRlIDxsaW51eC9zbGFiLmg+CgpzdGF0aWMgaW50IHNoaWZ0ID0gMzsK
+bW9kdWxlX3BhcmFtKHNoaWZ0LCBpbnQsIDA0NDQpOwoKc3RhdGljIHZvaWQgZHVtcChzdHJ1
+Y3QgYmFkYmxvY2tzICpiYiwgY29uc3QgY2hhciAqd2hhdCkKewoJY2hhciAqYnVmID0ga3ph
+bGxvYyhQQUdFX1NJWkUsIEdGUF9LRVJORUwpOwoJaW50IGk7CgoJcHJfaW5mbygiYmJ0ZXN0
+OiAtLSAlczogY291bnQ9JWRcbiIsIHdoYXQsIGJiLT5jb3VudCk7Cglmb3IgKGkgPSAwOyBp
+IDwgYmItPmNvdW50OyBpKyspCgkJcHJfaW5mbygiYmJ0ZXN0OiAgIHRhYmxlWyVkXSBvZmZz
+ZXQ9JWxsdSBsZW49JXUgKG1kIHJlbG9hZDogc2VjdG9yPSVsbHUgY291bnQ9JXUpXG4iLAoJ
+CQlpLCAodTY0KUJCX09GRlNFVChiYi0+cGFnZVtpXSksICh1bnNpZ25lZClCQl9MRU4oYmIt
+PnBhZ2VbaV0pLAoJCQkodTY0KUJCX09GRlNFVChiYi0+cGFnZVtpXSkgPDwgYmItPnNoaWZ0
+LAoJCQkodW5zaWduZWQpQkJfTEVOKGJiLT5wYWdlW2ldKSA8PCBiYi0+c2hpZnQpOwoJaWYg
+KGJ1ZikgewoJCXNzaXplX3QgbiA9IGJhZGJsb2Nrc19zaG93KGJiLCBidWYsIDApOwoJCWNo
+YXIgKm5sOwoKCQlidWZbbl0gPSAwOwoJCXdoaWxlICgobmwgPSBzdHJjaHIoYnVmLCAnXG4n
+KSkpCgkJCSpubCA9ICc7JzsKCQlwcl9pbmZvKCJiYnRlc3Q6ICAgYmFkYmxvY2tzX3Nob3c6
+ICVzXG4iLCBidWYpOwoJCWtmcmVlKGJ1Zik7Cgl9Cn0KCnN0YXRpYyB2b2lkIGNoZWNrKHN0
+cnVjdCBiYWRibG9ja3MgKmJiLCBzZWN0b3JfdCBzLCBzZWN0b3JfdCBuKQp7CglzZWN0b3Jf
+dCBmaXJzdCA9IDAsIGxlbiA9IDA7CglpbnQgcnYgPSBiYWRibG9ja3NfY2hlY2soYmIsIHMs
+IG4sICZmaXJzdCwgJmxlbik7CgoJcHJfaW5mbygiYmJ0ZXN0OiAgIGNoZWNrKCVsbHUsICVs
+bHUpID0gJWQgZmlyc3RfYmFkPSVsbHUgYmFkX3NlY3RvcnM9JWxsdVxuIiwKCQkodTY0KXMs
+ICh1NjQpbiwgcnYsICh1NjQpZmlyc3QsICh1NjQpbGVuKTsKfQoKc3RhdGljIGludCBfX2lu
+aXQgYmJ0ZXN0X2luaXQodm9pZCkKewoJc3RydWN0IGJhZGJsb2NrcyBiYiA9IHsgfTsKCWJv
+b2wgb2s7CgoJaWYgKGJhZGJsb2Nrc19pbml0KCZiYiwgMSkpCgkJcmV0dXJuIC1FTk9NRU07
+CgliYi5zaGlmdCA9IHNoaWZ0OwoJcHJfaW5mbygiYmJ0ZXN0OiBzaGlmdD0lZCAoYmxvY2sg
+PSAlZCBzZWN0b3JzKVxuIiwgc2hpZnQsIDEgPDwgc2hpZnQpOwoKCW9rID0gYmFkYmxvY2tz
+X3NldCgmYmIsIDEwMDAsIDQsIDEpOwoJcHJfaW5mbygiYmJ0ZXN0OiBzZXQoMTAwMCwgNCkg
+PSAlZFxuIiwgb2spOwoJZHVtcCgmYmIsICJhZnRlciBzZXQoMTAwMCwgNCkiKTsKCWNoZWNr
+KCZiYiwgMTAwMCwgNCk7CgljaGVjaygmYmIsIDEwMDQsIDQpOwoJY2hlY2soJmJiLCA5OTIs
+IDgpOwoKCW9rID0gYmFkYmxvY2tzX2NsZWFyKCZiYiwgMTAwMSwgMik7Cglwcl9pbmZvKCJi
+YnRlc3Q6IGNsZWFyKDEwMDEsIDIpID0gJWRcbiIsIG9rKTsKCWR1bXAoJmJiLCAiYWZ0ZXIg
+Y2xlYXIoMTAwMSwgMikiKTsKCW9rID0gYmFkYmxvY2tzX2NsZWFyKCZiYiwgMTAwMCwgOCk7
+Cglwcl9pbmZvKCJiYnRlc3Q6IGNsZWFyKDEwMDAsIDgpID0gJWRcbiIsIG9rKTsKCWR1bXAo
+JmJiLCAiYWZ0ZXIgY2xlYXIoMTAwMCwgOCkiKTsKCgliYWRibG9ja3NfZXhpdCgmYmIpOwoJ
+cmV0dXJuIC1FQUdBSU47Cn0KbW9kdWxlX2luaXQoYmJ0ZXN0X2luaXQpOwpNT0RVTEVfTElD
+RU5TRSgiR1BMIik7Ck1PRFVMRV9ERVNDUklQVElPTigiYmFkYmxvY2tzIHNoaWZ0IHRlc3Qi
+KTsKCg==
+--------------vbbm0HoF6MqTe50TfoPDU9IH
+Content-Type: text/plain; charset=UTF-8; name="bbtest-base.txt"
+Content-Disposition: attachment; filename="bbtest-base.txt"
+Content-Transfer-Encoding: base64
+
+WyAgICAzLjIyODgyMF0gYmJ0ZXN0OiBsb2FkaW5nIG91dC1vZi10cmVlIG1vZHVsZSB0YWlu
+dHMga2VybmVsLgpbICAgIDMuMjMwNjAzXSBiYnRlc3Q6IHNoaWZ0PTMgKGJsb2NrID0gOCBz
+ZWN0b3JzKQpbICAgIDMuMjMwNjc2XSBiYnRlc3Q6IHNldCgxMDAwLCA0KSA9IDEKWyAgICAz
+LjIzMDczMV0gYmJ0ZXN0OiAtLSBhZnRlciBzZXQoMTAwMCwgNCk6IGNvdW50PTEKWyAgICAz
+LjIzMDczM10gYmJ0ZXN0OiAgIHRhYmxlWzBdIG9mZnNldD0xMDAwIGxlbj00IChtZCByZWxv
+YWQ6IHNlY3Rvcj04MDAwIGNvdW50PTMyKQpbICAgIDMuMjMwNzQzXSBiYnRlc3Q6ICAgYmFk
+YmxvY2tzX3Nob3c6IDgwMDAgMzI7ClsgICAgMy4yMzA3NTJdIGJidGVzdDogICBjaGVjaygx
+MDAwLCA0KSA9IDEgZmlyc3RfYmFkPTEwMDAgYmFkX3NlY3RvcnM9NApbICAgIDMuMjMwNzU1
+XSBiYnRlc3Q6ICAgY2hlY2soMTAwNCwgNCkgPSAwIGZpcnN0X2JhZD0wIGJhZF9zZWN0b3Jz
+PTAKWyAgICAzLjIzMDc1Nl0gYmJ0ZXN0OiAgIGNoZWNrKDk5MiwgOCkgPSAwIGZpcnN0X2Jh
+ZD0wIGJhZF9zZWN0b3JzPTAKWyAgICAzLjIzMDc1OV0gYmJ0ZXN0OiBjbGVhcigxMDAxLCAy
+KSA9IDEKWyAgICAzLjIzMDc2MV0gYmJ0ZXN0OiAtLSBhZnRlciBjbGVhcigxMDAxLCAyKTog
+Y291bnQ9MgpbICAgIDMuMjMwNzYzXSBiYnRlc3Q6ICAgdGFibGVbMF0gb2Zmc2V0PTEwMDAg
+bGVuPTEgKG1kIHJlbG9hZDogc2VjdG9yPTgwMDAgY291bnQ9OCkKWyAgICAzLjIzMDc2NV0g
+YmJ0ZXN0OiAgIHRhYmxlWzFdIG9mZnNldD0xMDAzIGxlbj0xIChtZCByZWxvYWQ6IHNlY3Rv
+cj04MDI0IGNvdW50PTgpClsgICAgMy4yMzA3NjhdIGJidGVzdDogICBiYWRibG9ja3Nfc2hv
+dzogODAwMCA4OzgwMjQgODsKWyAgICAzLjIzMDc3MF0gYmJ0ZXN0OiBjbGVhcigxMDAwLCA4
+KSA9IDEKWyAgICAzLjIzMDc3M10gYmJ0ZXN0OiAtLSBhZnRlciBjbGVhcigxMDAwLCA4KTog
+Y291bnQ9MApbICAgIDMuMjMwNzc5XSBiYnRlc3Q6ICAgYmFkYmxvY2tzX3Nob3c6IAoK
+--------------vbbm0HoF6MqTe50TfoPDU9IH
+Content-Type: text/plain; charset=UTF-8; name="bbtest-patched.txt"
+Content-Disposition: attachment; filename="bbtest-patched.txt"
+Content-Transfer-Encoding: base64
+
+WyAgICAzLjI1NjI0N10gYmJ0ZXN0OiBsb2FkaW5nIG91dC1vZi10cmVlIG1vZHVsZSB0YWlu
+dHMga2VybmVsLgpbICAgIDMuMjU5MDgzXSBiYnRlc3Q6IHNoaWZ0PTMgKGJsb2NrID0gOCBz
+ZWN0b3JzKQpbICAgIDMuMjU5NDg4XSBiYnRlc3Q6IHNldCgxMDAwLCA0KSA9IDEKWyAgICAz
+LjI1OTUwNV0gYmJ0ZXN0OiAtLSBhZnRlciBzZXQoMTAwMCwgNCk6IGNvdW50PTEKWyAgICAz
+LjI1OTUwN10gYmJ0ZXN0OiAgIHRhYmxlWzBdIG9mZnNldD0xMDAwIGxlbj04IChtZCByZWxv
+YWQ6IHNlY3Rvcj04MDAwIGNvdW50PTY0KQpbICAgIDMuMjU5NTMwXSBiYnRlc3Q6ICAgYmFk
+YmxvY2tzX3Nob3c6IDgwMDAgNjQ7ClsgICAgMy4yNTk1MzNdIGJidGVzdDogICBjaGVjaygx
+MDAwLCA0KSA9IDEgZmlyc3RfYmFkPTEwMDAgYmFkX3NlY3RvcnM9OApbICAgIDMuMjU5NTM2
+XSBiYnRlc3Q6ICAgY2hlY2soMTAwNCwgNCkgPSAxIGZpcnN0X2JhZD0xMDAwIGJhZF9zZWN0
+b3JzPTgKWyAgICAzLjI1OTUzOF0gYmJ0ZXN0OiAgIGNoZWNrKDk5MiwgOCkgPSAwIGZpcnN0
+X2JhZD0wIGJhZF9zZWN0b3JzPTAKWyAgICAzLjI1OTU0MF0gYmJ0ZXN0OiBjbGVhcigxMDAx
+LCAyKSA9IDEKWyAgICAzLjI1OTU0Ml0gYmJ0ZXN0OiAtLSBhZnRlciBjbGVhcigxMDAxLCAy
+KTogY291bnQ9MQpbICAgIDMuMjU5NTQzXSBiYnRlc3Q6ICAgdGFibGVbMF0gb2Zmc2V0PTEw
+MDAgbGVuPTggKG1kIHJlbG9hZDogc2VjdG9yPTgwMDAgY291bnQ9NjQpClsgICAgMy4yNTk1
+NDZdIGJidGVzdDogICBiYWRibG9ja3Nfc2hvdzogODAwMCA2NDsKWyAgICAzLjI1OTU0OF0g
+YmJ0ZXN0OiBjbGVhcigxMDAwLCA4KSA9IDEKWyAgICAzLjI1OTU1MF0gYmJ0ZXN0OiAtLSBh
+ZnRlciBjbGVhcigxMDAwLCA4KTogY291bnQ9MApbICAgIDMuMjU5NTYxXSBiYnRlc3Q6ICAg
+YmFkYmxvY2tzX3Nob3c6IAoK
+
+--------------vbbm0HoF6MqTe50TfoPDU9IH--
