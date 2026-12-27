@@ -1,57 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=4.193.249.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351235;
-	b=akEYopJqkLrzYY6zB/eqwP4zy6ypI9C9YqOKzU+eDBABYwlXz4bmLalUIfyUtoTziogd
-	 aCxtjO3Ty/qIKfgBQDzgeyFcbRU0uBeCCNVi9SUXg6PzJW/mc/yA5d/xRdzkxS++hYVzX
-	 45mDLmdRo5zvgXh7SG3AOQYCVFHbs64RsnT1OuqzpVaBV0CTLgj3cgZWEA5kjh1ELiWMH
-	 GdkZu1JfgtXslBKAIHTAaQWyYEY3cV/gJ83PPRJvf1aaqTpim0xs+J68Ir7LwJzudrUxP
-	 TJm+Dyfqngl79iyeD90KkLVDozggHloEDZSqU3MvFoCYTvFmDB+16enAn387//BWoxg==
+	t=1798352723;
+	b=NPkVy//umspStpk6mL2sll9YyaTej2hjluR752wJ9OnsHXqgTpevCkgIkM4xSTLPOfoM
+	 LdQ9p0tgnD+klDqw0g2BxXCzu744wj/c+iSde/fdfQtyH7r7ObjjJKWi6NynfvkeSaHPs
+	 Eyf4DLVIBJupg+nIZ3sjqn/Xt9YJNKukSkccKWSbZo+CBAX06ZdGloCbB5igoBmbS1y7O
+	 bqiqtMKIco9BLDMMz1Zme7XnOUhCyk+8xSlhW5vdsFctxQMz5gq4ltDcc0GrheU8+7yaz
+	 RLIiyUQBi74ZHV3sQZVCO0W6IiDmyguW2IZYSefQphdQr/LVCbJ+WulWYREnPat2lxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351235;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=T/wlX5kazAiRCuLWOPWgyx3iGuEKDHRxKj3hIzxXk0A=;
-	b=TytSUcl4FPHhKjSjuD7YSWh5eKt/u5V+2VpX1yq+GLdk2hW+AcusSuZAAbyCurVlbnUv
-	 J5KM/Qznzy47Br7KQmgvRpUk7ehbbsJDYIETMps8Tmw017j9BHYb1iJhgPaIS5QY7YUIP
-	 eCV1eHYuuncuVQkGB0IMEsme2ITqTlEEviWwF1fn7QzVC7TdwUyIwXXAfjr4P/dC1kY/x
-	 kBDjVyRcfDtyobzpklGIIGtpqss8YyqUNO9aboGQXOpZHMdN4dXeOmgbCvsuuaKJuEekG
-	 G7gXRhUbTQulyfqdVXUDwGRMm9Bqy6VZBSXGDl0P9IKHeEkAOwH1CotlmLWxF/b5mgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798352723;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=bGDPv+8x74hHZn5DldoIizZJW0qPAcyiGqIOCFGpG2Y=;
+	b=G2IPPELa+VoFVbw/seZuaenSKtu/OXrN3zbY9nKkFyIoDtZgMk5tLV3bhX6QOl0Z8PVJ
+	 NdpQWGWU+jv37KJnA06reyXagsLlFK3adyGH5nMu42dwkQGjqtaHyPxZBEyXGBtOre/nt
+	 vy6gVVeab7qnZK/MxNJ6vrn80ylk5k6Uz2E+5wBXd9vdoYYfCkgoDPwhhRmf614Utwx0S
+	 dtFCHuj+QX9tKdyZX1HwUkE/YlZhCJcaH4KhvElck/awKMIwM6F9x89gX6m2JbUC5HygC
+	 hFIDouAKYzCXFHvoFfiylOH9zgJNpnHLQVcaKfQHdSc+t5mxcjRB2K/s7Wgfsw3ZDJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FE2606A31A
-	for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 06:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FE2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jxpjM113RzMlW4;
-	Sun, 27 Dec 2026 07:00:23 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: axboe@kernel.dk
-Cc: linux-block@vger.kernel.org,
-	ming.lei@redhat.com,
-	bvanassche@acm.org,
-	syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com,
-	Brahmajit Das <bdas@suse.de>
-Subject: [PATCH v4] block: release freeze lockdep maps before the freeze state can change
-Date: Sun, 27 Dec 2026 11:29:59 +0530
-Message-ID: <20261227055959.1032359-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <6b09fccc.15291bde.1a1328.0230.GAE@google.com>
-References: <6b09fccc.15291bde.1a1328.0230.GAE@google.com>
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=4.193.249.245
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [4.193.249.245])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8E3B606A31A;
+	Sun, 27 Dec 2026 06:25:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E3B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
+ (Coremail) ; Sun, 27 Dec 2026 14:25:11 +0800 (GMT+08:00)
+Date: Sun, 27 Dec 2026 14:25:11 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] null_blk: WARNING in blk_validate_limits() from unvalidated
+ configfs max_sectors
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -61,200 +51,69 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jxpjM113RzMlW4
+Message-ID: <71895eb3.112c3.1a2b62cae3d.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygDXe8pHrzBr9KijAA--.19030W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggKAmsp9ZphwwABsM
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-From: Brahmajit Das <bdas@suse.de>
-
-blk_unfreeze_release_lock() decides which lockdep maps to release from
-q->mq_freeze_disk_dead and q->mq_freeze_queue_dying. They are recorded
-by blk_freeze_set_owner() when a freeze starts at depth zero.
-
-blk_mq_unfreeze_queue_nomemrestore() reads them after
-__blk_mq_unfreeze_queue() has dropped mq_freeze_lock, when the freeze
-depth may already be zero. A concurrent freezer can then start a new
-freeze and overwrite both fields, so the release no longer matches the
-acquire. syzbot hit this with device-mapper: TABLE_LOAD froze the queue
-of a not yet registered disk (only q_lockdep_map is acquired), and a
-concurrent DEV_REMOVE ran blk_mark_disk_dead(), which set
-QUEUE_FLAG_DYING and started a new freeze before TABLE_LOAD released
-q_lockdep_map:
-
-  TABLE_LOAD                           DEV_REMOVE
-  blk_mq_freeze_queue()
-    depth 0 -> 1, queue_dying = false
-    acquire q_lockdep_map
-  blk_mq_unfreeze_queue()
-    depth 1 -> 0, owner cleared
-    mutex_unlock(mq_freeze_lock)
-                                       blk_mark_disk_dead()
-                                         set QUEUE_FLAG_DYING
-                                         depth 0 -> 1, queue_dying = true
-    blk_unfreeze_release_lock()
-      queue_dying, skip release
-  return to user space holding q_lockdep_map
-
-Release the lockdep maps in blk_mq_unfreeze_queue_nomemrestore() while
-still holding mq_freeze_lock. In del_gendisk(), release them before the
-queue can be unfrozen. With that, no caller uses the return value of
-__blk_mq_unfreeze_queue() anymore, so make it return void.
-
-The race for ->mq_freeze_disk_dead started with
-commit 6f491a8d4b92 ("block: track disk DEAD state automatically for
-modeling queue freeze lockdep"), and
-commit f6661b1d0525 ("block: track queue dying state automatically for
-modeling queue freeze lockdep") extended it to ->mq_freeze_queue_dying.
-
-This patch was prepared and tested with AI assistance (Claude).
-
-Reported-by: syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0c1cc7a4dd90af186bc8
-Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for modeling queue freeze lockdep")
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Brahmajit Das <bdas@suse.de>
----
-
-Notes:
-    Changes in v4:
-     - rebase onto block-7.5 (v3 does not apply there, because of the
-       tag_to_blk_status() prototype in block/blk.h); no code changes
-     - add Bart's Reviewed-by from v2, which v3 dropped by mistake
-     - move the AI assistance disclosure into the changelog
-     - redo the runtime testing on the new base
-    
-    Changes in v3:
-     - rebase onto for-7.5/block (v2 was based on v7.4-rc6 and didn't apply
-       because of the tag_to_blk_status() prototype change in block/blk.h);
-       no code changes
-    
-    Changes in v2 (Bart Van Assche):
-     - add Fixes: 6f491a8d4b92, where the race on ->mq_freeze_disk_dead began
-     - make blk_mq_do_unfreeze_queue() and __blk_mq_unfreeze_queue() return
-       void, since no caller uses the return value anymore
-     - __del_gendisk(): release the lockdep maps once, before the
-       GD_OWNS_QUEUE check, instead of in both branches
-     - fix the misplaced Signed-off-by (v1 had it below the --- line)
-    
-    v3: https://lore.kernel.org/all/20261211185623.994444-1-listout@listout.xyz/
-    v2: https://lore.kernel.org/all/20261211082547.447493-1-listout@listout.xyz/
-    v1: https://lore.kernel.org/all/20261209011211.670741-1-listout@listout.xyz/
-    
-    Testing (block-7.5, 09c6a57ac580, config from syzbot's reproducer report
-    without debug info, KCOV and BLK_WBT, in QEMU): both kernels add
-    msleep(20) for dm queues on the owner unfreeze path, between the unfreeze
-    and the lockdep release without this patch, and after mutex_unlock() with
-    it. A small C program racing DM_TABLE_LOAD (empty multipath table) against
-    DM_DEV_REMOVE gave:
-    
-     - unpatched + delay: "lock held when returning to user space" 3.6s after
-       boot
-     - patched + delay: 830 iterations in 5 minutes, no lockdep warning,
-       debug_locks still 1
-    
-    syzbot's new C reproducer did not trigger on this base, with or without
-    the patch (5 delayed unpatched runs of 10 minutes). On for-7.5/block
-    (b4157e095cd3) with the same delay, it triggered the warning once after
-    51s without the patch, and not in a 10 minute run with v3.
-    
-    The del_gendisk() hunk is build-tested only; neither program exercises a
-    disk that does not own its queue.
-
- block/blk-mq.c | 22 +++++++++++++++-------
- block/blk.h    |  2 +-
- block/genhd.c  | 10 +++++++---
- 3 files changed, 23 insertions(+), 11 deletions(-)
-
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 7fc29ee5e1ec..3f2f83e78338 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -208,10 +208,9 @@ void blk_mq_freeze_queue_nomemsave(struct request_queue *q)
- }
- EXPORT_SYMBOL_GPL(blk_mq_freeze_queue_nomemsave);
- 
--bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
-+static void blk_mq_do_unfreeze_queue(struct request_queue *q,
-+				     bool force_atomic, bool release_lock)
- {
--	bool unfreeze;
--
- 	mutex_lock(&q->mq_freeze_lock);
- 	if (force_atomic)
- 		q->q_usage_counter.data->force_atomic = true;
-@@ -221,16 +220,25 @@ bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
- 		percpu_ref_resurrect(&q->q_usage_counter);
- 		wake_up_all(&q->mq_freeze_wq);
- 	}
--	unfreeze = blk_unfreeze_check_owner(q);
-+	/*
-+	 * Release the lockdep maps before dropping mq_freeze_lock. Once the
-+	 * lock is dropped, the freeze depth may already be zero and a new
-+	 * freezer can overwrite ->mq_freeze_disk_dead and
-+	 * ->mq_freeze_queue_dying, which decide what has to be released.
-+	 */
-+	if (blk_unfreeze_check_owner(q) && release_lock)
-+		blk_unfreeze_release_lock(q);
- 	mutex_unlock(&q->mq_freeze_lock);
-+}
- 
--	return unfreeze;
-+void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic)
-+{
-+	blk_mq_do_unfreeze_queue(q, force_atomic, false);
- }
- 
- void blk_mq_unfreeze_queue_nomemrestore(struct request_queue *q)
- {
--	if (__blk_mq_unfreeze_queue(q, false))
--		blk_unfreeze_release_lock(q);
-+	blk_mq_do_unfreeze_queue(q, false, true);
- }
- EXPORT_SYMBOL_GPL(blk_mq_unfreeze_queue_nomemrestore);
- 
-diff --git a/block/blk.h b/block/blk.h
-index a2395c26a02b..acb16cabfa1a 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -54,7 +54,7 @@ const char *blk_status_to_tag(blk_status_t status);
- bool tag_to_blk_status(const char *tag, blk_status_t *status);
- enum req_op str_to_blk_op(const char *op);
- 
--bool __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
-+void __blk_mq_unfreeze_queue(struct request_queue *q, bool force_atomic);
- bool blk_queue_start_drain(struct request_queue *q);
- bool __blk_freeze_queue_start(struct request_queue *q,
- 			      struct task_struct *owner);
-diff --git a/block/genhd.c b/block/genhd.c
-index d167e8c7e6d9..a3480958283c 100644
---- a/block/genhd.c
-+++ b/block/genhd.c
-@@ -781,6 +781,13 @@ static void __del_gendisk(struct gendisk *disk)
- 
- 	rq_qos_exit(q);
- 
-+	/*
-+	 * Release before the queue can be unfrozen: once it is, a new freezer
-+	 * may overwrite the state blk_unfreeze_release_lock() depends on.
-+	 */
-+	if (start_drain)
-+		blk_unfreeze_release_lock(q);
-+
- 	/*
- 	 * If the disk does not own the queue, allow using passthrough requests
- 	 * again.  Else leave the queue frozen to fail all I/O.
-@@ -789,9 +796,6 @@ static void __del_gendisk(struct gendisk *disk)
- 		__blk_mq_unfreeze_queue(q, true);
- 	else if (queue_is_mq(q))
- 		blk_mq_exit_queue(q);
--
--	if (start_drain)
--		blk_unfreeze_release_lock(q);
- }
- 
- static void disable_elv_switch(struct request_queue *q)
-
-base-commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3
--- 
-2.98.0
-
+U3ViamVjdDogW0JVR10gbnVsbF9ibGs6IFdBUk5JTkcgaW4gYmxrX3ZhbGlkYXRlX2xpbWl0cygp
+IGZyb20gdW52YWxpZGF0ZWQgY29uZmlnZnMgbWF4X3NlY3RvcnMKCkhpLAoKSSBhbSByZXBvcnRp
+bmcgYSBrZXJuZWwgV0FSTklORyBpbiBibGtfdmFsaWRhdGVfbGltaXRzKCkgcmVwcm9kdWNlZCBv
+bgpMaW51eCA3LjMuMSB2aWEgdGhlIG51bGxfYmxrIGNvbmZpZ2ZzIGludGVyZmFjZS4gV2hlbiBh
+IHVzZXIgY3JlYXRlcyBhCm51bGxfYmxrIGRldmljZSB2aWEgY29uZmlnZnMsIHNldHMgbWF4X3Nl
+Y3RvcnMgdG8gYSB2YWx1ZSBzbWFsbGVyIHRoYW4KUEFHRV9TRUNUT1JTIChlLmcuLCAxKSwgYW5k
+IGFjdGl2YXRlcyB0aGUgZGV2aWNlIGJ5IHdyaXRpbmcgMSB0byBwb3dlciwKbnVsbF9hZGRfZGV2
+KCkgcGFzc2VzIHRoZSB1bnZhbGlkYXRlZCBtYXhfc2VjdG9ycyBkaXJlY3RseSBpbnRvCmJsa19t
+cV9hbGxvY19kaXNrKCksIHRyaWdnZXJpbmcgV0FSTl9PTl9PTkNFKGxpbS0+bWF4X2h3X3NlY3Rv
+cnMgPCBQQUdFX1NFQ1RPUlMpCmF0IGJsb2NrL2Jsay1zZXR0aW5ncy5jOjM4OS4KCkFuYWx5c2lz
+OgpJbiBkcml2ZXJzL2Jsb2NrL251bGxfYmxrL21haW4uYywgYG1heF9zZWN0b3JzYCBpcyBleHBv
+c2VkIGFzIGEgd3JpdGFibGUKY29uZmlnZnMgYXR0cmlidXRlIHZpYSBgTlVMTEJfREVWSUNFX0FU
+VFIobWF4X3NlY3RvcnMsIHVpbnQsIE5VTEwpYAoobGluZSA0NjEpLCBhbGxvd2luZyBhcmJpdHJh
+cnkgdW5zaWduZWQgdmFsdWVzIHRvIGJlIHdyaXR0ZW4gdG8KYGRldi0+bWF4X3NlY3RvcnNgLiBX
+aGVuIGBudWxsYl9kZXZpY2VfcG93ZXJfc3RvcmUoKWAgYWN0aXZhdGVzIHRoZQpkZXZpY2UsIGBu
+dWxsX2FkZF9kZXYoKWAgY2FsbHMgYG51bGxfdmFsaWRhdGVfY29uZihkZXYpYCAobGluZSAxODk0
+KSwKd2hpY2ggZG9lcyBub3QgY2hlY2sgYGRldi0+bWF4X3NlY3RvcnNgIGFnYWluc3QgYFBBR0Vf
+U0VDVE9SU2Agb3IKYGRldi0+YmxvY2tzaXplID4+IFNFQ1RPUl9TSElGVGAuCgpgbnVsbF9hZGRf
+ZGV2KClgIHRoZW4gaW5pdGlhbGl6ZXMgYGxpbS5tYXhfaHdfc2VjdG9ycyA9IGRldi0+bWF4X3Nl
+Y3RvcnNgCihsaW5lIDE5NjkpIGFuZCBpbnZva2VzIGBibGtfbXFfYWxsb2NfZGlzayhudWxsYi0+
+dGFnX3NldCwgJmxpbSwgbnVsbGIpYAoobGluZSAyMDE3KS4gSW5zaWRlIGBibGtfdmFsaWRhdGVf
+bGltaXRzKClgIChibG9jay9ibGstc2V0dGluZ3MuYzozODkpLAphIG5vbi16ZXJvIGBsaW0tPm1h
+eF9od19zZWN0b3JzIDwgUEFHRV9TRUNUT1JTYCBoaXRzIGBXQVJOX09OX09OQ0UoKWAKKGFuZCBz
+aW1pbGFybHkgYGxvZ2ljYWxfYmxvY2tfc2VjdG9ycyA+IGxpbS0+bWF4X2h3X3NlY3RvcnNgIGhp
+dHMKYFdBUk5fT05fT05DRSgpYCBvbiBsaW5lIDM5MikuCgpBcyBhIGNvbnRyb2wgb24gdGhlIHNh
+bWUga2VybmVsLCBzZXR0aW5nIGBtYXhfc2VjdG9yc2AgdG8gOAooYD49IFBBR0VfU0VDVE9SU2Ap
+IGFsbG93cyB0aGUgcmVwcm9kdWNlciB0byBjb21wbGV0ZSBjbGVhbmx5IHdpdGhvdXQKdHJpZ2dl
+cmluZyBhbnkgV0FSTklORy4gSXQgbWF5IGJlIHdvcnRoIHZhbGlkYXRpbmcgYGRldi0+bWF4X3Nl
+Y3RvcnNgIGluCmBudWxsX3ZhbGlkYXRlX2NvbmYoKWAgKHJlamVjdGluZyBub24temVybyB2YWx1
+ZXMgc21hbGxlciB0aGFuCmBQQUdFX1NFQ1RPUlNgIG9yIGBkZXYtPmJsb2Nrc2l6ZSA+PiBTRUNU
+T1JfU0hJRlRgIHdpdGggYC1FSU5WQUxgKSBiZWZvcmUKY2FsbGluZyBgYmxrX21xX2FsbG9jX2Rp
+c2soKWAuCgpUaGlzIGNhbiBiZSByZXByb2R1Y2VkIG9uOgpIRUFEIGNvbW1pdDogNzlhOTA3NjA5
+ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQpnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0
+YWcgdjcuMy4xKQprZXJuZWwgdmVyc2lvbjogNy4zLjEtY2Z1enotZGVidWdsaXN0ICMyIFBSRUVN
+UFQobGF6eSkgKFFFTVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNv
+bS9yYXcvWUhqUm1HQmIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9G
+R1hna3FMOAprZXJuZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcveFR2VUJqbUoK
+QyByZXByb2R1Y2VyOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvdDVrUEs2RnIKClsgICAxMy43
+MDE1MjNdIC0tLS0tLS0tLS0tLVsgY3V0IGhlcmUgXS0tLS0tLS0tLS0tLQpbICAgMTMuNzAxNTQz
+XSBXQVJOSU5HOiBibG9jay9ibGstc2V0dGluZ3MuYzozODkgYXQgYmxrX3ZhbGlkYXRlX2xpbWl0
+cysweDEwNTQvMHgxNzUwLCBDUFUjMTogcmVwcm8vMjM1ClsgICAxMy43MDc1MDJdIE1vZHVsZXMg
+bGlua2VkIGluOgpbICAgMTMuNzA4OTYwXSBDUFU6IDEgVUlEOiAwIFBJRDogMjM1IENvbW06IHJl
+cHJvIE5vdCB0YWludGVkIDcuMy4xLWNmdXp6LWRlYnVnbGlzdCAjMiBQUkVFTVBUKGxhenkpClsg
+ICAxMy43MTI1ODRdIEhhcmR3YXJlIG5hbWU6IFFFTVUgVWJ1bnR1IDI0LjEwIFBDIChpNDQwRlgg
+KyBQSUlYLCAxOTk2KSwgQklPUyAxLjE2LjMtZGViaWFuLTEuMTYuMy0yIDA0LzAxLzIwMTQKWyAg
+IDEzLjcxNjI4NF0gUklQOiAwMDEwOmJsa192YWxpZGF0ZV9saW1pdHMrMHgxMDU0LzB4MTc1MApb
+ICAgMTMuNzM2NjExXSBDYWxsIFRyYWNlOgpbICAgMTMuNzM3MTI4XSAgPFRBU0s+ClsgICAxMy43
+Mzc1NDddICBibGtfYWxsb2NfcXVldWUrMHgxMGIvMHg2NzAKWyAgIDEzLjczODMzNl0gIGJsa19t
+cV9hbGxvY19xdWV1ZSsweDE3MC8weDI4MApbICAgMTMuNzQyODMyXSAgX19ibGtfbXFfYWxsb2Nf
+ZGlzaysweDJhLzB4MTIwClsgICAxMy43NDM2NDRdICBudWxsX2FkZF9kZXYrMHhlMmMvMHgxZTMw
+ClsgICAxMy43NDk1MDZdICBudWxsYl9kZXZpY2VfcG93ZXJfc3RvcmUrMHgyOGYvMHgzNDAKWyAg
+IDEzLjc1NDI1NV0gIGNvbmZpZ2ZzX3dyaXRlX2l0ZXIrMHgyY2UvMHg0OTAKWyAgIDEzLjc1NTEw
+Nl0gIHZmc193cml0ZSsweGE5Zi8weGUyMApbICAgMTMuNzU5OTA3XSAga3N5c193cml0ZSsweDEy
+NC8weDI0MApbICAgMTMuNzYwNDUwXSAgZG9fc3lzY2FsbF82NCsweDhiLzB4NDcwClsgICAxMy43
+NjA5ODBdICBlbnRyeV9TWVNDQUxMXzY0X2FmdGVyX2h3ZnJhbWUrMHg3Ni8weDdlClsgICAxMy43
+NjE1MjBdICA8L1RBU0s+CgpQbGVhc2UgbGV0IG1lIGtub3cgaWYgeW91IG5lZWQgYW55IGFkZGl0
+aW9uYWwgaW5mb3JtYXRpb24gb3IgdGVzdGluZy4KCkJlc3QgcmVnYXJkcywKS29uZyBsaW5nY2hl
+bgo=
