@@ -1,66 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798379007;
-	b=zsmLJazZt5vY0Wx0PSEwr9wiDwxv/K1QICo4gtYBprEd+hCxVzc6DBJmYnSpYwlQrsh5
-	 8o60zauvD+dcKDQGk1b/VtCoidvHM419dyzSl3DBkGZGuubJ5MhPub+Tbgg1bBJEGIWxp
-	 rI5ufc8TPBFEhXa8c3nqPfaEsz7z+n6WquBGXoa/ZDgt2ua0vwIqEcOd/dOo/lqErUW1N
-	 ueMUucSZOnAdBXAWf/3Kz9OsXUuE2TsureegZnQT+mFOCHX2EdBSBsc2uRpzHXy6R7tHl
-	 REIlyQMEd4eG5HrGCn+Uv87CEplLSBbL++kb1eL0eevJR820FsOSbWXyYaELKfAaEdQ==
+	t=1798380056;
+	b=O0aw/7zhx08bCsStS0o9TIuBD9SOIczlcPMmS5r5lwDQwhYNoa5SkE5/L5aDQ6M60eux
+	 7zVYxbov7ApuTZ9htDksvjucoi2ZCYXMfuZNoDtcpEs9iudqGToaUGO/cjO+pvVkKJ+sr
+	 2bfzTnQnmjXjO9bP3cN7g+W4bnFZbVvI5qzlhUmz8ZT75P1ONXOD2O9zbbeuFSBvJdzY5
+	 qpCnMs0xtE83dF/3TsH1FgLDYFZTMvVoZlR/vr/Ji27E9Xv0JBdt+b6rqUECWJQRBe5Pi
+	 +V6XhQV32Z1GlvdjEpQrBwLqHGQ6aFVuU6N7ZepVafv1KiuszSQPWopc+vyVltXPj7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798379007;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4jd+ocF+bSkZPrtqaRaxTVrrQ3u/uugZ67YzZ/Z75/A=;
-	b=SpPOozthG/nh1n/EBbonbh5jx8esVJguZ6/if57y/h0paVEVhTrHyyZfxNBQ+4v8Zjcb
-	 Y7jc+t5/b2fbqFNNhKhCfWHrmO2tLR+QpnIEHgJF6kbgrHc6UzEslCKdr4G2LBB1eGI5F
-	 l6/qOcoye8N/pTaek1g8uW55OsH4yhvloao6FrLUDzaIm/po0iJhxTshMDaAQzyTrT7g+
-	 Xzrkud8plsp6WTfkC/DDe2FlW8EsiTlBpuKTLVs6zldEy6zALe1HK6bE0IkQfs8bPSsY9
-	 aH3qK2l54jzkgsT17jj9POi2AyW++/atI+4s3KHPW4QXJ81zGXNh4qs61ZwbUaU97/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380056;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=p8IWjQi6dQ6pVWd8Kj3hfoFUHI6nOujsJm44GZXSgGg=;
+	b=OXSUHbh5zUuopB75mMDtIAsOu1sUSKcr92YIWOl5YnS6GLZ0S97aoGhlvWBU7a/8L3Ec
+	 cdAQcTFFtGKzX34l7E6IbEHGVo4dtC3Wwv5BuvezVFCogBQdq8qvnW2I6hi3s/RkYhIh7
+	 3fJa/A5Wir9DVeJYYnpbCeVWTAkzssQh/NXFrqr2aSD84gL5KqBAi4VibFDsy8FFzSn3a
+	 GvyJ5XmeqxwMQDy3V6qmDmsRHDsHD29zF0EkfGxhUBrHT4ciMx672hL8J5YhMNAoM0zll
+	 rAaKpzQLvWOOC8q78pS4mdikj6ufqD8VjCumNQY4bSf+zJvqWngCP+vlMMZvfqs0uvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="Ufzo/X0i";
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfb9JYJ5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C52606A31A
-	for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 13:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C52606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC96606A32D;
+	Sun, 27 Dec 2026 14:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Ufzo/X0i
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jy0zf5lbtzlfl5k;
-	Sun, 27 Dec 2026 13:43:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798379004; x=1800971005; bh=4jd+ocF+bSkZPrtqaRaxTVrr
-	Q3u/uugZ67YzZ/Z75/A=; b=Ufzo/X0ik/ckTS8V78g8/CgzZNW5ktpHt7MKpVqo
-	HXGm0qJ1r4atTrILzV2UydEQ3FF8haOzikhbwJDE6/wqFKuYctoKSfECb1haUKfZ
-	ElnhNm6ynVvKv5uIwYrUjvQXulHkhCeYDxpllNNspM+pMSpUL23m9vOeWItdi0pB
-	ok2pZXj2Aza3vXM2VLAs3AFe8Vg0DY9CzsXYIMOWoZRKMYyDr+kiOnwFZRCsjrml
-	mUs/DhBii1DCPEC4VlcGX7vqQNn/8SQlgnHmXurrLRc0wE0JnN3OYmU6LwzZm+0L
-	HlKFur0dyJh1KFfFBPBclyl5+E39iKfFEGCSuuVlVzajug==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id SE5OUy2chWXc; Sun, 27 Dec 2026 13:43:24 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jy0zc3Vtyzlfl5h;
-	Sun, 27 Dec 2026 13:43:24 +0000 (UTC)
-Message-ID: <0ff3319b-25e1-47e6-8eb0-d4c85a52919e@acm.org>
-Date: Sun, 27 Dec 2026 05:43:23 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfb9JYJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73311F000E4;
+	Sun, 27 Dec 2026 14:00:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798380056;
+	bh=p8IWjQi6dQ6pVWd8Kj3hfoFUHI6nOujsJm44GZXSgGg=;
+	h=From:To:Cc:Subject:Date;
+	b=dfb9JYJ5cGMjopeYJ31uH+eo3UZghmfmaTLzO3OiEMb9eyY6Har4XgJhZm6SbYtru
+	 3h3/5ILHKhA/TnoWSGn2yZFdMw0PaQA3p5r7mvY7Bin+oPIqiYhdy9s7Lbm1L24OB8
+	 4Z1SFGs4b/7AMSkc3l7yVqQkW8FkWO/1N9x3IpTkgaZsc0DHUfNUhFJ9F0VOjcDqzq
+	 p/zlXc3f9Ex7fJgodZtXDnBOQD7E1fJYPxtFHlfRcSJEu5EX6gUKD6STUw0bDmTyiK
+	 EO2p3v7i80sPYOZCxlYt0f/iIdru3gzwVN0zD1Qkh5Lb4LDriXB9upcfSfayaonNPG
+	 UJYdQuyuIfC0Q==
+From: Sasha Levin <sashal@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] null_blk: don't sleep in ->poll
+Date: Sun, 27 Dec 2026 09:00:54 -0500
+Message-ID: <20261227140054.3384824-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -70,42 +56,98 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/8] nbd: Defer request transmission to a workqueue
-To: Wahid Khan <wahidzk0091@gmail.com>, josef@bacik.io
-Cc: axboe@kernel.dk, linux-block@vger.kernel.org, edumazet@kernel.org,
- syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com,
- syzbot+9b95ff76ab8e05e53422@syzkaller.appspotmail.com,
- syzbot+d89dddba22e48805d194@syzkaller.appspotmail.com
-References: <cover.1794865298.git.bvanassche@acm.org>
- <1797494506.0dfd8ce16162@bacik.io>
- <20261227132025.1634717-1-wahidzk0091@gmail.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261227132025.1634717-1-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/27/26 5:20 AM, Wahid Khan wrote:
-> I also measured performance, with the series as posted and with the three
-> changes Josef listed (WQ_PERCPU, a second list for writes, MSG_MORE).
+A polled write to a memory backed null_blk device can sleep in an RCU
+read-side critical section:
 
-Thank you for the very interesting email! Did Josef suggest these
-changes by email? I may have missed his email.
+  BUG: sleeping function called from invalid context at include/linux/sched/mm.h:295
+  RCU nest depth: 1, expected: 0
+  Call Trace:
+   __kmalloc_cache_noprof+0x95/0x4d0
+   null_insert_page+0xe9/0x450 [null_blk]
+   null_handle_memory_backed+0x4d1/0xb50 [null_blk]
+   null_poll+0x417/0x7f0 [null_blk]
+   blk_mq_poll+0x20b/0x330
+   bio_poll+0x1fe/0x380
+   iocb_bio_iopoll+0xbb/0x130
+   io_do_iopoll+0x1aa/0xa40
 
-> Could the next version carry:
-> 
->    Reported-by: syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
->    Closes: https://syzkaller.appspot.com/bug?extid=95c9d8eea222a3da64f8
->    Reported-by: syzbot+9b95ff76ab8e05e53422@syzkaller.appspotmail.com
->    Closes: https://syzkaller.appspot.com/bug?extid=9b95ff76ab8e05e53422
->    Reported-by: syzbot+d89dddba22e48805d194@syzkaller.appspotmail.com
->    Closes: https://syzkaller.appspot.com/bug?extid=d89dddba22e48805d194
-> 
-> Tested-by: Wahid Khan <wahidzk0091@gmail.com>
-Do the above tags apply to a modified version of the patches I posted?
-If so, it would help if you could share these changes.
+iocb_bio_iopoll() calls ->poll with the RCU read lock held, and
+null_poll() does the data transfer of the requests on the poll list. A
+write to a page that is not in the backing store yet allocates it with
+GFP_NOIO. BLK_MQ_F_BLOCKING, which memory backed devices set for these
+allocations, covers only the dispatch of requests, not ->poll.
 
-Thanks,
+Do the transfer in null_queue_rq(), as for all other requests, and only
+complete the request in null_poll(). Do it before blk_mq_start_request():
+the allocation can sleep past the timeout, and null_timeout_rq() expects
+a started request to be on the poll list. GFP_NOWAIT in null_poll() would
+turn memory pressure into I/O errors.
 
-Bart.
+With shared_tags=1 the write can still sleep under RCU, now in
+null_queue_rq(), because the shared tag set is not blocking by default.
+
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: 0a593fbbc245 ("null_blk: poll queue support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Tested on block-7.5 in an x86_64 VM with KASAN and lockdep: one polled
+O_DIRECT io_uring write to a memory_backed=1 device gives the report in
+11 of 11 boots, and in 0 of 12 with the patch. Data verification of
+polled and irq driven I/O passes with and without it.
+
+A polled write that times out because nobody polls now leaves its data in
+the backing store. The shared_tags=1 bug is the one syzbot has reported:
+https://lore.kernel.org/all/6a9b44e0.a5e650b3.363816.0002.GAE@google.com/
+
+ drivers/block/null_blk/main.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d439f29e52101..b2fe7d7bb7b7b 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1612,8 +1612,6 @@ static int null_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)
+ 		req = list_first_entry(&list, struct request, queuelist);
+ 		list_del_init(&req->queuelist);
+ 		cmd = blk_mq_rq_to_pdu(req);
+-		cmd->error = null_process_cmd(cmd, req_op(req), blk_rq_pos(req),
+-						blk_rq_sectors(req));
+ 		if (!blk_mq_add_to_batch(req, iob, cmd->error != BLK_STS_OK,
+ 					 blk_mq_end_request_batch))
+ 			blk_mq_end_request(req, cmd->error);
+@@ -1696,14 +1694,24 @@ static blk_status_t null_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 			return sts;
+ 	}
+ 
+-	blk_mq_start_request(rq);
+-
+ 	if (is_poll) {
++		/*
++		 * iocb_bio_iopoll() calls null_poll() with the RCU read lock
++		 * held, so the request is processed here and null_poll() only
++		 * completes it. Process it before starting it, because
++		 * null_timeout_rq() expects a started request to be on the
++		 * poll list.
++		 */
++		cmd->error = null_process_cmd(cmd, req_op(rq), sector,
++					      nr_sectors);
++		blk_mq_start_request(rq);
+ 		spin_lock(&nq->poll_lock);
+ 		list_add_tail(&rq->queuelist, &nq->poll_list);
+ 		spin_unlock(&nq->poll_lock);
+ 		return BLK_STS_OK;
+ 	}
++
++	blk_mq_start_request(rq);
+ 	if (cmd->fake_timeout)
+ 		return BLK_STS_OK;
+ 
+
+base-commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3
+-- 
+2.53.0
+
