@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798345188;
-	b=nclmFZdxrVnF0bGzWgGRwSoyUaymlHsiHRT5gQTVTi3ecXq4NAFfZ++CLfD4B6xoNvdX
-	 4B1CSKF31SUWx4WX7qahwjby+jpMymZ5qbV7J1Fo/RVqnTQEiFSXWohhbMCMfC8nsZ2IX
-	 pNARVvLYQJbCwi+E372QCql5vD8jp/QqI7UR9+34yNid1y9oOAvEsghF0+F4lkpPTQvw3
-	 jMFHLSjP+Se30/8xLB0/iWK7deSkwA+vMlS24u0OuW3ELgnIDUqmc1HVe+1x7M5lV48jy
-	 3ljZweJcPwJXbIst8Tq3UOAe0tty5lBf0IEUPsVgfaAaBbYvRU2hNcUkPUJU/H9c3Vw==
+	t=1798345486;
+	b=o8580BtLMBoCCfrgMCXJYPxnVHEmQGOkuy3PwJs7W5cgZOvV23kVw4eahr0guMniGl0d
+	 gxpiOM16No5hO6WD5VxQkqCzmJ6iG5cFcZ0/df8JGUgCDmz56YHqRT+zt5AtsadCRhnhW
+	 NJMkykRAsV2lt8vC/0xmL5isqQ7eqcSJOYEFFTgyFtDM2btUGd0cPBgHVnBXDN0o1gR7E
+	 yV6un7d7/F7q8icqDsm8ylrsoBVa6jCwycw5b9rptUTjYS9mVFNBAq1kLdStoR97TFLGo
+	 qjIoNLE/CV3xQ+cFEa+MxmdimSgoCqHfASEGSX8jVaxUd7QztiiPNex11mLjlIewewQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798345188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798345486;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:MIME-Version:X-Received:Date:
 	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
 	 Subject:From:To:Content-Type;
-	bh=+gk7JbvknzOiwxHSO7HFWzRPjpTeXGGnK0NQchMPxG0=;
-	b=Rh4wNoOhBFml+U0BUZ2mzWsXg1kvAKkdCKrzS5DYI/pR/iFCwJDa/G/mFh9QpjtTK20s
-	 r3X+2avjgP3jdVMSyD9ZiE7wfVgX1eUWYpb6Bw7vLOsJRY9TkJJHtHJO9JQRkPefXBA0n
-	 fTOQpzi1bdgMYxWnlGtAV/y7jg0K8Nc67E2qBfKl0M/LugvELbkkax3Wt5Xp0WmJj/aQA
-	 8xcHauw9d5Zr6SleXtY/0sqeCKT8lD8qsmwCH46wh0vfLlZrEvVKmfzLMxA+gpE2w91Me
-	 cWkXp2w8Dt7l7UkpCuRRwZ5dyl8lKMBevHqTrk77piHglIizrko9P6NTGz4dlFhdiZw==
+	bh=Ife/hGfiJ3t5+jw7M+qrtaKem34yrVzF06gBXWLZVts=;
+	b=QAu1F3qMAxssEsjBJUoyk/okvb26HWKRe6C5aCWuKIqddRL7pQaeiHSBOAyAsbxjJ+5G
+	 +kpggGGq7alchl7Wtq7GvqHU5PSEzHbL0pXlmeCVqQMgPhCY7AEFYLv/ogTQWECmW+YQF
+	 mG6sB/Hv4XZiLP4eA1XNe2cm/MZWD9CzjWNqqz+uGTgzi83feE77zcavdd2meJ2lncruN
+	 2UGkG1pIAeJaHOSlbamzc8uisu/zvLjbLaq2gDMA4XxzPzcJJiPV2Q1jQ3jFcxLwjeaZz
+	 nBc9pSgAMSBKiyO19t93nmfMk5Wjyjj7y3ei1OENXckRU+Z59zvRCx5PivSBysNXVUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	arc=none smtp.remote-ip=74.125.231.65
+Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C11606A320
-	for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 04:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C11606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B99606A31F
+	for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 04:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B99606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-58b2e1bbb7aso1456656b6e.1
-        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 20:19:47 -0800 (PST)
+Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-51c286c19c3so2240470fac.1
+        for <linux-block@vger.kernel.org>; Sat, 26 Dec 2026 20:24:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798345187; x=1798949987;
+        d=1e100.net; s=20260707; t=1798345485; x=1798950285;
         h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+gk7JbvknzOiwxHSO7HFWzRPjpTeXGGnK0NQchMPxG0=;
-        b=gsQE7l19MRcAweGGDQMkBszzyjw3bLX+3O9OvwEab/C4lVwUwxXtrwsHFjiSOA2tBX
-         tj3ZjJPZayuKPyb45y9jQRExKO4pG47j9qxK/AWKwCVrjIdCd3i9aTY+BJscGvA+Wi9z
-         wG5vdMWZU5GecIPR2XRqw0Ym49qBq6EgTyObLvaUWuu0c3zEjkFx9uVoE35VLaE5Z2MZ
-         d1FUODiBAOnrpGkDgAgDhP7XDBHGd2ZaROfsmUMGk8H1N4JIJbnINxjmQooavBXiHz9K
-         k4OmBTv/4OxW+qapjRC96Gk9U1m+Srqa5J8+Jt+8ysS9TnoaMM9HbC0EvhUJGc7nXpqF
-         Gpgg==
-X-Forwarded-Encrypted: i=1; AL+hErG2z5ZtqyJOmdenM7e55YO6TVRkEj+4OQbEtXdssdusHQHn9a/fgNLxHQlD0JlMEsdXiQA3QZxh9vuTIQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnRKOxK+ypojyfvdwVZouRdnGqSvNn19jx4hLgUQYmoNgMg9CT
-	WBDq/H76cfz059l5az+dllMg2cGn/8p/G9ddcJPXWiajBXEaWRPUT5oM+gojnGLxWMQd7T0uuiI
-	rnPq5bsMlhwmf5tpLATbbEO/ugg69WxDUT8MRx3lQqwiT+iFHRr2BomSj0Dk=
+        bh=Ife/hGfiJ3t5+jw7M+qrtaKem34yrVzF06gBXWLZVts=;
+        b=OmiMtblM5kJBD/l4FPBnaXRxrmZb57ulBRfFtOojCvKmWD9XLi/++KH4NVbaZSHeCS
+         M1pa9pvmkUduqOUfRYFtiBUG+LZztvlSysNVnSKV+u38tHTdtrcLlrTRhAwFzavCVNjF
+         oFJaQ2JJVGVFIZ2jbUC3QNyabkSm8fFR/2gOlSlMPMig/QALcRhKgZEVfPgO4hK8G7kG
+         ykxYFNlfhXE6nEYiJiiuARQoHTMyc8gO2v6qtT2j5XVl9nRvfDZ75qub097xEQ7kfF7I
+         8sKHmzhrXvu8cNjz6Ulhc6IxLE3RFbAkKJeJZY0jud9/QXpOqNiPPgtbLK7QxqmdpmJM
+         leSw==
+X-Forwarded-Encrypted: i=1; AL+hErH1XmXKZrDiTBl3azOUPiDT0NEnSbCb40kF6IDq0Ehdt2yNYVCFMqCyUroD4OMeg/21+L8YW9DOY24ogw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkFHz2j6w27dPzbyU/z+HcDHNdxBVz4REns/SP3O35bzyY0rvY
+	rqIioVRsj9sZqoVzCkazD5VxWl+8+NE54RdRSe0qM2qgE+Vby2wIvi7g9YyqHxCcs9KWA9jS7Lh
+	eUsH6gA6y6VINQMNehI7Z4MFhQQTgmUgyOWdfpevA7SpvJgooPXDEsdOA9EY=
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,372 +58,103 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c125:b0:4bb:ac05:9ebf with SMTP id
- 5614622812f47-589a2727d1cmr13937683b6e.14.1798345186830; Sat, 26 Dec 2026
- 20:19:46 -0800 (PST)
-Date: Sat, 26 Dec 2026 20:19:46 -0800
+X-Received: by 2002:a05:6809:2394:10b0:58c:f9b1:9907 with SMTP id
+ 5614622812f47-58cf9b19bcbmr4417414b6e.12.1798345485359; Sat, 26 Dec 2026
+ 20:24:45 -0800 (PST)
+Date: Sat, 26 Dec 2026 20:24:45 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b3091e2.61d2ff64.2be1a.001c.GAE@google.com>
-Subject: [syzbot] [cxl?] [mm?] [block?] [ext4?] possible deadlock in ksm_memory_callback
-From: syzbot <syzbot+e54b606588bcdb7c2e5e@syzkaller.appspotmail.com>
-To: ebiggers@kernel.org, hch@lst.de, linux-block@vger.kernel.org, 
-	linux-cxl@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, luto@kernel.org, 
-	peterz@infradead.org, syzkaller-bugs@googlegroups.com, tglx@kernel.org
+Message-ID: <6b30930d.4c78ddbf.218105.0005.GAE@google.com>
+Subject: [syzbot] [nbd?] [net?] WARNING in tcp_sendmsg
+From: syzbot <syzbot+d89dddba22e48805d194@syzkaller.appspotmail.com>
+To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
+	josef@toxicpanda.com, kuba@kernel.org, kuniyu@google.com, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	nbd@other.debian.org, ncardwell@google.com, netdev@vger.kernel.org, 
+	pabeni@redhat.com, syzkaller-bugs@googlegroups.com, willemb@google.com
 Content-Type: text/plain; charset="UTF-8"
 
 Hello,
 
 syzbot found the following issue on:
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
 git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=12d0cfb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=1f067a19bb108964
-dashboard link: https://syzkaller.appspot.com/bug?extid=e54b606588bcdb7c2e5e
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+console output: https://syzkaller.appspot.com/x/log.txt?x=11287d65580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
+dashboard link: https://syzkaller.appspot.com/bug?extid=d89dddba22e48805d194
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
 
 Unfortunately, I don't have any reproducer for this issue yet.
 
 Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/74d2db904a81/disk-19ccdec1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/94ea5911a390/vmlinux-19ccdec1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/228bb404a446/bzImage-19ccdec1.xz
-
-The issue was bisected by AI to:
-
-commit 5acc6f649a687526bd42c4242098a2582689587b
-Author: Eric Biggers <ebiggers@kernel.org>
-Date:   Mon Jul 13 02:36:56 2026 +0000
-
-    fscrypt: Always use blk-crypto for contents on block-based filesystems
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=9096e4b8-d565-4a67-ada2-97fe569fd847
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/89dbbe127aa3/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/6146c68b2d1a/bzImage-a79543c1.xz
 
 AI-generated root cause summary:
-Lockdep detected a 10-lock circular locking dependency connecting
-`ksm_thread_mutex` -> `&mm->mmap_lock` -> `mapping.invalidate_lock` ->
-`&sbi->s_writepages_rwsem` -> `&mk->mk_sem` -> `tfms_init_lock` ->
-`bio_slab_lock` -> `cpu_hotplug_lock` -> `pcp_batch_high_lock` ->
-`(memory_chain).rwsem` -> `ksm_thread_mutex`. Key lock-scope inversions include
-`offline_pages()` holding `pcp_batch_high_lock` (via `zone_pcp_disable()`)
-across `memory_notify(MEM_GOING_OFFLINE, ...)` into `ksm_memory_callback()`,
-`bio_put_slab()` holding `bio_slab_lock` across `kmem_cache_destroy()` (which
-takes `cpus_read_lock()`), and `ext4_ext_migrate()` holding `s_writepages_rwsem`
-for write across `ext4_new_inode()` / `fscrypt_prepare_new_inode()`. Because
-`percpu_down_write(&cpu_hotplug_lock)` blocks new readers
-(`kmem_cache_destroy()`) while waiting for active readers (`offline_pages()`
-holding `cpus_read_lock()` from `mem_hotplug_begin()`), the cycle can produce a
-real multi-thread deadlock if the concurrent paths interleave during one-time
-`blk_crypto_fallback_init()`.
+When `tcp_sendmsg()` calls `release_sock(sk)` -> `sock_release_ownership(sk)`
+(`include/net/sock.h:1853`), `sk->sk_lock.owned` is unexpectedly `0`, triggering
+`DEBUG_NET_WARN_ON_ONCE(!sock_owned_by_user_nocheck(sk))` with the kernel still
+untainted. Across the entire kernel, the only path besides
+`sock_release_ownership()` that clears `sk->sk_lock.owned` to `0` is
+`sock_lock_init_class_and_name()` (`include/net/sock.h:1723`). In
+`drivers/block/nbd.c`, `nbd_reclassify_socket()` is reachable with a userspace
+TCPv6 socket fd via `nbd_get_socket()` (`sockfd_lookup()`) from
+`nbd_add_socket()` (`NBD_SET_SOCK` ioctl / `NBD_CMD_CONNECT`) and
+`nbd_genl_reconnect_sock_cb()` (`NBD_CMD_RECONFIGURE`), without taking
+`lock_sock(sk)` or ensuring exclusive fd ownership. It relies on an unlocked
+TOCTOU check in `sock_allow_reclassification(sk)`
+(`!sock_owned_by_user_nocheck(sk) && !spin_is_locked(&sk->sk_lock.slock)`),
+allowing a concurrent thread to invoke `sock_lock_init_class_and_name()` while
+another thread holds `lock_sock(sk)` inside `tcp_sendmsg_locked()`; because
+`debug_check_no_locks_freed()` only inspects `current->held_locks`, no prior
+lockdep splat occurs and `sk->sk_lock.owned` is silently reset to `0`.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e54b606588bcdb7c2e5e
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d89dddba22e48805d194
 
 IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e54b606588bcdb7c2e5e@syzkaller.appspotmail.com
+Reported-by: syzbot+d89dddba22e48805d194@syzkaller.appspotmail.com
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 5acc6f649a68 ("fscrypt: Always use blk-crypto for contents on block-based filesystems")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L      
-------------------------------------------------------
-syz.6.2790/18612 is trying to acquire lock:
-ffffffff904b4620 (ksm_thread_mutex){+.+.}-{4:4}, at: ksm_memory_callback+0x4e6/0x660 mm/ksm.c:3578
-
-but task is already holding lock:
-ffffffff90e5ea48 ((memory_chain).rwsem){++++}-{4:4}, at: blocking_notifier_call_chain+0x54/0x90 kernel/notifier.c:484
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #9 ((memory_chain).rwsem){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       blocking_notifier_call_chain+0x54/0x90 kernel/notifier.c:484
-       offline_pages+0x514/0x1c10 mm/memory_hotplug.c:2062
-       memory_block_offline drivers/base/memory.c:314 [inline]
-       memory_block_action drivers/base/memory.c:349 [inline]
-       memory_block_change_state+0x4ba/0xad0 drivers/base/memory.c:371
-       device_offline+0x2d2/0x3c0 drivers/base/core.c:4307
-       state_store+0x99/0x170 drivers/base/memory.c:432
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #8 (pcp_batch_high_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       zone_pcp_update mm/page_alloc.c:6494 [inline]
-       page_alloc_cpu_online+0x63/0x90 mm/page_alloc.c:6661
-       cpuhp_invoke_callback+0x434/0x810 kernel/cpu.c:194
-       __cpuhp_invoke_callback_range kernel/cpu.c:972 [inline]
-       cpuhp_invoke_callback_range kernel/cpu.c:996 [inline]
-       cpuhp_up_callbacks kernel/cpu.c:1027 [inline]
-       _cpu_up+0x2ce/0x5b0 kernel/cpu.c:1673
-       cpu_up+0x1d2/0x220 kernel/cpu.c:1705
-       cpuhp_bringup_mask+0xb2/0x1a0 kernel/cpu.c:1771
-       cpuhp_bringup_cpus_parallel+0x109/0x120 kernel/cpu.c:1861
-       bringup_nonboot_cpus+0x17/0x30 kernel/cpu.c:1875
-       smp_init+0x32/0x110 kernel/smp.c:1151
-       kernel_init_freeable+0x27f/0x3e0 init/main.c:1730
-       kernel_init+0x22/0x1d0 init/main.c:1628
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #7 (cpu_hotplug_lock){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
-       kvfree_rcu_barrier_on_cache mm/slab_common.c:2219 [inline]
-       kmem_cache_destroy+0x39/0x180 mm/slab_common.c:573
-       bio_put_slab block/bio.c:163 [inline]
-       bioset_exit+0x3c3/0x4d0 block/bio.c:2031
-       dm_free_md_mempools+0x2b/0x40 drivers/md/dm.c:3430
-       dm_table_destroy+0x3bc/0x4a0 drivers/md/dm-table.c:210
-       table_load+0x3e5/0x8a0 drivers/md/dm-ioctl.c:1714
-       ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
-       dm_ctl_ioctl+0x9ec/0xe10 drivers/md/dm-ioctl.c:2234
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #6 (bio_slab_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       bio_find_or_create_slab block/bio.c:130 [inline]
-       bioset_init+0x244/0x7e0 block/bio.c:2072
-       blk_crypto_fallback_init+0xb7/0x440 block/blk-crypto-fallback.c:549
-       blk_crypto_fallback_start_using_mode+0xf8/0x5f0 block/blk-crypto-fallback.c:645
-       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
-       fscrypt_set_per_file_enc_key fs/crypto/keysetup.c:183 [inline]
-       fscrypt_setup_v2_file_key fs/crypto/keysetup.c:406 [inline]
-       setup_file_encryption_key fs/crypto/keysetup.c:538 [inline]
-       fscrypt_setup_encryption_info+0x883/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_create+0x237/0x480 fs/ext4/namei.c:2681
-       vfs_create_no_perm fs/namei.c:4240 [inline]
-       vfs_create+0x332/0x680 fs/namei.c:4310
-       filename_mknodat+0x3e8/0x680 fs/namei.c:5452
-       __do_sys_mknod fs/namei.c:5489 [inline]
-       __se_sys_mknod+0x3a/0x150 fs/namei.c:5486
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #5 (tfms_init_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       blk_crypto_fallback_start_using_mode+0xb3/0x5f0 block/blk-crypto-fallback.c:641
-       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
-       fscrypt_set_per_file_enc_key fs/crypto/keysetup.c:183 [inline]
-       fscrypt_setup_v2_file_key fs/crypto/keysetup.c:406 [inline]
-       setup_file_encryption_key fs/crypto/keysetup.c:538 [inline]
-       fscrypt_setup_encryption_info+0x883/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_create+0x237/0x480 fs/ext4/namei.c:2681
-       vfs_create_no_perm fs/namei.c:4240 [inline]
-       vfs_create+0x332/0x680 fs/namei.c:4310
-       filename_mknodat+0x3e8/0x680 fs/namei.c:5452
-       __do_sys_mknod fs/namei.c:5489 [inline]
-       __se_sys_mknod+0x3a/0x150 fs/namei.c:5486
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #4 (&mk->mk_sem){.+.+}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       setup_file_encryption_key fs/crypto/keysetup.c:512 [inline]
-       fscrypt_setup_encryption_info+0x5a4/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #3 (&sbi->s_writepages_rwsem){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       ext4_writepages_down_read+0x72/0x230 fs/ext4/ext4.h:1906
-       ext4_writepages+0x1f1/0x4e0 fs/ext4/inode.c:3246
-       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
-       filemap_writeback mm/filemap.c:391 [inline]
-       filemap_fdatawrite_range mm/filemap.c:416 [inline]
-       filemap_write_and_wait_range+0x335/0x3f0 mm/filemap.c:688
-       ext4_zero_range+0x83a/0xf50 fs/ext4/extents.c:4946
-       ext4_fallocate+0x36b/0x400 fs/ext4/extents.c:5101
-       vfs_fallocate+0x714/0x890 fs/open.c:342
-       ksys_fallocate fs/open.c:366 [inline]
-       __do_sys_fallocate fs/open.c:371 [inline]
-       __se_sys_fallocate fs/open.c:369 [inline]
-       __x64_sys_fallocate+0xbf/0x110 fs/open.c:369
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #2 (mapping.invalidate_lock#2){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       filemap_invalidate_lock_shared include/linux/fs.h:1096 [inline]
-       do_page_cache_ra mm/readahead.c:347 [inline]
-       page_cache_ra_order+0xb62/0xf30 mm/readahead.c:562
-       do_async_mmap_readahead mm/filemap.c:3531 [inline]
-       filemap_fault+0x613/0x12f0 mm/filemap.c:3630
-       __do_fault+0x139/0x410 mm/memory.c:5733
-       do_read_fault mm/memory.c:6219 [inline]
-       do_fault mm/memory.c:6353 [inline]
-       do_pte_missing+0x20cf/0x3540 mm/memory.c:4812
-       handle_pte_fault mm/memory.c:6772 [inline]
-       __handle_mm_fault mm/memory.c:6924 [inline]
-       handle_mm_fault+0x186e/0x3120 mm/memory.c:7091
-       faultin_page mm/gup.c:1222 [inline]
-       __get_user_pages+0xfdb/0x1d30 mm/gup.c:1524
-       __get_user_pages_locked mm/gup.c:1787 [inline]
-       get_dump_page+0x1b5/0x410 mm/gup.c:2318
-       dump_user_range+0x208/0xca0 fs/coredump.c:1597
-       elf_core_dump+0x346a/0x3a70 fs/binfmt_elf.c:2121
-       coredump_write fs/coredump.c:1152 [inline]
-       do_coredump+0x5e0a/0x67e0 fs/coredump.c:1239
-       vfs_coredump+0xac3/0x10c0 fs/coredump.c:1314
-       get_signal+0x107f/0x12d0 kernel/signal.c:3078
-       arch_do_signal_or_restart+0xbb/0x860 arch/x86/kernel/signal.c:337
-       __exit_to_user_mode_loop kernel/entry/common.c:66 [inline]
-       exit_to_user_mode_loop kernel/entry/common.c:101 [inline]
-       __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
-       irqentry_exit_to_user_mode_prepare include/linux/irq-entry-common.h:244 [inline]
-       irqentry_exit_to_user_mode include/linux/irq-entry-common.h:315 [inline]
-       irqentry_exit+0x348/0x9b0 kernel/entry/common.c:152
-       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
-
--> #1 (&mm->mmap_lock){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       mmap_read_lock include/linux/mmap_lock.h:640 [inline]
-       unmerge_and_remove_all_rmap_items mm/ksm.c:1278 [inline]
-       run_store+0x2aa/0xb70 mm/ksm.c:3729
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (ksm_thread_mutex){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       ksm_memory_callback+0x4e6/0x660 mm/ksm.c:3578
-       notifier_call_chain+0x1a5/0x3d0 kernel/notifier.c:86
-       blocking_notifier_call_chain+0x6a/0x90 kernel/notifier.c:485
-       offline_pages+0x514/0x1c10 mm/memory_hotplug.c:2062
-       memory_block_offline drivers/base/memory.c:314 [inline]
-       memory_block_action drivers/base/memory.c:349 [inline]
-       memory_block_change_state+0x4ba/0xad0 drivers/base/memory.c:371
-       device_offline+0x2d2/0x3c0 drivers/base/core.c:4307
-       state_store+0x99/0x170 drivers/base/memory.c:432
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  ksm_thread_mutex --> pcp_batch_high_lock --> (memory_chain).rwsem
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock((memory_chain).rwsem);
-                               lock(pcp_batch_high_lock);
-                               lock((memory_chain).rwsem);
-  lock(ksm_thread_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz.6.2790/18612: 10, on CPU#0:
- #0: ffff88802d726470 (&f->f_pos_lock){+.+.}-{4:4}, at: fdget_pos+0x118/0x160 fs/file.c:1435
- #1: ffff88802dcf2478 (sb_writers#7){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2800 [inline]
- #1: ffff88802dcf2478 (sb_writers#7){.+.+}-{0:0}, at: vfs_write+0x22b/0xba0 fs/read_write.c:668
- #2: ffff888022c2e880 (&of->mutex){+.+.}-{4:4}, at: kernfs_fop_write_iter+0x1e0/0x610 fs/kernfs/file.c:343
- #3: ffff88801d834e18 (kn->active#88){.+.+}-{0:0}, at: kernfs_get_active_of fs/kernfs/file.c:74 [inline]
- #3: ffff88801d834e18 (kn->active#88){.+.+}-{0:0}, at: kernfs_fop_write_iter+0x22f/0x610 fs/kernfs/file.c:344
- #4: ffffffff90e43e80 (device_hotplug_lock){+.+.}-{4:4}, at: lock_device_hotplug_sysfs+0x1b/0x70 drivers/base/core.c:2443
- #5: ffff88801d94e148 (&dev->mutex){....}-{4:4}, at: device_lock include/linux/device.h:1104 [inline]
- #5: ffff88801d94e148 (&dev->mutex){....}-{4:4}, at: device_offline+0x1b5/0x3c0 drivers/base/core.c:4302
- #6: ffffffff901e4d50 (cpu_hotplug_lock){++++}-{0:0}, at: mem_hotplug_begin+0xe/0x20 mm/memory_hotplug.c:266
- #7: ffffffff904a0fd0 (mem_hotplug_lock){++++}-{0:0}, at: memory_block_offline drivers/base/memory.c:308 [inline]
- #7: ffffffff904a0fd0 (mem_hotplug_lock){++++}-{0:0}, at: memory_block_action drivers/base/memory.c:349 [inline]
- #7: ffffffff904a0fd0 (mem_hotplug_lock){++++}-{0:0}, at: memory_block_change_state+0x359/0xad0 drivers/base/memory.c:371
- #8: ffffffff9049c2c0 (pcp_batch_high_lock){+.+.}-{4:4}, at: zone_pcp_disable+0x30/0x1a0 mm/page_alloc.c:7864
- #9: ffffffff90e5ea48 ((memory_chain).rwsem){++++}-{4:4}, at: blocking_notifier_call_chain+0x54/0x90 kernel/notifier.c:484
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 18612 Comm: syz.6.2790 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+------------[ cut here ]------------
+!sock_owned_by_user_nocheck(sk)
+WARNING: ./include/net/sock.h:1853 at sock_release_ownership include/net/sock.h:1853 [inline], CPU#2: syz.1.30/6032
+WARNING: ./include/net/sock.h:1853 at release_sock+0x1f0/0x280 net/core/sock.c:3965, CPU#2: syz.1.30/6032
+Modules linked in:
+CPU: 2 UID: 0 PID: 6032 Comm: syz.1.30 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:sock_release_ownership include/net/sock.h:1853 [inline]
+RIP: 0010:release_sock+0x1f0/0x280 net/core/sock.c:3965
+Code: e8 c5 33 40 f8 48 89 df e8 d1 59 31 16 e9 25 ff ff ff e8 b3 33 40 f8 48 89 df e8 fb f8 ff ff e9 67 fe ff ff e8 a1 33 40 f8 90 <0f> 0b 90 e9 4c ff ff ff e8 93 33 40 f8 48 8d bb 10 02 00 00 31 c9
+RSP: 0018:ffffc900038d7a98 EFLAGS: 00010293
+RAX: 0000000000000000 RBX: ffff888024ccc4c0 RCX: 0000000000000201
+RDX: ffff88802d2ccb80 RSI: ffffffff89d0468b RDI: 0000000000000005
+RBP: ffff888024ccc688 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000003 R11: 0000000000000001 R12: ffff888024ccc690
+R13: 0000000000000000 R14: 1ffff9200071af67 R15: ffffc900038d7e60
+FS:  00007fa06e2e06c0(0000) GS:ffff8880d438d000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa06e29ed58 CR3: 0000000059a44000 CR4: 0000000000352ef0
 Call Trace:
  <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
- ksm_memory_callback+0x4e6/0x660 mm/ksm.c:3578
- notifier_call_chain+0x1a5/0x3d0 kernel/notifier.c:86
- blocking_notifier_call_chain+0x6a/0x90 kernel/notifier.c:485
- offline_pages+0x514/0x1c10 mm/memory_hotplug.c:2062
- memory_block_offline drivers/base/memory.c:314 [inline]
- memory_block_action drivers/base/memory.c:349 [inline]
- memory_block_change_state+0x4ba/0xad0 drivers/base/memory.c:371
- device_offline+0x2d2/0x3c0 drivers/base/core.c:4307
- state_store+0x99/0x170 drivers/base/memory.c:432
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
+ tcp_sendmsg+0x38/0x50 net/ipv4/tcp.c:1476
+ inet6_sendmsg+0xb9/0x140 net/ipv6/af_inet6.c:638
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ ____sys_sendmsg+0x65c/0xb90 net/socket.c:2711
+ ___sys_sendmsg+0x208/0x270 net/socket.c:2768
+ __sys_sendmsg+0x168/0x220 net/socket.c:2800
  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f343a3a9c99
+RIP: 0033:0x7fa06d3a9c99
 Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f343b338028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007f343a635fa0 RCX: 00007f343a3a9c99
-RDX: 0000000000000007 RSI: 0000200000000180 RDI: 0000000000000004
-RBP: 00007f343a43e253 R08: 0000000000000000 R09: 0000000000000000
+RSP: 002b:00007fa06e2e0028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
+RAX: ffffffffffffffda RBX: 00007fa06d636098 RCX: 00007fa06d3a9c99
+RDX: 0000000000004084 RSI: 0000200000000580 RDI: 000000000000000a
+RBP: 00007fa06d43e253 R08: 0000000000000000 R09: 0000000000000000
 R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f343a636038 R14: 00007f343a635fa0 R15: 00007fff03cf1a28
+R13: 00007fa06d636130 R14: 00007fa06d636098 R15: 00007fff08e48b78
  </TASK>
 
 
@@ -434,7 +165,6 @@ syzbot engineers can be reached at syzkaller@googlegroups.com.
 
 syzbot will keep track of this issue. See:
 https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
 If the report is already addressed, let syzbot know by replying with:
 #syz fix: exact-commit-title
