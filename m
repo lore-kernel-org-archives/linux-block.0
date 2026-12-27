@@ -1,52 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380056;
-	b=O0aw/7zhx08bCsStS0o9TIuBD9SOIczlcPMmS5r5lwDQwhYNoa5SkE5/L5aDQ6M60eux
-	 7zVYxbov7ApuTZ9htDksvjucoi2ZCYXMfuZNoDtcpEs9iudqGToaUGO/cjO+pvVkKJ+sr
-	 2bfzTnQnmjXjO9bP3cN7g+W4bnFZbVvI5qzlhUmz8ZT75P1ONXOD2O9zbbeuFSBvJdzY5
-	 qpCnMs0xtE83dF/3TsH1FgLDYFZTMvVoZlR/vr/Ji27E9Xv0JBdt+b6rqUECWJQRBe5Pi
-	 +V6XhQV32Z1GlvdjEpQrBwLqHGQ6aFVuU6N7ZepVafv1KiuszSQPWopc+vyVltXPj7g==
+	t=1798387894;
+	b=O1RzO8Was0Z8NlUWQxq2mmQBktEY/v7po5OSkgrmNym4KuMxUru7VisOEmR8VzLjfBH/
+	 EWCAcI7nJTZd/oqeYe+3oA9LrFEXTi8sSp5SYv2OMJQcNmNKgceJY9Rci4W6RH1+Hm+B7
+	 4FiiN8vj9kMsT808AOjkTxG9X44ZlDn7RhIGa+22MCO36R7br8UzmPboikruePJUCZpWi
+	 UI9qrnf76GkRk6KanwC6DarlKpXrG8erVIlOlrs5mpbrwchMYPZjV6DJLjPLu5ejSo0QX
+	 dk7U/mxWZajWZNsg3mInktLfDecU2YAVQ/fLQFy0vCpUhd4D+0G6eaGNqZWX+AIqtUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380056;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387894;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p8IWjQi6dQ6pVWd8Kj3hfoFUHI6nOujsJm44GZXSgGg=;
-	b=OXSUHbh5zUuopB75mMDtIAsOu1sUSKcr92YIWOl5YnS6GLZ0S97aoGhlvWBU7a/8L3Ec
-	 cdAQcTFFtGKzX34l7E6IbEHGVo4dtC3Wwv5BuvezVFCogBQdq8qvnW2I6hi3s/RkYhIh7
-	 3fJa/A5Wir9DVeJYYnpbCeVWTAkzssQh/NXFrqr2aSD84gL5KqBAi4VibFDsy8FFzSn3a
-	 GvyJ5XmeqxwMQDy3V6qmDmsRHDsHD29zF0EkfGxhUBrHT4ciMx672hL8J5YhMNAoM0zll
-	 rAaKpzQLvWOOC8q78pS4mdikj6ufqD8VjCumNQY4bSf+zJvqWngCP+vlMMZvfqs0uvg==
+	bh=jCnspD2AhGC5JWKQWZhJpR+QX+2NXb7Zx8UzmUFYJMc=;
+	b=S0ajQFyNOFoQ7Qs1QHCLdDfEJDHa/r2qn2s5DIgWP9rB8u/HPTsxpDJndfEiZVxohz47
+	 X4JzQ81VRYaFvM56wHtXN8m7y377SF+YWQLjlD9Q2/IVKmmK3EE4P1j1IOcMsg9hYs7tr
+	 ZgN7FVLDT1fk1f4ZYE4Tekq5+HhT74ck7ZTT3EpyieeF4dLOtgtbgXlqCHU5BGFh54dfy
+	 M8qKC/2BIsA8p6XkBlCej5T3BNnDfIR8M24usOhwalSFFdX33p55f6bpziTtx3s5PFWW3
+	 Z/qH4SxWvppjL61eYoPz25nwH7vz7IaTLsxyflt2aLRF8ngho88AdD0+ipxur8AZQ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfb9JYJ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R84OlHE/";
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC96606A32D;
-	Sun, 27 Dec 2026 14:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F28A606A31A
+	for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 16:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F28A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfb9JYJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73311F000E4;
-	Sun, 27 Dec 2026 14:00:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798380056;
-	bh=p8IWjQi6dQ6pVWd8Kj3hfoFUHI6nOujsJm44GZXSgGg=;
-	h=From:To:Cc:Subject:Date;
-	b=dfb9JYJ5cGMjopeYJ31uH+eo3UZghmfmaTLzO3OiEMb9eyY6Har4XgJhZm6SbYtru
-	 3h3/5ILHKhA/TnoWSGn2yZFdMw0PaQA3p5r7mvY7Bin+oPIqiYhdy9s7Lbm1L24OB8
-	 4Z1SFGs4b/7AMSkc3l7yVqQkW8FkWO/1N9x3IpTkgaZsc0DHUfNUhFJ9F0VOjcDqzq
-	 p/zlXc3f9Ex7fJgodZtXDnBOQD7E1fJYPxtFHlfRcSJEu5EX6gUKD6STUw0bDmTyiK
-	 EO2p3v7i80sPYOZCxlYt0f/iIdru3gzwVN0zD1Qkh5Lb4LDriXB9upcfSfayaonNPG
-	 UJYdQuyuIfC0Q==
-From: Sasha Levin <sashal@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] null_blk: don't sleep in ->poll
-Date: Sun, 27 Dec 2026 09:00:54 -0500
-Message-ID: <20261227140054.3384824-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R84OlHE/
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso3127784c88.1
+        for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 08:11:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798387893; x=1798992693; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jCnspD2AhGC5JWKQWZhJpR+QX+2NXb7Zx8UzmUFYJMc=;
+        b=R84OlHE/3Hdzl+efkMr5H3ZpCKbDmsk8umakj0uYhai3gr5Q/WMgcKyu/R0CUxslWB
+         h9KMoUPSodS9go2GrGhQTweI+WpDmzT5W3ZfsXcbGmPY0PmQJQJEH/pb+75P5mJ0IVmq
+         Je6k0jdebIcHB7MSIvtVtj6R9VhmGXZXa36KFFEcGKHpA2wXcE5A/AWA1nl4oYdKCOg8
+         Ktr8LPRpv6MPIBfucRHJ12IQMnIcJFhUW6BwoXD29c3gLj1Zie6A64eGS12YI5EtImPb
+         Bwszmh85veaW3tLHMbTPRnT8C0LXciU5Rlp0bfKcOqHCshrtlulz1Nifhnl8Kk05JGTQ
+         yY9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798387893; x=1798992693;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jCnspD2AhGC5JWKQWZhJpR+QX+2NXb7Zx8UzmUFYJMc=;
+        b=wtIVHo2zD6TiDY2H/w+IjBgzxuuhpNmfB7IxCZW2HuLLf4BlyB/rlYIoJsjkEZNsla
+         SX5DrDfKHNgKTsEm1M1bqxdwik++SDdB7PFndv1ooDBnrTaYdTInQV4B3Itl/dOdTGVE
+         /LhJvaHfFQCesJIhQEJQ8YsR6nyvIoP+mfYWTruTy5NMt+9ojg0kRhGYd9ext9OGoF5C
+         DunZvhHSeTyxL3ETqvO7GDfUp8tHFtmO9O9YPtZpw08Gn4zQQbifjdb9pAAdQI08ICsg
+         19nYlX6T/qKNbmFXGZviaNolJZqnBdRpu2/e8E3SS4zb6zY538hNl8SHjbfqcURPzX6b
+         so7Q==
+X-Forwarded-Encrypted: i=1; AL+hErH1sJCkXk51eKyATgdcn7m2wgfwOlxo35jhxBQqCAZZ80RuficLH86d827JeWUZex+iS2tJcAb5xX0t1w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsgI6keccnbJRMhEO5EKvmt45OzDyCuevLwlwDLVYt8Srgm1Il
+	KH5n9yvFymyHY5wn8Q1Y7l1rlqoAKzq+e6bXWNDginKuwO8rhOxvPwov
+X-Gm-Gg: AZFdTZdmhc8U2SOr4FU/hWpV0004BuMpPmS/pUkqVILxMsjEpHAFHiCgTGsS/XYsbuB
+	xbXlRtrTGX7kivLf9OQ0Nv93HR4jynQeahGjYzhKBwRkvcPV40lxHJLoyLqZ1bNjh3p7p7ePyeQ
+	QslOhTFnZoL17hDkAaYo6KDc+zS9VCiu0ahVw7gzdyC0zkiGhQ3nRVasEk0K4Lx8i2cTmIEGI0O
+	2/6ZRGmhCxX27FIFxPsJ4L51CKXqc6Ks832TPIhjs8e33420rIHvVeCO998C/g2CLEjtoWIVysK
+	HEDdiDrlGNIAIU5LsTkVh9i7z9tJ7nrn2lH+uGSUI+NoGKCWMOLLrz6zPLlsDTWDV2GhozlXEot
+	IcGt4k4PL65N/kmrNH3ZCOYwfctAMy/wZ5fNVWni/Gim9TLcN/H98uFbJx34fokI6/PgjcdESA2
+	QR3v11SfU78kjv+ivomNiV9w2WcfeFLdWGjYje+DwWaSCN1e1q6q7/NX1OeaDY7XhPI6xue2zR9
+	XjjGp3sgVlzp3gX2Zga/UgX19VIzGAtEVNM0sD3P4C0phjMTjNuck4dSkyIpccKb72nFqnMM5bT
+	kRU2UoZ2e3jp2wbh34tUq8UFEi34K057nIzbGBnjVU22JLKg3lPsXE/PVFGxerHO9siiN3zQWOb
+	Q6vdgfvHavkHA
+X-Received: by 2002:a05:7300:1157:10b0:38d:1dbc:97ef with SMTP id 5a478bee46e88-38d1dbcad07mr10492532eec.16.1798387892779;
+        Sun, 27 Dec 2026 08:11:32 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm54441717eec.0.2026.12.27.08.11.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 08:11:32 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: bvanassche@acm.org
+Cc: josef@bacik.io,
+	axboe@kernel.dk,
+	linux-block@vger.kernel.org,
+	edumazet@kernel.org,
+	syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com,
+	syzbot+9b95ff76ab8e05e53422@syzkaller.appspotmail.com,
+	syzbot+d89dddba22e48805d194@syzkaller.appspotmail.com
+Subject: Re: [PATCH 0/8] nbd: Defer request transmission to a workqueue
+Date: Sun, 27 Dec 2026 21:41:26 +0530
+Message-ID: <20261227161126.1780114-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <0ff3319b-25e1-47e6-8eb0-d4c85a52919e@acm.org>
+References: <cover.1794865298.git.bvanassche@acm.org> <1797494506.0dfd8ce16162@bacik.io> <20261227132025.1634717-1-wahidzk0091@gmail.com> <0ff3319b-25e1-47e6-8eb0-d4c85a52919e@acm.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,96 +105,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A polled write to a memory backed null_blk device can sleep in an RCU
-read-side critical section:
+On 12/27/26 5:43 AM, Bart Van Assche wrote:
+> Thank you for the very interesting email! Did Josef suggest these
+> changes by email? I may have missed his email.
 
-  BUG: sleeping function called from invalid context at include/linux/sched/mm.h:295
-  RCU nest depth: 1, expected: 0
-  Call Trace:
-   __kmalloc_cache_noprof+0x95/0x4d0
-   null_insert_page+0xe9/0x450 [null_blk]
-   null_handle_memory_backed+0x4d1/0xb50 [null_blk]
-   null_poll+0x417/0x7f0 [null_blk]
-   blk_mq_poll+0x20b/0x330
-   bio_poll+0x1fe/0x380
-   iocb_bio_iopoll+0xbb/0x130
-   io_do_iopoll+0x1aa/0xa40
+Yes, on 17 December, as a reply to your mail in this thread:
 
-iocb_bio_iopoll() calls ->poll with the RCU read lock held, and
-null_poll() does the data transfer of the requests on the poll list. A
-write to a page that is not in the backing store yet allocates it with
-GFP_NOIO. BLK_MQ_F_BLOCKING, which memory backed devices set for these
-allocations, covers only the dispatch of requests, not ->poll.
+https://lore.kernel.org/linux-block/1797494506.0dfd8ce16162@bacik.io/
 
-Do the transfer in null_queue_rq(), as for all other requests, and only
-complete the request in null_poll(). Do it before blk_mq_start_request():
-the allocation can sleep past the timeout, and null_timeout_rq() expects
-a started request to be on the poll list. GFP_NOWAIT in null_poll() would
-turn memory pressure into I/O errors.
+He also wrote that he can send you his patch.
 
-With shared_tags=1 the write can still sleep under RCU, now in
-null_queue_rq(), because the shared tag set is not blocking by default.
+A correction to my wording: the three things Josef listed are the build
+fix, WQ_PERCPU and the read latency. MSG_MORE is part of his patch, not
+a separate item.
 
-Found while analysing a report from slockdep, a static lock-order checker.
+> Do the above tags apply to a modified version of the patches I posted?
+> If so, it would help if you could share these changes.
 
-Fixes: 0a593fbbc245 ("null_blk: poll queue support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Tested on block-7.5 in an x86_64 VM with KASAN and lockdep: one polled
-O_DIRECT io_uring write to a memory_backed=1 device gives the report in
-11 of 11 boots, and in 0 of 12 with the patch. Data verification of
-polled and irq driven I/O passes with and without it.
+No. They apply to your patches as posted, with one change: I deleted the
+nbd_reclassify_socket() call in nbd_genl_reconnect_sock_cb(), without
+which the series does not build (item 1 in Josef's mail). The syzbot
+results were obtained with exactly that.
 
-A polled write that times out because nobody polls now leaves its data in
-the backing store. The shared_tags=1 bug is the one syzbot has reported:
-https://lore.kernel.org/all/6a9b44e0.a5e650b3.363816.0002.GAE@google.com/
+The version with the three changes was only used for the performance
+numbers and the stress test. It is experimental code with module
+parameters to switch each change on and off, and not fit for posting.
+Josef's patch would be the better base. I am happy to test it, or your
+next version.
 
- drivers/block/null_blk/main.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index d439f29e52101..b2fe7d7bb7b7b 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -1612,8 +1612,6 @@ static int null_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)
- 		req = list_first_entry(&list, struct request, queuelist);
- 		list_del_init(&req->queuelist);
- 		cmd = blk_mq_rq_to_pdu(req);
--		cmd->error = null_process_cmd(cmd, req_op(req), blk_rq_pos(req),
--						blk_rq_sectors(req));
- 		if (!blk_mq_add_to_batch(req, iob, cmd->error != BLK_STS_OK,
- 					 blk_mq_end_request_batch))
- 			blk_mq_end_request(req, cmd->error);
-@@ -1696,14 +1694,24 @@ static blk_status_t null_queue_rq(struct blk_mq_hw_ctx *hctx,
- 			return sts;
- 	}
- 
--	blk_mq_start_request(rq);
--
- 	if (is_poll) {
-+		/*
-+		 * iocb_bio_iopoll() calls null_poll() with the RCU read lock
-+		 * held, so the request is processed here and null_poll() only
-+		 * completes it. Process it before starting it, because
-+		 * null_timeout_rq() expects a started request to be on the
-+		 * poll list.
-+		 */
-+		cmd->error = null_process_cmd(cmd, req_op(rq), sector,
-+					      nr_sectors);
-+		blk_mq_start_request(rq);
- 		spin_lock(&nq->poll_lock);
- 		list_add_tail(&rq->queuelist, &nq->poll_list);
- 		spin_unlock(&nq->poll_lock);
- 		return BLK_STS_OK;
- 	}
-+
-+	blk_mq_start_request(rq);
- 	if (cmd->fake_timeout)
- 		return BLK_STS_OK;
- 
-
-base-commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3
--- 
-2.53.0
-
+Thanks,
+Wahid
