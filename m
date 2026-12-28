@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466018;
-	b=4+5+jpB9O77V32x1o6+HS9O7eAPDbosVNyGYkSBEvaSywDsXNfgPpQPGsYNFShpvAF4+
-	 C0dV+kaKiQdKSHnKOrN3zMrW3vuiHjSmJEhs5Eph9cFPRLPVdgwMc4qwSFvTNulviLYsd
-	 TrMGkfei7OoQ8wryuFRY9ktZSDxnSCqSB7m9w2KH4z5DmmqIFFY1cHPK9q0Kt2SVV9OhB
-	 EmErHGac+Irue39iW8fhP2h/OdmBm/clyln41tZHWC9P0QhpfJv+GH+U1o4NdeH7nWrQs
-	 FIlmyN834FgEIAoSzhIsTVJ9ErFYNl/PGkeO2biP1kOsVhYA/JhJMmT3vYAiQIqO0Pg==
+	t=1798466023;
+	b=ZRmDhUefKNZOuxIKAW7P5QbNqhsghnmxs+qmuFR6GP43ThI20rReosm3i1W2bfNnpO7w
+	 2ByhVfyvhmZR0mXnNQQ0L1hAVrYbTI6yq/pooCd6Z0unwxbngI4JUGekPVidHze8Mx2us
+	 kR8upJXrgduJuVWX6yin13ewK5bs5JTIxW7vJkWhJD0cTeljzXE5Ty1dZWbTDsiVi5zEn
+	 5BiGD1iMc8jt8/wnWVvFoiNPT2NxyU0lSFIri3LO84Q+2v+VLDD041H2l5KsPsmxWTajA
+	 6d9WFCv4nF3dSEXiIZrry8hitbap4mAj3IjLWmGkc6XCuek7+ZKAzb0IqvkLFe/CiZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KMrtLv9kY7pNxt9UIPplOdnl816phDWYrguQBerbVPA=;
-	b=DT7vIHlwpZcNx3GYKSfwaMV5n1GZCJdEE+/G/trtXTpzXj3ZrjlimBSlSsaIyQak5wmc
-	 fmP+QXH78i2SOloQeGavY9xQ71ZVk+KChQn2yqQ0B2Mwjr3Go3obLzgqMz7Wo1MceAaGv
-	 OqZ8kIAOz1D+brS5b69ncxK7CVvDN4LoD5nRhParAbqOKS/nBcw4S7BUoPlkfJPUW0xSM
-	 ngdFK5IbKKSh/xYYHhStA0m34lTkcu12ATT3JYoizlTjI4WvGbYUbVh4XFqFkAhlmsMk2
-	 7Q4nbSxi/D9HE9VzxHuHpuuPIb0GddCw8wFyYolGJzfl4xcDfP3CircX69IKJPwbHjg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ybl0JiNgcE2ZRa8JzUUKUyWM7A4j+LSkZbkepUmR8Uk=;
+	b=KBajpK7fKc0r9iEuoKHqzF06XABLKPdJQ/utc5pmelwW1BPRWRX7h8If1//MQwRjkROe
+	 +DgaN4R2DqmVKyTYUVobKA/Cb7X727Ip614Bmp59o6Dcs5AlMYwVQVbtYBMaVxvnDFRvP
+	 WP+Vp4iecqQg5Y2t6+V8/QKyNTNLkSRCVGnN+KeCev0g+SHQ0n4e3iDDFK2mc6qL1RCXE
+	 eMVB93ZqbtSn9xOV4x10xDacSG8Zj4EeTdyEPUL+ySI1v/O2/QPFbynXror+TWe4p06Vh
+	 tWzyEwbExlw6aNdbx+bEzEig2PdGg5i4j2wblN2TOhEQDQT0qLwtDoIAgErUahV0yhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hrTSA/Ab";
-	arc=none smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KoxFfD7V;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F3E606A682
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 13:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F3E606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE270606A31F
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 13:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE270606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hrTSA/Ab
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-52255c64a19so2413086fac.1
-        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 05:53:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KoxFfD7V
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86672d0adb5so3494138a34.1
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 05:53:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466017; x=1799070817; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KMrtLv9kY7pNxt9UIPplOdnl816phDWYrguQBerbVPA=;
-        b=hrTSA/AbpsQINy2s8H6ffwcSrSNLiltfKlaF2sSqN2WYo3BONraXhIJc7rTpLJkVKx
-         n0fCXf8+YqUDNGkgUpZwbURvOYTw329UEYOJtEfKf1Cc6K8ynKX9N6muIsgHa8oXJ+cd
-         dlXFRW3paKFLZWbtTAzjAM6FHBHiYqNg/xMStllb6J8Wat6kS5NlqLUBIc+u83g3eG1t
-         4KxKphwMyHZQHx7nz1Z0xNr1Gfm3pjrBf7i9VB57dpbSZLM1f9TVqK1qEA0EP9fTR3xb
-         A9v5vAxHaVpWvci/BeFkdDzKcMC+SqYJtfT8dOZYLZF5gZI0s0sEPd4LiJ5OsUVwMWHn
-         Hyqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466017; x=1799070817;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798466022; x=1799070822; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KMrtLv9kY7pNxt9UIPplOdnl816phDWYrguQBerbVPA=;
-        b=RhMgPRumKAackJNW1aLdUQOT1V0X8azSwgAR3+LbfVZR/lNW9d9tKlwD9UJMB2wuhz
-         oR3vmgnkDpJr3GW12AUDf3uJoKUwAUWtS1ekHnfg+Q2RAu+7Q6WZGTDSvLc0wzrO9BlA
-         zzkdstdXnQb4qLuxukOz04XZvkJvvHM2mhgBeWupoDgNyAvN7d7ih5/cZ5XJwIiRcM6+
-         qyyWv5jl3EdeKj7ECuTL1/dnT9CNXGj/PFVJ+boFIP8YVwH2xfH2fj8uZ2Egk4+X/z/b
-         QSwW2K9teqy8O8fXV2rWYYkzxd4P0ez0c3AIRI0wDmaoXC+yRmq9thW8vYuq3YTrl9dl
-         XOEw==
-X-Forwarded-Encrypted: i=1; AL+hErFYVFaswlEh2VC53z7kg6Ru7l/bWyMsbnQ0aHZMzY6Xo638BA8QUeoaSdLZJm3oq4vqSMTIGgY9b8kptQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEm7208Fv/6YGU+aIP/52cLYg096iZEBMlMGQzqes5U+EVU051L
-	7UBXV5j5iAvvWeA4EbOFneCOkd2tZ3xi6RpoZW8ireGITkS3aVdfBWkb
-X-Gm-Gg: AZFdTZeQaKl8hcYSg47h84/qTOgeunPGpGOezD0EXp21kV7cCvOc6VyPD4XZvjSplL2
-	FjCblujlOPs7t5HEKRHCKJXGGadG+cxcSguCm4K6IkaXm0jGzfmSiqsjP5nzEeuPNAJYQeOb75p
-	kSZJPYct7ZHuKaYGS6CDSlbKhbSaU5un8PIUSHCDtcnnu+PXLIpKGiJtaYEJdnuCstAyw1xJQ+3
-	l/xLN6WiUMcI3bHmBMGVFw6XDtoTYRwUIPqUqxwNfF9eFltDQ106CmcTksIknf+y83F/KbXHSje
-	de54tZ6F0CyUkxQhVVTYDSue15XX7hHHcr+5v2BYkelCRE08PeSCZdbdOD1JixxRT6XY2IpEa0F
-	dE4xRrndtTI3xOJeU0ZHjvt8M6P9OgP51VKiSnlBeQOOKiqxwIxc3QGfHVuH1A55XKRthIhYs+s
-	UDVag1nEqYPbcZBNVVo0hk9NvvazqJHWUXG3/QqphJvOUtNaXSLyCe9SLwwnGn0lPayt+ScVGbX
-	8AQksohdH+V5P1foUPagah8I+VSYE3qzWtRPXLbV7TooytrPJTi0UhmOrilifw8M3LW2lWdS1JK
-	2zf6INP3Yb/j1B7f1fgijjcjWieAslRmf/ATYtz1iU5qdkmILEc5fltVd8XIVRZDaSHCnJ/oUCX
-	sNCsAjB8X2Ndi2A8IJCZQ7tmbZbiPkn8jiEYW/gy5OEB81/wzkSD7N8azXB/AGpAxRjtUUfaQyW
-	MJ+qtBPbGAVyTRwKmO+SNG3takuMlZ3NHZdHogaPQ=
-X-Received: by 2002:a05:6808:1b0a:b0:57e:e1fd:f9e0 with SMTP id 5614622812f47-5899e4ba965mr17994354b6e.41.1798466017054;
-        Mon, 28 Dec 2026 05:53:37 -0800 (PST)
+        bh=ybl0JiNgcE2ZRa8JzUUKUyWM7A4j+LSkZbkepUmR8Uk=;
+        b=KoxFfD7VNQmK40GgaZfyPzoynHckVgtn6TmwXcbYV+czEOmWBCvARQG/+3AT1K612S
+         Q8SGbOaYSW2TULrurO0EPre5m1Qe5UUV4OwRTvic79rTtE5STfsRvex2HBXob9oB2w+o
+         iRDSp2bcnme/TwD/lI7MQpFS/mWaD/z38OTr50JBdYIzyA121RDc6QCcuiJl4YjgkLgi
+         tfjhrGrxGxmkgD77xufeBhe6+Sn5L4rmTJuQEmCAMhvjToFkvrcxul4/FuH80cscIPVy
+         OsfAFQLojKkwJfoKGZUiWDaQuLlQielzZoKLYmR/yz6qS6ezV/JJEXsCidG6iUHsCOF2
+         sKJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798466022; x=1799070822;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ybl0JiNgcE2ZRa8JzUUKUyWM7A4j+LSkZbkepUmR8Uk=;
+        b=UUaML4qSOSqgGrHzXl/DP3qadtV1YUIJa9i9LeysN7l4NtqgJiNHJq3YA9TVK8I7z3
+         UiWTp5tnSWxXhfQTf5W8tcUfgXr2N4pRZZFoaLv3I1hqYf0zQF1aCe61KXpE+RpsrdX7
+         t44k4bJ05deizCgf48wTJqAMyO/+AVBbmLKh5xP3y4cvjzG/xNRL3tWDesZX4PaA6s9m
+         oJ4l/fxGm26yYr4GKXm+Z323r3E8IoKIYbve1t03fFvrHc7lYJ2EeVaVgSSx2I//a74x
+         5r1c47UG6CUKVh8lu07UHLfDY20fBFtX67Rz8M6z8/QGXwtIToUzTbxPFXrdB9VE+oh9
+         nlCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwPAwNRDIIYr4nK2L8j9i8nwOfs/d8bwoDOmuMhNx+2MpuO/thPe2bjblpUBlNCB3qjRZeRH6okMeQ8g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEplyVP2JY+uTl/Gjumhk8/71gp1gYijiQx5MFnhYg0lfb2yJqI
+	kOdYr9u/QN/6cFS2Uk7oBBTJjet+O9yY9xgCdyUY7oFfT78NbHnE42eslsg7BNDI0tU=
+X-Gm-Gg: AZFdTZeGKUnQr0gUGi6ytrq9JaucBTS64CMuxjw0OQ7dXrzJ6UsUvG4isiDP2/reDic
+	KjCJgniOj+4SQo8Ntp7s6yYc0XppUXt1prk+Y2OGBG2MPJ4TSGfFOSToRJW5Q9Ejn0YI9opdcMN
+	VyWV8kMSosDHpgv5zVFku2mf70bta2eAYhy4AFgK6h2QztDsXWfCCVhODVkqXriEPMxmHHqEX+O
+	7EpP3uWqdBZ4rn6/YIbhP7cUaI0I2GMoXdGEdnelwPqmjMXC0hHvJFGbaJeHdqwFH3FO/w4oaZE
+	z+y3E3YPx1V/0oFYemc8ki38QF+rMuymRvqt0VpH9mQ5OoqQfuyHmCssTkO9YikjMlSjRQ2mrbv
+	4HeEDkK9W2K7lB+Vp0qSQHdiMbFk2dJoh3+xt24u1w5876GZm5VFim8UQ84AR8Pf/XE1i3A2xlD
+	CKVZrqTTzk8m+Z5BVNBvSjfH3f4Wh+eAxetTTJfjz/cno5KxCZmK5j4uEKibOOq4rlUdQPwUISu
+	p37ysoeyO3mrIrisLn4sylzfUOH/+8fFuUi9GG+EB5GHdO0VyTc0jUY8PirAqZ4v2mio5iaHq9M
+	vuAnZPH9pavzR6Ri9nubRi8QzlmGlEVJCcR9HM4jWilr6R6TxINr9Rh476IwhYKKZBoVqdq/blH
+	BvDto/tyWbV1q7lpJ09PY2HgvOJNZJHl2vKhvO79CJWCNl/Klfvjv8ZL+zB4zpcTiXq3hEhFoEm
+	TIwjoJHicvzx7/5Y4abLi4x72jOOWUG3x/NHU72+E=
+X-Received: by 2002:a05:6808:1703:b0:588:70fc:3f49 with SMTP id 5614622812f47-5899cdb9d16mr16553914b6e.27.1798466021684;
+        Mon, 28 Dec 2026 05:53:41 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.53.33
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.53.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:53:36 -0800 (PST)
+        Mon, 28 Dec 2026 05:53:41 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -86,10 +87,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	linux-block@vger.kernel.org,
 	Ming Lei <tom.leiming@gmail.com>
-Subject: [PATCH 6.12.y 00/15] ublk: backport fixes for 6.12.y
-Date: Mon, 28 Dec 2026 21:53:08 +0800
-Message-ID: <20261228135323.3014430-1-tom.leiming@gmail.com>
+Subject: [PATCH 6.12.y 01/15] ublk: validate physical_bs_shift, io_min_shift and io_opt_shift
+Date: Mon, 28 Dec 2026 21:53:09 +0800
+Message-ID: <20261228135323.3014430-2-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228135323.3014430-1-tom.leiming@gmail.com>
+References: <20261228135323.3014430-1-tom.leiming@gmail.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,129 +104,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+[ Upstream commit 86f33ca9bea30cf011f2b1edad4593faea9c6e98 ]
 
-This series backports 15 ublk fixes from mainline to 6.12.y. It is based
-on 6.12.123.
+ublk_validate_params() checks logical_bs_shift is within
+[9, PAGE_SHIFT] but has no upper bound for physical_bs_shift,
+io_min_shift, or io_opt_shift. A malicious userspace can set any
+of these to a large value (e.g., 44), causing undefined behavior
+from `1 << shift` in ublk_ctrl_start_dev() since the result is
+stored in 32-bit unsigned int.
 
- - Patch 1-3: parameter validation, a bogus WARN_ON_ONCE(), and io
-   commands issued from fallback task work
- - Patch 4-5: scan partitions asynchronously, so that START_DEV doesn't
-   hang with ub->mutex held if the server dies during the scan
- - Patch 6-7: serialize FETCH_REQ commands
- - Patch 8: fix a potential use-after-free in the request lookup for user
-   copy
- - Patch 9-10: don't start a device, and don't end a recovery, over
-   io commands which were canceled because the server is gone
- - Patch 11-12: let STOP_DEV cancel the server's commands safely against
-   START_DEV and FETCH. Patch 11 is needed by patch 12.
- - Patch 13-14: fix hangs in STOP_DEV and on server exit with emulated FUA
-   writes
- - Patch 15: a recoverable device which is stopped and started again by a
-   new server failed all I/O
+Cap all three at ilog2(SZ_256M) (28). 256M is big enough to cover
+all practical block sizes, and originates from the maximum physical
+block size possible in NVMe (lba_size * (1 + npwg), where npwg is
+16-bit).
 
-Patch 1 and 14 are clean picks. The others are adapted, since 6.12.y
-doesn't have the reworked server exit handling, ub->canceling and
-cancel_mutex, batch I/O or per-io daemons. The changes are described in the
-bracket note of each patch.
+Also zero out ub->params with memset() when copy_from_user() fails
+or ublk_validate_params() returns error, so that no stale or partial
+params survive for a subsequent START_DEV to consume.
 
-START_DEV and END_USER_RECOVERY return -EBUSY now if an io command of the
-server was canceled already. In 6.12.y, such a device has to be deleted
-when START_DEV is refused. Documentation/block/ublk.rst is updated.
+Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20260506082238.22363-1-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+---
+ drivers/block/ublk_drv.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Tests
-=====
-
-All tests ran in an x86_64 VM, on a kernel with KASAN, lockdep and UBSAN.
-Every patch builds without warnings.
-
-1) ublk selftests
-
-6.12.y has no usable ublk selftests, so the ones of mainline
-(a79543c10b20) were run, on 6.12.123 with and without this series. 54 of
-the 60 tests were used. Left out are test_batch_01-04 and test_generic_12,
-which only test features that 6.12.y doesn't have, and test_generic_18,
-which depends on UBLK_F_NO_AUTO_PART_SCAN. The --per_io_tasks and batch
-cases were removed from test_recover_01, test_stress_06 and
-test_stress_07.
-
-                          6.12.123    with this series
-   pass                         24                  25
-   pass, kernel warning          1                   1
-   skip                         20                  20
-   fail                          9                   8
-
- - No regression. The only difference is test_recover_06 (STOP_DEV and
-   server exit with emulated FUA writes): it hangs in STOP_DEV on 6.12.123
-   and passes with this series.
- - The 8 failures are the same on both. 7 tests need features that 6.12.y
-   doesn't have (integrity, shmem zero copy, io_desc_size).
-   test_generic_06 needs the reworked server exit handling.
- - The warning is in test_generic_17 on both: a server which dies in the
-   middle of its FETCH commands.
-
-2) Reproducers
-
-These fail without the related patches, and pass with this series:
-
- - SET_PARAMS with too big shifts is accepted (patch 1)
- - concurrent FETCH_REQs for the same tag are all accepted (patch 6)
- - the server dies before or during START_DEV, or before
-   END_USER_RECOVERY: use-after-free reported by KASAN, or a live device
-   without server (patch 9, 10)
- - STOP_DEV before or in parallel with START_DEV and FETCH, from
-   ublk_cancel_ready of the mainline selftests: use-after-free, NULL
-   pointer dereference, or hang (patch 11, 12)
- - a recoverable device is stopped, then started by a new server: all
-   reads fail with -EIO (patch 15)
-
-These didn't reproduce the original bug, and show no regression: user
-copy in parallel with I/O scheduler switches (patch 8), and STOP_DEV in
-parallel with the partition scan (patch 4, 5). Patch 2 and 3 have no test
-of their own.
-
-Newer stable branches
-=====================
-
-7.3.y needs patch 10, 13 and 14 too. 6.18.y needs patch 1-3, 9, 10 and
-13-15.
-
-Thanks,
-Ming
-
-Caleb Sander Mateos (2):
-  ublk: remove WARN_ON_ONCE() in ublk_unmap_io()
-  ublk: remove struct ublk_rq_data
-
-Jens Axboe (1):
-  ublk: don't issue uring_cmd from fallback task work
-
-Josef Bacik (1):
-  ublk: refuse to go live after an io command was canceled
-
-Ming Lei (9):
-  ublk: validate physical_bs_shift, io_min_shift and io_opt_shift
-  ublk: scan partition in async way
-  ublk: fix use-after-free in ublk_partition_scan_work
-  ublk: add helper ublk_check_fetch_buf()
-  ublk: set canceling flag even when disk is not allocated
-  ublk: wait on ublk_dev_ready() instead of ub->completion
-  ublk: let STOP_DEV cancel the server's commands before its release
-  ublk: don't wait for a completed flush data request in STOP_DEV
-  ublk: don't skip a completed flush data request in ublk_cancel_cmd()
-
-Uday Shankar (1):
-  ublk: properly serialize all FETCH_REQs
-
-Yang Xiuwei (1):
-  ublk: clear force_abort in ublk_queue_reset_io_flags()
-
- Documentation/block/ublk.rst |  17 +-
- drivers/block/ublk_drv.c     | 443 ++++++++++++++++++++++++++---------
- 2 files changed, 352 insertions(+), 108 deletions(-)
-
-
-base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 443054f89244..822f266705c5 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -534,6 +534,20 @@ static int ublk_validate_params(const struct ublk_device *ub)
+ 		if (p->logical_bs_shift > PAGE_SHIFT || p->logical_bs_shift < 9)
+ 			return -EINVAL;
+ 
++		/*
++		 * 256M is a reasonable upper bound for physical block size,
++		 * io_min and io_opt; it aligns with the maximum physical
++		 * block size possible in NVMe.
++		 */
++		if (p->physical_bs_shift > ilog2(SZ_256M))
++			return -EINVAL;
++
++		if (p->io_min_shift > ilog2(SZ_256M))
++			return -EINVAL;
++
++		if (p->io_opt_shift > ilog2(SZ_256M))
++			return -EINVAL;
++
+ 		if (p->logical_bs_shift > p->physical_bs_shift)
+ 			return -EINVAL;
+ 
+@@ -2851,13 +2865,15 @@ static int ublk_ctrl_set_params(struct ublk_device *ub,
+ 		 */
+ 		ret = -EACCES;
+ 	} else if (copy_from_user(&ub->params, argp, ph.len)) {
++		/* zero out partial copy so no stale params survive */
++		memset(&ub->params, 0, sizeof(ub->params));
+ 		ret = -EFAULT;
+ 	} else {
+ 		/* clear all we don't support yet */
+ 		ub->params.types &= UBLK_PARAM_TYPE_ALL;
+ 		ret = ublk_validate_params(ub);
+ 		if (ret)
+-			ub->params.types = 0;
++			memset(&ub->params, 0, sizeof(ub->params));
+ 	}
+ 	mutex_unlock(&ub->mutex);
+ 
 -- 
 2.56.1
 
