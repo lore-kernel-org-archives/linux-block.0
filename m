@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479842;
-	b=MVJzUR+YJg/MDGIKEoICY9+6CcqkcmUVR3jQbZE76Meil+1lydv9GOAMqBPki7MOqOHH
-	 8lE1mSJ0Nx/kUDB938ifJSOActrf4icFtluI5nYOHXsb0Qorv954BxHxrZGnCGdd2TRrF
-	 O+U2OXcaE4qbFAMADLfvyCM7sxI/KqBwoDYJeWWl11AMFl0yrNEuAxxPilVWACeIxQf1r
-	 R4gXF72Gfik4wg4JtKgzVbbSxmDmDCVJ7VIvw1iqNAjmqDTiKSTFvIzB4PjkPvm7ktlQc
-	 C3WqdFWqT+LglzUaxvFM1AUWSB5iWY+fhyUrypGUbykHp8Xeabvi5xUZxRbczcMCBrA==
+	t=1798479844;
+	b=4FReUeoPe+w5lDuJHk0HWDcOS8Szytng3K+YU8h7XEKCPvqKUSTC9M6yur8SkLTAzCES
+	 kbLxCivf7NkvtMFDuIbmOEr+aeX5Js/yyi/DCRJk4m8TvcxydNj99cc2YmThP7x9JX4MI
+	 M8mUJPbpsLUzbe9gxUCP+u1rj0t9WdVaKIHvKIgkWzcd6e+58Cix0ai722kEMoM1U276Z
+	 jX0uteZ4auSWelfWhujNJfl75OT5Sbq1vqVUKzN+iaTKHrd0aNIFpo3OnjALXwDQGcY0L
+	 OjOJruSpQJaXEB8oe25Q0w31ykVbUdQ+wblU/gqJXwdSk6/vyzkP/GTWFKtc2AhqcMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
 	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=bu3yDbTxTk1SgzQvtn+fPvxbR45cFAlfGDp4ZGKYPT8=;
-	b=wPACVnopYjAeQlRMjCO3XR2t7OW1YnDRP6SkJrudS1SViQEo/tNRVaeYKDfnjsjjJN1c
-	 KR15Jfjv7R1hlr7iy5YeEHjeo29E/iX5KdGY03Y7Q5uIOaonbJWwMB5WwWY9ekKZ+HkoW
-	 2H/G99gzaehdAKCBMX2PuYdS1ihSRxj4mArV1i1gPjMk90TkR9xwT/PakIC+LE2pq67bM
-	 jovW2yXq4QzRYZpEw2KTdD9NYvJ9BsWje3Fx512iwkjWkxItItIEOGuJj+lq8LFGO3tyd
-	 kBqQrLxQawAd8tJ6mxRx1zc30lrNeigkO48U4XMWSh3oBmW6nVw0q03NJNAMfUOQbMg==
+	bh=bOFofbj5j9qbumTr5sHayRq/UAUH0YP8ZMfsgMxTOV8=;
+	b=NFq+sk0e0L4UnBSXAwNtQRf3oHwwLQPJSDmcYD3y2eSwFDjoc8RjUz782zwx+C6nOnQP
+	 LpIyzh+PYMSbPzTi2Z1Qf+qsFa5C0B1RL1XRXqTffdaWe4ciRABQUBbIHr9TCsXjfDWsp
+	 Dck7dkpd/mk0rldg4AMajpCwf/HuSayqZuc/KTrx9W3W0xBViEIiE5cYFZ0DkA+vGaQfP
+	 mIT8LwDR65oSCHNVGyYTYJoWNHlNTYOM8nCB6u10xScOvFFf74dCiGbz1VWeARktYbGZK
+	 el5Vx3dof3bI0s/GuUfbwt/Tp5fyA3aEFdrT8vRBnu8Tq4VEzFB1ZVjQk3zJaoJq+2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ekQFyRc2;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UPL6BT1N;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E88606A335
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 17:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E88606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD667606A335
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 17:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD667606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ekQFyRc2
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a3a7cb097so10388362eec.0
-        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 09:44:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UPL6BT1N
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38ab58f2d41so13167808eec.0
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 09:44:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798479841; x=1799084641; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798479843; x=1799084643; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bu3yDbTxTk1SgzQvtn+fPvxbR45cFAlfGDp4ZGKYPT8=;
-        b=ekQFyRc28ddyjg64ffDYVgvulRR2R2CNeq58SBWdHVNtgPXNOZl9ssogE0BqxPRpVl
-         iQn9Z3l3xuyxMAljTsH4A7JD3KP2QtTJXBCGVykpGReSeDDsGl1B/u4nuyf4sK5eyOrO
-         ZOqK80EZ6gb8c4dmwZBk1Mopl1n/nc+7CmoeZUoObc/jSEl8chktBDAXIHz2nbdg4gle
-         TjOJdbG8stoD0lbRQ7DRAbLk2e5ODuEfH8s2M8EIW9Jh2GhqLl213Vyxs7vnbe3Y/1OY
-         Ewu+DGp8vUCr6Ufr2qxXjAEXrV7N4ci9fP9kXCx2F7dY0xupQQCp8r9peEskyhszuPBr
-         WmUg==
+        bh=bOFofbj5j9qbumTr5sHayRq/UAUH0YP8ZMfsgMxTOV8=;
+        b=UPL6BT1NUpPCaJGRCJ0kYc4ZGYyiq+j5hm8ZWOAM8LyJNe6io5UCLpzy1KjJWvZFWr
+         bVQuwa+B/u52opnZAFva3ZxVeE/o56WkbFcGlWUoqF0fx1PVjRzTkVSVfRxd6J4fOyr2
+         r2or8TA0pbyuWQEfoT9Q5jk7bVPbuWVSymNLl7SKbSujpVeGl9pzmI03DTKb3ZJYGJlr
+         w5F8cY4ck/yvlaM0YN/cuJ4WHjvpdJYqi8axGEF+55TksPRsnKYxHJyeSIS2rEn26jb4
+         w8KOKv+LmAvYKbVxauMPOtqzou4frlMlufZwGeL1fFhYpbGvJtkjSlOGogMiGTFvUnts
+         pFfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479841; x=1799084641;
+        d=1e100.net; s=20260707; t=1798479843; x=1799084643;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bu3yDbTxTk1SgzQvtn+fPvxbR45cFAlfGDp4ZGKYPT8=;
-        b=c9BOAwWfPF5HYtpklsxj8U6ZaFcfQuMTKrSsP6Euk0CVc0BHl+V7sYSgVIIcBufjsY
-         Zl1yUZTmrFMpA1lnW0quP/JeSZvWF7so60hoZKDKXVDqhQUeFZDL1znYVsIJIC5d7s8/
-         W1LFhOYDIMeYIguQvXzq8sn0CMX99HFQc3z9Fzuq6Q6Tw1o6blwE0oPG+NVIxY0MCjgn
-         aN0VRnT8D1dmKclP2JoyPDHLQNF0ToYIC6LjFPt4v/ll9hz0HbNeiplnspPQtJZarIHG
-         fas1GTlYyv0xnsvDOZBqmU3fz6kKVCQRMjQVGTTylaX/eezgz+Iw4VexL3hVY2URwkCu
-         iYqw==
-X-Gm-Message-State: AB4q+uHsybaBsEKQdif8qD4zRx8h1SsVq6BBD8rwoyVmCRwV2bXLJId/
-	T/3fZDp2RC+KWGMBAPvhJ2miXK7KApNMGLtGy51SMEpletT+yvpUGfEeCrEcOzQdRR4=
-X-Gm-Gg: AZFdTZdVD7k/d/0wgHl7v3/U9hmM/+UTWzv4Ogsw7KnSGee8wsw3zT1CwYnOZRvFMdf
-	FTfk7+tJHYpjdX9jLSqdFMq9QGSUWAtqGirBrI3yrK0GlkKMegBylMapS3V3pEZGt0IWol043rw
-	N/Phym9uO6A32PrDqiURPHbWLiTPv6WLZ6S/nsygAptKXo21vqqz5l50/grtcypMh74UxM3Ca+Y
-	mIU2UjMeEc6okmXspH4cYXKxFHXrXB8ii5SNIQR5+7Tnu42EGbA4urIyH2yMt1fIxmj3HgODIch
-	kV4MQ4XEYKPhTux0mJEh4Mg78eR3MwvyYBIxGum0cpMzXDOAsySIbtfWS2j/YRF6w+59R7TX1sf
-	65K5+hZjYg795jad3zWxlCzt50j5sr5B/Dhja3dJHlhR+U2VWVn7JALGKHFEPRCNajwmifXsJB4
-	NZbHiykdst1GdGDMCILMrDp1oRTItLO0P+faBvsaVsRcKsf77OlDekvbfpEmqJlBE/Y1fsQuJwh
-	CGT6R+6XgUa9nuf+n/BihWn7K5VVCVhIPCuL8SZWKWEaYQ2DNXJfAKfhedEbC8ID9iJfwAzrXmD
-	fXzbN5ASfF/C4dPjtvT8qTLhr0NU3O1mx28CnbgJRh/dA4IqpDav/SUP4x9ahpoULP0U8Yu0D5y
-	bN8qiUHiu7KtpmrYwC5EjFwzHI2n9hi1Dpmk7z0HiA1aVxgrGG9F0exY+YcMwMrOv8HDcAclcby
-	JIruA9PFM2T5E0D/r8fw==
-X-Received: by 2002:a05:7300:8c15:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38b278b26b2mr32074945eec.15.1798479841297;
-        Mon, 28 Dec 2026 09:44:01 -0800 (PST)
+        bh=bOFofbj5j9qbumTr5sHayRq/UAUH0YP8ZMfsgMxTOV8=;
+        b=WksXMU2+tag0nklWQ5Hr6vwHJ8hEJFB1X0PIzBY8RKMaYzvm7BwJ6xhLW5wlLAmayp
+         eUclSJPcVopvnUH9ZLY8l6k6WLQLOHlS1aaI4dQRJf3B+V9RKk0K4vdDcmgoSae94PeF
+         7c87b0QQ9PajBzykYoLtfGdXeXCHEpfk8xBb0mBTD/7aOFcT7btTAWhYYPcPAradCIyc
+         +n6JDB15OeY/e6XFyd0OdiiVrX2kh7xr89crcGoA+H6Miaeo8Xn5jO/sOr6mqsvb0RLj
+         XGLhrQkQ0jINpbk0iTqZzpWCAxqsWiR5kaTNnJ9V1hLS5tLAU/IR7QO/WIMcbkVwLKYI
+         G0+w==
+X-Gm-Message-State: AB4q+uGzRXPSo1/qRUFulW4Wmzqs1iu26WjvbEqZjc6nfScCvcFYwGQV
+	xUcSxUd2rLBTAeLZ1DG5W0cZC08GZ8WDy5QRY5pAkEMQHRnCexMXhttIP5VkpMd0Bxiysu8A8xv
+	LLJijSoc=
+X-Gm-Gg: AZFdTZfejfm/2+/nY4UMfOYvLNY4PGxftZIne7KMzmhXF1x74npG1PLBVksI/Ic5vZH
+	aw1cNQHdYxqW6Sq34UasHlq28MBOKIJHRYxnbfmj5uWia8WULy7SFpUP7Fl3Ar2A8rt/gMjyKTM
+	5tnXuFT9QIx8ly+eLtd7e4I8u3hURV8ACvHXvOSrQwAcbXb4VrmUOXu80hXIf5paudnvMEyUTMy
+	gjxxv6iOvJuNCVqifYRPbyjNpJG/dUKopgPik/05UhUsC07+GqnAu9TglszXCu2qfoPBfDueC1+
+	SnqA+SRrRoamdq0j5542zm4pfBd2Fv0zWlCE7dzU1EAPReEyXX0EeIvP27S2qiT91znyL37RoF/
+	JO1s6hcwPvK9Li745r1NvD3y22RKqcFT2S4oDtVVUEBS+OgaUTZd/xxFqJK9dmIFxqmQ/pr5+VP
+	kaN8eaKOytpK6RQJQxLTbHtrQ/dKEFwTUKoFszkbPJj5uAK2zzawX0zNte5rrzFoaH5M69ge5MV
+	U3dPk/kM2nTEX37i/xmRuyOYUq/8iIRe2xbJ4WyNLejToLHEFQU89wHp6Eli9Z0nI1xJrg67/8y
+	ME3Fck41kXeOi5yfEALD3Dcq13d6f58Ec1P48eTwLps1cNGRs3+mrBEMvWtLQHqRZsdCUTVMSZC
+	/tyaTwDD6snG91QQuiKIiMkdzvFhc0vAjjG7lf10dstGrlGTZcXb+sg9695/ko2V1T1n0fy3c
+X-Received: by 2002:a05:7301:3e1b:b0:38d:36bc:73a3 with SMTP id 5a478bee46e88-38d36bc7b19mr14242546eec.23.1798479842841;
+        Mon, 28 Dec 2026 09:44:02 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm84242315c88.7.2026.12.28.09.44.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm29103784eec.18.2026.12.28.09.44.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:44:00 -0800 (PST)
+        Mon, 28 Dec 2026 09:44:02 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Damien Le Moal <dlemoal@kernel.org>, 
- chenliming <chenliming@kaihong.com>
-Cc: linux-block@vger.kernel.org, stable@vger.kernel.org, 
- john.g.garry@linux.dev
-In-Reply-To: <20261228061038.1944650-2-chenliming@kaihong.com>
-References: <20261228061038.1944650-2-chenliming@kaihong.com>
-Subject: Re: [PATCH v2] null_blk: reject invalid blocksize in configfs
-Message-Id: <179847984057.34675.17911173403346922560.b4-ty@b4>
-Date: Mon, 28 Dec 2026 10:44:00 -0700
+To: Brahmajit Das <listout@listout.xyz>
+Cc: linux-block@vger.kernel.org, ming.lei@redhat.com, bvanassche@acm.org, 
+ syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com, 
+ Brahmajit Das <bdas@suse.de>
+In-Reply-To: <20261227055959.1032359-1-listout@listout.xyz>
+References: <20261227055959.1032359-1-listout@listout.xyz>
+Subject: Re: [PATCH v4] block: release freeze lockdep maps before the
+ freeze state can change
+Message-Id: <179847984208.34732.3506679387331502734.b4-ty@b4>
+Date: Mon, 28 Dec 2026 10:44:02 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -103,21 +104,27 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Mon, 28 Dec 2026 06:02:18 +0000, chenliming wrote:
-> null_validate_conf() never validated dev->blocksize.  configfs accepts
-> any unsigned value, including 0.  With memory_backed enabled, powering
-> on such a device can spin forever in copy_from_nullb() or
-> null_handle_discard(): the block layer may present logical_block_size as
-> 512 when the limit is zero, but the driver still uses dev->blocksize in
-> min3()/min_t() progress calculations, so a step size of 0 never advances
-> the loop while nullb->lock is held with interrupts disabled.
+On Sun, 27 Dec 2026 11:29:59 +0530, Brahmajit Das wrote:
+> blk_unfreeze_release_lock() decides which lockdep maps to release from
+> q->mq_freeze_disk_dead and q->mq_freeze_queue_dying. They are recorded
+> by blk_freeze_set_owner() when a freeze starts at depth zero.
+> 
+> blk_mq_unfreeze_queue_nomemrestore() reads them after
+> __blk_mq_unfreeze_queue() has dropped mq_freeze_lock, when the freeze
+> depth may already be zero. A concurrent freezer can then start a new
+> freeze and overwrite both fields, so the release no longer matches the
+> acquire. syzbot hit this with device-mapper: TABLE_LOAD froze the queue
+> of a not yet registered disk (only q_lockdep_map is acquired), and a
+> concurrent DEV_REMOVE ran blk_mark_disk_dead(), which set
+> QUEUE_FLAG_DYING and started a new freeze before TABLE_LOAD released
+> q_lockdep_map:
 > 
 > [...]
 
 Applied to block-7.5, thanks!
 
-[1/1] null_blk: reject invalid blocksize in configfs
-      commit: ae90a09801ce7aadfdaed19c2bb1053faa708279
+[1/1] block: release freeze lockdep maps before the freeze state can change
+      commit: 03468d7012729846095142e52c48f5dfc36b7a81
 
 Best regards,
 -- 
