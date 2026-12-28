@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500027;
-	b=SvWut7M4hAa/+nEgK8zfo0wgpXyhwoob+E1CxN55BhQNR9kLMf/U3Zk6SoCeRdXNj0ae
-	 M4TXjEfdK7kkruEVHM2E6RK48a8CeZbVLoBbsjnfDHwwI6qkYxMgcxRJhAiZSWJPlCco1
-	 86AN35l4dfpuyGieuUady5HLVMpSjCctlh5ik75sNahfdWVn1X5FUuBJjRFuOuTqK2RPY
-	 g1UoTDB92BP51HKHoJKViTcMIQJWtvuB8RBztSE2IRz/8L5YGozVOFjtjNCgRwv+uwD0S
-	 zA9mwYv8PZ5nFIjIA3aX0pSWcptv5oYebLDnKOXTdgpa1DcpI6xRyRRiLZu74IoBKGA==
+	t=1798500034;
+	b=SekPvk6hmADTRXu0abgjsuSdCzF58fo/gEPb6Ma6SLZBC3QEn0NtRU4N8JKFRDRHJYFP
+	 C4VoS+yN5TE14ETAl2lWhg0feRCZdfozb+ChsGJq/X+xIM/pv++CJaLbjjMvgroAw91FK
+	 v9MRxtd9fhacoB2tryVYNOZwfX8ZvfAbePPpVH7jStjftcQYPyri5+a4Fk8qozNroGsij
+	 kcYvRLNVp/2/OWtFqcbJ7ggy3lwQ3IfHo1XonMzi8DBu+1D8ZBHA90ZcL/SxkAjl54CZr
+	 18TJvckj2njpW9iCRt8MtgQyolbT09EG4wf2DJtrj0/VFCFP+JvN39+zWwYqPMDkqbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=3dQaRD1qPJIr3aN04SMUF0bSRfmb8MdGCokJKYUJG8M=;
-	b=q+Evk+Xvv12SpbnIWynN6POSz8onV3/giYJGM9IU6wJsrdGrvRiM2k++Hjf6HLiljyQE
-	 m6VYhEqQ8leYlavMuPGk8t3kM2Wcac59OGwJawA6gyE41x6alZtjBLuplMSD/79uNCbI/
-	 GhX/ONB7XALSDxLJulryXiSUpT/nHSa8xOeQ731PUbQiwFQ7cFm1AEFxdSjNNMgkjlafq
-	 E3nxrZ1IKOlk0KJTe9lE8C7SP6zqTh0mqCLkN7RPFkaXt7ajX1oAAVkCKsoAWUQc+j2zt
-	 qVxIacFGgTa0r9TT7za/IuYYR3mDobiPENO+LE7SUPuoM9waixbkAZavb7OwbKBHO1Q==
+	bh=bUOTgTZM2GxHcjNcLHzQ+fHXYkYhrU6ajaT9KDicfGg=;
+	b=AZVazjUZ92+HKAAHo99+oc06bvV8OmSGlUD/J8LuuXmkIpOviXfuyjAhyRXA0gSOF3E7
+	 nS3KfrYb3fnIjPV2let+OBlHwDqKdAYKlGG72hVyO01Wgh39fuHYveHMs/8aE02mBgLRq
+	 6KoIb1afKhGIiuW0Y4M0vDhidjXrMoY2rBINjTo3pvfYQkcqnPGVduBVpIS0R0uELOorW
+	 KY6hEzEAehh3YxoT70rRua1sHw5EzQtDqt5DJ9IbGKfB/zjXC0opJgW4PZjebVjQ6AlYm
+	 6GGs7cvHuP/7Bf/5uGqi4WrqwFtI/0UzHXz60yMQtTilTUrxjBC2y3RDjYV7zoF4o1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OuCz1zhR;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=XOBEDXrt;
 	arc=none smtp.remote-ip=199.89.1.14
 Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED73606A686
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 23:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED73606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CEB606A330
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 23:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97CEB606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OuCz1zhR
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=XOBEDXrt
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jysky4mgfz1XM6JG;
-	Mon, 28 Dec 2026 23:20:26 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jysl51gqrz1XM0nn;
+	Mon, 28 Dec 2026 23:20:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1798500018; x=1801092019; bh=3dQaR
-	D1qPJIr3aN04SMUF0bSRfmb8MdGCokJKYUJG8M=; b=OuCz1zhR8hPoF+9LUNI6X
-	8dV9pcqHtQQynWd7W+xvnyHC4EeQHslitgok+9aRs1yv8+wXoTqgi8Ti2dIvlaCR
-	EqC6HQ8Swn29gBWZp+hQPNCTGWumHo9gPTzl8HQBmgR7auxnrpNTqzjAHfzayWNA
-	GmRKz45ymeYJpIagylwQ/7iIkqjvFnJcEI0IJY4dPwuZQwq5qrfvAcDBCJx+Mqz8
-	eREYEUAo3Jk+HTCcpulemQemKwjma2BZclQyTHdxF/CDwwOyQpFQqxPuPCywKF9w
-	Q2x7NfcJNIN6qHTpoejEu88Gee0N7d/fpNzhKyn4mAxLCH9iX7zScQiNRFseMM8x
-	A==
+	:received:received; s=mr01; t=1798500016; x=1801092017; bh=bUOTg
+	TZM2GxHcjNcLHzQ+fHXYkYhrU6ajaT9KDicfGg=; b=XOBEDXrtszMyZjb4nKg1Q
+	LTNyWaCpPKaq8/PFc93bkM/Zr2WX7U24Zol6VDS11WiWvy6O/21HuRLvGdeGX7d5
+	EIEJLfsEBro9+ILRSNlmThfNiaq7ekPTNZqNdpmRm7RASL+1+NV0AlFzBtmaH99k
+	EKRV5fJcqCAoPt/yY5pPmUG1WiyQv+y9Ux76ktBLOamZM0TCLJgkl8+Becx1tYDd
+	n4A5pbbqgK90dl0DOg/lUndqzVSWBbKpiktFVQNLOmnTlCPoOlvdk6OZxRwiCjnp
+	f2HhWwmOg5yBeqQF4HStZLSLq19bHYs2Qj4OyEm/Z8ccB+7/JG+HCXrao0yCGf8B
+	g==
 X-Virus-Scanned: by MailRoute
 Received: from 011.lax.mailroute.net ([127.0.0.1])
  by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 7hKouHlS2Bn9; Mon, 28 Dec 2026 23:20:18 +0000 (UTC)
+ id hxnwKGkF8ugk; Mon, 28 Dec 2026 23:20:16 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jyskj0jDLz1XM0p8;
-	Mon, 28 Dec 2026 23:20:13 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jyskg6FB3z1XM0nj;
+	Mon, 28 Dec 2026 23:20:11 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -66,10 +66,14 @@ Cc: linux-block@vger.kernel.org,
 	Eric Dumazet <edumazet@kernel.org>,
 	Aibing Chen <chenaibing@cmss.chinamobile.com>,
 	Wahid Khan <wahidzk0091@gmail.com>,
-	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 9/9] nbd: Pass MSG_MORE while more requests are queued
-Date: Mon, 28 Dec 2026 15:19:58 -0800
-Message-ID: <0796c89b8fd1a169355a691ef4f684350bcaaa39.1798499051.git.bvanassche@acm.org>
+	Bart Van Assche <bvanassche@acm.org>,
+	syzbot+a761911cb2560f3ca2f7@syzkaller.appspotmail.com,
+	syzbot+d7d72f3d467710442af0@syzkaller.appspotmail.com,
+	syzbot+e0faf21748da6475085c@syzkaller.appspotmail.com,
+	syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
+Subject: [PATCH v2 6/9] nbd: Defer request transmission to a workqueue
+Date: Mon, 28 Dec 2026 15:19:55 -0800
+Message-ID: <867f67d5130fee087b828174eadf60c38c1335f4.1798499051.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <cover.1798499051.git.bvanassche@acm.org>
 References: <cover.1798499051.git.bvanassche@acm.org>
@@ -84,200 +88,390 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Sending each request without MSG_MORE on its final buffer prevents TCP
-from coalescing consecutive queued requests into fewer segments.
+Transmit requests from a per-device per-CPU workqueue using per-socket
+command lists and a work item instead of transmitting directly from
+nbd_queue_rq(), similar to the loop driver.
 
-Pass MSG_MORE on the final sock_xmit() of a request when more requests
-remain queued and the worker does not need to reschedule. Check only
-cmd_list for header-only requests so reads are flushed immediately when
-only writes remain on write_list, and check both cmd_list and write_list
-after write payloads. Track whether the socket has an uncorked MSG_MORE
-send in nsock->corked and uncork if a subsequent request fails validation
-before calling sock_xmit() or if nbd_tx_work() is about to yield the CPU.
-Annotate nbd_mark_nsock_dead() with __must_hold(&nsock->tx_lock) since it
-clears nsock->corked.
+Transmitting over a socket directly from nbd_queue_rq() acquires
+cmd->lock, nsock->tx_lock, and sk_lock while blk-mq holds
+q->q_usage_counter, q->elevator_lock, and set->srcu. Because NBD sockets
+are created and owned by user space, other operations on those sockets
+or sockets sharing the same lockdep class acquire sk_lock before memory
+reclaim (fs_reclaim), mm->mmap_lock, or other subsystem locks, causing
+circular lockdep dependency reports.
 
-Uncork by calling the splice_eof() socket operation instead of
-tcp_sock_set_cork(). With kTLS, MSG_MORE keeps the TLS record open and
-tcp_sock_set_cork() does not close that record. Hence, a request could
-remain unsent if the next request fails validation. Additionally,
-tcp_sock_set_cork() would clear TCP_CORK if user space has set it.
+Break this dependency chain by queueing commands onto per-socket lists
+protected by a spinlock in nbd_queue_rq() and performing socket
+transmission from a workqueue under memalloc_noio_save(). Queue
+REQ_OP_WRITE requests onto nsock->write_list and non-write requests
+(reads, flushes, trims, and write-zeroes, which only transmit a header)
+onto nsock->cmd_list, and drain cmd_list before dequeuing from
+write_list in nbd_tx_work() so reads do not wait behind queued write
+payloads. Send at most NBD_TX_CMD_BATCH requests from cmd_list while a
+write is waiting to prevent that a continuous stream of reads starves
+writes.
 
+Requeue nbd_tx_work() after NBD_TX_BUDGET_NS or if need_resched() returns
+true instead of letting it run for as long as requests are queued.
+Otherwise it can monopolize a CPU and the workqueue core complains that
+nbd_tx_work() hogged the CPU. Calling cond_resched() is not necessary
+since the workqueue core does that after each work item. Since
+flush_workqueue() does not wait for work that requeues itself, call
+drain_workqueue() from nbd_clear_que().
+
+Drop BLK_MQ_F_BLOCKING from the tag set flags because nbd_queue_rq() no
+longer sleeps. Without that flag, blk_mq_quiesce_queue() would wait for
+a normal RCU grace period instead of an SRCU grace period of the tag
+set, slowing down repeated NBD_CLEAR_SOCK calls (e.g. blktests nbd/003).
+Keep nbd_clear_que() fast by calling blk_mq_quiesce_queue_nowait() and
+synchronize_rcu_expedited(), which matches the rcu_read_lock() section
+used by non-blocking blk-mq dispatch.
+
+Allocate the send workqueue with WQ_MEM_RECLAIM | WQ_HIGHPRI | WQ_PERCPU
+rather than WQ_UNBOUND so QD=3D1 I/O runs on the submitting CPU with a
+warm cache without waking an idle CPU. Each nsock->tx_work still runs
+on at most one CPU at a time. WQ_MEM_RECLAIM is required because the
+send workqueue is in the writeback path, e.g. for swap over NBD, and
+because nbd_clear_que() drains it from recv_work() and from the block
+layer timeout handler, both of which may run on WQ_MEM_RECLAIM
+workqueues. Do not use WQ_FREEZABLE since request transmission was not
+frozen during system suspend before this change.
+
+Since request transmission now happens from a kernel worker thread, no
+signal can be pending while sending and the partial-send handling in
+nbd_send_cmd() is only kept for robustness. Destroy the send workqueue
+before freeing the tag set in nbd_dev_remove().
+
+Fixes: ffa1e7ada456 ("block: Make request_queue lockdep splats show up ea=
+rlier")
+Reported-by: syzbot+a761911cb2560f3ca2f7@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/lkml/6aec646f.aca85a03.3b899.0000.GAE@goo=
+gle.com/
+Reported-by: syzbot+d7d72f3d467710442af0@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/lkml/6aec66fc.059f5055.2712e4.0001.GAE@go=
+ogle.com/
+Reported-by: syzbot+e0faf21748da6475085c@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/lkml/6aec699e.73adde43.12e2c1.0001.GAE@go=
+ogle.com/
+Reported-by: syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3D95c9d8eea222a3da64f8
 Suggested-by: Josef Bacik <josef@bacik.io>
 Link: https://lore.kernel.org/linux-block/1797494506.0dfd8ce16162@bacik.i=
 o/
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/block/nbd.c | 73 ++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 66 insertions(+), 7 deletions(-)
+ drivers/block/nbd.c | 168 ++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 139 insertions(+), 29 deletions(-)
 
 diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index f6e8f0b485ba..3efee1142b93 100644
+index 9b11a4317f6f..1cae1751099c 100644
 --- a/drivers/block/nbd.c
 +++ b/drivers/block/nbd.c
-@@ -59,6 +59,7 @@ struct nbd_sock {
- 	struct socket *sock;
- 	struct mutex tx_lock;
- 	bool dead;
-+	bool corked;
+@@ -27,6 +27,7 @@
+ #include <linux/file.h>
+ #include <linux/ioctl.h>
+ #include <linux/mutex.h>
++#include <linux/rcupdate.h>
+ #include <linux/compiler.h>
+ #include <linux/completion.h>
+ #include <linux/err.h>
+@@ -63,6 +64,16 @@ struct nbd_sock {
  	int fallback_index;
  	int cookie;
- 	spinlock_t cmd_lock;
-@@ -319,6 +320,7 @@ static int nbd_disconnected(struct nbd_config *config=
-)
+ 	struct work_struct work;
++	spinlock_t cmd_lock;
++	struct list_head cmd_list __guarded_by(&cmd_lock);
++	struct list_head write_list __guarded_by(&cmd_lock);
++	/*
++	 * Number of cmd_list requests sent while a write was waiting. Only use=
+d
++	 * by nbd_tx_work().
++	 */
++	unsigned int cmd_batch;
++	struct work_struct tx_work;
++	int index;
+ };
 =20
- static void nbd_mark_nsock_dead(struct nbd_device *nbd, struct nbd_sock =
-*nsock,
- 				int notify)
-+	__must_hold(&nsock->tx_lock)
+ struct recv_thread_args {
+@@ -124,6 +135,7 @@ struct nbd_device {
+ 	struct mutex config_lock;
+ 	struct gendisk *disk;
+ 	struct workqueue_struct *recv_workq;
++	struct workqueue_struct *send_workq;
+ 	struct work_struct remove_work;
+=20
+ 	struct list_head list;
+@@ -137,7 +149,7 @@ struct nbd_device {
+=20
+ #define NBD_CMD_REQUEUED	1
+ /*
+- * This flag will be set if nbd_queue_rq() succeed, and will be checked =
+and
++ * This flag will be set if nbd_send_cmd() succeeded, and will be checke=
+d and
+  * cleared in completion. Both setting and clearing of the flag are prot=
+ected
+  * by cmd->lock.
+  */
+@@ -149,6 +161,7 @@ struct nbd_device {
+ struct nbd_cmd {
+ 	struct nbd_device *nbd;
+ 	struct mutex lock;
++	struct list_head list_entry;
+ 	int index;
+ 	int cookie;
+ 	int retries;
+@@ -165,6 +178,11 @@ static struct dentry *nbd_dbg_dir;
+=20
+ #define NBD_DEF_BLKSIZE_BITS 10
+=20
++/* Maximum number of cmd_list requests to send while a write is waiting.=
+ */
++#define NBD_TX_CMD_BATCH 16
++/* Time after which nbd_tx_work() requeues itself. */
++#define NBD_TX_BUDGET_NS (5 * NSEC_PER_MSEC)
++
+ static unsigned int nbds_max =3D 16;
+ static int max_part =3D 16;
+ static int pre_defined_connections =3D 1;
+@@ -268,6 +286,7 @@ static void nbd_dev_remove(struct nbd_device *nbd)
+ 	struct gendisk *disk =3D nbd->disk;
+=20
+ 	del_gendisk(disk);
++	destroy_workqueue(nbd->send_workq);
+ 	blk_mq_free_tag_set(&nbd->tag_set);
+=20
+ 	/*
+@@ -1081,7 +1100,16 @@ static bool nbd_clear_req(struct request *req, voi=
+d *data)
+=20
+ static void nbd_clear_que(struct nbd_device *nbd)
  {
- 	if (!nsock->dead && notify && !nbd_disconnected(nbd->config)) {
- 		struct link_dead_args *args;
-@@ -343,6 +345,7 @@ static void nbd_mark_nsock_dead(struct nbd_device *nb=
-d, struct nbd_sock *nsock,
+-	blk_mq_quiesce_queue(nbd->disk->queue);
++	/*
++	 * Without BLK_MQ_F_BLOCKING, blk_mq_quiesce_queue() waits for a normal
++	 * RCU grace period, which slows down repeated NBD_CLEAR_SOCK calls.
++	 * Dispatch runs under rcu_read_lock(), so an expedited RCU grace perio=
+d
++	 * suffices.
++	 */
++	blk_mq_quiesce_queue_nowait(nbd->disk->queue);
++	synchronize_rcu_expedited();
++	/* nbd_tx_work() may requeue itself, so flushing is not sufficient. */
++	drain_workqueue(nbd->send_workq);
+ 	blk_mq_tagset_busy_iter(&nbd->tag_set, nbd_clear_req, NULL);
+ 	blk_mq_unquiesce_queue(nbd->disk->queue);
+ 	dev_dbg(disk_to_dev(nbd->disk), "queue cleared\n");
+@@ -1167,6 +1195,7 @@ static blk_status_t nbd_handle_cmd(struct nbd_cmd *=
+cmd, int index)
+ 			 * and instead just error out.
+ 			 */
+ 			sock_shutdown(nbd);
++			blk_mq_start_request(req);
+ 			return BLK_STS_IOERR;
  		}
- 	}
- 	WRITE_ONCE(nsock->dead, true);
-+	WRITE_ONCE(nsock->corked, false);
+ 		goto again;
+@@ -1189,20 +1218,96 @@ static blk_status_t nbd_handle_cmd(struct nbd_cmd=
+ *cmd, int index)
+ 	return ret;
  }
 =20
- static void nbd_apply_limits(struct queue_limits *lim, u32 flags)
-@@ -616,9 +619,52 @@ static int sock_xmit(struct nbd_device *nbd, int ind=
-ex, int send,
- 		     struct iov_iter *iter, int msg_flags)
- {
- 	struct nbd_config *config =3D nbd->config;
--	struct socket *sock =3D config->socks[index]->sock;
-+	struct nbd_sock *nsock =3D config->socks[index];
-+	int result;
-=20
--	return __sock_xmit(nbd, sock, send, iter, msg_flags);
-+	result =3D __sock_xmit(nbd, nsock->sock, send, iter, msg_flags);
-+	if (send && result > 0)
-+		WRITE_ONCE(nsock->corked, !!(msg_flags & MSG_MORE));
-+	return result;
-+}
-+
-+static bool nbd_nsock_has_more(struct nbd_sock *nsock, bool include_writ=
-es)
++static void nbd_tx_work(struct work_struct *work)
 +{
-+	bool more;
++	struct nbd_sock *nsock =3D container_of(work, struct nbd_sock, tx_work)=
+;
++	const u64 deadline =3D ktime_get_ns() + NBD_TX_BUDGET_NS;
++	struct nbd_cmd *cmd;
++	unsigned int memflags;
++
++	/* See nbd_queue_rq() for why nsock and nbd->config remain valid. */
++	memflags =3D memalloc_noio_save();
 +
 +	spin_lock(&nsock->cmd_lock);
-+	more =3D !list_empty(&nsock->cmd_list) ||
-+	       (include_writes && !list_empty(&nsock->write_list));
-+	spin_unlock(&nsock->cmd_lock);
++	for (;;) {
++		struct list_head *list;
++		struct nbd_device *nbd;
++		struct request *req;
++		blk_status_t ret;
++		bool stop;
 +
-+	return more;
-+}
-+
-+static int nbd_more_msg_flags(struct nbd_sock *nsock, bool include_write=
-s)
-+{
-+	return !need_resched() && nbd_nsock_has_more(nsock, include_writes) ?
-+		MSG_MORE : 0;
-+}
-+
-+/* Transmit the data that was held back because of MSG_MORE. */
-+static void nbd_uncork_sock(struct nbd_sock *nsock)
-+{
-+	const struct proto_ops *ops;
-+
-+	lockdep_assert_held(&nsock->tx_lock);
-+
-+	if (!nsock->corked)
-+		return;
-+
-+	/*
-+	 * Unlike tcp_sock_set_cork(), this also closes an open kTLS record and
-+	 * preserves TCP_CORK if user space has set it. AF_UNIX sockets ignore
-+	 * MSG_MORE and do not implement splice_eof().
-+	 */
-+	ops =3D READ_ONCE(nsock->sock->ops);
-+	if (ops->splice_eof)
-+		ops->splice_eof(nsock->sock);
-+	WRITE_ONCE(nsock->corked, false);
- }
-=20
- /*
-@@ -646,13 +692,13 @@ static blk_status_t nbd_send_cmd(struct nbd_device =
-*nbd, struct nbd_cmd *cmd,
-=20
- 	type =3D req_to_nbd_cmd_type(req);
- 	if (type =3D=3D U32_MAX)
--		return BLK_STS_IOERR;
-+		goto err_uncork;
-=20
- 	if (rq_data_dir(req) =3D=3D WRITE &&
- 	    (config->flags & NBD_FLAG_READ_ONLY)) {
- 		dev_err_ratelimited(disk_to_dev(nbd->disk),
- 				    "Write on read-only\n");
--		return BLK_STS_IOERR;
-+		goto err_uncork;
- 	}
-=20
- 	if (req->cmd_flags & REQ_FUA)
-@@ -678,14 +724,15 @@ static blk_status_t nbd_send_cmd(struct nbd_device =
-*nbd, struct nbd_cmd *cmd,
- 		req, nbdcmd_to_ascii(type),
- 		(unsigned long long)blk_rq_pos(req) << 9, blk_rq_bytes(req));
- 	result =3D sock_xmit(nbd, index, 1, &from,
--			(type =3D=3D NBD_CMD_WRITE) ? MSG_MORE : 0);
-+			   (type =3D=3D NBD_CMD_WRITE && blk_rq_bytes(req)) ?
-+			   MSG_MORE : nbd_more_msg_flags(nsock, false));
- 	trace_nbd_header_sent(req, handle);
- 	if (result < 0) {
- 		dev_err_ratelimited(disk_to_dev(nbd->disk),
- 			"Send control failed (result %d)\n", result);
- 		goto requeue;
- 	}
--	if (type !=3D NBD_CMD_WRITE)
-+	if (type !=3D NBD_CMD_WRITE || !blk_rq_bytes(req))
- 		goto out;
-=20
- 	bio =3D req->bio;
-@@ -696,7 +743,8 @@ static blk_status_t nbd_send_cmd(struct nbd_device *n=
-bd, struct nbd_cmd *cmd,
-=20
- 		bio_for_each_segment(bvec, bio, iter) {
- 			bool is_last =3D !next && bio_iter_last(bvec, iter);
--			int flags =3D is_last ? 0 : MSG_MORE;
-+			int flags =3D is_last ?
-+				nbd_more_msg_flags(nsock, true) : MSG_MORE;
-=20
- 			dev_dbg(nbd_to_dev(nbd), "request %p: sending %d bytes data\n",
- 				req, bvec.bv_len);
-@@ -731,6 +779,10 @@ static blk_status_t nbd_send_cmd(struct nbd_device *=
-nbd, struct nbd_cmd *cmd,
- 	nbd_mark_nsock_dead(nbd, nsock, 1);
- 	nbd_requeue_cmd(cmd);
- 	return BLK_STS_OK;
-+
-+err_uncork:
-+	nbd_uncork_sock(nsock);
-+	return BLK_STS_IOERR;
- }
-=20
- static int nbd_read_reply(struct nbd_device *nbd, struct socket *sock,
-@@ -1109,6 +1161,12 @@ static void nbd_tx_work(struct work_struct *work)
- 			blk_mq_complete_request(req);
-=20
- 		stop =3D need_resched() || ktime_get_ns() >=3D deadline;
-+		if (stop && READ_ONCE(nsock->corked)) {
-+			mutex_lock(&nsock->tx_lock);
-+			nbd_uncork_sock(nsock);
-+			mutex_unlock(&nsock->tx_lock);
++		/*
++		 * Prefer cmd_list such that reads do not wait behind queued
++		 * writes, but do not starve writes.
++		 */
++		if (list_empty(&nsock->write_list))
++			nsock->cmd_batch =3D 0;
++		if (!list_empty(&nsock->cmd_list) &&
++		    nsock->cmd_batch < NBD_TX_CMD_BATCH) {
++			nsock->cmd_batch++;
++			list =3D &nsock->cmd_list;
++		} else if (!list_empty(&nsock->write_list)) {
++			nsock->cmd_batch =3D 0;
++			list =3D &nsock->write_list;
++		} else {
++			break;
 +		}
 +
- 		spin_lock(&nsock->cmd_lock);
- 		if (stop) {
- 			/* Let other tasks and work items run on this CPU. */
-@@ -1308,6 +1366,7 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_de=
-vice *nbd, unsigned long arg)
- 		nsock->fallback_index =3D -1;
- 		nsock->sock =3D sock;
- 		WRITE_ONCE(nsock->dead, false);
-+		WRITE_ONCE(nsock->corked, false);
- 		INIT_WORK(&args->work, recv_work);
- 		args->index =3D i;
- 		args->nbd =3D nbd;
++		cmd =3D list_first_entry(list, struct nbd_cmd, list_entry);
++		list_del_init(&cmd->list_entry);
++		spin_unlock(&nsock->cmd_lock);
++
++		nbd =3D cmd->nbd;
++		req =3D blk_mq_rq_from_pdu(cmd);
++		/*
++		 * Since we look at the bio's to send the request over the
++		 * network we need to make sure the completion work doesn't
++		 * mark this request done before we are done doing our send.
++		 * This keeps us from dereferencing freed data if we have
++		 * particularly fast completions (ie we get the completion
++		 * before we exit sock_xmit on the last bvec) or in the case
++		 * that the server is misbehaving (or there was an error)
++		 * before we're done sending everything over the wire.
++		 */
++		mutex_lock(&cmd->lock);
++		clear_bit(NBD_CMD_REQUEUED, &cmd->flags);
++		ret =3D nbd_handle_cmd(cmd, nsock->index);
++		if (ret !=3D BLK_STS_OK)
++			cmd->status =3D ret;
++		mutex_unlock(&cmd->lock);
++
++		if (ret !=3D BLK_STS_OK)
++			blk_mq_complete_request(req);
++
++		stop =3D need_resched() || ktime_get_ns() >=3D deadline;
++		spin_lock(&nsock->cmd_lock);
++		if (stop) {
++			/* Let other tasks and work items run on this CPU. */
++			queue_work(nbd->send_workq, &nsock->tx_work);
++			break;
++		}
++	}
++	spin_unlock(&nsock->cmd_lock);
++
++	memalloc_noio_restore(memflags);
++}
++
+ static blk_status_t nbd_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 			const struct blk_mq_queue_data *bd)
+ {
+-	struct nbd_cmd *cmd =3D blk_mq_rq_to_pdu(bd->rq);
++	struct request *req =3D bd->rq;
++	struct nbd_cmd *cmd =3D blk_mq_rq_to_pdu(req);
+ 	struct nbd_device *nbd =3D cmd->nbd;
+ 	struct nbd_config *config;
++	struct nbd_sock *nsock;
+ 	unsigned int index =3D hctx->queue_num;
+-	blk_status_t ret;
+=20
+ 	/*
+-	 * No config_refs reference is held here. nbd_config_put() does not
+-	 * free nbd->config and config->socks while this function is running
+-	 * because it calls nbd_clear_que(), which quiesces the request queue,
+-	 * before freeing them.
++	 * No config_refs reference is held here or in nbd_tx_work().
++	 * nbd_config_put() does not free nbd->config and config->socks while
++	 * these functions are running because it calls nbd_clear_que(), which
++	 * quiesces the request queue and drains nbd->send_workq, before
++	 * freeing them.
+ 	 */
+ 	if (!refcount_read(&nbd->config_refs)) {
+ 		dev_err_ratelimited(disk_to_dev(nbd->disk),
+@@ -1219,27 +1324,15 @@ static blk_status_t nbd_queue_rq(struct blk_mq_hw=
+_ctx *hctx,
+ 		return BLK_STS_IOERR;
+ 	}
+=20
+-	/*
+-	 * Since we look at the bio's to send the request over the network we
+-	 * need to make sure the completion work doesn't mark this request done
+-	 * before we are done doing our send.  This keeps us from dereferencing
+-	 * freed data if we have particularly fast completions (ie we get the
+-	 * completion before we exit sock_xmit on the last bvec) or in the case
+-	 * that the server is misbehaving (or there was an error) before we're
+-	 * done sending everything over the wire.
+-	 */
+-	mutex_lock(&cmd->lock);
+-	clear_bit(NBD_CMD_REQUEUED, &cmd->flags);
+-
+-	/* We can be called directly from the user space process, which means w=
+e
+-	 * could possibly have signals pending so our sendmsg will fail.  In
+-	 * this case we need to return that we are busy, otherwise error out as
+-	 * appropriate.
+-	 */
+-	ret =3D nbd_handle_cmd(cmd, index);
+-	mutex_unlock(&cmd->lock);
++	nsock =3D config->socks[index];
++	spin_lock(&nsock->cmd_lock);
++	list_add_tail(&cmd->list_entry,
++		      req_op(req) =3D=3D REQ_OP_WRITE ? &nsock->write_list :
++						    &nsock->cmd_list);
++	queue_work(nbd->send_workq, &nsock->tx_work);
++	spin_unlock(&nsock->cmd_lock);
+=20
+-	return ret;
++	return BLK_STS_OK;
+ }
+=20
+ static struct socket *nbd_get_socket(struct nbd_device *nbd, unsigned lo=
+ng fd,
+@@ -1366,6 +1459,12 @@ static int nbd_add_socket(struct nbd_device *nbd, =
+unsigned long arg,
+ 	nsock->pending =3D NULL;
+ 	nsock->sent =3D 0;
+ 	nsock->cookie =3D 0;
++	nsock->index =3D config->num_connections;
++	spin_lock_init(&nsock->cmd_lock);
++	/* nsock is not yet published. */
++	context_unsafe(INIT_LIST_HEAD(&nsock->cmd_list);
++		       INIT_LIST_HEAD(&nsock->write_list));
++	INIT_WORK(&nsock->tx_work, nbd_tx_work);
+ 	INIT_WORK(&nsock->work, nbd_pending_cmd_work);
+ 	socks[config->num_connections++] =3D nsock;
+ 	atomic_inc(&config->live_connections);
+@@ -1989,6 +2088,7 @@ static int nbd_init_request(struct blk_mq_tag_set *=
+set, struct request *rq,
+ 	struct nbd_cmd *cmd =3D blk_mq_rq_to_pdu(rq);
+ 	cmd->nbd =3D set->driver_data;
+ 	cmd->flags =3D 0;
++	INIT_LIST_HEAD(&cmd->list_entry);
+ 	mutex_init(&cmd->lock);
+ 	return 0;
+ }
+@@ -2022,7 +2122,6 @@ static struct nbd_device *nbd_dev_add(int index, un=
+signed int refs,
+ 	nbd->tag_set.queue_depth =3D 128;
+ 	nbd->tag_set.numa_node =3D NUMA_NO_NODE;
+ 	nbd->tag_set.cmd_size =3D sizeof(struct nbd_cmd);
+-	nbd->tag_set.flags =3D BLK_MQ_F_BLOCKING;
+ 	nbd->tag_set.driver_data =3D nbd;
+ 	INIT_WORK(&nbd->remove_work, nbd_dev_remove_work);
+ 	nbd->backend =3D NULL;
+@@ -2064,6 +2163,15 @@ static struct nbd_device *nbd_dev_add(int index, u=
+nsigned int refs,
+ 		goto out_err_disk;
+ 	}
+=20
++	nbd->send_workq =3D alloc_workqueue("nbd%d-send",
++					  WQ_MEM_RECLAIM | WQ_HIGHPRI |
++					  WQ_PERCPU, 0, nbd->index);
++	if (!nbd->send_workq) {
++		dev_err(disk_to_dev(nbd->disk), "Could not allocate knbd send work que=
+ue.\n");
++		err =3D -ENOMEM;
++		goto out_free_recv_work;
++	}
++
+ 	mutex_init(&nbd->config_lock);
+ 	refcount_set(&nbd->config_refs, 0);
+ 	/*
+@@ -2090,6 +2198,8 @@ static struct nbd_device *nbd_dev_add(int index, un=
+signed int refs,
+ 	return nbd;
+=20
+ out_free_work:
++	destroy_workqueue(nbd->send_workq);
++out_free_recv_work:
+ 	destroy_workqueue(nbd->recv_workq);
+ out_err_disk:
+ 	put_disk(disk);
