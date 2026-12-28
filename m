@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449777;
-	b=0r1/b4ubqg37DmzvKglgKpRYdTRBGV1PaICKzbbtimlunIWkdhnx7yZSg55cL5CiZJZK
-	 jF+AMd7gFuqDLSpTXtow9+6aYgFFUGYUNbrpFUmC4jd97pfLqmAdVXy24M5I+hhapCWHc
-	 dD64xOdTnnkVLsiq/V7+GW8kNZHJwhuU/SsNnT/61uELX87GKUPkxGZQMrUPWfKzwvz4n
-	 EbCB5wmimD7dSUAVNojpWuSu+yqfUX/gVJSmFuM9NhVZE/uJF/A3k5X7BInsekaJxsLpM
-	 zdWJLx8KFX+1B7F/0y21Bco8xPJTENr2INmWyAXJJWMMHlG95p01wI3CbsJYa/AR2gQ==
+	t=1798453829;
+	b=U1JfvgFyXEfrNQf3CFafeoFr5I1gA/3OxOtOe4x5f8nJ/fwp/ZH7bPoDQPIv3xql7QMH
+	 QOxIZCOxo7wU0tk41yBOOQrDWuKIQUpGdyRwhSYXm67cZRqmSECfTyhu/E89pcads4WJV
+	 byorrrvx/wqjfnknbtxEk7ldPN8hIz1KJ3S1y+fGDrLp67m7RDpmB9UGEB5a2f0AWBinS
+	 GRyoDbHapTA5V3AXNBF8CYZi4wbqhdnRfA/qn4LzZmHhzmHUpZKkrBQwDkezERs7j2XQN
+	 ItaLcW9RdZkkjxoMh13FxuCOA4+2mcAjTWOTHkjErWsN1ayozpyqCOEEONe0wNjiSgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449777;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AkOGOHPYEWNpdwAYRF32B8dKw79upZ2uLMx0YaoNnyQ=;
-	b=cBAEZ4OX8Qnw/N6OdbjQQWzJftVNvFioMxyK04xoCa+RLttwWPYDB1QKq/T2iM91pmJr
-	 dl3TOvbq8dmlhJtHqjF4KF7MBqYR+SMP2Ly99ZvNF2PnszOj5I5kLcqxh0XjTpiRKgpUz
-	 mK/9Iddyah7Xrm6wZeuZmk7nLH+KqliWewjqNA1om7ipT6uMNPuUeTm64B9A/YE6ITL8m
-	 e1FfVBzp/BwdN5/3nmwhECzKxFuf/N/bWXV/t8X2qD9pYjzfXYJl3OsV0jZBRMc9KkcH/
-	 iEvMpgqmVk0YBPbn1qjnta7WkNRpGHor+cxIsDA2BNe4bF4RfpvL8dc198Wftn3MIjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453829;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
+	b=VPkIeZ992naf5r0N5ovYP4Gl0fq1FbhrX86Zu6NlV5oeMumLYZWvuXlN/2XtorVlIwF9
+	 LHI2xbnmd3dugW7280w945R/bkC4GKaeUzOxtcumUwUNbU+SnMiULiV4+M/lpP2AdPd0E
+	 DR9xz9nI+H26SrikDJEaOUfeaIeP6xwG8Ct/4idSLuoqTJ0Sag0FbpLeXd0vJF23M9U4R
+	 vXQMpbBQjxnkUtvNJFA/obhhOVdSdI8huVEg53kfYpZgH5pEyP4DCYlh+T1HQH/tBDitI
+	 IgKwQA8nk26CU4xd3KWFaL8QSqtDiDqQgWqxOg+1eSnmm58amLC2I1oqd3itcsPK8Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.52
-Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A950606A31F;
-	Mon, 28 Dec 2026 09:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A950606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06713867|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0071772-0.00537857-0.987444;FP=12537165092253987388|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=lizhenqiang@kaihong.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kXbe6my_1798449764;
-Received: from ubuntu.example.org(mailfrom:lizhenqiang@kaihong.com fp:SMTPD_---.kXbe6my_1798449764 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 17:22:46 +0800
-From: lizhenqiang <lizhenqiang@kaihong.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	lizhenqiang <lizhenqiang@kaihong.com>
-Cc: linux-block@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] loop: validate LOOP_SET_BLOCK_SIZE argument as unsigned long
-Date: Mon, 28 Dec 2026 09:22:43 +0000
-Message-Id: <20261228092243.1976723-1-lizhenqiang@kaihong.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C90606A68C
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 10:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C90606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-58891a2cee5so5325280b6e.0
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 02:30:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798453828; x=1799058628;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
+        b=DH92J25cvqu19p4U4162BczsQPwQtcd4fCQie+ZzNoDhkPpvIPh0ATdrFJWEbVeukt
+         UvM+pe5azQ3Y0/wZES2KtkDBy+nlytLlePG37KNwGuxfz3nimMCLvsFU0N2jmmHrsIGA
+         LBOsQ9xCWNIT41dWFfuarMTFa5YlPNN1Nrvya5phNt80GxieLB4+ks+O8ihhUKGbypUS
+         SkVhKW362d7SrWLhETCtkyHQ0OLdHRkKu5SWSACeCcz2lN6ExaNX+QjsrA9vuh+ps4M1
+         ZDZNWeSDRn+trYvQRCR7dNEfv6CfItJP9mWo+CfSycdi7b6t+H5Crd0Wy9gDyDwO8iRp
+         pHmA==
+X-Forwarded-Encrypted: i=1; AL+hErHOc9FbMpl8yHV1NfH2nAMVepnBrMBwzOlm9glfdWfN049aup2wB9PcrrHRoiSve8Y4pHg4FADVmgKT0Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnq5VRIow4texh6MgfEXWnps434c184b10xP7xVyFHPDBX5FRM
+	xMHOzy2Y5nskDD5+azuWFSCm1hsbWLZ/16xW613X214DOffD3wtICyCpXCTxf7uJObyzs4Edqz6
+	N8GJCELdaf+EMYcJMaDzySAxrLco8x9bn7cwxvlnOfkbYZCPa+IB/L4d1DyY=
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,65 +58,19 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1310:b0:580:4669:9eed with SMTP id
+ 5614622812f47-5899d8ba5bamr16828559b6e.59.1798453828638; Mon, 28 Dec 2026
+ 02:30:28 -0800 (PST)
+Date: Mon, 28 Dec 2026 02:30:28 -0800
+In-Reply-To: <6adfd148.3a3d6196.2ecadf.0026.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b323a44.00b9346b.be1cf.075e.GAE@google.com>
+Subject: Re: [moderation] KCSAN: data-race in blk_mq_put_driver_tag / blk_mq_tagset_busy_iter
+From: syzbot <syzbot+106207df4f48565a7c02@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-upstream-moderation@googlegroups.com, zhujun2@cmss.chinamobile.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Chen Liming <chenliming@kaihong.com>
-
-LOOP_SET_BLOCK_SIZE passes an unsigned long ioctl argument.  The value is
-then passed to loop_update_limits(), which takes an unsigned int.  On
-64-bit, the high 32 bits are dropped before blk_validate_limits() checks
-the logical block size.
-
-After setting loop0 to 1024, ioctl(LOOP_SET_BLOCK_SIZE, 4294967808)
-succeeds and logical_block_size becomes 512.  4294967808 is 2^32 + 512.
-An ioctl of 2^32 also succeeds and resets the size to the 512-byte
-default.  An invalid size that fits in 32 bits, such as 768, is still
-rejected.
-
-The ioctl argument used to be validated as an unsigned long, so the high
-bits could not be dropped.  That check was removed when queue limit
-validation started covering the stored block size.  Queue limit
-validation does not see bits lost in the conversion to unsigned int.
-
-Validate a nonzero ioctl argument with blk_validate_block_size() before
-updating the queue limits.  Zero continues to select the default block
-size.
-
-Fixes: 9423c653fe61 ("loop: Don't bother validating blocksize")
-Cc: stable@vger.kernel.org
-Tested-by: Chen Liming <chenliming@kaihong.com>
-Signed-off-by: Chen Liming <chenliming@kaihong.com>
----
-Tested on QEMU/x86_64.  After losetup of a 1 MiB image, setting the block
-size to 1024 succeeds and logical_block_size reads back 1024.  ioctl
-values 4294967808, 4294967296 and 768 then fail with EINVAL and leave
-logical_block_size at 1024.  Setting 4096 succeeds.  Setting 0 succeeds
-and restores the default 512.  Setting 512 succeeds.
-
- drivers/block/loop.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 0754c2b0aea0..b4014c16d30d 100644
---- a/drivers/block/loop.c
-+++ b/drivers/block/loop.c
-@@ -1500,6 +1500,17 @@ static int loop_set_block_size(struct loop_device *lo, blk_mode_t mode,
- 		goto unlock;
- 	}
- 
-+	/*
-+	 * The ioctl argument is unsigned long, while loop_update_limits()
-+	 * takes unsigned int.  Queue limit validation only sees the truncated
-+	 * value, so check the full argument first.  Zero still selects the
-+	 * default block size.
-+	 */
-+	if (arg && blk_validate_block_size(arg)) {
-+		err = -EINVAL;
-+		goto unlock;
-+	}
-+
- 	if (lo->lo_queue->limits.logical_block_size == arg)
- 		goto unlock;
- 
--- 
-2.34.1
+Auto-closing this bug as obsolete.
+Crashes did not happen for a while, no reproducer and no activity.
