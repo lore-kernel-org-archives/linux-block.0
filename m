@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478433;
-	b=Sl9sLvnU5A7+y1aMFyETNrfqaacC0QrmrNnQhXlF+0Gs195eWoKWGzHH+8A9NihELjuT
-	 sku0jUCunkloNP4LDOXNkOAX6EPBSI+YN8s2FKqIuFWZkb6Pm9g41mSosvJ3L0+UXzoxQ
-	 n+vER0pGFOeWpCgpcLeQkafGRWGZ/2TTS13CzCljz8XoTjHlK8cd3XHdQBFmD7i1OdM0P
-	 rDqMkiQtcKfbrIXUN7+J13pf3AQ0SrF7xTyhJJD3xGejYALPT55H7DX7xiLUZZz/7f6rJ
-	 WjeqLzsNS4DasoD9J5obLvG/aO1in3TKl30ekEc2R31Gu3ETE4dUTZHSvZNNCNIbN9w==
+	t=1798479747;
+	b=4Io9fjYWo6wS1qq+mkAtaIyRdVcH48rSqOkUGMix3gpreH9hVkRcjwhMGM2AaYmwjOKv
+	 WQmZtKyP4FtoNhBWEX+ZVDLM2V5e8jPFDNHWzWtrzHDoZBR0c2Rbs2oY/STlBlh8UuTlp
+	 e1ySfpM4vOmAOrU7NB/cOXwgspPgEcaXpIbKO6vWlVrs02+8opdldZzuPNCirUuQidvH5
+	 oCBsCe/OZEzdYVaJO8TVdt849qDDJn7t3yc+pgMxphYYRNroeGZmK9BUkmmAsq15jQiDD
+	 JUqNlfii3SsVaIdrhj5VkkQChJsDJsbbDLOA2iSbZJjPluUij6EiOM7JzhQ0cc58IJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478433;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jkW/d1ITWPCr+lyhWGggvah7HmUfjOrjGW9/mwMByAY=;
-	b=YnJZkdopW6p5qJR5sLwY2yUUmGRKfswvyst0V8Sj8OGt51z4Zuh4EjE31LIC0s83+IJd
-	 Zb1hfUB36lRVApaBZQpJL3/eREllxetON8jRjohEhboqKRcEZIljjqNQlUOXkWzpAqBXO
-	 x7UEvZLng0+1y0PzBSPEtQ5fqFHZSdvUMI3Bv1XjV2t0kbZO37wE4WOkBqKNYV6lItq6v
-	 jFhOiZgejqjAsIhpLLK64UEveUA8REG0wCtpNKgk2b2vKRuDEDXJOB9COuuwJBxftrt7X
-	 l8YAjFOugD5pe3bKr5m4/kyM1RbZPAEIIyndybnbHqCy8GWxmx3ry5ZLD8vHdA6LeJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479747;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:To:Cc:References:Subject:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iMA6tNgtlcgjzguVC8KqKRkH3E9qT8Zpt5ez24Zcask=;
+	b=QBva4dkNt0MXxea/b5e0w/lIjuEgUTQ1vBk06S9Voys3RlrR94jfDNe/g/ngPOcnTy83
+	 G3pvKRkK+f6rMJLqijaYrWjlOesFNhlvGSuCKLE1DoYH6r9ilDdtAFJz6BmmO1eZvMBlK
+	 CNCgfYylvyw4QN7ilBn72+NH1bx0Qzzr5I4tyKSV1XAyxTpeXlEH7dY1BVFjG1j0uQn3b
+	 /1Zb8YYiSNeITwLM/Jl1ZGzPrr8yWfK3PdIydBgaMlMmvhhe+FXIQJw9zyHHSMfN8iqaZ
+	 PuTV9HZsfNTGpVWGQcfG3AOxQt+lbbb4F4w59M7RKT6yWdRWCBFTrdt8Y/EKCwHHA/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ife7IDpK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hRd1ALKw;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D675D606A31F
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 17:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E54606A31F
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 17:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1E54606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ife7IDpK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37ED1F00936
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 17:20:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478433;
-	bh=jkW/d1ITWPCr+lyhWGggvah7HmUfjOrjGW9/mwMByAY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ife7IDpKZLxUjYAzFZEDKxmbvfxAg2ju8HOFBEKIvarjBLgfKXeKm2WWIeHYjPuN3
-	 nkMg8vzAQ6fMwaaq7rbnn2Dz6nr6UTNo6FLTkR9Hb+GG0KCGH5Oyo3Tam9tYOE1wV3
-	 KXRgLUdrj04MQKeeL9S/LwcaxKrK89tZiutjOLC1UD78GL56DOIrico0kAfXeD0dQM
-	 W7JqwOvTfO60m5MF0kdplgZg4vCuhZ6qL9yGzuarCx72dCS9hqkW+HfaRI8E+Ul0W2
-	 ZDTF4/bCLY93XBe5htQBNzluOPJdp3xMdWzX3O2tlhMRL+soVVZhJekdnLFLOVcomY
-	 FbaY+6TBMZZYA==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso4619387a12.3
-        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 09:20:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGDgEASMPHCQagWJcfGiR9En94QPP84gmHG/Zl5UUrTo95P3Pimywzs/WZWoOHDRiFOcECN8PbYQeftug==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6inSnIQQ7FM5rnniRvHSVorWhYXoaN8k4FQOOE/y/FZIVZWpp
-	6ERDoY+CCMkdqxqb4wpaAQBH6c/UCiBWFo28KySzsmeQHCGlx2FqkpB85uWqu0NZ2Rjr494GJCZ
-	27SWUWDZDqlt9EPQVhUa1o3dQuJWEYu4=
-X-Received: by 2002:a17:907:2d2a:b0:c55:8652:d134 with SMTP id
- a640c23a62f3a-c59ea7ffca3mr1214555366b.13.1798478432461; Mon, 28 Dec 2026
- 09:20:32 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hRd1ALKw
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa42d64daso9258611eec.0
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 09:42:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798479746; x=1799084546; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iMA6tNgtlcgjzguVC8KqKRkH3E9qT8Zpt5ez24Zcask=;
+        b=hRd1ALKwJQJSoBpUoECfTVQL+TdYOKS4f3QNITGDbI5054tCnx+Z/Mb7y8B57RKZu2
+         aOTVy/9wE6BH3sQ31w5h/mi0qn/CuGaEeOaoGgBI9Zh/oTdoQHeCcZO5jost/6mpRNVS
+         ooV30LE1q3r5LTSKX5XoIGJnQgYsMlB5UlfKowmVNt+nBoSYnTmxFEYMpHieEASZY915
+         WmTHpEaAmDejDRZTZtatQAO0q+1KiBDSqP0BBSEqOQxD4P9GKEUTDPODpLbYztedX0rQ
+         M1yJCKb1v5mTGT9MaNSrISC7WLWG/i98DTXUZAeAp/V2YX9wOdtisexSswZXYijWOtix
+         KgYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798479746; x=1799084546;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iMA6tNgtlcgjzguVC8KqKRkH3E9qT8Zpt5ez24Zcask=;
+        b=jnG0LNzNY5z7eG7b3cq9IVvUbcHaJ715CaNfcw2wCVdvKxJjC8B5ZCdXL87A2UlKRR
+         269bT+pZ4jYKwB3JlEypxan1v66nqCOFSYBs+KGG90tzDRml0kkKI6mIapbGmCCK5ioX
+         7ubai1OTuV3oMlABuVhA9d/LfPfCPMXP5QjLEqmWktipbEXDBXmRA1f90fNrl8L1wHDw
+         2nAkZyitIwRaVNVnDb51oKGLJJP1ASvc+xWpNdIrh/6pQqXoao5k2uDt7q8HABW+yn9G
+         z0YuGmyasRCn1B3IeIHZEJXp7zDr6REfyt3h31iA1fHD9hU9oLjcI4NPiXmGf4RFdWtX
+         ZzWA==
+X-Gm-Message-State: AB4q+uG8CwuDzCDPKWHUpulYz0/jZzd5YIhduXq43Ex26VIgUh3HN5ES
+	gArvPqxNkJphbEyq0vx6mVZ9Kjb/4EfuLiBpLVHxd/LEBYb1D59cIMSNE9ifYgZ/4OwLi1O0hqp
+	QRGpUPGs=
+X-Gm-Gg: AZFdTZeP+0tiUOowauYsKL8mGHlVeFML7ZUBWLV31s20Ssx6CrLxyRpdS6f0Gg866QH
+	PMyneI0lThfr1uYWowprVonQZo4f1f4IkHd9soZFt+b283R5mCQczdUs8RXimOvIRgxblt/4Cvq
+	g6FrfRwI1JNMppEu/Hk5mI+EuyA+GUbDrAN8+AGlrMJBGEMbJBVYbzUxWkJFU4Sx0uZG0OygJ7k
+	BvyrkzZd23pTxKjoqA3g8KIHBKP+uI8Z8PfyPh+1sc2IgaUxeaXldWeIAb9Ku4ygolN6WeEv3xP
+	F8mKOR66JQOED7sXg82OwrDIxKV1TjB/K0cmCHPD1a9UGoQLfTuVxhgWrK6em9KvG1d+65wG0xY
+	wYRDJMXfatVY531qyEqLiYeywdBeaReTOJXsb3HNfCvu4eK4lDYNeiteXYTlnumfJSnFcIjFHtV
+	xdVCi7/psiUx6ZRmUt5yt9Lz2pzjEe9oZNTDLBcX7hr01CObnoUTyJjVnfdag+S6GTx62uSz9Ye
+	8aHlXHccJ2DX9TiHQnFkFZGbgcCo4N8tYYFlClvmr3R4LCUVfMqz8UBCRI2xBE0NTX1xOOfpiIV
+	DT6UOSY0gnfFfOTjErLdCDA1Wkas0QMWU0iN5mwOw2nzV/9yo6JjPfkekrMZu7StvuLtJwhaejT
+	Hmm8k5te2qrtF4Fxh/gs3lh4pCiqwKJRwziCQ+jH1waIEiid+jbhiZF+gSiEbOWCOoGECOylA
+X-Received: by 2002:a05:7300:cb87:b0:38d:675e:4dab with SMTP id 5a478bee46e88-38d675e4e36mr470251eec.27.1798479745561;
+        Mon, 28 Dec 2026 09:42:25 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm89642667eec.4.2026.12.28.09.42.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 09:42:25 -0800 (PST)
+Message-ID: <7102dbf7-c390-439b-a62e-0f3c7b2cd5ee@kernel.dk>
+Date: Mon, 28 Dec 2026 10:42:24 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,150 +92,49 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org>
- <CAO9r8zMOJBNzSiPiitebqAFU0_DqNpciGFdszmBA+7jPGcZO3g@mail.gmail.com> <20261227013729.3076264-1-chenhongfeng0212@gmail.com>
-In-Reply-To: <20261227013729.3076264-1-chenhongfeng0212@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Mon, 28 Dec 2026 09:20:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNtXnVJoXU_42NxOX2RRu30z5AiRwDCvWB77Os-h0_aqQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oxZE9rPpNMRvBrzGPGkMyUj5rdGrM0e6tKI1Z0g7vkTB1yEe0TPCO7_r0
-Message-ID: <CAO9r8zNtXnVJoXU_42NxOX2RRu30z5AiRwDCvWB77Os-h0_aqQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-To: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Barry Song <baohua@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Chris Li <chrisl@google.com>, 
-	Kairui Song <kasong@tencent.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+To: lizhenqiang@kaihong.com
+Cc: linux-block@vger.kernel.org, stable@vger.kernel.org
+References: <20261228092243.1976723-1-lizhenqiang@kaihong.com>
+Subject: Re: [PATCH] loop: validate LOOP_SET_BLOCK_SIZE argument as unsigned
+ long
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261228092243.1976723-1-lizhenqiang@kaihong.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 26, 2026 at 5:37=E2=80=AFPM Hongfeng Chen
-<chenhongfeng0212@gmail.com> wrote:
+On Mon, 28 Dec 2026 09:22:43 +0000, lizhenqiang <lizhenqiang@kaihong.com> wrote:
+> From: Chen Liming <chenliming@kaihong.com>
 >
-> Hi Yosry, Barry, Sergey, Lian,
+> LOOP_SET_BLOCK_SIZE passes an unsigned long ioctl argument.  The value is
+> then passed to loop_update_limits(), which takes an unsigned int.  On
+> 64-bit, the high 32 bits are dropped before blk_validate_limits() checks
+> the logical block size.
 >
-> Sorry for the late reply.
+> After setting loop0 to 1024, ioctl(LOOP_SET_BLOCK_SIZE, 4294967808)
+> succeeds and logical_block_size becomes 512.  4294967808 is 2^32 + 512.
+> An ioctl of 2^32 also succeeds and resets the size to the 512-byte
+> default.  An invalid size that fits in 32 bits, such as 768, is still
+> rejected.
 >
-> The test uses 662.35 MiB of anonymous pages captured from Douyin (the
-> Chinese version of TikTok, a real-world workload). It copies them into a
-> fresh anonymous mapping, calls MADV_PAGEOUT, and measures munmap(). The t=
-est
-> program is:
-[..]
+> The ioctl argument used to be validated as an unsigned long, so the high
+> bits could not be dropped.  That check was removed when queue limit
+> validation started covering the stored block size.  Queue limit
+> validation does not see bits lost in the conversion to unsigned int.
+>
+> Validate a nonzero ioctl argument with blk_validate_block_size() before
+> updating the queue limits.  Zero continues to select the default block
+> size.
+>
+> Fixes: 9423c653fe61 ("loop: Don't bother validating blocksize")
+> Cc: stable@vger.kernel.org
+> Tested-by: Chen Liming <chenliming@kaihong.com>
+> Signed-off-by: Chen Liming <chenliming@kaihong.com>
 
-> The kernel patch combines these two series:
->
->   [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
->   https://lore.kernel.org/linux-mm/20261211072047.1868714-1-chenhongfeng0=
-212@gmail.com/
->
->   [RFC PATCH 00/10] mm: zswap: batch entry freeing
->   https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.=
-org/
->
-> Only after combining the two series can zram call zs_free() with multiple
-> handles.
->
-> The baseline reverts Yosry patch 9. The comparison retains patch 9. Tests
-> run on RK3588 with 16 KiB, 64 KiB, or 2 MiB mTHP.
->
-> Test results:
->
->   16 KiB mTHP, A55
->
->   process     base      with-patch9  speed-up
->      1     132.563 ms   144.425 ms    0.918x
->      2     166.806 ms   178.430 ms    0.935x
->      3     201.675 ms   210.344 ms    0.959x
->      4     230.460 ms   244.270 ms    0.943x
->
->   16 KiB mTHP, A76
->
->   process     base      with-patch9  speed-up
->      1      51.749 ms    56.273 ms    0.920x
->      2      67.671 ms    71.372 ms    0.948x
->      3      76.370 ms    77.853 ms    0.981x
->      4      86.570 ms    89.550 ms    0.967x
->
->   64 KiB mTHP, A55
->
->   process     base      with-patch9  speed-up
->      1      93.516 ms   108.696 ms    0.860x
->      2     128.179 ms   143.041 ms    0.896x
->      3     162.247 ms   177.160 ms    0.916x
->      4     193.361 ms   204.946 ms    0.943x
->
->   64 KiB mTHP, A76
->
->   process     base      with-patch9  speed-up
->      1      39.240 ms    45.066 ms    0.871x
->      2      52.877 ms    58.139 ms    0.909x
->      3      61.929 ms    66.584 ms    0.930x
->      4      75.471 ms    81.044 ms    0.931x
->
->   2 MiB mTHP, A55
->
->   process     base      with-patch9  speed-up
->      1      79.622 ms    97.110 ms    0.820x
->      2     108.788 ms   124.620 ms    0.873x
->      3     142.355 ms   158.969 ms    0.895x
->      4     169.331 ms   186.760 ms    0.907x
->
->   2 MiB mTHP, A76
->
->   process     base      with-patch9  speed-up
->      1      34.751 ms    41.953 ms    0.828x
->      2      46.205 ms    51.839 ms    0.891x
->      3      55.735 ms    62.377 ms    0.894x
->      4      66.787 ms    73.708 ms    0.906x
->
->
-> Class group distribution before and after sorting:
->
->   16 KiB mTHP
->
->   objects/class  before sort  after sort
->         1          88.66%       83.62%
->         2           7.33%       10.91%
->        3-4          4.00%        5.46%
->        5-8          0.00%        0.00%
->       9-16          0.00%        0.00%
->       17-32         0.00%        0.00%
->
->   64 KiB mTHP
->
->   objects/class  before sort  after sort
->         1          88.51%       70.43%
->         2           8.05%       16.63%
->        3-4          2.13%        8.48%
->        5-8          0.76%        2.98%
->       9-16          0.56%        1.48%
->       17-32         0.00%        0.00%
->
->   2 MiB mTHP
->
->   objects/class  before sort  after sort
->         1          88.50%       63.14%
->         2           8.14%       18.48%
->        3-4          2.14%       11.01%
->        5-8          0.70%        4.88%
->       9-16          0.35%        1.70%
->       17-32         0.17%        0.79%
->
-> After sorting, over 81% of class groups contain only one or two objects.
-> The results above show that the sorting cost exceeds the class lock reduc=
-tion
-> for this workload.
->
-> Leaving patch 9 out of the combined series for now may therefore be
-> preferable.
+Don't put your own tested-by in there, it's implicit that of course
+you tested your own patch, otherwise you'd be sending untested stuff.
 
-That makes sense to me. We can always revisit later as needed. Just a
-note, if you drop patch 9 I believe we can also drop 4-7 as they are
-just prep for patch 9. So basically you'll be just taking patch 8 (and
-possibly 10, depends on the ordering) out of my series, right?
+-- 
+Jens Axboe
+
