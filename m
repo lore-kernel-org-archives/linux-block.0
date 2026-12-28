@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466063;
-	b=vK5W6ZAkr1xmw2hQKFAkN7WiX3g7A7lj/fmILCO3FiQDMP00sl7GbHbGscFoIePIr4gv
-	 n1DIsR8O/5jG+urQQz2HZ6hHG9PKhvwzPE7RiEDU8Dh6xQ3bGa8vPdb0X7zfubY5Q6Ud2
-	 UXa5d0zCqPklzgcFrDGr8wpQHwTQ+yfmI/b28fKWdvB+3CxRj4SPkO9MdS+2bHIdv/AC0
-	 hRDBvTO9L7knDXU/Dmk67RvnyI/LHn+LaWGKBN3cKvwRrhcfLxqvRIfEndG4Wq3IIRdyk
-	 YE/O4az0aEfAyYPTEJ28JYaV0yH19QynmdR5Rhv6iTSY7QcwpsbdHvDw4bAQWr3N2jw==
+	t=1798466068;
+	b=D9hDX5tDhBh3b9yqudafHWa84HiZmhzp6z0hjyWZEy8ks2qSSEuJ0Fwy+c97gZOWVZwH
+	 zBAsVrM5qBouG13Enu7rSBcFbbWUNW86fSzCY/kFK4kEAiYUjXv60PKM7+h2AKpsmNUvY
+	 zkwb8mq1hFaFb7LexKsw4BGxOzMLeD4IrnnsFkSgvpjrR9gZUMLOqNUV7wtr0HXg1Rljm
+	 SgeIDla2u0bf6IXEtgny7J0O8a6qjTvBxyTkJn8n5Ya4mHXfU3lSZSQQFObNkD7QU6wOv
+	 BXlGammaxL/YRLjagRK+TMrlQ9Hvo4pdKNUIsnTWqC0LWnlWtY8utFuPGILPQ58M8kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466068;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wu5Qs88trVbDJ+0zmf1G0IqaZrkULRRCs95yCw5l8BU=;
-	b=cddd+nu540azUKoT/ybTF06mXARLsV6QAIun5OW+XQhmbe/7gYrCw2bBaCkyYfpGNvbp
-	 w2ouNoiJ8KsCe4SPtHCMPRhWHmDN9BrL0+zXJa42fgvKEWBqfmhkwu30YK4CGGHlcjN5l
-	 pyMnRD1n0D531+5agY5ZlD6Z9uQ5gVOFsgUJyvinWSAXSvOkZQk1Y0vpWSWeVooQWhPPa
-	 ytvMbvCWdUwWIdBVNT9uuwWANu2J8Ml9VaKdRZoL6ScOvyF2KIfEkh9wF9xy3LpFRAMCP
-	 RRmpYRdMhia2hrRfDLCMsFE8iJjaY5NrNbM2Z3Nzmo2JC2M4ZrxUK4DUkGm/ZlTXnog==
+	bh=ue6T+TXhmEux1A1rn1Co1bupJ/7+TYeQsfgZIJ/YJY4=;
+	b=JKWAfd3HYZ+THuqNboBrqLbWd75ljhfmBM0TMTEQ5STipPNL+LSEnr8irKDBQj6u1d5t
+	 k/QecLA8agoA5UZE97npHFoe/0plhjcgd0SBzuoaKlJ48mRzS7Ff2aZ7JBPg6mOWuQkiG
+	 FQmUn8tIKmz4ukcjQucIw4PXicGAupZwikcmGu9kMe+Gh67OqHtJlSE5+wNq7njcvfSjm
+	 FvESiluGziGdcg+wDnf2BRcXz92HhOEzOdNQagRl0GaO4mTQPQNPhmZRWy8IfpsnkRSi/
+	 A52s2STiHrJ+khfzj6V9e+ViyvXtmnggIEgLbSMfDZLp5aGSRp+toSdz358JDCjUXeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=viHyfm08;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfrmeqU1;
+	arc=none smtp.remote-ip=209.85.167.171
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A661606A684
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 13:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A661606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE182606A31F
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 13:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE182606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=viHyfm08
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-5898b2665b2so2157891b6e.1
-        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 05:54:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfrmeqU1
+Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-58b241fef78so2546643b6e.2
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 05:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466061; x=1799070861; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798466067; x=1799070867; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wu5Qs88trVbDJ+0zmf1G0IqaZrkULRRCs95yCw5l8BU=;
-        b=viHyfm08gUz6qDz7DCrgUyCZGb0EYKZB8+p2uExv16BsMvPSdGmgyiSZ0abcoKNzVJ
-         W4ViutT8w0DKx2iray3bvvlm4XECNrpWFKnKzBzdF0JD6LVIPNEU1Lno1FHR5hbTWOl1
-         RCBbtkBMRK9tTH+GiGqSoghXJCRe2KVUIpsQEe9viiOHeUGDoS5yKQBO9SH789O6jrCz
-         b8GVtlk6nydGAajQHEqoVxIkH7o3QwvrKgSdHWA1l30zOVRJ0yIiE4K8Gs7lC1kjeTOY
-         uh+YK4OD2wvGcsAQMtulvkt57AOIXTjJDuXefeuo9VgYl2IyC4yJFltMUD1TFs0Gsrx2
-         o0aQ==
+        bh=ue6T+TXhmEux1A1rn1Co1bupJ/7+TYeQsfgZIJ/YJY4=;
+        b=WfrmeqU1p6xsl3bab6Rl5KjtwA+M1NK/LVd6MbOfswOX97IZPwp3LGS7EmbGK/l+F2
+         Y+UROBXi10hvUzq4kc4PIXE0tSZfu+M2vavGCA0oyCp/QcoLKIF6P8rYKqZOymWo4vJF
+         Z0VyKZSQlM75z5bD+ivgkCqjZmMwAjdQk9ONEXEHF+XMyognHUvV9o2zndQSekVbTT3R
+         t/JACnmlM5Y9XSg2s2iby5Azd1tIzMeRnG9gSc3l6Do6osA7UCXM/5YYoey6esPChtg0
+         Xxi3FyAw52iyJY0UlpSDY4d/St+LgVAKxaCmbeE54E/9NXFTOWJfo9knLFBoWg/00TcD
+         d78g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466061; x=1799070861;
+        d=1e100.net; s=20260707; t=1798466067; x=1799070867;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wu5Qs88trVbDJ+0zmf1G0IqaZrkULRRCs95yCw5l8BU=;
-        b=xeeEBicokAO4GQ9YK9fGIjZleSrVDU3YWjGdkFO07HMKuhrHkGH1wY6VKfRihHpQi7
-         yNBPOXDNB6DJuu8yLd4Lw2uCYw//8qsXNJkpW2XH+OZyPXelgAnXOhiu9s0yJXCpEEzn
-         JwHuvJiOQ+0eHY4u5kazSx3NNgFC4faBxchyIVVMHvYiFIIkTUulwqdGLbeJVfkXUsNd
-         bsNTNPd6ZmA80T+aHqoJ2nYjabviyNvwk6V6YbeOD/p+gKOrrm6AcfUdEmKjTmyzePY4
-         rH8QEOPvaOCnuiyl9ygfJ9OtofN9w5dhqZDQVKNgaMbrzFuHhJjSC1bP7nmu6+LUoUpX
-         RnDg==
-X-Forwarded-Encrypted: i=1; AL+hErFtLLh+d8s5v0tsLIcdVkcFUxaqit7BdSjX7i3CPUtptZik1izhny0NIln19/yW4V89OS3Rfm24/EtcvQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFA1NkFdSNfYnVNtzUEUBZIJXmuEKmhA6BzpFXW8cAXyJ7dXi+A
-	nWM2r+5zXZK0PSGeIKiQ6G9ftx/xyymin2kiNbiUKhKmJckwqFr4nXZ8SrXWphXjTJA=
-X-Gm-Gg: AZFdTZcYlpPIgBYZswgOZ00Ea8VfHRME5vKkfusDKsP9W7VHRurTeHocXyEgW4xSzO0
-	u8gRHcZjExRb0/A/njmi05614cn21h0LTj1vmo7v2WDSq6U+N8/kpjIFpsGdAPWkChGpi4kn2gJ
-	SOZyE9eptWtz591y7sNuzrERAOLcYCSYyZd1lPFfJfxs7mrM/ekchW5c6nyd0KBjF6anTI6STPo
-	hPTnI5hFqA+T3XzolfCDGMmnlmvXjC/E+fukPfSq3FtvRHQnW5+3Rdd4IRC72/4MtToMu3YgvwR
-	3srrnOa1Pwybtany2sOfnxhMUZ041CEBjac7mrkik+xf28ohhTaPjIORJpPX19eb4dJgVnNrqz5
-	sovEvm3R2ioDWZA4GDWBo/b2s83G//3Pkdi3tAGud85Evs3SjtapQGebd8RT9ZgpMPQ2rF52vne
-	J9lDgdNYFQ/atSZhWVTpeTvby/jcIEQB8BMYG5EI51Bs8kK6FMSUaUMuTNT7xff1JdmjZnQfa1q
-	O2E/3W+sCnF8C2044nSubl5up5p1RdIT/5/XT5qm+6nD16g/239MntlIQvdDeIuGfE5qkF6FQUh
-	FzuwcQIcko8njj0qkPom0RN0LvyPs3rA+P1JJp21B92r5/FxOUi4pZSL9qU5fIeRpU5kWYM5b0N
-	Azkabw3+cA0g9qmB0rEdcxH8s/a6PRjS1IZ6lHkC3larXRDi2q0HDvlb0XM7+hA60Fp8iPQih6U
-	oe/qJvBcBmwDtgC6Cm9P2qyMr/+FiED86AXIhq+qU=
-X-Received: by 2002:a05:6808:508b:b0:57e:911b:93eb with SMTP id 5614622812f47-5899d8b08f5mr15530755b6e.11.1798466061540;
-        Mon, 28 Dec 2026 05:54:21 -0800 (PST)
+        bh=ue6T+TXhmEux1A1rn1Co1bupJ/7+TYeQsfgZIJ/YJY4=;
+        b=LsgWMqQZl4JTUM2ZGjYIVT/HlqpCcJ6b9DXU5BGDCECKKPGjrRy/acShihDqtTbMoP
+         VNlUdh2DPdY0mGhThBjT6ZcDE6LYiqxBWrrHXwQcvMOd41zvx3C1zEJZXmZtxrh245WI
+         PC5VElYQYeOgZl4sip3vk/GU+i9ByXNs45pDvPsuiYDNfojUXlGW+6gg9zCw2NEn8DP6
+         KtW+K/uCMMe1BidMcD9QT79MbFqTdEGrWkXejDk6bScKW5aDl70vCuulH3m/U46isXLB
+         U6ZJ2253cYs/tunTVvked9XQ6vQT5vmEiKq9TDHVOEdKIqkG0Y9rKcpJvgZdBwfSGtNV
+         Uv3A==
+X-Forwarded-Encrypted: i=1; AL+hErGM/TIlw6HMRMLOu2x4AJCoVeIa2tWjvE2RTO3cR4v9vwUDqaSVOHo1f4Qzago6b6zMSO44VJmjNz3hlQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiz46cj1CJmSBLC28YkYtC9+rrA7HvgZ0kgywIrshxjbrXC7Gg
+	8SeGSbXROKdTXxyd3NBk2KTejxiupoMhqPyokRJoN2p94zmWzKUIN4fUKpFQKxhksas=
+X-Gm-Gg: AZFdTZdttTvbcq2BZkN5vJGfdusAyds8g3577G8ISTqebXWItmqTmnHXkW01+RNLwGU
+	zWhwbT4nC0Y6eZEsfkCrDgCeonckXhRF3YkiOcZ2VTh4/UA7bVVe5hCkZKMTsXX7JWW4r6ASHAh
+	KCvhJ/0sP4yK3fIGA8Zp9feHrhofNn9/aZ1X8a4i4RSHYFRpUCsWyJDlmt7D6j/ZUgXUHOb3w+t
+	KBwj0vmZfUv+2lqHZGT5epcd8K8wGd1qYnUIT4GusfcMf+S767FBjGXTykQrtCKQ8ywK2pi45BC
+	Zzvx6AA5tug/W554yf0eIupPCjjnU7a0B8wD5oB/WPDAK6UUrbrGD9jjTaxkDkA7zqcSU4x1I8Z
+	kBrPByluGyaxZku5VpNiYGwtUBoSGiwttoydIPe22v5l4rKAhbnJ4mkOu8B9IcC2GFwWh2vooDj
+	L22bo2WiewXIYuZ51hIav3G9tw0ZQU5vfahA8G+NxK1KpynrLO9WuzBvVq1QRMYJMvi2qaigq2h
+	Vbix2Y85T/izXNFjc4FKRdMf/kpXgxSh9fCrPpGfhwk8HTRH9wVDW86jbJdzzGVUro5KXlXGEhO
+	GmDk/QZEB+oDTCbAhi5EyUv2ZiXAqcziegoMMp5lyD/WttvFj4Cd19cOzNoNgpzjrtLoRAwI5vP
+	Q/NGh6RKoTjlUkFKUiOwnugIuqJI0DFxfzdjgg/t2reHrmV8XcXlEu0KXsbEqLaKVlCLklHiwtb
+	e/QYHthoXjkyRk+S20QV6IBraADZKbN4gX7/v1X0c=
+X-Received: by 2002:a05:6808:538d:b0:587:322c:e3ea with SMTP id 5614622812f47-5899d7b2028mr14808147b6e.13.1798466066662;
+        Mon, 28 Dec 2026 05:54:26 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.54.16
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.54.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:54:21 -0800 (PST)
+        Mon, 28 Dec 2026 05:54:26 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	linux-block@vger.kernel.org,
+	Josef Bacik <josef@toxicpanda.com>,
 	Ming Lei <tom.leiming@gmail.com>
-Subject: [PATCH 6.12.y 09/15] ublk: set canceling flag even when disk is not allocated
-Date: Mon, 28 Dec 2026 21:53:17 +0800
-Message-ID: <20261228135323.3014430-10-tom.leiming@gmail.com>
+Subject: [PATCH 6.12.y 10/15] ublk: refuse to go live after an io command was canceled
+Date: Mon, 28 Dec 2026 21:53:18 +0800
+Message-ID: <20261228135323.3014430-11-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228135323.3014430-1-tom.leiming@gmail.com>
 References: <20261228135323.3014430-1-tom.leiming@gmail.com>
@@ -104,73 +105,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit 1133b93fc7f63defaa2c07d5f49873c14bb74681 ]
+From: Josef Bacik <josef@toxicpanda.com>
 
-ublk_start_cancel() previously bailed out early when ublk_get_disk()
-returned NULL, treating it as "our disk has been dead".  That is correct
-for the post-teardown case, but it also wrongly covers the pre-start
-case: ublk_ctrl_start_dev() has not assigned ub->ub_disk yet, while
-io_uring is already tearing down the daemon's uring_cmds via
-ublk_uring_cmd_cancel_fn().
+[ Upstream commit 7bf71ecab1c225d4f7d0717ec482638a03527be2 ]
 
-In that window, the cancel path skips ublk_set_canceling(), so
-ubq->canceling stays false, even though ublk_cancel_cmd() goes on to
-NULL out every io->cmd.  ublk_ctrl_start_dev() then proceeds to set
-ub->ub_disk, call add_disk(), and schedule partition_scan_work.  When
-ublk_partition_scan_work() runs bdev_disk_changed() and the resulting
-read reaches ublk_queue_rq() -> ublk_queue_cmd(), the ubq->canceling
-check passes and the code dereferences the NULL io->cmd:
+Since commit "ublk: keep a canceled FETCH round canceling until the
+server is gone", a device whose FETCH round saw a cancel keeps its
+queues canceling until the server goes away, but START_DEV and
+END_USER_RECOVERY still bring it up. Without UBLK_F_USER_RECOVERY, or
+with UBLK_F_USER_RECOVERY_FAIL_IO, every request of the new disk fails.
+With UBLK_F_USER_RECOVERY, requests are requeued and never kicked: after
+START_DEV the partition scan hangs under disk->open_mutex, and after
+END_USER_RECOVERY every read parks while the command returned 0. The
+server cannot fetch the canceled commands again, so the device can't
+serve I/O until it restarts anyway.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000018
-  RIP: ublk_queue_cmd drivers/block/ublk_drv.c [inline]
-  RIP: ublk_queue_rq+0x73/0x100
-  Call Trace:
-   blk_mq_dispatch_rq_list+0x1c5/0xca0
-   ...
-   bdev_disk_changed+0x3d4/0x5e0
-   ublk_partition_scan_work+0x89/0xe0
-   process_one_work+0x344/0x8a0
+Return -EBUSY from START_DEV and END_USER_RECOVERY while ub->canceling
+is set. In ublk_ctrl_start_dev() check it and publish ub->ub_disk in one
+cancel_mutex section, and have ublk_start_cancel() read the disk in its
+cancel_mutex section. Today ublk_start_cancel() samples the disk before
+taking the mutex, so a server dying during its own START_DEV can mark
+the queues without quiescing a disk START_DEV published in between, with
+its first I/O past the canceling check. Now either START_DEV sees the
+cancel, or the cancel sees the disk and quiesces it before marking. The
+END_USER_RECOVERY check is best effort: the disk exists there, and a
+cancel after it is the ordinary death of the new server, which
+ublk_start_cancel() handles by quiescing and marking.
 
-Fix it by always setting ub->canceling / ubq->canceling under
-cancel_mutex.  When the disk is allocated, keep the existing
-quiesce/unquiesce dance so the flag is observed across the
-ublk_queue_rq() barrier.  When the disk is not yet allocated, there is
-no request_queue and ublk_queue_rq() cannot be running concurrently, so
-simply flipping the flag is sufficient: any subsequent I/O - including
-the partition scan started by ublk_ctrl_start_dev() - will see
-canceling set and be aborted via __ublk_queue_rq_common().
+[ Ming: 6.12.y has no cancel_mutex or ub->canceling: check the flag of
+  every queue, and publish the disk under ub->lock, which
+  ublk_abort_requests() already takes to read the disk and mark the queue.
+  In the documentation, a device which START_DEV refused has to be
+  deleted, because 6.12.y does not reset the queues when /dev/ublkc* is
+  closed. ]
 
-[ Ming: 6.12.y has no ublk_start_cancel(), cancel_mutex or
-  ub->canceling: set the flag per queue in ublk_abort_requests(), under
-  ub->lock. A cancel doesn't clear io->cmd in 6.12.y, so the bug there
-  is a use of the completed command, not a NULL pointer dereference. ]
-
-Fixes: 7fc4da6a304b ("ublk: scan partition in async way")
+Assisted-by: LLM
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20260527144042.2095194-1-tom.leiming@gmail.com
+Link: https://patch.msgid.link/20261011063555.1142277-9-tom.leiming@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
- drivers/block/ublk_drv.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ Documentation/block/ublk.rst |  9 +++++++--
+ drivers/block/ublk_drv.c     | 34 +++++++++++++++++++++++++++++++++-
+ 2 files changed, 40 insertions(+), 3 deletions(-)
 
+diff --git a/Documentation/block/ublk.rst b/Documentation/block/ublk.rst
+index ff74b3ec4a98..ba4b3dc11cc1 100644
+--- a/Documentation/block/ublk.rst
++++ b/Documentation/block/ublk.rst
+@@ -118,7 +118,10 @@ managing and controlling ublk devices with help of several control commands:
+   After the server prepares userspace resources (such as creating per-queue
+   pthread & io_uring for handling ublk IO), this command is sent to the
+   driver for allocating & exposing ``/dev/ublkb*``. Parameters set via
+-  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device.
++  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device. Once all
++  queues are ready, the command fails with ``-EBUSY`` if an I/O command
++  fetched by the server was canceled, because its io_uring is gone. The
++  server can't fetch it again, and the device has to be deleted.
+ 
+ - ``UBLK_CMD_STOP_DEV``
+ 
+@@ -195,7 +198,9 @@ managing and controlling ublk devices with help of several control commands:
+   command is accepted after ublk device is quiesced and a new process has
+   opened ``/dev/ublkc*`` and get all ublk queues be ready. When this command
+   returns, ublk device is unquiesced and new I/O requests are passed to the
+-  new process.
++  new process. It fails with ``-EBUSY`` if an I/O command of the new
++  process was canceled already. The recovery can be started over once the
++  new process has exited.
+ 
+ - user recovery feature description
+ 
 diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 244623fbad10..b4c558479948 100644
+index b4c558479948..d78541104f91 100644
 --- a/drivers/block/ublk_drv.c
 +++ b/drivers/block/ublk_drv.c
-@@ -1568,9 +1568,11 @@ static bool ublk_abort_requests(struct ublk_device *ub, struct ublk_queue *ubq)
- 	disk = ub->ub_disk;
- 	if (disk)
- 		get_device(disk_to_dev(disk));
-+	else	/* no disk, so ublk_queue_rq() cannot be running */
-+		ublk_mark_queue_canceling(ubq);
- 	spin_unlock(&ub->lock);
+@@ -2441,6 +2441,16 @@ static struct ublk_device *ublk_get_device_from_id(int idx)
+ 	return ub;
+ }
  
--	/* Our disk has been dead */
-+	/* Our disk has been dead, or isn't allocated yet */
- 	if (!disk)
- 		return false;
++static bool ublk_dev_canceling(struct ublk_device *ub)
++{
++	int i;
++
++	for (i = 0; i < ub->dev_info.nr_hw_queues; i++)
++		if (ublk_get_queue(ub, i)->canceling)
++			return true;
++	return false;
++}
++
+ static int ublk_ctrl_start_dev(struct ublk_device *ub, struct io_uring_cmd *cmd)
+ {
+ 	const struct ublksrv_ctrl_cmd *header = io_uring_sqe_cmd(cmd->sqe);
+@@ -2459,6 +2469,7 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub, struct io_uring_cmd *cmd)
+ 		.dma_alignment		= 3,
+ 	};
+ 	struct gendisk *disk;
++	bool canceled;
+ 	int ret = -EINVAL;
  
+ 	if (ublksrv_pid <= 0)
+@@ -2516,8 +2527,23 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub, struct io_uring_cmd *cmd)
+ 	disk->fops = &ub_fops;
+ 	disk->private_data = ub;
+ 
++	/*
++	 * A canceled command can't be fetched again, don't bring up a disk
++	 * over it.  Check and publish the disk in one ub->lock section:
++	 * either this sees ->canceling, or ublk_abort_requests() sees the
++	 * disk and quiesces it before marking the queue.
++	 */
++	spin_lock(&ub->lock);
++	canceled = ublk_dev_canceling(ub);
++	if (!canceled)
++		ub->ub_disk = disk;
++	spin_unlock(&ub->lock);
++	if (canceled) {
++		put_disk(disk);
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ublksrv_pid;
+-	ub->ub_disk = disk;
+ 
+ 	ublk_apply_params(ub);
+ 
+@@ -3050,6 +3076,12 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		ret = -EBUSY;
+ 		goto out_unlock;
+ 	}
++
++	/* as in ublk_ctrl_start_dev(), but best effort: the disk exists here */
++	if (ublk_dev_canceling(ub)) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ublksrv_pid;
+ 	pr_devel("%s: new ublksrv_pid %d, dev id %d\n",
+ 			__func__, ublksrv_pid, header->dev_id);
 -- 
 2.56.1
 
