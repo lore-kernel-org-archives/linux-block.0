@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500026;
-	b=A00gU1baR4t1PJXyr9RkhxYh9QQZzHJ9BY+paTd4tsYIZb4HrQ5K5e6a7WPvnobXRW2i
-	 AFvIgwl/6TLlNtda2r9WxwrRqoz7BU2z4j8qqnZhTaNGHQajwgW+gGzH2bn0Y690HzPql
-	 Ejz2msapWEnCZblOPdS/9nUzFfE/qqFxy3j5Vtc2O7/5oARmQePKpQ0hOlBB8WOFKDNv4
-	 s6n9mOr0L95VArBiG51oaA10JBae0/cT1k+edY8Qswjywh+BxqzRRBwntSPRuLTePXnCL
-	 q+bGsSqzsbfNyvkBdsq1I4wIG9ttDm+uFeFlpJ1mLgQdoVj/UXE5L8q6GSPd36EcbQQ==
+	t=1798500027;
+	b=SvWut7M4hAa/+nEgK8zfo0wgpXyhwoob+E1CxN55BhQNR9kLMf/U3Zk6SoCeRdXNj0ae
+	 M4TXjEfdK7kkruEVHM2E6RK48a8CeZbVLoBbsjnfDHwwI6qkYxMgcxRJhAiZSWJPlCco1
+	 86AN35l4dfpuyGieuUady5HLVMpSjCctlh5ik75sNahfdWVn1X5FUuBJjRFuOuTqK2RPY
+	 g1UoTDB92BP51HKHoJKViTcMIQJWtvuB8RBztSE2IRz/8L5YGozVOFjtjNCgRwv+uwD0S
+	 zA9mwYv8PZ5nFIjIA3aX0pSWcptv5oYebLDnKOXTdgpa1DcpI6xRyRRiLZu74IoBKGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500027;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=fVa6NAK6K0D6LbTXZ0M2kd+O7zvtyokQmihsOipi7tI=;
-	b=p4ra2FYWu07SUeh1z0gzRCFVZhZtAxw/HsU+fGPPzrG4UrMg+Y750dbG4mKKeunSE/n5
-	 q/oW12N1F11USRvt29VKfk7cMUG1/asx9fnDdhcE4VZxBB4ejFN4Ce6cHqSzBb96V7/sx
-	 6fK5YB7cW3uscPOKZXHqBxje5GKRxiNW7af/1LPUywgDLF76gSCH6Tj0LDn2UOxyU2BJf
-	 vjCAMM00rL8XjSCgG9kaWRSrT5IklnKVRhLMhdITK6Fn3GLH3hUHZWxImJH2NlXDDEwK4
-	 j6GevYbYR6WhO3W1drW75zIGtcOomOrZKMZA0FLne2lUg4J7tfP7lOhoL9ufiozLOCg==
+	bh=3dQaRD1qPJIr3aN04SMUF0bSRfmb8MdGCokJKYUJG8M=;
+	b=q+Evk+Xvv12SpbnIWynN6POSz8onV3/giYJGM9IU6wJsrdGrvRiM2k++Hjf6HLiljyQE
+	 m6VYhEqQ8leYlavMuPGk8t3kM2Wcac59OGwJawA6gyE41x6alZtjBLuplMSD/79uNCbI/
+	 GhX/ONB7XALSDxLJulryXiSUpT/nHSa8xOeQ731PUbQiwFQ7cFm1AEFxdSjNNMgkjlafq
+	 E3nxrZ1IKOlk0KJTe9lE8C7SP6zqTh0mqCLkN7RPFkaXt7ajX1oAAVkCKsoAWUQc+j2zt
+	 qVxIacFGgTa0r9TT7za/IuYYR3mDobiPENO+LE7SUPuoM9waixbkAZavb7OwbKBHO1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cqLpqY1m;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OuCz1zhR;
 	arc=none smtp.remote-ip=199.89.1.14
 Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694CD606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED73606A686
 	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 23:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 694CD606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED73606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=cqLpqY1m
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OuCz1zhR
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jyskx73b4z1XM0nk;
-	Mon, 28 Dec 2026 23:20:25 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jysky4mgfz1XM6JG;
+	Mon, 28 Dec 2026 23:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1798500016; x=1801092017; bh=fVa6N
-	AK6K0D6LbTXZ0M2kd+O7zvtyokQmihsOipi7tI=; b=cqLpqY1m7syTtKxyLRRJn
-	W0oxe4qt8BhsB0QChTLBNtT6yNkKN43nz+ktTWZbFYd8Xqisk+9ByeJ1VQO5upOa
-	1tIAYzYHyWkTTmn2+iax4r86EYzbc/hu6AvP9r+iLqnxec+iY7sJiqZNYFKWYV17
-	tXyuf78o0EdbncWBxzh0pt+5bVVDHJGka0r6iem5ISy8+DiGcz2e2yuLttFr6MoD
-	ETBw6awUBmpIlB7JZxd2q2xaD/0lV644zX9fTspTa9wy72K2LvSyPaFBKRCTCpMM
-	89B9TL4SFxeCmWcWzl1GPxh7V8gMWlUn6CCNk7VlP9BjUf7nCSs1a/pIZJH3GGYX
-	Q==
+	:received:received; s=mr01; t=1798500018; x=1801092019; bh=3dQaR
+	D1qPJIr3aN04SMUF0bSRfmb8MdGCokJKYUJG8M=; b=OuCz1zhR8hPoF+9LUNI6X
+	8dV9pcqHtQQynWd7W+xvnyHC4EeQHslitgok+9aRs1yv8+wXoTqgi8Ti2dIvlaCR
+	EqC6HQ8Swn29gBWZp+hQPNCTGWumHo9gPTzl8HQBmgR7auxnrpNTqzjAHfzayWNA
+	GmRKz45ymeYJpIagylwQ/7iIkqjvFnJcEI0IJY4dPwuZQwq5qrfvAcDBCJx+Mqz8
+	eREYEUAo3Jk+HTCcpulemQemKwjma2BZclQyTHdxF/CDwwOyQpFQqxPuPCywKF9w
+	Q2x7NfcJNIN6qHTpoejEu88Gee0N7d/fpNzhKyn4mAxLCH9iX7zScQiNRFseMM8x
+	A==
 X-Virus-Scanned: by MailRoute
 Received: from 011.lax.mailroute.net ([127.0.0.1])
  by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id BUcs08JgAO-h; Mon, 28 Dec 2026 23:20:16 +0000 (UTC)
+ id 7hKouHlS2Bn9; Mon, 28 Dec 2026 23:20:18 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jyskg3rTCz1XM6JG;
-	Mon, 28 Dec 2026 23:20:11 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jyskj0jDLz1XM0p8;
+	Mon, 28 Dec 2026 23:20:13 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: linux-block@vger.kernel.org,
@@ -67,9 +67,9 @@ Cc: linux-block@vger.kernel.org,
 	Aibing Chen <chenaibing@cmss.chinamobile.com>,
 	Wahid Khan <wahidzk0091@gmail.com>,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 5/9] nbd: Stop taking a config_refs reference per request
-Date: Mon, 28 Dec 2026 15:19:54 -0800
-Message-ID: <738a422498befee3c0c3983a9fe97e2f8db255e4.1798499051.git.bvanassche@acm.org>
+Subject: [PATCH v2 9/9] nbd: Pass MSG_MORE while more requests are queued
+Date: Mon, 28 Dec 2026 15:19:58 -0800
+Message-ID: <0796c89b8fd1a169355a691ef4f684350bcaaa39.1798499051.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <cover.1798499051.git.bvanassche@acm.org>
 References: <cover.1798499051.git.bvanassche@acm.org>
@@ -84,227 +84,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Check refcount_read(&nbd->config_refs) in nbd_queue_rq() instead of
-calling nbd_get_config_unlocked() and nbd_config_put() for every request
-in nbd_handle_cmd(), and use refcount_inc_not_zero() in
-nbd_sched_pending_work().
+Sending each request without MSG_MORE on its final buffer prevents TCP
+from coalescing consecutive queued requests into fewer segments.
 
-nbd_config_put() calls nbd_clear_sock() -> nbd_clear_que(), which
-quiesces the request queue before freeing config->socks and nbd->config.
-Any nbd_queue_rq() call that observes config_refs > 0 completes before
-blk_mq_quiesce_queue() returns, and any nbd_queue_rq() call after
-blk_mq_unquiesce_queue() observes either config_refs =3D=3D 0 or a newly
-allocated configuration. Avoiding nbd_config_put() in the request
-submission path also avoids acquiring nbd->config_lock from the send
-workqueue when request transmission is deferred to a workqueue.
+Pass MSG_MORE on the final sock_xmit() of a request when more requests
+remain queued and the worker does not need to reschedule. Check only
+cmd_list for header-only requests so reads are flushed immediately when
+only writes remain on write_list, and check both cmd_list and write_list
+after write payloads. Track whether the socket has an uncorked MSG_MORE
+send in nsock->corked and uncork if a subsequent request fails validation
+before calling sock_xmit() or if nbd_tx_work() is about to yield the CPU.
+Annotate nbd_mark_nsock_dead() with __must_hold(&nsock->tx_lock) since it
+clears nsock->corked.
 
-This patch does not affect the race between nbd_add_socket(), which
-reallocates config->socks, and I/O submitted through a partition that
-remained from an earlier connection. Holding a config_refs reference
-does not prevent that race. It exists since commit 285908f554fe ("nbd:
-remove queue freeze in nbd_add_socket").
+Uncork by calling the splice_eof() socket operation instead of
+tcp_sock_set_cork(). With kTLS, MSG_MORE keeps the TLS record open and
+tcp_sock_set_cork() does not close that record. Hence, a request could
+remain unsent if the next request fails validation. Additionally,
+tcp_sock_set_cork() would clear TCP_CORK if user space has set it.
 
-If nbd_sched_pending_work() fails because config_refs dropped to zero
-after part of a request has been sent, mark the socket dead so that no
-other request is sent after the truncated request.
-
-Use smp_wmb() instead of smp_mb__before_atomic() in
-nbd_alloc_and_init_config() because refcount_set() is not a
-read-modify-write operation, and document both readers that pair with
-this barrier.
-
+Suggested-by: Josef Bacik <josef@bacik.io>
+Link: https://lore.kernel.org/linux-block/1797494506.0dfd8ce16162@bacik.i=
+o/
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/block/nbd.c | 91 ++++++++++++++++++++++++++++++---------------
- 1 file changed, 60 insertions(+), 31 deletions(-)
+ drivers/block/nbd.c | 73 ++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 66 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index c2037f8cefc4..9b11a4317f6f 100644
+index f6e8f0b485ba..3efee1142b93 100644
 --- a/drivers/block/nbd.c
 +++ b/drivers/block/nbd.c
-@@ -631,11 +631,16 @@ static inline int was_interrupted(int result)
-  * We've already sent header or part of data payload, have no choice but
-  * to set pending and schedule it in work.
-  *
-- * And we have to return BLK_STS_OK to block core, otherwise this same
-- * request may be re-dispatched with different tag, but our header has
-- * been sent out with old tag, and this way does confuse reply handling.
-+ * The request must not be requeued, otherwise this same request may be
-+ * re-dispatched with different tag, but our header has been sent out wi=
-th
-+ * old tag, and this way does confuse reply handling.
-+ *
-+ * Returns true if nsock->work has been scheduled. Returns false if no
-+ * config_refs reference could be obtained because the device is being t=
-orn
-+ * down. In that case the caller must mark @nsock dead, since a truncate=
-d
-+ * request has been sent, and fail the request.
-  */
--static void nbd_sched_pending_work(struct nbd_device *nbd,
-+static bool nbd_sched_pending_work(struct nbd_device *nbd,
- 				   struct nbd_sock *nsock,
- 				   struct nbd_cmd *cmd, int sent)
- {
-@@ -644,11 +649,14 @@ static void nbd_sched_pending_work(struct nbd_devic=
-e *nbd,
- 	/* pending work should be scheduled only once */
- 	WARN_ON_ONCE(test_bit(NBD_CMD_PARTIAL_SEND, &cmd->flags));
+@@ -59,6 +59,7 @@ struct nbd_sock {
+ 	struct socket *sock;
+ 	struct mutex tx_lock;
+ 	bool dead;
++	bool corked;
+ 	int fallback_index;
+ 	int cookie;
+ 	spinlock_t cmd_lock;
+@@ -319,6 +320,7 @@ static int nbd_disconnected(struct nbd_config *config=
+)
 =20
-+	if (!refcount_inc_not_zero(&nbd->config_refs))
-+		return false;
+ static void nbd_mark_nsock_dead(struct nbd_device *nbd, struct nbd_sock =
+*nsock,
+ 				int notify)
++	__must_hold(&nsock->tx_lock)
+ {
+ 	if (!nsock->dead && notify && !nbd_disconnected(nbd->config)) {
+ 		struct link_dead_args *args;
+@@ -343,6 +345,7 @@ static void nbd_mark_nsock_dead(struct nbd_device *nb=
+d, struct nbd_sock *nsock,
+ 		}
+ 	}
+ 	WRITE_ONCE(nsock->dead, true);
++	WRITE_ONCE(nsock->corked, false);
+ }
+=20
+ static void nbd_apply_limits(struct queue_limits *lim, u32 flags)
+@@ -616,9 +619,52 @@ static int sock_xmit(struct nbd_device *nbd, int ind=
+ex, int send,
+ 		     struct iov_iter *iter, int msg_flags)
+ {
+ 	struct nbd_config *config =3D nbd->config;
+-	struct socket *sock =3D config->socks[index]->sock;
++	struct nbd_sock *nsock =3D config->socks[index];
++	int result;
+=20
+-	return __sock_xmit(nbd, sock, send, iter, msg_flags);
++	result =3D __sock_xmit(nbd, nsock->sock, send, iter, msg_flags);
++	if (send && result > 0)
++		WRITE_ONCE(nsock->corked, !!(msg_flags & MSG_MORE));
++	return result;
++}
 +
- 	nsock->pending =3D req;
- 	nsock->sent =3D sent;
- 	set_bit(NBD_CMD_PARTIAL_SEND, &cmd->flags);
--	refcount_inc(&nbd->config_refs);
- 	schedule_work(&nsock->work);
-+	return true;
++static bool nbd_nsock_has_more(struct nbd_sock *nsock, bool include_writ=
+es)
++{
++	bool more;
++
++	spin_lock(&nsock->cmd_lock);
++	more =3D !list_empty(&nsock->cmd_list) ||
++	       (include_writes && !list_empty(&nsock->write_list));
++	spin_unlock(&nsock->cmd_lock);
++
++	return more;
++}
++
++static int nbd_more_msg_flags(struct nbd_sock *nsock, bool include_write=
+s)
++{
++	return !need_resched() && nbd_nsock_has_more(nsock, include_writes) ?
++		MSG_MORE : 0;
++}
++
++/* Transmit the data that was held back because of MSG_MORE. */
++static void nbd_uncork_sock(struct nbd_sock *nsock)
++{
++	const struct proto_ops *ops;
++
++	lockdep_assert_held(&nsock->tx_lock);
++
++	if (!nsock->corked)
++		return;
++
++	/*
++	 * Unlike tcp_sock_set_cork(), this also closes an open kTLS record and
++	 * preserves TCP_CORK if user space has set it. AF_UNIX sockets ignore
++	 * MSG_MORE and do not implement splice_eof().
++	 */
++	ops =3D READ_ONCE(nsock->sock->ops);
++	if (ops->splice_eof)
++		ops->splice_eof(nsock->sock);
++	WRITE_ONCE(nsock->corked, false);
  }
 =20
  /*
-@@ -736,8 +744,16 @@ static blk_status_t nbd_send_cmd(struct nbd_device *=
-nbd, struct nbd_cmd *cmd,
- 			 * completely done.
- 			 */
- 			if (sent) {
--				nbd_sched_pending_work(nbd, nsock, cmd, sent);
--				return BLK_STS_OK;
-+				if (nbd_sched_pending_work(nbd, nsock, cmd,
-+							   sent))
-+					return BLK_STS_OK;
-+				/*
-+				 * Don't send anything after a truncated request.
-+				 * The device is being torn down, so don't notify
-+				 * user space that the link is dead.
-+				 */
-+				nbd_mark_nsock_dead(nbd, nsock, 0);
-+				return BLK_STS_IOERR;
- 			}
- 			nbd_requeue_cmd(cmd);
- 			return BLK_STS_OK;
-@@ -774,8 +790,11 @@ static blk_status_t nbd_send_cmd(struct nbd_device *=
-nbd, struct nbd_cmd *cmd,
- 			result =3D sock_xmit(nbd, index, 1, &from, flags, &sent);
- 			if (result < 0) {
- 				if (was_interrupted(result)) {
--					nbd_sched_pending_work(nbd, nsock, cmd, sent);
--					return BLK_STS_OK;
-+					if (nbd_sched_pending_work(nbd, nsock,
-+								   cmd, sent))
-+						return BLK_STS_OK;
-+					nbd_mark_nsock_dead(nbd, nsock, 0);
-+					return BLK_STS_IOERR;
- 				}
- 				dev_err(disk_to_dev(nbd->disk),
- 					"Send data failed (result %d)\n",
-@@ -1122,25 +1141,12 @@ static blk_status_t nbd_handle_cmd(struct nbd_cmd=
- *cmd, int index)
- {
- 	struct request *req =3D blk_mq_rq_from_pdu(cmd);
- 	struct nbd_device *nbd =3D cmd->nbd;
--	struct nbd_config *config;
-+	struct nbd_config *config =3D nbd->config;
- 	struct nbd_sock *nsock;
- 	blk_status_t ret;
+@@ -646,13 +692,13 @@ static blk_status_t nbd_send_cmd(struct nbd_device =
+*nbd, struct nbd_cmd *cmd,
 =20
- 	lockdep_assert_held(&cmd->lock);
+ 	type =3D req_to_nbd_cmd_type(req);
+ 	if (type =3D=3D U32_MAX)
+-		return BLK_STS_IOERR;
++		goto err_uncork;
 =20
--	config =3D nbd_get_config_unlocked(nbd);
--	if (!config) {
--		dev_err_ratelimited(disk_to_dev(nbd->disk),
--				    "Socks array is empty\n");
+ 	if (rq_data_dir(req) =3D=3D WRITE &&
+ 	    (config->flags & NBD_FLAG_READ_ONLY)) {
+ 		dev_err_ratelimited(disk_to_dev(nbd->disk),
+ 				    "Write on read-only\n");
 -		return BLK_STS_IOERR;
--	}
--
--	if (index >=3D config->num_connections) {
--		dev_err_ratelimited(disk_to_dev(nbd->disk),
--				    "Attempted send on invalid socket\n");
--		nbd_config_put(nbd);
--		return BLK_STS_IOERR;
--	}
- 	cmd->status =3D BLK_STS_OK;
- again:
- 	nsock =3D config->socks[index];
-@@ -1161,7 +1167,6 @@ static blk_status_t nbd_handle_cmd(struct nbd_cmd *=
-cmd, int index)
- 			 * and instead just error out.
- 			 */
- 			sock_shutdown(nbd);
--			nbd_config_put(nbd);
- 			return BLK_STS_IOERR;
- 		}
- 		goto again;
-@@ -1181,7 +1186,6 @@ static blk_status_t nbd_handle_cmd(struct nbd_cmd *=
-cmd, int index)
- 	ret =3D nbd_send_cmd(nbd, cmd, index);
- out:
- 	mutex_unlock(&nsock->tx_lock);
--	nbd_config_put(nbd);
- 	return ret;
++		goto err_uncork;
+ 	}
+=20
+ 	if (req->cmd_flags & REQ_FUA)
+@@ -678,14 +724,15 @@ static blk_status_t nbd_send_cmd(struct nbd_device =
+*nbd, struct nbd_cmd *cmd,
+ 		req, nbdcmd_to_ascii(type),
+ 		(unsigned long long)blk_rq_pos(req) << 9, blk_rq_bytes(req));
+ 	result =3D sock_xmit(nbd, index, 1, &from,
+-			(type =3D=3D NBD_CMD_WRITE) ? MSG_MORE : 0);
++			   (type =3D=3D NBD_CMD_WRITE && blk_rq_bytes(req)) ?
++			   MSG_MORE : nbd_more_msg_flags(nsock, false));
+ 	trace_nbd_header_sent(req, handle);
+ 	if (result < 0) {
+ 		dev_err_ratelimited(disk_to_dev(nbd->disk),
+ 			"Send control failed (result %d)\n", result);
+ 		goto requeue;
+ 	}
+-	if (type !=3D NBD_CMD_WRITE)
++	if (type !=3D NBD_CMD_WRITE || !blk_rq_bytes(req))
+ 		goto out;
+=20
+ 	bio =3D req->bio;
+@@ -696,7 +743,8 @@ static blk_status_t nbd_send_cmd(struct nbd_device *n=
+bd, struct nbd_cmd *cmd,
+=20
+ 		bio_for_each_segment(bvec, bio, iter) {
+ 			bool is_last =3D !next && bio_iter_last(bvec, iter);
+-			int flags =3D is_last ? 0 : MSG_MORE;
++			int flags =3D is_last ?
++				nbd_more_msg_flags(nsock, true) : MSG_MORE;
+=20
+ 			dev_dbg(nbd_to_dev(nbd), "request %p: sending %d bytes data\n",
+ 				req, bvec.bv_len);
+@@ -731,6 +779,10 @@ static blk_status_t nbd_send_cmd(struct nbd_device *=
+nbd, struct nbd_cmd *cmd,
+ 	nbd_mark_nsock_dead(nbd, nsock, 1);
+ 	nbd_requeue_cmd(cmd);
+ 	return BLK_STS_OK;
++
++err_uncork:
++	nbd_uncork_sock(nsock);
++	return BLK_STS_IOERR;
  }
 =20
-@@ -1189,8 +1193,32 @@ static blk_status_t nbd_queue_rq(struct blk_mq_hw_=
-ctx *hctx,
- 			const struct blk_mq_queue_data *bd)
- {
- 	struct nbd_cmd *cmd =3D blk_mq_rq_to_pdu(bd->rq);
-+	struct nbd_device *nbd =3D cmd->nbd;
-+	struct nbd_config *config;
-+	unsigned int index =3D hctx->queue_num;
- 	blk_status_t ret;
+ static int nbd_read_reply(struct nbd_device *nbd, struct socket *sock,
+@@ -1109,6 +1161,12 @@ static void nbd_tx_work(struct work_struct *work)
+ 			blk_mq_complete_request(req);
 =20
-+	/*
-+	 * No config_refs reference is held here. nbd_config_put() does not
-+	 * free nbd->config and config->socks while this function is running
-+	 * because it calls nbd_clear_que(), which quiesces the request queue,
-+	 * before freeing them.
-+	 */
-+	if (!refcount_read(&nbd->config_refs)) {
-+		dev_err_ratelimited(disk_to_dev(nbd->disk),
-+				    "Socks array is empty\n");
-+		return BLK_STS_IOERR;
-+	}
-+	/* Pairs with smp_wmb() in nbd_alloc_and_init_config(). */
-+	smp_rmb();
-+	config =3D READ_ONCE(nbd->config);
+ 		stop =3D need_resched() || ktime_get_ns() >=3D deadline;
++		if (stop && READ_ONCE(nsock->corked)) {
++			mutex_lock(&nsock->tx_lock);
++			nbd_uncork_sock(nsock);
++			mutex_unlock(&nsock->tx_lock);
++		}
 +
-+	if (index >=3D config->num_connections) {
-+		dev_err_ratelimited(disk_to_dev(nbd->disk),
-+				    "Attempted send on invalid socket\n");
-+		return BLK_STS_IOERR;
-+	}
-+
- 	/*
- 	 * Since we look at the bio's to send the request over the network we
- 	 * need to make sure the completion work doesn't mark this request done
-@@ -1208,7 +1236,7 @@ static blk_status_t nbd_queue_rq(struct blk_mq_hw_c=
-tx *hctx,
- 	 * this case we need to return that we are busy, otherwise error out as
- 	 * appropriate.
- 	 */
--	ret =3D nbd_handle_cmd(cmd, hctx->queue_num);
-+	ret =3D nbd_handle_cmd(cmd, index);
- 	mutex_unlock(&cmd->lock);
-=20
- 	return ret;
-@@ -1758,12 +1786,13 @@ static int nbd_alloc_and_init_config(struct nbd_d=
-evice *nbd)
-=20
- 	nbd->config =3D config;
- 	/*
--	 * Order refcount_set(&nbd->config_refs, 1) and nbd->config assignment,
--	 * its pair is the barrier in nbd_get_config_unlocked().
--	 * So nbd_get_config_unlocked() won't see nbd->config as null after
--	 * refcount_inc_not_zero() succeed.
-+	 * Order the nbd->config assignment before refcount_set(), such that
-+	 * readers that observe a non-zero config_refs also observe the new
-+	 * nbd->config value. Pairs with the barrier after
-+	 * refcount_inc_not_zero() in nbd_get_config_unlocked() and with the
-+	 * smp_rmb() in nbd_queue_rq().
- 	 */
--	smp_mb__before_atomic();
-+	smp_wmb(); /* Pairs with smp_rmb() and smp_mb__after_atomic(). */
- 	refcount_set(&nbd->config_refs, 1);
-=20
- 	return 0;
+ 		spin_lock(&nsock->cmd_lock);
+ 		if (stop) {
+ 			/* Let other tasks and work items run on this CPU. */
+@@ -1308,6 +1366,7 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_de=
+vice *nbd, unsigned long arg)
+ 		nsock->fallback_index =3D -1;
+ 		nsock->sock =3D sock;
+ 		WRITE_ONCE(nsock->dead, false);
++		WRITE_ONCE(nsock->corked, false);
+ 		INIT_WORK(&args->work, recv_work);
+ 		args->index =3D i;
+ 		args->nbd =3D nbd;
