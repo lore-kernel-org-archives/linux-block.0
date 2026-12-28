@@ -1,47 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435309;
-	b=qeAUGoSNsuz6ZbQfRU/jjyeU6jrefS97dCDXlNBs2m5ISMy/L1UqHvcFsS0I6ByMp+Aj
-	 kc/e8ljCE+kITPw+OfeNdUipWR4em/NdYIaiNZYQMlE9M+7ZYzYAvRBTGKkqH0RXXwI92
-	 VgeKMIdev8Gukh+/MzzDtNZriIdliqLfG3VsQvnwgE29XqC/r9teXCn6PFGht4NEBFXh3
-	 g0GJ5VTW+x0SX0QnLNsZ03XW7R/snmBzjT0DPgNDtRA54/GuLa1ES6BmFRlpm6/fKiMXH
-	 WaMV1k5rwZUSom5UrNOfCQ6ZNHIi4NXCO5NqHiO/SN4WxXLpMX+r2ziAwPxzDjSbjFA==
+	t=1798437794;
+	b=DQV1uBJg9lTrK5RG3dZNx5lVchcxMk1z62kRFcsQng8hl7kmul6NKfSVjWXlptlNkuWk
+	 9tS5L4LVjO/ouB6VSt/NtPK4bCTvpgfijPRL8TMt/SFFTu4NBWh2qYPAX+53duTRvB+71
+	 MoPyls4Sy1k3qHnRTPEuE2i+UoL2uLQrfoaznsMIINIFi44B8lnMieLSwRsWk5DMBlMNv
+	 Y9bNozpDoI91SuzCc17cz/geSVIB5f2cNuI7xMjLG4Z1xw705vlWlfkE6eeVeQwKT/mJh
+	 HXKxZhR7ZmVy5NLjGGSwU+ReVu1v+8cWosOv5uQT316yBuv8Tio5BgAVBvkFHUNPDLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435309;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=1sqbKTHQcz4X5a0Sz20pEslg6a0M+ctTqcIr9pCPOKA=;
-	b=iC9kOK/CfkyNPVhFgt3UJODUEMvd0+J1On8ZCOI0hr+bIhFEBmYqVjVyqNUql6Je4k0J
-	 mnhwdhxXj8YVWAXft2vtJ9usyTokXx4TyUIZV1RWYvnDPQLqZHrWMfkp8lmnd+925iSd8
-	 QGE1AkNvSFWsWYPArPNuQxgwv6x9ZwtFPRvJ20nBVcGwslCpo89p9Rs2XNQe8UexZpkdk
-	 FK/vkzFFR4hM0HmmCY+1ue/3YO7KhOHgXE/qdbITuambb+hmfmyQvCxtmRw74W7cHseMe
-	 ZzfIrULTD/hkcUci1YILZeX8TSusfYz/wv35MOJknRiUqHP1qubKcZkKnu9Q/BtBDBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437794;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AsqPvujxqL0lziKJmR7ZDOeOD9tEWEPLMfTeEb09bmk=;
+	b=1y9KO7KETill041s8miwBYkIh1AwJfoQ65w8Y4LE0dDcgWR4vYU0dxm9xAFB40PizS2o
+	 XZizI3+ovdmoXfN+Y1A304XZBGIZWziO+ttDcB2z9fJ+iNgH80DZp10/YluLTtG0tojXK
+	 NvAW0mdWOlE46aSp8qUc7W7cS0cMYPdjG58jRVkB9LrRATCGC+wCdpZbOJZJj6dL2U4ai
+	 F2QZWfBlf/GsZpxW4iXEwcN9ePUFcz/nH9DzRclCuYkHt4HOltZUDVZfGVabc/xRQcScu
+	 ZNkHcfOeElLquZuc4DP5sgJUISpmcqsZqMzY6wHhtfsjtU+6Z+Cr6A4THpYHR2jSjzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDB19606A31F;
-	Mon, 28 Dec 2026 05:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB19606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
- (Coremail) ; Mon, 28 Dec 2026 13:21:40 +0800 (GMT+08:00)
-Date: Mon, 28 Dec 2026 13:21:40 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: axboe@kernel.dk
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] null_blk: KASAN slab-use-after-free in bw_timer when
- null_add_dev() fails
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.77
+Received: from out28-77.mail.aliyun.com (out28-77.mail.aliyun.com [115.124.28.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1FF606A31F;
+	Mon, 28 Dec 2026 06:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1FF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08576126|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0128372-6.90939e-05-0.987094;FP=12963282422314159673|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=chenliming@kaihong.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kXZBMXm_1798437782;
+Received: from ubuntu.example.org(mailfrom:chenliming@kaihong.com fp:SMTPD_---.kXZBMXm_1798437782 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 14:03:03 +0800
+From: chenliming <chenliming@kaihong.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Damien Le Moal <dlemoal@kernel.org>
+Cc: linux-block@vger.kernel.org,
+	stable@vger.kernel.org,
+	john.g.garry@linux.dev,
+	Chen Liming <chenliming@kaihong.com>
+Subject: [PATCH v2] null_blk: reject invalid blocksize in configfs
+Date: Mon, 28 Dec 2026 06:02:17 +0000
+Message-Id: <20261228060218.1944307-1-chenliming@kaihong.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225103813.1913953-1-chenliming@kaihong.com>
+References: <20261225103813.1913953-1-chenliming@kaihong.com> <8f7d5ad6-4c52-43e1-b7a6-50faa1d1eaa7@kernel.dk>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,90 +56,32 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <11d3d32b.11b3d.1a2bb18e55b.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygDXe8rk8TFroj2mAA--.19687W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcOAmsvqFo1agADsg
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Transfer-Encoding: 8bit
 
-IEhpLAoKICAgIEkgYW0gcmVwb3J0aW5nIGEgS0FTQU4gc2xhYi11c2UtYWZ0ZXItZnJlZSBhbmQg
-ZmF0YWwgaW50ZXJydXB0LWNvbnRleHQKICAgIGtlcm5lbCBwYW5pYyByZXByb2R1Y2VkIG9uIExp
-bnV4IDcuMy4xIGluIGRyaXZlcnMvYmxvY2svbnVsbF9ibGsvbWFpbi5jLgogICAgV2hlbiBhIG51
-bGxfYmxrIGRldmljZSBpcyBjb25maWd1cmVkIHZpYSBjb25maWdmcyB3aXRoIGBtYnBzID4gMGAg
-YW5kCiAgICBgbnVsbF9hZGRfZGV2KClgIGZhaWxzIGFmdGVyIGBudWxsYl9zZXR1cF9id3RpbWVy
-KClgIGhhcyBhcm1lZAogICAgYG51bGxiLT5id190aW1lcmAgKGZvciBleGFtcGxlLCBgYWRkX2Rp
-c2soKWAgZmFpbGluZyB3aXRoIGAtRUVYSVNUYCwgb3IKICAgIGBudWxsX3JlZ2lzdGVyX3pvbmVk
-X2RldigpYCAvIGBpZGFfYWxsb2MoKWAgZmFpbGluZyksIGBudWxsX2FkZF9kZXYoKWAKICAgIGZy
-ZWVzIGBzdHJ1Y3QgbnVsbGJgIHdpdGhvdXQgY2FuY2VsaW5nIGBudWxsYi0+YndfdGltZXJgLgoK
-ICAgIEFuYWx5c2lzOgogICAgSW4gYGRyaXZlcnMvYmxvY2svbnVsbF9ibGsvbWFpbi5jYDoKCiAg
-ICAgICAgMjAyNDogICBpZiAoZGV2LT5tYnBzKSB7CiAgICAgICAgMjAyNTogICAgICAgc2V0X2Jp
-dChOVUxMQl9ERVZfRkxfVEhST1RUTEVELCAmZGV2LT5mbGFncyk7CiAgICAgICAgMjAyNjogICAg
-ICAgbnVsbGJfc2V0dXBfYnd0aW1lcihudWxsYik7CiAgICAgICAgMjAyNzogICB9CgogICAgYG51
-bGxiX3NldHVwX2J3dGltZXIoKWAgY2FsbHMgYGhydGltZXJfc2V0dXAoKWAgYW5kIGBocnRpbWVy
-X3N0YXJ0KClgIG9uCiAgICBgJm51bGxiLT5id190aW1lcmAgKGxpbmUgMTQ5OCkuIEltbWVkaWF0
-ZWx5IGFmdGVyd2FyZCwgYG51bGxfYWRkX2RldigpYAogICAgY2FsbHMgYGlkYV9hbGxvYygpYCAo
-bGluZSAyMDMxKSwgYG51bGxfcmVnaXN0ZXJfem9uZWRfZGV2KClgIChsaW5lIDIwNTYpLAogICAg
-YW5kIGBhZGRfZGlzayhudWxsYi0+ZGlzaylgIChsaW5lIDIwNjEpLiBJZiBhbnkgb2YgdGhlc2Ug
-ZmFpbCwgZXhlY3V0aW9uCiAgICBqdW1wcyB0byBgb3V0X2lkYV9mcmVlYCBvciBgb3V0X2NsZWFu
-dXBfZGlza2AgKGxpbmVzIDIwNzAtMjA4NCk6CgogICAgICAgIG91dF9pZGFfZnJlZToKICAgICAg
-ICAgICAgaWRhX2ZyZWUoJm51bGxiX2luZGV4ZXMsIG51bGxiLT5pbmRleCk7CiAgICAgICAgb3V0
-X2NsZWFudXBfZGlzazoKICAgICAgICAgICAgcHV0X2Rpc2sobnVsbGItPmRpc2spOwogICAgICAg
-IC4uLgogICAgICAgIG91dF9mcmVlX251bGxiOgogICAgICAgICAgICBrZnJlZShudWxsYik7CiAg
-ICAgICAgICAgIGRldi0+bnVsbGIgPSBOVUxMOwoKICAgIFVubGlrZSBgbnVsbF9kZWxfZGV2KClg
-IChsaW5lIDE3ODEtMTc4MiksIHRoZSBlcnJvciB1bndpbmQgcGF0aCBuZXZlcgogICAgY2FsbHMg
-YGhydGltZXJfY2FuY2VsKCZudWxsYi0+YndfdGltZXIpYCBhbmQgbmV2ZXIgY2xlYXJzCiAgICBg
-TlVMTEJfREVWX0ZMX1RIUk9UVExFRGAuIEJlY2F1c2UgYG51bGxiLT5id190aW1lcmAgcmVtYWlu
-cyBlbnF1ZXVlZCBvbgogICAgdGhlIENQVSdzIGhydGltZXIgcmJ0cmVlIGFmdGVyIGBrZnJlZShu
-dWxsYilgLCBzdWJzZXF1ZW50IGhydGltZXIKICAgIG9wZXJhdGlvbnMgKGByYl9lcmFzZWAgLyBg
-X19yZW1vdmVfaHJ0aW1lcmAgLyBgX19ocnRpbWVyX3N0YXJ0X3JhbmdlX25zYCkKICAgIGFuZCB0
-aW1lciBleHBpcmF0aW9uIChgbnVsbGJfYnd0aW1lcl9mbmApIGRlcmVmZXJlbmNlIGZyZWVkIG1l
-bW9yeSwKICAgIHJlbGlhYmx5IHRyaWdnZXJpbmcgS0FTQU4gc2xhYi11c2UtYWZ0ZXItZnJlZSBh
-bmQgYSBmYXRhbCBleGNlcHRpb24gaW4KICAgIGludGVycnVwdCBjb250ZXh0LgoKICAgIFJlcHJv
-ZHVjdGlvbiAoMy8zIGRldGVybWluaXN0aWMsIDAvMSBvbiBjb250cm9sKToKICAgIDEuIENyZWF0
-ZSBhIGNvbmZpZ2ZzIGRpcmVjdG9yeSB1bmRlciBgL3N5cy9rZXJuZWwvY29uZmlnL251bGxiL2Ag
-cmV1c2luZwogICAgICAgYW4gZXhpc3RpbmcgYmxvY2sgZGV2aWNlIG5hbWUgKGUuZy4sIGBsb29w
-MGApIHNvIGBhZGRfZGlzaygpYCByZXR1cm5zCiAgICAgICBgLUVFWElTVGAuCiAgICAyLiBXcml0
-ZSBgMWAgdG8gYG1icHNgIGFuZCBgMWAgdG8gYHBvd2VyYC4KICAgIDMuIFdpdGhpbiB+MSBzZWNv
-bmQgKGBUSU1FUl9JTlRFUlZBTGApLCBLQVNBTiByZXBvcnRzIGEgc2xhYi11c2UtYWZ0ZXItZnJl
-ZQogICAgICAgb24gdGhlIGZyZWVkIGBzdHJ1Y3QgbnVsbGJgIG9iamVjdCAob2Zmc2V0IDMwNCBp
-biBga21hbGxvYy01MTJgKSwKICAgICAgIGZvbGxvd2VkIGJ5IGBudWxsYl9id3RpbWVyX2ZuKClg
-IGNyYXNoaW5nIGluIGludGVycnVwdCBjb250ZXh0LgoKICAgIEFzIGEgY29udHJvbCBvbiB0aGUg
-c2FtZSBrZXJuZWwsIHJ1bm5pbmcgdGhlIGV4YWN0IHNhbWUgc3RlcHMgd2l0aAogICAgYG1icHM9
-MGAgcmV0dXJucyBgLUVFWElTVGAgY2xlYW5seSB3aXRoIG5vIEtBU0FOIHJlcG9ydCBvciBjcmFz
-aC4KCiAgICBTdWdnZXN0ZWQgZml4OgogICAgQ2FuY2VsIGBudWxsYi0+YndfdGltZXJgIGFuZCBj
-bGVhciBgTlVMTEJfREVWX0ZMX1RIUk9UVExFRGAgaW4KICAgIGBvdXRfY2xlYW51cF9kaXNrOmAg
-YmVmb3JlIGBwdXRfZGlzayhudWxsYi0+ZGlzaylgIGFuZCBga2ZyZWUobnVsbGIpYDoKCiAgICAg
-ICAgb3V0X2NsZWFudXBfZGlzazoKICAgICAgICAgICAgaWYgKHRlc3RfYW5kX2NsZWFyX2JpdChO
-VUxMQl9ERVZfRkxfVEhST1RUTEVELCAmZGV2LT5mbGFncykpCiAgICAgICAgICAgICAgICBocnRp
-bWVyX2NhbmNlbCgmbnVsbGItPmJ3X3RpbWVyKTsKICAgICAgICAgICAgcHV0X2Rpc2sobnVsbGIt
-PmRpc2spOwoKICAgIFRoaXMgY2FuIGJlIHJlcHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDog
-NzlhOTA3NjA5ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQogICAgZ2l0IHRyZWU6IHN0
-YWJsZS9saW51eCAodGFnIHY3LjMuMSkKICAgIGtlcm5lbCB2ZXJzaW9uOiA3LjMuMS1jZnV6ei1k
-ZWJ1Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FOKQogICAgcmVwb3J0
-OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvUEZjd3pCUWUKICAgIGNvbnNvbGUgb3V0cHV0OiBo
-dHRwczovL3Bhc3RlYmluLmNvbS9yYXcvdWEzaEY1WTgKICAgIGtlcm5lbCBjb25maWc6IGh0dHBz
-Oi8vcGFzdGViaW4uY29tL3Jhdy80WjF4SkdRNwogICAgQyByZXByb2R1Y2VyOiBodHRwczovL3Bh
-c3RlYmluLmNvbS9yYXcvMUh5MGkwOUwKCiAgICBbICAgMTIuNjg4OTQxXSBCVUc6IEtBU0FOOiBz
-bGFiLXVzZS1hZnRlci1mcmVlIGluIHJiX2VyYXNlKzB4MTY5Yi8weDE3MjAKICAgIFsgICAxMi42
-ODg5OThdIFJlYWQgb2Ygc2l6ZSA4IGF0IGFkZHIgZmZmZjg4ODAxNzExYTkzMCBieSB0YXNrIHBy
-L3R0eVMwLzMxCiAgICBbICAgMTIuNjg5MDQzXSBDUFU6IDAgVUlEOiAwIFBJRDogMzEgQ29tbTog
-cHIvdHR5UzAgTm90IHRhaW50ZWQgNy4zLjEtY2Z1enotZGVidWdsaXN0ICMyIFBSRUVNUFQobGF6
-eSkKICAgIFsgICAxMi42ODkxMTddIENhbGwgVHJhY2U6CiAgICBbICAgMTIuNjg5MTI5XSAgPElS
-UT4KICAgIFsgICAxMi42ODkxNDJdICBkdW1wX3N0YWNrX2x2bCsweGFiLzB4ZTAKICAgIFsgICAx
-Mi42ODkyMThdICBwcmludF9yZXBvcnQrMHgxMGQvMHg1ZDAKICAgIFsgICAxMi42ODkzMzFdICBr
-YXNhbl9yZXBvcnQrMHg5Ni8weGQwCiAgICBbICAgMTIuNjg5NDEzXSAgcmJfZXJhc2UrMHgxNjli
-LzB4MTcyMAogICAgWyAgIDEyLjY4OTQ2MV0gIHJiX2VyYXNlX2xpbmtlZCsweGM3LzB4MTkwCiAg
-ICBbICAgMTIuNjg5NTA5XSAgX19yZW1vdmVfaHJ0aW1lcisweGRmLzB4MzgwCiAgICBbICAgMTIu
-Njg5NTQ4XSAgX19ocnRpbWVyX3J1bl9xdWV1ZXMrMHgyNTYvMHg2ODAKICAgIFsgICAxMi42ODk1
-OTJdICBocnRpbWVyX2ludGVycnVwdCsweDM0YS8weDZmMAogICAgWyAgIDEyLjY4OTcyNV0gIDwv
-SVJRPgogICAgWyAgIDEyLjY5MTE5N10gQWxsb2NhdGVkIGJ5IHRhc2sgMjI0OgogICAgWyAgIDEy
-LjY5MTQzMV0gIG51bGxfYWRkX2RldisweDU2OC8weDFlMzAKICAgIFsgICAxMi42OTE0NjhdICBu
-dWxsYl9kZXZpY2VfcG93ZXJfc3RvcmUrMHgyOGYvMHgzNDAKICAgIFsgICAxMi42OTE1MTBdICBj
-b25maWdmc193cml0ZV9pdGVyKzB4MmNlLzB4NDkwCiAgICBbICAgMTIuNjkxNzY1XSBGcmVlZCBi
-eSB0YXNrIDIyNDoKICAgIFsgICAxMi42OTE5OTRdICBrZnJlZSsweDFlMC8weDQyMAogICAgWyAg
-IDEyLjY5MjAyMV0gIG51bGxfYWRkX2RldisweDEzNzYvMHgxZTMwCiAgICBbICAgMTIuNjkyMDU4
-XSAgbnVsbGJfZGV2aWNlX3Bvd2VyX3N0b3JlKzB4MjhmLzB4MzQwCiAgICBbICAgMTIuNjkyMTAw
-XSAgY29uZmlnZnNfd3JpdGVfaXRlcisweDJjZS8weDQ5MAoKICAgIEJlc3QgcmVnYXJkcywKICAg
-IGxpbmdjaGVuIEtvbmc=
+From: Chen Liming <chenliming@kaihong.com>
+
+Hi Jens, Damien,
+
+Thanks for the reviews on v1.
+
+Changes in v2:
+
+- Drop all null_init() changes from v1.  Module parameter bs matches
+  upstream again: no silent default to SECTOR_SIZE and no change to the
+  existing bs > PAGE_SIZE handling.
+
+- Keep the configfs fix in null_validate_conf(): reject invalid blocksize
+  with blk_validate_block_size() and return -EINVAL before add_disk(),
+  consistent with the debugfs behaviour.
+
+- Shorten the commit message; remove the long QEMU narrative from the
+  main description.
+
+Tested on QEMU/x86_64 (CONFIG_BLK_DEV_NULL_BLK=y, configfs): with
+memory_backed=1, blocksize=0 and power=1 fails with EINVAL and prints
+"invalid block size value"; blocksize=512, power=1, and dd bs=512 count=1
+succeed.
+
+No Reviewed-by tags on this resend yet.
+
+Chen Liming
