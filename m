@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438283;
-	b=RVKzUmE1z5WpAsZ0hAK5Gu2liiPByIhIFK35hwc1XWhT7vlpSD55Svlh6mWaobnYYn5R
-	 vhq9kBKjO5gGB+9Wora9MnPs/Dh6hp+Nb/jPNCeLxKspYVHiOpoo4bvfAhGqidwqRCuKg
-	 m5/YeRYzCGgWUW2g6txqVunzslShDHMN3bmmcK9QWD2fyox+o+T55Aze35cGqGkrXf3Qr
-	 DmJBUuRK3enKtb/RAjUlauuTCP3NQKW0t3n4gES346pDxcXSZtA/SY40kEUew8hepnXuu
-	 MmFa/QdMOawMdl7n4cMI+zjAthypwksUmVJiH2fwl9roy4DxY7lKJswC+CBBzibuRLw==
+	t=1798438285;
+	b=CqYDVb5LyNFgDnPLQ2t6yvalNsgJNIwM3H8Ke/vogHD6wM864a+2s2jDMlPeyecEJTW0
+	 JZrbP3EMirbNFcizf2QVOKnPwxRaNcVWhSH7JL8bbgerHw6LoGkYSf++zqJd5EAyQNQ3d
+	 q7iyQi0NdZm8PZX3/2shJKz50auGGiVCUDAGq8CrM7QxGLM9dTX8S/Dif0AkIANkpBz+d
+	 sUqfa8WVA2kn47hbxp6kaog3pwA6xQ7JsGugemZY00Fj52YjqPOtekTKP2MKVICfHcsfe
+	 FBF6dzFNLbvn+4shi+19gIte5yfPqyz4db8xWx0sJhzn2tXXTKjr+8qA4YxTAzxJATg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438285;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AsqPvujxqL0lziKJmR7ZDOeOD9tEWEPLMfTeEb09bmk=;
-	b=JjHG0iKBbgk+QnlicBYceOPko7ug6LmZ+2cWanOQAEUHNzVEQK8BqoiGOns2FhFqRAYZ
-	 s/yyyU05Gd5VAV0Me1VK4PicciTx/gaRdLVPMNXZrSQZWkln1HxjlYcjn/ihOvXH37kIy
-	 J+LB7M9+CZFc6DcGjtNU0fQw+mgYKDzh8MwOa6hf2sOHlL5Mwe8MmnAVtVmQoM3PiySJl
-	 Ag6tFaX8LAYuQ4+JPguf0m9llpaa8tK1jmcGrtnpZm6RV28hj+KGTTKWrD0rZ3HtN5r2P
-	 4pBxAxlc/dwkPVTzeUhpqonPB9n5cuyFj//ggyxlM5GlrOTte5wb3c4zFWA4Uk6gJ2w==
+	bh=6prUUZwk6LzLqc6iF34NmUBIO1SzocG/bvYARdaA44k=;
+	b=Iw9nhJtt8No4B/IoX7P9JelV4f57hR2tpDa+MVKtABHenykE9kWatAj2lU3t1y1lQ3Et
+	 d62QHjOGb4wWLRMx4+wzDFBTfyxzUISBT7CizynaRRLV6J137tsHbvsNOICGsaleM1w7W
+	 Yl7MOPax1wRzAHmC0duLIRaHlCZybPuFIACiQ8OjsuNSHs8aJ9EPMrgL7U7A0KgMBc30c
+	 zqb5vCbUF9h2+lV2wp8LL3JEZ/sLsmIgaJlnj/I8j+GIERhYeyS+gzVoNvfc0I6cQDA26
+	 BMsPw+7IiLyEHGJ0JqsM93pLeFlWSSehyv6DJASVxzGtNCTwmDnDA6xKBWGtY92zhsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kaihong.com;
 	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	arc=none smtp.remote-ip=115.124.28.51
+Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8393D606A31F;
-	Mon, 28 Dec 2026 06:11:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8393D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B111606A68B;
+	Mon, 28 Dec 2026 06:11:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B111606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08576126|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0128372-6.90939e-05-0.987094;FP=12963282422314159673|1|1|4|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=chenliming@kaihong.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kXZhPRn_1798438270;
-Received: from ubuntu.example.org(mailfrom:chenliming@kaihong.com fp:SMTPD_---.kXZhPRn_1798438270 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07921319|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00206244-0.000837616-0.9971;FP=2688618304085143056|1|1|4|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=chenliming@kaihong.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kXZhPSa_1798438271;
+Received: from ubuntu.example.org(mailfrom:chenliming@kaihong.com fp:SMTPD_---.kXZhPSa_1798438271 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 14:11:11 +0800
+          Mon, 28 Dec 2026 14:11:14 +0800
 From: chenliming <chenliming@kaihong.com>
 To: Jens Axboe <axboe@kernel.dk>,
 	Damien Le Moal <dlemoal@kernel.org>
@@ -41,11 +41,12 @@ Cc: linux-block@vger.kernel.org,
 	stable@vger.kernel.org,
 	Chen Liming <chenliming@kaihong.com>
 Subject: [PATCH v2] null_blk: reject invalid blocksize in configfs
-Date: Mon, 28 Dec 2026 06:10:37 +0000
-Message-Id: <20261228061038.1944650-1-chenliming@kaihong.com>
+Date: Mon, 28 Dec 2026 06:10:38 +0000
+Message-Id: <20261228061038.1944650-2-chenliming@kaihong.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225103813.1913953-1-chenliming@kaihong.com>
+In-Reply-To: <20261228061038.1944650-1-chenliming@kaihong.com>
 References: <20261225103813.1913953-1-chenliming@kaihong.com> <8f7d5ad6-4c52-43e1-b7a6-50faa1d1eaa7@kernel.dk>
+ <20261228061038.1944650-1-chenliming@kaihong.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,28 +60,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Chen Liming <chenliming@kaihong.com>
 
-Hi Jens, Damien,
+null_validate_conf() never validated dev->blocksize.  configfs accepts
+any unsigned value, including 0.  With memory_backed enabled, powering
+on such a device can spin forever in copy_from_nullb() or
+null_handle_discard(): the block layer may present logical_block_size as
+512 when the limit is zero, but the driver still uses dev->blocksize in
+min3()/min_t() progress calculations, so a step size of 0 never advances
+the loop while nullb->lock is held with interrupts disabled.
 
-Thanks for the reviews on v1.
+Reject invalid values with blk_validate_block_size() in
+null_validate_conf() so power-on fails before add_disk(), consistent with
+the debugfs behaviour.
 
-Changes in v2:
+Fixes: addc3a68de85 ("null_blk: Don't bother validating blocksize")
+Cc: stable@vger.kernel.org
+Tested-by: Chen Liming <chenliming@kaihong.com>
+Signed-off-by: Chen Liming <chenliming@kaihong.com>
+---
+ drivers/block/null_blk/main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-- Drop all null_init() changes from v1.  Module parameter bs matches
-  upstream again: no silent default to SECTOR_SIZE and no change to the
-  existing bs > PAGE_SIZE handling.
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d3eef8d3bc46..9e2e46d57200 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1932,6 +1932,11 @@ static int null_validate_conf(struct nullb_device *dev)
+ 		return -EINVAL;
+ 	}
+ 
++	if (blk_validate_block_size(dev->blocksize)) {
++		pr_err("invalid block size value\n");
++		return -EINVAL;
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.34.1
 
-- Keep the configfs fix in null_validate_conf(): reject invalid blocksize
-  with blk_validate_block_size() and return -EINVAL before add_disk(),
-  consistent with the debugfs behaviour.
-
-- Shorten the commit message; remove the long QEMU narrative from the
-  main description.
-
-Tested on QEMU/x86_64 (CONFIG_BLK_DEV_NULL_BLK=y, configfs): with
-memory_backed=1, blocksize=0 and power=1 fails with EINVAL and prints
-"invalid block size value"; blocksize=512, power=1, and dd bs=512 count=1
-succeed.
-
-No Reviewed-by tags on this resend yet.
-
-Chen Liming
