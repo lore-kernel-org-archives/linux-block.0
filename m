@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466948;
-	b=Bh5S0F2qiIWtec1h8d6uu6amqg13d9C9V6f3nRRBG9fjqd7CMLbfst4NYP8xnaEpHldP
-	 Zcl8yEojmfCpcfAw0oJXdt921EBzxG6FPDcxfjxCtUrnz4GyxFFQF/Rv/FKfAT7fP7eQz
-	 YfQswKVyKYQVC0waFbcm84/ereAopm5gmfiL0L62K8BtF5zi/8TNBKw0AP2UVgyQSmDYz
-	 OuW77saV8Z1DWgQ+m+pkSrLaSjqJReVcwJh+Yo32tU8fdn1B31I04BK7TTfgXGk+inPU3
-	 huIlLME2ykyi4HJ8foLyiYZNuHWUe5mQ++YHCGE7nB3UvAzO+dAAQlaXbEYsF/Ec5lw==
+	t=1798466949;
+	b=wPDc0FX980ResMfr1YhgOaHj525LUaQUvc9brUutFNkG1t3wTnmgtffUkh+AlQ7rPb0W
+	 p/wcbMdDYRiAC6MW6vFVrehvDgH0vW2ZU/WMn8TtlR0DghtkSVSL62jmkN0SmWqGagx96
+	 BwJ6H05NtM1g+TtdcFNvVsZA6VKZ5qVXhAgSW1yrzRbNfrKz/pAwIV1RIfcf8cTnsV7Nk
+	 wjngTKCm7OjoUoOsI3gIEHU+CXAtdLj3jueWtbVMoUpMtSJ3mplApeuXDQSOiJwACkELf
+	 hmEVmXE6UfRghkCY6xO9QXkpMdLpFLxXDfulJrmV1Wys5tku+7JlvFwmn+m23nQxnFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466949;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
 	 X-CM-SenderInfo;
-	bh=tjShY6sxgeMk8JPCjx2b0v78ka5QOis0i32KKpuQvq8=;
-	b=SMDXU3lOL6ZnfN3OWbPmSdb2R8pXUSAlMacOe4a1OxFbDbaqNScG82QJGUIMmBsxnKlm
-	 JU7K/87i3mbuLhPo652DWp4pxanI54URyZ3V5xhz5gPcYGovndnmH6YvO0/Ctc59F1+Zv
-	 WBBxROwIMeg21TQT8MiEo/pzLguGkzGhaVgJtp8SBzZM/ydkAR7P7q0mjRr3O48LnyeoR
-	 AzzkVCuBPOier0MwgQ4Ri/2loKHAFAnetGRV4/W726RLbgDIUAsQiT0iBJWbkLnR9MS0F
-	 5LK5cte+g7qy8gm+VpufTKD3hCi64wLFc0Wkrg0bK5ygsbMSxQrurzIglFxMBSsbRQw==
+	bh=VWN82QqZXDvDrF/C0BsYDgmwdr9qzC0LlHU4K62g4b0=;
+	b=H86g/TUhntJr4oTqhsgvfWgtBo4I69COM0cLJBdoZutAGA14aPTF5jA+ZFag//WYw4ng
+	 2MzzlvKK9AR8C6fiM4oDDeDq6TmZK6yddaqGtk3MVvkLdpOyVslfchXwKu5jgH2uc5cMq
+	 9kpyop+tD07D5j0JYR6MPxlWVNA03Hs2RhK9nnZa5xJVZNC8v0Jgj6Uf7t20f8EQJ00Ec
+	 gWfJxQ+dxxMNpXeh8HIjL9aywKyfMpppHqu0aMEh6SFRGIy0HBgLdW9qe77QnNaR6GtjV
+	 9fa5M/Kg+2dAPLwFgNQsmYDaxedJS8eRcHwaQ7X1+P9CBsimjsBzStbzbaVf0WleK6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=huawei.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
 	arc=none smtp.remote-ip=124.71.94.104
 Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38748606A31F
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 14:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38748606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43669606A697
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 14:09:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43669606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
 Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jydVc5K9Pz1rr4Q
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jydVc52prz1rrTs
 	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 22:08:56 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 0B7A240561
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 22:08:59 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTP id F2B624056B
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 22:08:58 +0800 (CST)
 Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnT5Z3bTJrlhh2Cw--.51559S11;
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnT5Z3bTJrlhh2Cw--.51559S10;
 	Mon, 28 Dec 2026 22:08:58 +0800 (CST)
 From: Yang Erkun <yangerkun@huawei.com>
 To: axboe@kernel.dk,
@@ -56,9 +56,9 @@ Cc: linux-block@vger.kernel.org,
 	houtao1@huawei.com,
 	leijitang@huawei.com,
 	huawei.libin@huawei.com
-Subject: [PATCH v2 7/7] nbd: allow genetlink operations to run in parallel
-Date: Mon, 28 Dec 2026 21:57:40 +0800
-Message-ID: <20261228135740.2532786-8-yangerkun@huawei.com>
+Subject: [PATCH v2 6/7] nbd: don't touch a device while a netlink connect sets it up
+Date: Mon, 28 Dec 2026 21:57:39 +0800
+Message-ID: <20261228135740.2532786-7-yangerkun@huawei.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261228135740.2532786-1-yangerkun@huawei.com>
 References: <20261228135740.2532786-1-yangerkun@huawei.com>
@@ -72,10 +72,10 @@ List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgBnT5Z3bTJrlhh2Cw--.51559S11
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4Uuw4rCr15tw13XFy3twb_yoW8GF1DpF
-	WUJFZ7KFWUGFWruF4vva1xWFWjq3WDZryIga4qkw1Y9ry5CrnIqrs5tay8tw18Gr97ZFnF
-	yF4UXa4Iya48u37anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:cCh0CgBnT5Z3bTJrlhh2Cw--.51559S10
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gry3WrW8uFyrJr4kZF1DJrb_yoWxJw13pF
+	48AFZ5Kr1DKr4furs2ya4xWr15Awn7u3WfArWUJF9Ykr93AryakrWkKFyfAwn7JrZ7CFyY
+	vFWrW3Wvka4xKw7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUmKb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
 	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUAV
 	Cq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0
@@ -93,43 +93,149 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4Uuw4rCr15tw13XFy3twb_yoW8GF1DpF
 Sender: yangerkun@huaweicloud.com
 X-CM-SenderInfo: 51dqwvhunx0q5kxd4v5lfo033gof0z/
 
-Each nbd doit only touches the state of one device, and the global
-state (nbd_index_idr and nbd_total_devices) is accessed briefly under
-nbd_index_mutex. However, genl_mutex still serializes the whole
-genetlink doit path.
+nbd_genl_connect() publishes a device in nbd_index_idr and only then
+takes nbd->config_lock and allocates config, so the device looks idle
+to every other operation during that window. With parallel_ops enabled
+in a later patch, a second genetlink command can reach the window and
+go wrong.
 
-The expensive part is teardown: nbd_disconnect_and_put() calls
-flush_workqueue() while holding genl_mutex, so one device teardown
-blocks every other device for the duration of the flush. The previous
-patches make sure no handler relies on genl_mutex for correctness, so
-enable parallel_ops now.
+NBD_CMD_CONNECT with index == -1 can take the device from
+nbd_find_get_unused(), which only checks nbd->config_refs and
+NBD_DESTROY_ON_DISCONNECT, and then the creator fails with -EBUSY. For
+the same index, connect, reconfigure or disconnect can see nbd->refs ==
+0 while nbd_dev_add() is still running and report that the device is
+going down. Reconfigure and disconnect take a config reference before
+blocking on nbd->config_lock. If the connect then fails,
+nbd_config_put() does not tear the config down, so NBD_RT_BOUND and
+nbd->pid stay set, and the reconfigure reconfigures a setup that never
+completed. Besides, they take the reference after dropping
+nbd_index_mutex, so one that is already past the lookup can take the
+config a connect has just created and tear that setup down, which
+nbd_start_device() then reports as -ESHUTDOWN. Two connects can also
+both take a reference on the same idle device, so one of them inherits
+NBD_DESTROY_ON_DISCONNECT together with a base reference that the other
+one already dropped.
 
-A minimal netlink client on an 8-vCPU KVM guest, 32 devices x 10
-connect/disconnect cycles, median of 3 runs:
+A netlink connect already marks the device it is setting up with
+NBD_SETUP_PENDING, and nbd_open() leaves it alone. Make other operations
+respect the bit as well: nbd_find_get_unused() skips a device that is
+being set up, and an explicit index connect, NBD_CMD_DISCONNECT and
+NBD_CMD_RECONFIGURE return -EBUSY while the bit is set. NBD_CMD_STATUS
+does not report such a device.
 
-parallel_ops=0: 378 ms
-parallel_ops=1: 27 ms
+NBD_CMD_DISCONNECT and NBD_CMD_RECONFIGURE take their config reference
+under nbd_index_mutex together with the NBD_SETUP_PENDING check, so an
+operation that got in before the connect set the bit can neither tear
+down nor pin the config of a connect that is setting the device up.
 
-Connect-only and status do not change.
-
-Suggested-by: Xiu Jianfeng <xiujianfeng@huawei.com>
 Signed-off-by: Yang Erkun <yangerkun@huawei.com>
 ---
- drivers/block/nbd.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/block/nbd.c | 50 +++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 42 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index 626de94f9ac5..403693418f86 100644
+index dcca1adc9cae..626de94f9ac5 100644
 --- a/drivers/block/nbd.c
 +++ b/drivers/block/nbd.c
-@@ -2594,6 +2594,7 @@ static struct genl_family nbd_genl_family __ro_after_init = {
- 	.hdrsize	= 0,
- 	.name		= NBD_GENL_FAMILY_NAME,
- 	.version	= NBD_GENL_VERSION,
-+	.parallel_ops	= 1,
- 	.module		= THIS_MODULE,
- 	.small_ops	= nbd_connect_genl_ops,
- 	.n_small_ops	= ARRAY_SIZE(nbd_connect_genl_ops),
+@@ -2085,7 +2085,8 @@ static struct nbd_device *nbd_find_get_unused(void)
+ 
+ 	idr_for_each_entry(&nbd_index_idr, nbd, id) {
+ 		if (refcount_read(&nbd->config_refs) ||
+-		    test_bit(NBD_DESTROY_ON_DISCONNECT, &nbd->flags))
++		    test_bit(NBD_DESTROY_ON_DISCONNECT, &nbd->flags) ||
++		    test_bit(NBD_SETUP_PENDING, &nbd->flags))
+ 			continue;
+ 		if (!refcount_inc_not_zero(&nbd->refs))
+ 			continue;
+@@ -2238,6 +2239,12 @@ static int nbd_genl_connect(struct sk_buff *skb, struct genl_info *info)
+ 	} else {
+ 		nbd = idr_find(&nbd_index_idr, index);
+ 		if (nbd) {
++			if (test_bit(NBD_SETUP_PENDING, &nbd->flags)) {
++				mutex_unlock(&nbd_index_mutex);
++				pr_err("device at index %d is being set up\n",
++					index);
++				return -EBUSY;
++			}
+ 			if (refcount_read(&nbd->config_refs)) {
+ 				mutex_unlock(&nbd_index_mutex);
+ 				pr_err("nbd%d already in use\n", index);
+@@ -2407,14 +2414,28 @@ static int nbd_genl_disconnect(struct sk_buff *skb, struct genl_info *info)
+ 		pr_err("couldn't find device at index %d\n", index);
+ 		return -EINVAL;
+ 	}
++	if (test_bit(NBD_SETUP_PENDING, &nbd->flags)) {
++		mutex_unlock(&nbd_index_mutex);
++		pr_err("device at index %d is being set up\n", index);
++		return -EBUSY;
++	}
+ 	if (!refcount_inc_not_zero(&nbd->refs)) {
+ 		mutex_unlock(&nbd_index_mutex);
+ 		pr_err("device at index %d is going down\n", index);
+ 		return -EINVAL;
+ 	}
+-	mutex_unlock(&nbd_index_mutex);
+-	if (!refcount_inc_not_zero(&nbd->config_refs))
++	/*
++	 * Take the config reference together with the NBD_SETUP_PENDING
++	 * check above.  A connect that starts setting the device up after we
++	 * drop nbd_index_mutex would see a zero config_refs and create its
++	 * own config, and we would then tear that one down while it is still
++	 * being started.
++	 */
++	if (!refcount_inc_not_zero(&nbd->config_refs)) {
++		mutex_unlock(&nbd_index_mutex);
+ 		goto put_nbd;
++	}
++	mutex_unlock(&nbd_index_mutex);
+ 	nbd_disconnect_and_put(nbd);
+ 	nbd_config_put(nbd);
+ put_nbd:
+@@ -2445,14 +2466,25 @@ static int nbd_genl_reconfigure(struct sk_buff *skb, struct genl_info *info)
+ 		pr_err("couldn't find a device at index %d\n", index);
+ 		return -EINVAL;
+ 	}
++	if (test_bit(NBD_SETUP_PENDING, &nbd->flags)) {
++		mutex_unlock(&nbd_index_mutex);
++		pr_err("device at index %d is being set up\n", index);
++		return -EBUSY;
++	}
+ 	if (!refcount_inc_not_zero(&nbd->refs)) {
+ 		mutex_unlock(&nbd_index_mutex);
+ 		pr_err("device at index %d is going down\n", index);
+ 		return -EINVAL;
+ 	}
++	/*
++	 * Take the config reference together with the NBD_SETUP_PENDING
++	 * check above, so that a connect cannot start setting the device up
++	 * and create a config that we then reconfigure, or that we keep
++	 * alive if that setup fails.
++	 */
++	config = nbd_get_config_unlocked(nbd);
+ 	mutex_unlock(&nbd_index_mutex);
+ 
+-	config = nbd_get_config_unlocked(nbd);
+ 	if (!config) {
+ 		dev_err(nbd_to_dev(nbd),
+ 			"not configured, cannot reconfigure\n");
+@@ -2583,11 +2615,13 @@ static int populate_nbd_status(struct nbd_device *nbd, struct sk_buff *reply)
+ 	/*
+ 	 * nbd_dev_add() inserts the device into the idr before it is fully
+ 	 * initialised and only publishes it (sets nbd->refs) after
+-	 * add_disk(); skip a device that is not published yet or is already
+-	 * going away, so that the walk never reports a device that
+-	 * nbd_total_devices does not account for.
++	 * add_disk(); skip a device that is not published yet, that is still
++	 * being set up by a connect, or that is already going away, so that
++	 * the walk never reports a device that nbd_total_devices does not
++	 * account for.
+ 	 */
+-	if (!refcount_read(&nbd->refs))
++	if (!refcount_read(&nbd->refs) ||
++	    test_bit(NBD_SETUP_PENDING, &nbd->flags))
+ 		return 0;
+ 
+ 	/* This is a little racey, but for status it's ok.  The
 -- 
 2.43.0
 
