@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466032;
-	b=BiWecdcqLrRIbOD2IkDfpMJLRFQZlPzRh2q9164yfwlIiHTHp9+WPQrIVvDTLvkTAl5E
-	 uWsuehDDq1aX5MapuNHyM+W0m4OX2QP3pQ3czCf6uiZ/TzbjVp6U1m/gmXQM0J2D/cvep
-	 GvVCyPylD4UOKbDaO6CeMXIrzGrBo0gmG9WQZRfq17OvshZXt5ibr3TlbxmtSR3ECnidA
-	 QnZZefkkW6WU9NQraQawt3Td49ekg4WtbulTDa2KUCWmjrQeKqQtA9ONKDuTYbhhkQJJj
-	 cAQjnNCAmdkvSp+8L2f/LvIlh8l0WUIMbBwl2C92VjUMNMr72ckJi810U+/fP6zGRrg==
+	t=1798466038;
+	b=NObSFzjiJjBTeg+ACn4ENxrdmqFOpJa8o9ytv8pDkpeU9O5xCAIXUe6Rolx956fRmjRg
+	 EdqfOjkx51TGH0hQPdZAXycbvItRvxH37O7EN0uluicYaMcqn6iiAhsdXoBH1d2Sd8Ihs
+	 ef7nzITzoCciQnacslMKEStN905b2vNwhEwJJ+trg9xo10chY6aqSJOx1bC1mmZeBTLBX
+	 OMS2yVCULQ4KlvTsPmswt3SSIHJCasPeStI8Lgsg/PrDAnEmfV+bMNukSPhoJs8GavvbE
+	 /xnmC/kLXYne78RqcV/b3V81mzRok4NvTy1+LR/y64v5kzpcpBOIuQZ9icUxL1FpSBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vJ3aLZzEJ2NeB42EIVnoieL4DA+eqZ4+zr1S6J8dw+A=;
-	b=Q/PzOKUtXZUQL8pFHZHbJZpvuwBPHVZuN5ZOQb4uwTVLZctw6hkTXKr1qldYRm56yxk9
-	 2hs6ltNj49gUpjnPbpiLLxjkeZ7Vb/TBe+4jb/SiljLET330cFbM7Bo3oJneekBPEgRom
-	 mqvuYQAAmNM6Tr+Lx7P8m5S4txxNAJt8kRxSP8WFZMaRnd2A+X7e7PSzbpnbNZxjP8OMO
-	 hrF+gJmuiCR5RwLqU5OXm90/3iMCb7Kmbp3V1EAVnTxQQyYP8q5GMtmokNkhhfUjSb0yS
-	 ABfe4PupJ2khjH8dkId3YJYpyh6QSZSMXPoSQ5x5s+6v4CadeO4X0bYAjjf9yJcP/Ag==
+	bh=acN4psWYio01iL+yR+lTlynVGot9ATHh//YBWU1TAPQ=;
+	b=qqW6W+tQ5oXsDHQFjWgAs6c1Lw+hwMXX0djaLPwT+qzO9fjNcYSFcMUNrwKxWFZMQ8Lk
+	 xIiZQSNa+fM8d7UiS7J60o66Xiu6hwfOGnp3LEKIcPR1ziYENTKyoA+BHqH2fkW9IymGa
+	 GrTP0RjyTAXb+2+wOkBEYX+xdJ1ZUK6K/6rbqY3u+CJ3ZNYuxi6olU09tkNpbkKNz7QnZ
+	 AlzJtCHkaHWpr9UOb8EuH0SRPDUXnaNAbMjmlfgKWKjdGXcyMsmAs35nP2jSGoujwqotp
+	 D+gvw5QqCqQKVwYFQ5naHvcPgH2U28SlB3AUDEWTTCcRahe1BGyeggswBamJB95FOmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtNMEuaM;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfT6zizS;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71105606A682
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 13:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71105606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49997606A31F
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 13:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49997606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtNMEuaM
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-866146dc791so4153319a34.1
-        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 05:53:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfT6zizS
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-866154e7ca4so1948469a34.0
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 05:53:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466031; x=1799070831; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798466037; x=1799070837; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vJ3aLZzEJ2NeB42EIVnoieL4DA+eqZ4+zr1S6J8dw+A=;
-        b=LtNMEuaMTDsTh38vvRPtpkJaWV3bozUxLnQbtZTMgHQrqFfQ0uU/KDlt81eUtZ7Rjn
-         J/bLfPVaNdcx/fzGuY58fbhBRfpeLLjrvARX0wbkiJH6WOF/XOer3omLcAqFSdMuHiVI
-         Yudo+fDeSxo4waTEb0vnz4+VsGX6BWaDzjtzSK9OK66i8wB8ORoMkyUP6/kl1JoycHpN
-         I4jZyhiohhL6da1/5TI3DnDQrENXXLWg64OFb55yN9GjocPtzNIyGah3DjmpZKlKz52b
-         tpYeV12UXaLI4+L0l++SNmDuUXWD2i6V0s3vPb9SwaAMmSMl9UaeJZWQ2mUSHR+QPCO7
-         jrjw==
+        bh=acN4psWYio01iL+yR+lTlynVGot9ATHh//YBWU1TAPQ=;
+        b=KfT6zizSh8DRvYooh9qd6pFvglyanUru2YLXlFM9K+4HwWaDujxXGFEMDXazVh/ITC
+         c26DnxHedfjs1uaMHUF+UpstptadrCn8xy82Trr4ojScAnaDWNruxpYydP8Bbcwpezp7
+         5DAhVm4tCfHCsQ4bWLGuq/Zt4m3ZyTN8bROpJ5785ypBQMwKoLFCCebe+7lZdHVlLV3W
+         8gSd38CTzHz5Jtby/tsP+xvagg30NHBWUA8ArWDuYpqSskc0ZAIArLRkNSFbm4my+HeU
+         /6fDXlkoadynulRULOWyZJpQiNOLAjRAjJ+7Jr57vK49ugHMUXUof9UmG1XGwinDyin9
+         CZGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466031; x=1799070831;
+        d=1e100.net; s=20260707; t=1798466037; x=1799070837;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vJ3aLZzEJ2NeB42EIVnoieL4DA+eqZ4+zr1S6J8dw+A=;
-        b=orb79FpHBY6U98LYAdjSMGHO/j92VCnlEAic0TlzYyju8ixaIuJzF6MbM8NCYOOcE1
-         NV7cYdMRwxl1pqsHFPwB9ILPpanHKDLSxnynPQBhR/UhMLmpgR3uleJ6aB3RVRZWfL2O
-         LY2bPjUV8mkUuVnT7kgTmFMpMqEjFPF/nZezxHNGjDsPQkvqnlwtr2KBz6CnfuYcWvSY
-         eTGlKIySomETBUbI9VV7G/4EpSVUnF0TRMv3ojneyy6IsLSjY6pHHousPzqv7CFePzLw
-         2c4q1B4zkRUX9yiAIsTKJ3mlPV7wvuWjWhSC7Kg3oK+559RIrd+IG41qDorBax8AyhH5
-         6xcA==
-X-Forwarded-Encrypted: i=1; AL+hErF5tbOl2pg9uVMGB4YU+3RK4oEj40GjfBn2P8BTTWmRT/DEMcU0WbJ4pKyStgj2nZQ4MlG21kxHzxbA2Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEB+jMlo7gnR/2M18JlRz2U7ZyiVKzlWfXNnUHztUS4bVAZJj0U
-	Kzsz77bammNkjtNZUG1Zrm1z5UF8nAUuj9AyDHuKcPuGtxrMf8zDHl3k
-X-Gm-Gg: AZFdTZetLJVH+lAlcikcV34Ezh4Tsb37niMR5IYZH7jvAyN0ALEneLm25d5COs+bgZq
-	fsO0jmWyfJ421yNEFpp84YpdChcPcgd2qJIn8kXrhAQX0PWL6GYC3WBY7K22G8R+FpiGXmJ2LlX
-	GkCm6xMFNZvDb0ZqmFXY5K0s7zS+c495PWUalrw2Y1Vk1U6KTImXqeP/jzRdNwg/6ceF+SUaGJG
-	tJNL9JZsPZswyzFkdu7jibdnx4IKyqoQyC2MRVTqG4km/a2/3uM3TTbIspJYNw4IeM5N3lsb+44
-	SoIPggvpn+DQjXeM8mXcel/y9qx1n3ia0b+Q4e+xKlQgGooQy0A+xFwNTRtRAg9r21C8JAXrsef
-	BPCF3chzBDuUDWiqsCr6kXuvuYZl2xE336FTF7z/QFlkIxyAF6SuCmvTMpcqfGgf04OQLwuGgdD
-	M/Hn2VDyzKtkThmiDfcUyDVtqmC7qZpSUVWlEaZC0dq8YYh12DY0TSvbPdGxRZXwiBTTvKewrEG
-	FKJGm9+NopZm6AsHUGr47oA8/HXvbPRbU/byxRtaYxRU37qRnctyP8HxVivtbmbIXpc+/3hdUNf
-	qJ6XvyaS9owAZ5T+NS6gK1///e48V76AGXRH7fhamIWX+XEywcPzFexs/w6IzpsXFU4PSyZJsN/
-	eha62meWMwZ5l1pdc4TkEbIuCsIDk6RqwjkabEI3iVvjreYSdfPHvpg6R3KBcbZtTjLjuX8qxRd
-	mZzMaT//rjneoaPoueramJB0d2GRu5NPKByFiGjHE=
-X-Received: by 2002:a05:6809:20c5:20b0:4f1:a3ac:a637 with SMTP id 5614622812f47-589a396deb6mr8331420b6e.27.1798466031341;
-        Mon, 28 Dec 2026 05:53:51 -0800 (PST)
+        bh=acN4psWYio01iL+yR+lTlynVGot9ATHh//YBWU1TAPQ=;
+        b=J9v/b+B8R38w2c4vOivUqRT04VEzGCTbrqN7YfG70pt9V82MctNSgo/9RcVc3KkPAU
+         T3nwBRHH1n4mpBTWQgTFGnQolxOht3tZ2Vudw1nPkOK/wfH99dB4yKg8u+ott8gjPzLx
+         KJNrO0HAw81bTw9aUcPQecrlgX8sDNHC+pbK/nIN/s7X+jxJz/86eu95bFoolq23amQr
+         9fkNLv4Q4cguBruS29Fx1JsuGyckkrS0NazL6NVVyfe5ofm4eKj3SkobT8ww+hkecHsc
+         Or0SzxLTp2Ss5V0NgATFGK0DmrOGGg0jVQdHy4lhoLkwcgBnVxnV8HOBcok8L7On6uDL
+         jDUg==
+X-Forwarded-Encrypted: i=1; AL+hErG1anwlxkYaCWpKKqeplBgVyRSZ7JuaUkAXn8uZa8GcV52sepAkExJMN5fZNpBNCfJpDSGqqAYHwsKx9g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUyt23A4ZtrhSDRwyedsyNNIDEG/EoUOrkyj5sa2aXWRbWK0ej
+	0rCt4J92dSsfBMnu+CWYNgrwl6UrQmg8bs0Fk4hD4VVmQUBVBNZAZO35
+X-Gm-Gg: AZFdTZd4SkzF4z6onfqUXk++NFvyXRAEVyMIFcdRnw9EPpi4SnsCGvbmmc+2eqVVS3J
+	CMrrKQB0ErdKj0Ay/yB/k8jmGQSB6ZF1qJsDqp3HCOvwmfE3pb7NNM/kg7l+LFOZP142GKOgQ33
+	vCEKI1jTkt91b+Vb5jzyTJzvwfuMAyGMNwUqTlMQvfEJil9ELfUu9C8XSadARWRlRYSZAiHe0aX
+	WNrEzpNCNBQxZjvyiWiGk88cTum5ApCpj0WwgwWjK3cBMdxm4DBmNGFWDMDqzdFD5DxpmJlKhtU
+	Au8kLV6YsQysxu8BFjYnW76jiLsBAzsR1t5WnIJ0fkuv0S5z+e8AgNozeJsyeKyb5hIM3iC0zYx
+	IlgwjxIwWA4fd/dRqNmmAJ/uvP8bSdJPY17mj2RWBSGdpmQDy4OufajHthdAbmxtfzFMxVdvb/g
+	t5m3WJrLg7Q/XEDA+5laIPUZPY+8Vs8sTM+zv9ojO7bqvjGH8XrITNiskWIxCzY38FWaNfWYSox
+	nTb2dgDpxq1LqJF44RemUe0L3Kb+zlTFfACNP0Mq2UmxLmsRdJGUZe2RJQl/jet84b9yEVGNg2F
+	72PnNLwzB0fvcPBRkMgtUAOlKsHRGUjJyCOrkSJkIvbQk45q8v1ZS5sW9DwISp1gbge2vkIL7xr
+	oNfRLK/gtxxKdWSCvWeq1T1xjMLM8B6S/yVMH+aV9MsdrC2mP2QCcNTuo3/EXKUz786ScKEgou1
+	IW7wEhNCrPOLad0Qzv2VpEHqqJKvvhivajsgn4b/A=
+X-Received: by 2002:a05:6809:2254:10b0:58d:5d0f:c303 with SMTP id 5614622812f47-58d5d1f1387mr5952030b6e.33.1798466037180;
+        Mon, 28 Dec 2026 05:53:57 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.53.47
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm20286479b6e.11.2026.12.28.05.53.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:53:51 -0800 (PST)
+        Mon, 28 Dec 2026 05:53:56 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	linux-block@vger.kernel.org,
+	Ming Lei <ming.lei@redhat.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Yoav Cohen <yoav@nvidia.com>,
 	Ming Lei <tom.leiming@gmail.com>
-Subject: [PATCH 6.12.y 03/15] ublk: don't issue uring_cmd from fallback task work
-Date: Mon, 28 Dec 2026 21:53:11 +0800
-Message-ID: <20261228135323.3014430-4-tom.leiming@gmail.com>
+Subject: [PATCH 6.12.y 04/15] ublk: scan partition in async way
+Date: Mon, 28 Dec 2026 21:53:12 +0800
+Message-ID: <20261228135323.3014430-5-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228135323.3014430-1-tom.leiming@gmail.com>
 References: <20261228135323.3014430-1-tom.leiming@gmail.com>
@@ -104,49 +107,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jens Axboe <axboe@kernel.dk>
+From: Ming Lei <ming.lei@redhat.com>
 
-[ Upstream commit 845db023a8aeba8b14315a846dcfba31ee727fb1 ]
+[ Upstream commit 7fc4da6a304bdcd3de14fc946dc2c19437a9cc5a ]
 
-When ublk_ch_uring_cmd_cb() runs as fallback task work (e.g., because
-the submitting task is exiting), the command should not be issued as
-current is a kworker, not the daemon task. This can cause io->task
-to capture the wrong task in __ublk_fetch(), leading to a task
-mismatch warning in ublk_uring_cmd_cancel_fn().
+Implement async partition scan to avoid IO hang when reading partition
+tables. Similar to nvme_partition_scan_work(), partition scanning is
+deferred to a work queue to prevent deadlocks.
 
-Check tw.cancel and return -ECANCELED instead of issuing the command
-from fallback context.
+When partition scan happens synchronously during add_disk(), IO errors
+can cause the partition scan to wait while holding ub->mutex, which
+can deadlock with other operations that need the mutex.
 
-[ Ming: adapted: 6.12.y has no tw.cancel, its task work callback gets
-  IO_URING_F_TASK_DEAD in issue_flags instead. It has no io->task and no
-  __ublk_fetch() either: there, ublk_mark_io_ready() captures the wrong
-  task in ubq->ubq_daemon. ]
+Changes:
+- Add partition_scan_work to ublk_device structure
+- Implement ublk_partition_scan_work() to perform async scan
+- Always suppress sync partition scan during add_disk()
+- Schedule async work after add_disk() for trusted daemons
+- Add flush_work() in ublk_stop_dev() before grabbing ub->mutex
 
-Fixes: 3421c7f68bba ("ublk: make sure io cmd handled in submitter task context")
-Signed-off-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20260501112312.947327-1-tom.leiming@gmail.com
+[ Ming: adapted: 6.12.y has no unprivileged_daemons, so compare
+  nr_privileged_daemon with nr_queues_ready as before. The other
+  conflicts are in the context only. ]
+
+Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
+Reported-by: Yoav Cohen <yoav@nvidia.com>
+Closes: https://lore.kernel.org/linux-block/DM4PR12MB63280C5637917C071C2F0D65A9A8A@DM4PR12MB6328.namprd12.prod.outlook.com/
+Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
+Signed-off-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
- drivers/block/ublk_drv.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/block/ublk_drv.c | 35 ++++++++++++++++++++++++++++++++---
+ 1 file changed, 32 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 1deaf88260bc..e455af5a5c16 100644
+index e455af5a5c16..35f4bf3eeab2 100644
 --- a/drivers/block/ublk_drv.c
 +++ b/drivers/block/ublk_drv.c
-@@ -2023,8 +2023,10 @@ static inline int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
- static void ublk_ch_uring_cmd_cb(struct io_uring_cmd *cmd,
- 		unsigned int issue_flags)
- {
--	int ret = ublk_ch_uring_cmd_local(cmd, issue_flags);
-+	int ret = -ECANCELED;
+@@ -181,6 +181,7 @@ struct ublk_device {
  
-+	if (!(issue_flags & IO_URING_F_TASK_DEAD))
-+		ret = ublk_ch_uring_cmd_local(cmd, issue_flags);
- 	if (ret != -EIOCBQUEUED)
- 		io_uring_cmd_done(cmd, ret, 0, issue_flags);
+ 	struct work_struct	quiesce_work;
+ 	struct work_struct	stop_work;
++	struct work_struct	partition_scan_work;
+ };
+ 
+ /* header of ublk_params */
+@@ -194,6 +195,20 @@ static bool ublk_abort_requests(struct ublk_device *ub, struct ublk_queue *ubq);
+ static inline unsigned int ublk_req_build_flags(struct request *req);
+ static inline struct ublksrv_io_desc *ublk_get_iod(struct ublk_queue *ubq,
+ 						   int tag);
++static void ublk_partition_scan_work(struct work_struct *work)
++{
++	struct ublk_device *ub =
++		container_of(work, struct ublk_device, partition_scan_work);
++
++	if (WARN_ON_ONCE(!test_and_clear_bit(GD_SUPPRESS_PART_SCAN,
++					     &ub->ub_disk->state)))
++		return;
++
++	mutex_lock(&ub->ub_disk->open_mutex);
++	bdev_disk_changed(ub->ub_disk, false);
++	mutex_unlock(&ub->ub_disk->open_mutex);
++}
++
+ static inline bool ublk_dev_is_user_copy(const struct ublk_device *ub)
+ {
+ 	return ub->dev_info.flags & UBLK_F_USER_COPY;
+@@ -1770,6 +1785,7 @@ static void ublk_stop_dev(struct ublk_device *ub)
+ 	put_disk(disk);
+  unlock:
+ 	mutex_unlock(&ub->mutex);
++	flush_work(&ub->partition_scan_work);
+ 	ublk_cancel_dev(ub);
  }
+ 
+@@ -2458,9 +2474,17 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub, struct io_uring_cmd *cmd)
+ 
+ 	ublk_apply_params(ub);
+ 
+-	/* don't probe partitions if any one ubq daemon is un-trusted */
+-	if (ub->nr_privileged_daemon != ub->nr_queues_ready)
+-		set_bit(GD_SUPPRESS_PART_SCAN, &disk->state);
++	/*
++	 * Suppress partition scan to avoid potential IO hang.
++	 *
++	 * If ublk server error occurs during partition scan, the IO may
++	 * wait while holding ub->mutex, which can deadlock with other
++	 * operations that need the mutex. Defer partition scan to async
++	 * work.
++	 * For unprivileged daemons, keep GD_SUPPRESS_PART_SCAN set
++	 * permanently.
++	 */
++	set_bit(GD_SUPPRESS_PART_SCAN, &disk->state);
+ 
+ 	ublk_get_device(ub);
+ 	ub->dev_info.state = UBLK_S_DEV_LIVE;
+@@ -2477,6 +2501,10 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub, struct io_uring_cmd *cmd)
+ 
+ 	set_bit(UB_STATE_USED, &ub->state);
+ 
++	/* Schedule async partition scan for trusted daemons */
++	if (ub->nr_privileged_daemon == ub->nr_queues_ready)
++		schedule_work(&ub->partition_scan_work);
++
+ out_put_cdev:
+ 	if (ret) {
+ 		ublk_detach_disk(ub);
+@@ -2624,6 +2652,7 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
+ 	spin_lock_init(&ub->lock);
+ 	INIT_WORK(&ub->quiesce_work, ublk_quiesce_work_fn);
+ 	INIT_WORK(&ub->stop_work, ublk_stop_work_fn);
++	INIT_WORK(&ub->partition_scan_work, ublk_partition_scan_work);
+ 
+ 	ret = ublk_alloc_dev_number(ub, header->dev_id);
+ 	if (ret < 0)
 -- 
 2.56.1
 
