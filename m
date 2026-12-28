@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798497401;
-	b=Yv/Yc4hxHyVtvQi3jlwXLjHX7uzeouIEl19/AUGEXtI2IP9IEdYe6vbQBy2XtPVbXKqQ
-	 W92l3lN2ZiowASbLEg88qYI1flm8o2hc5Q4MaXAU3C2pzJVRcksLfs06OEi1zbkv8SSHc
-	 u0KxvBHMNzlhpvDTZQtWrJxzkJ58GZTda4XCkVY4Ur5ebsgtLVoiM2y1k8tlZz2wZ8eLg
-	 OOrwA7S3QAAGtIq289iCyEf02goXfl7kR2v5VrMlXUItDFpc61V9WqXDZduuhLyE295/k
-	 maRW4dKh2i7XkYzDkJW0dvMdGFy3OrS+8sQ4p0jcIQaJNI6ID7aiXflMsqU5g87cliw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497401;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3dWNCO+0vKvPq/u+84w8GIfrf7j8RO+TjjF/qL8QCes=;
-	b=Uqg7TcAywe4X+RxdzpaonI9jQFUKnZu4r4RVytFstEBdKq4XDs2STHBYTa5irZ8j3+ld
-	 haidk4thK7YFJ44/lyEdwFw1SfC6ryTEnrDEfyPMC7u04LWIbmU+QTa2N7+eVXfB77ygw
-	 c1eaz9RjBZrJ7umI0TTuRCGfLFlbMpF63eRRNURpmKbvGaJy8czMeEj728rtpUGwXEnga
-	 02+bX/t4BbW+WE8d/FSxcRbkvcOTdoF3VpN5S5eJjl/GlBh9eOyvC8vfiumIcnoRCpfKS
-	 9cL/Ky+xSp3/RR1QP0TxNnXzq9e2/Oeea+hYNPQ50TEdz80mmO36mZUaipr3aY7G0fw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv04Lnlk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76574606A687
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 22:36:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv04Lnlk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798497401;
-	b=RD23KJYPrtcrRpBhsr3pdHZo0B9SGcjAMZSrZ8jhQBCNNtFGsmEc9GHxNHSmYTx84rM4
-	 VJWMXKYCvcgXnwYWi27jl8kGJlRD3g5v9tF37bZZ6kVSXLU0Oy3HrEwbHno71ql2RApoJ
-	 vzdxqkcPgkUejmmbFZ6PeZ48Rdvh1vv6ihswOxceyOGQ5We5MigSjroA1N1G6ZQBUfDHu
-	 jOngKAHS6AKIegrVaSeQ+VjDT7GlQMa0lazXkevy4fXXMDv/osblzpFzK6rd/WJKOROva
-	 pdf22vQ3Ubi41nbcsqbfxjE3VRgxxSc/yasgA+e2cI8d9KCa+wgaYSiLntlI5OZCE2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798497401;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3dWNCO+0vKvPq/u+84w8GIfrf7j8RO+TjjF/qL8QCes=;
-	b=UK2DfYZJ5n8inV6DUcxCGZEiFqkPX486rYnnE/35EQsDKma6ym7j4cLRV6WatWudYmU3
-	 IsctI202VvBHFwKe7ntai6ADRAPt8vf8NPx0pcSX0OWAHaMFcUyqkCaddhG8kUQjPvlQu
-	 p6AqK480624tBb0b8fdE1k5GiiUP5KXnXRWqKq0cbI0+3kzzEzT/ZflvKyf12wknIAREE
-	 6NFuSZfEtTXpCixcIo+ZL9fAaMH3vakyrWBqhg6c81ZYpj5I5sMxJ6tgvHAtudMVTrWDN
-	 40yACKrhRXyTsSjKIgOWLOr0DOANLdAip42vVLJEbrRQ0y/IQy0ewOx/HQlFoRxMNfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798500015;
+	b=j2MJOyGsC+d9svufk3sh+dXnOgQjQEmf0zaCOD7ABPXLzAepcEVQ31Px+KseZRbw8lwJ
+	 jUn4vq37a3RZhipStPmLClcnJ8m7cU5Ub8JsdON+oSVJlfNynFnYd89QqPJIM1/VLncD+
+	 ZGLQ8+BrRjiTl7EpKW+Yk9NC0HInK3q43+cqlhq6t0JqHeuRDLJVd/GGMzx1eOl8a+9AU
+	 +rGmERUCVAuFkZtXUbzKgbSxrJuNQMnG5Z1fDN7GxXdfYgkjy8qqmb6YjFhGgzctR0z8C
+	 6VTR0/IZ5Uv0lXFGzoogamIAtop3haJPc6lSpanwwzjjwQ5uUWCjszQHNXeGPT6zPMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500015;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=/Vwj9jnABNIo/5CVGdvpCiIkAX3QkM2pPcNVplkqKY8=;
+	b=cuhJPmmCtxFseB4J03gJYKiVmTG6nygmp31az9s2RcXdfw+27LF7fEEgmGfeWnGN9Iaq
+	 qF6GjZ1fTeauqy4oaVm2xh3VTi203jGqiK53FYTJiGjQVjmqnvOz50Fo1VXPQi92FdSv6
+	 9QMI3teP4iepDxmeQ5HDr3FDem0Fw6qHrZyavV2BiiyA+A3sLzL7EbFPdt4fSyUnZRLY8
+	 eJE5cFcksfBmutHEzyTQb9qkG6hMonAJSnvfoC1N0aAwtAZKfiOzrEOclZb6AK8s9OlHu
+	 1CYWZG+QEPflpcGgm/gHtT6GQiqGN+S85cctDnRVPIiiZbqBVL1Cjct8BvY/xMBruqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=u6uwyTlZ;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 50ACD1F000E7;
-	Mon, 28 Dec 2026 22:36:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798497400;
-	bh=3dWNCO+0vKvPq/u+84w8GIfrf7j8RO+TjjF/qL8QCes=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Cv04LnlkHDD3Ghiu1nHtW4q4dqEdubbU4dgLo+sMe4bzV3qObGLTvP579hWyqvg9l
-	 Tv1HIms37lQx+PpMfEtnYaPuJY72c4auJ7kot2VXF1FpY3zJpdQCgtDxCg0VhEHNuH
-	 RmEut+ISaebM3QuAiNiviW8F7aWHWl6nPvDx5SbVktIz4+ogF4dLETHh/DkIDxKf4S
-	 k3QuH3evXhQ9+BsciKfW9lmW1HHFkGmj6Z4GwLTv2KHiFkw/JriAdUlOfXhq01hgU1
-	 WbubRiK+O1KIJm38VJ/9zWBRF+EpQaw6MIp/e9r2yAIhorj6s8Bs9yNj9oMXhEd4AG
-	 tDJGxqgpjk9CA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D538E584C6;
-	Mon, 28 Dec 2026 22:36:39 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 23:36:37 +0100
-Subject: [PATCH v2 2/2] null_blk: batch uncached I/O to full backing pages
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665D2606A31F
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 23:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=u6uwyTlZ
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jyskk4vrGz1XLyhn;
+	Mon, 28 Dec 2026 23:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:mime-version:references:in-reply-to
+	:x-mailer:message-id:date:date:subject:subject:from:from
+	:received:received; s=mr01; t=1798500010; x=1801092011; bh=/Vwj9
+	jnABNIo/5CVGdvpCiIkAX3QkM2pPcNVplkqKY8=; b=u6uwyTlZdB8hU4ovZ9gsP
+	9g+VdA5N0c5V1N9hAndGRBkkw+rTvQBlvsWNdbPFzjgp9lodPRHQbjctwEMQY6Mj
+	8FAWeL3cPPXQG6VT0XJJAXW4xBWawn7rQjeiZa/8z8fPnfoIwazsr5K49/CPIYmi
+	HRqs8tQghXKfHZx8bnNeyip39VYMeP0FIX7toOMzA5zqWf7s/4LJQNcNFVmkQDXg
+	be3oKRu+rrCm4V/KQR6ypRkrddZXSZYlZJ9adSZAzKCphpwEvD2eK+fYLUO/W8Z3
+	S7ZAx0xk2+HDnkU54p9b30tnKr5aaHC8ZEGotJEVIT5Y/px0abDWqFg6KcLaZ1Gm
+	g==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id kG5Tsm4W1dTs; Mon, 28 Dec 2026 23:20:10 +0000 (UTC)
+Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jyskf15vHz1XM6Hv;
+	Mon, 28 Dec 2026 23:20:10 +0000 (UTC)
+From: Bart Van Assche <bvanassche@acm.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	nbd@other.debian.org,
+	Josef Bacik <josef@bacik.io>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	Wahid Khan <wahidzk0091@gmail.com>,
+	Bart Van Assche <bvanassche@acm.org>
+Subject: [PATCH v2 1/9] nbd: Wake up config->conn_wait when setting NBD_RT_DISCONNECTED
+Date: Mon, 28 Dec 2026 15:19:50 -0800
+Message-ID: <75ad6c034cf1181f30d0ceaeae8185df0778cd8c.1798499051.git.bvanassche@acm.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <cover.1798499051.git.bvanassche@acm.org>
+References: <cover.1798499051.git.bvanassche@acm.org>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -82,127 +82,59 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-submit-null-blk-storage-efficiency-v2-2-23a999e942fa@gmail.com>
-References: <20261228-submit-null-blk-storage-efficiency-v2-0-23a999e942fa@gmail.com>
-In-Reply-To: <20261228-submit-null-blk-storage-efficiency-v2-0-23a999e942fa@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Nilay Vaish <nilayvaish@google.com>, 
- Christoph Hellwig <hch@infradead.org>, Chung-Wei Lan <zwwe1f@gmail.com>, 
- Bin Luo <luob87709@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497398; l=3280;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=01GnuPLrkFq++l9NEJa0uzbCKimNJ0CCJwKppuEzzQ8=;
- b=5W875AW9iN1JZL55d5IQLG/+7iZJAErGbker4eE+YUeT7zAOVn6OY5ZRv10TF7G49mYcMzMUJ
- 10F/jGE/TgLBs7Wd9gkVHYrysJroNk3U72l8jB5BQohF9um9Y9QDEaY
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-From: Peder Bergan <peder.bergan@gmail.com>
+Wake up config->conn_wait in sock_shutdown() after setting
+NBD_RT_DISCONNECTED and marking all sockets dead, and also in
+nbd_mark_nsock_dead() when it sets NBD_RT_DISCONNECTED because the last
+live connection died after a disconnect request. Remove the wake_up()
+call from nbd_disconnect_and_put() since it is no longer necessary.
 
-With 512-byte logical blocks, copying a 4 KiB page takes eight
-lookups of the same backing page and eight copies.
+wait_for_reconnect() waits on config->conn_wait for NBD_RT_DISCONNECTED
+to be set or for a live connection to become available. However, neither
+sock_shutdown() nor nbd_mark_nsock_dead() woke up config->conn_wait after
+setting NBD_RT_DISCONNECTED. Hence, callers of wait_for_reconnect() kept
+waiting until dead_conn_timeout expired unless the flag was set by
+sock_shutdown() called from nbd_disconnect_and_put(). Waking up waiters
+wherever NBD_RT_DISCONNECTED is set also guarantees that a wakeup happens
+if sock_shutdown() returns early because nbd_mark_nsock_dead() already
+set NBD_RT_DISCONNECTED.
 
-For an aligned full-page write, copy once and set all the sector
-bits together. Copy a full page on read only if every sector is
-valid. Keep the per-block copies for partial vectors, cached I/O
-and FUA writes.
-
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+Fixes: 491bf8f236fd ("nbd: Fix hung on disconnect request if socket is cl=
+osed before")
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/block/null_blk/main.c | 35 ++++++++++++++++++++++++++---------
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ drivers/block/nbd.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index 7e36195a327bfa..84d0f5d69d8be2 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -1151,9 +1151,16 @@ static size_t null_block_span(struct nullb_device *dev, loff_t pos, size_t len,
- 	return min_t(size_t, bs - (pos & (bs - 1)), len);
+diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+index 3d000a3d1f38..615920da08fc 100644
+--- a/drivers/block/nbd.c
++++ b/drivers/block/nbd.c
+@@ -323,6 +323,7 @@ static void nbd_mark_nsock_dead(struct nbd_device *nb=
+d, struct nbd_sock *nsock,
+ 					       &nbd->config->runtime_flags)) {
+ 				set_bit(NBD_RT_DISCONNECTED,
+ 					&nbd->config->runtime_flags);
++				wake_up(&nbd->config->conn_wait);
+ 				dev_info(nbd_to_dev(nbd),
+ 					"Disconnected due to user request.\n");
+ 			}
+@@ -421,6 +422,7 @@ static void sock_shutdown(struct nbd_device *nbd)
+ 		nbd_mark_nsock_dead(nbd, nsock, 0);
+ 		mutex_unlock(&nsock->tx_lock);
+ 	}
++	wake_up(&config->conn_wait);
+ 	dev_warn(disk_to_dev(nbd->disk), "shutting down sockets\n");
  }
- 
-+static bool null_can_batch(struct nullb_device *dev, loff_t pos, size_t len)
-+{
-+	return len == PAGE_SIZE && !offset_in_page(pos) &&
-+		dev->blocksize == SECTOR_SIZE;
-+}
-+
- static blk_status_t copy_to_nullb(struct nullb *nullb, void *source,
- 				  loff_t pos, size_t n, bool is_fua)
- {
-+	bool cached = null_cache_active(nullb);
- 	size_t temp, count = 0;
- 	struct nullb_page *t_page;
- 	sector_t sector;
-@@ -1161,19 +1168,24 @@ static blk_status_t copy_to_nullb(struct nullb *nullb, void *source,
- 	while (count < n) {
- 		temp = null_block_span(nullb->dev, pos, n - count, &sector);
- 
--		if (null_cache_active(nullb) && !is_fua)
-+		if (cached && !is_fua)
- 			null_make_cache_space(nullb, PAGE_SIZE);
- 
--		t_page = null_insert_page(nullb, sector,
--			!null_cache_active(nullb) || is_fua);
-+		t_page = null_insert_page(nullb, sector, !cached || is_fua);
- 		if (!t_page)
- 			return BLK_STS_NOSPC;
- 
-+		if (!cached && !is_fua &&
-+		    null_can_batch(nullb->dev, pos, n - count)) {
-+			temp = PAGE_SIZE;
-+			bitmap_set(t_page->bitmap, 0, PAGE_SECTORS);
-+		} else {
-+			__set_bit(sector & SECTOR_MASK, t_page->bitmap);
-+		}
-+
- 		memcpy_to_page(t_page->page, offset_in_page(pos),
- 			       source + count, temp);
- 
--		__set_bit(sector & SECTOR_MASK, t_page->bitmap);
--
- 		if (is_fua)
- 			null_free_sector(nullb, sector, true);
- 
-@@ -1186,6 +1198,7 @@ static blk_status_t copy_to_nullb(struct nullb *nullb, void *source,
- static void copy_from_nullb(struct nullb *nullb, void *dest, loff_t pos,
- 			    size_t n)
- {
-+	bool cached = null_cache_active(nullb);
- 	size_t temp, count = 0;
- 	struct nullb_page *t_page;
- 	sector_t sector;
-@@ -1193,13 +1206,17 @@ static void copy_from_nullb(struct nullb *nullb, void *dest, loff_t pos,
- 	while (count < n) {
- 		temp = null_block_span(nullb->dev, pos, n - count, &sector);
- 
--		t_page = null_lookup_page(nullb, sector, false,
--			!null_cache_active(nullb));
--		if (t_page)
-+		t_page = null_lookup_page(nullb, sector, false, !cached);
-+		if (t_page) {
-+			if (!cached &&
-+			    null_can_batch(nullb->dev, pos, n - count) &&
-+			    bitmap_full(t_page->bitmap, PAGE_SECTORS))
-+				temp = PAGE_SIZE;
- 			memcpy_from_page(dest + count, t_page->page,
- 					 offset_in_page(pos), temp);
--		else
-+		} else {
- 			memset(dest + count, 0, temp);
-+		}
- 
- 		count += temp;
- 		pos += temp;
-
--- 
-2.98.0
-
-
+=20
+@@ -2344,7 +2346,6 @@ static void nbd_disconnect_and_put(struct nbd_devic=
+e *nbd)
+ 	mutex_lock(&nbd->config_lock);
+ 	nbd_disconnect(nbd);
+ 	sock_shutdown(nbd);
+-	wake_up(&nbd->config->conn_wait);
+ 	/*
+ 	 * Make sure recv thread has finished, we can safely call nbd_clear_que=
+()
+ 	 * to cancel the inflight I/Os.
