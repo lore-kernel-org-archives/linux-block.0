@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427987;
-	b=N1732pFS7rVo7KFeISbjSKkyZ+YeWYxVxcYE4/Pj+9T6lf3Jryzait4OpiBErHuLlNXm
-	 EEqIdyc6qcN+aUNJLOC/fdh0RIoFKF6gXfohl+DqDS9meZi7BSue/G+PWHTmJeoxVi1nL
-	 +co+nvzplm/urZjiuoNSJtVNpvcFvCoj7Rcw604k7/Iaxheha2Y8ekyn02MnAMWUhztMA
-	 cXD7tq5p0nqscDQX360sDHyqO/jXXMUL/nx6u86mRPp0VumV0bgnChPYKqsTHpBR03q4o
-	 qerX/ote8dfRPGPvlktngFZC5G6p5BpVVoSZ3hQ6z2o1kuQejrbRXRMJImiVpfIUkzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427987;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=PLC7NFHqefR0pSo7t3ciebPghJBeMzhAG35LoW0Sa5I=;
-	b=CLhdGYfNqKnqKae0aiQWMsRr83oz0kfpHz8aMSn7OwauxTX+ZsfatkwU68S/cYAM22/B
-	 mYD5GQEa2rjZQvxhiQC/VFsFOdU2nj/Xp+GJKoWqJKDhGn/5e6UfvQO39s2esPNcTGgfY
-	 FapGfIVcM6ioJrt5OTt+tGHM6Eh8pt8HSEEJ1jJfEUdBUu94sjXaK0ArD/eMrHI3cYC3A
-	 NCHlIYsuMjEf8WIu7mA76az6dd5o46VTm3RRrhYTltXvUsQ039RTR/zKWgOdTKum2ITcT
-	 XMGfaxbPLT6wiNJczX+rmIc25bS8Usivz/H7Oj1ClIXlmqENetntR3nR6xyjTWQfaew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798433686;
+	b=Horo4Tdst5/tcikxRWMbmbhZK53t4qwTCchp61jGZiU3GDxG2JAwhvUbA/PzOA5x/hK2
+	 C+PxDSjl8R4Qnytkt6EhSEEb56YqANzFSupILKZCWx25POd/CRhSW1PkFu3DaZAw+RRiZ
+	 nokgF1tMSTA7RXySJzmyuCalGJ/4HtiJAMvjhvbZjwPQi9yMY9G6CCGXsutE4WI0nXPh9
+	 lt7cp2/uCxlClkJCPBcu3KnvUeH1ie4Jpp/ju+zYiKBlMQMn9BsZIOOtdv52jH200wzk5
+	 t2xv120Yu525PlKhWOLVof1jyfTcStBZ1Altw1E1YcF+lj1LKbCn9QDoFeJZtKTdnrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433686;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
+	b=xtL3rSrknTUi0+yxaeOMZcyc4FFp0ltBjF7zN6SnHPFrHQnv/AGO++Hm4KLv/QhIH+vc
+	 Ad7mJpP+ibpOoO+PlGl8n+FgwdcmJdTK1Kdl2qGUIOAv3IOBKGs1rMbyUqbweKV/uGSfB
+	 Tut6BinYVxO6DXt5kbMH9cFi9L6KXBPNSR1FftM+TUpFzC5X5zs7xhL5nU54m31QQMD88
+	 BxaTTWXHLPJ0nZUWOsxp+UEEtTZBPmclN+ZXnUN2Ul74qOfrTKrZhmKUu8oecBFjAqZRa
+	 PfDeipmnPwoFXKtUcrYMotd63aDnorNxMVdealTP8uPHXEfAw6RCwJdKixG+2wtXBkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qej3KtJz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011059.outbound.protection.outlook.com [52.101.57.59])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C0E606A31F
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 03:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C0E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58c765b527bso3042992b6e.0
-        for <linux-block@vger.kernel.org>; Sun, 27 Dec 2026 19:19:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798427986; x=1799032786;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PLC7NFHqefR0pSo7t3ciebPghJBeMzhAG35LoW0Sa5I=;
-        b=FWXbaWPJiiJDmnwep7a4aJZQJaxAqxD1Cx8kZE8R2zMpshjzJOfwtMZ2h/yNwZRjU8
-         MDxzesULwvngwQymTPK5gku6chU67Am83aC3ec5UHdhiCpkWfrvHz/woDcFiwwn+M8eg
-         04KBk/QzqWfcrTFFSeBZF2sksgDTgyBWXkjcWznscsD4psw4dKSoDkZ5dJN8NudLscSk
-         ofp5WfMMj0fAw4tfb84D+J1XqpkkT9MksQdLUSJRxFM6RZAtSKZdhLuZ0ry5qUTI2hVB
-         0zsPDKwXQrlMfawNiq4AfcvNxfSKcCjznoVaieypofcDnbh/hC1IyRSnJrrTSQeXcaWq
-         rE5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFrIzJINg3fUCBKW155U455RtdWk23j/OLr29SJE3fqwbW/TKzyGB6FZfRDdV6SOdW8VklZn1kEeTEbhQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdEHbLPOU4slPeBxvRfJO/qn2KmJynflMExO7mxr6wcrEM34+H
-	5r0K0P3VliKc2sOsuOtMdBHaAXAtSopTrFa/kSg0Pl9Go83JbxQ83w2ojfVqVKjotMUeQIMUSkC
-	Z4MumPhPzw9rQwpQQ3dt9J+LPsIvxuCIpoLGppysZd5WxLYmoR5zY+VdGw6g=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE25606A31F;
+	Mon, 28 Dec 2026 04:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE25606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qej3KtJz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BXig9iNIL8BFLRNxqXEvyaW81p1s6KMh+x5OM9u/TJi0o+TrNRp8cTfM04EjG00ihWphqVjR9GsCcHCcT9Cb9SwU9tqmNIFZvrKGbBf89gxe9EX8fdAPdcQR/f1MdSzLMVs/0eAxwM0R4b+Ss8Ba7lPGdfpZ+agmDQksUV58bSKBM6U0EjMOi+IsssdW6KL35A3pdI7jb/Jy0hd6EXfyWjU7yFLeh5IrmBGtYTjdgrKuza0GIc0ifAXzpQ5Ic7fb03GyAKqKwqu+IvID7kK8odDWH0vZD05r5CHIXenjWHpO+LI9BJRxpN+bly/awYYakjrHp/V+DV8lHh3YxGEtCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
+ b=FrHeypYvvJtuxsUY6SeFejQCVL/jV/j+tncC43ex7BFC5RC3NX+2fcXXjqYsrlS0a8wRO2bZDeAEEeScOGQCiLQDH8Ak+fMqYVOY0ghqb/k8p16QwidaGak5y1wWoo1OL/miw6PCABVwHGlvx6j77EtZh7EmZjPx0got5SMAvl50kFsa5yBCOhDoUP3zfX5Jg2N40EU0xGce+e+u8SivfkA4xoz0q/h1Oiyan+9gTkylsIM9dgnrOdCc1cmBmBL6utbA26Q4ASQ5LdR5hra/5qkjg4NnFPxyBrVT5w3X+kCQ/Goi90nKyeYfG/hbyMv2gxwyrxfXTELVaiW7EfB7Tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.dk smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
+ b=qej3KtJzHFbVhgtONXmFcbJue7DnUmexhSTgoBS9ExNkR//5NAK4FIWu4E0DFt56lx+DJY/KKzMP7MV4nbQtN1Tdvy+WxNsgS+62brAyOwdkAXu+kWJL5s+KrRKP3PpFxrb2828bZpOIUcku/IyWloV57A9LK5BIeyIKVO+vRv4DRdKaZbvuEMeezU7Z8R07LZc82+u2Cv0FD5gJEEGWYnbzWQRzYjxCSFrxn2qNqIXpTyj3yavpQft96ggNE4k1RiDKzEXTjFqKt74i5P86fn/qO+uxSP2J5ioRMaHm9dgY05+QbHhzYHV8ZAINM/EZK5vB30E3tKA8G33fMcAxtQ==
+Received: from BYAPR05CA0100.namprd05.prod.outlook.com (2603:10b6:a03:e0::34)
+ by CH1PPF0B4A257F6.namprd12.prod.outlook.com (2603:10b6:61f:fc00::605) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 04:54:40 +0000
+Received: from SJ1PEPF000037B6.namprd05.prod.outlook.com
+ (2603:10b6:a03:e0:cafe::9d) by BYAPR05CA0100.outlook.office365.com
+ (2603:10b6:a03:e0::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Mon, 28
+ Dec 2026 04:54:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ SJ1PEPF000037B6.mail.protection.outlook.com (10.167.244.203) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 04:54:40 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 27 Dec
+ 2026 20:54:26 -0800
+Received: from robelin-Precision-3660.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 27 Dec 2026 20:54:24 -0800
+From: Robert Lin <robelin@nvidia.com>
+To: Jens Axboe <axboe@kernel.dk>
+CC: Robert Lin <robelin@nvidia.com>, Ming Lei <ming.lei@redhat.com>,
+	"Christoph Hellwig" <hch@lst.de>, Keith Busch <kbusch@kernel.org>,
+	<linux-nvme@lists.infradead.org>, <linux-block@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] blk-mq: Always rebuild the queue map in blk_mq_update_nr_hw_queues()
+Date: Mon, 28 Dec 2026 12:54:09 +0800
+Message-ID: <20261228045409.117554-1-robelin@nvidia.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261111032154.49207-1-robelin@nvidia.com>
+References: <20261111032154.49207-1-robelin@nvidia.com>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,69 +113,58 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c211:b0:594:17d:e9b3 with SMTP id
- 5614622812f47-594017e254emr1421460b6e.5.1798427986160; Sun, 27 Dec 2026
- 19:19:46 -0800 (PST)
-Date: Sun, 27 Dec 2026 19:19:46 -0800
-In-Reply-To: <6ae6846c.64e51036.15cf6a.0003.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b31d552.00b9346b.be1cf.075b.GAE@google.com>
-Subject: Re: [syzbot] [block?] WARNING: lock held when returning to user space
- in elevator_change
-From: syzbot <syzbot+48ca80a8587c1d97c433@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ming.lei@redhat.com, ngocthang2710.1999@gmail.com, syzbot@kernel.org, 
-	syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
-	syzkaller-upstream-moderation@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B6:EE_|CH1PPF0B4A257F6:EE_
+X-MS-Office365-Filtering-Correlation-Id: 28165699-ba6b-4566-ff47-08df649eae41
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|261223233116899003|376014|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|22082099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	zTz+Ixj0Ii5gFVrAXYli7frrvARV5y3DurApd47R8Ns6tNtsxrvd61BK4cyeRY1oa4If/v6uG4yF6hrdj0L1iBvwq1/bC14NqDuSGBPPbtzQEkZ8phYZzIw1TeagSbeSwVG/SSCi1eoZIV9SvBtnN1IKP96NfZpEocwGF65fFPJnQ0BT62NnPGl+xHEpNQI5BKY1a3EXKuXYVdLK5eWQk90rtTuKoyt5Qv0cWeXhCUcCWuCKp0XTwM0LvfGmKPnRkPW3P84RhwTWlKHYkue6F/pah9j32rpS51bYoCquM264LwPF/J39uhmiMqLyAZICTp26skNkw60IBqQSrFkKPaV5PUmNp4i7AgahThgrdsdULIKG9CY4kS2+1gnJR4VFQaXv2P/8BGVF/MF1fk0SlCcMaOZkVZnqnbm1xJzOiPJAujqP5bcIxi8aIXfq7bRiOA744mr5djhnYe1sE8RKbj8sQzWgKMWlIw+NSlzEcA1oX0ahGBpjetUlNfBlAqJIIMZD0Ul+BveF2j/7uQeRBM+0AWbmtxq0BhV/BVxwBtCire6W3RmB9PmXGuktolTQ05GsE0LlZig8p3J9frOVkTkDgN1kylpt2gUM4c1kgiHctHovn7/riegXVYg1Qgx+LO9xdX1A/OZnet6iAovl2+joQlTPcfDT8XyRlzyUlzCdNDcc1lm8jJuBU8Cze2IEA6bS26CJmn4fOmHjPg0pYQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	/zRpbZlxO2X4G62hJhX4zJnvDtbNPaiveb683xDLzcZsl/5JxwUFqK0OIeKqsjvA/0F4ktWRAKZlgIlZ6CmEE64tiMCiNxcBIWhHdZYsvnPHvkh82FtH08WP5FUYJ4YlAc/rJep8LQUqnROSb2guE2rAKmZnLExt4T8SFwAMj6wfz2eKAXQ4JxuI3Dv4NnCOXVTpT1mC1pKllm9v9j3hWs4JFYwfE0wbRgz1MRQiKrNeNelvYoPORaWHNSqYoGh59Wv5LoYX5vqqBq1eFq7f+jnBUAva3tKWIho7WBf8zs1wtZT797F5BqTrDgGrcjtTuPQtMYQq/Dgm9Um+B50+cUyIJQ2adkJFoPlIda16ITA3rXN/ZxvCZTp9ndv9WxUPWCDisz7ZhApunISrjbH/mTZ9l35orM2MY83IHUNNcKbXeMt7QdkLXCs9tCYulXDz
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 04:54:40.0637
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 28165699-ba6b-4566-ff47-08df649eae41
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037B6.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF0B4A257F6
 
-syzbot has found a reproducer for the following issue on:
+Hi Jens, Ming, Christoph, Keith,
 
-HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1553f8ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=f90d88f0a3d2d65f
-dashboard link: https://syzkaller.appspot.com/bug?extid=48ca80a8587c1d97c433
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14006511580000
+Gentle ping on this patch. I have also added linux-nvme and a few more
+reviewers, since the affected path is the NVMe controller reset.
 
-The issue was bisected by AI to:
+In short: __blk_mq_update_nr_hw_queues() returns early when the number
+of hardware queues is unchanged, but for NVMe the managed IRQ affinity
+is recomputed on every reset, so the CPU -> hctx map can become stale
+even though the queue count stays the same. I/O from some CPUs is then
+sent to a queue whose interrupt is affine only to offline CPUs, and it
+only completes through the I/O timeout (23-30 seconds on my Jetson
+Orin).
 
-commit f6661b1d0525f3764596a1b65eeed9e75aecafa7
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Wed Nov 27 13:51:30 2024 +0000
+It can be reproduced without suspend: offline CPU4 and CPU5 shortly
+after boot, then write 1 to reset_controller and issue direct reads from
+CPU0 and CPU1.
 
-    block: track queue dying state automatically for modeling queue freeze lockdep
+Any comments would be appreciated.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=149e85a0-27a8-468a-949d-775da8764890
+Thanks,
+Robert
 
-AI-generated root cause summary:
-A race condition exists between concurrent DM_TABLE_LOAD and DM_DEV_REMOVE
-operations on a device-mapper mapped device. In __dm_destroy(),
-blk_mark_disk_dead() is invoked to mark the queue dying and start queue draining
-before waiting for mapped_device holders to drain, allowing
-blk_freeze_set_owner() to overwrite q->mq_freeze_queue_dying on the request
-queue after another thread in table_load() freezes the queue via
-elevator_change(). Consequently, blk_unfreeze_release_lock() observes
-q->mq_freeze_queue_dying as true and skips releasing the lockdep map for
-&q->q_usage_counter, triggering a lockdep warning upon returning to userspace.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=48ca80a8587c1d97c433
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+48ca80a8587c1d97c433@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-
-device-mapper: ioctl: device has been removed from the dev hash table.
-================================================
-WARNING: lock held when returning to user space!
-syzkaller #0 Not tainted
-------------------------------------------------
-syz-executor396/6252 is leaving the kernel with locks still held!
-locks held by syz-executor396/6252: 1, on CPU#0:
- #0: ffff88802afa5468 (&q->q_usage_counter(queue)#56){+.+.}-{0:0}, at: blk_mq_freeze_queue include/linux/blk-mq.h:960 [inline]
- #0: ffff88802afa5468 (&q->q_usage_counter(queue)#56){+.+.}-{0:0}, at: elevator_change+0x33b/0x5e0 block/elevator.c:684
+Original patch:
+https://lore.kernel.org/lkml/20261111032154.49207-1-robelin@nvidia.com/
