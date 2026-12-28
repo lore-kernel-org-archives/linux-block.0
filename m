@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466946;
-	b=jzUdym8G8WlM6Htze3DWx61R6KiQevOp6b6iianc5MpmpX3WhZ1waOxaEPK+BER3vpyY
-	 O66mg6cKDQ7SmJ1tt343CdtNGobc7YiAjS1s7w6vxuuPqYD7YhzoW3abPPWEpazF8Nsyb
-	 ZR4W1ini4TUoh+mv/fvwiqzKNdzEWLZN8K7iaN/iL5T14tVjSghCAAnK6Errg+bVrkPDm
-	 PdkGBIAlVbjtfnecVXp5tMOfHgKYkOgBbKTHKLvmt+FPLbchOvVLO29R0JCUOdZieN86t
-	 QT1ox1/G6RxSmeb7+Jd2D5VyvdVsNSGMH2oXAXz78MENdw5Gipy/jz9BaOY/52rmdFg==
+	t=1798468482;
+	b=cK5V8uakq3VTQVzKttFoIiQRci6H5imjWgqpJDAaGcRJvE8/fIJ87OeI9qOsh5b3I4XL
+	 q+GuZE2pggnahZe6HkpOtylP7/6Gxw9DFrC702hRzjKFDqRms262arrZOAJFVZ+sOn3Di
+	 rkC87tk4OrIj7AlydtThkein5rDjbvw5UQhv+t1/n69FbdlrHh2T0vslXfDV6K048wPue
+	 PVeGrVWU5+G3HmmpPEwKeMqF+mWPA3nXU5l8ZqQOcXmUsS+xqAxFZCR356JiIVagnhmxB
+	 bWjWNlQhytw8k/nq0OyRJHiOZObXr/AdXLTQr+nkzW6HKbyU/g5gREOEIz6ZoPnkU5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466946;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
-	bh=Ed5LZ08/oJMJnwuAWSRyV3kHXyny/pFVCMZKziVtOLI=;
-	b=R5uJtRkSMuE6oDI9CuRlAy230C0SVP17XSTpsCxX26RUMmcG375UbBrSdQFDi3HLUUcZ
-	 SuhdLxiS6NdHpTdTu7O1hpFg3Vt79JM3WpK9UuGZlUczWYpdpdFU9N0hazffxNIdpew4r
-	 SNuFFr/zzWZ9cd8/Sho8rgbMffDgQJtTEANqA9y+e4Lhl6qADJdZEfX7EIArvFaFo1A5r
-	 rEDsrVN/Z2e04ZLrIu2J21BFyMNRmO9cYK4YqvWGmqPp9JI1R6FD/kOXVMKbD3SRZFzxY
-	 w1glT7zVplbcBvp9QTt8WrvsyeHsbu/b6zbbMzYBMScBC+TrM0gt6XH79WHTIHKIg0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468482;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=aiHfukXOLVOdSuYIB16KzPuOtIVsNQOk8rDjydnPl9s=;
+	b=3c5tZBBXjhVouUwdZOMZXTe0Y7a4/lwNd+ibrKCOaUgD1YJiBhqMRotbPu7xEiXe+95d
+	 0oe0xrHShdpPf/Jg62gDRxg2CxIMvOHeK41VIbtMGXyW3mm/ZbwoRXuZjRk3oZXq6Y/0U
+	 YIKgB3oTDpT/fLw/ugsb6sXPCUbGaIbS04u+Y+8H+8so5V1/KiwqVlmSpVH8DjYHprWxg
+	 gVKy5aeW4NOeXf2F+jm/ibqVjnkExj1b/edes8IrSrIddYILy30soU8kzPqOCvjv/zzJM
+	 OW8TGYrQ0k7SGuXl1QBGTNAqXdzJqK3ZL+UtPAb26mCFhpsatxIMkfPHNquzXuXbyiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=huawei.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9713E606A685
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 14:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9713E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jydVc2kxJz1ypB
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 22:08:56 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 871B640576
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 22:08:58 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnT5Z3bTJrlhh2Cw--.51559S4;
-	Mon, 28 Dec 2026 22:08:58 +0800 (CST)
-From: Yang Erkun <yangerkun@huawei.com>
-To: axboe@kernel.dk,
-	josef@toxicpanda.com,
-	prasanna.kalever@redhat.com,
-	yukuai@fygo.io,
-	nilay@linux.ibm.com
-Cc: linux-block@vger.kernel.org,
-	nbd@other.debian.org,
-	yangerkun@huawei.com,
-	wangkefeng.wang@huawei.com,
-	xiujianfeng@huawei.com,
-	chengzhihao1@huawei.com,
-	yi.zhang@huawei.com,
-	houtao1@huawei.com,
-	leijitang@huawei.com,
-	huawei.libin@huawei.com
-Subject: [PATCH v2 0/7] nbd: allow parallel genetlink operations
-Date: Mon, 28 Dec 2026 21:57:33 +0800
-Message-ID: <20261228135740.2532786-1-yangerkun@huawei.com>
-X-Mailer: git-send-email 2.52.0
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB06E606A695;
+	Mon, 28 Dec 2026 14:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB06E606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
+ (Coremail) ; Mon, 28 Dec 2026 22:34:35 +0800 (GMT+08:00)
+Date: Mon, 28 Dec 2026 22:34:35 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: axboe@kernel.dk, akpm@linux-foundation.org
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] sbitmap / kyber: general protection fault in free_percpu()
+ due to uninitialized sb->alloc_hint when depth == 0
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -68,61 +51,79 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgBnT5Z3bTJrlhh2Cw--.51559S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw48XFW3tF13AryxXFyfXrb_yoW8WF1fpr
-	W3ta9akr4kGF1fuanIva1xJFyruF4kX3WfJF12ga409ryUCryYqrWrKa4kta43Cr97ZF17
-	ua18tas7Ca15Cw7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0E
-	n4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxAIw28IcVAKzI0EY4vE52x082I5MxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IY
-	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUxrcfUUUUU
-Sender: yangerkun@huaweicloud.com
-X-CM-SenderInfo: 51dqwvhunx0q5kxd4v5lfo033gof0z/
+Message-ID: <15348e88.1217b.1a2bd131c15.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygD3r9N8czJrNtKnAA--.22163W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcPAmsyS1sJRgAAsN
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Each nbd doit only touches the state of one device; the only global
-state is nbd_index_idr, accessed briefly under nbd_index_mutex.
-genl_mutex nevertheless serializes the whole genetlink doit path, and
-nbd_disconnect_and_put() sleeps in flush_workqueue() while holding it,
-so one device's teardown blocks every other device. This series enables
-parallel_ops for nbd.
-
-Patch 1 is a cleanup. Patches 2, 3 and 4 fix bugs that are reachable
-without parallel_ops. Patch 5 makes device publication and the status
-walk consistent for concurrent genl handlers, and patch 6 makes other
-genetlink operations leave a device alone while a netlink connect sets
-it up. Patch 7 enables parallel_ops.
-
-A minimal netlink client on an 8-vCPU KVM guest, 32 devices x 10
-connect/disconnect cycles, median of 3 runs: 378 ms -> 27 ms.
-Connect-only and status do not change.
-
-The series was developed with assistance from an LLM coding assistant.
-It was used to analyze the races, draft the patches and changelog, and
-write the QEMU KASAN stress and functional tests. All changes were
-reviewed and tested by me.
-
-Yang Erkun (7):
-  nbd: drop the dead NULL check in nbd_open()
-  nbd: don't open a device while a netlink connect sets it up
-  nbd: validate the backend identifier under config_lock
-  nbd: decrement nbd_total_devices when a device is removed
-  nbd: publish devices atomically
-  nbd: don't touch a device while a netlink connect sets it up
-  nbd: allow genetlink operations to run in parallel
-
- drivers/block/nbd.c | 138 +++++++++++++++++++++++++++++++++-----------
- 1 file changed, 105 insertions(+), 33 deletions(-)
-
--- 
-2.43.0
-
+4oCLSGksCgoKICAgIEkgYW0gcmVwb3J0aW5nIGEgZ2VuZXJhbCBwcm90ZWN0aW9uIGZhdWx0IGlu
+IGBmcmVlX3BlcmNwdSgpYCAoY2FsbGVkIHZpYQogICAgYGt5YmVyX2V4aXRfaGN0eCgpYCAtPiBg
+c2JpdG1hcF9mcmVlKClgKSByZXByb2R1Y2VkIG9uIExpbnV4IDcuMy4xLgoKCiAgICBBbmFseXNp
+czoKICAgIDEuIEluIGBibG9jay9reWJlci1pb3NjaGVkLmM6NDYxYCwgYGt5YmVyX2luaXRfaGN0
+eCgpYCBhbGxvY2F0ZXMKICAgICAgIGBzdHJ1Y3Qga3liZXJfaGN0eF9kYXRhICpraGRgIHVzaW5n
+IGBrbWFsbG9jX25vZGUoKWAgKHVuaW5pdGlhbGl6ZWQKICAgICAgIG1lbW9yeSksIHRoZW4gY2Fs
+bHMgYHNiaXRtYXBfaW5pdF9ub2RlKCZraGQtPmtjcV9tYXBbaV0sIGhjdHgtPm5yX2N0eCwKICAg
+ICAgIGlsb2cyKDgpLCBHRlBfS0VSTkVMLCBoY3R4LT5udW1hX25vZGUsIGZhbHNlLCBmYWxzZSlg
+IChsaW5lcyA0NzYtNDc4KS4KICAgIDIuIEluIGBsaWIvc2JpdG1hcC5jOjEyMC0xMzBgLCBgc2Jp
+dG1hcF9pbml0X25vZGUoKWAgaGFuZGxlcyBgZGVwdGggPT0gMGAKICAgICAgIGJ5IHJldHVybmlu
+ZyBlYXJseSAqYmVmb3JlKiBpbml0aWFsaXppbmcgYHNiLT5hbGxvY19oaW50YDoKCgogICAgICAg
+ICAgIDEyMDogICAgaWYgKGRlcHRoID09IDApIHsKICAgICAgICAgICAxMjE6ICAgICAgICBzYi0+
+bWFwID0gTlVMTDsKICAgICAgICAgICAxMjI6ICAgICAgICByZXR1cm4gMDsKICAgICAgICAgICAx
+MjM6ICAgIH0KICAgICAgICAgICAxMjQ6CiAgICAgICAgICAgMTI1OiAgICBpZiAoYWxsb2NfaGlu
+dCkgewogICAgICAgICAgIDEyNjogICAgICAgIGlmIChpbml0X2FsbG9jX2hpbnQoc2IsIGZsYWdz
+KSkKICAgICAgICAgICAxMjc6ICAgICAgICAgICAgcmV0dXJuIC1FTk9NRU07CiAgICAgICAgICAg
+MTI4OiAgICB9IGVsc2UgewogICAgICAgICAgIDEyOTogICAgICAgIHNiLT5hbGxvY19oaW50ID0g
+TlVMTDsKICAgICAgICAgICAxMzA6ICAgIH0KCgogICAgICAgQXMgYSByZXN1bHQsIHdoZW5ldmVy
+IGBoY3R4LT5ucl9jdHggPT0gMGAgKGFuIHVubWFwcGVkIGhhcmR3YXJlIHF1ZXVlKSwKICAgICAg
+IGBraGQtPmtjcV9tYXBbaV0uYWxsb2NfaGludGAgcmV0YWlucyB1bmluaXRpYWxpemVkIHNsYWIg
+Y29udGVudHMuCiAgICAzLiBXaGVuIHRoZSBJL08gc2NoZWR1bGVyIGlzIHN3aXRjaGVkIGF3YXkg
+ZnJvbSBga3liZXJgIChvciB0aGUgZGV2aWNlIGlzCiAgICAgICByZW1vdmVkIHZpYSBgZGVsX2dl
+bmRpc2soKWAgLT4gYGVsZXZhdG9yX3NldF9ub25lKClgKSwKICAgICAgIGBreWJlcl9leGl0X2hj
+dHgoKWAgKGxpbmUgNTE4KSBjYWxscyBgc2JpdG1hcF9mcmVlKCZraGQtPmtjcV9tYXBbaV0pYCwK
+ICAgICAgIHdoaWNoIHBhc3NlcyB0aGUgdW5pbml0aWFsaXplZCBgc2ItPmFsbG9jX2hpbnRgIHBv
+aW50ZXIgdG8KICAgICAgIGBmcmVlX3BlcmNwdSgpYCAoYGluY2x1ZGUvbGludXgvc2JpdG1hcC5o
+OjE4N2ApLCBjYXVzaW5nIGEgZ2VuZXJhbAogICAgICAgcHJvdGVjdGlvbiBmYXVsdCBpbiBgcGNw
+dV9jaHVua19hZGRyX3NlYXJjaCgpYCAvIGBmcmVlX3BlcmNwdSgpYC4KCgogICAgSG93IGBoY3R4
+LT5ucl9jdHggPT0gMGAgaXMgZGV0ZXJtaW5pc3RpY2FsbHkgdHJpZ2dlcmVkIHZpYSBgbnVsbF9i
+bGtgOgogICAgMS4gQ3JlYXRlIGEgYG51bGxfYmxrYCBkZXZpY2UgdmlhIGNvbmZpZ2ZzIHdpdGgg
+YHN1Ym1pdF9xdWV1ZXM9MWAsCiAgICAgICBgcG9sbF9xdWV1ZXM9MGAsIGFuZCBgcG93ZXI9MWAg
+KHNvIGBzZXQtPm5yX21hcHMgPT0gMWApLgogICAgMi4gTGl2ZS1yZWNvbmZpZ3VyZSBgcG9sbF9x
+dWV1ZXM9MWAgdmlhIGNvbmZpZ2ZzOgogICAgICAgYG51bGxiX3VwZGF0ZV9ucl9od19xdWV1ZXMo
+KWAgZXhwYW5kcyBgc2V0LT5ucl9od19xdWV1ZXNgIHRvIDIgd2hpbGUKICAgICAgIGBzZXQtPm5y
+X21hcHNgIHN0YXlzIDEsIGxlYXZpbmcgYGhjdHhbMV1gIHVubWFwcGVkIChgbnJfY3R4ID09IDBg
+KS4KICAgIDMuIFdyaXRlIGBreWJlcmAgdGhlbiBgbm9uZWAgdG8gYC9zeXMvYmxvY2svPGRldj4v
+cXVldWUvc2NoZWR1bGVyYC4KICAgICAgIE9uIHRoZSBzd2l0Y2ggYXdheSBmcm9tIGBreWJlcmAs
+IGBmcmVlX3BlcmNwdSgpYCBjcmFzaGVzIG9uIHRoZQogICAgICAgdW5pbml0aWFsaXplZCBgYWxs
+b2NfaGludGAgcG9pbnRlci4KCgogICAgUmVwcm9kdWN0aW9uICgzLzMgZGV0ZXJtaW5pc3RpYyB3
+aXRoIGBzbHViX2RlYnVnPVBgLCBhbHNvIGhpdCAxNCB0aW1lcwogICAgZHVyaW5nIGZ1enppbmcg
+d2l0aG91dCBgc2x1Yl9kZWJ1Zz1QYDsgMC8xIG9uIGNvbnRyb2wpOgogICAgQXMgYSBjb250cm9s
+IG9uIHRoZSBzYW1lIGtlcm5lbCAoaW5jbHVkaW5nIGBzbHViX2RlYnVnPVBgKSwgb21pdHRpbmcg
+dGhlCiAgICBsaXZlIGBwb2xsX3F1ZXVlcz0xYCB1cGRhdGUga2VlcHMgYG5yX2N0eCA+IDBgIG9u
+IGFsbCBoYXJkd2FyZSBxdWV1ZXMgYW5kCiAgICBjb21wbGV0ZXMgY2xlYW5seSB3aXRoIHplcm8g
+Y3Jhc2hlcy4KCgogICAgU3VnZ2VzdGVkIGZpeDoKICAgIFNldCBgc2ItPmFsbG9jX2hpbnQgPSBO
+VUxMO2AgaW4gdGhlIGBkZXB0aCA9PSAwYCBicmFuY2ggb2YKICAgIGBzYml0bWFwX2luaXRfbm9k
+ZSgpYCBpbiBgbGliL3NiaXRtYXAuY2AgKGFuZCBvcHRpb25hbGx5IHVzZQogICAgYGt6YWxsb2Nf
+bm9kZSgpYCBpbiBga3liZXJfaW5pdF9oY3R4KClgKS4KCgogICAgVGhpcyBjYW4gYmUgcmVwcm9k
+dWNlZCBvbjoKICAgIEhFQUQgY29tbWl0OiA3OWE5MDc2MDlkNTNkNWNkNjQ1YjQyYzExNTUwZDI5
+NWQ0M2FiZjk5CiAgICBnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0YWcgdjcuMy4xKQogICAga2Vy
+bmVsIHZlcnNpb246IDcuMy4xLWNmdXp6LWRlYnVnbGlzdCAjMiBQUkVFTVBUKGxhenkpIChRRU1V
+IHg4Nl82NCwgS0FTQU4pCiAgICByZXBvcnQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9rWjZI
+N2I0eAogICAgY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy8weWhrMXI2
+VAogICAga2VybmVsIGNvbmZpZzogaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3LzFGZkNjdmloCiAg
+ICBDIHJlcHJvZHVjZXI6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9NYzViSFdpVQoKCiAgICBb
+ICAgMTMuNDQzNTM2XSBPb3BzOiBnZW5lcmFsIHByb3RlY3Rpb24gZmF1bHQsIHByb2JhYmx5IGZv
+ciBub24tY2Fub25pY2FsIGFkZHJlc3MgMHhkZmZmZmMwMDAwMDAwMDA1OiAwMDAwIFsjMV0gU01Q
+IEtBU0FOIE5PUFRJCiAgICBbICAgMTMuNDQ4MzQ2XSBLQVNBTjogbnVsbC1wdHItZGVyZWYgaW4g
+cmFuZ2UgWzB4MDAwMDAwMDAwMDAwMDAyOC0weDAwMDAwMDAwMDAwMDAwMmZdCiAgICBbICAgMTMu
+NDU5NzIyXSBSSVA6IDAwMTA6ZnJlZV9wZXJjcHUrMHg4MzEvMHhkNDAKICAgIFsgICAxMy40ODgw
+MzhdIENhbGwgVHJhY2U6CiAgICBbICAgMTMuNDg4MDM4XSAgPFRBU0s+CiAgICBbICAgMTMuNDg4
+MDM4XSAga3liZXJfZXhpdF9oY3R4KzB4NzMvMHgxNjAKICAgIFsgICAxMy40OTA3OTNdICBibGtf
+bXFfZXhpdF9zY2hlZCsweDE1NS8weDM3MAogICAgWyAgIDEzLjQ5MTgyMF0gIGVsZXZhdG9yX2V4
+aXQrMHg0My8weDYwCiAgICBbICAgMTMuNDkyNjUwXSAgZWxldmF0b3Jfc3dpdGNoKzB4MTI4LzB4
+NTgwCiAgICBbICAgMTMuNDkzNzEwXSAgZWxldmF0b3JfY2hhbmdlKzB4MjZmLzB4NDkwCiAgICBb
+ICAgMTMuNDk0Nzk0XSAgZWx2X2lvc2NoZWRfc3RvcmUrMHgyYzMvMHgzNjAKICAgIFsgICAxMy40
+OTYyMTBdICBxdWV1ZV9hdHRyX3N0b3JlKzB4Mjc2LzB4MzIwCiAgICBbICAgMTMuNDk3NDMwXSAg
+PC9UQVNLPgoKCiAgICBCZXN0IHJlZ2FyZHMsCiAgICBsaW5nY2hlbiBLb25nCg==
