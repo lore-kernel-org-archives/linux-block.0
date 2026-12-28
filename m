@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455251;
-	b=v68swJSai6eGb2g6dhw41UdOlwX5Sq1vG3rQxeSijCiAVEpk+PiUT5hK/GuzVdVCPOfS
-	 PQ1bQRbu/dd4V4s+sbzKR3fztutGsmziF1ghy8qkVvXBOWQEziUUhAQtd2I+KAFbNP13Y
-	 tXFJdmNSdebz5bAD64GC66K6z6W4QH7a2FaWLIprhnQ+HSEkDPa88Ck82rznT+gnPn1j0
-	 J6mWat18juc4VY6kx9cOBlH6HdnbMUbi7w1eZhb8AmGXnpa0asAf9pyDVibuh0VGkm5im
-	 M7F0YiP0MrRIFr+VTLr1GH6Q+8vjE2gqYnbPi/qQZz9uSNGZXuXe0W5oZSePE/+jhGg==
+	t=1798455254;
+	b=FPjNI5hLoYlFEmSbV72xuvbzqyBrOZBGkAomuxTl9GKXeG9e30yKkttYtw69+FO9ccFh
+	 7PyNCBeg27mx/IFdPPd6NyjRIb794pdmSf2FivKqmYVB1uQCN8oqwkDCfy1sovRP2g6qE
+	 cSkhTzo24IivTqYReGoaT9a7y43iNU+ZaZhPmPWWhQJY4yZTSRUzRYne5gHqWbkw56MTZ
+	 pgt7RVYpVWm2gmW48XZKJk7Zgh1nVRNySKMHpdficQ+GG8nhrTc/eGflBh5/fpfufD1MK
+	 CqhoR+UzNZh/spDvLPhZJtr1j28s+0lEWdG3x4dbyXw7/jwyvKQ9/oUqbA8bCoWS/8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c2JXmk2XpSy19RWKTH0m+XlkdGoEwIgDwyxi7To0E7A=;
-	b=S79S4EW6lI0nUJJMWyjog5ODv2QHq4Ajy6OKJynAQpYz84nXaEYvSWPuRdNjSS4kaOI4
-	 BQffu6SZvXf/PO8SgGNORosHYanaZlajMO24ktZOIIK7sp16wfbZdl9AkTfdjzvAXgZMt
-	 nsTrObZQh3U2O7VgcxP0sDFyNUDCKfUdyvf1yRbByWrUaBuN5MNeOK2db84PZOfaDf8zU
-	 K4Lj1XLP+aelox461c/fZMmRE3FbLBcnoeofPU7v15Lxy1CaLL3XLpT1nAacSlyIKtSk+
-	 ZCjigCazDWYbp2oz5/zZxtz3RFNsrZMWTrFZqtzuMTrzASqO3nNqkkCHUrKpfqQKSog==
+	bh=haORg0hxmNS0Q5IaQtgJjIUrJAJiUFYeiEHcK0U9gyg=;
+	b=Z36jgPlvVq60ZqfVVjnqkoM+r123DbShCUlpEfFpTq7Q5S0COhp688ApaDl03fOjaal1
+	 U7JuO7Ml2hY3BV7svBlUeYfokyva0TNKGVkbc+NJ5C27VyeUfDynQ9flZ+BXhgn5NDuUP
+	 fBYrQ1CR1B6AN5itGYmppCOb8NzlGqPpWeCFWs0sJbtXTJhMLwp2hC4nkumB8WCRTWz5O
+	 +iLt+iYLw+ZRnriAnJgER++qc/ekT0qgvD388Nk/B7GMQtg0K70F4rPRdNMDiY4PIxiaH
+	 6Ya7CYH/JRq/osHQ/eGnRjVYsyBlAWWQDs4FYjzYDFPLyv26W6ZapTBMJPvS4qDKMGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6v+tqOC;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fyp6w7WX;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74444606A31F
-	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 10:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74444606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098BE606A31F
+	for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 10:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 098BE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6v+tqOC
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f24b5503e2so350271b3a.1
-        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 02:54:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fyp6w7WX
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8ef7387257fso217864b3a.0
+        for <linux-block@vger.kernel.org>; Mon, 28 Dec 2026 02:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798455251; x=1799060051; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798455253; x=1799060053; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c2JXmk2XpSy19RWKTH0m+XlkdGoEwIgDwyxi7To0E7A=;
-        b=t6v+tqOCGsdknAn3Mdoh1IGiULD96oASuDsbG0RRMcruvweb3TipB+ca1HJMEggE7v
-         WNNgOlEXnO4xOpcTP1iZt5Ka4Q6MdeAPPoVifjEqgQTotiWX2tNNjskGO/l3RKEYR2bg
-         uuPQTlFWuZeq80gLpTHZcQ72uqWUJpEPgZU+sC3C0eogkp7r9MJnHIuduvViSDEYxjSo
-         8NnjFXt3yzHyERNuAOivhrrTHg7/AG472Bg63gwT513GaAv5siO5eW3CSWmwelYUq7V2
-         2wKh7BTryU8a6dxwybSRlYDZd7fn4LCZnW+J10k8ZTDDtdnB2Cal7N4icQi+ByAs3aJk
-         O/Cg==
+        bh=haORg0hxmNS0Q5IaQtgJjIUrJAJiUFYeiEHcK0U9gyg=;
+        b=Fyp6w7WXc28AaDQKPOpVTWezNJaPTVOqx7aWPgeotqVsLgMRe/sO80i7dkJk46nkkd
+         NQ055sxO3WbbpT4SttsQpLru0QoxyrAkwYRX6Ff5u2MrZHjsmumoTunftLlLOR/K/kGI
+         Xm3PMKe2cm4m0oIU3rpSkNFnW8U5HRX+w+QIzYAju+JToqSr937zsuCN/vFT+/t7HROp
+         4SDb/j0rHZ668/kSTcw/s8AjKbtkGEhFv2Ui+fytsY5aA4J/5UHQL2plJqkPiEUkMIvv
+         v9AXD9zO/VWo6KtydM7tgAnxerQj1BxUHs8hEL3SX5YoIpJNEkwlnxJ4pTpy7hnR2D1s
+         hPPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455251; x=1799060051;
+        d=1e100.net; s=20260707; t=1798455253; x=1799060053;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c2JXmk2XpSy19RWKTH0m+XlkdGoEwIgDwyxi7To0E7A=;
-        b=s8EjawpfZ8GYEvedhbJ6WXxNZ7z2HIZQZjwm/aTIuDMXIMSwanUxjYVQ00iaTLhXeo
-         VPFBKUySJMBdfJdCmCn6FLimQd/V8PjjW4v3HKD8mi2d6rak6TzZbx0gcCDnWT/ayPGR
-         qwbPlztOyA7ca5T8Rrut/aWdVYp3KYAR98NAVnhTYjP5Ed0IGNg9Z79VaBW603Mvl3lO
-         76vZdVJzYTLisEvslbIYi1ilCycXd6Bl9A6RXLvPfLNgD+ODL00+2cjX1XGpqIXb25jk
-         rM+2iNJcgUbBMjpsBK5J0XUQ5dQ+AexvDdUAyr39JXCv6cOth9B8z3S6/uqkGy9d/aB1
-         kUVw==
-X-Forwarded-Encrypted: i=1; AL+hErHOA2J9Y5F9i5qdWPTZ0M/PWzAeDoRqTtqkW28yABtB/eXINxpXiJ+U/GWesogapfs2bz7PhMhae2ctYA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFySIaR7uVmUdwhG2OVDPOuXG/lPbuD3NGgj7XNSMF3p71fWjq1
-	sR+8c1AX1txxizFvAZ+wkQaXERinfi+hLUoQazpD+GSKeoEjR8kEplwN
-X-Gm-Gg: AZFdTZeDUuPo3SXzVFoVpC1VuvVoOTrl1uR8WMo7n1ni76a5mv2dDXPizoSlNUWR3mt
-	3x5VbvRsy1B61eNwZME4xG4Osa+kJWdJVfNQBmRpE8vuggjVcLIaOYMszXfFOmomz2WgBeV3gfg
-	6/OOP0QAl4lJdSU1p6/Wr2gZgA0CGnbupM6zXlgofbnjz00o4q4yMphDAaDajcSU5OGiDUD6F6W
-	EdVUAopo9F6eKhxGyKl0ueGvlZ2qH31c/9tyeEe9kW4HOvA8oyq0q5IGjuC7R3r9PNBTPo2gTJx
-	SBTbLKtoa1MYeDdfaM6HkiWT/btsRJB/2vktglhav2qX8NW/PJiqJIVI2zgt8ZfttmukuatE/gr
-	wJfC3hitAPjJ0907m9DfZwEe9kDr4+SAUpRm+WaFLbCQpzY6SZ34LXQNdGfhmO2zCG56UZY5rvu
-	Vtwyefd/K9Y4pPY1J7ADVPLc/fro/FCsnb2pYnEy1ZWpkHyPOPPZIhSXFe6EzgChwe1wcBFPtxh
-	Xh3dlj3rZutdP7yHaIdgaKy4iKVHlkYKFrY6m4eaS1u+xyNO41VaReLLNDvhdqqMohwhG4tmVKI
-	a9bDwggneOcWkoRcKf+2FcZLE/7vEroF4Sl9OpWf25yWFjD5tOH+U0v555IgEzZwhUR/+/9IPV1
-	bwcglreF2w760YUKkljELyYm+ICOIy9mAYTYMhO3fFvfJTCOEkBEvlWvq5KG5TSXnClq2HxRokn
-	zYz6R1026jLKpJ
-X-Received: by 2002:a05:6a00:2988:b0:8a0:92ec:5f1c with SMTP id d2e1a72fcca58-8f2749f649fmr25686948b3a.0.1798455250686;
-        Mon, 28 Dec 2026 02:54:10 -0800 (PST)
+        bh=haORg0hxmNS0Q5IaQtgJjIUrJAJiUFYeiEHcK0U9gyg=;
+        b=bL5UnqhSSYUTaToScg+EPgQD505GHCpwhGfCGwz/3eoXqSzO/EUgU3URqa5axYMFsD
+         sIietW0LvoAdsIswlAwrksjbrUvEeIAlgiUoOWn/+nn/a2ApYp3+Zqw7YlKTfYJHijqT
+         32rQ03tusj1m5lpTUFOOCuPT/hefQKxMWkLRiCzUxJhL7Ss5zTAmqnq24LBI0Cuqo/Ek
+         2jyiufDzd+PTLQHFzWOtKYIbEipfw8CPD+SnuJatR/B3XY57uSnUZBWpEnldDpB6IfCb
+         vgxi7yJRhD4uLQYkrdeHAuFKx+tbEG+ZNiDGxWBsHnp6Kb0m1sUXjF0YUGtglfxcTJbU
+         RoZA==
+X-Forwarded-Encrypted: i=1; AL+hErGpFeVpuOVoeRPgVWEEtsMdNfnPmEej8HYnvAZbdSIQQQBYvjE8udLSu8OysTZYo0OUitplogi5U9Ojvw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHF5zQVLrWQwhVRELO0V6KjcaN0cXAPbDAKML4aBRTp8sYLSr+P
+	S0GSwduEkq0NzpzmSw37vzQwHN3moCIjyM2/mQFC/KeKrr/iSDgYr1q1
+X-Gm-Gg: AZFdTZfSGEhn2gS0TNPhEK0vk3UcKP39uKcrybsQ6EX/2gBYM+/2WfAW3HiL7nmyh8Q
+	46RdWZw8PKR/TxcerkvwhoSiQMIv5IuGr6oPBjkrOVh/ZakAjfnHxEHUX1z1J+bH8BxfihfyjA9
+	d/aaCTEVkrsahvDPjHoIsfM/Y/4JXGfWBbg+zH0n55VV3L7wvsbUANODtY7W7nWIAz6Vg1ALgzi
+	coWbBykKcLbUa70uY/Owv6tRAXW7tVM4fbKXbPuoIe0hujN8YOauKwiQUtsyNxKgX+I9JZ9Fs3U
+	20tFcc45tPA203u8JfoIjhtbpT8atTZ17gmSYJ5m9l2GxZ+TbJ7ECLNUawSzPi/ijb4TlQgCspf
+	74supF/W3oPFRwE0+lSGuSVwcxlHaZi0H0HL/hVTWYnJbmcZiMZC7kWnzuKq/RnsN+k0z9XzWXA
+	JCbluoQxN/SRL64Nyrr8dZH6zROCGDlPfXE69o75YU+ChuXaaAgJqsK750Ob7TMakGlZPHu8Wxd
+	WxkWqKQqBWyBmpA8UW6Snhm70luH46NiPNGZoh/KVM6+EKSvPTK/x/BhtVaHvmIaUgZH9+M3GFj
+	ybEEJZQ09X0L/0qni/qtfs3RH2I0Je3rIe+wu+pCwrdiF4PmYyR6owzMHQNJJEtlvpuy3fIcuVS
+	JwoCG+pFcHUFkgMeQjuYwfJhzuBzkGmedPqsGR9V5Us5YGR8zl1vFlJ+laBmjX1jjqSu40D7HY9
+	GpAHhzcBwSkLE=
+X-Received: by 2002:a05:6a00:a50c:20b0:8f2:44ab:a6b1 with SMTP id d2e1a72fcca58-8f274df2a53mr19267844b3a.3.1798455253169;
+        Mon, 28 Dec 2026 02:54:13 -0800 (PST)
 Received: from localhost.localdomain ([2401:4900:8909:3238:4867:3377:b214:9540])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm20183086b3a.22.2026.12.28.02.54.08
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm20183086b3a.22.2026.12.28.02.54.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:54:10 -0800 (PST)
+        Mon, 28 Dec 2026 02:54:12 -0800 (PST)
 From: Naman Singh <namsingh419@gmail.com>
 To: dlemoal@kernel.org
 Cc: hch@lst.de,
 	axboe@kernel.dk,
 	linux-block@vger.kernel.org
-Subject: [PATCH 2/4] zloop: do not clear the gfp mask of the zone files on removal
-Date: Mon, 28 Dec 2026 16:23:48 +0530
-Message-ID: <20261228105350.45173-3-namsingh419@gmail.com>
+Subject: [PATCH 3/4] zloop: check the zone condition under open_zones_lock
+Date: Mon, 28 Dec 2026 16:23:49 +0530
+Message-ID: <20261228105350.45173-4-namsingh419@gmail.com>
 X-Mailer: git-send-email 2.43.0.windows.1
 In-Reply-To: <20261228105350.45173-1-namsingh419@gmail.com>
 References: <20261228105350.45173-1-namsingh419@gmail.com>
@@ -102,54 +102,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-zloop_free_disk() restores the gfp mask of the page cache mapping of each
-zone file from zone->old_gfp_mask. But this field is never set, and zloop
-never changes the gfp mask of the mapping either. So removing a device
-sets the gfp mask of its zone files to 0, and it stays like this for as
-long as the inodes are in memory.
+When the max_open_zones limit is reached, zloop_close_imp_open_zone()
+closes another zone, holding open_zones_lock but not the locks of that
+zone. zloop_lru_remove_open_zone() and zloop_do_open_zone() however check
+the condition of their zone before taking open_zones_lock. If the zone is
+implicitly closed in between:
 
-Page cache allocations for these files can then not reclaim memory. With
-the zone files on tmpfs and most of the memory used by clean page cache,
-writing to a zone file after removing the device fails with -ENOMEM:
+- zloop_lru_remove_open_zone() decrements nr_open_zones for a zone that is
+  not open anymore. As the counter is unsigned, it can wrap around. From
+  then on the limit always seems to be reached, and opening or writing to
+  an empty or closed zone fails, even after a reset of all zones.
 
-  dd: page allocation failure: order:0, mode:0x40000(__GFP_COMP)
+- zloop_do_open_zone() puts a closed zone back on the list of open zones,
+  or sets it to explicitly open without counting it. The next write to the
+  closed zone adds it to the list a second time, which corrupts the list.
 
-while writing the same amount of data to another file of the same file
-system works.
+This was found by code inspection. The first case was reproduced with 8
+threads writing to, closing and resetting one zone each of a device with
+max_open_zones=2, with an udelay(200) added before taking the lock in
+zloop_lru_remove_open_zone() to widen the race window. It did not trigger
+without the delay. The second case was not reproduced.
 
-Remove the field, and do not touch the gfp mask.
+Check the zone condition with open_zones_lock held. This means that the
+lock is now also taken for writes to open zones without a limit.
 
 The bug was found, and the fix written and tested, with the help of an AI
 coding assistant (Claude Code).
 
-Fixes: eb0570c7df23 ("block: new zoned loop block device driver")
+Fixes: b2a78fec344e ("zloop: add max_open_zones option")
 Signed-off-by: Naman Singh <namsingh419@gmail.com>
 ---
- drivers/block/zloop.c | 4 ----
- 1 file changed, 4 deletions(-)
+ drivers/block/zloop.c | 44 ++++++++++++++++++++++++-------------------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
-index 5fb7de65c..296253e34 100644
+index 296253e34..afd16846f 100644
 --- a/drivers/block/zloop.c
 +++ b/drivers/block/zloop.c
-@@ -138,8 +138,6 @@ struct zloop_zone {
- 	loff_t			flushed_size;
- 	unsigned int		wr_se_id;
- 	unsigned int		rd_se_id;
--
--	gfp_t			old_gfp_mask;
- };
+@@ -210,24 +210,23 @@ static unsigned int rq_zone_no(struct request *rq)
+ static inline void zloop_lru_rotate_open_zone(struct zloop_device *zlo,
+ 					      struct zloop_zone *zone)
+ {
+-	if (zlo->max_open_zones) {
+-		spin_lock(&zlo->open_zones_lock);
++	lockdep_assert_held(&zlo->open_zones_lock);
++
++	if (zlo->max_open_zones)
+ 		list_move_tail(&zone->open_zone_entry,
+ 			       &zlo->open_zones_lru_list);
+-		spin_unlock(&zlo->open_zones_lock);
+-	}
+ }
  
- struct zloop_device {
-@@ -1514,8 +1512,6 @@ static void zloop_free_disk(struct gendisk *disk)
- 	for (i = 0; i < zlo->nr_zones; i++) {
- 		struct zloop_zone *zone = &zlo->zones[i];
+ static inline void zloop_lru_remove_open_zone(struct zloop_device *zlo,
+ 					      struct zloop_zone *zone)
+ {
++	spin_lock(&zlo->open_zones_lock);
+ 	if (zone->cond == BLK_ZONE_COND_IMP_OPEN ||
+ 	    zone->cond == BLK_ZONE_COND_EXP_OPEN) {
+-		spin_lock(&zlo->open_zones_lock);
+ 		list_del_init(&zone->open_zone_entry);
+ 		zlo->nr_open_zones--;
+-		spin_unlock(&zlo->open_zones_lock);
+ 	}
++	spin_unlock(&zlo->open_zones_lock);
+ }
  
--		mapping_set_gfp_mask(zone->file->f_mapping,
--				zone->old_gfp_mask);
- 		fput(zone->file);
+ static inline bool zloop_can_open_zone(struct zloop_device *zlo)
+@@ -265,7 +264,7 @@ static bool zloop_open_closed_or_empty_zone(struct zloop_device *zlo,
+ 					    struct zloop_zone *zone,
+ 					    bool explicit)
+ {
+-	spin_lock(&zlo->open_zones_lock);
++	lockdep_assert_held(&zlo->open_zones_lock);
+ 
+ 	if (explicit) {
+ 		/*
+@@ -273,7 +272,7 @@ static bool zloop_open_closed_or_empty_zone(struct zloop_device *zlo,
+ 		 * maximum open zones limit.
+ 		 */
+ 		if (!zloop_can_open_zone(zlo))
+-			goto fail;
++			return false;
+ 		zone->cond = BLK_ZONE_COND_EXP_OPEN;
+ 	} else {
+ 		/*
+@@ -281,7 +280,7 @@ static bool zloop_open_closed_or_empty_zone(struct zloop_device *zlo,
+ 		 * limit, try to close an implicitly open zone first.
+ 		 */
+ 		if (!zloop_close_imp_open_zone(zlo))
+-			goto fail;
++			return false;
+ 		zone->cond = BLK_ZONE_COND_IMP_OPEN;
  	}
  
+@@ -289,32 +288,39 @@ static bool zloop_open_closed_or_empty_zone(struct zloop_device *zlo,
+ 	list_add_tail(&zone->open_zone_entry,
+ 		      &zlo->open_zones_lru_list);
+ 
+-	spin_unlock(&zlo->open_zones_lock);
+-
+ 	return true;
+-
+-fail:
+-	spin_unlock(&zlo->open_zones_lock);
+-
+-	return false;
+ }
+ 
+ static bool zloop_do_open_zone(struct zloop_device *zlo,
+ 			       struct zloop_zone *zone, bool explicit)
+ {
++	bool ret = false;
++
++	/*
++	 * Opening another zone may implicitly close this one, with only
++	 * open_zones_lock held. So check the zone condition under this lock.
++	 */
++	spin_lock(&zlo->open_zones_lock);
++
+ 	switch (zone->cond) {
+ 	case BLK_ZONE_COND_IMP_OPEN:
+ 	case BLK_ZONE_COND_EXP_OPEN:
+ 		if (explicit)
+ 			zone->cond = BLK_ZONE_COND_EXP_OPEN;
+ 		zloop_lru_rotate_open_zone(zlo, zone);
+-		return true;
++		ret = true;
++		break;
+ 	case BLK_ZONE_COND_EMPTY:
+ 	case BLK_ZONE_COND_CLOSED:
+-		return zloop_open_closed_or_empty_zone(zlo, zone, explicit);
++		ret = zloop_open_closed_or_empty_zone(zlo, zone, explicit);
++		break;
+ 	default:
+-		return false;
++		break;
+ 	}
++
++	spin_unlock(&zlo->open_zones_lock);
++
++	return ret;
+ }
+ 
+ static void zloop_set_zone_cond(struct zloop_device *zlo,
 -- 
 2.43.0
 
