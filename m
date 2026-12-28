@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449246;
-	b=1AGXVnhOR5u64b2EqsDtgIW7XKVrIXBY1R7WrSl9w0rgUJs1OIG2nRKspJiM7poCjy/m
-	 OMJI1l7d7Pmp1PdmMNBkbsU/3b+yeZKF7KgiHk0ClCnirBxcBvmF4Czsd9a5ERtAWmfeB
-	 GTqBDW/qbsJ1g1ABl4kf+ZCcOsJxr/0WMXsfPd3IcoamKs+MN8tgKtZxhC7R4hkYAR0lQ
-	 VaMWZLJHSXdW0QPHmJofWtW6I9aK5nmRkYYvK7SdXZrWmJot/68xPBEbs8KzBAkWqQgFI
-	 xHTsSkEgFQzaHotMiKDRTAkPPlbpbZPUNsMrYSocixkFAT/+AJGOBEwLDcEqvrW9xHw==
+	t=1798449777;
+	b=0r1/b4ubqg37DmzvKglgKpRYdTRBGV1PaICKzbbtimlunIWkdhnx7yZSg55cL5CiZJZK
+	 jF+AMd7gFuqDLSpTXtow9+6aYgFFUGYUNbrpFUmC4jd97pfLqmAdVXy24M5I+hhapCWHc
+	 dD64xOdTnnkVLsiq/V7+GW8kNZHJwhuU/SsNnT/61uELX87GKUPkxGZQMrUPWfKzwvz4n
+	 EbCB5wmimD7dSUAVNojpWuSu+yqfUX/gVJSmFuM9NhVZE/uJF/A3k5X7BInsekaJxsLpM
+	 zdWJLx8KFX+1B7F/0y21Bco8xPJTENr2INmWyAXJJWMMHlG95p01wI3CbsJYa/AR2gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449246;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XBRPlCsMOgNJOUUHJRxHb4zsC9WpztE/ceLPttc081k=;
-	b=k0bDOnYoE2WF9rDMrQ+q2eq2EtWabLs6nnjMU74bUDyhUfHrYOw2b8m8p3f7KDvfQE/4
-	 k6WrVqNkvLOkIxx8xXcDSqgA9bfXIeLl3eUGMuYOhtCYK89HSW6mIheiCTnut7D+rT7SB
-	 u/0WQP8Dz8On9lS31RE9+2WqKISwh8DNdhLH9q4uZ1Wpyx53NZPHLfs4G8efCifE8+bwM
-	 ZZ/vaSeVK9Kh1d2zkDSqIX2iMj+Ldp4MN0iBnBPP7TYbb7n1Zo+TUnpN4MVDFhpbsMaMM
-	 yIY/2XVVF+Z5mvTqe051i5+ChhCP3qCw20NiOByFC5v4u3PRkJ3Ch4Hgat5W6eqLiHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449777;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AkOGOHPYEWNpdwAYRF32B8dKw79upZ2uLMx0YaoNnyQ=;
+	b=cBAEZ4OX8Qnw/N6OdbjQQWzJftVNvFioMxyK04xoCa+RLttwWPYDB1QKq/T2iM91pmJr
+	 dl3TOvbq8dmlhJtHqjF4KF7MBqYR+SMP2Ly99ZvNF2PnszOj5I5kLcqxh0XjTpiRKgpUz
+	 mK/9Iddyah7Xrm6wZeuZmk7nLH+KqliWewjqNA1om7ipT6uMNPuUeTm64B9A/YE6ITL8m
+	 e1FfVBzp/BwdN5/3nmwhECzKxFuf/N/bWXV/t8X2qD9pYjzfXYJl3OsV0jZBRMc9KkcH/
+	 iEvMpgqmVk0YBPbn1qjnta7WkNRpGHor+cxIsDA2BNe4bF4RfpvL8dc198Wftn3MIjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.52
+Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62E7606A31F;
-	Mon, 28 Dec 2026 09:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A62E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 04afd540029f11f29a56ed5b684f684d-20261228
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:8fdc7195-0341-4c28-9e3b-16e0b9e3af00,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-20
-X-CID-META: VersionHash:7db8b62,CLOUDID:a5b9639d10eb37432f54d64720f08300,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:1|19
-	|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA
-	:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 04afd540029f11f29a56ed5b684f684d-20261228
-X-User: fuqingshuang@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <fuqingshuang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 239050343; Mon, 28 Dec 2026 17:14:00 +0800
-From: Qingshuang Fu <fuqingshuang@kylinos.cn>
-To: Yu Kuai <yukuai@fygo.io>,
-	Jens Axboe <axboe@kernel.dk>,
-	Paolo Valente <paolo.valente@linaro.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A950606A31F;
+	Mon, 28 Dec 2026 09:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A950606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06713867|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0071772-0.00537857-0.987444;FP=12537165092253987388|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=lizhenqiang@kaihong.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kXbe6my_1798449764;
+Received: from ubuntu.example.org(mailfrom:lizhenqiang@kaihong.com fp:SMTPD_---.kXbe6my_1798449764 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 17:22:46 +0800
+From: lizhenqiang <lizhenqiang@kaihong.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	lizhenqiang <lizhenqiang@kaihong.com>
 Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Qingshuang Fu <fuqingshuang@kylinos.cn>
-Subject: [PATCH] block, bfq: fix unit mismatch of bfq_slice_idle in injection condition
-Date: Mon, 28 Dec 2026 17:13:55 +0800
-Message-Id: <20261228091355.69280-1-fuqingshuang@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	stable@vger.kernel.org
+Subject: [PATCH] loop: validate LOOP_SET_BLOCK_SIZE argument as unsigned long
+Date: Mon, 28 Dec 2026 09:22:43 +0000
+Message-Id: <20261228092243.1976723-1-lizhenqiang@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -72,43 +53,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In bfq_choose_bfqq_for_injection(), the idle-timeout check reads:
+From: Chen Liming <chenliming@kaihong.com>
 
-    time_is_before_eq_jiffies(bfqd->last_idling_start_jiffies +
-                              bfqd->bfq_slice_idle)
+LOOP_SET_BLOCK_SIZE passes an unsigned long ioctl argument.  The value is
+then passed to loop_update_limits(), which takes an unsigned int.  On
+64-bit, the high 32 bits are dropped before blk_validate_limits() checks
+the logical block size.
 
-bfqd->last_idling_start_jiffies is in jiffies, but bfqd->bfq_slice_idle
-is in nanoseconds (default: NSEC_PER_SEC / 125, i.e. 8 ms).  Adding a
-nanosecond value directly to a jiffies counter makes the right-hand
-side millions of jiffies in the future, so the comparison is virtually
-always false.  Consequently the "temporarily raise inject limit to one
-request" fallback is dead code, and the drive may waste bandwidth when
-the baseline total service time has not yet been sampled.
+After setting loop0 to 1024, ioctl(LOOP_SET_BLOCK_SIZE, 4294967808)
+succeeds and logical_block_size becomes 512.  4294967808 is 2^32 + 512.
+An ioctl of 2^32 also succeeds and resets the size to the 512-byte
+default.  An invalid size that fits in 32 bits, such as 768, is still
+rejected.
 
-Convert bfqd->bfq_slice_idle to jiffies with nsecs_to_jiffies(), as is
-already done elsewhere in the same file (e.g. bfq_bfqq_softrt_next_start).
+The ioctl argument used to be validated as an unsigned long, so the high
+bits could not be dropped.  That check was removed when queue limit
+validation started covering the stored block size.  Queue limit
+validation does not see bits lost in the conversion to unsigned int.
 
-Fixes: 2341d662e9a2 ("block, bfq: tune service injection basing on request service times")
-Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>
+Validate a nonzero ioctl argument with blk_validate_block_size() before
+updating the queue limits.  Zero continues to select the default block
+size.
+
+Fixes: 9423c653fe61 ("loop: Don't bother validating blocksize")
+Cc: stable@vger.kernel.org
+Tested-by: Chen Liming <chenliming@kaihong.com>
+Signed-off-by: Chen Liming <chenliming@kaihong.com>
 ---
- block/bfq-iosched.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tested on QEMU/x86_64.  After losetup of a 1 MiB image, setting the block
+size to 1024 succeeds and logical_block_size reads back 1024.  ioctl
+values 4294967808, 4294967296 and 768 then fail with EINVAL and leave
+logical_block_size at 1024.  Setting 4096 succeeds.  Setting 0 succeeds
+and restores the default 512.  Setting 512 succeeds.
 
-diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index b21ddba30df1..12b94e4f38bf 100644
---- a/block/bfq-iosched.c
-+++ b/block/bfq-iosched.c
-@@ -4681,7 +4681,7 @@ bfq_choose_bfqq_for_injection(struct bfq_data *bfqd)
- 	if (limit == 0 && in_serv_bfqq->last_serv_time_ns == 0 &&
- 	    bfq_bfqq_wait_request(in_serv_bfqq) &&
- 	    time_is_before_eq_jiffies(bfqd->last_idling_start_jiffies +
--				      bfqd->bfq_slice_idle)
-+				      nsecs_to_jiffies(bfqd->bfq_slice_idle))
- 		)
- 		limit = 1;
+ drivers/block/loop.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/block/loop.c b/drivers/block/loop.c
+index 0754c2b0aea0..b4014c16d30d 100644
+--- a/drivers/block/loop.c
++++ b/drivers/block/loop.c
+@@ -1500,6 +1500,17 @@ static int loop_set_block_size(struct loop_device *lo, blk_mode_t mode,
+ 		goto unlock;
+ 	}
  
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
++	/*
++	 * The ioctl argument is unsigned long, while loop_update_limits()
++	 * takes unsigned int.  Queue limit validation only sees the truncated
++	 * value, so check the full argument first.  Zero still selects the
++	 * default block size.
++	 */
++	if (arg && blk_validate_block_size(arg)) {
++		err = -EINVAL;
++		goto unlock;
++	}
++
+ 	if (lo->lo_queue->limits.logical_block_size == arg)
+ 		goto unlock;
+ 
 -- 
-2.25.1
-
+2.34.1
