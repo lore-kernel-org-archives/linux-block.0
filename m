@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510854;
-	b=gjfrSeiuD/nbjk0BTYEK7jOaVq2/yItyXR7Om9cHWWjoN5tJgDAKHatIpdmURWbvXTJu
-	 5McrYx7Jlaz4UhXIXWmkUgKJtRxWf1UkilsjdG8WDMUyrGPr3Vm+wLw+Hn9qYLZdBn8/M
-	 Z0kmIDDpV79c3PrOU9/A9nukG0+EJsF1h32p5flLv6VTzyVw8e2uqOIJakfVdi/9j47cu
-	 R6IbLoZ21MVIb1Tu+VNdFTEmbRXq1nQk8hni23ws/0IzHCrmS/dGePTMPvEHcsZsYCRH1
-	 jorpP+mYICethcDHGc2O7haH6NS5RXx5UAnIMcWU1B8rK8GDNoTb8HCp6EeW2BvB+gw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510854;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NVrPqyx63kzW4Ftn2CYpmKvbavhl6nSmrYcBClRh2sM=;
-	b=hvF5RgOjQ5y/UMSSlklr5LYVWHiz0akAgKUTQN/Jt4pi2+ayMb6SedMalrPaqXzpF6s9
-	 uOUgnmU3b+bwOozPLq+k0gVJwgJtigcV40lKa0agZWxzVatnJ5KV1oizGDCBiW/rCJvuq
-	 tyeJaBWu98dFxMX2tC7DCRp+PNnB3jdudUwCQ+Q4szX1uso3yS+V+S3GjxyFqysFo0LQW
-	 Q6bbkcZNz1PbFU3RTecVDXqBJEitb41mAcZE12nyAh8DDPutUBCDUHUjd7kzR/KWPPQf8
-	 k1FHAn9wnJwVkGvF5X7utl9KNM4Lso1EJttNTjVJ3bVi9TIxTFWc7WtrtTNIdargOHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIeZkEgu;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798515119;
+	b=ncxfvW35KKP1aQg3x7qyx2+Oectvb7aQaKFe5BVlFcfSv2un8RsAsuvXjnpwSaAmV2BL
+	 ecGiki/0Vz1IBeAE54ahdlEwhqYFz4ukQkCT7sq27i0ESH2lmLHtZA0QapWF3GvAbOWCs
+	 KAP7KAItcJIG7qetFDc/XiZk8IiGHGCWR37Xy9gL6G8ZddS1PhqHMtttCHVFq2+7m3FXT
+	 pIt5SYKvU0dpFTgTHBdZsYalbwD9tu/C9wpxHNEleolOXv1NOApTVlGNlF0yfHaEeCVoU
+	 hb6n+jIR1jh/SwNmphCcasahLuBXbe4qlehpX+QQvXQNT4ejpGDm5281JRN/lWmYPWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515119;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/eSeaftk5fuwbFX0d/+CTCn0oXS58iRuS2/mo+MXsn4=;
+	b=OFfRGiXbq2zXDrt+hAUu+pOkPEJ5UpgTwB9hj+F0J1Dh1wfCk/20ZmZF8ZmM8Pzcun8x
+	 CasjmaGy3ufmxKyYs2N62PD9p06lJ/5DolQ7aQvOIeq4DE9Cq8+CYRWDz9q++0kJJdEl0
+	 lwfLJ19XfVpeFVOmicbj2XhhNjQMHYxDtDdDX0swA+KoMtO4IoPNQN5ASLYmDjc+9Z6ZT
+	 5uMKqEPh1e3GBVJ4sGLRjKUY63ntZGyLw5ADex++Xc3S8F7OccUmcogaorTL3t7sN7ipg
+	 8fxFl8JTx5g1Sh08R5au2IW2L+hD5Eqmz8RzqidYjpnnaQZfBdE5BSqpfASQOb2d1Kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lu/bfgMw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5A8606A31F
-	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 02:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA9B606A31F;
+	Tue, 29 Dec 2026 03:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIeZkEgu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776031F000DA;
-	Tue, 29 Dec 2026 02:20:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu/bfgMw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798515119;
+	b=kwb9Bunn2ScYi+tvTdOrpuk70YxE5M4itZIeAUzeFD6egVi+nvCKejGTQqX6y4jeYnzE
+	 Mw5bG6a7P6Xi6MPcWpnHormokREKiCX9IPFE83AL85wocmCfF5rLAlHKjaA1JkhGkINyQ
+	 T+6QfLg5XlWNMknxIavP7YsSiwyX+mbK0W00QeRr24dJa7Ug1PqZXrXBSrEH1TJS4x34S
+	 eSocSa6jBycLL2s3KVfhaN3pphqG52FHt5GHm/uHTtDc+jFMWGUqSq14cHfP0uxww6mXx
+	 z0cNtps8AiAo1k1zTPEPPopDYDoZfcn5BQdH/uFQ5kD9auPn8yjGfAevq54WwewPE8w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798515119;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/eSeaftk5fuwbFX0d/+CTCn0oXS58iRuS2/mo+MXsn4=;
+	b=EvpRtcV3emI63SlcY19o5R38sPOEZCT8jp0rHP57u30ah81htxoHPMxufM181dTSdnRo
+	 hs7ot/UJd8C4URd74chc/imgodFwWaWmdhnT6h41rdiqv62MKKhy4LyO5jpBtmCjcX6kl
+	 AhESg6vv+TXhCWEaPBx+5hSyxK+6V8B48vfSju5ik3oMItZcEpYrVjrBeWjHCj9UsXtlf
+	 PgHE2JJwBZ5I6JlUVRDkYCtun8BizuQaaQ9esjuNOBZ8M8WcWxvaTrWw9WJxEcLjb0RUz
+	 S2iyEIi2DXr5DL9LbD64o9S/5LvL8jbuMDfPjBQRHmRGxXhIhuIXiji5/p29domsfYg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CD7A41F000DA;
+	Tue, 29 Dec 2026 03:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798510854;
-	bh=NVrPqyx63kzW4Ftn2CYpmKvbavhl6nSmrYcBClRh2sM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AIeZkEguK2Q7hmVfunis4a41v0Geamd9QCGjY2lleCinwHEZq9e3cshTsE3jwt+OD
-	 mTse2NaMyDGiNBQP0o4BKyrp/9Hvr4WdpiHukflb1KtVlIOxOaVrfyTJOUzhy+VMvA
-	 YsYupduBcNa3KOcPpPWayze2Sr754LXt9cbaIfHYKIgpLp2ko8Nkf7U23+uAFLXOzc
-	 aSVbHgHVYTSl+LNX+H/iB4TNo/7RSGKi/DJB5fGBLpghu9040VkUM/eftTvQBMXH8i
-	 sCIBW4LnVka4tCM2nC2VhPwbccwmppnHUkyTZL6JUcVA8lG2QOcf8sRPlUbGEeFjYv
-	 4dwjtZHCIUztw==
-Message-ID: <c8ca0210-8149-4099-a526-1a197a7c7c19@kernel.org>
-Date: Tue, 29 Dec 2026 11:20:49 +0900
+	s=k20260515; t=1798515119;
+	bh=/eSeaftk5fuwbFX0d/+CTCn0oXS58iRuS2/mo+MXsn4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lu/bfgMwBnyyubD1GZ5xKuHsNVMz3OWg31OHwuj19WiRfT7V64fzJBawCvt7K0dz8
+	 VKlOSbQTdtoUnuv4fm/Hb0pul3fEcpemTzpIw9q3I5M43l/e+KCbljH+bBL9QSbCQA
+	 oopSy5HXwvhu8Cb56PgOIjrB9PIimZ844/XcYvBsrRV9ADSvdODKYOmXYml/pm8Ie/
+	 CGMbwTX4uqRSMT50fJ0j/7nH9syzWYKpy7u1DfqAmXX30Kn5Q26VTiqPW9Fw+uwuRx
+	 0NyTKFBwyUuGRAtJz1AdGYgndR1x/pccgefFcvObBg2PCjqDYrTNQ/H9ChvewwH7ZV
+	 DHV6h6SS9rAOw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C6D758527;
+	Tue, 29 Dec 2026 03:31:58 +0000 (UTC)
+From: Jiasheng Jiang via B4 Relay <devnull+jiashengjiangcool.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 22:31:56 -0500
+Subject: [PATCH] scsi: scsi_transport_fc: Complete bsg job if the rport is
+ not ready
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -51,108 +83,115 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] zloop: check the zone condition under open_zones_lock
-To: Naman Singh <namsingh419@gmail.com>
-Cc: hch@lst.de, axboe@kernel.dk, linux-block@vger.kernel.org
-References: <20261228105350.45173-1-namsingh419@gmail.com>
- <20261228105350.45173-4-namsingh419@gmail.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261228105350.45173-4-namsingh419@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-fc-bsg-rport-prep-v1-1-86732c843e9f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKwpM2sC/yXMwQqDMBCE4VeRPXdBU0htX6X0YOLErgcNuyoF8
+ d2b1uM3MP9OBhUYPaqdFJuYzFNBc6kovrtpAEtfTK52vnGu5RQ52MCaZ104KzLfcG3v0QckeCq
+ /Mib5/JvP12lbw4i4/EJ0HF9ZgHADdQAAAA==
+X-Change-ID: 20261228-fc-bsg-rport-prep-7e389c6befe6
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Johannes Thumshirn <jthumshirn@suse.de>, Jens Axboe <axboe@kernel.dk>, 
+ Hannes Reinecke <hare@suse.com>, Omar Sandoval <osandov@fb.com>
+Cc: linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+ stable@vger.kernel.org, Jiasheng Jiang <jiashengjiangcool@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798515118; l=2845;
+ i=jiashengjiangcool@gmail.com; h=from:subject:message-id;
+ bh=zMdV6rOQsY8X1QXRCyH10CjWLsf7ATn5+c/lBXYvnNs=;
+ b=I/MjdwEWEI5iexLpmUrfk5SiPsv7v7Y+DeUABMaNe5y5MgHE8Xf+WznmZTKEHVBWzWeNLsDgB
+ EaMq1tsQqO5D96cZTQUvz0n+VlSHacT1wvmWDvBaMF7eVyynqVHQc28
+X-Developer-Key: i=jiashengjiangcool@gmail.com; a=ed25519;
+ pk=lrFAlNKofvrA4qAFkZ63F8OfpfzLX64KYGCzxbSx0jk=
+X-Endpoint-Received: by B4 Relay for jiashengjiangcool@gmail.com/default
+ with auth_id=2032
+X-Original-From: Jiasheng Jiang <jiashengjiangcool@gmail.com>
+Reply-To: jiashengjiangcool@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 12/28/26 19:53, Naman Singh wrote:
-> When the max_open_zones limit is reached, zloop_close_imp_open_zone()
-> closes another zone, holding open_zones_lock but not the locks of that
-> zone. zloop_lru_remove_open_zone() and zloop_do_open_zone() however check
-> the condition of their zone before taking open_zones_lock. If the zone is
-> implicitly closed in between:
-> 
-> - zloop_lru_remove_open_zone() decrements nr_open_zones for a zone that is
->   not open anymore. As the counter is unsigned, it can wrap around. From
->   then on the limit always seems to be reached, and opening or writing to
->   an empty or closed zone fails, even after a reset of all zones.
-> 
-> - zloop_do_open_zone() puts a closed zone back on the list of open zones,
->   or sets it to explicitly open without counting it. The next write to the
->   closed zone adds it to the list a second time, which corrupts the list.
-> 
-> This was found by code inspection. The first case was reproduced with 8
-> threads writing to, closing and resetting one zone each of a device with
-> max_open_zones=2, with an udelay(200) added before taking the lock in
-> zloop_lru_remove_open_zone() to widen the race window. It did not trigger
-> without the delay. The second case was not reproduced.
-> 
-> Check the zone condition with open_zones_lock held. This means that the
-> lock is now also taken for writes to open zones without a limit.
+From: Jiasheng Jiang <jiashengjiangcool@gmail.com>
 
-Not great. If there is no zone open limit, there is no need to implicitly close
-any zone, so we should not need to take that single big hammer at all, except
-for the first write to an empty zone or the zone becomes full.
+If a BSG request is sent to an rport that is not ready, for example one
+that is blocked after its link was lost, fc_bsg_dispatch_prep() returns
+-EAGAIN or -EIO without calling bsg_job_done(). bsg_queue_rq() then ends
+the request with BLK_STS_IOERR without running bsg_complete(), so
+bsg_teardown_job() is never called.
 
-I think we really need to rework that implicit close by taking the lock of the
-zone we want to close. So what about something like this (only compile tested):
+This leaks the request and reply scatterlists and the job's reference on
+the rport device. bsg_transport_sg_io_fn() also ignores the return value
+of blk_execute_rq() and only looks at job->result, which is still zero.
+So SG_IO reports success to user space and copies back whatever a
+previous request left in the reply buffer.
 
-diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
-index 3af0aceca246..33370b64feca 100644
---- a/drivers/block/zloop.c
-+++ b/drivers/block/zloop.c
-@@ -124,7 +124,8 @@ enum zloop_zone_flags {
+Complete the job with the error code and return zero, as the other error
+paths in this file do. SG_IO now fails with -EAGAIN or -EIO. A blocked
+rport still does not cause the request to be requeued.
 
- /*
-  * Zone descriptor.
-- * Locking order: z.lock -> z.wp_lock -> zlo.open_zones_lock
-+ * Locking order: z.lock -> z.wp_lock -> zlo.open_zones_lock ->
-+ * z'.lock (trylock) -> * z'.wp_lock (trylock)
-  */
- struct zloop_zone {
-        struct list_head        open_zone_entry;
-@@ -251,13 +252,34 @@ static bool zloop_close_imp_open_zone(struct zloop_device
-*zlo)
-        if (zloop_can_open_zone(zlo))
-                return true;
+Found by AI-assisted code review. Compile tested only.
 
-+       /*
-+        * We need to lock the zone we want to close. But as we already have a
-+        * zone locked, be careful and only trylock the candidate zone. If that
-+        * fails, we will return a zone resource error.
-+        */
-        list_for_each_entry(zone, &zlo->open_zones_lru_list, open_zone_entry) {
--               if (zone->cond == BLK_ZONE_COND_IMP_OPEN) {
--                       zone->cond = BLK_ZONE_COND_CLOSED;
--                       list_del_init(&zone->open_zone_entry);
--                       zlo->nr_open_zones--;
--                       return true;
-+               if (!mutex_trylock(&zone->lock))
-+                       continue;
-+               if (zone->cond != BLK_ZONE_COND_IMP_OPEN) {
-+                       mutex_unlock(&zone->lock);
-+                       continue;
-                }
-+               if (!spin_trylock(&zone->wp_lock)) {
-+                       mutex_unlock(&zone->lock);
-+                       continue;
-+               }
-+
-+               if (zone->wp == zone->start)
-+                       zone->cond = BLK_ZONE_COND_EMPTY;
-+               else
-+                       zone->cond = BLK_ZONE_COND_CLOSED;
-+
-+               spin_unlock(&zone->wp_lock);
-+               mutex_unlock(&zone->lock);
-+
-+               list_del_init(&zone->open_zone_entry);
-+               zlo->nr_open_zones--;
-+               return true;
-        }
+Fixes: cd2f076f1d7a ("bsg: convert to use blk-mq")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiasheng Jiang <jiashengjiangcool@gmail.com>
+---
+This was found by static analysis and has not been run on FC hardware.
+It was compile tested with W=1 on x86_64.
 
-        return false;
+The issue is visible from the block layer's bsg-lib contract as well, so
+linux-block is copied.
+
+A blocked rport returned BLKPREP_DEFER before the blk-mq conversion. This
+patch fixes the leak and the false success only, and does not restore the
+requeue behaviour.
+---
+ drivers/scsi/scsi_transport_fc.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/scsi/scsi_transport_fc.c b/drivers/scsi/scsi_transport_fc.c
+index a935e0c723c2..76bba4aa9d38 100644
+--- a/drivers/scsi/scsi_transport_fc.c
++++ b/drivers/scsi/scsi_transport_fc.c
+@@ -4309,19 +4309,27 @@ static blk_status_t fc_bsg_rport_prep(struct fc_rport *rport)
+ static int fc_bsg_dispatch_prep(struct bsg_job *job)
+ {
+ 	struct fc_rport *rport = fc_bsg_to_rport(job);
+-	blk_status_t ret;
++	struct fc_bsg_reply *bsg_reply = job->reply;
++	int ret;
+ 
+-	ret = fc_bsg_rport_prep(rport);
+-	switch (ret) {
++	switch (fc_bsg_rport_prep(rport)) {
+ 	case BLK_STS_OK:
+-		break;
++		return fc_bsg_dispatch(job);
+ 	case BLK_STS_RESOURCE:
+-		return -EAGAIN;
++		ret = -EAGAIN;
++		break;
+ 	default:
+-		return -EIO;
++		ret = -EIO;
++		break;
+ 	}
+ 
+-	return fc_bsg_dispatch(job);
++	/* return the errno failure code as the only status */
++	bsg_reply->reply_payload_rcv_len = 0;
++	bsg_reply->result = ret;
++	job->reply_len = sizeof(uint32_t);
++	bsg_job_done(job, bsg_reply->result,
++		     bsg_reply->reply_payload_rcv_len);
++	return 0;
+ }
+ 
+ /**
+
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261228-fc-bsg-rport-prep-7e389c6befe6
+
+Best regards,
+--  
+Jiasheng Jiang <jiashengjiangcool@gmail.com>
 
 
--- 
-Damien Le Moal
-Western Digital Research
