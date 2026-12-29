@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798560423;
-	b=LdPe8LbFugqx3QmSjhNMZyq3t92yZozFqL07WEsGd/rxLjituvFWYYPvhPr0G5ecavdy
-	 qQquvhOVPtbWOoGE/hUlM+/tK9scbbjk6qEeoUSuTxQiXXgsGgPn1QWpYkHm7lgwS3k7X
-	 WxUVNmr1E+D/1ieuzMrVUcy6DiowdA6IuCX1VxELJXoBd4QDOhAs9r1YgInxBBVWsD0o1
-	 4evSH7D5zMDae5rHA1Rv7g5lViP8ncQoYWL/nMXbdbu6HoM3zdUfI9s+EuM+8wulVjq7I
-	 PDxPrjD6GraZLSI+81CMw6owq/NYQaahktTRBbhcDl9DjS429e0D+7/6vOPp3hjDxTg==
+	t=1798565688;
+	b=WRqfGNE8YJfLNLwCmkKuOBvShAQFLdy0S5bvEFqpEhL5NjjCoRWaAywIFx2YTqnxfwQa
+	 gMk9tFwUn4oZRmPiLOC0kCJIqsHuByWOGKdtHyiC4m3Pi1wr9Ki/gQLpniFBiwSZT/unz
+	 NUXZg/JvBKHPtvCCop4Z5bGaiY9nwQ+tpGcPJpT5qjqDBUsOnD9lKEeeIOPdsUp7G+8GQ
+	 kHTLbp0WN54y65Q6Xe0dLzicp5zzc7C3Xr0tKunvV4g6rhhZJY3GpJmkt+0305fkJaEsf
+	 j+jqMz6DT1H/QPQvYjo47jTcVaFOQw/vjuvm/AFIMC0NUdPE6Vo1e8BSOXh1KHe0ndQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560423;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=vOZ8x4m0VRLUTn3M3BBi2W9sJvWGUVcH/JkLwHiD15o=;
-	b=vjs10Mzo4yXentPzTYy1kMgpBfqaFyV4ly2nQy6tTO19WadzWiNZcvqr2JLDUlv4BfYt
-	 h8u05ZcGsbbdPT2lpnZUm8zPs9ZCexLxb5kxktK2v5sSmhy+y2ojMLrwN30LgH4hCQ/Sx
-	 +RBt0LnJhbXRy+qv60qR9k5swJECFWRB3b9HcxmQ8EbtqGLIB0UPIlo+r4mHTjAVWGieb
-	 ylb0fGe2bMNsxcNu8HMe4qxdEGmXn5iDndZBZd07hqQduvvmBlmlyEmYvgUHcu4W8IlH9
-	 KI5UIxYpgcSbXMwEel/R0syHnpYSMq2AUvU7xCCIhMqehD2Dw/zei8NHV4FuMqr8+FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565688;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/bx0g64TAh2+nCkNZpG7L2MAlPt7VJsbMtN7GSofrH8=;
+	b=2o3P8Frm3Q7lRvN7R6L8zrqOJ/sG+G9qg65jpFK4/3t6qqqkWc3C8c4hMHt7I5pRyWDI
+	 OC95hNLuHRB+oiXT06DEqQWsHiLHvoz5NqwQLO0Cnk9nBoE6nqhNfSDRbd6XAJFTZ3JIn
+	 yrHaVD158G9X9tmVSIKRS/TcHXOIvX++B2IcRMOFg6Lw5GmqFGQbP0SvSnS81jfw5AZ1b
+	 XI8HUMfa4ioV5p/GdM5atCmJJQqWB88G/l4KVb7nQPE+fvl9AJFRxp9YZovB43TRUcO+8
+	 n00TP6isldmn8Gkppa8YN0C60RDVqZnp28RBO9gD8YMlTufqHWtdUaGkz4YkRGCjBng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxmivCeF;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38192606A31F
-	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 16:07:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38192606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-51972b23235so3782165fac.1
-        for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 08:07:03 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28407606A683
+	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 17:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28407606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxmivCeF
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so12106498eec.0
+        for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 09:34:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798565687; x=1799170487; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/bx0g64TAh2+nCkNZpG7L2MAlPt7VJsbMtN7GSofrH8=;
+        b=HxmivCeFxXDCocVNitLFnYTLvtKwWwCShRmLQJBMxYL6KQ+J43+3TadFTt717u4jzy
+         mfMEPV7jzJDSjpwmkKC/QqeLwXOUc3mLd4b65mG61EOrjJVbbJ2YBwbmLUY0uf1HxdKG
+         Voppk8uY5b+OoVWTJqHRKEDQwnqNrBasn2hxr1HMLxiEwcmQE+9TstBej71I0SY4B8fQ
+         T5bYd5ERdfJJW61RGN7JzdHN9Q/Ois7bf60YdL9sb69S/iq3/TCcUy32UGDhUyEEEs+W
+         Kg3j74XB8pWVaILFMUV7j1Yxa7cNcfxYUdIDr36r6GwANPDEgd2fVLiGBHt+o0t/1Gor
+         +XjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798560422; x=1799165222;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vOZ8x4m0VRLUTn3M3BBi2W9sJvWGUVcH/JkLwHiD15o=;
-        b=JPGhoWOwIBgPJlqR1P7vGe9OV8Wugjm2ktpbnRTHjLR4xMctdRw7n2jaw4r7mCTFBQ
-         vEtaNY9JNBaeZxggx78B5hI8+LYzeMVUAcsp+9E91rk7knXgU/zPN1Mrvpp4dFHZHApn
-         id4NdLol7wjRjxovxWxi/+P1U3zi96hJ1SME5BeTbvDJH/EMlNsYbSVYOZyaV3Gx4QrR
-         l66vvd6a3OjIweRdqenBfeWUWwCeHzNqItVEa/TuLBDcDxJ925PWMpOBoGMSRIsCCj9r
-         R1PlD83AsJc0cBmMu8LS09rKNvsFyYAUfkEJlUotcVKT18V9JwO/mrbmcjM4lF3hkdrR
-         BpNw==
-X-Forwarded-Encrypted: i=1; AL+hErG5DD7TebR100wD1s95XK+48zBxW94WbHWDmka2fDvLw3lZc2UoSbpC6cdaURPMHDRJEjqHgTzIRePSPw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0iEQoy6pbSeVE9IeKTQ03dBbQ+iqqzUExOEdvrFSmmdQdbiku
-	IDLdtC6xhbEFXzSpDNKc+7inGCBOu6XUJUMh2gRGeipuh5qWvxByT3xbAWuaEVzETaMIRIU8rwq
-	Usr0Q99XVbpNuVeoM87/cs6t/4HQiveB5KNFoOZNixA7iCHGOi67nvzVZrRQ=
+        d=1e100.net; s=20260707; t=1798565687; x=1799170487;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/bx0g64TAh2+nCkNZpG7L2MAlPt7VJsbMtN7GSofrH8=;
+        b=hM82q7T0XxuecIkawjt/CdnqZEZ1SM6qbu+qxsjqCiYiA3Kurx5ir03NE+YFHx6LrL
+         wNiFqR+S51VaEEcnQFMqvRDrRl4a4/ktuKYGMO6vUNIUU31fK+kaJdvKZNW0tY8pEjNW
+         JqDjq4/9uxOCZnGlMnXON5NWr+XEM3QuEllUbpVBqo5W3dr3g0RirE05uKuqD4WuvdyH
+         UgNJ0+KvHwlOBfnzlXp420pPuOnDeS2m/cIu3wvBFL6JC6lKQmK7iN/K1BasLy1Jcgv9
+         M90e0Tsz8EER/ssJ6LUM5ZCurT2SVitJp5Xsqt9x9FXfmZshBDsXVMo7LjRuW9/u9CsX
+         5Kcw==
+X-Forwarded-Encrypted: i=1; AL+hErHvpGqp6iq+BZnZKCn8IlgGNFQXyABgnyMyvsMeIGj6kC+O/Bq3Mt1T/zyTTnbH8fMYOlHYkOy0cevCIQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqoosGnxjoiaiOCIFpFBjfFbLaOt47A8gK7oXaR5itpHfKWaMP
+	RMbkiLQ7/tNh/hTITXsgKjgE1wIgGBGsgtctZ9WCxMRT3dt1/CfE5/r5
+X-Gm-Gg: AZFdTZfwLz1OmaNY+0/XmvXn1NWbLOLnba1xOh2YeZ3RbfFyGFgCo8TDDqzHV4oFnhJ
+	8LFpmNOwfT/lJEmYfKeXluIptfxy58KB1tXkoJCY7J3xHylaRf+x318A2HpcaOcQlhSqoyL3Cdm
+	LspK5e+oE3cRyR2JuiPm7eQXpl7JbDXDcVSVIXVsxwgWw/WQlNYNJ2ZTW2YqKXcqel5PifLFSJI
+	CI2VpDR0b8/6c0kcQRGSn30vUiT0ULjmcVQCBOHp6Sbw+5/MIuZReIKK44UBCEn7U/QdoItBxJp
+	kJ3LJ117rduPpoRsjrzEoUkizuw+8Z0fJjROItKPnMNICY9sfjazbHVIQV1toDx6YbvtdP6N4ul
+	ZLonY9/4XGme+sloubze00nKfPmWBbiSu+eGOI4A2bmj9vG8tZq7RhtAC8LtxLFIj6MFLX/+zvy
+	x+JXCz6KcCMXGO2BaiZ4O50Turoaj9kg4mcrfIVVLdO3XDH4AiL1Z+K9a/NDLtUuLv0biXTj/yJ
+	VqFLmU6dV4AJXaxEUFEzx4aRz3LAXPIA+0AMbe44Hx/4DOEovk2cWvYXKwGjYh8ujaB22Vyz+Of
+	zjjjFLEtmu4odYVd1/HWflClZNE1A6EFBrMx7vX33ZV/Mlf8TDo15ut4+TbuJMIZeeoxmSpPpAK
+	OQTMS7EFjtm0mknQXvm8aT1g=
+X-Received: by 2002:a05:7300:6da4:b0:386:959c:11ac with SMTP id 5a478bee46e88-38b2787c0edmr32870383eec.6.1798565687106;
+        Tue, 29 Dec 2026 09:34:47 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm54467541eec.27.2026.12.29.09.34.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 09:34:46 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Josef Bacik <josef@bacik.io>,
+	Jens Axboe <axboe@kernel.dk>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org,
+	co+810e8f3d667f9bed@bugs.sh
+Subject: [PATCH] block, bfq: unlink bfqq from old group position tree on move
+Date: Tue, 29 Dec 2026 09:34:24 -0800
+Message-ID: <20261229173423.997527-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -58,117 +102,66 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c47:b0:568:1649:9c3a with SMTP id
- 5614622812f47-589a376b31bmr19117220b6e.43.1798560422372; Tue, 29 Dec 2026
- 08:07:02 -0800 (PST)
-Date: Tue, 29 Dec 2026 08:07:02 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b33daa6.4c78ddbf.218105.0021.GAE@google.com>
-Subject: [syzbot] [block?] KCSAN: data-race in set_task_ioprio / submit_bio
-From: syzbot <syzbot+f431ff03e9be2cc53f70@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+bfq_bfqq_move() only unlinks bfqq->pos_node via bfq_pos_tree_add_move(),
+which is skipped when bfqd->nonrot_with_queueing is true. Because
+bfq_update_hw_tag() can flip nonrot_with_queueing from false to true at
+runtime, a queue inserted into old_parent->rq_pos_tree before the flip
+keeps a dangling bfqq->pos_root after bfqg_and_blkg_put(old_parent)
+frees old_parent, and bfq_remove_request() later calls rb_erase() on it:
 
-syzbot found the following issue on:
+  BUG: KASAN: slab-use-after-free in rb_erase (lib/rbtree.c:443)
+  Write of size 8 at addr ffff88800f87e5b0 by task kworker/0:1H/129
+  Workqueue: kblockd blk_mq_run_work_fn
+  Call Trace:
+   rb_erase (lib/rbtree.c:443)
+   bfq_remove_request (block/bfq-iosched.c:2433)
+   bfq_dispatch_request (block/bfq-iosched.c:5310)
+   __blk_mq_sched_dispatch_requests (block/blk-mq-sched.c:307)
+   blk_mq_sched_dispatch_requests (block/blk-mq-sched.c:329)
+   blk_mq_run_work_fn (block/blk-mq.c:2612)
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=113fb753580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=fdaa7c0cbfc9a101
-dashboard link: https://syzkaller.appspot.com/bug?extid=f431ff03e9be2cc53f70
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+  Allocated by task 132:
+   ...
+   bfq_pd_alloc (block/bfq-cgroup.c:517)
+   blkg_alloc (block/blk-cgroup.c:372)
+   blkg_create (block/blk-cgroup.c:419)
 
-Unfortunately, I don't have any reproducer for this issue yet.
+  Freed by task 0:
+   ...
+   kfree (mm/slub.c:7014)
+   rcu_core (kernel/rcu/tree.c:2920)
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/265397cc7e40/disk-19ccdec1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/c11595f34ad0/vmlinux-19ccdec1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/7575bfd4d823/bzImage-19ccdec1.xz
+Unlink bfqq->pos_node and clear bfqq->pos_root before dropping
+old_parent's reference in bfq_bfqq_move().
 
-AI-generated root cause summary:
-KCSAN reports an 8-byte data race on task_struct->io_context between an unlocked
-plain read in __get_task_ioprio(current) (include/linux/ioprio.h:59, invoked via
-submit_bio -> bio_set_ioprio -> get_current_ioprio) and a plain write in
-set_task_ioprio() (block/blk-ioc.c:279, invoked via ioprio_set) under
-task_lock(task). Because __get_task_ioprio() does not take task_lock() for
-current and neither side uses READ_ONCE()/smp_store_release() (nor does
-task_lock() provide release semantics for alloc_io_context() initialization),
-the accesses race under the Linux Kernel Memory Model. A second plain-access
-race immediately follows on the 2-byte ioc->ioprio field between
-include/linux/ioprio.h:69 and block/blk-ioc.c:281.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f431ff03e9be2cc53f70
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+f431ff03e9be2cc53f70@syzkaller.appspotmail.com
-
-==================================================================
-BUG: KCSAN: data-race in set_task_ioprio / submit_bio
-
-read to 0xffff8881028a60d0 of 8 bytes by task 3936 on cpu 1:
- __get_task_ioprio include/linux/ioprio.h:59 [inline]
- get_current_ioprio include/linux/ioprio.h:84 [inline]
- bio_set_ioprio block/blk-core.c:942 [inline]
- submit_bio+0xee/0x2c0 block/blk-core.c:968
- bio_await block/bio.c:1560 [inline]
- submit_bio_wait+0x90/0xd0 block/bio.c:1578
- blkdev_issue_flush+0x52/0x80 block/blk-flush.c:481
- fat_file_fsync+0xde/0x100 fs/fat/file.c:205
- vfs_fsync_range+0x194/0x1c0 fs/sync.c:199
- generic_write_sync include/linux/fs.h:2733 [inline]
- generic_file_write_iter+0x1a3/0x1f0 mm/filemap.c:4573
- iter_file_splice_write+0x6a6/0xa80 fs/splice.c:660
- do_splice_from fs/splice.c:864 [inline]
- direct_splice_actor+0x153/0x270 fs/splice.c:1115
- splice_direct_to_actor+0x2f5/0x680 fs/splice.c:1024
- do_splice_direct_actor fs/splice.c:1158 [inline]
- do_splice_direct+0x119/0x1a0 fs/splice.c:1184
- do_sendfile+0x3a3/0x6e0 fs/read_write.c:1409
- __do_sys_sendfile64 fs/read_write.c:1472 [inline]
- __se_sys_sendfile64 fs/read_write.c:1458 [inline]
- __x64_sys_sendfile64+0x105/0x150 fs/read_write.c:1458
- x64_sys_call+0x1015/0x2550 arch/x86/include/generated/asm/syscalls_64.h:41
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff8881028a60d0 of 8 bytes by task 3953 on cpu 0:
- set_task_ioprio+0x1c3/0x1d0 block/blk-ioc.c:279
- __do_sys_ioprio_set block/ioprio.c:96 [inline]
- __se_sys_ioprio_set+0x411/0x5c0 block/ioprio.c:65
- __x64_sys_ioprio_set+0x43/0x50 block/ioprio.c:65
- x64_sys_call+0x1d57/0x2550 arch/x86/include/generated/asm/syscalls_64.h:252
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 3953 Comm: syz.0.76 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-==================================================================
-
-
+Fixes: 8cacc5ab3eac ("block, bfq: do not merge queues on flash storage with queueing")
+Cc: stable@vger.kernel.org
+Reported-by: <co+810e8f3d667f9bed@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ block/bfq-cgroup.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+diff --git a/block/bfq-cgroup.c b/block/bfq-cgroup.c
+index 6039c6394689..a2d3d3d0e522 100644
+--- a/block/bfq-cgroup.c
++++ b/block/bfq-cgroup.c
+@@ -685,6 +685,11 @@ void bfq_bfqq_move(struct bfq_data *bfqd, struct bfq_queue *bfqq,
+ 		bfq_deactivate_bfqq(bfqd, bfqq, false, false);
+ 	else if (entity->on_st_or_in_serv)
+ 		bfq_put_idle_entity(bfq_entity_service_tree(entity), entity);
++
++	if (bfqq->pos_root) {
++		rb_erase(&bfqq->pos_node, bfqq->pos_root);
++		bfqq->pos_root = NULL;
++	}
+ 	bfqg_and_blkg_put(old_parent);
+ 
+ 	bfq_reassign_last_bfqq(bfqq, NULL);
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
