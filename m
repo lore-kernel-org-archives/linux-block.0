@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555379;
-	b=pNC8BbFMGA/uQFPQAmQXLAELUJzdOmLJuGd7Rj6H/RSIf4ZNy/dtYluxMt6Sb/gNqA/+
-	 iE1jJm29UNc9Xbobg4il10uZkmLJD+TwQubN1GahXKs7ovMcmzNCIAdLEneR/fgya4RS2
-	 dSrYStUekSpLKig06ur4VbS/3yy6eQydVCYU4Ryl59rGgQcS0frr6ka7AdF6Oo1XZXUCm
-	 PaVQ1BDnYm5lGXLJ5BR9fKH+eqxQRzbfJMBgqnFkri7aNFsSPGeReiSXoaAgQdD+cD7gk
-	 WMpStaYSArCR3pJ6O/cGTdqNOwjOXDsSsW8VA84o152IR1io7p/X7NJINhuDvZwdjsQ==
+	t=1798560423;
+	b=LdPe8LbFugqx3QmSjhNMZyq3t92yZozFqL07WEsGd/rxLjituvFWYYPvhPr0G5ecavdy
+	 qQquvhOVPtbWOoGE/hUlM+/tK9scbbjk6qEeoUSuTxQiXXgsGgPn1QWpYkHm7lgwS3k7X
+	 WxUVNmr1E+D/1ieuzMrVUcy6DiowdA6IuCX1VxELJXoBd4QDOhAs9r1YgInxBBVWsD0o1
+	 4evSH7D5zMDae5rHA1Rv7g5lViP8ncQoYWL/nMXbdbu6HoM3zdUfI9s+EuM+8wulVjq7I
+	 PDxPrjD6GraZLSI+81CMw6owq/NYQaahktTRBbhcDl9DjS429e0D+7/6vOPp3hjDxTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=x5W1CpH4kFlP8w8Cp7HpZ2xPL0Sadpmv1AeeCqCd2mg=;
-	b=4WI4awpVi/+cjVku8ikmMTIhW28FYmEj2A0HI2d58Yh23z4D0ngB5DzJRNm+daA0PV2H
-	 gnhJn9nC3m5MRP3iEvZT9JmOwhd+cPLkPBsvUmdXQkPfdCB1PXSv9kdDbTgRnBGIq+WPG
-	 x3rpU8IrgHQldlUA+Eu5xlVD+CUH0PHtneBCVjVbkL3y530ck0R3+A4F7WQG0yMXk1QlP
-	 RMrgReAEohJO5yz+2Dy6YU1WX2cFkSch53So958RR+os+FF03o2MzhUURQjN8SLrUjA2R
-	 gC3o0MYZ0XPaccJmgd5CncYZDySfY4YO9ntTMGnz0mthJBTcOEm2IwQ3COtvASXDgow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798560423;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=vOZ8x4m0VRLUTn3M3BBi2W9sJvWGUVcH/JkLwHiD15o=;
+	b=vjs10Mzo4yXentPzTYy1kMgpBfqaFyV4ly2nQy6tTO19WadzWiNZcvqr2JLDUlv4BfYt
+	 h8u05ZcGsbbdPT2lpnZUm8zPs9ZCexLxb5kxktK2v5sSmhy+y2ojMLrwN30LgH4hCQ/Sx
+	 +RBt0LnJhbXRy+qv60qR9k5swJECFWRB3b9HcxmQ8EbtqGLIB0UPIlo+r4mHTjAVWGieb
+	 ylb0fGe2bMNsxcNu8HMe4qxdEGmXn5iDndZBZd07hqQduvvmBlmlyEmYvgUHcu4W8IlH9
+	 KI5UIxYpgcSbXMwEel/R0syHnpYSMq2AUvU7xCCIhMqehD2Dw/zei8NHV4FuMqr8+FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESpBQJ+W;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232DE606A31F
-	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 14:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232DE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESpBQJ+W
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bc1dff4e12so878026a91.0
-        for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 06:42:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798555378; x=1799160178; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x5W1CpH4kFlP8w8Cp7HpZ2xPL0Sadpmv1AeeCqCd2mg=;
-        b=ESpBQJ+WH6R6ylQ0Zdk5JfuKTBwrH2ctedWSWXoGj7tuCq3sSZ9RG1C2Pv1xGyZMOK
-         hBaWX1cafLFmanh8ZU0TIR3SxDHN7UdDdvhhJx7dHNGsJ9+cMgtatG46NW9Dwgho/9Jz
-         0UP3uVPNRnGWrVZXt/t3WMKrWSRcZLfY28SUYtbeJLCKpVXWEefA011IUJdO5vJIgXls
-         6AtRPPbeFfnT+9wMRgdGyDU4rhE38Vm1yD7h5P0AYVhoqXkOmccdtBDzqLWAYUEyq6qW
-         yQnTyLq12V6N64WXdQK7gUVem2PwWJXfgrs/F4me7FqHSZIaKhoCyjrll/ibIZtG8RTi
-         MN4Q==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38192606A31F
+	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 16:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38192606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-51972b23235so3782165fac.1
+        for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 08:07:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798555378; x=1799160178;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x5W1CpH4kFlP8w8Cp7HpZ2xPL0Sadpmv1AeeCqCd2mg=;
-        b=ebS/zp35OHL7YAcJDEQA4XYmc49HufDCDV7S9Vugd4Fij/PzW0C+ZPjFvp1djEEKGP
-         DW+RnaRefnsifCmLJNBpjWJ6ZyFHNyhA4KmCj7hCuE70ZBiQRia8or7Nyj8fKmNxYykk
-         QeLykmnxcgdFT/Vhm8P2vr4jIdPVGnHbftmwuvxfQtxJh2fI9FK1CbnJoyH2pmQFcKUI
-         JvdXglK2RxZqWAxhTsWrDKYZyQLso5kOunGhBxEEvLEnl3YunF1v+5UZKyuCC08eZd3r
-         /RymxA1nqECNB0Rahrl+9zRJeOvtR8LORPaLWTpfDgCxyD7Umwg7cqtX+vURwkWLHE9w
-         dJSA==
-X-Forwarded-Encrypted: i=1; AL+hErGZ8uyaCPL+dbhAVx4DM4OBVPHjCN5leGjf9OztOCpmaWIjGBgLQcKfzPMI4tl90OLqhpXy5IvMan5TWA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF49ubVWvacpmhM+CkTwOj1LS3ywlmOcRw5GWkAvS/PuSuv/mBO
-	pVdwFFKGefePQdYzhL3oxcJhvHA1dytAsvtoOqO0FCJhhZyKZNSGBNAC
-X-Gm-Gg: AZFdTZfjDFEh6J61AZQF1RkDGZM8hlEXv1pwk1EAmOvfQNf/lshocpIGh1+mQ6g8I/c
-	r1Tw6G+i8JBHG8s5i22U0AIk4NJR4Y3QY8CnKm/zgtBZhlWqnZv7p37Zm5dL5joeevXsjOcIOa1
-	wplFX2XoqaWYLuzKnYPljpC2l39A7uRMB79kseB3qIgCMlresZuM2dUjjzBQk51ZEoGfY7qifBu
-	K+k2+pJJqT+3Bw3R/OcfCu0JI3Imb8o29hRD4vR8q3qGbgd9qFMQiUWNweFp8gOo22ver/1KGB9
-	SoC9fnUO4c/MM7B4Cdx21VxL01SsAJL5rnA5ydxlAvAlLKU0UXjPRnfVRx1zs20GNSJjXUjZsOs
-	s64+Vksu/MEFlKUsqL32ybSTo3xTbcyW1ej0uOzUAa2WX4dE9ELLJzMAO5nAdoRq2fMXe8yXaI7
-	1SbCu9BWRD/IniywqOdaEVBrTAnQhaYVNFV7AN3vnsqrt708MCuNicCN64Y1JGvyQ14hKaW0jo6
-	iKRmW1zi3MdnjifIOvs2Xx4kx9Lzbg/6mywB91Iff9iPs9zXcxHkDL8m34k9VQ19Q1ACqMWWpmU
-	4st66/gG9okx4LaKW1mmZH1J+uKtvYoO8BqHTwx+ciVYKuer50hET5qZwdGhhX5vVVbg267jGY2
-	J/MNj3moVfuqnk5ltz3BlRDvFxagHFoWs7EG5s0uwQ+cH3JBNo/5bJTpDp9m/al4WgfiG7H3lBU
-	trgVwObe2stoA=
-X-Received: by 2002:a17:90b:5844:b0:3bc:33f:648a with SMTP id 98e67ed59e1d1-3bc033f6891mr23497570a91.1.1798555378370;
-        Tue, 29 Dec 2026 06:42:58 -0800 (PST)
-Received: from localhost.localdomain ([2401:4900:8909:3238:c5c1:c411:7913:c997])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm27478331a91.3.2026.12.29.06.42.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:42:58 -0800 (PST)
-From: Naman Singh <namsingh419@gmail.com>
-To: dlemoal@kernel.org
-Cc: hch@lst.de,
-	axboe@kernel.dk,
-	bvanassche@acm.org,
-	linux-block@vger.kernel.org
-Subject: [PATCH v2 4/4] zloop: keep the zone error flag if the zone file size is invalid
-Date: Tue, 29 Dec 2026 20:12:28 +0530
-Message-ID: <20261229144228.43177-5-namsingh419@gmail.com>
-X-Mailer: git-send-email 2.43.0.windows.1
-In-Reply-To: <20261229144228.43177-1-namsingh419@gmail.com>
-References: <20261229144228.43177-1-namsingh419@gmail.com>
+        d=1e100.net; s=20260707; t=1798560422; x=1799165222;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vOZ8x4m0VRLUTn3M3BBi2W9sJvWGUVcH/JkLwHiD15o=;
+        b=JPGhoWOwIBgPJlqR1P7vGe9OV8Wugjm2ktpbnRTHjLR4xMctdRw7n2jaw4r7mCTFBQ
+         vEtaNY9JNBaeZxggx78B5hI8+LYzeMVUAcsp+9E91rk7knXgU/zPN1Mrvpp4dFHZHApn
+         id4NdLol7wjRjxovxWxi/+P1U3zi96hJ1SME5BeTbvDJH/EMlNsYbSVYOZyaV3Gx4QrR
+         l66vvd6a3OjIweRdqenBfeWUWwCeHzNqItVEa/TuLBDcDxJ925PWMpOBoGMSRIsCCj9r
+         R1PlD83AsJc0cBmMu8LS09rKNvsFyYAUfkEJlUotcVKT18V9JwO/mrbmcjM4lF3hkdrR
+         BpNw==
+X-Forwarded-Encrypted: i=1; AL+hErG5DD7TebR100wD1s95XK+48zBxW94WbHWDmka2fDvLw3lZc2UoSbpC6cdaURPMHDRJEjqHgTzIRePSPw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0iEQoy6pbSeVE9IeKTQ03dBbQ+iqqzUExOEdvrFSmmdQdbiku
+	IDLdtC6xhbEFXzSpDNKc+7inGCBOu6XUJUMh2gRGeipuh5qWvxByT3xbAWuaEVzETaMIRIU8rwq
+	Usr0Q99XVbpNuVeoM87/cs6t/4HQiveB5KNFoOZNixA7iCHGOi67nvzVZrRQ=
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,58 +58,117 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:3c47:b0:568:1649:9c3a with SMTP id
+ 5614622812f47-589a376b31bmr19117220b6e.43.1798560422372; Tue, 29 Dec 2026
+ 08:07:02 -0800 (PST)
+Date: Tue, 29 Dec 2026 08:07:02 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b33daa6.4c78ddbf.218105.0021.GAE@google.com>
+Subject: [syzbot] [block?] KCSAN: data-race in set_task_ioprio / submit_bio
+From: syzbot <syzbot+f431ff03e9be2cc53f70@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-After a failed write, ZLOOP_ZONE_SEQ_ERROR is set so that the next
-operation on the zone updates the write pointer from the zone file size.
-The callers of zloop_update_seq_zone() clear the flag before the call. If
-the file is too large, or its size is not aligned to the block size, the
-function returns an error without setting the flag again. The next
-operations then use the stale write pointer.
+Hello,
 
-This was found by code inspection. It needs a zone file with an invalid
-size, which was set by hand for the test: after a write that failed because
-the file system was full, the zone file was truncated to 5000 bytes. Then
-only the first zone report failed:
+syzbot found the following issue on:
 
-  # blkzone report -c 1 /dev/zloop0
-  blkzone: /dev/zloop0: BLKREPORTZONE ioctl failed: Invalid argument
-  # blkzone report -c 1 /dev/zloop0
-    start: 0x000000000, len 0x002000, cap 0x002000, wptr 0x000c00 ...
+HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=113fb753580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fdaa7c0cbfc9a101
+dashboard link: https://syzkaller.appspot.com/bug?extid=f431ff03e9be2cc53f70
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Set the flag again in these cases, as is already done if getting the file
-size fails. Until the zone is reset or finished, or the file is repaired,
-operations on the zone now fail, and so do zone reports that include it.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-zloop_rw() still clears the flag before it takes the zone lock, so a
-request that runs at the same time as the update can use the old write
-pointer. This patch does not change that.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/265397cc7e40/disk-19ccdec1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/c11595f34ad0/vmlinux-19ccdec1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/7575bfd4d823/bzImage-19ccdec1.xz
 
-Fixes: eb0570c7df23 ("block: new zoned loop block device driver")
-Signed-off-by: Naman Singh <namsingh419@gmail.com>
+AI-generated root cause summary:
+KCSAN reports an 8-byte data race on task_struct->io_context between an unlocked
+plain read in __get_task_ioprio(current) (include/linux/ioprio.h:59, invoked via
+submit_bio -> bio_set_ioprio -> get_current_ioprio) and a plain write in
+set_task_ioprio() (block/blk-ioc.c:279, invoked via ioprio_set) under
+task_lock(task). Because __get_task_ioprio() does not take task_lock() for
+current and neither side uses READ_ONCE()/smp_store_release() (nor does
+task_lock() provide release semantics for alloc_io_context() initialization),
+the accesses race under the Linux Kernel Memory Model. A second plain-access
+race immediately follows on the 2-byte ioc->ioprio field between
+include/linux/ioprio.h:69 and block/blk-ioc.c:281.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f431ff03e9be2cc53f70
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+f431ff03e9be2cc53f70@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KCSAN: data-race in set_task_ioprio / submit_bio
+
+read to 0xffff8881028a60d0 of 8 bytes by task 3936 on cpu 1:
+ __get_task_ioprio include/linux/ioprio.h:59 [inline]
+ get_current_ioprio include/linux/ioprio.h:84 [inline]
+ bio_set_ioprio block/blk-core.c:942 [inline]
+ submit_bio+0xee/0x2c0 block/blk-core.c:968
+ bio_await block/bio.c:1560 [inline]
+ submit_bio_wait+0x90/0xd0 block/bio.c:1578
+ blkdev_issue_flush+0x52/0x80 block/blk-flush.c:481
+ fat_file_fsync+0xde/0x100 fs/fat/file.c:205
+ vfs_fsync_range+0x194/0x1c0 fs/sync.c:199
+ generic_write_sync include/linux/fs.h:2733 [inline]
+ generic_file_write_iter+0x1a3/0x1f0 mm/filemap.c:4573
+ iter_file_splice_write+0x6a6/0xa80 fs/splice.c:660
+ do_splice_from fs/splice.c:864 [inline]
+ direct_splice_actor+0x153/0x270 fs/splice.c:1115
+ splice_direct_to_actor+0x2f5/0x680 fs/splice.c:1024
+ do_splice_direct_actor fs/splice.c:1158 [inline]
+ do_splice_direct+0x119/0x1a0 fs/splice.c:1184
+ do_sendfile+0x3a3/0x6e0 fs/read_write.c:1409
+ __do_sys_sendfile64 fs/read_write.c:1472 [inline]
+ __se_sys_sendfile64 fs/read_write.c:1458 [inline]
+ __x64_sys_sendfile64+0x105/0x150 fs/read_write.c:1458
+ x64_sys_call+0x1015/0x2550 arch/x86/include/generated/asm/syscalls_64.h:41
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+write to 0xffff8881028a60d0 of 8 bytes by task 3953 on cpu 0:
+ set_task_ioprio+0x1c3/0x1d0 block/blk-ioc.c:279
+ __do_sys_ioprio_set block/ioprio.c:96 [inline]
+ __se_sys_ioprio_set+0x411/0x5c0 block/ioprio.c:65
+ __x64_sys_ioprio_set+0x43/0x50 block/ioprio.c:65
+ x64_sys_call+0x1d57/0x2550 arch/x86/include/generated/asm/syscalls_64.h:252
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 0 UID: 0 PID: 3953 Comm: syz.0.76 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+==================================================================
+
+
 ---
-Changes in v2:
-- None.
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
- drivers/block/zloop.c | 2 ++
- 1 file changed, 2 insertions(+)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
-index 21abcfb..49ee2db 100644
---- a/drivers/block/zloop.c
-+++ b/drivers/block/zloop.c
-@@ -411,12 +411,14 @@ static int zloop_update_seq_zone(struct zloop_device *zlo, unsigned int zone_no)
- 	if (file_sectors > zlo->zone_capacity) {
- 		pr_err("zloop%u: Zone %u file too large (%llu sectors > %llu)\n",
- 		       zlo->id, zone_no, file_sectors, zlo->zone_capacity);
-+		set_bit(ZLOOP_ZONE_SEQ_ERROR, &zone->flags);
- 		return -EINVAL;
- 	}
- 
- 	if (!IS_ALIGNED(stat.size, zlo->block_size)) {
- 		pr_err("zloop%u: Zone %u file size (%llu) not aligned to block size %u\n",
- 		       zlo->id, zone_no, stat.size, zlo->block_size);
-+		set_bit(ZLOOP_ZONE_SEQ_ERROR, &zone->flags);
- 		return -EINVAL;
- 	}
- 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
