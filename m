@@ -1,92 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574242;
-	b=Ifq+kE6ZgCuwWQPndETBTxSWXadEVUBS8nrxK7lW6CHjYlNFP7qqFT6isw/wMRv3VdmP
-	 nPSEJTcgSRDvnNLxvLbxhIV8KOJa+euYLTVIoYztvLPeS8/d9cvQydcySwonUk2nmf9cx
-	 a3uL7zyb4pv613wP5hdFQ52BfFVcjSuy8DYfe2gNK8CGW/Pnt7iv1ION2vWODLGT4Ckcd
-	 pwS3qPt5Yk4ANodknrpq34tI0MGN/BGwzE21kUVbZ0SdSZPSoOc9Avw3p93z/Ln1xrErA
-	 Nzjd7MrpNxLTgLnnR3bxhfYOyPQeyrSu8zIjC83xnv+ImLZq40cKF7R6fwocCqKTarQ==
+	t=1798577904;
+	b=rs5ZtDbc5fnnzDRwZkgFkEBYkBcV3/LxdfMuXzqxAWBXp6rffK/nBm0T2DB/bL0fS/OY
+	 7xwKDW8wbqGXMaBIG44BEL4sUxZJP1XbyzfGHAMPCIzC+oN7dh91wgnBzUxRIy/DOmt1I
+	 Agsm9feTV7LiAJxMRT22EKz9trlJRKxsXpXa5Oz0yvT6GxhDJ9csmOSU15rFR8aMOsdil
+	 jInLndqw2/iBumJyCcz71QRjj+hXS3wuVYcDrFSpqmHlzgzMdk8TQRS+YassQDjDnjNCz
+	 E5SKTctI48I0DJg39EKH7HsZYduc61zVtj+6dnBZMsBafhUIxouPP5RlAVVcxNc8fJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a7WWls991LGEeyZtFFX+HmBXMGKkhvmo6SxoMGirnkM=;
-	b=FNp7kd4HIuCOi7QLZeHs6YVkFEe0N7Lbe9GFkq6/PwD1J6DlY7ix0kVkmLmxAEtSSX9Q
-	 PtHxgvuYdyGBtsQJR6JQ1ODB8WBeIBuLn+fp8jDr1zan6Qk0dyYCLmzsuEMwdEcyD2WD/
-	 MK8wXO5tMwYF/gfz5ndlJIh6hiBB+w/ffDSVpfKPe810lsdnts3b7v5HHCskMcSSoKbdM
-	 9+zf3OqCWFOFOkmngjrUI3musTXWQoS2xXM0/EbEqbPUzHZ2MCRwN0fMzCRXLMLNmMFlN
-	 aA1iAB/UPZ9QJBB7CH/9wmaLn5ZUB+roh6EJMOe//Rjz7fu1Fkru3aczaRO3Z6qmrmA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wZG+IFVC+hi5dqKnFquVM7ud8QM80I/06dNgOkdB1ak=;
+	b=KLMnFmDQyb/Rn93znljSI7HcsY32FggdrI4zT/SnUf/7j+JL3SOqbYl/kCvA6eXW39Zm
+	 bRByFt7WjY8+vCyAdS2SrIg/KL7hYCOZx05DLKJJYvahnNA36Tpk/DF+R08mbe29kukNB
+	 qc1BNfa3vrkYG06qEvd3dIUNukDCPwyYYm/QbjPJnbfLlJt8nEKrYhY27jgdDTrRM8ZMn
+	 70zLBRXbtlpR0xWr9tP9VqpZQT0mupHa78ZT35Vci3MXjVh3km34jmqX1uEUsWaelflOr
+	 6K3DhknoZ+xL/hcWuRCaowdgBFpa0IsYselbFZAznImfcG0rLxeYlRBa1gCIdj1uBDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=philpotter.co.uk;
-	spf=pass smtp.mailfrom=philpotter.co.uk;
-	dkim=pass header.d=philpotter-co-uk.20260707.gappssmtp.com header.i=@philpotter-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cU5VD0Yg;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--domhuh.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BYvzf1Ge;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8ACF606A683
-	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 19:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8ACF606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=philpotter.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=philpotter.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201FB606A682
+	for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 20:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 201FB606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--domhuh.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=philpotter-co-uk.20260707.gappssmtp.com header.i=@philpotter-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cU5VD0Yg
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso4764778f8f.3
-        for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 11:57:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BYvzf1Ge
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aa164ef9bso3171802eec.1
+        for <linux-block@vger.kernel.org>; Tue, 29 Dec 2026 12:58:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=philpotter-co-uk.20260707.gappssmtp.com; s=20260707; t=1798574240; x=1799179040; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a7WWls991LGEeyZtFFX+HmBXMGKkhvmo6SxoMGirnkM=;
-        b=cU5VD0Yg7U98wP5S+mk33FWSYrQYH/HSwwrRBH9k6IMYmyHK2XStcbzBeZOLUQO678
-         g57Hb9g3hhY4YC8nq8tKddAY23qjWsuDWYZcyfM0UdtM3zAGLxUwUxjA5yV/SYPky5tY
-         fTIkTkHzoNT/RC3/mALKxECJLKdCmpew3P4w21s+A5qG7Z3XOrFjeaUrD+iIUh5eExoa
-         kXgftofv8M5hx8L9AP4bkNEWFTY9qidNA5yZPQMRy2UpOzGz5qZXjU8GAvCGjcCKr+NZ
-         BF3WOyVE14p5IVBDwu/8POqesRfl0tfsdxu8Mhit4Yuk98CKdkhVvUt7O6J0OADbNiYV
-         2ofQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798574240; x=1799179040;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1798577903; x=1799182703; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a7WWls991LGEeyZtFFX+HmBXMGKkhvmo6SxoMGirnkM=;
-        b=IMWR0GW3jNBQm4QCukAaa1m9rdhQaC9dxoaZr1F8bLola8BRJ87JQPE8cZE4YW3/Og
-         e+lbcWsuQPbqYylfPpGja8V1jqgKznVyryaLaa4Od/W7gUF/vNODfJXoaKOoyaUKKP5e
-         6fiPnXaOoF+pN2+AZaAz+xAJi4938Ik5R3XmVESSl7p78lDwNJXuvllhawS/WP2KzFTA
-         t+LPe5RSO/H0y1dCFMagQNzZQJQTrGR/yODyI6A/c0iIWht35AkiSJvG+y20X39y4msk
-         jcaTxSzfXmh0yc2RIZMWVKrGkFCXKmJ2ZzL6oJzSHBsrMoGE5mFQuMfDBPrXTnPGKslO
-         kxdw==
-X-Gm-Message-State: AB4q+uFJqbaAP1Rpq0JHEwK03H1lu9nEM3HUq3X/Vq9SO+ox++Abq9yi
-	RlNgnrFIc+mIfqyh9jdgMVsNs2U/S/JRxUlITxmVcdIfFNo2B0BwXxF9m81flXE5LKmRZyTOWOU
-	NZY/tA54=
-X-Gm-Gg: AZFdTZfeRot02aA7dggdI86xqBVizykJoGzNdkTVB/3tyOv47WLE9Tv3WUAKtSgtTAk
-	XEyipfVUkkpmjOeGgHfZDi5h4pcgrnjJl/+k7Y468Yic5MFZY6STyR12OREkqV0Rbhl+HzWYJU3
-	X1MgLYQRVaXKOtV/Ap0yNd1lJFgrXpjOmGE0ddfFBPZIwCuYA782mDm4qbP04FZtWxIWo68X5Pn
-	eO/3yUewW1OmwZ9h9U+b3ElxoTaW0uvCwQbRYyUA/Tu+6lcyKzi+Kw6f3Ea7Ekr0RwedS6w2/wr
-	7NWAKk0EJIqMBcXVl5PSYvsbw+20EPPl61T6EWH+WjRoqR6bjZ8OawFj4VVqIUXOA514nJRT25v
-	2ZyikDhAuX6kEhMF0PThdBN12oaasA3btoysGop/+VZKfcEvN0+28bUsE0xQpf+qovPtHdCx8Jb
-	Mn+44Byz849nL33HtQQs4QNsv/G3ZoW4HWASiu0cVRAtNwzu8jD/+BgtzXJAv2jlHd3T9bOqfur
-	vyO9EXa3/KO8laCKPaamX5ckoxw+v6XrgpUEhZtoq+AtflTMtZrTCN8lpbKmnH5dvkpG5MeYVoA
-	anVy4zeGxDwr/+Rog/EINg==
-X-Received: by 2002:a5d:5d10:0:b0:4f1:5659:e75f with SMTP id ffacd0b85a97d-4f15659e93amr24682320f8f.15.1798574239243;
-        Tue, 29 Dec 2026 11:57:19 -0800 (PST)
-Received: from KernelVM ([2001:8b0:df16::2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm46619804f8f.15.2026.12.29.11.57.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:57:19 -0800 (PST)
-From: Phillip Potter <phil@philpotter.co.uk>
-To: axboe@kernel.dk
-Cc: linux-block@vger.kernel.org
-Subject: [PATCH 1/1] cdrom: Validate MODE SENSE lengths in cdrom_mrw_set_lba_space()
-Date: Tue, 29 Dec 2026 19:57:17 +0000
-Message-ID: <20261229195717.1077-2-phil@philpotter.co.uk>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229195717.1077-1-phil@philpotter.co.uk>
-References: <20261229195717.1077-1-phil@philpotter.co.uk>
+        bh=wZG+IFVC+hi5dqKnFquVM7ud8QM80I/06dNgOkdB1ak=;
+        b=BYvzf1Ge3EuyO4rltRjW7wiN5sUZSboAeuo/yWzRNmgu42OB5lKlZlnRcOp8kobiUH
+         etU3Ed7fgrBDwIvSoQzzBcwGi+pGJn28pGUX2omEQZ+zEwIaTLwyzc3kdzB7ybMw6sQ8
+         CH6GVczhANkLpy/v9smKUNV/w4vQdvL7oMSHBJlHm/DUzBmlOG6Rum970Z8hcWQAjjP6
+         xuqelKx4dBleSaCguctbacd2uRIpTPQGpk190YQEFXw+TCVTzZU16hFwrWxBdmd73zdO
+         rZJvrAPeTPvQIfesVqLKtJHZM9NwirF0FZV2IBzEbZyCIvi6YyX32vBzRZy5NBP5e3R2
+         zR7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798577903; x=1799182703;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wZG+IFVC+hi5dqKnFquVM7ud8QM80I/06dNgOkdB1ak=;
+        b=NXvtYB6JYcGwZmu0ZJDLwcmn7J+dZAwvfSL/JpFYxXJrYvBPy0bhkkCj7ukM1Pe/4G
+         qWUbmnoEIx7LIZMFHTOhwhddL6pVBgsw4SFmQOabuZ4oJ2NgVxq17XLGWtjEWlYczC/F
+         BkuEYKasbYRoLD0QgEVpWhcyt0IKKeP9bEkdf0Qv/ZKxmVxbq8pXmT0CGTcdtFPLOxQX
+         CnjLBEo1+nE2Z0fhDwXqwZ4sdqLK9YNSbatEVmzn0LR196lvg9tVvg0GFzlIiEZSC4uX
+         MD8IxVcHvcwqFsEXlONTJT1Yb8xIiGdoQJNTx3eiheTLP70TIWtR9cfZpHXzeA1YXP5c
+         6BRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJMTlecdv2MTAQuaS8bznpGNnUSuS11YJLTTCA48P9UTAPOUWRc3Sv+H3hNteDjABuqiX28/tMKkLcAA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJ+iFdZVsLXHHhCJU5xoCv6I/Hw6UL/tMwT/NALr2lpTa3suGV
+	xpe1mueJofyCY0CJAB3pnfVv5NjwSYSRQ4Tkgmbrv7jh12/5PvsVpVqLst8gDYXbvB8ZrdFd/XX
+	xTF+2hg==
+X-Received: from dyblf35.prod.google.com ([2002:a05:7301:a23:b0:38d:4df4:7a7b])
+ (user=domhuh job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1695:b0:36c:a321:9fbc
+ with SMTP id 5a478bee46e88-38b181e7623mr38022129eec.1.1798577902839; Tue, 29
+ Dec 2026 12:58:22 -0800 (PST)
+Date: Tue, 29 Dec 2026 20:58:22 +0000
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -95,85 +75,117 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261229205822.434321-1-domhuh@google.com>
+Subject: [PATCH] blk-mq: order rq->deadline before publishing MQ_RQ_IN_FLIGHT
+From: Dom Huh <domhuh@google.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: "Hoa X. Nguyen" <nxhoa96@gmail.com>
+blk_mq_rq_ctx_init() resets rq->deadline to 0 with WRITE_ONCE().
+When a request starts, blk_mq_start_request() sets rq->deadline via
+blk_add_timer() and then marks the request MQ_RQ_IN_FLIGHT with a
+plain WRITE_ONCE(). Concurrently, blk_mq_req_expired() reads
+rq->state via blk_mq_rq_state() (READ_ONCE()) and then reads
+rq->deadline with a plain READ_ONCE().
 
-cdrom_mrw_set_lba_space() uses length fields returned by MODE SENSE to
-place a byte in a 16-byte stack buffer and to size the MODE SELECT that
-follows. A device can report a block descriptor length and a mode data
-length that are both larger than that buffer, and neither is checked
-against it.
+Nothing orders these accesses, so on weakly ordered CPUs such as
+arm64 the timeout scanner can observe MQ_RQ_IN_FLIGHT together with
+the stale 0 deadline (or an older deadline on reuse). On 64-bit
+kernels, time_after_eq(timeout_start, 0) is always true, so a newly
+started request is treated as expired. This is amplified when
+CONFIG_BLK_WBT=y with CONFIG_BLK_RQ_ALLOC_TIME and
+CONFIG_BLK_INLINE_ENCRYPTION disabled, placing rq->state at offset
+124 (cacheline 1) and rq->ref (128) and rq->deadline (136) in
+cacheline 2: req_ref_inc_not_zero() in blk_mq_find_and_get_req()
+pulls cacheline 2 (with deadline == 0) into the scanner CPU's cache,
+letting the submitting CPU's store to rq->state become visible before
+its buffered store to rq->deadline.
 
-The store then writes a device-selected byte up to 64KB past the end of
-the buffer. cdrom_mode_select() can send up to 65537 bytes starting at
-the buffer, disclosing stack contents to the device, and the same
-cgc.buflen reaches scsi_execute_cmd() as bufflen, so a residual reported
-on that command zeroes stack past the buffer as well.
+Although blk_mq_timeout_work() scans in two passes, the queue is not
+quiesced during the second pass (blk_mq_handle_expired()). Hitting the
+window in both passes invokes ->timeout() on a healthy, freshly
+started request. Commit 12f5b9314545 ("blk-mq: Remove generation
+seqeunce") dropped the rq->gstate_seq seqcount that previously paired
+these accesses without adding replacement ordering.
 
-This is reachable from cdrom_open() -> cdrom_open_write() ->
-cdrom_mrw_open_write() for any device that advertises MRW write support
-and is opened for writing. On a desktop host a removable-media
-automounter supplies that write-open, so no userspace access to the
-block device by the attacker is required.
+Publish rq->state with smp_store_release() in blk_mq_start_request()
+and read it with smp_load_acquire() in blk_mq_req_expired(). On arm64
+this emits STLR/LDAR with no full DMB.
 
-On upstream commit fe6ff8d5d675 ("Linux 7.4-rc5"), a build-specific
-QEMU/USB-gadget proof executed an attacker-chosen command as uid 0 and
-created a UID-0-owned marker, with KASLR, SMEP, SMAP, the stack
-protector and IBT enabled. The same chain was repeated against a
-distribution kernel on physical hardware.
+Reproduced and verified on vanilla Linux 6.18.67 (where
+blk_mq_start_request() and blk_mq_req_expired() match mainline) on a
+72-vCPU Neoverse-V2 arm64 VM with CONFIG_HZ=1000, CONFIG_BLK_WBT=y,
+CONFIG_BLK_CGROUP_IOCOST=n, and CONFIG_BLK_INLINE_ENCRYPTION=n, using
+16 null_blk devices (queue_mode=2, irqmode=2, completion_nsec=5000,
+submit_queues=64, hw_queue_depth=256, scheduler=none) and 64 fio
+io_uring 4k randread jobs pinned to CPUs 0-63 (iodepth=128,
+batch=32):
 
-Reject a block descriptor length that leaves no in-bounds byte to store
-to, and clamp the MODE SELECT length to the buffer. The mode data length
-reports what the device has available rather than what it transferred,
-so a conforming drive may report more than the 16 bytes that were asked
-for; clamping keeps those drives working while bounding what is sent.
+- Unpatched:
+  * 60s, io_timeout=50ms (max lat 1.40ms): 9946 pass-2 calls,
+    3 null_timeout_rq calls (all deadline - jiffies == +50 on entry).
+  * 60s, io_timeout=50ms, without pass-2 probe (max lat 2.34ms):
+    6 null_timeout_rq calls (all +50), fio exited with err=110.
+  * 60s, io_timeout=500ms (max lat 1.22ms): 2764 pass-2 calls,
+    1 null_timeout_rq call (deadline - jiffies == +500 on entry).
+  * In an initial 30s run at io_timeout=50ms, a probe on
+    blk_mq_handle_expired() also captured state=MQ_RQ_IN_FLIGHT with
+    deadline=0 directly 17 times.
+- Patched:
+  * 0 pass-2 calls and 0 timeouts across 300s total (three 60s runs
+    matching the above plus a 120s soak at io_timeout=50ms; ~20.9B
+    I/Os, 28,571 timeout scans).
+- Throughput (irqmode=0, 64 devices, 30s, io_timeout=50ms):
+  * 95.6M IOPS unpatched (avg lat 80.77us) vs 95.6M IOPS patched
+    (avg lat 80.71us).
 
-The issue was reported first by Jay Vadayath, and was independently
-found during security research at OPSWAT Unit 515, in an audit of the
-device-supplied MODE SENSE length fields reachable from cdrom_open().
+Build-tested block/blk-mq.o with W=1 on mainline for arm64 (LLVM=1,
+CONFIG_PM=y and CONFIG_PM=n) and x86_64.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Jay Vadayath <jay@artiphishell.com>
-Closes: https://lore.kernel.org/linux-kernel/20261111224541.56371-1-jay@artiphishell.com/
+Fixes: 12f5b9314545 ("blk-mq: Remove generation seqeunce")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hoa X. Nguyen <nxhoa96@gmail.com>
-Signed-off-by: Phillip Potter <phil@philpotter.co.uk>
+Assisted-by: Gemini
+Signed-off-by: Dom Huh <domhuh@google.com>
 ---
- drivers/cdrom/cdrom.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ block/blk-mq.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/cdrom/cdrom.c b/drivers/cdrom/cdrom.c
-index c717e35ea2af..317816e6eed4 100644
---- a/drivers/cdrom/cdrom.c
-+++ b/drivers/cdrom/cdrom.c
-@@ -555,7 +555,8 @@ static int cdrom_mrw_set_lba_space(struct cdrom_device_info *cdi, int space)
- 	struct packet_command cgc;
- 	struct mode_page_header *mph;
- 	char buffer[16];
--	int ret, offset, size;
-+	unsigned int offset, size;
-+	int ret;
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index b33d9ddae4b9..cf0f558f6cdc 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -1428,7 +1428,14 @@ void blk_mq_start_request(struct request *rq)
+ 	WARN_ON_ONCE(blk_mq_rq_state(rq) != MQ_RQ_IDLE);
  
- 	init_cdrom_command(&cgc, buffer, sizeof(buffer), CGC_DATA_READ);
+ 	blk_add_timer(rq);
+-	WRITE_ONCE(rq->state, MQ_RQ_IN_FLIGHT);
++	/*
++	 * Order the rq->deadline store in blk_add_timer() before publishing
++	 * MQ_RQ_IN_FLIGHT. Pairs with smp_load_acquire() in
++	 * blk_mq_req_expired(), so that the timeout handler can never observe
++	 * MQ_RQ_IN_FLIGHT together with a stale (e.g. zeroed) deadline and
++	 * time out a request that was just started.
++	 */
++	smp_store_release(&rq->state, MQ_RQ_IN_FLIGHT);
+ 	rq->mq_hctx->tags->rqs[rq->tag] = rq;
  
-@@ -570,8 +571,14 @@ static int cdrom_mrw_set_lba_space(struct cdrom_device_info *cdi, int space)
- 	offset = be16_to_cpu(mph->desc_length);
- 	size = be16_to_cpu(mph->mode_data_length) + 2;
+ 	if (blk_integrity_rq(rq) && req_op(rq) == REQ_OP_WRITE)
+@@ -1726,7 +1733,8 @@ static bool blk_mq_req_expired(struct request *rq, struct blk_expired_data *expi
+ {
+ 	unsigned long deadline;
  
-+	/* the device picks the offset, so it has to land in the buffer */
-+	if (offset + 3 >= sizeof(buffer))
-+		return -EINVAL;
-+
- 	buffer[offset + 3] = space;
--	cgc.buflen = size;
-+
-+	/* MODE SENSE reports what is available, we only read this much */
-+	cgc.buflen = min_t(unsigned int, size, sizeof(buffer));
- 
- 	ret = cdrom_mode_select(cdi, &cgc);
- 	if (ret)
+-	if (blk_mq_rq_state(rq) != MQ_RQ_IN_FLIGHT)
++	/* Pairs with smp_store_release() in blk_mq_start_request(). */
++	if (smp_load_acquire(&rq->state) != MQ_RQ_IN_FLIGHT)
+ 		return false;
+ 	if (rq->rq_flags & RQF_TIMED_OUT)
+ 		return false;
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.98.0
+2.98.0.rc2.307.g244b56dba8-goog
 
