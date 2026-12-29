@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551318;
-	b=vBrlMCgI6Av9tn5ufXl92nicLgJsM7LGwj0fjnXNTCDsrUu2g1PUadcFZZd570nJb5YB
-	 BnebP4beMgu5HyItWINxerHvbv/08Iu6Lyuu7XjbDsY7l76Q7z9Tc/rP/gASPnnNQ96e9
-	 HMUAr2KdhApbb6cEgXmdQ4CWsvMcHszfPCBWXtiBwegJXRLSCfhC+JszRuvpl5ITmx0xF
-	 JPJ9/BDvTul8h8ed4gf+jqXwavSIt60POWZNc8+jqMatLlFgwGTMReaG8lxiEav5zGS4q
-	 j+bmBj9dcKMH0Ji6RDQjYIuWPzVYVMiZ6ywYNNjb6Wwvlrpu0fdiBgbLNmcrJohNmZA==
+	t=1798551331;
+	b=lJzUnHwO2kSr+VN3b2vP5j4jgoqZ+LIOVnLEZziNwzLABTukzLpboZZEJewhsZiIWfDw
+	 MvEorB0OflLQq7pzZKVCHACmcIu2go0Igi/kHOCLvcaPuRHTaFzPd7rckGyH0koN/LsX7
+	 knyrufAjh1M5bQihbudBvnwuXSbX79AlebTXkmKnOjlblU5KXs8FtdXk1ivXSXmaHlHxu
+	 9lwvEPg3KZkf/gipX40TfIlBvnJMe4C7Y1qnTYRuYnf9WiqJP/pK8Gloqvb+kPWdszo8x
+	 U2rLz92n/AWGlxLTcjd4QzujrcN8fMBDdiKe6vmsIo+B4G8oOrYWUYdCyZk2ETNvdJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551331;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=c/IDBOIRpL79+fbN/3JBrEt2bsQC+3tCDJX1W1pRK5A=;
-	b=Pwy+syl3PwqJbjsHl2+i8x1UnAv0cQDTvYQPxxn+gicUpUPsEi1HBVAvS2sqx2tiL098
-	 7QTCVt3SkDRNgltoD7oAYeQAl/FDoZlciQaPvamBycruOkf4NWYEGEQ28khn5xLPiKxWM
-	 wnWggcl7nlBh/RyOD74swQ4NbxH/clKcdhRhLjHN9hM8/LV8hYfKhoZ8vJ7vucsKVjBHa
-	 1Vgo6fm5xxuflpJDpsUcV3/q7sE5jDapvXb5BjnLyETq9/2nJa+1m3bakwWYa370q7K8X
-	 d0kBJdAm7SCfmEZYoNAvry4mj1xVN18iW6rfVHdiJxUEsy0dAiQVQiZKphNCf15pVkg==
+	bh=vTBpfAFeJTnYZPMOYNuIvSmFn1qxec6NuW/tvoLcLr8=;
+	b=S5fEGf/v2Vp62CzGoWM69Ko1yGfsCUOGkUxzVlYbtPBWxCcprVdL2HFzB7cCdIAlWGaA
+	 D6kyiFUTgYKKRY4bFsI8LlRjR2Buve6Av1b6RPRsEKTk238gxdue6ML+jZzipUwNZhDxY
+	 ZMLIgtt1ig9MO0ELpvNhTmrPZ8a4YAT6x5DhUpRRBD4bKAQYwlY9XNpJGF/7/LKH0JdWd
+	 sgEL5kSzHjhFGW+fI9ouUXlqUknctyVeIlUHeo5TuXFCh1DxoEQ+bWgdax024MTyW11k/
+	 B19x/LY6UbnTVGAyULaz4606oE1qC8m2RgDjJZPq4OJIdQNfjXEpr9RPuF0mHP+CoaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BFC606A685;
-	Tue, 29 Dec 2026 13:35:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA0E1F000DC;
-	Tue, 29 Dec 2026 13:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B208606A6B0;
+	Tue, 29 Dec 2026 13:35:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6547D1F000DA;
+	Tue, 29 Dec 2026 13:35:27 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 21/25] badblocks: avoid marking the table changed for a no-op front merge
-Date: Tue, 29 Dec 2026 21:33:39 +0800
-Message-ID: <20261229133343.253158-22-colyli@fygo.io>
+Subject: [PATCH 24/25] badblocks: update copyright and authorship information
+Date: Tue, 29 Dec 2026 21:33:42 +0800
+Message-ID: <20261229133343.253158-25-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,73 +55,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_badblocks_set() increments added in two cases where neither the
-recorded bad ranges nor their acknowledgment states change:
+The badblocks library was originally derived from the MD badblocks
+implementation by Neil Brown and generalized into a common library
+by Vishal Verma in 2015.
 
-1) front_combine() merges two existing records covering adjacent
-   ranges with the same ACK state without processing the request.
-2) front_merge() returns the number of overlapping blocks without
-   modifying the record when the request starts within its range
-   and has the same ACK state.
+In 2023, Coly Li largely rewrote the algorithms for setting,
+clearing and checking bad ranges to handle requests overlapping
+multiple records in the badblocks table. These algorithms were
+further improved in 2026.
 
-If the entire request is already covered, setting bb->changed in
-these cases can cause MD to rewrite the bad block log unnecessarily.
+The existing file banner no longer adequately reflects the
+evolution of the badblocks implementation.
 
-This patch removes the increment after front_combine() and increments
-added only if front_merge() changes the record. The returned length
-still advances the request past the overlap.
+This patch adds a copyright notice for Coly Li and updates the
+authorship information while preserving the original attribution
+and Intel's copyright notice.
 
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
-Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ block/badblocks.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 0b53c6af4305..56cb87e61db0 100644
+index 56cb87e61db0..7a9ac6a9e410 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -915,22 +915,36 @@ static bool _badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
- 		added++;
- 		hint = ++prev;
- 		goto update_sectors;
- 	}
+@@ -1,12 +1,17 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Bad block management
+  *
+- * - Heavily based on MD badblocks code from Neil Brown
+- *
+  * Copyright (c) 2015, Intel Corporation.
++ * Copyright (c) 2023-2026, Coly Li <colyli@fygo.io>
++ *
++ * Originally based on the MD badblocks implementation by Neil Brown.
++ * Generalized into a common badblocks library by Vishal Verma in 2015.
++ *
++ * The badblocks range-handling algorithms were largely rewritten
++ * by Coly Li in 2023 and further improved in 2026.
+  */
  
--	/* in case p[prev-1] can be merged with p[prev] */
-+	/*
-+	 * Increment 'added' only when the recorded bad ranges or
-+	 * their acknowledgment states change. Merging existing
-+	 * records alone does not change the recorded bad ranges.
-+	 */
- 	if (can_combine_front(bb, prev, &bad)) {
- 		front_combine(bb, prev);
- 		bb->count--;
--		added++;
- 		hint = prev;
- 		goto update_sectors;
- 	}
- 
- 	if (can_merge_front(bb, prev, &bad)) {
-+		u64 old = p[prev];
-+
- 		len = front_merge(bb, prev, &bad);
--		added++;
-+		/*
-+		 * If the request starts in p[prev] and has the same ACK
-+		 * state, front_merge() returns the number of overlapping
-+		 * blocks without modifying p[prev]. In this case, avoid
-+		 * incrementing 'added'. Otherwise, bb->changed may be
-+		 * unnecessarily set even when the entire request is
-+		 * already covered by existing bad block records.
-+		 */
-+		if (p[prev] != old)
-+			added++;
- 		hint = prev;
- 		goto update_sectors;
- 	}
- 
- 	if (overlap_front(bb, prev, &bad)) {
+ #include <linux/badblocks.h>
+ #include <linux/bits.h>
+ #include <linux/seqlock.h>
 -- 
 2.47.3
 
