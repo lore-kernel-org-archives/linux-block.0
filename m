@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551326;
-	b=puhnpeQsfeMAFu7p/X2EWiAD2zr1lsHlyzl4HHD4wKIvlZ/OZbyK/zfB+iC9JZ+JvcNu
-	 litB6O02icZhrerWc380Ryiiz5WNf5lJ7pLVEana9EayliKmLEo33X7LhjoI2/gIIR3p4
-	 ORXCwGvfgAES5zhBoYGbXuKw139k4kakn0C1dmTZtf6FeDag6rolMSpbbvNhX8D0Dy7L1
-	 U6y9PAZ+h8xmHyUB+5z3pme/9tXY9CSk/NlNZ66opnKkbfoJQlt7jMhvvMwBxQZlM+DSf
-	 ZRLYL32/1OYqyNG671AlmHuDy7pKQFe4bReUbK1ZXD0BELZCz6EuJ96kbEPxmenDmzA==
+	t=1798551335;
+	b=VPcT1FfASj5HCPh/6o74BVIBeRefTupIleThL4ZRXyUyn2Zkt1kXcHr4XbF5HaGw8sVG
+	 X1ZAPcdIzCxY0VVEayGV+L0W1d3HJs8KmLY1ZS1KQHJVbj2sC0SsfUsNrRzTdpCacMe/p
+	 7AivhxOJqcCtKS8IMGjUtKHhk1y+dL/6dGWfQdoBYVjV48pfAGHzcpVMS0S8DYzacrV/r
+	 gB9o7VnLoVS+Y39lhSRiQecahIX75XCgs6OlWDHKp30gh4SSN3u1r0TjGNI2OGTuNfLoL
+	 87bCbxN8Nfn8Lv5cLQSzJG1+LdxNIDskbVWIgKBW+QN0a5KSJJv89zfWjoCvUDoEKXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551335;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=uBWojy1izsJxJRJVPdelWncHLy31loogZaZJlTnyBQk=;
-	b=l1NI2P70d9MsLEQcjxM+gYyhksisoaTkff0xCQpyEoqs7hM/K/dATreBjuuIeI7Q/0YC
-	 gWtNg/yUg5zvo9DIz2Pf4NE9tFZvPp6/HqMC2QvwJOKXhl+6Sr0o+SQnqX/QKDCg0qZoC
-	 AWGNEC3HHcyWSDhTOo86imVh2OBEuLFeMlUEem1LNqhXQVyE5x63QLa9gNQMjiX96prlU
-	 Ch6iwBIVjlBaVDMsgD7IrfjUKt9YRsoEjUullzAwcR3jDra+/majGf2i12ukLOqTtgy/i
-	 wDYHQI7TxzDp34s9eEIHiua98c2k1/o6dtAKb7EdJ0Ro6gJkvuqS6mWgdjkV4x/tZPQ==
+	bh=bep+68jdCz/QVnLElF6jBT0MeaHBjPHX7rCIdICymt0=;
+	b=lRICnxy1AfU5TZkj9LF0peW1mYL/qwI/oVaMJKzkfZQdUuRInhU0k3iFafVCuU+lOBaw
+	 jck4cA2h9OgxGlHRNUzvKKhwQ/afIlAahScE5V0VxRxeRYL6OYfs1tjXvzM6h137VINbd
+	 4noSRZsBqVz4BQqi+3+fbOyM9fWnxGi1btTQN9xrTOC0WAYO9XF0Qa1b+FzwIkmpBH73z
+	 y0fRzQS5sZ6WNME9XMoYx89+7Y1AVX1z87Ifp6VyUFmMvX7yucMK0fFb1CRuozODc1PPd
+	 5kUH8VykmbZzp3bSoeRsxNSvA0KFg5B3r7r6OuBSfEIMn5Y6OcZwLX6IkvMb14PGfEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F72606A6AE;
-	Tue, 29 Dec 2026 13:35:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2AD1F000DA;
-	Tue, 29 Dec 2026 13:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7505606A695;
+	Tue, 29 Dec 2026 13:35:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81D801F000D9;
+	Tue, 29 Dec 2026 13:35:31 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -38,9 +38,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Zheng Qixing <zhengqixing@huawei.com>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 23/25] pmem: fix DAX recovery stride when badblock starts before the request
-Date: Tue, 29 Dec 2026 21:33:41 +0800
-Message-ID: <20261229133343.253158-24-colyli@fygo.io>
+Subject: [PATCH 25/25] MAINTAINERS: Add Coly Li as maintainer for badblocks
+Date: Tue, 29 Dec 2026 21:33:43 +0800
+Message-ID: <20261229133343.253158-26-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229133343.253158-1-colyli@fygo.io>
 References: <20261229133343.253158-1-colyli@fygo.io>
@@ -55,69 +55,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a DAX recovery write starts inside a bad range, recovery should
-proceed one page at a time because firmware may not reliably clear
-poison for large requests.
+I rewrote most of the badblocks code several years ago. Since then,
+I have continued to maintain the code and tried to respond promptly
+to bug reports and patches on the linux-block mailing list.
 
-__pmem_direct_access() calculates the recovery stride from the
-distance to the first bad sector. Since badblocks_check() reports
-the entire first overlapping bad range, first_bad can be less than
-sector, causing the unsigned subtraction first_bad - sector to
-underflow.
+Recently, I have been slow to respond to some badblocks bug reports
+and fixes because I was not on the To: list. One reason is that
+contributors do not always know who to send badblocks patches to.
 
-If the bad range starts at least one page before the request, the
-underflow can produce a bogus huge page count. As a result, the
-clear-poison request may span multiple pages instead of one,
-causing the DAX recovery write to fail.
+This patch adds a BADBLOCKS entry to MAINTAINERS and lists me as
+the maintainer. Contributors can then find my current email address
+and send bug reports and patches directly to me so I can respond
+promptly.
 
-This patch returns 1 before the subtraction when first_bad <= sector.
-Otherwise, the distance is positive and PAGE_ALIGN() rounds it up to
-at least one page. Return actual_nr directly and remove the redundant
-fallback for a zero page count.
-
-Fixes: f42e8e5088b9 ("pmem: implement pmem_recovery_write()")
-Cc: <stable@vger.kernel.org> # 5.19+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/nvdimm/pmem.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/nvdimm/pmem.c b/drivers/nvdimm/pmem.c
-index d7e161e10671..9a23ec8ab97d 100644
---- a/drivers/nvdimm/pmem.c
-+++ b/drivers/nvdimm/pmem.c
-@@ -276,21 +276,25 @@ __weak long __pmem_direct_access(struct pmem_device *pmem, pgoff_t pgoff,
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f5e41ccacbdb..8284cf959884 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4750,10 +4750,17 @@ F:	Documentation/ABI/testing/sysfs-class-backlight
+ F:	Documentation/devicetree/bindings/leds/backlight
+ F:	drivers/video/backlight/
+ F:	include/linux/backlight.h
+ F:	include/linux/pwm_backlight.h
  
- 		if (mode != DAX_RECOVERY_WRITE)
- 			return -EHWPOISON;
- 
- 		/*
--		 * Set the recovery stride is set to kernel page size because
--		 * the underlying driver and firmware clear poison functions
--		 * don't appear to handle large chunk(such as 2MiB) reliably.
-+		 * Limit recovery to a kernel page. Firmware clear-poison paths
-+		 * are not reliable for large chunks (e.g. 2MiB).
-+		 * badblocks_check() reports the entire overlapping bad
-+		 * range, which may start before @sector. In this case
-+		 * the request already starts inside the bad range, so
-+		 * recover one page.
- 		 */
-+		if (first_bad <= sector)
-+			return 1;
++BADBLOCKS
++M:	Coly Li <colyli@fygo.io>
++L:	linux-block@vger.kernel.org
++S:	Maintained
++F:	block/badblocks.c
++F:	include/linux/badblocks.h
 +
- 		actual_nr = PHYS_PFN(
- 			PAGE_ALIGN((first_bad - sector) << SECTOR_SHIFT));
- 		dev_dbg(pmem->bb.dev, "start sector(%llu), nr_pages(%ld), first_bad(%llu), actual_nr(%ld)\n",
- 				sector, nr_pages, first_bad, actual_nr);
--		if (actual_nr)
--			return actual_nr;
--		return 1;
-+		return actual_nr;
- 	}
- 
- 	/*
- 	 * If badblocks are present but not in the range, limit known good range
- 	 * to the requested range.
+ BARCO P50 GPIO DRIVER
+ M:	Santosh Kumar Yadav <santoshkumar.yadav@barco.com>
+ M:	Peter Korsgaard <peter.korsgaard@barco.com>
+ S:	Maintained
+ F:	drivers/platform/x86/barco-p50-gpio.c
 -- 
 2.47.3
 
