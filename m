@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637862;
-	b=vDOVU8n6xJjHMM1W5I+8yLBzRMMR6KyQED0FohbI8UJZIRXjaX+k+r4hm65DkJSIfqOt
-	 O8e7TowzB0bKIMOSK13MIOgqBM9aTZg5uK4+sM07k4qmzMZMszZMqfU4E0F9wwGaj04Ub
-	 +VwKP5xnqmKrPWYw3BJpX7lEonu/JW707B4W0iBJI4dDNcsokn83ADJIhaVE3krTgW7ox
-	 lJL0xRrejCDCerOWfJJgNAU7cVcaoXHzvogDFV9PA7OgVqxH3CFjoYprSa/vcPm+iiN0w
-	 yy4t2GbyPhgXQ1727lFqu6wnjegeuT2Ylv/DZZiS9zSFQqQ2NtkGvB6BeG4/nIyypDQ==
+	t=1798637864;
+	b=IKB6ebXKojjldpkRg7ER/o/CrwIzPgMy6lMdMTwb4I1m9v3/Pla+442O02Xqqy+5PBED
+	 MAr+WEi+O198JZNGguDjDUSzozqslLRK5FLVyNZ0hQnUCuX9kSBXvv9EQnS94nvA6WlrN
+	 d01hMe8DLWh6+MaQG4f19SF1SWZgWU6mJhQvOzYrM9ul1W6ESZGc6aLdED0PTgwVMm7+x
+	 Nx4CDh+aM6M3NueK4SEQeVKSJm00UpkfSWk4Cnoo6XfJk3Rz4OeKteh3dueLX/2fSWe8F
+	 zRYR/eDqbhK+2wx6XwRUukGt7AmqCpozucGnpRexKipmQzz2O5XitOMxnCqblokAzqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=BUB4BmoCFS7Tdy4x63hBgIH7ro2iOekF9uyJm9e4Cbw=;
-	b=fjXFNAp8XlzB7D5QRrIuZ8X7ik1k2QvnJ5Vf9MekdItI8s/bwVHObqjyk3mBJ7nfQbZl
-	 4cMVtCqHV87ze8W9jsrkHTmgSYqgEdb/uYWSZMBMLqxqA/uXaBNX9ci3NvxPNtFdrZGVC
-	 TotIYBJbrT2PDthn1VP/rN8fO4wzVy69zLVi7P53DGC9+aUelQqX/LNaLJVv2WwZzrmAZ
-	 Rpc36c7m6XlvyDPM5pH5ZXoMyiRXjikM61zwfx8XWCUoPOtW52F4vNj55tRb/g9WFy3re
-	 LhWprtsEQ/8FBWePgbO8Lb66KBVWUpeGpUpb3TB59gA2Uxx+QHp7lWPJvP3EHfBNPKw==
+	bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
+	b=Q/5ERm3LhPM+peSzHeqZH9Knd7euiXoKiouMLi7HEbLR9nLx0RMjm9b6q+4K2lZ9+ojS
+	 hnbS9ehlMNPUEEMjoHuTd99WAcmGzm5TvPG3F8SrchdHzS/O0Z02RQNN1E3V0XwxDfONV
+	 Z/wR6f0vNTb1XRE9i7+kQP+X7smCJxn0yBrHopqpZNstP823bl7sq1BExz8GE3Ehl+52O
+	 n8rRumdOeFjCE5hZUW2qv/8p4nj+lWroDUdk+5dXgoPO5JbqF0ygtDLDFYJVgQyli9j1z
+	 3RfWgVIcm+Mbq/vTYqqMPtZ6ZwKkQkveHyanAAXv1KuZ7V/RWsNY0HXjPOv5djdkxLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=fBr3cpr5;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UG4YrdVN;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C82C606A31F
-	for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 13:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C82C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5853606A69B
+	for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 13:37:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5853606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=fBr3cpr5
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38adbe81e8dso8655936eec.1
-        for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 05:37:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UG4YrdVN
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1d46385cc95so4552851c88.0
+        for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 05:37:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798637861; x=1799242661; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798637863; x=1799242663; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BUB4BmoCFS7Tdy4x63hBgIH7ro2iOekF9uyJm9e4Cbw=;
-        b=fBr3cpr54H4IXNSlPxoSc10f+NujJmqBYvSe+J78GDg/vp2f9fxAWUfIj9LAwa6u1V
-         vdkheTyYXhcsyLuvOR0YFpoBsly5EIhi+3DkA92RcnYr81cLal3TXFUVxgT2YWTz0VBi
-         a0tsTzfrz/Zje9X+BLYJKe1qKyE30zLR6GAimFEx3DlKBuqjPK1/nPdUco9No2ibly+k
-         an0c5PEfQ0xsqw37JboygyUt/zuwuUbZt8Em8t4mqKJsaYwHZtkce8uF8m8ZD+aLMy8t
-         AsSpogCfzdXF2+HRaad4ds2Tor5vjMndplDoee4D+Wzq36cHTSFQs+Cw484+gws2KDji
-         VpDw==
+        bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
+        b=UG4YrdVNmU8Grhao40YLYTTWSnbo7znbN6ZIixiTBr7t8T/XVzMH7bOx6zwVvErEu2
+         itKUiwmWWJVFIxvYC5FJ5bc16lebnYOM247Ila4zuOlcbRA7fQVaQU4KkjiG5pPZrN6k
+         shKZEP1AuINlVXmKeV4qLTkMFaIbJ6WbYmulDdOIwOOi3TBQVMpodlpyT6SUfowUl8D0
+         4Ly0I1LIwCl+urwokMaWYoDNziPJFx43I4XTI1NVeio6gEPPEn8gHkua94M3HMLn7Iw/
+         SWxSkPndvMtWjmy/hPpd9gNbHEKE62E5Xv0F/rHh6FoOCN+GPULELR5Kabaw/jjUsLYF
+         lauA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798637861; x=1799242661;
+        d=1e100.net; s=20260707; t=1798637863; x=1799242663;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BUB4BmoCFS7Tdy4x63hBgIH7ro2iOekF9uyJm9e4Cbw=;
-        b=p9/wdIi1Xxne5PWLix6ZeP++ZP1xoba7eD0nanYOZMsMCjIUMMoWD3owBxEmzHscoi
-         71CWoAC6KSRYfnqUTl6gh2gSecHdypNhL2V/mxPENTFBtqoSuRB8fTOmi4tkc287TMrN
-         nqg/FdMHymAd4m96Z0lhpjleQORRZnkMBFEUkhmD1dxMpFviULBvJR9YHQld71OHCBbl
-         kHHdAbWsywAbQHX7XJe50MLFMUOKWj7QKj3v9Nmailv6ZyOzC4FlDmsij+0K3MV2XF1a
-         ZO6fmVigaerN/pjoL5D4eFgc0C9nkoNm3DQvM/cmQQdYw3oEh0yIpOHA2ctey/9VMXWD
-         LG/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEwZbABqtHkVQTi7gkbhlyVHXkvww9ofAUwhJYvoRTrywqcOH8EhM76AUtgq8ZZRD+BbaRto5vGReLhYg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe1LyavGB+a5C2Fxe6oj9B5q4JpW34mCR7XzgdmXpTOoWgfCXU
-	6EIkqM7dSyajlVARjMdJwPoswOrnqHEpiR9lHem/KzJ+XMDfgsPJtuun7WtX20Kl/SjkRB7YPx4
-	v5zkv4yM=
-X-Gm-Gg: AZFdTZdDYGaGO8cP4BdFAATS5uAqXTETyQkLnWzaVjMmy4QGOZ9bDa5JkquwjSlb2iF
-	rCJO/+uAekWAYTMdQBMTrbVw3mwJdo9AwqQ6RPuSA4I2DusmueFNm1Jshhxv2B4F+23DO11dhDH
-	rsgPoE3gh95DSIRCEPO/ygJTTJ42rFGhWDcM7HNpEWC2kCtgwJ6EVEjKY4PgSKAtr+aA3uqdsob
-	VYNXE6unhLWYoiIZOV/bpmDWsA9m9WR5N0epXoOa+OjFie3i7wire5khG1k06oVOZshe+tk0Htt
-	oFsNg113VBbwUiZuAk4lLbo/swkJ6Jjcsd4k2q90EkxGrB76E3zmaNhP4J85fGHD1dC9wono+Ug
-	aPI4OgjCUjfOkyy9TuC+X5SwiVbqcjIGKSu0XCp3R27JVe694dLIQwohXEvSm4qWFopx+iOK8aW
-	SlZuKsk0Zc+LlMtZ7H2mVChrW/nwLxqXFfEIxrqCc28ylZbY2F7z1TdTOq45G4YZxiVsL+UCnri
-	id0VSm0JoVq4LRM2Go65Arl6OofeG8gESbjt45Ip43Xo70oAULRUEJZ9TSTiuNeUvLSDBGShTeM
-	3uFzrRSrB6WZHEOM7hfQ3uP4K9oafnAsKJ8rVl+x/E7qXLyZMoWW4x8qA3KVPnmeH025rbmnv0y
-	KWK5BZv0fdZvaN/AptDi3ILu9sxlD4Fb8TlwJZ1eml8KqMulQuk5FpnkjFlUvIrtECKXW5frh0M
-	vyUydWxospU4L5t/JheQ==
-X-Received: by 2002:a05:7300:2d06:b0:389:cc60:a569 with SMTP id 5a478bee46e88-38b180cdf07mr42867683eec.3.1798637861200;
-        Wed, 30 Dec 2026 05:37:41 -0800 (PST)
+        bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
+        b=QzxzSdcF8qGNL0pArgVrW/yRFaJbnM/1e28SCLxo/XODk9aH/vB7ZMHc52ej+k4m6K
+         Ap7Z1spAPmnCurxnKGr8+PQy3eQyr944KzgkoFbpy1cFJss8QO1WPVoMuGR2JjccqbyY
+         dkmGqVgQT7CJNBa9csg/vJpA2mcmk6HbR4+TcpQLkXTUW2o7YuwZDC4xM2oIflYu9ldN
+         oJO32ni87Ka/lu/QpzM6XIY7/PAuxCebgJ2pcAactseD8QOT2JfbzEOI0ers1KEK234S
+         PM4HKGK6oyIMQiqJTIy1S3m6m4yiGGfehHMuH9pBDoKsx44zSfoiakplDnrtafADLhOW
+         fD6w==
+X-Forwarded-Encrypted: i=1; AL+hErET6z8dasGbNig/RGj6qfiD4SGAMrWyGXUSarZY3xOn5gI4xTPzKuPY3rUgN+NwYB7DrzD0y2P298dMng==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOHLdvcOqzj2Hsgnan1Ocv4LJ6dDI+wz1JVTn1u0yyq0l+5y0l
+	xikpf2oulQd/Sm3CiRC9wX165DtVC+q8CtVEyjzYjRpWgtHXql9u/YLc0Ea6db3lEGQ=
+X-Gm-Gg: AZFdTZfBZQ59WcwmeTi0Y8cZQt4loNLV9zFMy73nUV6OMuSFWbUvHnwnKUfnoSCHUmD
+	EyarYNBZeKn5cRKUpPHcRlBJoeBcBMm1pQG2sv6m4hN1Es4wNMg5zkbsbxTESIK4gRWmho7WT2J
+	pDD/I+zu9CRYFd76VGGP8ehpR0dKAg14eYTvRm/1LF7pafBTBjWcSjqiLRQFr+Bg1khAc8p1C3L
+	B0yvh5zU/fhcLLVr9IOkexdmPCXOKKG7rBDReylmh6b9f3FfuodkSpjn//bdZmVCr0jeQRMw4VV
+	41FRyLyn2UPvdpnrHdo2zTy3uBr7YjYECqRXVyXRFKGLKA+89Vwofg+jPEtQ++Wx+208oioDkKU
+	3r6cjUP1gArVg0XbDydQcUtVoq3NFNgtoBydP2JARUbLOKJK+aYVTNxBdI86MuGhKrLwPdopQp/
+	qKCT54CuVp/ehgo43Q3TKwa6xItOV1rXvy2O8hXZRQ2ooKPiPPvCYYFnN3d66+wABJKIaBhSAo0
+	XJcUUaZ5p8BkXSAgZ+naGR6VHhSWCyz3bmIkpO04pprBPJh61A5lK9bSvMOQz5OxEwK81vtwl02
+	3C5rX+bs4e1izev7wqWYwRxkBG7K+AYCYQ+NAByuN8EH7FZzTZBv9wja7VoZ46jQ7HssUc3410I
+	rcEFuJ5fyOgcwTB0oNpnte0CQ6Pk97pMSHXei2SK5f3C9biVua/xcpnTV5YqYcTEPCPNNg0DR
+X-Received: by 2002:a05:701a:8152:10b0:1b6:aa23:a37c with SMTP id a92af1059eb24-1c9b3738800mr27609521c88.3.1798637862753;
+        Wed, 30 Dec 2026 05:37:42 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm61581607eec.22.2026.12.30.05.37.40
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm98735641c88.14.2026.12.30.05.37.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:37:40 -0800 (PST)
+        Wed, 30 Dec 2026 05:37:42 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Dom Huh <domhuh@google.com>
-Cc: Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org, 
+To: Bin Luo <luob87709@gmail.com>
+Cc: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
+ Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261229205822.434321-1-domhuh@google.com>
-References: <20261229205822.434321-1-domhuh@google.com>
-Subject: Re: [PATCH] blk-mq: order rq->deadline before publishing
- MQ_RQ_IN_FLIGHT
-Message-Id: <179863786037.30729.10713338752872513824.b4-ty@b4>
-Date: Wed, 30 Dec 2026 06:37:40 -0700
+In-Reply-To: <179828246311.375.7896022133591245275.null-blk-lbs-oob-v2@b4>
+References: <179828246311.375.7896022133591245275.null-blk-lbs-oob-v2@b4>
+Subject: Re: [PATCH v2] null_blk: clamp cache flush and discard chunks to
+ PAGE_SIZE
+Message-Id: <179863786193.30787.3263716314845426966.b4-ty@b4>
+Date: Wed, 30 Dec 2026 06:37:41 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -105,20 +104,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Tue, 29 Dec 2026 20:58:22 +0000, Dom Huh wrote:
-> blk_mq_rq_ctx_init() resets rq->deadline to 0 with WRITE_ONCE().
-> When a request starts, blk_mq_start_request() sets rq->deadline via
-> blk_add_timer() and then marks the request MQ_RQ_IN_FLIGHT with a
-> plain WRITE_ONCE(). Concurrently, blk_mq_req_expired() reads
-> rq->state via blk_mq_rq_state() (READ_ONCE()) and then reads
-> rq->deadline with a plain READ_ONCE().
+On Sat, 26 Dec 2026 18:50:35 +0800, Bin Luo wrote:
+> Each page tracked in a memory-backed null_blk device's cache and data
+> xarrays is a single order-0 page (PAGE_SIZE). Since commit 47dd67532303
+> ("block/bdev: lift block size restrictions to 64k") allows logical block
+> sizes up to 64K when CONFIG_TRANSPARENT_HUGEPAGE is enabled, dev->blocksize
+> can exceed PAGE_SIZE.
+> 
+> While copy_to_nullb() and copy_from_nullb() clamp each chunk to PAGE_SIZE
+> via null_block_span(), two paths still assume dev->blocksize <= PAGE_SIZE:
 > 
 > [...]
 
 Applied to block-7.5, thanks!
 
-[1/1] blk-mq: order rq->deadline before publishing MQ_RQ_IN_FLIGHT
-      commit: aff61315c3c87b15c7066e764a8225da8be27b64
+[1/1] null_blk: clamp cache flush and discard chunks to PAGE_SIZE
+      commit: 29979962f7b2a6cfeb7bcfc13f2b9cadbc8d8b88
 
 Best regards,
 -- 
