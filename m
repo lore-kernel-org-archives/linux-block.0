@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595166;
-	b=xiXQ0liWoDiTegbL7cl9cPl1J2XgaOvYt2m56zEXxniGP0Avg/pwkbJl/fiSyzA2hwKO
-	 KxhwlC9q3xsntFNdPohefWNRLLZJpPVg8aahI9cUhzrSfvDnPgFDdJrY9UOCUY6WMCyrE
-	 Wg4EOQZosyqlUxxn7asI5vP9ULcs0DLwdkw3e3dQAYwuah55nrbwhbFjmv9Np4mPyZv1T
-	 LrLMTvBGkol2sqNdu3DD64zIGvzrRCOotH4CS4OV2EMi7p7Fov4vhjrRE7hocRWSBnNl9
-	 xij38GryuN7+qPfmHCoT4mp4niQKoVzG7zr0og0vlCXne+dLQERbnmQ44M2VZ6KbltA==
+	t=1798595581;
+	b=CRbrUA8QB+r0vUfWLm0rYzNbgmIljLj0EQN7fge6/C3RMyn9hUw9xMd13T/9Op0Bh5dd
+	 AE4IJAaV6ux+Bc3UGMEZ6qyh5EnSIuJgXhGqXJMCHHYp/xLU2DyYeZhMwIIoZK6YXkaxP
+	 2zvgBoxZVLHYEfQXBb0Ktzv4SIs4PcC+Qpf3hCSn7GjJ1m95Ttiw38QHbyuDbdz0DJEF/
+	 aoBcBMNo95L0XDQESRxeracjDKz7O2f42NajF/KonjRgyUXCNe989Uf4hMlWeY9pjJ9RG
+	 MgCmeeBvnyXBpAiYx/oukri3nLWvqia3f5TPz+2lRxWnEfYBsqVSTkgBL+2vKdRaKVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595166;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
-	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
-	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=KA9teefI6xwKyLTtNxyVyRqDAQxcvO18/1+8mLMFjk8=;
-	b=OJ7UgEzCTN0u4HmFXjHeC+9130W17i8yQz3wVnNRmI1O6YD701TJcKZxbI+Mu59z6+SJ
-	 +5WyKUwlOrfUBZw6VUdcJf3b8pCw3Zwwundd0zye0qc/6maT7/EGnJ01CwFnNYSdmhJSn
-	 mqWNtf1NQcayeHQDyxyh/rqv18Z9A+qWXlaZs96Aj1gCGJ5hC9HXojqz2rosgY2Zp2VvM
-	 XqoylAYy6wHZXMcIgAAbKss9cLJYqPmPT5xNYuuxyHCxkOLyppnQ8o4Mdqy+/maOA+DF4
-	 riNK36mvGXBWCrb7/ka2gP5Yzyamf89WMp9bnq0+BrlzjHvLG706jgP0mdJRMgG3vlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595581;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=F1qzpb7J6ZO7EFVZpQnpyd1yfEOOLmmYCqolBQisf1M=;
+	b=Ii0QiOE/uZW70jECNIJ8YZG+sB52E49Iq6huTJvVgQNuQVcfcJJsNDODVHqLOoKx4kvU
+	 pDV73b0/CTqd72iLeczvmQIixAL1QXnnPCYOPXjHiqdKBa8eKGnmppCkENGWLJZV3Se53
+	 dk0bl+9HcoRqYAlDn0vorHNgxpruMTAsrBVAAupq4n6wSePFb7oQTcqxUjjmedUhvdpkL
+	 byJASW2BYuxwmeEYWsZ3EPQnfEZAvvova3tnMAwOsfsXWoQRrfZNsyTtHodDfZnwAftzh
+	 rRkZrhMV/4mhnHd3N23PFHXQfb22REwNBYcXnqfK456dtkMo/pvG4UU6ptDW7fPmvPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPfs3UCx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C679606A31F;
-	Wed, 30 Dec 2026 01:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C679606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jzXwW14JJz22rn;
-	Wed, 30 Dec 2026 09:46:03 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Daolong Zhang <dlzhangak@isoftstone.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Dongsheng Yang <dongsheng.yang@linux.dev>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 0/3] rbd: add "full-force" unmap option
-Date: Wed, 30 Dec 2026 09:45:56 +0800
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <1798541977.6B339299.001.4jz9Fj1q7Nz4SGl01@fangwg02>
-References: <1798419706.6B31B4FA.000.4jyJ2L1kvPzf7R@fangwg01> <1798541977.6B339299.001.4jz9Fj1q7Nz4SGl01@fangwg02>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E46D606A31F
+	for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 01:53:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPfs3UCx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1522A1F000D9;
+	Wed, 30 Dec 2026 01:52:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798595580;
+	bh=F1qzpb7J6ZO7EFVZpQnpyd1yfEOOLmmYCqolBQisf1M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FPfs3UCxZq7NdAgAS5RfL6XlMymjmnzXKpfrVNFWHrzAZcyEDlM9McgwlOCQyDvpv
+	 puGIc1jVscOfoV3Q77HTLV66tv16fFRFnE9CIpWY3zkLt02mfzvatu1F1Zio1VGg16
+	 LYQp9K0oDIuDtpxI/UQI20Q/YvI6CDeCEbRsEppo1oYAC53YUohqGppS+iSXJSxnXz
+	 fy5R6VG8sJBw+HQDXQvsk9we4hwLZ4XuQlOuFRAVEqGrXIaxnD52u4DzBlGic+uasF
+	 E5/LpMoUlxCu5jEM0J7D25XhTHlGKdVxWcuZZxg83thct4QaWTcB0eZ1EOT0fZ78RJ
+	 zaju9L9DVtXmg==
+Message-ID: <ef228dc2-1511-4e7e-b9fa-7869e55834c2@kernel.org>
+Date: Wed, 30 Dec 2026 10:52:58 +0900
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -64,23 +51,145 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Wed, 30 Dec 2026 09:46:03 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B346255.001 by FangMail milter!
-X-FangMail-Envelope: 1798595163/4jzXwW14JJz22rn/6B346255.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798595163.6B346255.001
-X-FangMail-Outinfo: 1798595163/6B346255.001/4jzXwW14JJz22rn/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798595163.6B346255.001.4jzXwW14JJz22rn@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B346255.001/4jzXwW14JJz22rn
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] zloop: check the zone condition under
+ open_zones_lock
+To: Naman Singh <namsingh419@gmail.com>
+Cc: hch@lst.de, axboe@kernel.dk, bvanassche@acm.org,
+ linux-block@vger.kernel.org
+References: <20261229144228.43177-1-namsingh419@gmail.com>
+ <20261229144228.43177-4-namsingh419@gmail.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261229144228.43177-4-namsingh419@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Xiubo,
+On 12/29/26 23:42, Naman Singh wrote:
+> When the max_open_zones limit is reached, zloop_close_imp_open_zone()
+> closes another zone, holding open_zones_lock but not the locks of that
+> zone. zloop_lru_remove_open_zone() and zloop_do_open_zone() however check
+> the condition of their zone before taking open_zones_lock. If the zone is
+> implicitly closed in between:
+> 
+> - zloop_lru_remove_open_zone() decrements nr_open_zones for a zone that is
+>   not open anymore. As the counter is unsigned, it can wrap around. From
+>   then on the limit always seems to be reached, and opening or writing to
+>   an empty or closed zone fails, even after a reset of all zones.
+> 
+> - zloop_do_open_zone() puts a closed zone back on the list of open zones,
+>   or sets it to explicitly open without counting it. The next write to the
+>   closed zone adds it to the list a second time, which corrupts the list.
+> 
+> This is easy to trigger: with three threads that write and reset one zone
+> each on a device with max_open_zones=2, CONFIG_DEBUG_LIST reports within a
+> second
+> 
+>   list_add double add: new=..., prev=..., next=...
+> 
+> or "list_del corruption", and then the writes hang. The wrong counter was
+> seen with 8 threads that write to, close and reset one zone each, and with
+> a udelay(200) added before the lock is taken in
+> zloop_lru_remove_open_zone().
+> 
+> Check the zone condition with open_zones_lock held. Without a limit, zones
+> are never implicitly closed. So do not take the lock and do not track the
+> open zones in that case.
+> 
+> Fixes: b2a78fec344e ("zloop: add max_open_zones option")
+> Signed-off-by: Naman Singh <namsingh419@gmail.com>
+> ---
+> Changes in v2:
+> - Without a limit, do not take the lock and do not track the open zones.
+> - Update the description: the bug can be reproduced without a delay.
+> 
+> I also tested the proposal to use mutex_trylock() on the zone to close, and
+> to return an error if that fails. As the zone lock is held while a write is
+> submitted, the trylock fails very often. With 8 threads that write to one
+> zone each and max_open_zones=2, more than 95 % of the write attempts failed
+> with EIO. With 3 threads it was more than 85 %. So this patch only uses
+> open_zones_lock.
 
-Thanks a lot for reviewing, testing, resolving the rebase conflict, and
-applying the series to ceph-client/testing!
+Well, with such extreme limit and heavy workload, that is kind of expected.
 
-Best regards,
-Daolong
+[...]
+
+>  static bool zloop_do_open_zone(struct zloop_device *zlo,
+>  			       struct zloop_zone *zone, bool explicit)
+>  {
+> +	bool ret = false;
+> +
+> +	if (!zlo->max_open_zones)
+> +		return zloop_set_zone_open(zone, explicit);
+> +
+> +	/*
+> +	 * Opening another zone may implicitly close this one with only
+> +	 * open_zones_lock held. So check the zone condition with this lock
+> +	 * held.
+> +	 */
+> +	spin_lock(&zlo->open_zones_lock);
+> +
+>  	switch (zone->cond) {
+>  	case BLK_ZONE_COND_IMP_OPEN:
+>  	case BLK_ZONE_COND_EXP_OPEN:
+> -		if (explicit)
+> -			zone->cond = BLK_ZONE_COND_EXP_OPEN;
+> -		zloop_lru_rotate_open_zone(zlo, zone);
+> -		return true;
+> +		/*
+> +		 * Move the zone to the tail of the list, so that zones are
+> +		 * implicitly closed in LRU order.
+> +		 */
+> +		list_move_tail(&zone->open_zone_entry,
+> +			       &zlo->open_zones_lru_list);
+> +		break;
+>  	case BLK_ZONE_COND_EMPTY:
+>  	case BLK_ZONE_COND_CLOSED:
+> -		return zloop_open_closed_or_empty_zone(zlo, zone, explicit);
+> +		/*
+> +		 * An explicit open fails if the maximum open zones limit is
+> +		 * reached. For an implicit open, try to close an implicitly
+> +		 * open zone first.
+> +		 */
+> +		if (explicit) {
+> +			if (!zloop_can_open_zone(zlo))
+> +				goto unlock;
+> +		} else {
+> +			if (!zloop_close_imp_open_zone(zlo))
+> +				goto unlock;
+
+This one is still likely a problem because it will close one zone without ever
+locking it, so there is a race with a write to that implicitly closed zone. I am
+not yet convinced that this patch fixes that as it addresses only the case where
+we do not have an open zone limit. If there is a limit, the issue is still here, no?
+
+I think we need to use the wp_lock spinlock to modify the zone condition, and
+track the number of in-flight operation for the open zones so that we do not
+implicitly close a zone that has on-going ops. The latter alone may actually be
+enough.
+
+> +		}
+> +		zlo->nr_open_zones++;
+> +		list_add_tail(&zone->open_zone_entry,
+> +			      &zlo->open_zones_lru_list);
+> +		break;
+>  	default:
+> -		return false;
+> +		goto unlock;
+>  	}
+> +
+> +	ret = zloop_set_zone_open(zone, explicit);
+> +
+> +unlock:
+> +	spin_unlock(&zlo->open_zones_lock);
+> +
+> +	return ret;
+>  }
+>  
+>  static void zloop_set_zone_cond(struct zloop_device *zlo,
+
+
+-- 
+Damien Le Moal
+Western Digital Research
