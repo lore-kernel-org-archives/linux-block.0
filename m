@@ -1,65 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638344;
-	b=DrbKz6ebKs0zWp0MnNrwQTpS8IPvNWCGiXrJMoDxVg5q65H55BFcJs0WeKdnmwIXDj45
-	 b5zcPj6GU7Tvzjn5k4Vcq+mDxSVdgQIi2IiwOQKqB3smWwFZux9bA7vv37F85PWQJO3X0
-	 cQMmha6ah/6eWE0X1WXorWlNVGgpwI1CthOl00hwF9qwtaESoZVwtae16yQLOrIfkZQqn
-	 WN631QAaMCPkdjLNjcKtjR2VT8cCd7F3BBnJp9JoOXxnH1e3fa9Hg2e/zcy6grRg7D6YN
-	 qDWP1p22u42zPlz0cTSeePxUw03YPCp5UQMGEs5adma50qMbspAQH2huxaHZCKh6Dvw==
+	t=1798645618;
+	b=ScL3gDKu9ZqBd5HkzTYMwdE3PEALYR5ktbmXALkG8b/nVghxbgLAqz+2RIhYkMjVlwFv
+	 N8Gdt/payLqDFRJkS3w2g9jd6sohdbJyma16QwCHTy4LFONOi73F4g/YDOhNfOazAg0LC
+	 Cm4jxaQYuyentVBo8n16/Ip72G0qXUcp52Z409+B7xgfhRhmWUnvG9H9e8CL5l9UP1PPw
+	 KaYV5mGkToCbpMHBPG0ef73O9wmwCc9tjFmRvsr6zj/DwjEh4r4XyhhTUbjiUhZHcV186
+	 6/aeI1DfRHO4CIPm0llXuZqNuDnf822QgTJo6WDPqsd1PVQyOEAb4Vmyf7tLGAXFZYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638344;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=1i1IqafejRnTmSQXBFQg2TDV9YNFVk3vQ1MKq9la8GU=;
-	b=Ec9PARQFZQ0ke/ZQ5qTh602kMVvmzf/FS9EsfhaPfq96UsHPLDoXHMTgxN0xjiPzc85V
-	 ivjBuyZViC+bw/oh6FbbdAGfE8m9zNk7Cr4g5mXgjSIBUy+f3ZFOhhfy9R9A+A4fwscmZ
-	 mKL+Fry3++8F2xxnnY3kXSHiaVIrUFfZb1diKmwTrc8ROf2J77nKTzJZhwuy1QIcHllz2
-	 Uyt2wc9h2zWez/44wEF3BlsNIWG1y6kc0MjBidaOToIG+Fnea+JUbDMrZEBmKU+6AO2nw
-	 ODQatmSObju36Rb4m0+BnbOg4ancYr47+bYebewHw6NmR4AL8BS61u6mcMbTa+w4EUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WT4Smyx7971feWJBhY/9/wAebQ6C+mrSMVPoPq0hXTA=;
+	b=XLaNPMIsUZBIV9SnCj8zA2HEGARqFgR+Aw3u8Hlr6+SQJ4cRiivA48+dJO6PL7i1pQqC
+	 DVwEwP46ZqWUsS106rQQ716HJxX5PM89bXR3ZcZEbASzqaVckCNlhCZmN2EDyp+yXc9u8
+	 YLo2TLGGF/fvp4TGrAv3EFLX7DXZk617kb1nLaNAIRmApx37RjzyVz4onEsFbQ2gJoJDh
+	 NtWTvRXmDag26Su7UoV0pF+PEtPU0qCFIayKSkLLge2TzpiLSpOdPM8IF91zAowig5uqH
+	 Tg1nYERuCBSZ7yUgAMh0YaYpiIvhWfYpcIJtQQeBSOXLn1/cygaFbn64zooLeMgSXQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iLfo0B4N;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwOp9rEU;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C0F606A31F;
-	Wed, 30 Dec 2026 13:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C0F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96571606A31F
+	for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 15:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96571606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=iLfo0B4N
-Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 8726B4C621167B;
-	Wed, 30 Dec 2026 14:44:34 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: David Howells <dhowells@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Mike Marshall <hubcap@omnibond.com>,
-	Martin Brandenburg <martin@omnibond.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	netfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	devel@lists.orangefs.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] iov_iter: Build ITER_XARRAY support only when it is used
-Date: Wed, 30 Dec 2026 14:44:21 +0100
-Message-ID: <20261230134426.546915-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261230134426.546915-1-pmenzel@molgen.mpg.de>
-References: <20261230134426.546915-1-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwOp9rEU
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59b2ae0f8so8966885ad.2
+        for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 07:46:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798645617; x=1799250417; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WT4Smyx7971feWJBhY/9/wAebQ6C+mrSMVPoPq0hXTA=;
+        b=FwOp9rEUnSEawTCtdTl8Rlk0FCblCYVzbN/LTJauO92DpXm/qsv7IZ8o0c98e7V2ws
+         RobKqY7u8WFJ2w5appyitA99mZxRAs80HzztgFx/8/LGlnYM4uM4fTu6MegyDTE1h2v0
+         ROmm+rFeaAKEFFbd0w4PmbVNhRpfcxpsXbBbC+dT36eCsjFwTztiBuOF9mOhoBYHu6hd
+         zS6V0Q2YOfhnr0MxkhGAe6sznZ+QGp5/73k85hv/ot/wnid4vwBUWVJKQTTEDBELrq8J
+         xcdyriq06nq0hBMxndJ/uy2hvsN0UIbbfCW3+fFWNdBtvk61Xcdds8v/+t3N7rC46b+U
+         89hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798645617; x=1799250417;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WT4Smyx7971feWJBhY/9/wAebQ6C+mrSMVPoPq0hXTA=;
+        b=EocBw7If9mWRrDyiangX9/s/iEiHMms8tPRrJWVA2y9Efm1EJTNRhZHqjX6aPXUh/G
+         BlFzrWANXJLd2MH3jmci82bNvK/gzK5pSGqkbUL2T4YlpPKJqWIVJp/aI0A/Ge7W5CdV
+         /ZsgtcOq8Hng5yncluyKMppSg5wvLKdGUeo6pqEOm8U1g82gmEGraiWyfLrqixYaGjnD
+         wu78ejkzRgcFtIP91E/t2JsC4NBmnGxNvPPMN1Q+BFODPcvgCMik0vMqMH5JyBMxjkdJ
+         PgjXhqXbObvgvSOVfsKh8fN1kfsT4o9hKZ2T1QEU38imcXoPcvgVXvKf1/BWx6WNSQxq
+         2fgg==
+X-Forwarded-Encrypted: i=1; AL+hErE8+2UsEAFQQGt7v4SPdDXViPGrOLH5vp40WcF9WMRUWbSLqFnS6V6RoSWL3rqoTj1M5GbQO3qL72Ld/g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6mpX8pfyNocig7RFF2diCHZrkwtlkAq5B70sSdizJmFen54Lx
+	Mt31sbu1yX7dp1NdfrcwtgCv6VzK9zXBwRdcZdhE+2RjqCJw9GLPAC6rCaCadFPAkGUkig==
+X-Gm-Gg: AZFdTZfl+gBO+TturjuYDjzc8xTP7Py1YtpmhsA6Rsk8NWX1n/nKk0/J8EzS0+sF6r4
+	NvI+8IczBDt16ISnAxb9b1+z0a4BjGebxuSNvlH//YbcUeRD6nb2w5q2yspDRiAgiylb2Ch/HGm
+	CYSOyL3958+S/Z786adE8xiSAZ9+kPM2Hqoj0sjMlzsR8P08bVQmFI+cf6YJ3fE6OpHUztZshfR
+	+DAcA3/HndqYZUKVqUUt4/XEXP9ZsiHkuTt/70dYAb5oWUhxdjAyRA+jd79/9K3qW+ZJjRF1bM4
+	kZPkJd3HLbY9+jm4Js0QwxmZUAnTC5eDwM7m0yXx1rUMPyfbXGGkV21IdlQKXKhvnx2CI9RApUR
+	UajhX52f5bBOOWyQVq4r7XpgADJ3pKtM1ePaarGxWc6VlJ7teSogOc9aedTXE8xuxOvFTxI4EmC
+	H5PSFBDody2l4wzpX69gh0P1979W6hQE2fGIqB8JKiQmebGYDSXNidStGNc9kOKq+bgffDyb+pf
+	kqjqugP7Fhr+a89XG+MvyxT+kdEx8WLVQdl9XikIXRB8I8gblXammbtCw9lw/J2RdPQEWPi/vKa
+	Ws31Fd4n0QaNRKsWhToQNxiMkzGIljjAVHuKfpyDBHMzm8TYac4DocHzUz4g5isB73K9kIecGVe
+	cL2my7m+QIbsh3vglqm+1zAyvMNWmR1C+19ipnnR7pKL4Y5qeHopbfO0+z+OZVtWxxxXfgdUxDd
+	xlJNNMKbXtMOA=
+X-Received: by 2002:a17:902:e746:b0:2f7:395c:56f6 with SMTP id d9443c01a7336-2f772300127mr364948445ad.2.1798645616762;
+        Wed, 30 Dec 2026 07:46:56 -0800 (PST)
+Received: from localhost.localdomain ([2401:4900:8909:3238:c5c1:c411:7913:c997])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529c6sm25111330b3a.24.2026.12.30.07.46.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 07:46:56 -0800 (PST)
+From: Naman Singh <namsingh419@gmail.com>
+To: dlemoal@kernel.org
+Cc: hch@lst.de,
+	axboe@kernel.dk,
+	bvanassche@acm.org,
+	linux-block@vger.kernel.org
+Subject: [PATCH v3 0/5] zloop: fix write cache emulation, zone accounting and error handling
+Date: Wed, 30 Dec 2026 21:16:35 +0530
+Message-ID: <20261230154640.59673-1-namsingh419@gmail.com>
+X-Mailer: git-send-email 2.43.0.windows.1
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -69,176 +98,78 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798638275; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=1i1IqafejRnTmSQXBFQg2TDV9YNFVk3vQ1MKq9la8GU=; 
-	b=iLfo0B4NRI/z1jJQ8PwImkeD5wDWGi+PL4lqpX9cCk4QE85VbKKH//igDkRyj++MysnxRITVJv2S
-	Ldp8JnMxtXZmS2UooZ7X3sN58y6di9PrRLpLd0ismn4+k/uRGX4vpHYdtnGF7VVdyj13d/Z7Xn+dbW
-	4j3HiDPP0ib8OOhSLtMEUVveSl4N7e1g+8+uGcX5LvNluW+xF4gnl0bZIzTcrBFg56sgdZXwIedKxJ
-	9w+wsGRSN3moIExtgbTTj0/HctR92SUHFQlAFNkDJVnKfHcBVE0kenD2ymvB5mDAX7BZNgNHmTGv4v
-	qS3dm8/uoYmFQJXLvuw9i4W543h4T/TQ==
 
-Like ITER_BVECQ, the iterator type ITER_XARRAY has only few users: the
-network filesystem library, OrangeFS and a KUnit test. All of them are
-optional, but every kernel carries the code to walk such iterators,
-which hurts in size-constrained environments, like flash ROM chips.
+This series fixes five bugs in the zoned loop driver.
 
-Add the hidden option ITER_XARRAY, and select it from NETFS_SUPPORT,
-ORANGEFS_FS and TEST_IOV_ITER. Without it, iov_iter_is_xarray() is
-always false, so the compiler drops the branches, and iov_iter_xarray()
-isn’t available.
+Patch 1 fixes discard_write_cache. Today, data that was never flushed can
+survive the removal of the device, and data that was already there when the
+device was added can be dropped. The patch stores the flushed size of each
+zone in memory instead of in an extended attribute.
 
-The other iterator types stay unconditional. ITER_UBUF, ITER_IOVEC,
-ITER_KVEC and ITER_BVEC are used by core code, for example, in
-fs/read_write.c and fs/splice.c, and ITER_DMABUF_MAP costs only
-64 bytes.
+Patch 2 removes the restore of a gfp mask that was never saved.
 
-With GCC 12.5.0, this shrinks the text of tinyconfig by another
-3520 bytes on i386 and 3808 bytes on x86_64.
+Patch 3 fixes a race in the accounting of open zones, used with the
+max_open_zones option. It corrupts the list of open zones.
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+Patch 4 is new. It does not let zloop implicitly close a zone while a write
+to it is running.
 
-Notes:
-    Claude Code (claude-opus-5-6) wrote the patch and the commit message.
-    
-    i386 and x86_64 tinyconfig and defconfig build without warnings, also
-    without any network filesystem, and with OrangeFS as the only user.
-    These x86_64 defconfig kernels, except the OrangeFS one, and an i386
-    kernel with a serial console and an initramfs boot in QEMU. The iov_iter
-    and bvecq KUnit tests, including the four for ITER_XARRAY, pass in QEMU.
-    Network filesystems and OrangeFS were only built, not run.
+Patch 5 keeps the zone error flag if the zone file has an invalid size, so
+that not only the first operation on the zone fails.
 
- fs/netfs/Kconfig    | 1 +
- fs/orangefs/Kconfig | 1 +
- include/linux/uio.h | 2 +-
- lib/Kconfig         | 6 ++++++
- lib/Kconfig.debug   | 1 +
- lib/iov_iter.c      | 2 ++
- lib/scatterlist.c   | 4 ++++
- 7 files changed, 16 insertions(+), 1 deletion(-)
+Changes in v3:
+- Patch 4: New, count the running writes of a zone (Damien). It is a separate
+  patch because it fixes a different problem than patch 3: the check in
+  patch 3 is still needed for zones without running writes, when such a zone
+  is closed, reset or written to while it is implicitly closed.
+- Patches 1 and 5 (was 4): Add the Reviewed-by tags. No code change in
+  patches 1, 2, 3 and 5.
 
-diff --git a/fs/netfs/Kconfig b/fs/netfs/Kconfig
-index 69748074cded5..03a54036efdce 100644
---- a/fs/netfs/Kconfig
-+++ b/fs/netfs/Kconfig
-@@ -3,6 +3,7 @@
- config NETFS_SUPPORT
- 	tristate
- 	select ITER_BVECQ
-+	select ITER_XARRAY
- 	help
- 	  This option enables support for network filesystems, including
- 	  helpers for high-level buffered I/O, abstracting out read
-diff --git a/fs/orangefs/Kconfig b/fs/orangefs/Kconfig
-index 890c0ae9a4530..88a9723b0f2c4 100644
---- a/fs/orangefs/Kconfig
-+++ b/fs/orangefs/Kconfig
-@@ -2,6 +2,7 @@
- config ORANGEFS_FS
- 	tristate "ORANGEFS (Powered by PVFS) support"
- 	select FS_POSIX_ACL
-+	select ITER_XARRAY
- 	help
- 	   Orange is a parallel file system designed for use on high end
- 	   computing (HEC) systems.
-diff --git a/include/linux/uio.h b/include/linux/uio.h
-index 1a738db45e083..ccdb76b4da918 100644
---- a/include/linux/uio.h
-+++ b/include/linux/uio.h
-@@ -154,7 +154,7 @@ static inline bool iov_iter_is_bvecq(const struct iov_iter *i)
- 
- static inline bool iov_iter_is_xarray(const struct iov_iter *i)
- {
--	return iov_iter_type(i) == ITER_XARRAY;
-+	return IS_ENABLED(CONFIG_ITER_XARRAY) && iov_iter_type(i) == ITER_XARRAY;
- }
- 
- static inline bool iov_iter_is_dmabuf_map(const struct iov_iter *i)
-diff --git a/lib/Kconfig b/lib/Kconfig
-index d9ad0826d9fdb..89d4499d53945 100644
---- a/lib/Kconfig
-+++ b/lib/Kconfig
-@@ -490,6 +490,12 @@ config ITER_BVECQ
- 	  Support for I/O iterators over a segmented queue of bio_vec[] arrays
- 	  (struct bvecq).  Selected by the users of iov_iter_bvec_queue().
- 
-+config ITER_XARRAY
-+	bool
-+	help
-+	  Support for I/O iterators over the pages in an xarray.  Selected by
-+	  the users of iov_iter_xarray().
-+
- config SG_SPLIT
- 	def_bool n
- 	help
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index a5a39453217d2..853f9675faf1b 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2369,6 +2369,7 @@ config TEST_IOV_ITER
- 	depends on KUNIT
- 	depends on MMU
- 	select ITER_BVECQ
-+	select ITER_XARRAY
- 	default KUNIT_ALL_TESTS
- 	help
- 	  Enable this to turn on testing of the operation of the I/O iterator
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 172902b276a8d..244022215c1b3 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -767,6 +767,7 @@ void iov_iter_bvec_queue(struct iov_iter *i, unsigned int direction,
- EXPORT_SYMBOL(iov_iter_bvec_queue);
- #endif /* CONFIG_ITER_BVECQ */
- 
-+#ifdef CONFIG_ITER_XARRAY
- /**
-  * iov_iter_xarray - Initialise an I/O iterator to use the pages in an xarray
-  * @i: The iterator to initialise.
-@@ -794,6 +795,7 @@ void iov_iter_xarray(struct iov_iter *i, unsigned int direction,
- 	};
- }
- EXPORT_SYMBOL(iov_iter_xarray);
-+#endif /* CONFIG_ITER_XARRAY */
- 
- void iov_iter_dmabuf_map(struct iov_iter *i, unsigned int direction,
- 			 struct dma_buf_io_map *map,
-diff --git a/lib/scatterlist.c b/lib/scatterlist.c
-index bc96c89f68735..c30f52c6048e9 100644
---- a/lib/scatterlist.c
-+++ b/lib/scatterlist.c
-@@ -1332,6 +1332,7 @@ static ssize_t extract_bvecq_to_sg(struct iov_iter *iter,
- }
- #endif /* CONFIG_ITER_BVECQ */
- 
-+#ifdef CONFIG_ITER_XARRAY
- /*
-  * Extract up to sg_max folios from an XARRAY-type iterator and add them to
-  * the scatterlist.  The pages are not pinned.
-@@ -1381,6 +1382,7 @@ static ssize_t extract_xarray_to_sg(struct iov_iter *iter,
- 		iov_iter_advance(iter, ret);
- 	return ret;
- }
-+#endif /* CONFIG_ITER_XARRAY */
- 
- /**
-  * extract_iter_to_sg - Extract pages from an iterator and add to an sglist
-@@ -1433,9 +1435,11 @@ ssize_t extract_iter_to_sg(struct iov_iter *iter, size_t maxsize,
- 		return extract_bvecq_to_sg(iter, maxsize, sgtable, sg_max,
- 					   extraction_flags);
- #endif
-+#ifdef CONFIG_ITER_XARRAY
- 	case ITER_XARRAY:
- 		return extract_xarray_to_sg(iter, maxsize, sgtable, sg_max,
- 					    extraction_flags);
-+#endif
- 	default:
- 		pr_err("%s(%u) unsupported\n", __func__, iov_iter_type(iter));
- 		WARN_ON_ONCE(1);
+Changes in v2:
+- Patch 1: A zone finish is not undone anymore (Damien).
+- Patch 2: Add the Reviewed-by tag.
+- Patch 3: Without a limit, do not take the lock and do not track the open
+  zones (Damien). The bug can be reproduced without a delay.
+- Remove the lines about the AI assistant from the patches (Damien, Jens),
+  and keep them in the cover letter only.
+
+v2: https://lore.kernel.org/linux-block/20261229144228.43177-1-namsingh419@gmail.com/
+v1: https://lore.kernel.org/linux-block/20261228105350.45173-1-namsingh419@gmail.com/
+
+How this version was tested, in a virtual machine with 4 CPUs, with KASAN,
+lockdep and CONFIG_DEBUG_LIST enabled:
+
+- Patch 1: zone files on tmpfs and ext4. Unflushed data is dropped, flushed
+  data and finished zones are kept.
+- Patches 3 and 4: 1 to 8 threads with max_open_zones=2, 4 and no limit,
+  that write to one zone each, move between zones, or write, close and reset
+  their zone. No list corruption, and the counter of open zones is right at
+  the end. Writes fail only if there are more writing threads than allowed
+  open zones, see the notes of patch 4.
+- Patch 5: the invalid file size was set by hand.
+- blktests zbd/002 to zbd/006 pass. zbd/001 and zbd/007 were not run.
+- A new blktests test for patch 1 will be sent separately. It passes with
+  the series.
+
+Patch 2 was tested for v1 and is unchanged. The series was not tested on real
+hardware or with a file system on top of zloop.
+
+An AI coding assistant (Claude Code) helped to find the bugs and to write the
+fixes, the tests and the descriptions.
+
+Naman Singh (5):
+  zloop: fix the emulation of a volatile write cache
+  zloop: do not clear the gfp mask of the zone files on removal
+  zloop: check the zone condition under open_zones_lock
+  zloop: do not implicitly close a zone with running writes
+  zloop: keep the zone error flag if the zone file size is invalid
+
+ drivers/block/zloop.c | 259 +++++++++++++++++++-----------------------
+ 1 file changed, 120 insertions(+), 139 deletions(-)
+
+
+base-commit: 8671fbc7b872f0f1c7d3c450b58a0fd61b6c427c
 -- 
-2.56.1
+2.43.0.windows.1
 
