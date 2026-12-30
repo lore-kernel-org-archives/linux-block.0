@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618243;
-	b=sK3pOnPhYitfGD4bp4+9gEoqAbCdNtmeaZYPECbWJU+FCs+/MeH60jhE4NXZIdq9mjrv
-	 vFckEnoz3nONW0AytrMeX6LpjDLgHvWibblryS05ll610U8MB0Ev0qdusH5rBie02K1dq
-	 2py9LMXS0NnQpyvOm5D7C63pCdtOE6qFtwSbknGB6h0gzGV4/Njh4uBqGkaR6KdZ8mkid
-	 ASFG8IPPp/Uo4wQBItSglXZLjwZ7OPA4NQuACn1GMlq6Sd8EQqwO2E0PLyTmWNR0P31VH
-	 oZiy3Z0gzpPS1XFPmlk0KF31xlxxdUXs12K3PpHGDx8cnwObXD2qWPH7vr+eKiO3g5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618243;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:Message-Id:
-	 X-Coremail-Antispam:X-Originating-IP:Date:X-CM-SenderInfo;
-	bh=ozwfVW9mK/RiAJKdu2amedaD0dCaNUkpYCmuGwUO6po=;
-	b=OCldw6AvXeCO4Eljj6ytZ7w5/lP2yvVaCCfWQhHa3n7ZRG9WomMMWIs1WdX4OC6Vb1P9
-	 ioS9w31U9CNZTZXOrtpaFlmdBHutRqZBijTbQME2Ju5Vhi8e9N/vB9MnYD+ukBgIvXUL+
-	 ru4AWxheQ5lcGPqglB8DEJHwaki4Fy8/7AsdEUnSV0EnB78eGjJLtBGZyzCJgiA9EtmRr
-	 Eh4zyb4HpmMCENoJ7VUoraLlLkEKJc9pBGVjGb8EE9JTCk60tc29wFUzVIhAmC4Z505+C
-	 EUQQy+1TfZSSDnS4bdcFra8jTRrzAwrYd58hLyqs1i0k0ZjZxwVutPNpFaBcPRZpdVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fYt8afCr;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798623717;
+	b=nRaWS03JsRq4Vt8bpAPInPhJrA9NM9nxRnO9ILZqx5tYSzqjIDjtr61UyUVGb9UL9VoI
+	 r2EzsXlM6IBpLJoU25URC9SiLiNU8EttggmAEbb1wwdfpFLnCDjzn0uBQb0flxkOZQWbM
+	 VnUb3BSoEPU4DPNzI7cng7pbYeuFXIalBiuTbC2yEme+jA0QFxm53t9wCjar68Gr8R4Tw
+	 AOXWbkhoGEvZwy1z9vs6AjeifJHxfQcUs8Jf2pBlC7gtjA7F3lFeqNTTIgOxvrBvo5god
+	 jYwZHUtOcrC+hCBR7f/T2eGfIFoZgag3idpeX5lAk/yx9xz6J0j7K+pPO+ZXEibsFPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623717;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1vmOhIQF8j4l5SO0IQzC3+3eqyfa3NJBOmhJKzEyOck=;
+	b=N1po7kaFPZbx3h9F4laLEBpe9XE5zUHcBPPlOZDm3b+p7PsaMKWLOhDm6+ayATbRC3yW
+	 DTwkcU5BzBtsj9BTUXfCFv+rPjL2ms2EAIfTQtyJvVC0PV8Ii/qlxEFqf3PAggWXIWMaB
+	 sCcUuoFaOzQJ2CEUp/alTiivITylCTqecigyAsATaoX+u3+l6XybiH/3zIX8IWZpq89RM
+	 96Ni5O/GXNWFOTtJy9OdNP9UiblgyTkTJC6DQOTxPnI6UJVND21jCUABT1H55BgAXgEHn
+	 ++1dojlyEpIo1YgRCNNLNNv79PhcecvZ18U6t/mGUc8a5J+SrJXiXu3GYhKuzBEMK3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0r3S6kg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA17606A683;
+	Wed, 30 Dec 2026 09:41:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0r3S6kg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798623717;
+	b=htKQjSU8YiG0Eq9sihizCDVoVszkxDD4xflzBiKLzla1vxV/WPh6i/YPoHxWG9qmgBSu
+	 Ol15Lv+go0oigu34/3L3fCZqlEstmtf6ivLuJEGCnXoacUaQzEPFc17K2nx20zO1S3Z8j
+	 SgiO4QVj8w4xOcZ21eKeFEI67oRQOdCtXPYg08jkzWzUlwxl6VKJfeYPANsrCYx+0atQt
+	 c+xlCpkmJHTKDKx0I5IUq0anuCOHKNefN9bWNhZo1UNJCUJFf2ThZ/2pHzc5nerV7ZV6E
+	 OYy+QuZsWSvizTbiKPuB6eieFG23Y1YlV18F5ODaotD42MRtkbgmSm2nAUZP3RNh7Zw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798623717;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1vmOhIQF8j4l5SO0IQzC3+3eqyfa3NJBOmhJKzEyOck=;
+	b=mYowOwUOi753tCMcMjb+Pero5+dLJtM2jk5qhrQm/QxwGPvXHBMmD3MU3c8H6Pq11wDN
+	 IkRsbHc+EhtY+L4xJXyeFLyWRPNpyaEDBGrM7LdGxMGGcwH4rXwb0tBfSxkSnp4q0uJU3
+	 cALwnjjZV0CmUPHbs1WA4ioK5ge5bsC6FTvdptroUsAUL9B9T0OaDwiETIn+l0/rmjThP
+	 Bb7IThJ7CExe/9zYrFoG1o8Nb+3actbk7TTBIa/+PYQN79sQJeId3/U8H8UmF7pkfQgz+
+	 w0PXjw/N+ydHB3xYTJzPOWPrRU9yHKY5lIQskAXgdUCfhBOrpvDe6jyohd3db43ElrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6270B606A31F
-	for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 08:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6270B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fYt8afCr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Content-Type:MIME-Version:
-	Message-Id:Date; bh=ozwfVW9mK/RiAJKdu2amedaD0dCaNUkpYCmuGwUO6po=;
-	b=fYt8afCrci2tQucoV6dHeBoP+xty1Adzy7FwND2LioEAPYbDUto57zBJBvbly1
-	baQAz5Zw96GiaSPfILwEe8uWO0TvFy5z5QCRRUjahFWry8h2+2dth2+VX+ONx5VJ
-	iS0qc7YSCoSsJcCKujKaasz0GozEWN01xz7GUi+Z5Hb7w=
-From: Yao Zhang <zhangyaohao@163.com>
-To: linux-block@vger.kernel.org, nbd@other.debian.org
-Cc: Josef Bacik <josef@toxicpanda.com>, Jens Axboe <axboe@kernel.dk>,
- Prasanna Kumar Kalever <prasanna.kalever@redhat.com>,
- Ming Lei <ming.lei@redhat.com>, Xiubo Li <xiubli@redhat.com>
-Subject:
- [PATCH] nbd: Do not compare the backend identifier without a config reference
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.kernel.org (Postfix) with ESMTPS id E640D1F000DC;
+	Wed, 30 Dec 2026 09:41:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798623717;
+	bh=1vmOhIQF8j4l5SO0IQzC3+3eqyfa3NJBOmhJKzEyOck=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=U0r3S6kgyG+i9bDRyU1dcMuIolNDYdV6QCkkKCHvIKdjND49WEYZjy7UCwCjpndrl
+	 AIDafBaKxpvfFjwLRJ/Y9wh5CtvHgULY7SNZrrjedZgLHIPh+LugVKLMX9fQWNNhjy
+	 u7QDEh8x0PpZ7yK3yHXGjGFanbJm6qHB+1pHJrLSQtGm5mEw/UnKZHtJvToccYcdLd
+	 PXhbM/ck1JfJ+uC+PvCPhGFfGOdsmJyZoGoI02IXYXNcofpq30m2wt3BRWpXAz/3Yi
+	 u/lN5a2S4sP3nUbkgxQD2WzpE1ayQKR+Lr9KjWT9jXeelafMjKvRJjBmsS5CiAW0z1
+	 GF9o0HsEcrIjQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 389CC58A85;
+	Wed, 30 Dec 2026 09:41:56 +0000 (UTC)
+From: zengwenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
+Date: Wed, 30 Dec 2026 17:41:51 +0800
+Subject: [PATCH] null_blk: Reject max_sectors smaller than a page or
+ logical block
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -57,103 +83,85 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wCnA2xbvDRrWi56Sg--.64025S2
-Message-Id:<6B34BC5D.4E711A.00008@m16.mail.163.com>
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF18Xw4kWw43Kr4DWr1ftFb_yoW5KFykpF
-	s3JFy5KrykGF1fKF4kJ34xuF15Gan7GFZ7Wa97C3WfAryxAFW2vr97KFyFvrZ5G3s7Jw1U
-	JFyrW3WrCF17CFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jr73kUUUUU=
-Date: Wed, 30 Dec 2026 16:10:06 +0800 (CST)
-X-CM-SenderInfo: x2kd0wx1drxtrr6rljoofrz/xtbC7h0uGWs0vF3EfgAA3A
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-nullblk-limits-v1-1-b3a1166ed910@ncti-gba.cn>
+X-B4-Tracking: v=1; b=H4sIAN7RNGsC/yWMQQ6CMBBFr0JmbRNokRivYlzMlEFGSzUdMCaEu
+ 9Pi8v3891ZQTsIK12qFxF9ReccMzakCP2J8sJE+M9jado11tYlLCBReJsgks5pz13tHl3ZwLUK
+ WPokH+R3B2/3PutCT/Vwq5UGobChh9GOZJpQI27YDAs0zPIkAAAA=
+X-Change-ID: 20261230-nullblk-limits-56dc3b84f34a
+To: axboe@kernel.dk, linux-block@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, 8209240404@csu.edu.cn, hch@lst.de
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798623715; l=2289;
+ i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
+ bh=mxjXaTbCV53Sj/fNZosIQdj112CaslsR0xvA3J8Eybw=;
+ b=BVWjOgQCzqefWfUNKzJjfDdNG3RFzr6pIndUIbAmQHjRKbFzD6NK69rzfX+v6gBVqWoaER/4j
+ 6nIqrYoz9zOBcTaeEajtf6rPe10nur5j7zpc351g/bpimW0S/McZD66
+X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
+ pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
+X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
+ with auth_id=2044
+X-Original-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Reply-To: zengwenzheng@ncti-gba.cn
+Content-Transfer-Encoding: 7bit
 
-nbd_genl_reconfigure() reads nbd->backend while it holds nbd_index_mutex:
-the NULL check, the nla_strcmp() against the request's identifier, and the
-dev_err() that prints it. The device reference (refcount_inc_not_zero on
-nbd->refs) and the configuration reference (nbd_get_config_unlocked()) are
-only taken afterwards.
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-nbd->backend is allocated in nbd_genl_connect() and freed by
-nbd_config_put() when the last configuration reference goes away. That
-happens under nbd->config_lock, not under nbd_index_mutex, and it is what
-NBD_CMD_DISCONNECT, a failing recv_work or a failing connect end up doing.
+Powering on a null_blk device with max_sectors set to 1 via configfs
+triggers a warning in blk_validate_limits(). The old
+blk_queue_max_hw_sectors() setter raised small limits to one page.
+Since null_blk started passing queue limits to blk_mq_alloc_disk(),
+the block layer sees the user-supplied value directly.
 
-So a reconfigure that enters the function just before the last
-configuration reference is dropped reads a string that is freed moments
-later: use-after-free read in nla_strcmp() and dev_err(). If the field is
-re-read after nbd_config_put() stored NULL, nla_strcmp() is called with a
-NULL second argument.
+A limit large enough for a page can still be too small for a logical
+block. For example, on a system with 4 KiB pages, an 8 KiB block size
+and a limit of 8 sectors trigger a second warning in the same function.
 
-Requires CAP_SYS_ADMIN (netlink_capable), so this is a correctness fix.
+Reject both cases in null_validate_conf() before allocating the disk.
+Keep returning -EINVAL on activation and leave zero to select the
+block layer default.
 
-I could not reproduce it dynamically: the window between the load of the
-pointer and the first access to the string is a few instructions, because
-kfree(nbd->backend) and nbd->backend =3D NULL are adjacent. Found by
-inspection; a PoC that cycles connect/disconnect against reconfigure
-requests is available on request.
+Developed with assistance from OpenAI Codex.
 
-Move the comparison under config_lock, after the configuration reference
-is held. The pointer-only "must specify backend" check stays where it is:
-reading the pointer is harmless, only dereferencing it is not.
-
-Fixes: 6497ef8df568 ("nbd: provide a way for userspace processes to identify =
-device backends")
-
-Signed-off-by: Yao Zhang <zhangyaohao@163.com>
+Fixes: e440626b1caf ("null_blk: pass queue_limits to blk_mq_alloc_disk")
+Reported-by: Kong lingchen <8209240404@csu.edu.cn>
+Closes: https://lore.kernel.org/r/3b84ea5e.112cc.1a2b631fd07.Coremail.8209240404@csu.edu.cn/
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
 ---
- drivers/block/nbd.c | 31 ++++++++++++++++---------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+I tested ten configurations before and after the change in x86_64
+QEMU with 4 KiB pages and logical block sizes of 512 and 8192 bytes.
+The four invalid configurations still returned -EINVAL on activation,
+without the two warnings in blk_validate_limits(). The six valid
+configurations retained their queue limits, including max_sectors=0.
+---
+ drivers/block/null_blk/main.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index ffce519bf008..e403fbcf4e89 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -2401,21 +2401,10 @@ static int nbd_genl_reconfigure(struct sk_buff *skb, =
-struct genl_info *info)
- 		pr_err("couldn't find a device at index %d\n", index);
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d3eef8d3bc46..5d9fd0ff6337 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1888,6 +1888,13 @@ static int null_validate_conf(struct nullb_device *dev)
  		return -EINVAL;
  	}
--	if (nbd->backend) {
--		if (info->attrs[NBD_ATTR_BACKEND_IDENTIFIER]) {
--			if (nla_strcmp(info->attrs[NBD_ATTR_BACKEND_IDENTIFIER],
--				       nbd->backend)) {
--				mutex_unlock(&nbd_index_mutex);
--				dev_err(nbd_to_dev(nbd),
--					"backend image doesn't match with %s\n",
--					nbd->backend);
--				return -EINVAL;
--			}
--		} else {
--			mutex_unlock(&nbd_index_mutex);
--			dev_err(nbd_to_dev(nbd), "must specify backend\n");
--			return -EINVAL;
--		}
-+	if (nbd->backend && !info->attrs[NBD_ATTR_BACKEND_IDENTIFIER]) {
-+		mutex_unlock(&nbd_index_mutex);
-+		dev_err(nbd_to_dev(nbd), "must specify backend\n");
+ 
++	if (dev->max_sectors &&
++	    (dev->max_sectors < PAGE_SECTORS ||
++	     dev->max_sectors < (dev->blocksize >> SECTOR_SHIFT))) {
++		pr_err("max_sectors is too small\n");
 +		return -EINVAL;
- 	}
- 	if (!refcount_inc_not_zero(&nbd->refs)) {
- 		mutex_unlock(&nbd_index_mutex);
-@@ -2433,6 +2422,18 @@ static int nbd_genl_reconfigure(struct sk_buff *skb, s=
-truct genl_info *info)
- 	}
-=20
- 	mutex_lock(&nbd->config_lock);
-+	/*
-+	 * nbd->backend points into the configuration and is freed by
-+	 * nbd_config_put(), which does not take nbd_index_mutex. Only the
-+	 * configuration reference taken above keeps the string alive.
-+	 */
-+	if (nbd->backend &&
-+	    nla_strcmp(info->attrs[NBD_ATTR_BACKEND_IDENTIFIER], nbd->backend)) {
-+		dev_err(nbd_to_dev(nbd),
-+			"backend image doesn't match with %s\n", nbd->backend);
-+		ret =3D -EINVAL;
-+		goto out;
 +	}
- 	if (!test_bit(NBD_RT_BOUND, &config->runtime_flags) ||
- 	    !nbd->pid) {
- 		dev_err(nbd_to_dev(nbd),
---=20
-2.47.3
++
+ 	if (dev->home_node != NUMA_NO_NODE &&
+ 	    (dev->home_node >= nr_node_ids || !node_online(dev->home_node))) {
+ 		pr_err("invalid home_node value\n");
+
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-nullblk-limits-56dc3b84f34a
+
+Best regards,
+--  
+zengwenzheng <zengwenzheng@ncti-gba.cn>
+
 
