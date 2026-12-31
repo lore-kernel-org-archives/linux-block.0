@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798694464;
-	b=SpP8xUJfKMZMIuHojPl1t1lryePOn/36ybXxKE38+H6zcJm+5LP5Quox/QJzHQkkyaWv
-	 5/iMAoKGznGWNaBUGKXbDBr621v2b/8CKsKD1VbcBbmfIxcCREBp+L+jjkjt6/U7aOL/4
-	 lrUkA6psEtlcEyv/vB9k8hh+xQ7V3vyn+uWzLefV5St5v/6hgdg/8mZfEwKESxVJNaTCR
-	 Wg39Y5bBXP80xkqwLbFhyXjZ1KlvxaXXCwXLpLiCGtG6vZl9CpyV+JVX+CTTVdvkMInJC
-	 ewSSXHTA3lfv7HXEHX6Fy+RwWpYfQdiKlnE7edU6ium5TNpgoOiK6qJUxYtM5k70mZg==
+	t=1798698352;
+	b=FWH1JuUDvkklBu5KuJwjBAWwPcHdNyizKZxK14LYvyVdi8cLSAVwrC0hIpUSozTgYJX5
+	 ZGKo4yLrPjSlyEANdNCuql2s4SrDZ7LdaC/X17LRaL8VYikZ/ao8gsFf0DXRZepQepScg
+	 U4QdZIrdXXQEP0e4vgMSiOVYl270CSrOUGlHJaPf3hHEWXAn5wrHn7ox+eGz5VagPxxq8
+	 uflDAFCU3OITpS23VcP9VwzPtyMg2idZT7Fwt/6/SI1n/Zm3UE+nSGNkLcq7su8xgUsGQ
+	 R5awleKzZGC/H/4FDaKTB/qw1jlnhFqtZO6G/qapJ49CqYu53UdVNMjD2ZAiO30hTRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798694464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
-	b=azzZKMdCupgsTDXUGYJ009mK/+3shqGdhBH3HHXXwaIRunzFmPZPAL6PKk/Riw8snRIS
-	 bHmXpFWdv3hq6zZ3UprEVnIBYjduUAuKi5cf75o0VjWZ02NHjAHDTRO9xaq5UdlLczSOO
-	 peAP0saMNUaHL0ja8JE55CdyO80DwL2v7tUTLdWYExCCYcTL3SxGnz95DP8iRqL9Ngx7K
-	 G+C5oYjM7+ga3eqmlFiGJmO4Yli6SahqjuuR7Xf8e2Qi3QZmnbgwW/mKTfDZfWTVhjldo
-	 H+NmMyEX5Mx82Hs+zgEybFTb3+3JbOdfCSclrC86AZyoUmrf89QR/ij2fKArBLstuUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698352;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kbYRIavNcUzA5CnyeatHIMdwgalZtZHxEdbMlTy7xx4=;
+	b=R2e85d/6OmaD5M2KWkXvxpY1jxUDwYWfmDDQLRNSmkExjmOCC3nww3l4Ocj8r1gGORZ0
+	 3w0mtHTfHq5Yey7XIW0ebnamJ98MBL3+9q5wQ2oz96juf2XFNXj20nj+qlEKBvHzlHpIc
+	 MqVxSh2j9GSV8b3eWODB2f6YYf2NUQit/0cNdnbfVxjC2nTvUp0xdLhg/hWKpacTscUYa
+	 MiT2H6owZs3qUQtADrKDiMMW5MNMhk3ae2Q0+LZY5Oif7PDgul7IQm2/5l8dEjxHMglgV
+	 GyEk/Unftn+Ak17sLW1L2U6cZ/QO2KJDfIUDwMYEalshuYM1Aq5w4FOwIkuLwusxS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AT6/bk8y";
-	arc=none smtp.remote-ip=209.85.167.174
-Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=isvCHVgV;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F6E606A683
-	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 05:21:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F6E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DAA606A31F
+	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 06:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DAA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT6/bk8y
-Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-4ed6d69bdfaso4800586b6e.3
-        for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 21:21:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798694463; x=1799299263; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
-        b=AT6/bk8yEIg82bRMtcv6gzUNhg2maR12/f/hry7Zffdsol1pB5fEh8yU6GBbWLo8nr
-         1Uk9qShXYIkrxnNlPVgzoVkIgnMOtp8IpYwt5C2Zw8C5n4A/RRmh5M3nsJBsJch4ahW/
-         tueuY2Ya6QKxq+GCZb5A70hF6kexxWaE1koLaPh4vDwEAhZ24a+IhbiC7NdGlb3Q5ISR
-         LkFdlrCu7gkeUwO0k0aHedvJ+4h9cV6GhObvg5jOg5EPnoITTgf5q4IRVdrtwmXW/451
-         EDwcENhdEDdO4LY9t+cn3vO68pTKecdpFwxFJhiA1DhD8Zqix/QVRbOZ/TZCR4u/kNJV
-         Dfaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798694463; x=1799299263;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JWB+9BBsXeyeP2sGPpJyHpToXCG/zaKL5IOS1HfBtpI=;
-        b=QpvuRBBTjfEBgv32iUc2sjQDtbGKWwpaymD7rE4ZNaZx4qzummyS9WmS7HJ/kKLG4q
-         shd8alAn03yxPJtLTSkwkb+s/U/W6M/Bb2aANNXGGHSv2FtyaAioPQZJLLcNBkmcQuzM
-         YtALWA0a25G4w0Oc+rmNMUPoZ6dSu9e9V9gGa/hvHdxDes0M1C+ad/vlg3KHCCK8XM6S
-         kB83WG9hnOwCtlKzwCeTeFsGBHXHpiHsCQcKONejMvrGaf0YSsP0s1eYxp1gQbeN3I/L
-         UFb23Sqne16duLIDWP7cAHURZCEiVtpx1xRTe20MxpEzEdS76+iRrKNr17OgPpHYm0sQ
-         bImg==
-X-Forwarded-Encrypted: i=1; AL+hErE57U2ZY+qJ8opt36CzRU38e87xxiuFSxNWA/aYnK26UKm4V+GEZNoGsMWIq9adOI+pZGjOtlS/yOcJzQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB1Uv2uf4tCKzqpzXvSYxoFR53TFgDe/PLdWTeA/ygTSYIEAou
-	3CbZEZVN9qCPXSVkz8qSxBWVOEqM4Wop5gwxHH5VUjjfxVj4z93BcKdY
-X-Gm-Gg: AZFdTZcOVA/ymfrfufnmG98tFmhkEOsNBt1EuR0KgDoFlTDYvOtn4UgmXKcUoAva+kr
-	ylwqvPV5umCwuqnSZvWDuEMHm6pLBeMg6DnL0DfXB1Y8lOzAsXgF5Nwc4iUXoDthfVtQ+T6PSvq
-	AYeJvtNR9+ER1rNZr4pS2wr/rRAfJ+UVtYBCvXizH3Q9rdwHh3ZpZXBkcfoOuUZwzlIE1mw8vJM
-	oSAlalj2SMT1i5PhTaRnZcoRg6yVXyMBgXF2rgqhqatSxxpirC14LrKCelkBqoydZDUvcFFzcsL
-	DZeAhwdYDk/cWgaQoHobC7ojLaR+pt2+pUyalt6/zHSCyki2fEBqREW0VM8fs8FEt/X5q9o5CNk
-	RiJ6FlmxdxuqFNYRwBo38zQ4ol/xswq05hsqu2i5wPRFeDyRJfsaTDu9ie5V1zNky0653TfRImf
-	LOCED0DNJcgE0coKsfmEW+efAjrATEc2WfoMgN8rtFJ+cvR1jK5UrHnELLKfh7v/7kXHh5UjW0L
-	c9Pgza29Aoj3IeA53109gCv35H2IbaaoW39QH8cJ7rp6dEiwge7jmY6339zzijbBx+AXWTo2IXY
-	oLvdUQsPKZGJlMGXemuQButieKk6rYSuTxU/JpTkSmkGdnuqJ+HOIcT03qwYSjspt9XGKFl2vUf
-	dwDklbrPrYyl7E5iTuiuyQ85MIwIJRQ0lxUQiAnsKodzyZ9ImZKnxdtMAd9AAMazpUd5of9m02Z
-	49/QhHf0Ww0zLwhkAUVRhfVRAIZGwQiEVcNL+ePw==
-X-Received: by 2002:a05:6808:6717:b0:595:4ecc:eba7 with SMTP id 5614622812f47-5954eccec09mr8691912b6e.38.1798694463351;
-        Wed, 30 Dec 2026 21:21:03 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e0f697sm25037262b6e.15.2026.12.30.21.21.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:21:02 -0800 (PST)
-Date: Thu, 31 Dec 2026 13:20:57 +0800
-From: Ming Lei <tom.leiming@gmail.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org
-Subject: Re: [7.4.y, 7.3.y] Please pick three ublk fixes
-Message-ID: <azXmOcycW3JSU2IY@fedora-laptop>
-References: <20261229021343.391232-1-tom.leiming@gmail.com>
- <2026-12-30-1-daily-reply-0006@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=isvCHVgV
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=kbYRIavNcUzA5CnyeatHIMdwgalZtZHxEdbMlTy7xx4=;
+	b=isvCHVgVTTrthwZBjn40HvTV8uc+N+SWuEun9mkRPuSJJ1G4TfFcK8c5AW8N57xcQ8H7VjxyR
+	kapsV7kcXBQUOv1y5q6d3AURZb+FFidOkgkkTYedwIjezQWFegalZ3+nWreAsiFXC0fVsEd8kCM
+	0Pob+gmNZoa5CbvsjiuqdFw=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4k0H2l2GSfz1prKm;
+	Thu, 31 Dec 2026 14:23:59 +0800 (CST)
+Received: from dggpemr500011.china.huawei.com (unknown [7.185.36.200])
+	by mail.maildlp.com (Postfix) with ESMTPS id 6F1BE40580;
+	Thu, 31 Dec 2026 14:25:40 +0800 (CST)
+Received: from kwepemq500005.china.huawei.com (7.202.195.208) by
+ dggpemr500011.china.huawei.com (7.185.36.200) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 31 Dec 2026 14:25:40 +0800
+Received: from [10.174.178.131] (10.174.178.131) by
+ kwepemq500005.china.huawei.com (7.202.195.208) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 31 Dec 2026 14:25:39 +0800
+Message-ID: <8d05e8cb-5ec5-4bad-8b87-002caf75bc1f@huawei.com>
+Date: Thu, 31 Dec 2026 14:25:38 +0800
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -99,133 +66,63 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026-12-30-1-daily-reply-0006@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/7] nbd: allow parallel genetlink operations
+To: <axboe@kernel.dk>, <josef@toxicpanda.com>, <prasanna.kalever@redhat.com>,
+	<yukuai@fygo.io>, <nilay@linux.ibm.com>
+CC: <linux-block@vger.kernel.org>, <nbd@other.debian.org>,
+	<wangkefeng.wang@huawei.com>, <xiujianfeng@huawei.com>,
+	<chengzhihao1@huawei.com>, <yi.zhang@huawei.com>, <houtao1@huawei.com>,
+	<leijitang@huawei.com>, <huawei.libin@huawei.com>
+References: <20261228135740.2532786-1-yangerkun@huawei.com>
+From: yangerkun <yangerkun@huawei.com>
+In-Reply-To: <20261228135740.2532786-1-yangerkun@huawei.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemq500005.china.huawei.com (7.202.195.208)
 
-Hi Sasha,
+Hi,
 
-On Wed, Dec 30, 2026 at 03:44:38PM -0500, Sasha Levin wrote:
-> On Tue, Dec 29, 2026 at 10:13:43AM +0800, Ming Lei wrote:
-> > Please pick these mainline commits, in the order given.
+Sashiko give some advise, please ignore this patchset, I will try to fix
+them in v3.
+
+Thanks,
+Erkun.
+
+在 2026/12/28 21:57, Yang Erkun 写道:
+> Each nbd doit only touches the state of one device; the only global
+> state is nbd_index_idr, accessed briefly under nbd_index_mutex.
+> genl_mutex nevertheless serializes the whole genetlink doit path, and
+> nbd_disconnect_and_put() sleeps in flush_workqueue() while holding it,
+> so one device's teardown blocks every other device. This series enables
+> parallel_ops for nbd.
 > 
-> Queued the two for 7.4 and the three for 7.3, thanks.
+> Patch 1 is a cleanup. Patches 2, 3 and 4 fix bugs that are reachable
+> without parallel_ops. Patch 5 makes device publication and the status
+> walk consistent for concurrent genl handlers, and patch 6 makes other
+> genetlink operations leave a device alone while a netlink connect sets
+> it up. Patch 7 enables parallel_ops.
 > 
-> > I will send the 6.18.y backports after that.
+> A minimal netlink client on an 8-vCPU KVM guest, 32 devices x 10
+> connect/disconnect cycles, median of 3 runs: 378 ms -> 27 ms.
+> Connect-only and status do not change.
 > 
-> Your 6.12.y series waits for those: 6.18 still lacks seven of its 15
-> commits. Could you also send a v2 of it that looks at these?
-
-Thanks! I checked both trees again for missing ublk fixes. Could you also
-pick the following mainline commits, in the order given, on top of the
-ones you queued?
-
-For 7.4.y:
-
-  b79225a8965f80b448dcdd236da2e1ca0690238e
-  ("ublk: cancel commits arriving after the quiesce scan")
-
-  fe48d1a8408ebc48459c864597533d7841818507
-  ("ublk: fail READ/WRITE if the result from the server is invalid")
-
-  2dd900656b484f73117d7dd56e67f5ab7ca2f100
-  ("ublk: don't complete a short request in full")
-
-  b5c19891e3117809460b16a82a2bbc9518d8ac53
-  ("ublk: fail a short zone append")
-
-  4fb9a1b3c51d390d76ddcddf175a48d4423db883
-  ("ublk: set BLK_MQ_F_STACKING on tag_set")
-
-  f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
-  ("ublk: prevent starting a device after deletion begins")
-
-  f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
-  ("ublk: don't complete requests with BLK_STS_AGAIN")
-
-  6ba9f090d5376e523a39e37ea00b20d01fbc7f16
-  ("ublk: pin ublk char device over the quiesce cancel")
-
-  7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
-  ("ublk: let the cancel helpers take a drained flag")
-
-  86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
-  ("ublk: drain the requests owned by ublk server before quiesce cancels")
-
-  ad78e89530c1569bea8004a43c31213f9125351d
-  ("ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy")
-
-For 7.3.y:
-
-  812485c8ff2609489b164415befc7189965e1b38
-  ("ublk: drop the device reference outside ublk_ctl_mutex in DEL_DEV")
-
-  8067050e7226844fb32062b5cea947e5897d3d7e
-  ("ublk: don't take ublk_ctl_mutex in DEL_DEV")
-
-  b79225a8965f80b448dcdd236da2e1ca0690238e
-  ("ublk: cancel commits arriving after the quiesce scan")
-
-  fe48d1a8408ebc48459c864597533d7841818507
-  ("ublk: fail READ/WRITE if the result from the server is invalid")
-
-  2dd900656b484f73117d7dd56e67f5ab7ca2f100
-  ("ublk: don't complete a short request in full")
-
-  b5c19891e3117809460b16a82a2bbc9518d8ac53
-  ("ublk: fail a short zone append")
-
-  f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
-  ("ublk: prevent starting a device after deletion begins")
-
-  f8d8fbc25e945a5aa4aaeabe828fd28fbe86b4f7
-  ("ublk: don't complete requests with BLK_STS_AGAIN")
-
-  6ba9f090d5376e523a39e37ea00b20d01fbc7f16
-  ("ublk: pin ublk char device over the quiesce cancel")
-
-  7ab0a7ed643108f55682a9e60eb50a7b8c8e2d9e
-  ("ublk: let the cancel helpers take a drained flag")
-
-  86ca8cabfa5ec5a0ec44d7f2d8ca8d6d0c2bf23c
-  ("ublk: drain the requests owned by ublk server before quiesce cancels")
-
-  ad78e89530c1569bea8004a43c31213f9125351d
-  ("ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy")
-
-They all cherry-pick without conflicts or changes; b79225a8965f needs a
-3-way merge on top of the queued commits. Every 7.3.y commit is either
-in 7.4 already or in the 7.4.y list above.
-
-Two are preparation patches:
-
-- 7ab0a7ed6431 is needed by 86ca8cabfa5e
-- 812485c8ff26 is needed by 8067050e7226 (7.3.y only, 7.4 has both)
-
-I tested 7.4 and 7.3.11 with these and the queued commits applied, with
-KASAN, lockdep and UBSAN enabled. The mainline ublk selftests pass on
-both, without kernel warnings; only test_integrity_02 was skipped, my fio
-is too old for it. For each fix, a selftest or a reproducer fails without
-it and passes with it.
-
-4fb9a1b3c51d ("ublk: set BLK_MQ_F_STACKING on tag_set") is needed in
-7.3.y too, but doesn't apply cleanly there. I will send a backport.
-
+> The series was developed with assistance from an LLM coding assistant.
+> It was used to analyze the races, draft the patches and changelog, and
+> write the QEMU KASAN stress and functional tests. All changes were
+> reviewed and tested by me.
 > 
-> - 03/15 has the same !(issue_flags & IO_URING_F_TASK_DEAD) check as the
->   copy of 845db023a8ae ("ublk: don't issue uring_cmd from fallback task work")
->   that I took off 6.12 on December 25. On 6.12 the flag is also set when
->   the ring is being closed, so a punted FETCH from the right task gets
->   cancelled. If that leaves ubq->ubq_daemon NULL,
->   ublk_uring_cmd_cancel_fn() warns and returns without cancelling the
->   queue's other commands. This is from reading the code.
+> Yang Erkun (7):
+>    nbd: drop the dead NULL check in nbd_open()
+>    nbd: don't open a device while a netlink connect sets it up
+>    nbd: validate the backend identifier under config_lock
+>    nbd: decrement nbd_total_devices when a device is removed
+>    nbd: publish devices atomically
+>    nbd: don't touch a device while a netlink connect sets it up
+>    nbd: allow genetlink operations to run in parallel
 > 
-> - sashiko's findings on 10/15, 11/15 and 12/15 [1].
+>   drivers/block/nbd.c | 138 +++++++++++++++++++++++++++++++++-----------
+>   1 file changed, 105 insertions(+), 33 deletions(-)
+> 
 
-I will look at your comments and sashiko findings on the 6.12.y series separately,
-after the 6.18.y backports.
-
-
-
-Thanks, 
-Ming
