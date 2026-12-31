@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728748;
-	b=43jMm5Gd9Wmxjm0tDS8bOBQlFquuzwH+3eZGpgw84+zbJ05a+yh6FcB9GYMJpempEpB2
-	 1U4aduPp7YnOzoX7c0b7gVgK5x5/dlUpE32gKYdFDeV68QBcgwLWBsc5G8RqeI80KuQ2q
-	 YVsT+e045FFKuTs+RRSp7KGP3PTpH+NMHUwyPQHENd09qobpEeaB5gEC2dp4xaLoKQp1b
-	 epQ3p5lKarze0g8MIk7LBynHt19WY6nzhWBCWxSpU6R3SbYMMr7Fesrjot3rigN9j08ID
-	 u9GQP6hSAH4O2vu2g0iSQu1qRSXJjMzTy2DjwLB9S0G1yBACS3Svbrhc1q4IbBryUsA==
+	t=1798740768;
+	b=ABwqMVgKltJ/JcULVncaJ5OjolVH6myiVENALbxu1ujTpgUlt1iUDJRCsqPkAB3zZn8I
+	 W6Mwn+y5gOSDDAgvYE0oeWucybhX1FgZsvWaF07+vjnER5PMgR7o/sR2RjVFbKQTPCiXl
+	 xktTnOwSaL7pB6Mt5C3VrdNOyAncfjdZlDpaab8FXIu6KcW4unxQYiR+bZ7rP8y8dvWYW
+	 h6vx3GG8T+j1zd6+C5ELKhjIw4CVWZnwRhI2E+T0U4lkVYQxj7z9UpvG+NYU5g4+xkf1J
+	 LZ3/BzudmhbVdzru+DipjKSflth9TPF3UQRxqBNdxnV41ekESLinOB+XC88VL/lBO0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728748;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
-	b=ZvAlu0WeLTDqKD5TdxcJuifT28z+eHTVWtyNqqdh2aGRqEXAnMxMldDtAY9udG/YUpVn
-	 Sdo5kZAaMG3d1M1rwkBWOvcn7eQWGj3SdfZbFUFfcZXM/h7VANS5bkwtwiJ0Ky+EVxTz/
-	 2WTwZLEHPjsNVqKeSQ0ORcmxWeN/rex+fTK/uNFu22K4h1p44Jwgq+1QwzLvz0LsYrQUS
-	 neHKH6Mfy57yiLABHtlXDrkTwWfhV83VWOPiUCyXSBBBabu+nHuqTHvwj2qaM5dxdVyqY
-	 mZ+3BnL1o9rzClvwvDRtEvrqxS7J+vk6D2rI8YoDx7+REh9FZCjGo61CtYm4S892yEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740768;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=fb12tmcfg+LEzZ3hbpFjzWffzPgJCpxxGv3Wfzy4Ljw=;
+	b=HeosNwpC0UiTzg730WW6SiEsDb+TEjOsfKsJpE2VupxuQxfjZagyNBr8pcId5mAcrO9f
+	 +DAFgJEF5VcA+yFOMBQUgm1B/y76jjeh3d3fYoC+A2h2LD0wM3NQJksGKbT/ckynLpPxU
+	 qw03KMB4RTBkhZt3jvXwCAIWZkn0tHX1amf+gi7w2vQ9uA9zTx+TRvqU7qxnrTPbt1oBQ
+	 HO+keVgcJIEG54+li9ALL8fDz3udlCMJ53i08mCGHqmA8J9R0impTQ4oRHW82NSKM3Oht
+	 rutN1J5yNPBRBOOOMp1ohAtyHQr8r3p4A14Nplbmv9Dc6d4FGY6X99znHmBbmReH5KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObnE52yX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFF7606A683;
-	Thu, 31 Dec 2026 14:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BFF7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E83606A31F
+	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 18:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=wb4slkruhzajraxt7ghztvx4ni.protonmail2; t=1798728745;
-	x=1798987945; bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=hnc9hihSb+kfq24WQ1VuFVkdF14GVWzAs/IttPo2WLona4YOWq9yubPC7CWYnnR2p
-	 C2FjLNDffrUBBcSNLTQe++qG9jd8QyHD8pzIfSFjsECtpNra1FtD4+MV54HlqoKhn4
-	 9qeQ2AG1X4f6TZ+5LeqjR65KL337SU2+B1nHY6y6dzAP35s1ARothvS07+x8O5k3+H
-	 y1e7KICehCYFqzAfTLfqxtkadf/zuyVFo266+SchV0bpLVP20kgQBFakzyseVQHbPG
-	 9yMPvFsGHWpeM6LEckw1wrNZYkv+vxFe6OKVNurK9OX8KFGgiHmpzMmUfLsNC61kwW
-	 sgsSRXuzAiJJg==
-Date: Thu, 31 Dec 2026 14:52:18 +0000
-To: Ivan Bush <zzallirog@gmail.com>
-From: 24bit192khz <24bit192khz@proton.me>
-Cc: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] block, bfq: fix null pointer dereference in bfq_end_wr_async()
-Message-ID: <f31293bc-1909-4b8f-b29b-c10e6a2c247a@proton.me>
-In-Reply-To: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
-References: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
-Feedback-ID: 209992423:user:proton
-X-Pm-Message-ID: 4094f222a04d38add7832be68052f07fc6d192b3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObnE52yX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043741F000C4;
+	Thu, 31 Dec 2026 18:12:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798740768;
+	bh=fb12tmcfg+LEzZ3hbpFjzWffzPgJCpxxGv3Wfzy4Ljw=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=ObnE52yXkAagLJ0JTMeBvUYMx8sI0x3A25R7eGvxuO4p/ofY5J5IyWRF5rF3O5EFj
+	 BEkOamyhEDf2hLCLMwqLB2H4xqMGwgub6FXBW0lJcT6sKLm4Wdbwsb9EHIJYQOeD3N
+	 hg7fja6SpBn1rT34zkVMvogveyC8eAQjegX+2+OaWhDWYjgMJQ6rL+YKpDB5ESFHV6
+	 DxxcLWxnrAwYnK2lG4cDl1TgR65QnWp1f9KDvHR1UodWoEs3j5e/q2HxYzbmqH9V31
+	 Zk6/hLw1n1BEhglln6RK04sKDD2FVjIhLCSisYlTmr6lIYSxdF+psnXLQldWOGKKUI
+	 nkhX/HucNS9ZA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D68380820F;
+	Thu, 31 Dec 2026 18:12:47 +0000 (UTC)
+Subject: Re: [GIT PULL] block fixes for 7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <c7f38b3f-4d81-45ce-a41f-232a8b173019@kernel.dk>
+References: <c7f38b3f-4d81-45ce-a41f-232a8b173019@kernel.dk>
+X-PR-Tracked-List-Id: <linux-block.vger.kernel.org>
+X-PR-Tracked-Message-Id: <c7f38b3f-4d81-45ce-a41f-232a8b173019@kernel.dk>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/block-7.5-20261230
+X-PR-Tracked-Commit-Id: 062843af5ed098ee4487524c0646c9d0257354f6
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 0e1a803eed319e3801cd22378ba9c4f88aa80a83
+Message-Id: <179874076662.4127815.7981990919342989308.pr-tracker-bot@kernel.org>
+Date: Thu, 31 Dec 2026 18:12:46 +0000
+To: Jens Axboe <axboe@kernel.dk>
+Cc: torvalds@linux-foundation.org, linux-block@vger.kernel.org
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -63,55 +67,16 @@ List-Subscribe: <mailto:linux-block+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, 23 Dec 2026 10:26:40 +0200, Ivan Bush wrote:
-> Writing 0 to the low_latency attribute of bfq oopses if the queue was
-> switched to bfq while a removed cgroup had bios in flight, and these
-> bios are still not done:
+The pull request you sent on Wed, 30 Dec 2026 19:14:53 -0700:
 
-This happened to me on a real server, without trying to trigger it, so
-it is not only a theoretical case. The server runs Proxmox VE with
-kernel 7.0.14-36-pve, which carries a backport of 5e9220389920, and many
-containers. I switched a busy disk from mq-deadline to bfq and wrote 0
-to low_latency right after that:
+> git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/block-7.5-20261230
 
-  CR2: 0000000000000160
-  Call Trace:
-   <TASK>
-   bfq_end_wr_async+0x41/0x80 [bfq]
-   bfq_low_latency_store+0x1a9/0x1c0 [bfq]
-   elv_attr_store+0x85/0xa0
-   sysfs_kf_write+0x72/0x90
-   kernfs_fop_write_iter+0x153/0x200
-   vfs_write+0x274/0x490
-   ksys_write+0x6f/0xf0
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/0e1a803eed319e3801cd22378ba9c4f88aa80a83
 
-It was not the disk with the root file system, but the whole machine
-still hung and had to be reset.
+Thank you!
 
-I then reproduced it in a QEMU guest (2 CPUs, null_blk) in a slightly
-different way: a task in the child cgroup submits O_DIRECT AIO reads
-that the io.max of the parent holds back, and moves to the root cgroup.
-The child cgroup is removed, the disk is switched to bfq and 0 is
-written to low_latency.
-
- - 7.0.14-37-pve: oopses, same trace as on the server
- - 7.4 without the patch: oopses in 2 boots out of 2
- - 7.4 with the patch: 3 boots with 3 rounds each pass, no warnings with
-   PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, all held back reads complete
- - control, the cgroup is not removed: 3 rounds pass on 7.0.14-37-pve
-   and on 7.4 without the patch
-
-So the patch fixes it for me. I can send the reproducer (one small C
-file that runs as init of the guest) if it is useful, for example for
-blktests.
-
-I write under a nickname, so I leave out a Tested-by tag. An AI
-assistant helped with the test and with this mail.
-
-Thanks for the fix,
-24bit
-
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
