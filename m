@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798711906;
-	b=L81Vuaj3avZw6NjfIGLzkYIVTeAS2biY/STHcYo6bNWFUP7NlxfaBpXdz2YN/WrzchTL
-	 ywvic1GQnI5dSiRlZ4VoxHxD95roKjOcX6GrtnFCWIvPGWhm39MN9Ut18dTrYCtI+KoE+
-	 70sdsiMoofquMrRiyqZ0rl/lOW4BzwyuwKRwIGdKC2txWKin7qrmVmM230s0HlTDdHEd1
-	 FnNirUS49M+os2SIXO++u9aLAumDUgwzY2oOQlIKAafRxk65tsRXKu0srU9/wisNzo46q
-	 l8Xnmkdie0acdGG4h+RpnBlHLtrUCkRQats3iTdtmnzCcUIXpA75AsSE2Y+xIhVYrTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711906;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LYWbCySs1LqEy72KnLjMZk4Og3XELMEtdxZdVYyN3pE=;
-	b=wHwMKyll5FUqGqY0U2gIzSLmQBNOLO+Uq5XPnMPfevVt/iFbFCEAvaJ6S+rEQEpXnOjx
-	 voIV89tKlVI3bw8wRQR08bld3syvWaK6KqHS2FdvutrtQPjz+X8OFCY1jFNdFf4KpoI7e
-	 nNhgyarMS2Dm95ZLZcsM5P1qWGMltuqmSs4DPSLxVzttA2aX/Fhwgyqhll+PRg2pHcb4J
-	 j3fkx1mvZNoaXLOBX6a5nR51smQbb6Cu0OPCW5qyW25P8Jkl+thxcfggF90+/lBne/VPq
-	 6rwPJhEfODybEB0a2r6HyruPDAihv93VIY+bYRrj7/vGKLAmYHmq6tysagW0NvwuCZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDlnLfgn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C2C606A31F
-	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 10:11:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDlnLfgn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798711906;
-	b=X7/mpiSVbETq1NK+K2RE5vEmlv/lAbzHhcncB6Gjwu6E5VXZ+Q0L+STyjxa8+Kb1SKay
-	 6ZgtuMBat9lg9a+e6P2DkWnooQtREQIgTA3e0Jz/fpMYuLQdWXpNTbROJdm5J44e6Z6ld
-	 7gjwdiGMJhbvjGz7Jed5DcLHeloGjdHF2jrmUDHj58IP9mbKKtAEXOGCEQszBfxr2fO4P
-	 a0Tfh8dVBivOd7vAzM2C2CV2ZOE8c5/yhbUaN5zFAZmMU+KOCOd1W5DdPG7QhrcXLE/Yo
-	 FyP1pecqdyme0LzK7lLTrL0+r2z7VvKhadGOOU2eJ2cf/g8Xkv4TpzASmskSMxyK8LQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798711906;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LYWbCySs1LqEy72KnLjMZk4Og3XELMEtdxZdVYyN3pE=;
-	b=hz2SRSduYrnis2AiWJ7au7nicfDnLjpxI/BTwdPvgNlEN8kz5njjEaV9Z0j7JtnByEte
-	 hVbjrKPv5RrbYNKfgFVnUOw9Yl7MPy3QAK8uOVgyi5MJsbgxS8y3Ea5YPVXOoJOTmKumO
-	 uUtJcF6WTKQ60NHGJ3Wm0dFpf7u7ZiU5EQtTjH7+UTO+3N9oz8PPMMpPODgCias0gkTdC
-	 KBT4FiO6VWOsZbJSs2cSVJB44N6WKWq3k93j1MvnWqT5CfItc793k0Mc/NXuwiuE/Oq0H
-	 878CpqtcWEVuVld5HorbFx/sm7rOjQN6RDrktXFnqO0DarbIZLmCfAYwDL5KisLy8Zw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798728748;
+	b=43jMm5Gd9Wmxjm0tDS8bOBQlFquuzwH+3eZGpgw84+zbJ05a+yh6FcB9GYMJpempEpB2
+	 1U4aduPp7YnOzoX7c0b7gVgK5x5/dlUpE32gKYdFDeV68QBcgwLWBsc5G8RqeI80KuQ2q
+	 YVsT+e045FFKuTs+RRSp7KGP3PTpH+NMHUwyPQHENd09qobpEeaB5gEC2dp4xaLoKQp1b
+	 epQ3p5lKarze0g8MIk7LBynHt19WY6nzhWBCWxSpU6R3SbYMMr7Fesrjot3rigN9j08ID
+	 u9GQP6hSAH4O2vu2g0iSQu1qRSXJjMzTy2DjwLB9S0G1yBACS3Svbrhc1q4IbBryUsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728748;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	b=ZvAlu0WeLTDqKD5TdxcJuifT28z+eHTVWtyNqqdh2aGRqEXAnMxMldDtAY9udG/YUpVn
+	 Sdo5kZAaMG3d1M1rwkBWOvcn7eQWGj3SdfZbFUFfcZXM/h7VANS5bkwtwiJ0Ky+EVxTz/
+	 2WTwZLEHPjsNVqKeSQ0ORcmxWeN/rex+fTK/uNFu22K4h1p44Jwgq+1QwzLvz0LsYrQUS
+	 neHKH6Mfy57yiLABHtlXDrkTwWfhV83VWOPiUCyXSBBBabu+nHuqTHvwj2qaM5dxdVyqY
+	 mZ+3BnL1o9rzClvwvDRtEvrqxS7J+vk6D2rI8YoDx7+REh9FZCjGo61CtYm4S892yEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS;
+	arc=none smtp.remote-ip=185.70.43.19
+Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 923731F000DA;
-	Thu, 31 Dec 2026 10:11:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711906;
-	bh=LYWbCySs1LqEy72KnLjMZk4Og3XELMEtdxZdVYyN3pE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XDlnLfgnsFuRZnq16KROHmagjeL8e5P7DCAYUX+G0+JuEEAunyK830YSlN/Qm+NU/
-	 WaenSbPLCsY4mNfjp0stiqlQeMxe7DXZfO7sRbq4anhI2Xc4mwnTux+Et4iidFmjWz
-	 YgdwcdeIiV4seOQ/xGXgBFilu5wXyvkVLkVlhaSQMIghKoiRnENY6l/s8sqxKbdTVH
-	 U5OTABksD3uDPFqP9gfF/wqkTnAsJglzKGuWo2AQCEbvYvRlPnhAMdeRJz6Stdtx96
-	 4xhMhAxEX9jBk97RrqA8dPz+7dAZ0NxBEngnZ6qbNpqH/9BOtysVFCU1E/vsWEJKu6
-	 c5n7NGegLV6MA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E209858E50;
-	Thu, 31 Dec 2026 10:11:44 +0000 (UTC)
-From: Zeng Wenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
-Date: Thu, 31 Dec 2026 18:11:42 +0800
-Subject: [PATCH] null_blk: Reject out-of-range sectors when setting zone
- conditions
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFF7606A683;
+	Thu, 31 Dec 2026 14:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BFF7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=wb4slkruhzajraxt7ghztvx4ni.protonmail2; t=1798728745;
+	x=1798987945; bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hnc9hihSb+kfq24WQ1VuFVkdF14GVWzAs/IttPo2WLona4YOWq9yubPC7CWYnnR2p
+	 C2FjLNDffrUBBcSNLTQe++qG9jd8QyHD8pzIfSFjsECtpNra1FtD4+MV54HlqoKhn4
+	 9qeQ2AG1X4f6TZ+5LeqjR65KL337SU2+B1nHY6y6dzAP35s1ARothvS07+x8O5k3+H
+	 y1e7KICehCYFqzAfTLfqxtkadf/zuyVFo266+SchV0bpLVP20kgQBFakzyseVQHbPG
+	 9yMPvFsGHWpeM6LEckw1wrNZYkv+vxFe6OKVNurK9OX8KFGgiHmpzMmUfLsNC61kwW
+	 sgsSRXuzAiJJg==
+Date: Thu, 31 Dec 2026 14:52:18 +0000
+To: Ivan Bush <zzallirog@gmail.com>
+From: 24bit192khz <24bit192khz@proton.me>
+Cc: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] block, bfq: fix null pointer dereference in bfq_end_wr_async()
+Message-ID: <f31293bc-1909-4b8f-b29b-c10e6a2c247a@proton.me>
+In-Reply-To: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+References: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+Feedback-ID: 209992423:user:proton
+X-Pm-Message-ID: 4094f222a04d38add7832be68052f07fc6d192b3
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -83,75 +64,54 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-nullblk-zone-range-v1-1-685bd66e80ac@ncti-gba.cn>
-X-B4-Tracking: v=1; b=H4sIAF0qNmsC/yWMQQ6CMBBFr0Jm7SS0hEK8inHR1kFGazEdMEbC3
- Wlx+X7+eysIJSaBc7VCog8LTzGDOlXgRxvvhHzLDLrWRulGYVxCcOGJvykSpuPRd60xXtVNN/S
- QxXeigb9H9HL9syzuQX4upfJwVghdtv1YppflCNu2A80OCveNAAAA
-X-Change-ID: 20261231-nullblk-zone-range-87566c1037f8
-To: axboe@kernel.dk, linux-block@vger.kernel.org
-Cc: shinichiro.kawasaki@wdc.com, dlemoal@kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798711903; l=1758;
- i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
- bh=akBctQx2rPqZhBcjOcvJqXy0mMqBLI1uNaZMdNLdBPI=;
- b=wj2/dOjJD4k7uHoA0bJULSpXaapQQR0HFiXwKu4ZJMpk9g8XBHGGeiI+jL8AXSkZKW+X+f24I
- 6seml919qP4BF3K4nvIo5yTNPrt8h37k463hvhaoksXNRqmhMZYL+mz
-X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
- pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
-X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
- with auth_id=2044
-X-Original-From: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
-Reply-To: zengwenzheng@ncti-gba.cn
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
+On Wed, 23 Dec 2026 10:26:40 +0200, Ivan Bush wrote:
+> Writing 0 to the low_latency attribute of bfq oopses if the queue was
+> switched to bfq while a removed cgroup had bios in flight, and these
+> bios are still not done:
 
-Writing 6144 to zone_offline on a 3 MiB device with 2 MiB zones
-takes the last zone offline even though the last sector is 6143.
-The same problem affects zone_readonly.
+This happened to me on a real server, without trying to trigger it, so
+it is not only a theoretical case. The server runs Proxmox VE with
+kernel 7.0.14-36-pve, which carries a backport of 5e9220389920, and many
+containers. I switched a busy disk from mq-deadline to bfq and wrote 0
+to low_latency right after that:
 
-zone_cond_store() checks only the zone number. When the last zone
-is shorter than the zone size, sectors beyond the end of the device
-can still map to that zone.
+  CR2: 0000000000000160
+  Call Trace:
+   <TASK>
+   bfq_end_wr_async+0x41/0x80 [bfq]
+   bfq_low_latency_store+0x1a9/0x1c0 [bfq]
+   elv_attr_store+0x85/0xa0
+   sysfs_kf_write+0x72/0x90
+   kernfs_fop_write_iter+0x153/0x200
+   vfs_write+0x274/0x490
+   ksys_write+0x6f/0xf0
 
-Check the sector against the device capacity as well, so that these
-writes return -EINVAL without changing the zone condition.
+It was not the disk with the root file system, but the whole machine
+still hung and had to be reset.
 
-Developed with assistance from OpenAI Codex.
+I then reproduced it in a QEMU guest (2 CPUs, null_blk) in a slightly
+different way: a task in the child cgroup submits O_DIRECT AIO reads
+that the io.max of the parent holds back, and moves to the root cgroup.
+The child cgroup is removed, the disk is switched to bfq and 0 is
+written to low_latency.
 
-Fixes: d3a5738849e0 ("null_blk: support read-only and offline zone conditions")
-Signed-off-by: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
----
-Tested in x86_64 and arm64 QEMU guests with 2 MiB zones. On a 3 MiB
-device, writes of 6144 and 8191 to zone_readonly and zone_offline
-now fail with EINVAL. BLKREPORTZONE confirmed that the zone condition
-and write pointer stayed unchanged. Sector 6143 still worked, as did
-sector 8191 on a 4 MiB device.
----
- drivers/block/null_blk/zoned.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ - 7.0.14-37-pve: oopses, same trace as on the server
+ - 7.4 without the patch: oopses in 2 boots out of 2
+ - 7.4 with the patch: 3 boots with 3 rounds each pass, no warnings with
+   PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, all held back reads complete
+ - control, the cgroup is not removed: 3 rounds pass on 7.0.14-37-pve
+   and on 7.4 without the patch
 
-diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-index 28689f15a01a..39856951141a 100644
---- a/drivers/block/null_blk/zoned.c
-+++ b/drivers/block/null_blk/zoned.c
-@@ -837,7 +837,7 @@ ssize_t zone_cond_store(struct nullb_device *dev, const char *page,
- 		return ret;
- 
- 	zone_no = null_zone_no(dev, sector);
--	if (zone_no >= dev->nr_zones) {
-+	if (zone_no >= dev->nr_zones || sector >= mb_to_sects(dev->size)) {
- 		pr_err("Sector out of range\n");
- 		return -EINVAL;
- 	}
+So the patch fixes it for me. I can send the reproducer (one small C
+file that runs as init of the guest) if it is useful, for example for
+blktests.
 
----
-base-commit: 062843af5ed098ee4487524c0646c9d0257354f6
-change-id: 20261231-nullblk-zone-range-87566c1037f8
+I write under a nickname, so I leave out a Tested-by tag. An AI
+assistant helped with the test and with this mail.
 
-Best regards,
---  
-Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
-
+Thanks for the fix,
+24bit
 
