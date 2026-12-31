@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682629;
-	b=PSEAuA7WI5I+is7G0tQAeRUuljTQZcL1oYKZVvnqsqt/Vghb7pZUcFMZzVRotkRGVoaG
-	 lN7IlpJl7PG7L+meGqi5HZei4WOCLrt4cUudl8sLSq5Oqdqa9X+34Y5c1kLgEVO1I0Eof
-	 MZftxmyBgLDxCIN48xFL2ty56WBhvW1uxG498FQSJIq+bKVZU2NQakC3eUAAo8yEuk2Vm
-	 1Uir4RS4SrYJm9heoZKCWN6lLl9dRf4huniVhPN+CmBLqNEtpbkkAvJohGkjnoM9JgKh1
-	 aTLFhSpkZn5wkM6TfyZhmOG2C5qM/Oaq4Ax3uxFIJd8lh1uKPDt/G57ffGftA3dX9ZQ==
+	t=1798683296;
+	b=rMSW1ED0gLI26Jpan5HeiYLfrQIkB3qlaXKb51X+ukgSHaiR58lTE54oesLqtsJGOf5R
+	 /gJxDWEt5XJg6bAEyHoliyNjR/bMTFF6GnzJKMV33wWUzZCzFSw1AbIr7e5V71043csK/
+	 xOBn4paJIzY3SUELAITRsMqcktu46Zf25jsQ97hKeAN1pKJ43fCdRGwy3QXi4aE1tkH+K
+	 3LLyyD0gkZ3SDGk3lNzwVaIFBiy39HtL6YRivhaAn/JHGLgYdVJ+9WF/wtXVTZkFrEeEC
+	 oDVUg3IYIUFj1PVxNrOVGroSCQE9+WdfNvFmsSLyb0xACUY35K715666LUCMgimSkYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682629;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Ba8M7SSey5xDe3CLG/qU7ZycDoUResh6Ox87+sYG4iw=;
-	b=45xAJaXllgU24D2mxJo5bb8H3sxnZ9JjiUlEq1wSx4EAcO/9QHbUGujQ72/hn2cEKwvJ
-	 DVQbGAVtZTZz37eeP3hMlBn6OMAoihG4WbCLOxy+fX2doCLJFsYfe0zUHTIoAcOUvkjch
-	 aYXyIEm30WlI4xxa8HMWR09m58/TtKda6jfLbYBFH+gaz0jiy45XMqtHY51QzR07dWWlt
-	 xgZApYl5+DsXwUMqPJXsbB8tzmQAbU2bhY0A2tnRk21iCPmkztCbIcTULuCTTkevlmQt0
-	 Wobn/uwMqyY4FR1wA3WR5QTkjjzeLw0Tv0N9Ppd+aMB3Qd+rfOorwxNk4CJMyQ6TXrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:To:Cc:Subject:Content-Language:From:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tnu8pWpF9w+1fXWATaxfRgdY+TmUKuoGNazxN4zJ944=;
+	b=k1yBuHIVuOg83Mm9F94V/Q3e7gNHybvZfONd0krDTUnQBCsSrq4mxKCtdN+CrdFTFkqx
+	 eZz+NsYmAUkyQ5hcGHLEAl50BpQ/2zSMs/9WanfW30np2GWrjccQJky0d6mfXNnPzCWDX
+	 wts3oltsyPeWGdnfEK4/tnzl9/Wp8Rk7SYUtC+9v6Nqq+MJxxx7EnrRLlOWNhaYhK8Gz0
+	 EKwfCSgDu6TsNU6/YXSuFD6GV7pgqs5QCXFOLOw3+iZf7fE9FevYLf+ZjtXj16BTszUdl
+	 LsdSmBmWjkoamhGk1f43ux1PBIzysRqbERgH30mR+xuqSOAxDY4TkHabZ+m4Yx523hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VndS3m55;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YJit1uD9;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A08606A31F
-	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 02:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A08606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A665606A696
+	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 02:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A665606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VndS3m55
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ba
-	8M7SSey5xDe3CLG/qU7ZycDoUResh6Ox87+sYG4iw=; b=VndS3m55lWo5w5ia5M
-	IBBudFy26mObKIUGNXs6cmdoSJlMHZPy0tRXmWQY2zAA31MGRqzuefjOVo78j1dj
-	a+/tLFGLDRhjzp+CAtoQ4/WkquEndUArAnK8BTHM8VhDIgwblEyY8TZhCHgwQPYP
-	E01ONu6JZzTqgPiEcvBc/n7Fo=
-Received: from shaos-yushu.wingtecher.com (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDHzyTttzVrami_SQ--.12051S2;
-	Thu, 31 Dec 2026 10:03:25 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: dlemoal@kernel.org
-Cc: axboe@kernel.dk,
-	linux-block@vger.kernel.org
-Subject: [PATCH] block: avoid stale zone-state access during revalidation
-Date: Thu, 31 Dec 2026 02:03:25 +0000
-Message-Id: <20261231020325.1225541-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YJit1uD9
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a3a7cb097so14451661eec.0
+        for <linux-block@vger.kernel.org>; Wed, 30 Dec 2026 18:14:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798683295; x=1799288095; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:from:content-language
+         :subject:cc:to:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tnu8pWpF9w+1fXWATaxfRgdY+TmUKuoGNazxN4zJ944=;
+        b=YJit1uD96M00XgJLbjzMd9W0hc9TXElAH8W923m6PRVTMVaCxLGQf9BXuslGA3w1iJ
+         pAmtntdvGEucXL/YLY7iDdIah2xe2zlw6T5VA+KKrnI0TY4O/9nk7kC2tq41a9o0WPPt
+         hrFRjmMCdGOMdyE9Uki3HF6QajLYPgnpLJVrBB68AKuOW2jhJUpZs70Dqnsv2AkRbind
+         IHrAfCcD/jPK/ImThVvr90eHpT+eYpEaXphEWIJZ5RFVl9HY2HEwf9PKtGyMVC3nwnkw
+         T0I2wjCnD3shRKX4RVYA7twRT/PYGe/7BVSpxezySblkTLGlYybA+GZSacD3dKy3kHAy
+         77yA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798683295; x=1799288095;
+        h=content-transfer-encoding:content-type:from:content-language
+         :subject:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tnu8pWpF9w+1fXWATaxfRgdY+TmUKuoGNazxN4zJ944=;
+        b=WyhS84zxK91HQlUFr21pvCuXq9RGSf49OEa9PdfYkNSsNS5ChT2h+Tah6tK9nf38oE
+         F4YbgQuPmaJammWplWQNvyknpG0KG9hVcMZMCNgDs/VEmtJQEqgHQP+CLZXUBCJktmTI
+         1FGW0W88A8wydAlnHJqUBMa7X2d/CcKNZZ5yGT9HVqsUYle7qwRddVtERkxaj5RFhFqM
+         +kN/Pah9r4TOpW5YmU2DewADgf2mxN60MTk1/J2kxUNbWNmRxdCX62kkfDXlPww1UMSk
+         1bbBVGxbkfHm+xX4KzbKJ7uATjEAU3QiLXdAg75NAspYaTVEVB+1qpZAh1+eucAXkP/4
+         QQtg==
+X-Gm-Message-State: AB4q+uER18VC69OIiGQFgD7Jrq018bWWPW1FrYgbTk4VrGbwqnfbyrQ6
+	Q1LKjM8azJNJaHbXjdVIpXpnSpKwL1B6gs1ojL4WhQ7tdAqzKvb5Zh4VHb0bhrdyk2rlBZ7Cby+
+	LrluE738=
+X-Gm-Gg: AZFdTZcRpnj5RVbxstUe906oxNbZ1RYlTjv2s5xfHNaNHrQ6CLzfZd1t6qDx+CqUd9s
+	W6FoC/GDMdTqSdD7VNXSWF1ET5w+9oquU57HwcRAoOK1KTRKcp6Z5/Dskr03zWT0GPKl+0Ksw6j
+	W4wkoB1aZrp8T0r54Vigbsn7Y72Uw91pBbXV3s2IF0LOGs+tN1tBlxjOLodY+7UHHpje5gK+CA6
+	EaFvvr0qJJHQaWQ/OR4GgxIBBMLQrY4JRljVQuUStHm/Lv+9jWC3WPPwZmCJtrLnpnD1nIVXBwD
+	u0oDFlEutxUmP/M8h7nRUUB2PVD7mcFEEIM100nkl6QlgeiCqgIsEQteJJutaecRB89wC4DDGXA
+	w+i/6ofPr3lve7I91LGCQfnwVbJ+hTQgnFeK9uael7SRyxN57NppppRJHNDch4IWz+/40OHUMr6
+	2BlWmYoZGIwAXrQKKHUuNsYPnp8zg5WS9/laU3JLaQiWc7QmbbFEk4bwczeAqGg/MhQx/xcNCWf
+	EzzEib9lkgiTJczSl4YXltdRwUFowNUvZrOUAsjW/FLDvDOplDbqybjW3PXAsqkaB6hatjxPTnY
+	wFPHoVKf+olZd6uiyWiQI68bZhvFWlaYHQ2HBSwVtsL2nYZqDMbtpXszpFc63bQKqeqm9t6FIej
+	nmxgaECtNpaDvPdK4LD072Iqgu/xUBdMy3L642cixsMMDoXkbVNbIMHm9Ew4x3p+hHc4Wkzz8
+X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr40219984eec.17.1798683295028;
+        Wed, 30 Dec 2026 18:14:55 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm63224872eec.2.2026.12.30.18.14.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 18:14:54 -0800 (PST)
+Message-ID: <c7f38b3f-4d81-45ce-a41f-232a8b173019@kernel.dk>
+Date: Wed, 30 Dec 2026 19:14:53 -0700
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -59,53 +91,171 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHzyTttzVrami_SQ--.12051S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DWFyfKw13GFykGF4fGrg_yoW8ZFyDpF
-	Z5Ww1rKryvqF1xZayvq3Wqqr1j93yUGr47Ar98Cw1fAa13JryYyFyqvFy5XF13CFZ3JF40
-	qr4UJF1xuF4jka7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U9FxUUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzw5RX2s1t+5I9wAA33
+User-Agent: Mozilla Thunderbird
+To: torvalds@linux-foundation.org
+Cc: linux-block@vger.kernel.org
+Subject: [GIT PULL] block fixes for 7.5-rc1
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-When a zoned disk is revalidated after its zone count grows, a nonempty
-sequential zone in the new range can cause blk_revalidate_seq_zone() to
-allocate a zone write plug before the new zones_state array is published.
-disk_insert_zone_wplug() then indexes the old array with the new zone number
-and reads past its allocation.
+Hi Linus,
 
-Only use cached state for zone numbers covered by disk->nr_zones. A plug for a
-newly added active zone can use the existing active-condition fallback.
+block fixes for this week. This pull request contains:
 
-Fixes: bdf2bd32f3ff ("block: remember a zone type regardless of its condition")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: x86-64 KASAN QEMU/null_blk: two-to-four-zone revalidation triggers a one-byte slab out-of-bounds read in the baseline; the patched run is clean. block/blk-zoned.o built; checkpatch, apply, and whitespace checks passed.
-Reproduction: https://gist.github.com/shaos26/c63243d3283ff174e39fc6da9d5fb097
+- Zoned fixes: don't merge zone management commands, reject writes
+  past the zone capacity before plugging the zone, handle a failed
+  zone write when the request fails rather than when the bio ends, and
+  fix the zone capacity helper for a smaller last zone.
 
- block/blk-zoned.c |    9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+- BFQ fixes: unlink a queue from the old group's position tree when
+  it moves, don't take the queue lock under the scheduler lock when
+  scheduling a dispatch, and serialize the debug stats with the
+  scheduler lock.
 
-diff --git a/block/blk-zoned.c b/block/blk-zoned.c
-index 4c5889296191..cf656bf05508 100644
---- a/block/blk-zoned.c
-+++ b/block/blk-zoned.c
-@@ -649,14 +649,13 @@ static bool disk_insert_zone_wplug(struct gendisk *disk,
- 	}
- 
- 	/*
--	 * Set the zone condition: if we do not yet have a zones_state array
--	 * attached to the disk, then this is a zone write plug insert from the
--	 * first call to blk_revalidate_disk_zones(), in which case the zone is
--	 * necessarilly in the active condition.
-+	 * During the first revalidation, or when a revalidation adds zones,
-+	 * the zone may not have an entry in the current zones_state array. In
-+	 * either case, a plug is being inserted for an active zone.
- 	 */
- 	zones_state = rcu_dereference_check(disk->zones_state,
- 				lockdep_is_held(&disk->zone_wplugs_hash_lock));
--	if (zones_state)
-+	if (zones_state && zwplug->zone_no < disk->nr_zones)
- 		zwplug->cond =
- 			blk_zstate_to_zone_cond(zones_state[zwplug->zone_no]);
- 	else
+- Release the driver tags of all requests the driver didn't take, as
+  holding on to them can stall a queue that shares tags.
+
+- Order the request deadline before the in-flight state, as the
+  timeout scan could otherwise time out a freshly started request.
+
+- Preserve nr_requests and async_depth across nr_hw_queues updates.
+
+- Release the freeze lockdep maps before the freeze state can change.
+
+- Unlock rq_qos_mutex before dropping the bdev reference in the
+  blk-cgroup config path, as the put can free the queue.
+
+- Sync the bdev before taking open_mutex for a partition scan, so a
+  slow writeback doesn't stall other openers.
+
+- Cap the wbt boost for throttled buffered writers when there's recent
+  read activity.
+
+- Reject max_sectors_kb values that overflow when converted to
+  sectors.
+
+- null_blk fixes: don't sleep in ->poll, reject an invalid blocksize
+  and a too small max_sectors, keep each copy within one logical
+  block, and clamp cache flush and discard chunks to a page.
+
+- drbd fixes: free the old resync plan after an RCU grace period, and
+  don't sleep under RCU or touch a detached disk after fencing.
+
+- Fix an amiflop regression with multiple drives.
+
+- t10-pi ref tag remap deduplication
+
+- __counted_by annotation for the independent access ranges
+
+Please pull!
+
+
+The following changes since commit 204d9a62039b78714199e4e77b03d07618af1f3e:
+
+  Merge tag 'liveupdate-v7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux (2026-12-22 12:43:44 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/block-7.5-20261230
+
+for you to fetch changes up to 062843af5ed098ee4487524c0646c9d0257354f6:
+
+  drbd: do not sleep under RCU or touch a detached disk after fencing (2026-12-30 11:36:48 -0700)
+
+----------------------------------------------------------------
+block-7.5-20261230
+
+----------------------------------------------------------------
+Bart Van Assche (1):
+      blk-cgroup: Unlock bdev->bd_queue->rq_qos_mutex before put
+
+Bin Luo (1):
+      null_blk: clamp cache flush and discard chunks to PAGE_SIZE
+
+Brahmajit Das (1):
+      block: release freeze lockdep maps before the freeze state can change
+
+Caleb Sander Mateos (1):
+      block/t10-pi: deduplicate blk_reftag_remap_{prepare,complete}()
+
+Chen Liming (2):
+      null_blk: reject invalid blocksize in configfs
+      block: reject max_sectors_kb values that overflow
+
+Chung-Wei Lan (1):
+      null_blk: keep each copy within one logical block
+
+Damien Le Moal (1):
+      block: prevent merging of zone management commands
+
+Daniel Palmer (1):
+      amiflop: Fix regression with multiple drives
+
+David Dreschner (1):
+      blk-mq: release driver tags of requests that were not dispatched
+
+Dmitry Antipov (1):
+      block: ia-ranges: annotate flexible array member with __counted_by()
+
+Dom Huh (1):
+      blk-mq: order rq->deadline before publishing MQ_RQ_IN_FLIGHT
+
+Haoli Zhang (1):
+      block, bfq: serialize debug stats with scheduler lock
+
+Julian Sun (1):
+      block: pre-sync bdev outside disk->open_mutex before partition scan
+
+Li RongQing (1):
+      drbd: free the old resync plan after an RCU grace period
+
+Miroslav Cimerman (3):
+      block: fix the zone capacity helper for a smaller last zone
+      block: reject writes past the zone capacity before plugging the zone
+      block: handle zone write plug errors when the bio fails
+
+Muness Castle (1):
+      blk-mq-sched: preserve nr_requests and async_depth across nr_hw_queues updates
+
+Sasha Levin (4):
+      blk-mq: don't skip a run without delay in blk_mq_delay_run_hw_queues()
+      block, bfq: don't take queue_lock under bfqd->lock in bfq_schedule_dispatch()
+      null_blk: don't sleep in ->poll
+      drbd: do not sleep under RCU or touch a detached disk after fencing
+
+Weiming Shi (1):
+      block, bfq: unlink bfqq from old group position tree on move
+
+Xing Ma (1):
+      blk-wbt: cap wb_recent_wait() boost to wb_normal under close_io()
+
+zengwenzheng (1):
+      null_blk: Reject max_sectors smaller than a page or logical block
+
+ block/bfq-cgroup.c              |  5 +++
+ block/bfq-iosched.c             | 70 ++++++++-----------------------
+ block/blk-cgroup.c              |  2 +-
+ block/blk-mq-sched.c            |  9 ++--
+ block/blk-mq-sched.h            |  8 +---
+ block/blk-mq.c                  | 60 ++++++++++++++++++---------
+ block/blk-sysfs.c               |  4 ++
+ block/blk-wbt.c                 | 26 ++++++------
+ block/blk-zoned.c               | 56 ++++++++++++++++++++++---
+ block/blk.h                     | 23 ++++++-----
+ block/elevator.c                | 18 +++++++-
+ block/elevator.h                |  2 +
+ block/genhd.c                   | 19 +++++++--
+ block/t10-pi.c                  | 73 +++++++++------------------------
+ drivers/block/amiflop.c         |  2 +-
+ drivers/block/drbd/drbd_nl.c    |  2 +-
+ drivers/block/drbd/drbd_state.c | 31 ++++++++++++--
+ drivers/block/null_blk/main.c   | 63 +++++++++++++++++++++-------
+ include/linux/blk_types.h       | 19 +++++++++
+ include/linux/blkdev.h          | 10 ++---
+ 20 files changed, 306 insertions(+), 196 deletions(-)
+
+-- 
+Jens Axboe
 
