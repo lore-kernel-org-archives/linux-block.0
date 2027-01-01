@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790940;
-	b=1zzsUCQJgzp0fKCC5ZiLs/lTbljf7pC9O2vmTZ4kHcrOv3eMrM8OAMXHhx4P1qEWaR0U
-	 3FP8OXCkMGXHYRYFxnBgwhBnc7xK1KeVjgMyGCZAmmD8vnZkJ0KBXZusyd9ZztEmDBxfJ
-	 ef00uyf62a8XmxJxlPgSHAn53kgHjAlJc8CvJMhWg4K0wmjAKrxw1t2rm5yAXVeM2w0nT
-	 yJry/hnRqRqeMkJh6NdDddvV3dCSEJY9KfG9MuvB8X8bQM1fMkHabtKgaMG7E/9b60vdz
-	 rHW3efKxT4NeDuK5TwbJtYSoqbiN9XRgHmD/An3GOiaNfbP+VprhJwdai2SsOJOKHRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790940;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=E9Hr/ALPdIX/tzWbp531OUbmoNlYWf3KOZhlLwwF78M=;
-	b=RtRRQZTJ2BBVHToKuyc031za/RIFOYFKCA3CKMQfrK/WETM1A4C8aD3VFnNT9DA/uhXu
-	 QYaoqimgPaZorMSs8hMY9Y0tdjVM7wdIVDpkdZ3naAqY9ui86cpyFDLc5fuQlgcYYMNYa
-	 A8h4Cu2+DRUlMlt+UPhDkD2qP//bHM1weXehLkljhHkKUl2LNsjhMqpgKMqjv2MccZpni
-	 SOFtdeq8I+3fbrizTyhR5ladwYJp63ydmXdwzfN1I9e9EQIdqjmiWQm+R3OCpmoRwHkdE
-	 nbv/PDRJ0ggQ9wBhj7dVkbft87pvuqQW7nB2cYFHRvZ6+KLKSO7MFA9BxiBEy5O1Zlg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x+i3/ZdB";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798795878;
+	b=EcGty8L/lrRpHXbfUzNuAxq8YY8qfkfKd8GjyNE/X4QDWbegQ6D9Gl4F6f9Yz4dMXCJw
+	 AvGo/ddjEZRVYhSQNRwBNC5cn+MPKnW7NNsQq0QqM/pzM5CY78EVN6//zxz8x++str0Cn
+	 oP8FzzVA2AWNL/hB6b+TY5SnOa+ybOgoYYQsMdOfJeT/4xVJI+AhfVPKZpf0WxdQbIx++
+	 U7qQBt8tomQ1Lu+gmptUonv8wNtDJ5lIxcEYhOx/kZumiHKg3ZTazWpEX0RGmnS7XnXyT
+	 txK+J6IKf2ouYwf1v5pQxXzo9CgTCL4OjB6xSpAkJbGyUSwPGWBsdB3SoOwGLJ1mYmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795878;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
+	b=S2Wescj+bgvreM65QAWJ0HiZ1PkTEZLqc7Zq/FJrqOs1JjBqhkFOTmw+0IX9XZ2jFDtO
+	 kMLf9go/CWaB4GDuyke5GCq+8UgARr9/TTwYxkbhdxa/Q1ZQMvjn8x7qpdjeKEB6aPYEV
+	 i8PSLAXhQEx+ROzs5I36h/9/3KnXhPlw6kKPUVFlcsXppe7asnVReOi2xYopYR9y2ANoT
+	 w9y6zW+IPUoRySOeXAkmNt716UyiWt4Ivt+dU1DKU6iDqt9W0L2iQCK8M9XGEFk7vtt9J
+	 qrmnsfLXwrrTTrqoTKrneCWlK025L68M18ilRxbqWI2st0+TklWcu3miggoADvziFUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=macqel.be;
+	spf=pass smtp.mailfrom=macqel.be;
+	dkim=pass header.d=macq.onmicrosoft.com header.i=@macq.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-macq-onmicrosoft-com header.b=FjeMtkpx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.117
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021117.outbound.protection.outlook.com [52.101.65.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F3B606A31F
-	for <linux-block@vger.kernel.org>; Fri,  1 Jan 2027 08:08:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F3B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDBD606A31F;
+	Fri,  1 Jan 2027 09:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDBD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=macqel.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macqel.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+i3/ZdB
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so5729714a91.1
-        for <linux-block@vger.kernel.org>; Fri, 01 Jan 2027 00:08:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790939; x=1799395739; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E9Hr/ALPdIX/tzWbp531OUbmoNlYWf3KOZhlLwwF78M=;
-        b=x+i3/ZdB5hKD21YupMWEw7XYoPHZFJs1EY+G4avErgz9CWkPKrOtJAwrvHraZeXGD7
-         RN0hRyySp6iyNaQR5NBnko8x5PwSI5ACXH+xn83Khj3Bb5Ni9Sa/SoVS5rOF5i0Oa9J/
-         f2uXLS9zZPDRHEqGioBzqKMbJBUqHauSNGNtGInqnpxuinFozX41SqdZaKMNivKzdhda
-         kp3aN1UTf41gwsq8lUVsHHuOg32L6RsPIA6+1aIEY0UqLPkY6uv/+cNV/8Bi+ZWuosRg
-         L4iDReiQEHuy+ZjVKX9ytIojvTVtbinu/GOPRI4t8HmLBh2DZvuZ4fIdIM58MHNHiWmf
-         IStQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790939; x=1799395739;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E9Hr/ALPdIX/tzWbp531OUbmoNlYWf3KOZhlLwwF78M=;
-        b=DVtCqoZ97kcD8aKmEGWMMowWPNR0HzVHcxtq8USbb3TxUTzPIdmB6gv2lD/pvYxgoj
-         gpKPDdmQQZW/fdUxxtOTx5+w5n8cjytwe9H3KJW7ys/YfpogqvR41h6o6ssGYwff2J4H
-         GXPJMaR1oCKznImTeyjvMdIGKYgtkfpCAWfsgJA7i0OOJ81DwlwD38U4LGSX7jI0bWBa
-         iZhF7u0KlnUiiTx0NOcGyHfij5WUsdb7Wv089ZkFGm0FO/5DiFR6ylakvNHzE3/mmx70
-         EJjh8FM0g5Wfuw0c8AZgm6lrwNmtMytYWM4QbWT3/et4FNW+5Pfn+M8gIwnGSgbuCamr
-         o52w==
-X-Gm-Message-State: AB4q+uGXoeIVFaNAjzTeMdEIi1+KLcrtK0zv3Kt2CmqLX6Xu67LtwfTu
-	gLpoGzfnERdG/WT7Iv6zh/DxVDf5Q/kAoJocFcu71qKP21/cIuCtWefh
-X-Gm-Gg: AZFdTZcMfGEGtUNsZt5RkV4V95Pe2Hd61O1u8dG+pEEwUpLq5TVqatB6HHGeAi6AcJn
-	BGxork6lI66Pl1EBIUtwpLjwzyf381cwyH7oDhb9razv2IJj8Ru8cHdC9vLKdKDTN0YBcY+oziD
-	h6aWtqYwOCxbpQNKDV3LaPx1a3guLp5AukPo1MKzgqSdhDqKEw0SxSoElSzHEMkruYxq7RMnVhL
-	HJ1LGz/w85/IMbC7UlnbsWwOMcTZM4skyd7QeLaO0GYTnHaze1guXzLmCmla3riSl5V3URKgPfr
-	L8V0SzKVhi6QVfeZjojtc4HnQj8SMs5G9IaJ+Ls7LqGMLnZVRW+lrrQ/5QSc2vRm4vKQgnzfLVC
-	goGHHsqcuS3fbMa2fe2kcFkSqx66z9OC0oKAx/VFbBxcH/ZHWHs6SsCes6K2b3fii93qwAlluEu
-	OMw3D1h5Fu7taa6o7lDFNZMZf8dFfXxAvr6+oux+NI8yVGtBVdA2m5shLN4+X9QI3D8Wt+si/pr
-	7E8UxFxXTMShfxkldNUljo1AWLBVsTsXOr0TIP4U35Qcj4mcpni4j6/nN7GQFpf0EUkd6hcIC+A
-	OBFgVe92cJS2RfDVSMtm39GOattqVcF+l6fxZ1+U8ZHppOJVB9KTS7u1tyOmYKYbyJ64j1KTFJd
-	fbt+U9D0a+OBF/XCxDWjcAOtooPKXUuP7UXPF1Wo+Lt/6Rkd7Zyjj0oyK2AJAY2FRl6MCDWqtVY
-	vNtmGCgHNPdKkvnhS2Zb+2
-X-Received: by 2002:a17:90b:4d0b:b0:3b8:adaf:db13 with SMTP id 98e67ed59e1d1-3bbbb6b5841mr24388093a91.30.1798790939307;
-        Fri, 01 Jan 2027 00:08:59 -0800 (PST)
-Received: from manbing-B360-AORUS-GAMING-3-WIFI.tail6a36e7.ts.net (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
-        by smtp.googlemail.com with ESMTPSA id 41be03b00d2f7-ce4a091b852sm7303169a12.1.2027.01.01.00.08.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:08:58 -0800 (PST)
-From: Eren Chou <manbing3@gmail.com>
-To: Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org,
-	nbd@other.debian.org,
-	linux-kernel@vger.kernel.org,
-	Yun Zhou <yun.zhou@windriver.com>,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Eren Chou <manbing3@gmail.com>,
-	syzbot+dd764a450d93885d847f@syzkaller.appspotmail.com
-Subject: [PATCH] nbd: call sk_set_memalloc() outside of tx_lock on reconnect
-Date: Fri,  1 Jan 2027 16:08:41 +0800
-Message-ID: <20270101080842.180698-1-manbing3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=macq.onmicrosoft.com header.i=@macq.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-macq-onmicrosoft-com header.b=FjeMtkpx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jKy1MeUai4qhJ8wkwPytZwBN5ZLfIGomaOFL4YQkMAGHi85JNGH5aTNpH/oUyji8dEDvwfHpCsdFk5jrdoHpV/p4epFEOCJMk8A7COToh9in2P5Cm8wVe96yGTOJ6gR2zhsQUR7iUhmDl3Au//yWzY8WiPF9ayqZlm2tAmXIm3qPRzm88JHI8jS53q/OkgcpuXL/wZ/lLLckKhsNARyQNTF/l7yRu7ssgkYR8llRQw7Tv13m0m0TBgizd9OmEEZzwA2zYebVsdm8nCQipjqbCqGEbDfNJNcOSRnpx8FwAHmV2/clAxI6Bf+M5G6OHUin99Yll/6wW+DIvJ3wH56aZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
+ b=T1njOfqiy31iSxlRmTkHDfSrVKGtnw2MJmX7Eo9/9MJeOUm+2HPZSrEMcAzu53tiydL7LVP+8hEcU3TSTxTly053JpNd4n4/IKiYqOF5VTO9/g6IMOFyJ7R7EyaL2uqGOnIt4w1wYXtZrrZGWUhw7FxYO5S1/PxcvKEve3mWUrVV6hVv8mLeaTHU73aNvhy0fJWn+ZIUF4JhPX0DKmDnjk9ot1UX7e3F+tJfHZ4IVT9jNDFWY6w1YJCvWgSiiEN+lkMGklNFA23H7VgGTwbqRPYm9oA2+DN5YfU0jYrDUl/YufaBn7GZNs9j3tlOFm7QGPFRjmqT/yhvr0oeo/TXXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 91.183.173.212) smtp.rcpttodomain=canonical.com smtp.mailfrom=macqel.be;
+ dmarc=none action=none header.from=macqel.be; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macq.onmicrosoft.com;
+ s=selector2-macq-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=f0mH01Nj6jPnKb7t/6AEQC8sD9B+F3um7b6XZedMsk4=;
+ b=FjeMtkpxAomKHKR4FW4O4hVSFAAekLzi+dXpbl7yc04AB2dnGUMe87H/3Mi1vauIjeAVbHA0qGTbLn99mSUeQXeTi7rlqdXhESlE5zuT4cxvRr6O3BX9M6cRjBpUsMlwCBL8jXtHaoSU74mrBhq4dtWhmRzWOg9YFv5xY3+o+Jw=
+Received: from AS4P189CA0007.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:5d7::18)
+ by GV1PR05MB11245.eurprd05.prod.outlook.com (2603:10a6:150:166::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Fri, 1 Jan 2027
+ 09:31:11 +0000
+Received: from AMS1EPF00000092.eurprd05.prod.outlook.com
+ (2603:10a6:20b:5d7:cafe::2a) by AS4P189CA0007.outlook.office365.com
+ (2603:10a6:20b:5d7::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.10 via Frontend Transport; Fri, 1
+ Jan 2027 09:31:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 91.183.173.212) smtp.mailfrom=macqel.be; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=macqel.be;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ macqel.be discourages use of 91.183.173.212 as permitted sender)
+Received: from frolo.macqel.be (91.183.173.212) by
+ AMS1EPF00000092.mail.protection.outlook.com (10.167.242.89) with Microsoft
+ SMTP Server id 15.21.804.2 via Frontend Transport; Fri, 1 Jan 2027 09:31:10
+ +0000
+Received: by frolo.macqel.be (Postfix, from userid 1000)
+	id BB96CDF00C6; Fri,  1 Jan 2027 10:31:10 +0100 (CET)
+Date: Fri, 1 Jan 2027 10:31:10 +0100
+From: "phdm@macqel.be" <phdm@macqel.be>
+To: NiBi <nibi8z@proton.me>
+Cc: "axboe@kernel.dk" <axboe@kernel.dk>,
+	"mfo@canonical.com" <mfo@canonical.com>,
+	"objecting@objecting.org" <objecting@objecting.org>,
+	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] block/aix: bound %s reads of on-disk lvname.name fields
+Message-ID: <20270101093110.GA569@frolo.corp.macq.eu>
+References: <cY_d09jiAMqYdV_coGDeeOQLepKwzaSiVmNCLwQqVimpCq9Eqys6X7rLBgS4asNzEFlT_USPwrZvFf75g7ysTSmVYLuNYolnDlm7IvpwtyQ=@proton.me>
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -100,70 +105,117 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cY_d09jiAMqYdV_coGDeeOQLepKwzaSiVmNCLwQqVimpCq9Eqys6X7rLBgS4asNzEFlT_USPwrZvFf75g7ysTSmVYLuNYolnDlm7IvpwtyQ=@proton.me>
+User-Agent: Mutt/1.5.16 (2007-06-09)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000092:EE_|GV1PR05MB11245:EE_
+X-MS-Office365-Filtering-Correlation-Id: 526b02fa-803d-47a6-b86f-08df67e9f8d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|261223233116899003|82310400026|376014|18002099003|22082099003|10067099003|261028144727099003|261009223027099003|261009221227099003|261102123227099003|261021123027099003|261022075727099003|261022115727099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261021135927099003|6133799003|11063799006|56012099006|14776008|75936004;
+X-Microsoft-Antispam-Message-Info:
+	1CLd2YNwdsVYKfH2UBu8gvMNFLQHg7UUDbIqWC0H4xP+VNsT4qtsi9M8DIzlo4RK6u96y8rpdEfXwd+V4Gegfg4iOLaAgt6eAqpAxF2Ite0b1ZUWkGxIXi4J9Jdsbicv8eBNq1s/kAwEiIxV6nvXQ0VXnekLvB0gX8CYHsqTUkvloemLShjsN76tTf6chm36tILYJLBR6NP+Af1yV0HH2L9ZsiSWpHyaGT4+eG61GVlZjXq2R8puBuS1jRQYSSCm8zlNVbRyduGGiDqe+NyefQPPjKJM0V67yE91AB0QepqiYsFcq05ORouvUKQHCZscYXO/tzNz3TYY2iJItuyBDYDeM9Dx1xUb6IJ3jzhhDsiifcrdt3OMtlKE+hz+3Gtfrj5FOUmukYNLnMbHL/iH4OgXoru/EicLMZgzCpqWocfexK8Z4l/eVqPgF/YfiNvGG395xISYYHEx5Ip284TbmlGvE7Ce66xdcTOWhkXBVwgyrcD3udG8YsYqaSErvoz3kqGrlPGV8XpeflWndqN3eS4XjvMGsrzee0UEPb+3Mphp8bmrUiBi2FrEeYbbwRvA3JUN5Rc3ryTm4KwSHPs8MqO3p35hEuKRKPciSOqRpdLQhG9V8qFF4XHLA6UbelmCYUvsRKMh3X1WZXDd3uEUl4lMEVG3e+C3t2614jktNAgowymXm6oOKeAmfpZmwwb6mZa/B75m+qavLy1jqtkzjGLjZZ/XqeDga53O2vp01vE=
+X-Forefront-Antispam-Report:
+	CIP:91.183.173.212;CTRY:BE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:frolo.macqel.be;PTR:212.173-183-91.adsl-static.isp.belgacom.be;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(261223233116899003)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261009223027099003)(261009221227099003)(261102123227099003)(261021123027099003)(261022075727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021135927099003)(6133799003)(11063799006)(56012099006)(14776008)(75936004);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	MC3uw5dSNNbvf7pfu0Se8ScMkPFLudpVgN7lulZ+Gj2Yp4CE83A4oUw+2uySgOWNhZSXG69pe4WYtuQDvtHipav4KQ80vDqpfCPy8QCR0QEqjQW4jBZ/jfE1tJF1k4uVN31tgeEtp+fM5ec0EIz4C55TO8RhtQbKRs2WFtJWBKQa3SwTZEVeJTsE9gjTzvIcmWGNruosVmNZIjnKV/ol62QFg6dV7LE+nmCowKeIgCIbRD4MsdO9fZLDPikQn9ZN3CWaC3NQatQ7FAGf0BQi86ze2CcSwCzfF+76lJqWH0bX32qPpJtV6Duo/O34PJCWsoRcD6rhsEwzA2u62tltPmPEyIxNgA+Kb7Di+SW6NBimKMc7LJV70syr+V7HjOaLr9EEm+6ZBVVcmF7lbMiunRxxwdZYNR3htf9O8WySqP+BrmrfuJpmoxOLMgNazb4+
+X-OriginatorOrg: macqel.be
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 09:31:10.9061
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 526b02fa-803d-47a6-b86f-08df67e9f8d5
+X-MS-Exchange-CrossTenant-Id: 5541087b-384c-4066-992a-42aa5fe171eb
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=5541087b-384c-4066-992a-42aa5fe171eb;Ip=[91.183.173.212];Helo=[frolo.macqel.be]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF00000092.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR05MB11245
 
-lockdep reports a possible circular locking dependency when uhid adds
-a HID device after nbd has reconnected:
+Hello Nicolas,
 
-  kernfs_rwsem --> kernfs_iattr_rwsem --> fs_reclaim
-    --> q_usage_counter(io) --> elevator_lock --> set->srcu
-    --> cmd->lock --> nsock->tx_lock --> cpu_hotplug_lock
-    --> cpuhp_state_mutex --> kernfs_rwsem
+thanks for your patch.
 
-The nsock->tx_lock --> cpu_hotplug_lock link comes from
-nbd_genl_reconnect_sock_cb(), which calls sk_set_memalloc() on the new
-socket with tx_lock held. sk_set_memalloc() does static_branch_inc(),
-and static_key_slow_inc() takes cpus_read_lock().
+Actually, there is already a more complete patch waiting for inclusion at
+https://lore.kernel.org/linux-block/20260712221946.GA28524@frolo.corp.macq.eu/
 
-Call sk_set_memalloc() before tx_lock, once a dead connection has been
-found. nbd_start_device() already calls it without tx_lock. The caller
-holds config_lock, and only this function clears ->dead on an existing
-connection, so the socket is always installed and no undo is needed.
+Best regards
 
-Fixes: b7aa3d39385d ("nbd: add a reconfigure netlink command")
-Reported-by: syzbot+dd764a450d93885d847f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=dd764a450d93885d847f
-Signed-off-by: Eren Chou <manbing3@gmail.com>
----
+Philippe
 
-Notes:
-    Tested in QEMU with CONFIG_PROVE_LOCKING=y using a C reproducer that
-    connects nbd, breaks the sockets, reconnects via NBD_CMD_RECONFIGURE
-    and creates a uhid device. The lockdep report reproduces without the
-    patch; with it, "reconnected socket" is still printed and no report
-    appears.
-    
-    Tested on top of 818bebeb63dd.
-
- drivers/block/nbd.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index ffce519bf008..15e75bd627f9 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -1369,12 +1369,18 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
- 		if (!nsock->dead)
- 			continue;
- 
-+		/*
-+		 * This takes cpu_hotplug_lock, so it must not nest inside
-+		 * tx_lock.  config_lock keeps nsock->dead set until we
-+		 * clear it below, so @sock is always installed.
-+		 */
-+		sk_set_memalloc(sock->sk);
-+
- 		mutex_lock(&nsock->tx_lock);
- 		if (!nsock->dead) {
- 			mutex_unlock(&nsock->tx_lock);
- 			continue;
- 		}
--		sk_set_memalloc(sock->sk);
- 		if (nbd->tag_set.timeout)
- 			sock->sk->sk_sndtimeo = nbd->tag_set.timeout;
- 		atomic_inc(&config->recv_threads);
-
-base-commit: 818bebeb63dd6bf5f4e07e145f6cdbace520a34c
--- 
-2.43.0
-
+On Tue, Dec 29, 2026 at 11:49:43PM +0000, NiBi wrote:
+> The AIX LVM partition parser reads an array of 256 logical-volume
+> name records (struct lvname, 64 bytes each) directly from disk via
+> alloc_lvn(), with no guarantee that any entry is NUL-terminated --
+> the on-disk format reserves no terminator byte for this field.
+> 
+> Two call sites format an individual entry with a bare "%s" (no
+> precision):
+> 
+>   - seq_buf_printf(&state->pp_buf, " <%s>\n", n[lv_ix].name);
+>   - snprintf(tmp, sizeof(tmp), "%s", n[i].name);
+> 
+> In lib/vsprintf.c, string_nocheck() scans the source for a NUL byte
+> regardless of the destination buffer's remaining space -- only the
+> *write* is bounded by the destination, not the *read*. If the last
+> lvname slot (index 255, which sits flush against the end of the
+> 16384-byte kmalloc allocation) contains no NUL within its 64 bytes,
+> both call sites walk past the end of the allocation looking for one.
+> 
+> Note that commit d43fdae7bac2 ("partitions/aix: append null character
+> to print data from disk") already attempted to fix this exact problem
+> for the snprintf() site, but copying through an intermediate
+> NUL-sized buffer does not help: the unbounded read still happens
+> during the copy itself, before truncation. The seq_buf_printf() site
+> lost its own (equally ineffective, but present) protection entirely
+> when converted from the original snprintf()+strlcat() pattern.
+> 
+> Fix both sites by giving the %s conversion an explicit precision of
+> sizeof(name), which actually bounds the number of bytes
+> string_nocheck() will read from the source, instead of relying on
+> the destination size.
+> 
+> Fixes: d43fdae7bac2 ("partitions/aix: append null character to print data from disk")
+> Fixes: c2d466b9fe19 ("block: partitions: Replace pp_buf with struct seq_buf")
+> Signed-off-by: Nicolas BINAND <nibi8z@proton.me>
+> ---
+> Reproduced under CONFIG_KASAN=y: a crafted AIX-labelled image with a
+> non-NUL-terminated name at logical-volume slot 255, attached via
+> losetup/LOOP_CONFIGURE, makes the kernel read past the kmalloc-16384
+> allocation into an adjacent freed page, reported by KASAN as a
+> use-after-free in string(). The same crafted image no longer
+> triggers any KASAN report after applying this fix.
+> 
+>  block/partitions/aix.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/block/partitions/aix.c b/block/partitions/aix.c
+> index b01b2c62162d..159f98129e79 100644
+> --- a/block/partitions/aix.c
+> +++ b/block/partitions/aix.c
+> @@ -272,7 +272,8 @@ int aix_partition(struct parsed_partitions *state)
+>  				put_partition(state, lv_ix + 1,
+>  				  (i + 1 - lp_ix) * pp_blocks_size + psn_part1,
+>  				  lvip[lv_ix].pps_per_lv * pp_blocks_size);
+> -				seq_buf_printf(&state->pp_buf, " <%s>\n",
+> +				seq_buf_printf(&state->pp_buf, " <%.*s>\n",
+> +					       (int)sizeof(n[lv_ix].name),
+>  					       n[lv_ix].name);
+>  				lvip[lv_ix].lv_is_contiguous = 1;
+>  				ret = 1;
+> @@ -284,7 +285,8 @@ int aix_partition(struct parsed_partitions *state)
+>  			if (lvip[i].pps_found && !lvip[i].lv_is_contiguous) {
+>  				char tmp[sizeof(n[i].name) + 1]; // null char
+>  
+> -				snprintf(tmp, sizeof(tmp), "%s", n[i].name);
+> +				snprintf(tmp, sizeof(tmp), "%.*s",
+> +					 (int)sizeof(n[i].name), n[i].name);
+>  				pr_warn("partition %s (%u pp's found) is "
+>  					"not contiguous\n",
+>  					tmp, lvip[i].pps_found);
+> -- 
+> 2.56.1
