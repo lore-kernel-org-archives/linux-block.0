@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827160;
-	b=R3F5xC9KQAEgmB+aaj/XdS1Lh+iGItgqYHxvA+etBFIJkz2APAfw/TfoIg9ZAYZ4W+cv
-	 XzueVVDH7iDVd4l/toeknWaoZD4PfVnZq9AM1J++duKgAXoaeWlY/1sFqap/ga6L/hnxn
-	 ONys5UOwPRZ27mm9xxSN7eVBsulWEc1EUTsL/egCkiGzS01lx+5UpDobozXsMD/L/9i2I
-	 J34tnXnxSgDYxPDhAg48D70IXHKJO6RTlmPJ/ejC9Gy0tBVdOEN0Z/s3Ok8JRBqPWN0wF
-	 Ijwobvw/O4c/qjPpK6ZsjwmTIvV9zYkIUPjAeYtMsY9FuyBg9XZYkW2vcAfpL3g18xQ==
+	t=1798827166;
+	b=lO7hK0lyQbvICPG1ZekjEPHkxstrxvRt3wOEk0hhFVgMf0iB3WwsuJ8hB+h6FjuEmgb+
+	 Dg90Fg69r5X3dXPpFhKuHSPnMGz+gPaY6GlsmTaysyb97H7jJv7O8DlJjBkI6DyyuVr8d
+	 iCJV8hVai+/tszJoKkJiMju02kL1aklnVgzogoRycBaanvOiOdfq/9tHqLH0bTQpXbaXM
+	 eCqi+FLrS6++j5GsElfjXgqSYKUveV3VhSBUlJbNcPuyVm2xKA+X1Pi7mMn4KpwbncBKk
+	 Xcr8yxiKVbypBSumWpZBWLg/ApVjk3gtgeZ8f0E4IRm/2+o44Aa028vdoCu5RALe8VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827166;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=3sSYk9SMNpfNrdIFKPplHYlD8V0maNQ4c6JoyAhkKFw=;
-	b=V6pM9wpVv3BtN52sw/C1LzQVahdKyE0eDicvr6ox3CG1G1ZCuVu2EcgmfqIAO3rhVsIE
-	 FXEOEmxdwMsxnwuBisDTMeTSyee/z6wf8dyStohTprKoU5icrTodx0HgDcyGplG0KQHWz
-	 T7MkNhvTPckIelTfsGXXanfD/EO05f2xgAcXl++tz1CGHR+b9xGBFF/8GIraxlo3u6yrK
-	 ukjP1LLAHbdpD46MnEv8CbSM+05+TmJ/if8WxcmlaLKgMBPjQKgW32uw1XTZVtDTX0VPG
-	 ayGT1dp7IRa37o0PFICh7csDt/iqiF2yCKm19cMO6vNwL/15QnjF0JZBb41uJpIMMcA==
+	bh=Z8Nlot+UA9H06x0WCwwq+fKaryHQUneFCqB+nMJVe1o=;
+	b=ITerN3/xmMgYRnIil2vIJgZXpilYGR3HB14XYgzkqksh2AyWZjpS1swr7k+9bdjMQpIG
+	 BwWfYmvp0vo8ZWiu4ZeNV+Wih8TuPq5S6gTJipEMvYt5UIHBrgpdOUyRCzW40M1wsloLM
+	 g1CTWOVXB9YGQq1XZwPPe85+1sThcYPS5wXOOU6ec2ZadrYofy1ZUjzXe2xQneueCQM9V
+	 DVuiGrzGJOQ/DO0D2HzoFabiRarJ6xbVyAH7OFaDKo6ZCMTRG8yBFDxKd65qN9HnlyGy7
+	 YdXLg++k/XSS4ewcUZHfmYvi6DcLUPyGiSFRjitOquP4iZwE2nDzBlyZKChbXyy+Pvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7924F606A688;
-	Fri,  1 Jan 2027 18:12:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8A41F000C4;
-	Fri,  1 Jan 2027 18:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D601C606A683;
+	Fri,  1 Jan 2027 18:12:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 094E11F000C4;
+	Fri,  1 Jan 2027 18:12:43 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 17/32] badblocks: clarify the return values of the badblocks API
-Date: Sat,  2 Jan 2027 02:11:26 +0800
-Message-ID: <20270101181141.463524-18-colyli@fygo.io>
+Subject: [PATCH v2 19/32] badblocks: compact the table in one pass in ack_all_badblocks()
+Date: Sat,  2 Jan 2027 02:11:28 +0800
+Message-ID: <20270101181141.463524-20-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,106 +56,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel-doc for badblocks_set() lists insufficient table space
-as the only reason for failure. The description of badblocks_check()
-implies that a zero return value always means there are no known
-bad blocks in the requested range. The description of badblocks_clear()
-says that clearing must not fail, even though splitting a record
-can require an extra table entry that is not available.
+ack_all_badblocks() scans the badblocks table twice. The first pass
+acknowledges all unacknowledged records. The second pass repeatedly
+calls try_adjacent_combine() to merge records covering adjacent ranges.
 
-Update the return value descriptions of badblocks_set() and
-badblocks_check() to cover invalid input and range conversion
-failures. Also clarify that badblocks_check() leaves its output
-parameters unchanged when returning zero.
+Each merge may use memmove() to shift the remaining records down by
+one position. This takes O(n^2) time in the worst case. Since all
+badblocks records will be acknowledged, their original ACK states do
+not matter when deciding whether to merge them.
 
-Document when badblocks_clear() returns false and why a request
-that covers no complete block succeeds without changing the table.
+This patch acknowledges all records and merges adjacent ranges in
+a single pass. It accumulates adjacent ranges as long as their
+combined length does not exceed BB_MAX_LEN and writes each
+resulting range back to the badblocks table as a single record
+with its ACK bit set.
+
+The destination never overtakes the source, so no unread record is
+overwritten. This allows ack_all_badblocks() to compact the table
+in place in O(n) time.
 
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 41 ++++++++++++++++++++++++++---------------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+ block/badblocks.c | 59 ++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 48 insertions(+), 11 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index d03af143a0c1..66336d0bc285 100644
+index d06481e9da57..48e8ad297cbc 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -1352,14 +1352,19 @@ static int _badblocks_check(struct badblocks *bb, sector_t bb_start,
-  * to the last range that starts at-or-before the given endpoint,
-  * (or "before the sector after the target range")
-  * then see if it ends after the given start.
-  *
-  * Return:
-- *  0: there are no known bad blocks in the range
-- *  1: there are known bad block which are all acknowledged
-- * -1: there are bad blocks which have not yet been acknowledged in metadata.
-- * plus the start/length of the first bad section we overlap.
-+ *  0: No known bad blocks overlap the requested range, the input
-+ *     is invalid, or the lookup result cannot be represented in
-+ *     sectors.
-+ *  1: All overlapping bad blocks are acknowledged.
-+ * -1: At least one overlapping bad block is unacknowledged.
-+ *
-+ * If the return value is nonzero, @first_bad and @bad_sectors
-+ * contain the starting sector and length of the first overlapping
-+ * bad range. Otherwise, both output parameters remain unchanged.
-  */
- int badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
- 			sector_t *first_bad, sector_t *bad_sectors)
- {
- 	sector_t bb_start, bb_length;
-@@ -1433,34 +1438,40 @@ EXPORT_SYMBOL_GPL(badblocks_check);
-  * This might extend the table, or might contract it if two adjacent ranges
-  * can be merged. We binary-search to find the 'insertion' point, then
-  * decide how best to handle it.
-  *
-  * Return:
-- *  true: success
-- *  false: failed to set badblocks (out of space). Parital setting will be
-- *  treated as failure.
-+ *  true: The entire request was processed successfully.
-+ *  false: Badblocks are disabled, the shift is invalid, the
-+ *         requested range is invalid or cannot be represented
-+ *         in the table, or the table has insufficient space.
-+ *         A partially processed request is treated as failure.
-  */
- bool badblocks_set(struct badblocks *bb, sector_t s, sector_t sectors,
- 		   int acknowledged)
- {
- 	return _badblocks_set(bb, s, sectors, acknowledged);
- }
- EXPORT_SYMBOL_GPL(badblocks_set);
+@@ -1481,37 +1481,74 @@ EXPORT_SYMBOL_GPL(badblocks_clear);
  
  /**
-- * badblocks_clear() - Remove a range of bad blocks to the table.
-+ * badblocks_clear() - Remove a range of bad blocks from the table.
+  * ack_all_badblocks() - Acknowledge all bad blocks in a list.
   * @bb:		the badblocks structure that holds all badblock information
-- * @s:		first sector to mark as bad
-- * @sectors:	number of sectors to mark as bad
-+ * @s:		first sector to clear
-+ * @sectors:	number of sectors to clear
   *
-- * This may involve extending the table if we spilt a region,
-- * but it must not fail.  So if the table becomes full, we just
-- * drop the remove request.
-+ * Only clear blocks fully covered by the requested sector range.
-+ * Clearing part of an existing record may require an additional
-+ * table entry to split the record into two.
-  *
-  * Return:
-- *  true: success
-- *  false: failed to clear badblocks
-+ *  true: The request was processed successfully, including when
-+ *        there are no bad blocks to clear or the requested range
-+ *        covers no complete block.
-+ *  false: Badblocks are disabled, the shift is invalid, the
-+ *         requested sector range is invalid, or the table has
-+ *         insufficient space to split an existing record.
+- * This only succeeds if ->changed is clear.  It is used by
+- * in-kernel metadata updates
++ * This only succeeds if ->changed is clear. Callers that maintain
++ * persistent metadata can use this function after committing the
++ * badblocks table to persistent storage.
   */
- bool badblocks_clear(struct badblocks *bb, sector_t s, sector_t sectors)
+ void ack_all_badblocks(struct badblocks *bb)
  {
- 	return _badblocks_clear(bb, s, sectors);
+ 	if (bb->page == NULL || bb->changed)
+ 		/* no point even trying */
+ 		return;
+ 	write_seqlock_irq(&bb->lock);
+ 
+ 	if (bb->changed == 0 && bb->unacked_exist) {
+ 		u64 *p = bb->page;
+-		int i;
++		u64 start = 0;
++		int src, dst = 0;
++		int len = 0;
+ 
+-		for (i = 0; i < bb->count ; i++) {
+-			if (!BB_ACK(p[i])) {
+-				sector_t start = BB_OFFSET(p[i]);
+-				int len = BB_LEN(p[i]);
++		/*
++		 * Since all records will be acknowledged, records covering
++		 * adjacent ranges can be merged regardless of their original
++		 * ACK states. During compaction, the ACK flag of each resulting
++		 * record is set by BB_MAKE(start, len, 1).
++		 *
++		 * Compact the badblocks table in place. Since dst never
++		 * overtakes src, writing a merged record back to the table
++		 * cannot overwrite any unread record.
++		 */
++		for (src = 0; src < bb->count; src++) {
++			u64 next = BB_OFFSET(p[src]);
++			int next_len = BB_LEN(p[src]);
+ 
+-				p[i] = BB_MAKE(start, len, 1);
++			/*
++			 * Merge adjacent records if their combined length
++			 * does not exceed BB_MAX_LEN.
++			 */
++			if (len && start + len == next &&
++			    len + next_len <= BB_MAX_LEN) {
++				len += next_len;
++				continue;
+ 			}
++
++			if (len)
++				p[dst++] = BB_MAKE(start, len, 1);
++			start = next;
++			len = next_len;
+ 		}
+ 
+-		for (i = 0; i < bb->count ; i++)
+-			while (try_adjacent_combine(bb, i))
+-				;
++		/*
++		 * If the badblocks table is not empty, 'start' and 'len'
++		 * still describe the last accumulated range when the loop
++		 * ends. This range may cover one or more original records.
++		 *
++		 * Write the last range back to the badblocks table as a
++		 * single record with its ACK flag set.
++		 */
++		if (len)
++			p[dst++] = BB_MAKE(start, len, 1);
+ 
++		/*
++		 * Records at and beyond dst are ignored once
++		 * bb->count is updated, so there is no need to
++		 * clear them.
++		 */
++		bb->count = dst;
+ 		bb->unacked_exist = 0;
+ 	}
+ 	write_sequnlock_irq(&bb->lock);
  }
+ EXPORT_SYMBOL_GPL(ack_all_badblocks);
 -- 
 2.47.3
 
