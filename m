@@ -1,31 +1,31 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827119;
-	b=ebi1GJuvYCIftK08Z9auB8ImxTMl5h5y0aQ+Lsmk+r2A1EKXdhugEb2dtVSwE0OpHvoN
-	 H8GX1dUHj6ooZfoHJJLLzOs7lfpw+6riUvf8dPRWTzUJGeleIP9wJWFzwuXwqZMhilNtr
-	 J5UuqhJmELGATzLYkdcu5y76EHZ4guqibEfACvyRMU63bFClxce0Hv5/RS/C2GFz+bxEz
-	 iDRaZdhUlUilzcyTUqsEz1+iP4uK7YBDli8NsMyCdH5/M3uNIZsrz7DFJLxeQQ8DebOHq
-	 tk4ocaEixxPjg0TTyt8sWtYT5XYRw9pGJ8dTwZVjqwPWD69GDCP4iKi7SwY3emdEEqg==
+	t=1798827125;
+	b=qq1zLcquPOx0eXJqAbvIwr6Aa+0Rqvr6JTKcLE5nsa9NgrDhLaV7Cp43cGUFfHXnsCCu
+	 YXcFQeSYVeuyy4/ZV0YLVhim7D8mogKZktoQsuNO9ANrp4NIZL0CvVnnyJx9YjmbILwYv
+	 gZ/B7ifqKcXRieIQ5u56hQqfKo08TICtuBLmZL46Wj5m7MzfLUE/XwMUdWSmTDBzKlBL0
+	 cdHvQVB/Vl/FnKH7suMiwFUTIqO5t5jrpGTz4Fg8NvjTCkR+NcUm3cIlz4lQt6hwFg5xz
+	 vDhlMz0awnskWlwxMQsXhoh2eVIE6O/iM34htE40lwXU98+mF1hy99yhRMuT/yiSj/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827125;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=oJwDEOSgD4kn0GUcz+7ePDsjXHUyU/dQDFIYkdcxkd4=;
-	b=THfeMMR6bquj/DqP+tG529NAbQC34bMAnZ086nZQo/SnmEzelgKgtHdB1UM7mxMGjzEF
-	 wy9u+RGjYb7PP7T04k8AMgRumgqZxFg74DoL2nvRkTk2cSouwIN0vL0nxK0mU+jGCbXTs
-	 l4xPnBi3loldv91qTY+jQBMlVI7bRRGRaczQ8SZcgvPHPuvOy4pYRUDfzyDDqjU7NXOt4
-	 maYRtAQAekXr0hI9ji+wPsPCQlyxnWyJkR7azZhBk5R6neABUIqtRnjKApt8JMmSGge7P
-	 PvK1FYM2HOj8QvQfpY1yf3uvo1N0P49E2ITDxgKyzNRLDFt0tqs8M5IH3DuHM7OM6bg==
+	bh=RtmT1w18DyTKrmVyrFUQHe7LgAzK9Xpmp1kEjy8jxvs=;
+	b=2QLw36l+r2jDparMtgoeVStR7635ruAV9/AlK/SrmO2fYF3AcZ8MpB6ZjiaQ0viBrlGi
+	 eXUJi8Ivn8PnTIBr3ZoNwmu6bAWu4K2FIBUYqHKtub66r2h3QAt820m5LpS91W0JIjZPy
+	 Jf9OvznjFji/EcjPUF21/3PRDsqsfO9QsXTjmBEzHgDdXNAtOiqLK5F4oYbz3FGjoSUAP
+	 SST7iOzOXDQPDS2bt8/lvsKCbRsZAbgz8uqF1eUJR2VtW5L1kTh0Mt9guA7ux7khxDgHa
+	 lPfMitiLsio8MGEbDkOmZA7VhZ2yu3AcgUXo3rBW9cbpFFtq6MUyuMPEo7SiRFoyjww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC0C606A683;
-	Fri,  1 Jan 2027 18:11:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32BA01F000C4;
-	Fri,  1 Jan 2027 18:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69A3606A684;
+	Fri,  1 Jan 2027 18:12:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E61C1F000C4;
+	Fri,  1 Jan 2027 18:12:02 +0000 (UTC)
 From: Coly Li <colyli@fygo.io>
 To: linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
@@ -39,9 +39,9 @@ Cc: Jens Axboe <axboe@kernel.dk>,
 	Vishal Verma <vishal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
 	Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v2 04/32] badblocks: check for overflow when converting lookup results to sectors
-Date: Sat,  2 Jan 2027 02:11:13 +0800
-Message-ID: <20270101181141.463524-5-colyli@fygo.io>
+Subject: [PATCH v2 06/32] badblocks: fix sector length overflow in badblocks_show()
+Date: Sat,  2 Jan 2027 02:11:15 +0800
+Message-ID: <20270101181141.463524-7-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270101181141.463524-1-colyli@fygo.io>
 References: <20270101181141.463524-1-colyli@fygo.io>
@@ -56,59 +56,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Converting the start or length of a bad range from blocks to sectors
-can overflow sector_t. For example, with bb->shift set to 55, a
-512-block record would be reported as having zero length.
+Each record in the badblocks table covers at most 512 blocks, but the
+number of sectors it covers depends on the block size. When bb->shift
+is positive, each block spans 1 << bb->shift sectors.
+
+badblocks_show() converts the block offset and length to sectors for
+sysfs. It shifts the offset as a 64-bit value but shifts the length
+as an unsigned int. For example, with bb->shift set to 23, a range
+of 512 blocks spans 4294967296 sectors. The 32-bit calculation wraps
+to zero, so sysfs reports a zero-length range. A shift count of 32
+or more is undefined for an unsigned int.
+
+Such an overflow is rare in practice. Even for a 512-block record,
+the badblocks table would need a block size of at least 4 GiB for
+the sector count to exceed 32 bits.
+
+This patch uses sector_t for both the block offset and length,
+performs both shifts in 64 bits and prints the sector count with
+%llu to match the start sector. This also helps avoid static
+analysis warnings about shifting a 32-bit value by 32 bits or more.
+
+Check bb->shift inside the seqlock read section so that the check
+and the conversion use the same snapshot of the badblocks table.
+If badblocks are disabled, return 0 only after verifying that the
+sequence has not changed.
 
 Use check_shl_overflow() for both conversions. If either overflows,
-return 0 without changing the caller's output arguments.
+log the corrupt record's block offset and length and skip the record.
 
-Fixes: 2230dfe4ccc3 ("md: beginnings of bad block management.")
+Fixes: 16c791a5af3e ("md/bad-block-log: add sysfs interface for accessing bad-block-log.")
 Cc: <stable@vger.kernel.org> # 3.1+
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- block/badblocks.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ block/badblocks.c | 34 ++++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
 diff --git a/block/badblocks.c b/block/badblocks.c
-index 49a7e06e06ad..0c6cd92179d2 100644
+index 0c6cd92179d2..8203303d3132 100644
 --- a/block/badblocks.c
 +++ b/block/badblocks.c
-@@ -10,10 +10,11 @@
- #include <linux/badblocks.h>
- #include <linux/seqlock.h>
- #include <linux/device.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/overflow.h>
- #include <linux/stddef.h>
- #include <linux/types.h>
- #include <linux/slab.h>
+@@ -1481,32 +1481,50 @@ ssize_t badblocks_show(struct badblocks *bb, char *page, int unack)
+ 	size_t len;
+ 	int i;
+ 	u64 *p = bb->page;
+ 	unsigned seq;
  
- /*
-@@ -1360,12 +1361,20 @@ int badblocks_check(struct badblocks *bb, sector_t s, sector_t sectors,
- 	 * _badblocks_check() takes the requested range by value, so reuse
- 	 * bb_start and bb_length for the first overlapping bad range.
- 	 * On retry, we recompute the requested range from s and sectors.
- 	 */
- 	if (rv) {
--		bb_start <<= bb->shift;
--		bb_length <<= bb->shift;
+-	if (bb->shift < 0)
+-		return 0;
+-
+ retry:
+ 	seq = read_seqbegin(&bb->lock);
++	if (bb->shift < 0) {
++		if (read_seqretry(&bb->lock, seq))
++			goto retry;
++		return 0;
++	}
+ 
+ 	len = 0;
+ 	i = 0;
+ 
+ 	while (len < PAGE_SIZE && i < bb->count) {
+-		sector_t s = BB_OFFSET(p[i]);
+-		unsigned int length = BB_LEN(p[i]);
++		sector_t bb_start = BB_OFFSET(p[i]);
++		sector_t bb_length = BB_LEN(p[i]);
++		sector_t start_sect, len_sect;
+ 		int ack = BB_ACK(p[i]);
+ 
+ 		i++;
+ 
+ 		if (unack && ack)
+ 			continue;
+ 
+-		len += snprintf(page+len, PAGE_SIZE-len, "%llu %u\n",
+-				(unsigned long long)s << bb->shift,
+-				length << bb->shift);
 +		/*
-+		 * Convert under the seqlock so the table walk and the
-+		 * sector conversion use the same bb->shift. Reject
-+		 * wrapped results so callers never observe a zero or
-+		 * truncated length. Keep the converted values in locals
-+		 * until the snapshot is validated.
++		 * Skip records whose sector offset or length would wrap
++		 * when converting from blocks.
 +		 */
-+		if (check_shl_overflow(bb_start, bb->shift, &bb_start) ||
-+		    check_shl_overflow(bb_length, bb->shift, &bb_length))
-+			rv = 0;
++		if (check_shl_overflow(bb_start, bb->shift, &start_sect) ||
++		    check_shl_overflow(bb_length, bb->shift, &len_sect)) {
++			if (read_seqretry(&bb->lock, seq))
++				goto retry;
++
++			pr_err("%s: corrupt record: bb_start=%llu, bb_length=%llu\n",
++			       __func__, (unsigned long long)bb_start,
++			       (unsigned long long)bb_length);
++			continue;
++		}
++
++		len += snprintf(page + len, PAGE_SIZE - len, "%llu %llu\n",
++				(unsigned long long)start_sect,
++				(unsigned long long)len_sect);
  	}
+ 	if (unack && len == 0)
+ 		bb->unacked_exist = 0;
  
  	if (read_seqretry(&bb->lock, seq))
- 		goto retry;
- 
 -- 
 2.47.3
 
