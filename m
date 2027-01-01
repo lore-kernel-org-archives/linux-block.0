@@ -1,97 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798757397;
-	b=x6cxLe9zdncq9Eu42jM+3AfGyqq0rzEDqrH7RFwWjkXofbO4GqNqIZvgNM0FnKe0Q6K0
-	 nuHNgkfWLjaaeoxuOxa+nJBnCP/Kb0AILElHscnBzO+f78CNnLimQvsf+VnXpcjGlneoT
-	 PPGd7yVEK1u29M80YGF/l2GgMcAh+/VyUetKbWOL6Slx5SubCkyXG6Mar+LLBEKhK9Uvo
-	 N5at+Qpp2PsLXJtFkMtq1/hAZIN1iDdNMWAnePliX6Fs4WH0Xr9oopnJkwXkCaZPAF8UZ
-	 tp5r0q9fFgby/4MYC5eQ34aVnp8srgq6FI7CgKoW927cD2gDao/mGlVgqKJYbfPkWVA==
+	t=1798762588;
+	b=ShompHu+A5rSOtY7qrNF8Owew/RmrQ0c60qR0esUOnR7tsKDv81l97OwGKIUsP1eExPd
+	 YpZFYj727mTKmLuDn8vYp1Qmvo0ks5nMX7eqHCPqk8tSUkRI9C2zI1tzRHPj/+yqLfTfU
+	 0+hmDw1rKcrjZQIF0W2Obx8FiUHF3jf5rAo0a6T9bkaPMa10V2L1z/gw/0nJq7jAFUOWH
+	 bgAi7RekUiwukDOaPTMSh5cYuZpjWPpFc+sHNW10BYlqfU4YuyVuNXZS/ucyMBKvATrx1
+	 4zVDUBbPZoai4nAcTOXP8r1UWfvO1YHGu/mRQACV2/ZxGbOBxOKJYwpCg8QVQFB+8+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798757397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762588;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NFA6OXp+8wP/KatNUfAmdENwc9GuFRWufGB2mFIRpDI=;
-	b=fNhxgICCH3gUjoBft52CR7mkqIcIX5AbZrXN/ffhAGqoMdnb2QRmL20YJiYAYMstevw7
-	 jFiA0cDlL/enuUp/YwEIvIO9DUYQT2YKcpZTqr4YsBz4ZULQZnJhH+ZEgZBXsKxYae/Tu
-	 2W7T+korlBtjwYbtt4v5CRuM4a38RIsMi4chbTwjJw8ucYRh7aa2snbw8RTHrvh8B2lRw
-	 9ZDzaBWNAPVlW/pKmQ6C8ef+rHXgh49QqErmycBRhP9LXk6o9HxbXbA0r4ZkegvWvBcgy
-	 Z4jJ/JijLfTEaM14oXrwR8de2pJBW43mRyVyP437KveoOadrw5Nlalt5AMe8MbLbirA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=l/Iw8bO11CgNlSw9O6kMTCHJqowAsMCWsFeSlQIAM04=;
+	b=ImWDtlgIhpimFZVa7pWbp+l6G3mbxVTBPPGWf0cEjTh7ABrtvz6C8rxuH1BHt23VKPMK
+	 gI/MFO4C5V4DOTmBv1IjhNALlYGwMvjkQD5wYUnGxgRp8/lyZRX3W6eASFfn2QWH+RdbJ
+	 6Qp21llsOJzqeYzpL2edmt9gqDdAwfIqlYwWlOAOsEgVrGQdmM3J9wJlFjwPiCmXWkT6m
+	 FWEEh21Smf43wdxJz9gZ88SvZSViVCvzULW/fP2bpmi5dsob4dD2sJJmDeGdc8XocqsBE
+	 MxIs5whV0Jl2KiMtNa3F9ywlR3tPmhR3OqY2ESnmwAq0/uWRr4WTBF0ZTajp/MlAHow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DAVpC9M4;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PVRwdbXA;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D784606A683
-	for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 22:49:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D784606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B89E606A684
+	for <linux-block@vger.kernel.org>; Fri,  1 Jan 2027 00:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B89E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DAVpC9M4
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso32646815e9.3
-        for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 14:49:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PVRwdbXA
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso7438101f8f.1
+        for <linux-block@vger.kernel.org>; Thu, 31 Dec 2026 16:16:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798757396; x=1799362196; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NFA6OXp+8wP/KatNUfAmdENwc9GuFRWufGB2mFIRpDI=;
-        b=DAVpC9M4n8Z6ddOuCclP7R3/79a2RibqQwE3cAZiezje7HiUURSX1z/X0/Ctvfj+tw
-         EzYXohx15J+NFHnnNR6pyaepP9H88QWjCbsoyuXMkONyWJT4rnkpQi827nZ9ZKHAi24J
-         qefluPc2YMX9ZCBTcvIzbho1bvQQMVnYEp/S8bwk9T8FmmkO8hHhmK+eiGuzptEY78SJ
-         jDZ9j6g8C4mFrR/MWkQ19+r4sXcS1LtnnrU4EK+eE6sTQCGp1jZWoJ2W47rp2M6MtwDy
-         2yAKxus1QnWCwYa9i8hadxDpSLKCyfGCMzr9dLduq4xXxjNLHR1DgSG1LCI+M+//SYDu
-         joCw==
+        d=gmail.com; s=20260707; t=1798762587; x=1799367387; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=l/Iw8bO11CgNlSw9O6kMTCHJqowAsMCWsFeSlQIAM04=;
+        b=PVRwdbXAjNtA4fccD3+u4U3H/5G3eo5g/KOEERrL9yLu7BBTk3dPVhnyzj3ZoNu1/s
+         QymH9UkbLVfCMLxZ+wbDd2NHk31hT4uc/Uypk6lT1R+eIYTfw/rAT4ojyx5636Edrv7X
+         f5x9FwKtYvBNLkudTzhvyHkbCmRAlPHf2l3pmQ6bRHQq+JbsUeev4924G2N7q5HokGJl
+         LHIQgTVXvB3Faaoc9Jp737uzKqPlPcBy/poKvbQtCYHxhL55E7IoPzRztUkEGX63n7ta
+         x4TjJVtR6lC2t9ObnwKagU8GWUg30/EAx4MNcfuGP2rqYr1FTrjj5Vj+VvKLSmF4/8xf
+         bqww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798757396; x=1799362196;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NFA6OXp+8wP/KatNUfAmdENwc9GuFRWufGB2mFIRpDI=;
-        b=zk5Yhf9k/QP4QpB4EwKcee9JASgtnMFlgr+yGQwephVpo0tK0cwtBNNJ3eNdQQId79
-         1V/Mvrs+GikWF1f3N9mZ/mKA18wmyGFnr0NppfzYwuZMs0y6qczPTqxrlNt/96CDCB2V
-         pZoMBnyG588OfZie8QiQ3/DcAK7VQcJoDeRYcZap/YNY0+S5HvrFpBw9t5vkbuXdOixT
-         1uP8wQT4h+fLn1D+ARPD2qwzPLbKatYFkB75pl7DlVn7d8wIevLiM1D1EuIr7RrMmdYV
-         Z9fjU8szIn/3Dww4Gfw+lYKjQ3sIZuHIOAy1QNYkFbgj77BMGvENjUbSIMs1It/lskqa
-         jvjQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1wmcGccwfTpBW3WmpIYuvY8xUnNJytEH4GvCQ5nSpY87SRzO6l0qga7os4u+IdL08oH7HHcMH+41aJA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHW9Lcn3o+OtFoFt5G0FZK3lIY5EvEasOakUFjBJ03tyebLKiAs
-	sttlNKR+/DlpJyn6zd0TD+UvRRqadaW+z/2yWJ9LrJ73N9elTI5yUb7p
-X-Gm-Gg: AZFdTZeU3O59M1niFQck8g7Hc8/7oF0tBRu77ToQ2y3bni6JSou6d9V6XYrLOdYUaME
-	qu+H/EaRe2DovrvLYX6dHVy22j/RHYQPDyVEsuj5Pm2yQacozT4xC2nXVQg6BfTSUffJ4WJzz4h
-	GHOvuSNSJQBtsOKPtFRj7wjNalQTAjehvwThMs/JxVSuo99m5jNIJzEOi+8F1sY991dNuXkh5qn
-	PMLqnCDIMrKdkN99A8WiWHLWE2Jbbgp1SpEAT7r683I1uYD0vk9HPHCrMcd8b33nrSpsNMYZu3+
-	+opytg85MS4XzWuiD/v4lPmaOT5p+i32cTl8ALrMSIsw4LR4ML6q9wbtj4SPDrhbnHuVrfYaryv
-	kY+SLh+qro7OVceu++clvIXVpYt4fvkjeP+q34qzmfYTPtCrAa55OulzoxmisDU7MbgNB2M00SK
-	8CuS2ghT8fRXf5/Ctdd7mPI4jpGk5PdEUCChhYamw880dsHBwxyCuq8bEOr5tFVoEgsJs7J1Cdl
-	w7Dmeh+P5BhDqPBfWXmL/cXx/Y1XC4vOqdVjzEW0p+NR6H+1KQrgZFtkvZZYmdupFkNLz+KYAXS
-	kw2/ZyMVX6y6YM4y5Gw2vNseMDUpIqzG9UdKfOBENuFk50pHk7VWg4nQpg==
-X-Received: by 2002:a05:600c:3f0d:b0:4bd:c97a:7e96 with SMTP id 5b1f17b1804b1-4bdcf8ba039mr422016345e9.30.1798757395536;
-        Thu, 31 Dec 2026 14:49:55 -0800 (PST)
-Received: from localhost ([2a02:1210:8229:bc00:1e3b:27be:62ed:3fed])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm629475055e9.2.2026.12.31.14.49.54
+        d=1e100.net; s=20260707; t=1798762587; x=1799367387;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=l/Iw8bO11CgNlSw9O6kMTCHJqowAsMCWsFeSlQIAM04=;
+        b=CKWV9YFPZNGpHJbFokHrxg9aW5LDdZ2lrlEJyt+QxIEgKlkhpBEqYK/9azdylcKtcT
+         UqGyicpfJzBRQxKLVMWKJEEBJ9EwmYospA1RHmuP57QCNYiQJzPWrXtkgxPB53zC04vH
+         FKRzVJmHdOhnu/NXrpKAwdTR8z/bwbUki4wH6w8NK4H+7Pgr+d3ByXJSvwQpsVg0flmw
+         jAprLhpTqplnNEL7Dnn9fIzKgrB3SpbGodpX2UM+lw3/HbIiEYEPMP1TB9jn7+GphMB6
+         0nicgu03G32xAXlzjUSymvDth+9BiLxMmB8jLAQZnnBbyoDk7BjIWs/z0JaqmcTXl2BV
+         EEKQ==
+X-Gm-Message-State: AB4q+uHUAodsCQHE14GI5+BUdxynjPLk4sfJtmojqWBL+4cAm8HkQ44p
+	SfN0ll7uzK9NMDCXrF2gXFNk4KfgK06qMyeUB8DhrbnvS8zFYJ6rwEmH
+X-Gm-Gg: AZFdTZd/mNJSfktLrX3gVvL6Ylmq/lQfkvhnwRBVZg8wns4rfan+/41efEd9cNsyX76
+	Ie5kpmHPtqJklFnHSgNPET4Mt4ci3EcQejkuRkdzBToEcQwmJv93F0F8Xe6TV1gTPSwgVxLH7pf
+	dns9E/6NzKu67rFGeZkGL3yzo1S0JBfb7quqIgfoag0TFk8i0Bajzd37vVYGtg/K2WYBT4Jp4Zj
+	4++X7vHyNWKbhUdBWzB2t9yP5K8nHdaD0HgcZ5l+aAMNvz3lh4s5FQwY+D5Hgn7oWeRACt/T1hD
+	wM7dKdXbkTHPsxZmwxIZV8By5QwOOBwzMY6gclo+T+x8EmK++8TdM8SguIYQCkc0nLMdhIVd80J
+	4CCj0HvK7AQmZSEPKCvRoy5nssR0LSFmky/8kG4GKDroTWJWXUpgS93Do/cWSncjpHZmUanQ7RZ
+	nKCpfeRjFpGcMdMybbGDqHh9eUWDNyJx0I1xW5t6OokCSjnbSW5BR+XOTi2gWxMEdzpm9Vm8omF
+	2F6xlnA/L/OGg+TWYvYPqGwcsW4Y2SSZRD9SR5w9U1G5E7NkGgGZx+4HqXTKZfE7mb5r96HB0rB
+	0Us6s/vvAMyLcTbbew3jOI5OaAXXv9EwvO0IVSHlmIerPDY6VfkchLgKSLc=
+X-Received: by 2002:a05:6000:1843:b0:4ed:dc99:c51f with SMTP id ffacd0b85a97d-4f00dbfff8dmr48857929f8f.23.1798762586698;
+        Thu, 31 Dec 2026 16:16:26 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm81303039f8f.17.2026.12.31.16.16.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:49:55 -0800 (PST)
-From: =?UTF-8?q?Bj=C3=B6rn=20B=C3=A4rtschi?= <linuxsatellite@gmail.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com
-Subject: Re: [PATCH] block: keep bio slab caches after their last bio_set exits
-Date: Thu, 31 Dec 2026 23:47:47 +0100
-Message-ID: <20261231224931.23482-1-linuxsatellite@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
-References: <20261214-feat-bio-slab-keep-v1-1-5d257a3c8753@linux.dev>
+        Thu, 31 Dec 2026 16:16:26 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:16:20 +0300
+Subject: [PATCH] ublk: don't walk the spliced batch fetch list without
+ evts_lock
 X-Mailing-List: linux-block@vger.kernel.org
 List-Id: <linux-block.vger.kernel.org>
 List-Post: <mailto:linux-block@vger.kernel.org>
@@ -101,49 +91,97 @@ List-Unsubscribe: <mailto:linux-block+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-block+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-ublk-batch-cancel-uaf-v1-1-7edf6de478a9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORtYWpjoq4iHNKYuOqq0qwhj7
+ 27djt/h/xcomk0LnLsFsn6s2Cs10KEDGTndFe3WDK53AznfYw3TEwPPMqJwEp2wckQlPhLJycf
+ BQ2vfWaN9t+/lurvU8FCZ/zNY1x/dYL2MeQAAAA==
+X-Change-ID: 20261230-ublk-batch-cancel-uaf-e1a711c93f63
+To: Ming Lei <tom.leiming@gmail.com>, Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Josef Bacik <josef@bacik.io>, stable@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762585; l=2863;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=59xneHlspJA+aUfqvsDaaPUfA/2UjwCC8XAvg1g47Uo=;
+ b=rdB2EdqfBHZSiqME/6HXK5ifkmHxzcbM/vATGiARKCa+XDyH9BlUSDEtjX7Ci8kB7SB7sxM8A
+ MdbrLyK4i/1BsQWGe8lOsekFmMpSk/4Kjt4Oj5qNzgrD5q7a/drwAm3
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-Hi Qiliang,
+ublk_batch_cancel_queue() splices fcmd_head onto a list on its stack,
+drops evts_lock and then reads the first entry without the lock. At the
+same time io_uring can cancel the same command from
+ublk_batch_cancel_fn(), for example when the server exits while
+STOP_DEV or QUIESCE_DEV runs. ublk_batch_cancel_cmd() then still sees
+fcmd->node on the stack list, unlinks it, completes the command and
+frees the fcmd. The stop path then passes the freed fcmd to
+ublk_batch_cancel_cmd() and reads fcmd->node after the free.
 
-besides the speed-up, this patch also fixes a lockdep report from syzbot:
+Take each entry off the stack list under evts_lock before completing it.
+ublk_batch_cancel_fn() then sees an unlinked node and leaves the command
+alone, and io_uring_cmd_done() waits for any cancel that is already
+running under uring_lock before the fcmd is freed.
 
-  possible deadlock in mpol_rebind_mm
-  https://syzkaller.appspot.com/bug?extid=c623550646f9be657bbb
+Fixes: a4d883755399 ("ublk: add UBLK_U_IO_FETCH_IO_CMDS for batch I/O processing")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+---
+Based on current mainline (f69035c81d). The window is small: the stop
+path has to be preempted between reading the entry and taking
+evts_lock. No reproducer was run. Build-tested with LLVM=1 W=1 and
+BLK_DEV_UBLK=m.
 
-bio_put_slab() calls kmem_cache_destroy(), which takes cpu_hotplug_lock,
-with bio_slab_lock held. blk_crypto_fallback_init() takes bio_slab_lock
-below the ext4 and fscrypt locks, and cpuset closes the cycle:
+Josef's "[PATCH 8/9] ublk: claim commands under ub->mutex in
+ublk_stop_dev()" from September took each fetch command off the list
+under evts_lock as part of a larger rework. That series was superseded
+by Ming's "ublk: don't dispatch to canceled io commands", which left
+ublk_batch_cancel_queue() as it was, so this is the minimal version of
+that hunk.
+---
+ drivers/block/ublk_drv.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-  cpuset_mutex -> mmap_lock -> vm_lock -> mapping.invalidate_lock ->
-  s_writepages_rwsem -> mk_sem -> tfms_init_lock -> bio_slab_lock ->
-  cpu_hotplug_lock -> cpuset_mutex
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 4f6a337b81..35f6e34079 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -2956,10 +2956,23 @@ static void ublk_batch_cancel_queue(struct ublk_queue *ubq)
+ 		list_move(&fcmd->node, &ubq->fcmd_head);
+ 	spin_unlock(&ubq->evts_lock);
+ 
+-	while (!list_empty(&fcmd_list)) {
+-		fcmd = list_first_entry(&fcmd_list,
++	/*
++	 * ublk_batch_cancel_fn() may take entries off fcmd_list and free
++	 * them, so only look at the list under evts_lock.
++	 */
++	for (;;) {
++		spin_lock(&ubq->evts_lock);
++		fcmd = list_first_entry_or_null(&fcmd_list,
+ 				struct ublk_batch_fetch_cmd, node);
+-		ublk_batch_cancel_cmd(ubq, fcmd, IO_URING_F_UNLOCKED);
++		if (fcmd)
++			list_del_init(&fcmd->node);
++		spin_unlock(&ubq->evts_lock);
++		if (!fcmd)
++			break;
++
++		io_uring_cmd_done(fcmd->cmd, UBLK_IO_RES_ABORT,
++				  IO_URING_F_UNLOCKED);
++		ublk_batch_free_fcmd(fcmd);
+ 	}
+ }
+ 
 
-I tested on f69035c81d74 with syzbot's config (built with gcc) in QEMU:
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-ublk-batch-cancel-uaf-e1a711c93f63
 
-  without the patch: splat in 3 of 3 runs
-  with the patch:    no splat in 3 of 3 runs
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 
-In /proc/lockdep, the bio_slab_lock -> cpu_hotplug_lock dependency is gone
-with the patch, while the other eight are still recorded.
-
-syzbot's C reproducer did not trigger the report in my VM as is. I had to
-add an fsync() before the posix_fadvise() and madvise(MADV_RANDOM) before
-the read from the mapping. Without readahead, the fault takes
-invalidate_lock while still holding the VMA lock.
-
-One path is left: create_bio_slab() still calls kmem_cache_destroy() under
-bio_slab_lock when xa_store() fails. That needs an allocation failure, and
-I only found it by reading the code.
-
-If you send a v2, it may be worth mentioning the deadlock and adding:
-
-Reported-by: syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c623550646f9be657bbb
-
-Tested-by: Björn Bärtschi <linuxsatellite@gmail.com>
-
-I used an AI assistant (Claude) for the analysis and the test setup.
-
-Thanks,
-Björn
